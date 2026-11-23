@@ -54,7 +54,7 @@ function assertPersonalContextDispatchUnavailable(contextPack) {
 
 class HarnessController {
   constructor(deps) {
-    Object.assign(this, deps); this.evidence = new Map(); this.active = new Map(); this.lastLibrarian = new Map(); this.lastContext = new Map(); this.lastRoute = new Map();
+    Object.assign(this, deps); this.evidence = new Map(); this.active = new Map(); this.lastLibrarian = new Map(); this.lastContext = new Map(); this.lastRoute = new Map(); this.lastSelection = new Map();
   }
 
   createTask(input) {
@@ -132,7 +132,10 @@ class HarnessController {
         const adapter = this.workerRegistry.adapter(route.selected.workerId); if (!adapter) throw new Error('selected-worker-adapter-missing');
         await this.taskStore.flush();
         if (abort.signal.aborted) throw Object.assign(new Error('turn-aborted'), { name: 'AbortError' });
+        const invocationIdentity = { selectedWorkerId: route.selected.workerId, selectedProfileId: route.selected.profileId || route.selected.modelId || null, selectedModelId: route.selected.modelId || null, selectedProviderId: route.selected.providerId || null, runRevisionAtSelection: run.revision ?? null, taskRevisionAtSelection: task.revision ?? null };
+        this.lastSelection.set(task.taskId, invocationIdentity);
         const executionContext = createExecutionContext({ run, projectId: this.projectId || 'workspace', sessionId: run.runId, providerId: route.selected.providerId,
+          taskOwnerId: this.taskStore.ownerBinding?.taskOwnerId ?? null, nativeTaskRevision: task.revision,
           authoritySha256: sha256(task.constraints), effectBudgetSha256: sha256({ maxEffectClass: task.constraints.maxEffectClass }), deadlineMs: task.deadlineMs || 300000 });
         await this._reserveUsage(route.selected, task, run, executionContext, input.projectedChargeUsd?.[route.selected.workerId] ?? null);
         this.eventBus.setExecutionContext(run.runId, executionContext);
@@ -235,7 +238,7 @@ class HarnessController {
         const adapter = this.workerRegistry.adapter(route.selected.workerId);
         if (!adapter) throw new Error('mesh-branch-adapter-missing');
         const executionContext = createExecutionContext({ run, projectId: this.projectId || 'workspace', sessionId: `${run.runId}:${branchId}`,
-          providerId: route.selected.providerId, authoritySha256: sha256(task.constraints),
+          providerId: route.selected.providerId, taskOwnerId: this.taskStore.ownerBinding?.taskOwnerId ?? null, nativeTaskRevision: task.revision, authoritySha256: sha256(task.constraints),
           effectBudgetSha256: sha256({ maxEffectClass: task.constraints.maxEffectClass }), deadlineMs: task.deadlineMs || 300000 });
         await this._reserveUsage(route.selected, task, run, executionContext, null);
         this.eventBus.setExecutionContext(run.runId, executionContext, { branchId });

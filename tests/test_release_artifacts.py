@@ -77,6 +77,22 @@ def test_product_digest_is_deterministic_and_detects_mutation() -> None:
     assert not verify_frozen_product(root, first)["valid"]
 
 
+def test_python_version_pin_is_hashed_as_product_input() -> None:
+    root = _minimal_tree()
+    pin = root / ".python-version"
+    pin.write_text("3.14.10\n", encoding="utf-8")
+
+    result = classify_tree(root)
+
+    assert result["valid"], result["errors"]
+    record = next(
+        item
+        for item in result["product_records"]
+        if item["path"] == ".python-version"
+    )
+    assert record["sha256"] == hashlib.sha256(pin.read_bytes()).hexdigest()
+
+
 def test_unclassified_root_file_fails_closed() -> None:
     root = _minimal_tree()
     (root / "mystery.bin").write_bytes(b"unknown")

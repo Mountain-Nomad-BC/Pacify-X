@@ -32,6 +32,16 @@
     "context_sha256"
   ],
   "properties": {
+    "native_task_revision": {
+      "type": "integer", "minimum": 1, "maximum": 2147483647
+    },
+    "native_task_id": {
+      "type": "string", "minLength": 1, "maxLength": 512
+    },
+    "task_owner_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
     "schema_version": {
       "const": "px.execution-context/1.0"
     },

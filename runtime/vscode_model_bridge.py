@@ -11,6 +11,7 @@ from .secure_publish import atomic_write_bytes, read_physical_bytes
 
 import argparse
 import json
+import os
 from pathlib import Path
 import sys
 from typing import Iterable, Mapping
@@ -241,6 +242,73 @@ def _gateway(engine_root: Path, project_root: Path) -> ProviderInvocationGateway
     )
 
 
+def _native_execution_owner(project_root: Path, context) -> dict[str, object]:
+    """Observe physical ownership and current native state; no pinned-handle claim."""
+    from .archive_io import reject_path_links
+    from .json_io import load_json_object
+    from datetime import datetime, timezone
+
+    reject_path_links(project_root)
+    root = project_root.resolve(strict=True)
+    before = root.stat()
+    if not root.is_dir() or before.st_ino <= 0 or before.st_dev < 0 or context.task_owner_id is None:
+        raise ValueError("native execution requires a physical task owner")
+    # Python >= 3.14 widens st_dev on Windows to the full 64-bit NTFS identifier.
+    # The JS host and earlier interpreters canonicalize the device as the 32-bit
+    # volume serial (low 32 bits of the same value), so normalize here: the
+    # identity must be comparable across runtimes, never interpreter-specific.
+    device = before.st_dev if os.name != "nt" else (before.st_dev & 0xFFFFFFFF)
+    identity = {"device": str(device), "inode": str(before.st_ino)}
+    physical_root = str(root).lower() if os.name == "nt" else str(root)
+    path = root / ".agentic_engineering_os_px/runtime-core/agent-console/task-state.json"
+    reject_path_links(path)
+    state = load_json_object(path, max_bytes=16 * 1024 * 1024)
+    binding = state.get("projectBinding")
+    if (type(binding) is not dict or set(binding) != {"physicalRoot", "taskOwnerId", "directoryIdentity"}
+            or binding.get("physicalRoot") != physical_root or binding.get("directoryIdentity") != identity
+            or binding.get("taskOwnerId") != context.task_owner_id):
+        raise ValueError("native execution physical task owner differs")
+    runs, tasks = state.get("runs"), state.get("tasks")
+    if (state.get("schemaVersion") != "px.agent-task-store/2.0" or type(runs) is not list
+            or type(tasks) is not list or len(runs) > 10000 or len(tasks) > 10000):
+        raise ValueError("execution task state is unavailable or invalid")
+    matches = [row for row in runs if type(row) is dict and row.get("runId") == context.root_execution_id]
+    if len(matches) != 1:
+        raise ValueError("execution run must have one native owner")
+    run = matches[0]
+    if run.get("taskId") != context.native_task_id:
+        raise ValueError("execution run belongs to another native task")
+    task_matches = [row for row in tasks if type(row) is dict and row.get("taskId") == run.get("taskId")]
+    if len(task_matches) != 1:
+        raise ValueError("execution run task is unavailable or ambiguous")
+    task = task_matches[0]
+    if (any(type(value) is not int or value != context.epoch for value in (state.get("epoch"), run.get("epoch"), task.get("epoch")))
+            or type(run.get("revision")) is not int or run["revision"] != context.revision
+            or run.get("status") != "running" or task.get("status") != "active"
+            or type(task.get("taskId")) is not str or not task["taskId"]
+            or type(task.get("revision")) is not int or task["revision"] != context.native_task_revision
+            or context.cancellation_scope_id != context.root_execution_id):
+        raise ValueError("execution is stale, cancelled, terminal or attributed to another task/run")
+    if datetime.now(timezone.utc) >= datetime.fromisoformat(context.deadline_utc.replace("Z", "+00:00")):
+        raise ValueError("execution context deadline expired")
+    reject_path_links(project_root)
+    reject_path_links(path)
+    after = root.stat()
+    if (before.st_dev, before.st_ino) != (after.st_dev, after.st_ino):
+        raise ValueError("native execution directory changed during observation")
+    return {"task_id": task["taskId"], "task_revision": task["revision"],
+            "active_worker_id": run.get("activeWorkerId"), "project_binding": binding}
+
+
+def _recheck_native_execution(project_root: Path, request: ProviderRequest) -> None:
+    metadata = request.payload["metadata"]
+    if "execution_context" in metadata:
+        from .execution_context import execution_context_from_dict
+        observed = _native_execution_owner(project_root, execution_context_from_dict(metadata["execution_context"]))
+        if observed != metadata.get("native_task_owner"):
+            raise ValueError("native execution owner changed before dispatch")
+
+
 def _request(engine_root: Path, project_root: Path, payload: Mapping[str, object]) -> tuple[ProviderRequest, LlamaCppStreamingHttpAdapter]:
     profile_id = payload.get("profile_id")
     if type(profile_id) is not str:
@@ -258,8 +326,6 @@ def _request(engine_root: Path, project_root: Path, payload: Mapping[str, object
     execution_context = None
     if payload.get("execution_context") is not None:
         from .execution_context import execution_context_from_dict
-        from .json_io import load_json_object
-        from .archive_io import reject_path_links
         from datetime import datetime, timezone
         execution_context = execution_context_from_dict(payload["execution_context"])
         project_id = str(payload.get("project_id") or project_root.name or "workspace")
@@ -267,19 +333,7 @@ def _request(engine_root: Path, project_root: Path, payload: Mapping[str, object
                 or execution_context.project_id != project_id or execution_context.actor_id != ACTOR_ID
                 or execution_context.provider_id != "llama.cpp"):
             raise ValueError("model invocation differs from its exact execution context")
-        state_path = project_root / ".agentic_engineering_os_px/runtime-core/agent-console/task-state.json"
-        reject_path_links(state_path)
-        state = load_json_object(state_path, max_bytes=16 * 1024 * 1024)
-        runs = state.get("runs")
-        if state.get("schemaVersion") != "px.agent-task-store/2.0" or type(runs) is not list or len(runs) > 10000:
-            raise ValueError("execution task state is unavailable or invalid")
-        matches = [row for row in runs if type(row) is dict and row.get("runId") == execution_context.root_execution_id]
-        if (len(matches) != 1 or state.get("epoch") != execution_context.epoch
-                or matches[0].get("epoch") != execution_context.epoch
-                or matches[0].get("revision") != execution_context.revision
-                or matches[0].get("status") != "running"
-                or execution_context.cancellation_scope_id != execution_context.root_execution_id):
-            raise ValueError("execution is stale, cancelled, terminal or attributed to another run")
+        native_owner = _native_execution_owner(project_root, execution_context)
         remaining = (datetime.fromisoformat(execution_context.deadline_utc.replace("Z", "+00:00")) - datetime.now(timezone.utc)).total_seconds()
         if remaining <= 0:
             raise ValueError("execution context deadline expired")
@@ -297,7 +351,7 @@ def _request(engine_root: Path, project_root: Path, payload: Mapping[str, object
         deadline_ms=int(deadline_ms),
         response_schema=payload.get("response_schema") if type(payload.get("response_schema")) is dict else None,
         metadata={"profile_id": profile.profile_id, "profile_sha256": profile.profile_sha256, "lane": profile.lane,
-                  **({"execution_context": execution_context.as_dict()} if execution_context is not None else {})},
+                  **({"execution_context": execution_context.as_dict(), "native_task_owner": native_owner} if execution_context is not None else {})},
     )
     provider_request = ProviderRequest(
         invocation_id=request_id,
@@ -329,7 +383,9 @@ def _request(engine_root: Path, project_root: Path, payload: Mapping[str, object
 
 def count_tokens(engine_root: Path, project_root: Path, payload: Mapping[str, object]) -> dict[str, object]:
     request, adapter = _request(engine_root, project_root, payload)
-    result, receipt = _gateway(engine_root, project_root).count_tokens(request, adapter)
+    gateway = _gateway(engine_root, project_root)
+    _recheck_native_execution(project_root, request)
+    result, receipt = gateway.count_tokens(request, adapter)
     return {"schema_version": "px.vscode-token-count/1.0", "input_tokens": result.input_tokens, "exact": True, "receipt_sha256": receipt["receipt_sha256"]}
 
 
@@ -407,6 +463,7 @@ def stream_chat(engine_root: Path, project_root: Path, payload: Mapping[str, obj
     def emit(event) -> None:
         sys.stdout.write(json.dumps({"type": "event", "event": event.as_dict()}, sort_keys=True, separators=(",", ":")) + "\n")
         sys.stdout.flush()
+    _recheck_native_execution(project_root, request)
     receipt = gateway.stream(request, adapter, emit)
     sys.stdout.write(json.dumps({"type": "receipt", "receipt": receipt}, sort_keys=True, separators=(",", ":")) + "\n")
     sys.stdout.flush()
@@ -419,6 +476,8 @@ def main(argv: Iterable[str] | None = None) -> int:
     parser.add_argument("--project-root", required=True)
     args = parser.parse_args(list(argv) if argv is not None else None)
     engine_root = Path(args.engine_root).resolve(strict=True)
+    from .archive_io import reject_path_links
+    reject_path_links(Path(args.project_root))
     project_root = Path(args.project_root).resolve(strict=True)
     payload = _bounded_json_stdin()
     if args.operation == "prepared-group":

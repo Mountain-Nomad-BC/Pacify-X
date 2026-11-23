@@ -17,7 +17,7 @@ function digest(value) {
   return sha256(`${JSON.stringify(ordered)}\n`);
 }
 
-function createExecutionContext({ run, projectId, sessionId, providerId, authoritySha256, effectBudgetSha256, deadlineMs = 300000, generationSha256 = null }) {
+function createExecutionContext({ run, projectId, sessionId, providerId, authoritySha256, effectBudgetSha256, deadlineMs = 300000, generationSha256 = null, taskOwnerId = null, nativeTaskRevision = null }) {
   if (!Number.isSafeInteger(deadlineMs) || deadlineMs < 1 || deadlineMs > 1800000) throw new Error('execution-deadline-budget-invalid');
   for (const value of [authoritySha256, effectBudgetSha256]) if (!/^[0-9a-f]{64}$/.test(value)) throw new Error('execution-reference-invalid');
   const body = { schema_version: 'px.execution-context/1.0', execution_id: newId('invocation'),
@@ -30,6 +30,14 @@ function createExecutionContext({ run, projectId, sessionId, providerId, authori
     model_execution_group_revision: null, contract_set_revision: null, gremlin_revision: null,
     network_policy_revision: null, workflow_adapter_revision: null, lease_id: null, effect_intent_id: null,
     authority_granted: false };
+  if (taskOwnerId !== null) {
+    if (typeof taskOwnerId !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(taskOwnerId)) throw new Error('execution-task-owner-invalid');
+    body.task_owner_id = taskOwnerId;
+    if (typeof run.taskId !== 'string' || !run.taskId.trim() || run.taskId.length > 512 || /[\x00-\x1f]/.test(run.taskId)) throw new Error('execution-task-identity-invalid');
+    body.native_task_id = run.taskId;
+    if (!Number.isInteger(nativeTaskRevision) || nativeTaskRevision < 1 || nativeTaskRevision > 2147483647) throw new Error('execution-task-revision-invalid');
+    body.native_task_revision = nativeTaskRevision;
+  }
   return Object.freeze({ ...body, context_sha256: digest(body) });
 }
 
@@ -38,9 +46,13 @@ function validateExecutionContextForRun(context, runId) {
       context.schema_version !== 'px.execution-context/1.0' || context.authority_granted !== false) {
     throw new Error('execution-context-contract-invalid');
   }
-  if (Object.keys(context).sort().join('\0') !== [...CONTEXT_FIELDS].sort().join('\0')) {
+  const fields = Object.hasOwn(context, 'task_owner_id') ? [...CONTEXT_FIELDS, 'task_owner_id', 'native_task_id', 'native_task_revision'] : [...CONTEXT_FIELDS];
+  if (Object.keys(context).sort().join('\0') !== fields.sort().join('\0')) {
     throw new Error('execution-context-fields-invalid');
   }
+  if (Object.hasOwn(context, 'task_owner_id') && (typeof context.task_owner_id !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(context.task_owner_id))) throw new Error('execution-task-owner-invalid');
+  if (Object.hasOwn(context, 'task_owner_id') && (typeof context.native_task_id !== 'string' || !context.native_task_id.trim() || context.native_task_id.length > 512 || /[\x00-\x1f]/.test(context.native_task_id))) throw new Error('execution-task-identity-invalid');
+  if (Object.hasOwn(context, 'task_owner_id') && (!Number.isInteger(context.native_task_revision) || context.native_task_revision < 1 || context.native_task_revision > 2147483647)) throw new Error('execution-task-revision-invalid');
   if (typeof runId !== 'string' || !runId ||
       context.root_execution_id !== runId || context.cancellation_scope_id !== runId) {
     throw new Error('execution-context-run-owner-mismatch');

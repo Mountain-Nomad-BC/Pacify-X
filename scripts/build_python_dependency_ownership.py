@@ -170,7 +170,7 @@ def build(root: Path) -> dict[str, object]:
         )
     result = {
         "schema_version": "1.0",
-        "python": {"minimum": "3.11", "maximum_tested": "3.14"},
+        "python": {"minimum": "3.14", "maximum_tested": "3.14"},
         "policy": "Every packaged import is standard-library, local-product, declared-required, optional-gated, test-only, or forbidden.",
         "records": records,
     }

@@ -1,8 +1,97 @@
-from pathlib import Path
+import ast
 import json
+from pathlib import Path
 import pytest
 
-from runtime.mutating_producer_registry import build_registry, default_classification, validate_registry
+from runtime.mutating_producer_registry import (
+    _guard_block_inert,
+    _packaging_projection_verdict,
+    build_registry,
+    default_classification,
+    validate_registry,
+)
+
+
+def test_executed_exception_handler_is_not_an_inert_try_block():
+    node = ast.parse(
+        "try:\n"
+        "    import json\n"
+        "except ImportError:\n"
+        "    raise SystemExit(main())\n"
+    ).body[0]
+    assert _guard_block_inert(node) is False
+
+
+def test_main_guard_else_branch_is_checked_for_import_time_work():
+    node = ast.parse(
+        "if __name__ == '__main__':\n"
+        "    main()\n"
+        "else:\n"
+        "    bootstrap()\n"
+    ).body[0]
+    assert _guard_block_inert(node) is False
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "try:\n    class C:\n        bootstrap()\nexcept ImportError:\n    pass\n",
+        "try:\n    def run(value=bootstrap()):\n        pass\nexcept ImportError:\n    pass\n",
+    ],
+)
+def test_import_time_try_block_rejects_executing_definitions(source):
+    node = ast.parse(source).body[0]
+    assert _guard_block_inert(node) is False
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "try:\n    items[bootstrap()] = 1\nexcept ImportError:\n    pass\n",
+        "try:\n    value: annotation_factory()\nexcept ImportError:\n    pass\n",
+        "try:\n    raise ImportError\nexcept exception_type():\n    pass\n",
+    ],
+)
+def test_import_time_try_block_rejects_unproven_evaluation(source):
+    node = ast.parse(source).body[0]
+    assert _guard_block_inert(node) is False
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "def run(value=bootstrap()):\n    pass\n",
+        "@bootstrap\n\ndef run():\n    pass\n",
+        "class C:\n    bootstrap()\n",
+        "class Base:\n    pass\nclass C(Base):\n    pass\n",
+        "class C:\n    descriptor = external_descriptor\n",
+        "ROOTS = [bootstrap() for _ in ()]\n",
+        "if __name__ == '__main__':\n    main()\nelse:\n    bootstrap()\n",
+    ],
+)
+def test_packaging_projection_rejects_import_time_definition_work(
+    tmp_path, monkeypatch, source
+):
+    import runtime.mutating_producer_registry as registry
+
+    relative = ".px/skills/demo/scripts/tool.py"
+    renderer = tmp_path / "scripts/migration/sync_skill_packaging.py"
+    renderer.parent.mkdir(parents=True)
+    renderer.write_text(
+        'START = "# BEGIN GENERATED OPERATIONAL SKILL DATA FILES"\n'
+        'END = "# END GENERATED OPERATIONAL SKILL DATA FILES"\n'
+        "# .px/skills\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "pyproject.toml").write_text(
+        '[tool.setuptools]\n'
+        '# BEGIN GENERATED OPERATIONAL SKILL DATA FILES\n'
+        f'"{relative}" = [".px/skill-index.json"]\n'
+        '# END GENERATED OPERATIONAL SKILL DATA FILES\n',
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(registry, "_tracked_skill", lambda _root, _skill: True)
+    assert _packaging_projection_verdict(tmp_path, relative, source) is None
 
 
 def test_import_does_not_prove_actual_lease_use(tmp_path):

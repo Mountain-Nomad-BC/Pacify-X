@@ -24,7 +24,7 @@ import hashlib
 import json
 import sys
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any, Callable, Mapping
 
 from .effect_surface import (
     discover_effect_surfaces,
@@ -191,45 +191,45 @@ REVIEWED_CONTROL_CUSTODY = {'runtime/gremlin/audit.py': {'evidence': '__call__ v
 
 # Individually reviewed complete publication paths, not module-import inference.
 REVIEWED_DELEGATED_PUBLICATION = {'scripts/build_contract_ownership_registry.py': {
-    'call_locations': [1011],
+    'call_locations': [1015],
     'owner': 'runtime/guarded_registry_projection.py',
-    'owner_sha256': '7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8',
-    'source_sha256': '1997de2a898cccecd9f34892efaa3a8628688a35dfe45da293300bc4ecb1df03'},
+    'owner_sha256': '5509919561d7f5260f5c3ea3b9656eca4e5d28721ce461abed074e39f724e1ef',
+    'source_sha256': '9afd53d60c51b0db2076fd620f4335051d51c530221f6a77ba92f68e4546ccb1'},
  'scripts/build_agency_agent_graph.py': {
     'call_locations': [39], 'owner': 'runtime/guarded_registry_projection.py',
-    'owner_sha256': '7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8',
+    'owner_sha256': '5509919561d7f5260f5c3ea3b9656eca4e5d28721ce461abed074e39f724e1ef',
     'source_sha256': 'e7343c48d7e35a303d86ad5c64ac32f2870551a4725908aa5a650d9de2657631'},
  'scripts/build_semantic_capability_index.py': {
     'call_locations': [28], 'owner': 'runtime/guarded_registry_projection.py',
-    'owner_sha256': '7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8',
+    'owner_sha256': '5509919561d7f5260f5c3ea3b9656eca4e5d28721ce461abed074e39f724e1ef',
     'source_sha256': '57bc52c70c4ca37f5729086559e76fbc0c6dc63e5c499352de0afbf6d1a0740b'},
  'scripts/build_artifact_reachability.py': {'call_locations': [21],
                                             'owner': 'runtime/guarded_registry_projection.py',
-                                            'owner_sha256': '98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c',
+                                            'owner_sha256': '5509919561d7f5260f5c3ea3b9656eca4e5d28721ce461abed074e39f724e1ef',
                                             'source_sha256': 'a1d905a0d884affa295948508d753ed231fc91a911d97d58da17412005698b76'},
  'scripts/build_effect_surface_ownership.py': {'call_locations': [22],
                                                'owner': 'runtime/guarded_registry_projection.py',
-                                               'owner_sha256': '7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8',
+                                               'owner_sha256': '5509919561d7f5260f5c3ea3b9656eca4e5d28721ce461abed074e39f724e1ef',
                                                'source_sha256': '34582e1cf9d2f66331d4ff1c808a779ae59eb7543f9665a251539c3181c16046'},
  'scripts/build_historical_external_references.py': {'call_locations': [31],
                                                      'owner': 'runtime/guarded_registry_projection.py',
-                                                     'owner_sha256': '98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c',
+                                                     'owner_sha256': '5509919561d7f5260f5c3ea3b9656eca4e5d28721ce461abed074e39f724e1ef',
                                                      'source_sha256': 'fb583ff40ff155c728af7c685a524fd44d17b7a057bdc8a0162457a686930d27'},
  'scripts/build_python_surface_ownership.py': {'call_locations': [34],
                                                'owner': 'runtime/guarded_registry_projection.py',
-                                               'owner_sha256': '98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c',
+                                               'owner_sha256': '5509919561d7f5260f5c3ea3b9656eca4e5d28721ce461abed074e39f724e1ef',
                                                'source_sha256': 'e8203fa077667e01345d396e436d98b10f9c86c0c835963f98c11596b9975bd1'},
  'scripts/build_registry_envelope_inventory.py': {'call_locations': [459],
                                                   'owner': 'runtime/guarded_registry_projection.py',
-                                                  'owner_sha256': '98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c',
+                                                  'owner_sha256': '5509919561d7f5260f5c3ea3b9656eca4e5d28721ce461abed074e39f724e1ef',
                                                   'source_sha256': 'ad54d8bc0b703b1adbd11ba61accda868d584c97dbdc3dd78ee7aab30638ef58'},
  'scripts/build_provider_route_index.py': {'call_locations': [22],
                                          'owner': 'runtime/guarded_registry_projection.py',
-                                         'owner_sha256': '98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c',
+                                         'owner_sha256': '5509919561d7f5260f5c3ea3b9656eca4e5d28721ce461abed074e39f724e1ef',
                                          'source_sha256': '3d227a9b80adc93ce8581bc035a1bccb62acfe7b2feb747ba4cf08f0b14ba818'},
  'scripts/build_test_group_index.py': {'call_locations': [25],
                                        'owner': 'runtime/guarded_registry_projection.py',
-                                       'owner_sha256': '98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c',
+                                       'owner_sha256': '5509919561d7f5260f5c3ea3b9656eca4e5d28721ce461abed074e39f724e1ef',
                                        'source_sha256': '3358a43e48c956f6af7570c153533969353265ed8bfb36abc71d247b2708afc4'}}
 
 PUBLICATION_OWNER = "runtime/guarded_registry_projection.py"
@@ -393,7 +393,9 @@ def _packaging_projection_verdict(root: Path, relative: str, source: str) -> dic
                 return None
             continue
         if isinstance(node, (_ast.FunctionDef, _ast.AsyncFunctionDef, _ast.ClassDef)):
-            continue
+            if _statement_inert(node):
+                continue
+            return None
         if isinstance(node, _ast.Expr) and isinstance(node.value, _ast.Constant):
             continue
         if isinstance(node, _ast.Assign) and node.value is not None and _value_inert(node.value):
@@ -429,52 +431,162 @@ def _guard_block_inert(node: object) -> bool:
             and len(test.comparators) == 1
             and isinstance(test.comparators[0], _ast.Constant)
             and test.comparators[0].value == "__main__"
+            and all(_statement_inert(item) for item in node.orelse)
         )
     if not isinstance(node, _ast.Try):
         return False
     # The handlers' *type* expressions are not executed at import; only their bodies are.
-    body = list(node.body)
-    body.extend(node.orelse)
-    body.extend(node.finalbody)
-    body.extend(node.handlers)
-    return all(_statement_inert(item) for item in body)
+    return (
+        all(_statement_inert(item) for item in node.body)
+        and all(_statement_inert(item) for item in node.orelse)
+        and all(_statement_inert(item) for item in node.finalbody)
+        and all(
+            handler.type is None or _value_inert(handler.type)
+            for handler in node.handlers
+        )
+        and all(
+            _statement_inert(item)
+            for handler in node.handlers
+            for item in handler.body
+        )
+    )
 
 
 def _statement_inert(node: object) -> bool:
     """A statement that performs no work when the module is imported."""
     import ast as _ast
 
-    if isinstance(node, (_ast.FunctionDef, _ast.AsyncFunctionDef, _ast.ClassDef, _ast.Pass)):
+    if isinstance(node, (_ast.FunctionDef, _ast.AsyncFunctionDef)):
+        return _function_definition_inert(node)
+    if isinstance(node, _ast.ClassDef):
+        return _class_definition_inert(node)
+    if isinstance(node, _ast.Pass):
         return True
     if isinstance(node, (_ast.Import, _ast.ImportFrom)):
         return _import_inert(node)
-    if isinstance(node, _ast.ExceptHandler):
-        return all(_statement_inert(item) for item in node.body)
     if isinstance(node, _ast.Expr) and isinstance(node.value, _ast.Constant):
         return True
-    if isinstance(node, _ast.Raise):
-        # `raise SystemExit(main())` inside a `__main__` guard: the guard itself is what keeps
-        # it from running on import, so the call is scoped to the guarded branch. A bare
-        # `raise` at module level is not inert.
-        return _guard_body_scoped(node)
     if isinstance(node, _ast.Assign):
-        return _value_inert(node.value)
+        return (
+            all(_assignment_target_inert(target) for target in node.targets)
+            and _value_inert(node.value)
+        )
     if isinstance(node, _ast.AnnAssign):
-        return node.value is None or _value_inert(node.value)
+        return (
+            _assignment_target_inert(node.target)
+            and _value_inert(node.annotation)
+            and (node.value is None or _value_inert(node.value))
+        )
+    if isinstance(node, _ast.If):
+        return (
+            _value_inert(node.test)
+            and all(_statement_inert(item) for item in node.body)
+            and all(_statement_inert(item) for item in node.orelse)
+        )
+    if isinstance(node, _ast.Try):
+        return _guard_block_inert(node)
     return False
 
 
-def _guard_body_scoped(node: object) -> bool:
-    """`raise SystemExit(main())` / `raise SystemExit(code)` — the standard guarded exit."""
+def _function_definition_inert(node: object) -> bool:
     import ast as _ast
 
-    if not isinstance(node, _ast.Raise) or node.exc is None:
+    if not isinstance(node, (_ast.FunctionDef, _ast.AsyncFunctionDef)):
         return False
-    exc = node.exc
-    if not isinstance(exc, _ast.Call):
-        return isinstance(exc, _ast.Name) and exc.id == "SystemExit"
-    func = exc.func
-    return isinstance(func, _ast.Name) and func.id == "SystemExit"
+    if node.decorator_list or getattr(node, "type_params", ()):
+        return False
+    arguments = node.args
+    expressions = [
+        *arguments.defaults,
+        *(value for value in arguments.kw_defaults if value is not None),
+    ]
+    function_args = [
+        *arguments.posonlyargs,
+        *arguments.args,
+        *arguments.kwonlyargs,
+    ]
+    if arguments.vararg is not None:
+        function_args.append(arguments.vararg)
+    if arguments.kwarg is not None:
+        function_args.append(arguments.kwarg)
+    expressions.extend(
+        argument.annotation
+        for argument in function_args
+        if argument.annotation is not None
+    )
+    if node.returns is not None:
+        expressions.append(node.returns)
+    return all(_value_inert(expression) for expression in expressions)
+
+
+def _class_definition_inert(node: object) -> bool:
+    import ast as _ast
+
+    if not isinstance(node, _ast.ClassDef):
+        return False
+    if (
+        node.decorator_list
+        or node.bases
+        or node.keywords
+        or getattr(node, "type_params", ())
+    ):
+        return False
+    return all(_class_statement_inert(item) for item in node.body)
+
+
+def _class_statement_inert(node: object) -> bool:
+    import ast as _ast
+
+    if isinstance(node, (_ast.FunctionDef, _ast.AsyncFunctionDef)):
+        return _function_definition_inert(node)
+    if isinstance(node, _ast.ClassDef):
+        return _class_definition_inert(node)
+    if isinstance(node, _ast.Pass):
+        return True
+    if isinstance(node, _ast.Expr) and isinstance(node.value, _ast.Constant):
+        return True
+    if isinstance(node, _ast.Assign):
+        return (
+            all(_assignment_target_inert(target) for target in node.targets)
+            and _literal_value_inert(node.value)
+        )
+    if isinstance(node, _ast.AnnAssign):
+        return (
+            _assignment_target_inert(node.target)
+            and _value_inert(node.annotation)
+            and (node.value is None or _literal_value_inert(node.value))
+        )
+    return False
+
+
+def _literal_value_inert(node: object) -> bool:
+    import ast as _ast
+
+    if isinstance(node, _ast.Constant):
+        return True
+    if isinstance(node, (_ast.Tuple, _ast.List, _ast.Set)):
+        return all(_literal_value_inert(item) for item in node.elts)
+    if isinstance(node, _ast.Dict):
+        return all(
+            key is None or _literal_value_inert(key) for key in node.keys
+        ) and all(
+            _literal_value_inert(value) for value in node.values
+        )
+    if isinstance(node, _ast.UnaryOp) and isinstance(
+        node.op, (_ast.UAdd, _ast.USub, _ast.Invert)
+    ):
+        return _literal_value_inert(node.operand)
+    return False
+
+
+def _assignment_target_inert(node: object) -> bool:
+    import ast as _ast
+
+    if isinstance(node, _ast.Name):
+        return True
+    if isinstance(node, (_ast.Tuple, _ast.List)):
+        return all(_assignment_target_inert(item) for item in node.elts)
+    return False
 
 
 def _import_inert(node: object) -> bool:
@@ -589,8 +701,14 @@ def _value_inert(value: object) -> bool:
     """
     import ast as _ast
 
-    if isinstance(value, (_ast.ListComp, _ast.SetComp, _ast.DictComp, _ast.GeneratorExp, _ast.Lambda)):
-        return True
+    if isinstance(value, _ast.Lambda):
+        return all(
+            _value_inert(default)
+            for default in (
+                *value.args.defaults,
+                *(item for item in value.args.kw_defaults if item is not None),
+            )
+        )
     for node in _ast.walk(value):
         if isinstance(node, (_ast.Await, _ast.Yield, _ast.YieldFrom)):
             return False
@@ -641,7 +759,33 @@ def _matches_native_owner(root: Path, relative: str) -> bool:
     return hashlib.sha256(candidate.read_bytes()).digest() == hashlib.sha256(native.read_bytes()).digest()
 
 
-def _registry_owned_verdict(root: Path, relative: str) -> Mapping[str, str] | None:
+def _owner_approval_event_resolver(root: Path) -> Callable[[str], object | None]:
+    events_by_id: dict[str, object] | None = None
+
+    def resolve(event_id: str) -> object | None:
+        nonlocal events_by_id
+        if events_by_id is None:
+            from .operational_gap_ledger import _read_events_unlocked, project_events
+
+            events = _read_events_unlocked(root)
+            project_events(events)
+            resolved: dict[str, object] = {}
+            for event in events:
+                ledger_event_id = event.get("event_id")
+                if isinstance(ledger_event_id, str):
+                    resolved[ledger_event_id] = event
+            events_by_id = resolved
+        return events_by_id.get(event_id)
+
+    return resolve
+
+
+def _registry_owned_verdict(
+    root: Path,
+    relative: str,
+    *,
+    approval_resolver: Callable[[str], object] | None = None,
+) -> Mapping[str, str] | None:
     """Resolve a producer that writes repository state owned by a registered custodian.
 
     This is the only authority that can act on the accepted B7 ownership decisions. It is
@@ -669,6 +813,12 @@ def _registry_owned_verdict(root: Path, relative: str) -> Mapping[str, str] | No
     resources = document.get("resources")
     if not isinstance(resources, list):
         return None
+    resolve_approval_event = (
+        approval_resolver
+        if approval_resolver is not None
+        else _owner_approval_event_resolver(root)
+    )
+
     for item in resources:
         if not isinstance(item, dict) or item.get("registration_state") != "registered":
             continue
@@ -688,7 +838,11 @@ def _registry_owned_verdict(root: Path, relative: str) -> Mapping[str, str] | No
         # authorization, lifecycle, concurrency, recovery or approval event.
         # Proof: deleting every other field still yielded "exempt". Fails closed.
         from .runtime_state_ownership import validate_approved_resource_record
-        if validate_approved_resource_record(record, group_members=group):
+        if validate_approved_resource_record(
+            record,
+            group_members=group,
+            approval_resolver=resolve_approval_event,
+        ):
             continue
         return {"classification": "exempt", "reason": "owned_durable_resource"}
     return None
@@ -700,6 +854,7 @@ def default_classification(
     effects: tuple[str, ...],
     *,
     records: list[dict[str, object]] | None = None,
+    approval_resolver: Callable[[str], object] | None = None,
 ) -> Mapping[str, str] | None:
     """Return current source-backed classification, never an import assertion.
 
@@ -718,7 +873,9 @@ def default_classification(
         return {"classification": "exempt", "reason": "canonical_control_custody_owner"}
     # The approved ownership registry is consulted only after every reviewed local authority
     # has declined, so it can add resolutions but never override an existing classification.
-    owned = _registry_owned_verdict(root, relative)
+    owned = _registry_owned_verdict(
+        root, relative, approval_resolver=approval_resolver
+    )
     if owned is not None:
         return owned
     # Output-root grants: a producer resolves only when every destination it writes is
@@ -794,6 +951,16 @@ def default_classification(
                 "reason": reconciled["reason"],
             }
         return None
+    # An individually reviewed custody row whose pin matches the CURRENT bytes is a
+    # completed per-producer review, not a stale generated label: it supersedes the
+    # batch predicate's unresolved verdict for exactly these bytes (owner decision
+    # gap-event:PX-OPERATIONAL-GAPS-20260816:000000036823). The precedence intercept
+    # below still withholds every producer without such a live reviewed pin, so the
+    # stale-label re-promotion the intercept exists to prevent cannot happen.
+    reviewed = REVIEWED_PRODUCER_CUSTODY.get(relative)
+    if reviewed is not None and path.is_file():
+        if hashlib.sha256(path.read_bytes()).hexdigest() == reviewed["sha256"]:
+            return {"classification": reviewed["classification"], "reason": reviewed["reason"]}
     if relative in DECLARED_OUTPUT_PRECEDENCE and relative not in REVIEWED_DELEGATED_PUBLICATION:
         # This producer was judged by the predicate and did not qualify; the generated
         # table's label must not re-promote it. Report the exact failing condition.
@@ -802,10 +969,6 @@ def default_classification(
         # to the guarded projection is a different contract: it is `leased` because of that
         # reviewed call path, not because of a stale label, so it is not withheld here.
         return None
-    reviewed = REVIEWED_PRODUCER_CUSTODY.get(relative)
-    if reviewed is not None and path.is_file():
-        if hashlib.sha256(path.read_bytes()).hexdigest() == reviewed["sha256"]:
-            return {"classification": reviewed["classification"], "reason": reviewed["reason"]}
     expected = REVIEWED_READ_ONLY_SOURCE_SHA256.get(relative)
     path = root / relative
     if expected is not None and path.is_file():
@@ -852,12 +1015,19 @@ def validate_registry(
         declared = {}
 
     discovered = discover_mutating_producers(root, records=records)
+    approval_resolver = _owner_approval_event_resolver(root)
     for relative, effects in discovered.items():
         entry = declared.get(relative)
         if not isinstance(entry, dict):
             errors.append(f"{relative}: unclassified mutating producer ({', '.join(effects)})")
             continue
-        current = default_classification(root, relative, effects, records=records)
+        current = default_classification(
+            root,
+            relative,
+            effects,
+            records=records,
+            approval_resolver=approval_resolver,
+        )
         if current is None:
             errors.append(f"{relative}: no current source-backed custody classification")
         elif any(entry.get(key) != current[key] for key in ("classification", "reason")):
@@ -914,10 +1084,17 @@ def build_registry(
     """
     root = root.resolve()
     discovered = discover_mutating_producers(root, records=records)
+    approval_resolver = _owner_approval_event_resolver(root)
     producers: dict[str, dict[str, str]] = {}
     unclassified: list[str] = []
     for relative, effects in discovered.items():
-        derived = default_classification(root, relative, effects, records=records)
+        derived = default_classification(
+            root,
+            relative,
+            effects,
+            records=records,
+            approval_resolver=approval_resolver,
+        )
         if derived is None:
             unclassified.append(relative)
             continue

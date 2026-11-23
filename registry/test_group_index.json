@@ -1,6 +1,6 @@
 {
   "dependency_parser": {
-    "python": "3.11.9",
+    "python": "3.14.10",
     "source_sha256": "baaad2c39a9aa914c24b084e45503659bda79228b7a7c53334fdcc83dd8ba929",
     "version": "px.static-local-import-closure/2"
   },
@@ -1438,7 +1438,7 @@
         "runtime/input_files.py",
         "runtime/isolated_sandbox.py",
         "runtime/json_io.py",
-        "runtime/memory_broker.py",
+        "runtime/memory_vault.py",
         "runtime/model_branch_artifacts.py",
         "runtime/model_convergence.py",
         "runtime/model_group_preparation.py",
@@ -1457,7 +1457,7 @@
         "runtime/workflow_worker.py"
       ],
       "index_state": "verified",
-      "sha256": "fb363f7947ec039b738f924bbd665db1a1ced282300e64e7a531f744f5f67045"
+      "sha256": "41afef0aeae36074ab3a177f24e27fc27ebb6bff43b4f2a8d4c3a2dbf21f0482"
     },
     "runtime/airllm_runtime.py": {
       "dependencies": [
@@ -1469,7 +1469,7 @@
         "runtime/resource_lifecycle.py"
       ],
       "index_state": "verified",
-      "sha256": "04e478f982a487c557882aea203005683675915d268edbf7483478a01f4ec387"
+      "sha256": "173f1ed72c5fc1e25b5168a1fa131ac46d97c63278d138a15b4fef4159b32caf"
     },
     "runtime/architecture_invariants.py": {
       "dependencies": [
@@ -1599,10 +1599,11 @@
     "runtime/cancellation_scope.py": {
       "dependencies": [
         "conftest.py",
-        "runtime/__init__.py"
+        "runtime/__init__.py",
+        "runtime/studio_run_control.py"
       ],
       "index_state": "verified",
-      "sha256": "83674bcdb52d0eb4dc632ac2f2aed53bc9380536eab1013dd12e67d7aa17d958"
+      "sha256": "207b904ebc8d9d98cb9fcb3db610cbe71c32a0d9433ffdd50815e24fefbf56ad"
     },
     "runtime/capability_assimilation.py": {
       "dependencies": [
@@ -1645,7 +1646,7 @@
         "runtime/model_capacity.py"
       ],
       "index_state": "verified",
-      "sha256": "662b12de9a39797664842da772562e55cf4f118ccef2c836dabf6f00fc176144"
+      "sha256": "a40dd88abe4c46715eecdcf55f6de8e58dad26600c355738a1c1d5e2612922de"
     },
     "runtime/capability_semantics.py": {
       "dependencies": [
@@ -1661,7 +1662,7 @@
         "runtime/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "84c457b401a79ac1ce4cf6b548dc5387e74166b52789bf21a3cdd4fdefe52690"
+      "sha256": "3bf395c004c5787327b7f1de069ed2104801146b69034571b49f5c40c3ddcba3"
     },
     "runtime/certification_readiness.py": {
       "dependencies": [
@@ -1761,12 +1762,14 @@
         "runtime/execution_placement.py",
         "runtime/exit_codes.py",
         "runtime/external_capability_provider.py",
+        "runtime/file_lock.py",
         "runtime/gate_runner.py",
         "runtime/global_skill_isolation.py",
         "runtime/graph_registry.py",
         "runtime/gremlin/__init__.py",
         "runtime/gremlin/commissioning.py",
         "runtime/gremlin/host_configuration.py",
+        "runtime/gremlin/runtime_identity.py",
         "runtime/hardware_routing.py",
         "runtime/health_model.py",
         "runtime/intake.py",
@@ -1810,7 +1813,6 @@
         "runtime/startup.py",
         "runtime/structural_integrity.py",
         "runtime/studio_authority.py",
-        "runtime/studio_models.py",
         "runtime/test_orchestration_lock.py",
         "runtime/test_profiles.py",
         "runtime/test_runner.py",
@@ -1825,7 +1827,7 @@
         "scripts/cleanup_python_caches.py"
       ],
       "index_state": "verified",
-      "sha256": "4953b7a4524da209bf8b33fee55b5fa012681640443d624c77484a933ccfb3ab"
+      "sha256": "5b139e94e36f2b82f0755381e869d919ad06443e98d8067e7ca84298fb92f1ba"
     },
     "runtime/cognitive_assurance.py": {
       "dependencies": [
@@ -1836,7 +1838,7 @@
         "runtime/numeric_inputs.py"
       ],
       "index_state": "verified",
-      "sha256": "c397fa39843fa087f6528478405113776711af11f23747cd26c7a2e55a48fd58"
+      "sha256": "41db58d379d522359e6daf9ab7c7a6a0927117e6d3a3905d7b427e7c96684fc0"
     },
     "runtime/cognitive_core/__init__.py": {
       "dependencies": [
@@ -2319,10 +2321,11 @@
       "dependencies": [
         "conftest.py",
         "runtime/__init__.py",
+        "runtime/json_io.py",
         "runtime/model_resource_interlock.py"
       ],
       "index_state": "verified",
-      "sha256": "9e815aaf194173d9158c9e1b7b073b48a3ceca3d4fb85dc14c5e439ff5f727b9"
+      "sha256": "e46db46dda4fb0fbd8d6075577b83552517b6f8635a1bac94f9342e2965fec95"
     },
     "runtime/durable_state.py": {
       "dependencies": [
@@ -2353,7 +2356,7 @@
         "runtime/secure_publish.py"
       ],
       "index_state": "verified",
-      "sha256": "b4654b46403a5c8758aa899b171b515584100f42c90443d819e166d778fd2fa8"
+      "sha256": "cffae5d7e86bed9a34f92ec4e175cdad8fbfe0f2be9c145bb4eb25b7da7c4b9c"
     },
     "runtime/effect_surface.py": {
       "dependencies": [
@@ -2493,7 +2496,7 @@
         "runtime/json_io.py"
       ],
       "index_state": "verified",
-      "sha256": "977df7db44776bb0c2858cbf6d98577778fdfc909b3a0703c2fc4c7283893a28"
+      "sha256": "9c88b186c118de0dc8c3b75cd893aff344badfc529df65257abc0610cfb0b747"
     },
     "runtime/execution_contract.py": {
       "dependencies": [
@@ -2513,17 +2516,20 @@
       "dependencies": [
         "conftest.py",
         "runtime/__init__.py",
+        "runtime/archive_io.py",
         "runtime/file_lock.py",
         "runtime/hardware_routing.py",
+        "runtime/json_io.py",
         "runtime/model_attachment.py",
         "runtime/model_group_preparation.py",
         "runtime/remote_model_attachment.py",
         "runtime/remote_provider_placement.py",
+        "runtime/secure_publish.py",
         "runtime/task_execution_plan.py",
         "runtime/work_admission.py"
       ],
       "index_state": "verified",
-      "sha256": "14183d044e8ae476fb7612f76504558879b0af7309842933838ce19b630afbbe"
+      "sha256": "139e673e72702aa3d9bbbfe7e728f3b117c30a07bdba38e05d9116dd1ea70fc2"
     },
     "runtime/exit_codes.py": {
       "dependencies": [
@@ -2801,7 +2807,7 @@
         "runtime/resource_lifecycle.py"
       ],
       "index_state": "verified",
-      "sha256": "67759c8d8a24b17c3917da3fd2451ed43f3c53ff75a489d6ef8a968a90fe5aab"
+      "sha256": "2d1de885b038c890c773b954c0b4c1495d6a73ca8f73bf3d98436c3bf7104a11"
     },
     "runtime/gremlin/deviation.py": {
       "dependencies": [
@@ -2858,7 +2864,7 @@
         "runtime/studio_authority.py"
       ],
       "index_state": "verified",
-      "sha256": "d33285dc66cb0b6c174c7744bcef5d1b7b1ee42a24488663b9dcd14a5d888cfb"
+      "sha256": "c898b6cbd320df56758bf89b913ec62e784f63ae9944b54704f596555d99d821"
     },
     "runtime/gremlin/host_enforcement_backend.py": {
       "dependencies": [
@@ -2914,7 +2920,7 @@
         "runtime/json_io.py"
       ],
       "index_state": "verified",
-      "sha256": "dc7ff798d03ce30bc554055d443680dcfff9c8b8cf209b01ecea1afad4f0420b"
+      "sha256": "502f83932006766c2b4515f16a5577d613c336f70ddc786fa16d2a3c6b134102"
     },
     "runtime/gremlin/receipts.py": {
       "dependencies": [
@@ -2947,7 +2953,7 @@
         "runtime/gremlin/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "1cc1ee659d1d9f330c3d2b0d1a0b8657082a933f8022e4215c95991e0112ddf4"
+      "sha256": "f8d4f2b17c7aa922dfae249073c8d4e8b3bd3b47de0c1c7ff985c619c2f6f3bb"
     },
     "runtime/gremlin/registry.py": {
       "dependencies": [
@@ -3009,7 +3015,7 @@
         "runtime/studio_models.py"
       ],
       "index_state": "verified",
-      "sha256": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8"
+      "sha256": "5509919561d7f5260f5c3ea3b9656eca4e5d28721ce461abed074e39f724e1ef"
     },
     "runtime/hardware_routing.py": {
       "dependencies": [
@@ -3297,6 +3303,7 @@
         "conftest.py",
         "runtime/__init__.py",
         "runtime/airllm_runtime.py",
+        "runtime/archive_io.py",
         "runtime/contracts.py",
         "runtime/docker_model_runtime.py",
         "runtime/file_lock.py",
@@ -3309,7 +3316,7 @@
         "runtime/resource_lifecycle.py"
       ],
       "index_state": "verified",
-      "sha256": "8cb8312335262c5c2be04371e3e86ba10ef581fa80532cf4db46ea2cff115960"
+      "sha256": "5cedaf478b258bd8db6976bcff5629d3d9c17560316e3eef95db66ca29e483a7"
     },
     "runtime/member_execution.py": {
       "dependencies": [
@@ -3394,12 +3401,15 @@
       "dependencies": [
         "conftest.py",
         "runtime/__init__.py",
+        "runtime/archive_io.py",
+        "runtime/bounded_walk.py",
         "runtime/file_lock.py",
+        "runtime/memory_broker.py",
         "runtime/memory_fabric.py",
         "runtime/semantic_memory.py"
       ],
       "index_state": "verified",
-      "sha256": "8d3ed407735aa7fef6e69ddfcf2fb665d0c23e5b4a66fed965718f7b18e3b758"
+      "sha256": "9a3abcf7c0639de71f181a0fd5cea8f6be28cd029f5708c41a1467e1963d7a89"
     },
     "runtime/metacognitive_evolution/__init__.py": {
       "dependencies": [
@@ -3808,7 +3818,7 @@
         "runtime/json_io.py"
       ],
       "index_state": "verified",
-      "sha256": "ac8148465bcede9904367cbdd0aca479548b5ed4f32170950e7111f226068c03"
+      "sha256": "e1838bb17711600d743ec35e118dcfbfed51d4e2105f35c2c6c58fbc7f65a581"
     },
     "runtime/model_profile.py": {
       "dependencies": [
@@ -3912,7 +3922,7 @@
         "runtime/runtime_state_ownership.py"
       ],
       "index_state": "verified",
-      "sha256": "9474ba64807cdb1b5c836bc33f78fbc0e4ec636789d60c59f2c78a9e33162c5d"
+      "sha256": "037fcdcfe5f3f8de682bfafc980cdd7a1d0655f7d7c608c0416f1e1063ce001d"
     },
     "runtime/mutation_queue.py": {
       "dependencies": [
@@ -4014,7 +4024,7 @@
         "runtime/file_lock.py"
       ],
       "index_state": "verified",
-      "sha256": "8a5cf0bbdc96d2bf65055b2a51671b8c02a90d00209483c904e590d36f2f2332"
+      "sha256": "c66e428e82a9628d7caa3c02fd7463475ef353a296268cae13f3fa7a80a50207"
     },
     "runtime/operational_observers.py": {
       "dependencies": [
@@ -4147,7 +4157,7 @@
         "runtime/source_freeze.py"
       ],
       "index_state": "verified",
-      "sha256": "30ad5e5275e11b2a8633065b92bcc304bfde19a1af24a5ef1bf03b8d0afd2bd3"
+      "sha256": "8da4b0834bf76e93cffd8aad0809a0aed955e21c5c30dbdb4962df2269cb5ff6"
     },
     "runtime/planner.py": {
       "dependencies": [
@@ -4451,7 +4461,7 @@
         "runtime/provider_budget.py"
       ],
       "index_state": "verified",
-      "sha256": "ac2789762f19ad5bbdb966b5b3c88efb556aa9f596cd37874c6b3ef13737adf3"
+      "sha256": "e71f8e48bd7f73c5e3aff80f850ef2fc8467d2100b296d23e269394af4ba4fdc"
     },
     "runtime/px_doctor.py": {
       "dependencies": [
@@ -4498,7 +4508,7 @@
         "runtime/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "a1956b4f7e9692c49fd58bfef2a46eab3e4d4015650186825bc2ae1941a20d95"
+      "sha256": "5b9c35adc358da8e1cab1557add675f0e8c7bdf53987e51f7e80d70526112cd1"
     },
     "runtime/reasoning_controls.py": {
       "dependencies": [
@@ -4690,7 +4700,7 @@
         "runtime/release_environment.py"
       ],
       "index_state": "verified",
-      "sha256": "297114dc05b221013717cf09bbf2227072f7f0f7e772c774500c39147ab70bb1"
+      "sha256": "1ac17249d6815a756f89ca8b8c8d33f973742141f24d6b4c4401b4eb93a2bc6e"
     },
     "runtime/release_environment.py": {
       "dependencies": [
@@ -4761,6 +4771,9 @@
         "runtime/gremlin/__init__.py",
         "runtime/gremlin/enrollment.py",
         "runtime/gremlin/host_configuration.py",
+        "runtime/gremlin/host_enforcement_backend.py",
+        "runtime/gremlin/host_process_observer.py",
+        "runtime/gremlin/observers.py",
         "runtime/isolated_sandbox.py",
         "runtime/operational_gap_ledger.py",
         "runtime/process_supervisor.py",
@@ -4769,10 +4782,11 @@
         "runtime/resource_lifecycle.py",
         "runtime/scope_lease.py",
         "runtime/studio_authority.py",
-        "runtime/studio_models.py"
+        "runtime/studio_models.py",
+        "scripts/run_release_stage_owner.py"
       ],
       "index_state": "verified",
-      "sha256": "ee603c7c1245ce2196e96bf6eb3b42bf4c2815e57d2d7b37259e55b0a4e5c493"
+      "sha256": "846db92576b15361fd519aaf9400f3b229c07bd2756b6b95b7fc9651bc22a8da"
     },
     "runtime/release_repository_context.py": {
       "dependencies": [
@@ -4821,7 +4835,7 @@
         "runtime/release_repository_context.py"
       ],
       "index_state": "verified",
-      "sha256": "c481ec51069da35f5eeae20dd523f599282131a8c2e99293a04186c70912421b"
+      "sha256": "e18c85532acc83f7d0260a373d66543822c7f8d2f01cd41ee8bacf55e9037ecb"
     },
     "runtime/remote_member_execution.py": {
       "dependencies": [
@@ -4991,7 +5005,7 @@
         "runtime/query_planner.py"
       ],
       "index_state": "verified",
-      "sha256": "a642366f5db254579d7e5e934adc2d275b49d40b10bdacc0c25a0b0a9d9f4eea"
+      "sha256": "2c72ed0e527740400c2086fe3e4e1e030e4647bba805b1c389ab3df0f5fbdd7b"
     },
     "runtime/retrieval_generation.py": {
       "dependencies": [
@@ -5022,6 +5036,7 @@
       "dependencies": [
         "conftest.py",
         "runtime/__init__.py",
+        "runtime/certification_contract.py",
         "runtime/file_lock.py",
         "runtime/json_io.py",
         "runtime/project_revision_succession.py",
@@ -5029,7 +5044,7 @@
         "runtime/wal_transaction.py"
       ],
       "index_state": "verified",
-      "sha256": "c9ea37bdf4ec6a070e190e675ceb0ffe1fc34c3dfb9beaa3ca0195568142a24d"
+      "sha256": "b0309c4d8e1dfb1421e3e099a4c1447a14997de07658f74f2745b912f84b57d8"
     },
     "runtime/runtime_lifecycle.py": {
       "dependencies": [
@@ -6266,11 +6281,12 @@
         "conftest.py",
         "runtime/__init__.py",
         "runtime/archive_io.py",
+        "runtime/json_io.py",
         "runtime/secure_publish.py",
         "runtime/source_boundary.py"
       ],
       "index_state": "verified",
-      "sha256": "5c70b4dee5c49e7032256ba58ea623b498c8be5195e74e316145f09db15c9b09"
+      "sha256": "d3381768de258a4e63f12d2ce3c5c5def0584fe2875a22f794b72b24a03e6e9e"
     },
     "runtime/startup.py": {
       "dependencies": [
@@ -6559,7 +6575,7 @@
         "runtime/wal_transaction.py"
       ],
       "index_state": "verified",
-      "sha256": "0dda93efa8bfa9670e839aaaf119b30d97490b3ffcc6e6a7fd28548c670a9c8e"
+      "sha256": "c7020596fd9e41bda0ed9930db009cb066509a557698cc09e66411ddec38a26e"
     },
     "runtime/tool_recommendations.py": {
       "dependencies": [
@@ -6587,12 +6603,14 @@
       "dependencies": [
         "conftest.py",
         "runtime/__init__.py",
+        "runtime/archive_io.py",
+        "runtime/confined_output.py",
         "runtime/contracts.py",
         "runtime/hash_utils.py",
         "runtime/json_io.py"
       ],
       "index_state": "verified",
-      "sha256": "58fd56a719a503aadb9c1e40709455b3faaf231e36641158d12d6f72d4d8fc16"
+      "sha256": "4b080482dc9e4d07efd90b796a3086f6d5582f7a73fe132bbb2e33c84c0d5287"
     },
     "runtime/trusted_evidence.py": {
       "dependencies": [
@@ -6679,7 +6697,7 @@
         "runtime/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "bbe2ce1fc9210938066f8c427f7174aaa1b60f09019491b968c1ddc8c6a1312d"
+      "sha256": "53aec639ff18e73788f3b3fa6ad5d3666b76cc1005e56061f451996f4d62c750"
     },
     "runtime/vscode_model_bridge.py": {
       "dependencies": [
@@ -6702,7 +6720,7 @@
         "runtime/secure_publish.py"
       ],
       "index_state": "verified",
-      "sha256": "f224a88155011acb631c0c7d9f15833c9f081046a45b08109b8819341c6352c0"
+      "sha256": "1098117825f8d9371dbed937b387723e7eff0c33d58afc2421c1f965e714f690"
     },
     "runtime/w1_exit_gate.py": {
       "dependencies": [
@@ -6920,7 +6938,7 @@
         "runtime/work_admission.py"
       ],
       "index_state": "verified",
-      "sha256": "e2542da46c4331fdf6668b51d757eb31abeecdf2136212de3fe7872877607552"
+      "sha256": "31dfd06ba4c7ce25025ea4eb622d7698e423fa2377682d1d4b5c25def430c6e9"
     },
     "runtime/world_state.py": {
       "dependencies": [
@@ -7056,12 +7074,15 @@
       "dependencies": [
         "conftest.py",
         "runtime/__init__.py",
+        "runtime/archive_io.py",
+        "runtime/confined_output.py",
         "runtime/hardware_routing.py",
         "runtime/hash_utils.py",
-        "runtime/model_profile.py"
+        "runtime/model_profile.py",
+        "runtime/secure_publish.py"
       ],
       "index_state": "verified",
-      "sha256": "7cf9fe083645e2c42e9ad585e7f3941c4b3cd6a69272102f92873ca278cad62d"
+      "sha256": "44659f0575a7f13ed8ad14fe6783510a3d8986ce7436bce138359c2bb1085a1c"
     },
     "scripts/benchmark_model_routes.py": {
       "dependencies": [
@@ -7185,7 +7206,7 @@
         "runtime/guarded_registry_projection.py"
       ],
       "index_state": "verified",
-      "sha256": "1997de2a898cccecd9f34892efaa3a8628688a35dfe45da293300bc4ecb1df03"
+      "sha256": "9afd53d60c51b0db2076fd620f4335051d51c530221f6a77ba92f68e4546ccb1"
     },
     "scripts/build_current_evidence_index.py": {
       "dependencies": [
@@ -7410,15 +7431,20 @@
       "dependencies": [
         "conftest.py",
         "runtime/__init__.py",
+        "runtime/archive_io.py",
         "runtime/certification_contract.py",
         "runtime/hash_utils.py",
+        "runtime/project_revision_succession.py",
         "runtime/release_identity.py",
+        "runtime/release_repository_context.py",
+        "runtime/release_source_identity.py",
         "runtime/test_profiles.py",
+        "scripts/run_installed_operational_owner.py",
         "scripts/run_release_candidate.py",
         "scripts/run_release_stage_owner.py"
       ],
       "index_state": "verified",
-      "sha256": "f585c1209778bae0eafcc0832a973e690bc63140695c017e89a451c8f662a31d"
+      "sha256": "562f9b3f146a5e144be33ad1abaa6abf89e153ab8de271e6e17daa16fdb39c7a"
     },
     "scripts/build_semantic_capability_index.py": {
       "dependencies": [
@@ -7475,11 +7501,14 @@
       "dependencies": [
         "conftest.py",
         "runtime/__init__.py",
+        "runtime/archive_io.py",
+        "runtime/confined_output.py",
         "runtime/hash_utils.py",
-        "runtime/model_profile.py"
+        "runtime/model_profile.py",
+        "runtime/secure_publish.py"
       ],
       "index_state": "verified",
-      "sha256": "6b9442ea22b25712c803c18f1e03ce31c281786e5fb57a7348dd9021a61f49c7"
+      "sha256": "5ac348ac9cbc8296d566193c35ed45d6400898fd249e2e749646dca1f0147b04"
     },
     "scripts/certify_turbovec_generation.py": {
       "dependencies": [
@@ -7891,7 +7920,7 @@
         "scripts/run_release_stage_owner.py"
       ],
       "index_state": "verified",
-      "sha256": "157dd101ff79040ed68d5f41f6fc436c8691fdcd1c78545f47bc16baf0205ec7"
+      "sha256": "aeb1bf0633264d15fa325c7705a184feb99275a0f6e3490ba20f7a36bd38a03f"
     },
     "scripts/probe_native_job_containment.py": {
       "dependencies": [
@@ -8143,7 +8172,7 @@
         "runtime/resource_lifecycle.py"
       ],
       "index_state": "verified",
-      "sha256": "6e01a93c14ab93458e90d82897762dad21a865bcba04109d9e79eef045bebdea"
+      "sha256": "e179dbe327d1bae11d815699a33a536af1399a2aba186bbf8e943cddf263ad56"
     },
     "scripts/register_card_control_resolution_review.py": {
       "dependencies": [
@@ -8263,10 +8292,13 @@
     },
     "scripts/resolve_operational_gap_ledger_orphan.py": {
       "dependencies": [
-        "conftest.py"
+        "conftest.py",
+        "runtime/__init__.py",
+        "runtime/confined_output.py",
+        "runtime/operational_gap_ledger.py"
       ],
       "index_state": "verified",
-      "sha256": "e74762238a48eb3634764094d3fb1a1162866d6c878800f0ed87325cf7e165fd"
+      "sha256": "11bbd519e8bb11ef1353997a6511a89583390e88760b77bc7bdb273b29d409ef"
     },
     "scripts/rollout/compare_trees.py": {
       "dependencies": [
@@ -8294,31 +8326,42 @@
       "dependencies": [
         "conftest.py",
         "runtime/__init__.py",
+        "runtime/archive_io.py",
         "runtime/hash_utils.py",
-        "runtime/release_campaign.py"
+        "runtime/json_io.py",
+        "runtime/project_revision_succession.py",
+        "runtime/release_campaign.py",
+        "runtime/release_source_identity.py",
+        "runtime/revision_campaign_lifecycle.py",
+        "scripts/run_release_candidate.py",
+        "scripts/run_release_stage_owner.py"
       ],
       "index_state": "verified",
-      "sha256": "cdee1403cfe7e628c2c03f89938d19debc4525f12e02bef80ef64b41d115be96"
+      "sha256": "19fe36cf684c99c04f12348da6d810c6d4acd8a96b988cae3467bcc9611155e8"
     },
     "scripts/run_release_candidate.py": {
       "dependencies": [
         "conftest.py",
         "runtime/__init__.py",
+        "runtime/archive_io.py",
         "runtime/certification_contract.py",
         "runtime/hash_utils.py",
         "runtime/operational_gap_ledger.py",
+        "runtime/project_revision_succession.py",
         "runtime/release_campaign.py",
         "runtime/release_identity.py",
+        "runtime/release_process_custody.py",
         "runtime/release_repository_context.py",
         "runtime/release_source_identity.py",
         "runtime/resource_lifecycle.py",
+        "runtime/studio_authority.py",
         "runtime/test_profiles.py",
         "scripts/pre_candidate_hygiene.py",
         "scripts/reconcile_unverified_operational_controls.py",
         "scripts/run_release_stage_owner.py"
       ],
       "index_state": "verified",
-      "sha256": "71ba12c294f30c9465092177f104caad19cf9f98b9e3d1bffe8aa36fc883ca60"
+      "sha256": "ba3e074801a405f6ad920ec7ae3bdd385adff5106bd3f9abd2bac35b42506f76"
     },
     "scripts/run_release_candidate_dry.py": {
       "dependencies": [
@@ -8343,19 +8386,25 @@
       "dependencies": [
         "conftest.py",
         "runtime/__init__.py",
+        "runtime/archive_io.py",
         "runtime/certification_contract.py",
         "runtime/generated_artifacts.py",
         "runtime/hash_utils.py",
+        "runtime/json_io.py",
+        "runtime/project_revision_succession.py",
         "runtime/release_artifacts.py",
         "runtime/release_campaign.py",
         "runtime/release_identity.py",
+        "runtime/release_process_custody.py",
         "runtime/release_repository_context.py",
         "runtime/release_source_identity.py",
         "runtime/resource_lifecycle.py",
+        "runtime/revision_campaign_lifecycle.py",
+        "runtime/studio_authority.py",
         "runtime/test_profiles.py"
       ],
       "index_state": "verified",
-      "sha256": "91617e29aef2596ceffd7a3f6d2f56d9c266c070ec85229c8a5f2a73730607dd"
+      "sha256": "9d65c6e684e41c81741a8d36a7a88bc8228384a4f67b28140f62285574e527fb"
     },
     "scripts/sanitize_host_bound_cleanup_evidence.py": {
       "dependencies": [
@@ -8791,23 +8840,29 @@
         "runtime/__init__.py",
         "runtime/agent_handoff.py",
         "runtime/agent_runtime.py",
+        "runtime/cancellation_scope.py",
         "runtime/capability_routing.py",
         "runtime/context_generation.py",
         "runtime/execution_placement.py",
         "runtime/hardware_routing.py",
         "runtime/memory_broker.py",
         "runtime/memory_fabric.py",
+        "runtime/memory_vault.py",
         "runtime/model_attachment.py",
         "runtime/model_execution_group.py",
         "runtime/model_group_preparation.py",
         "runtime/semantic_integration_types.py",
         "runtime/skill_navigator.py",
         "runtime/studio_models.py",
+        "runtime/studio_run_control.py",
         "runtime/task_execution_plan.py",
-        "tests/__init__.py"
+        "runtime/trusted_evidence.py",
+        "tests/__init__.py",
+        "tests/test_agent_runtime.py",
+        "tests/test_model_group_preparation.py"
       ],
       "index_state": "verified",
-      "sha256": "89dbb27dccef2a3c7bf636a687b664342c853cd4b2f60f98f362d69e34fb0faf"
+      "sha256": "311d7d2f5ea96f5974a85698b8fa78ba67d62271adad47bd85d832107501700e"
     },
     "tests/test_agent_handoff.py": {
       "dependencies": [
@@ -8866,7 +8921,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "a73e17107d6379ef3bb5558104f61ba1f444df61853df8eccca915d5654c6796"
+      "sha256": "eda53176cec563a021d6c77a6bdf57f5dd5a40c4cbcb7fd66459d25d2f9d02d7"
     },
     "tests/test_anthropic_usage_components.py": {
       "dependencies": [
@@ -9004,7 +9059,7 @@
         "tests/support/fixtures.py"
       ],
       "index_state": "verified",
-      "sha256": "cb63000870d94e0db3fbb5732b15f5707598796415ab4f90a15d4864b4c2886f"
+      "sha256": "0b8ca5ff2a42d54db27206fae9d8ffc594f9e990cad745993823bc3c5ada9527"
     },
     "tests/test_authoritative_json.py": {
       "dependencies": [
@@ -9167,11 +9222,19 @@
     "tests/test_build_release_successor_configs.py": {
       "dependencies": [
         "conftest.py",
+        "runtime/__init__.py",
+        "runtime/certification_contract.py",
+        "runtime/project_revision_succession.py",
+        "runtime/release_source_identity.py",
+        "runtime/test_profiles.py",
         "scripts/build_release_successor_configs.py",
-        "tests/__init__.py"
+        "scripts/run_release_candidate.py",
+        "scripts/run_release_stage_owner.py",
+        "tests/__init__.py",
+        "tests/test_release_stage_owner.py"
       ],
       "index_state": "verified",
-      "sha256": "abe506baae5d1e853e75b17de73d46ea29f15ff293039a1cc9a4d60965bf22db"
+      "sha256": "c78cced00ef944fa88dcb0451a3f15a919dffe60991d85af7a43316421c4cacb"
     },
     "tests/test_build_support_modules.py": {
       "dependencies": [
@@ -9268,7 +9331,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "6f2e17d9ef7637486f7a5f5b1c7b56e73d67f22724d29c240672e8f561ec6020"
+      "sha256": "8402d61fee1fb83923d7993a826ddcda8f6c7a185bbb36cfa6bfff1ec051e61e"
     },
     "tests/test_capability_scheduler_regression.py": {
       "dependencies": [
@@ -9407,7 +9470,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "c93d55bb356129ea4d5989f410a76137dc8a3defefa1e9a84f3309f2e035feee"
+      "sha256": "1f5d10f3bc6c0f0fd42a1bbeb0fe35e1c43268eb2ae4a810464b5c2ecdad3ea1"
     },
     "tests/test_cli_lazy_loading.py": {
       "dependencies": [
@@ -9435,7 +9498,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "8bbc64d205aa08900b492109cd816c53411b6c4ebe845aace26f1c453cd7fab7"
+      "sha256": "7ecb2ff719624bd6dea4a08e4b336dff4a5d172b2dc70f48861df7b8bfd8e56b"
     },
     "tests/test_cognitive_cli_custody.py": {
       "dependencies": [
@@ -9717,7 +9780,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "ac350dbf9b7c7b7ba86c52ffa6cfacec69a92baed83fbec51934dab5751125da"
+      "sha256": "6d503cfacc1d9fdc627ce41c9a2ee66129b16a81e7ef7ca8868f7e4ef4df982b"
     },
     "tests/test_contract_runtime.py": {
       "dependencies": [
@@ -9979,7 +10042,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "c9f3f8f402f89d1cc9e4161bbaa0da37d8de091ae6bad229808bf3b110683970"
+      "sha256": "b7c88cd0e9ed5f80fd495f85979303df5f180f82420edd86a6934b9a6623524e"
     },
     "tests/test_dependency_contracts.py": {
       "dependencies": [
@@ -10030,7 +10093,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "9c8ae4e574e9e1078ce1770b8499d5536ba06dfeac857baa2ffdf070c03b34d1"
+      "sha256": "28c06440feb82808beab89da560bb903de17dae3697284e1902ac874eca8e23c"
     },
     "tests/test_drop_in_bootstrap.py": {
       "dependencies": [
@@ -10331,7 +10394,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "109597a06cd78b780ca63d7dc2be867fd0d9e9310fa43e41cfac41f766520522"
+      "sha256": "4cbe9585f78614c757fd1d21152ad5f7b73d9e8a7d3e02db5e0c500c310a4b85"
     },
     "tests/test_external_audit_disposition.py": {
       "dependencies": [
@@ -10610,7 +10673,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "7e2cb58207e1b3e14e19d97b83e32078036dd7ea74b5a5589ce9e5c0fe1577be"
+      "sha256": "1c470b47c6975c68406eef1da936151f4f78ab597dd492ba90bf845fa177430f"
     },
     "tests/test_gremlin_containment.py": {
       "dependencies": [
@@ -10636,7 +10699,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "c27313d7d792748df8b7a8fe52f324a9c632eca4ed5254c65db03fdf4ba2cc53"
+      "sha256": "d85c7e668960342dd0fb74c9e24d3adb42fb6476851e418756cff30c6497b0e7"
     },
     "tests/test_gremlin_host_configuration.py": {
       "dependencies": [
@@ -10644,10 +10707,11 @@
         "runtime/__init__.py",
         "runtime/gremlin/__init__.py",
         "runtime/gremlin/host_configuration.py",
+        "runtime/gremlin/recovery_verifier_console.py",
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "b372b512e836f31bbe69f09d44ba0ef8e59c7d18377bf2753651c40dcfcc0f2d"
+      "sha256": "1257a689104c39b0d345866bcdd02c9fbf0610c435fbba8b7cdf04d2128479f0"
     },
     "tests/test_gremlin_recovery_authority.py": {
       "dependencies": [
@@ -10831,7 +10895,7 @@
         "tests/test_agent_runtime.py"
       ],
       "index_state": "verified",
-      "sha256": "09c2e187d18c600ab06624358b325e56cd34859b42a0866463081a76f640bb4a"
+      "sha256": "183ea41ec4664de467b1e406075f494e0c851cf29dada3d865a47504dc738d82"
     },
     "tests/test_hybrid_retrieval.py": {
       "dependencies": [
@@ -11143,13 +11207,14 @@
         "conftest.py",
         "runtime/__init__.py",
         "runtime/local_model_runtime.py",
+        "runtime/model_pool.py",
         "runtime/provider_budget.py",
         "runtime/provider_gateway.py",
         "runtime/resource_lifecycle.py",
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "6da9381aeb91ef5c0970368124d87932f385b96f6d8b5b145f390bf064001bb3"
+      "sha256": "ec8912e3d4caf539f9fb76c421f1b6a8388aa6505b06ae81fbf99a66e42fb64c"
     },
     "tests/test_memory_broker.py": {
       "dependencies": [
@@ -11177,6 +11242,19 @@
       ],
       "index_state": "verified",
       "sha256": "5a5a36ea70eb29a88b2c1c2106f031fe3601f53b969809cc6739cddb14a9d895"
+    },
+    "tests/test_memory_current_owner.py": {
+      "dependencies": [
+        "conftest.py",
+        "runtime/__init__.py",
+        "runtime/file_lock.py",
+        "runtime/memory_broker.py",
+        "runtime/memory_vault.py",
+        "tests/__init__.py",
+        "tests/test_memory_vault.py"
+      ],
+      "index_state": "verified",
+      "sha256": "2d406e5bd104329772f8759ffd9287c7a515fff61960c4478a28ef06e1044476"
     },
     "tests/test_memory_fabric.py": {
       "dependencies": [
@@ -11416,23 +11494,26 @@
         "runtime/model_pool.py",
         "runtime/model_profile.py",
         "runtime/model_router_preset.py",
+        "runtime/process_supervisor.py",
         "runtime/resource_lifecycle.py",
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "6a4ddd8e2249af8885ea74c5588c58250df455856fbc8795b402c255418dbb4f"
+      "sha256": "bb765c3f3976d2d5b728b986168962954b78161eeb40e534dbd23bca61e306ce"
     },
     "tests/test_model_profile.py": {
       "dependencies": [
         "conftest.py",
         "runtime/__init__.py",
+        "runtime/confined_output.py",
         "runtime/model_profile.py",
         "runtime/models.py",
+        "scripts/benchmark_local_models.py",
         "scripts/certify_local_model_profiles.py",
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "771c8f37f365e89db59b14a2dbc989dd03319176a8ecce773749f83554cc023a"
+      "sha256": "5ae46e69f3a11af78046812e30c5268a45d2bd2839b3636004e9b3fac4d7317a"
     },
     "tests/test_model_protocol.py": {
       "dependencies": [
@@ -11535,6 +11616,19 @@
       ],
       "index_state": "verified",
       "sha256": "e9995fc32da3fbcb0032b30715db30f0df3be87f6febaae53b8d9bcc1ba0c56d"
+    },
+    "tests/test_native_bridge_owner.py": {
+      "dependencies": [
+        "conftest.py",
+        "runtime/__init__.py",
+        "runtime/execution_context.py",
+        "runtime/process_supervisor.py",
+        "runtime/resource_lifecycle.py",
+        "runtime/vscode_model_bridge.py",
+        "tests/__init__.py"
+      ],
+      "index_state": "verified",
+      "sha256": "d0ee61f4e1286a8e14f0879337d40a7328e6b751f2fb68c39fbc30a7c0ffd821"
     },
     "tests/test_native_job_operating_probe.py": {
       "dependencies": [
@@ -11703,10 +11797,11 @@
         "runtime/dashboard_api.py",
         "runtime/operational_gap_ledger.py",
         "scripts/operational_gap_ledger.py",
-        "tests/__init__.py"
+        "tests/__init__.py",
+        "tests/test_publication_custody_guard.py"
       ],
       "index_state": "verified",
-      "sha256": "47d748cc040988a121c2764f15575112bbdf04104e8bbf44aa70d3e10de241bd"
+      "sha256": "497c822167cafe800beaa512b928599cd175b53583e43ff47987376e9c2c34e6"
     },
     "tests/test_operational_gap_ledger_delta_lifecycle.py": {
       "dependencies": [
@@ -11933,7 +12028,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "c52cf8d0d2876c149bd4ecab1c8257d67ec1f396a2b78374935b78005b9c2884"
+      "sha256": "33ca5639fc8a6f680dd6606cd550f7234f3436ee96573707b8977af7c4d2562c"
     },
     "tests/test_plan_foundation_authority.py": {
       "dependencies": [
@@ -12025,7 +12120,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "cbeb350f6519dc4ad033a3c42322382b8020fba58c071a098837f0382f938fcd"
+      "sha256": "ea2bec2d1eefd25153b3eab8ebd9da39cced9931b9d3a5d9dcb434001b75f0bd"
     },
     "tests/test_pre_candidate_hygiene.py": {
       "dependencies": [
@@ -12036,7 +12131,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "07d70bd06ab0147f598b0be22e59a55ce45b66c0f387be7ae955dd3a69637796"
+      "sha256": "708952eb299386b9e45d0d572fc0ac79987305f295bd6176cc86a394fa415791"
     },
     "tests/test_prepared_group_operation_approval.py": {
       "dependencies": [
@@ -12363,7 +12458,7 @@
         "tests/test_trust_boundaries.py"
       ],
       "index_state": "verified",
-      "sha256": "bd7638548f74fe23b0a167c8f6eadb01eaeaaae5059b7f726a3ca7932e175f51"
+      "sha256": "a902355ff877c6ade57ad333ebb5d2cef22281333e21455d5024dc7564d2952f"
     },
     "tests/test_project_stream_controls.py": {
       "dependencies": [
@@ -12424,7 +12519,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "6eb7116b98325f20c3106fc9ccfe99bf29d4f2c443814cbc3d23b2538a3e2283"
+      "sha256": "ca223cc198bffbb050d0a8905be861f05d1cbdfc8c63024c7c7d0a25916a89ea"
     },
     "tests/test_provider_budget.py": {
       "dependencies": [
@@ -12473,7 +12568,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "ec06df50de58b6e7f0a2be26e77268dcaa666096144dcbcf0c28df45b91c7346"
+      "sha256": "07c40089e4c09cef0c65f49314d2dd6574509a4bf916eab15a9e02499bd7d8a8"
     },
     "tests/test_provider_gateway_streaming.py": {
       "dependencies": [
@@ -12587,6 +12682,17 @@
       "index_state": "verified",
       "sha256": "4a8bef05a21075f7d1260e287ea75bdd64d0e24e5e437387f20964c058182fe5"
     },
+    "tests/test_query_plan_provenance.py": {
+      "dependencies": [
+        "conftest.py",
+        "runtime/__init__.py",
+        "runtime/query_planner.py",
+        "runtime/retrieval.py",
+        "tests/__init__.py"
+      ],
+      "index_state": "verified",
+      "sha256": "8fe0d06b67701404fee29628d25bc5d7a1406b8289386dd5e99d3b312de4f32c"
+    },
     "tests/test_query_plan_regression.py": {
       "dependencies": [
         "conftest.py",
@@ -12596,7 +12702,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "a089ba89688527efbb7cc99daac9cbe0dae23e698cabac94540e455b60e5871b"
+      "sha256": "f5236e46e9dec3d10a9753bfb3c2b932fd4f4f135705c4750306a309df9d569d"
     },
     "tests/test_query_planner.py": {
       "dependencies": [
@@ -12760,11 +12866,14 @@
     "tests/test_regenerate_projections_admission.py": {
       "dependencies": [
         "conftest.py",
+        "runtime/__init__.py",
+        "runtime/operational_gap_ledger.py",
         "scripts/regenerate_projections.py",
-        "tests/__init__.py"
+        "tests/__init__.py",
+        "tests/test_operational_gap_ledger.py"
       ],
       "index_state": "verified",
-      "sha256": "967c8e100d547e4af3042255623c8eeeacd51a9dabc136e27f1b50f530a1923f"
+      "sha256": "ddcc76ad0e848360442ef21239645a5d3364f6048fa5588434f4ddfde3413733"
     },
     "tests/test_registry_envelopes.py": {
       "dependencies": [
@@ -12854,11 +12963,14 @@
     "tests/test_release_candidate_driver.py": {
       "dependencies": [
         "conftest.py",
+        "runtime/__init__.py",
+        "runtime/release_process_custody.py",
         "scripts/run_release_candidate.py",
-        "tests/__init__.py"
+        "tests/__init__.py",
+        "tests/test_publication_custody_guard.py"
       ],
       "index_state": "verified",
-      "sha256": "95b6a242c54ae463c9b54140e020a1e05c040a1a0f3f90a19ae4ef7960f167ee"
+      "sha256": "aa808e9c76ce15723fdfd98d07dfcc64bd884194ccc4b195df3338b677fcd0da"
     },
     "tests/test_release_certification.py": {
       "dependencies": [
@@ -12910,6 +13022,7 @@
       "dependencies": [
         "conftest.py",
         "runtime/__init__.py",
+        "runtime/archive_io.py",
         "runtime/operational_gap_ledger.py",
         "runtime/release_artifacts.py",
         "runtime/release_distribution.py",
@@ -12918,7 +13031,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "cd81b2dd43f997422c744c534773125ec71a7b9e7126054e5cf40b4bfccbf7b3"
+      "sha256": "dfb2538fa50b07f00ac2b4cd1dbcf7772c0bc3873ba19f61c211a7187295eed1"
     },
     "tests/test_release_environment.py": {
       "dependencies": [
@@ -13086,6 +13199,7 @@
         "runtime/release_repository_context.py",
         "runtime/release_source_identity.py",
         "runtime/source_freeze.py",
+        "scripts/build_release_successor_configs.py",
         "scripts/run_release_candidate.py",
         "scripts/run_release_stage_owner.py",
         "tests/__init__.py",
@@ -13095,16 +13209,35 @@
         "tests/test_release_candidate_driver.py"
       ],
       "index_state": "verified",
-      "sha256": "65370568f1e4e795e7ba965d7fd299c27d92d89740d2c1261f64420f2fe4d53f"
+      "sha256": "4fbecb2bd77f1ba13dea29c826e624d61b6cbd36acaf371b6ecde70d19f7e765"
     },
     "tests/test_release_stage_owner.py": {
       "dependencies": [
         "conftest.py",
+        "runtime/__init__.py",
+        "runtime/archive_io.py",
+        "runtime/effect_intent.py",
+        "runtime/gremlin/__init__.py",
+        "runtime/gremlin/composition.py",
+        "runtime/isolated_sandbox.py",
+        "runtime/process_supervisor.py",
+        "runtime/release_campaign.py",
+        "runtime/release_process_custody.py",
+        "runtime/release_source_identity.py",
+        "runtime/resource_lifecycle.py",
+        "runtime/scope_lease.py",
+        "runtime/source_freeze.py",
+        "runtime/studio_authority.py",
+        "scripts/run_installed_operational_owner.py",
+        "scripts/run_release_candidate.py",
         "scripts/run_release_stage_owner.py",
-        "tests/__init__.py"
+        "tests/__init__.py",
+        "tests/release_preflight_testkit.py",
+        "tests/test_gremlin_composition.py",
+        "tests/test_publication_custody_guard.py"
       ],
       "index_state": "verified",
-      "sha256": "a84bc61135940500addd7252dd3d0751fa3a699eaaaf3b0ce35a39bfe2f8dd7f"
+      "sha256": "49d9823405d1c3fbf163b2e0ffd14ddfe004e428e6d68ccef3b5fec16344063d"
     },
     "tests/test_release_state_source_boundary.py": {
       "dependencies": [
@@ -13279,7 +13412,7 @@
         "tests/test_provider_gateway_streaming.py"
       ],
       "index_state": "verified",
-      "sha256": "4da9d6bb4c5322fc7d37512f74f397b06e6411bab8979fbd4986ef97672ab6c9"
+      "sha256": "c3e504987daeae0d12a079e8f647ddbf616ec042a9c49ef3594c45aa2d29e509"
     },
     "tests/test_remote_provider_placement.py": {
       "dependencies": [
@@ -13522,7 +13655,7 @@
         "tests/test_project_revision_succession.py"
       ],
       "index_state": "verified",
-      "sha256": "c78407bf44f9b93e58589f7a103d7d610a1db038524e40b4e55eda2eb2b199ad"
+      "sha256": "285ebd546fc9fafec4a854fb2201f9d5d6a91052a02ca34287e8f416de2fd2ef"
     },
     "tests/test_rollout_inventory.py": {
       "dependencies": [
@@ -13540,11 +13673,14 @@
     "tests/test_run_installed_operational_owner.py": {
       "dependencies": [
         "conftest.py",
+        "runtime/__init__.py",
+        "runtime/project_revision_succession.py",
+        "runtime/release_campaign.py",
         "scripts/run_installed_operational_owner.py",
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "d0b54a8e9d1bbde9efcb59889700558e772d4c366d27926ffac03bc6aed596f3"
+      "sha256": "477e49a0b47db9fca91ceb11f05f2567eceb8d867fb3a5d08cf660e9af87c220"
     },
     "tests/test_runtime_lifecycle.py": {
       "dependencies": [
@@ -13592,7 +13728,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "cd5700eff3c9ebea639d955a1bb414c500a93df4462f14e0a37d9254bea19f94"
+      "sha256": "d2e18fc2f1d3d5506dd7daf43c4ab8d920e92f84b856c1ab71aaf320a88fe74d"
     },
     "tests/test_sandbox_bridge.py": {
       "dependencies": [
@@ -14871,6 +15007,17 @@
       "index_state": "verified",
       "sha256": "77539995d426fa0b5b84a00630ed166b355fae6c9268b2539110e05397b25bc4"
     },
+    "tests/test_source_freeze_rollback.py": {
+      "dependencies": [
+        "conftest.py",
+        "runtime/__init__.py",
+        "runtime/source_freeze.py",
+        "tests/__init__.py",
+        "tests/test_source_freeze.py"
+      ],
+      "index_state": "verified",
+      "sha256": "adacca9bed34a18b4c898b036648a0e8c6f07e4627f269333620e915bbb2d725"
+    },
     "tests/test_source_migration_receipt.py": {
       "dependencies": [
         "conftest.py",
@@ -15082,7 +15229,7 @@
         "tests/test_operational_gap_ledger.py"
       ],
       "index_state": "verified",
-      "sha256": "3cce47b3f9a55b4ada3a406a48ea15e623336f466b12fbf1686f307f32de0afc"
+      "sha256": "986f9780850955ddf746b29c7f693a8903b029415562396e65c7aaa25dd78ed0"
     },
     "tests/test_studio_run_control.py": {
       "dependencies": [
@@ -15224,7 +15371,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "2b3ed37cb52e7f9be3eb5144af8f7093ac4556721cc3b725a552d18a0124e575"
+      "sha256": "def68e7f49908994c68071c3b7abf6ef304ef5381ff55dbccd2950f77b58708d"
     },
     "tests/test_tool_recommendations.py": {
       "dependencies": [
@@ -15264,11 +15411,12 @@
         "conftest.py",
         "runtime/__init__.py",
         "runtime/cli.py",
+        "runtime/hash_utils.py",
         "runtime/transcript_analysis.py",
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "580e858d0f9a304bf3df843ce825e150439fcbca96ac34415d68a513f42cb2dd"
+      "sha256": "9ec864de8555d580cf599dd3b5f2116320b1a740a57feccdf1d0657595c51f16"
     },
     "tests/test_trust_boundaries.py": {
       "dependencies": [
@@ -15345,12 +15493,15 @@
     "tests/test_utility_secure_publication.py": {
       "dependencies": [
         "conftest.py",
+        "runtime/__init__.py",
+        "runtime/operational_gap_ledger.py",
         "scripts/inventory/rehash_inventory_partitions.py",
         "scripts/repair_operational_gap_ledger_delta.py",
+        "scripts/resolve_operational_gap_ledger_orphan.py",
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "1a7b11d829254400c8fc349c778685e7e92a0eda003eed26498b57db15b3770f"
+      "sha256": "7daad12c9037f7bebb9db148ab1f6103555cdf4c1f1ebddc7aac848ff02fd4f3"
     },
     "tests/test_verification_custody.py": {
       "dependencies": [
@@ -15674,11 +15825,13 @@
         "runtime/scope_lease.py",
         "runtime/studio_models.py",
         "runtime/studio_run_control.py",
+        "runtime/workflow_group_config.py",
         "runtime/workflow_worker.py",
-        "tests/__init__.py"
+        "tests/__init__.py",
+        "tests/test_model_group_preparation.py"
       ],
       "index_state": "verified",
-      "sha256": "0258b224c3fdc0b2f274de07bc1e12a0bc56ad15a616f65ae7866dcd3467a06a"
+      "sha256": "04744a9f666e18f5de4d7f82e422d52794169a06249fbd8e60ed7736ce96f1c6"
     },
     "tests/test_workflow_worker_import_custody.py": {
       "dependencies": [
@@ -15725,7 +15878,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "8fa8746dcd4ac9e4f4ee7f2b35fed439dd8928789855bb4dcaef51cbb6552faf"
+      "sha256": "5e4ab94e4ffcf84daff35575f51846b60f2846c41dcb805d1b2035278b7f13a5"
     },
     "tests/test_world_state.py": {
       "dependencies": [
@@ -15867,6 +16020,8 @@
         "runtime/gremlin/events.py",
         "runtime/gremlin/health.py",
         "runtime/gremlin/host_configuration.py",
+        "runtime/gremlin/host_enforcement_backend.py",
+        "runtime/gremlin/host_process_observer.py",
         "runtime/gremlin/identity.py",
         "runtime/gremlin/intervention.py",
         "runtime/gremlin/observers.py",
@@ -15951,6 +16106,7 @@
         "runtime/release_audit.py",
         "runtime/release_campaign.py",
         "runtime/release_identity.py",
+        "runtime/release_process_custody.py",
         "runtime/release_repository_context.py",
         "runtime/release_signing.py",
         "runtime/release_source_identity.py",
@@ -16050,6 +16206,7 @@
         "tests/test_process_memory.py",
         "tests/test_process_supervisor.py",
         "tests/test_provider_budget.py",
+        "tests/test_publication_custody_guard.py",
         "tests/test_px_doctor.py",
         "tests/test_recovery.py",
         "tests/test_recovery_coordinator_retention.py",
@@ -16068,7 +16225,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "process-recovery",
-      "input_sha256": "86c485e184ef4db5990606f46482f45a625362c4d0fb184ece0c0eb6aa6bebd8",
+      "input_sha256": "2f0c5e2d700bf5268e39b7571db1750d0e3e193615a8f071f4f515047a3d0101",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -16158,6 +16315,8 @@
         "runtime/gremlin/events.py",
         "runtime/gremlin/health.py",
         "runtime/gremlin/host_configuration.py",
+        "runtime/gremlin/host_enforcement_backend.py",
+        "runtime/gremlin/host_process_observer.py",
         "runtime/gremlin/identity.py",
         "runtime/gremlin/intervention.py",
         "runtime/gremlin/observers.py",
@@ -16242,6 +16401,7 @@
         "runtime/release_audit.py",
         "runtime/release_campaign.py",
         "runtime/release_identity.py",
+        "runtime/release_process_custody.py",
         "runtime/release_repository_context.py",
         "runtime/release_signing.py",
         "runtime/release_source_identity.py",
@@ -16341,6 +16501,7 @@
         "tests/test_process_memory.py",
         "tests/test_process_supervisor.py",
         "tests/test_provider_budget.py",
+        "tests/test_publication_custody_guard.py",
         "tests/test_px_doctor.py",
         "tests/test_recovery.py",
         "tests/test_recovery_coordinator_retention.py",
@@ -16746,7 +16907,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "exact-installed",
-      "input_sha256": "27a291bed21d96cbeeff6f8096ba9dd2aab34ddb47e3e31753de701450998499",
+      "input_sha256": "9d5f6e207a2e83bcdf5b84f72add743653f7c01d6cd82bd7b6405e2b917fddfd",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -17406,7 +17567,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "release-build",
-      "input_sha256": "a8da680b67d9fc471119876a9ae11d231b1faa8d05e794c4b67fc940134ccbce",
+      "input_sha256": "4576da6076f11c9a428c5598768779fc801cb30f7a82085f2efeecb89ba32fb1",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -17969,7 +18130,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "release-audit",
-      "input_sha256": "cd4ba18c5d677908009f228ca0cb46d04987a024bc6d0233845aa70892208126",
+      "input_sha256": "8315360447204399ecba9513f019ee19dbc392678798c516e6d9b7b54ea0fd7d",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -18477,7 +18638,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "structural-adversarial",
-      "input_sha256": "2a72f1f09cb6f1870dfd80e537558e48dd1bc70b12052b75123dc10f9533dcae",
+      "input_sha256": "82bf343641aab6fd7ee91ee06c6dda615caf6ce5d56df8e3d1bbcb73be6a053a",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -18697,6 +18858,8 @@
         "extension/src/agentHarness/harnessController.js",
         "extension/src/agentHarness/ids.js",
         "extension/src/agentHarness/legacyTaskMigration.js",
+        "extension/src/agentHarness/projectBudgetLedger.js",
+        "extension/src/agentHarness/projectTaskStore.js",
         "extension/src/agentHarness/pxProviderInvoker.js",
         "extension/src/agentHarness/registerAgentConsole.js",
         "extension/src/agentHarness/router.js",
@@ -19536,6 +19699,7 @@
         "templates/generated/domain_tool.py",
         "templates/service_capabilities/supabase/functions/example/index.ts",
         "tests/__init__.py",
+        "tests/fixtures/native_bridge_state.js",
         "tests/fixtures/semantic_code/python_project/broken.py",
         "tests/fixtures/semantic_code/python_project/pkg/__init__.py",
         "tests/fixtures/semantic_code/python_project/pkg/models.py",
@@ -19766,6 +19930,7 @@
         "tests/test_local_model_runtime.py",
         "tests/test_memory_broker.py",
         "tests/test_memory_broker_regression.py",
+        "tests/test_memory_current_owner.py",
         "tests/test_memory_fabric.py",
         "tests/test_memory_input_contracts.py",
         "tests/test_memory_integrity_controls.py",
@@ -19795,6 +19960,7 @@
         "tests/test_model_routing_observability.py",
         "tests/test_mutating_producer_registry.py",
         "tests/test_mutating_producer_registry_hardening.py",
+        "tests/test_native_bridge_owner.py",
         "tests/test_native_job_operating_probe.py",
         "tests/test_native_job_probe_verdict.py",
         "tests/test_native_skills.py",
@@ -19888,6 +20054,7 @@
         "tests/test_py_cert_adapters.py",
         "tests/test_python_surface_boundaries.py",
         "tests/test_quarantine_paths.py",
+        "tests/test_query_plan_provenance.py",
         "tests/test_query_plan_regression.py",
         "tests/test_query_planner.py",
         "tests/test_quickstart_demo.py",
@@ -20082,6 +20249,7 @@
         "tests/test_source_boundary.py",
         "tests/test_source_boundary_conformance.py",
         "tests/test_source_freeze.py",
+        "tests/test_source_freeze_rollback.py",
         "tests/test_source_migration_receipt.py",
         "tests/test_source_reconciliation.py",
         "tests/test_source_requirement_coverage.py",
@@ -20377,6 +20545,8 @@
         "extension/src/agentHarness/harnessController.js",
         "extension/src/agentHarness/ids.js",
         "extension/src/agentHarness/legacyTaskMigration.js",
+        "extension/src/agentHarness/projectBudgetLedger.js",
+        "extension/src/agentHarness/projectTaskStore.js",
         "extension/src/agentHarness/pxProviderInvoker.js",
         "extension/src/agentHarness/registerAgentConsole.js",
         "extension/src/agentHarness/router.js",
@@ -21206,6 +21376,7 @@
         "templates/generated/domain_tool.py",
         "templates/service_capabilities/supabase/functions/example/index.ts",
         "tests/__init__.py",
+        "tests/fixtures/native_bridge_state.js",
         "tests/fixtures/semantic_code/python_project/broken.py",
         "tests/fixtures/semantic_code/python_project/pkg/__init__.py",
         "tests/fixtures/semantic_code/python_project/pkg/models.py",
@@ -21436,6 +21607,7 @@
         "tests/test_local_model_runtime.py",
         "tests/test_memory_broker.py",
         "tests/test_memory_broker_regression.py",
+        "tests/test_memory_current_owner.py",
         "tests/test_memory_fabric.py",
         "tests/test_memory_input_contracts.py",
         "tests/test_memory_integrity_controls.py",
@@ -21465,6 +21637,7 @@
         "tests/test_model_routing_observability.py",
         "tests/test_mutating_producer_registry.py",
         "tests/test_mutating_producer_registry_hardening.py",
+        "tests/test_native_bridge_owner.py",
         "tests/test_native_job_operating_probe.py",
         "tests/test_native_job_probe_verdict.py",
         "tests/test_native_skills.py",
@@ -21558,6 +21731,7 @@
         "tests/test_py_cert_adapters.py",
         "tests/test_python_surface_boundaries.py",
         "tests/test_quarantine_paths.py",
+        "tests/test_query_plan_provenance.py",
         "tests/test_query_plan_regression.py",
         "tests/test_query_planner.py",
         "tests/test_quickstart_demo.py",
@@ -21752,6 +21926,7 @@
         "tests/test_source_boundary.py",
         "tests/test_source_boundary_conformance.py",
         "tests/test_source_freeze.py",
+        "tests/test_source_freeze_rollback.py",
         "tests/test_source_migration_receipt.py",
         "tests/test_source_reconciliation.py",
         "tests/test_source_requirement_coverage.py",
@@ -22114,7 +22289,7 @@
       "disk_consumption_limit_bytes": 51539607552,
       "disk_work_units": 6,
       "group": "derived-integrity",
-      "input_sha256": "6d09f3732a910aa94ff3dc5fec005d43c1b3d0c4d59c14e491a7874f467c20d0",
+      "input_sha256": "60eb4aabc55c73287d82b9fef2bb1aae295221041e96c7527dea7d703353d13f",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -22547,6 +22722,8 @@
         "runtime/gremlin/events.py",
         "runtime/gremlin/health.py",
         "runtime/gremlin/host_configuration.py",
+        "runtime/gremlin/host_enforcement_backend.py",
+        "runtime/gremlin/host_process_observer.py",
         "runtime/gremlin/identity.py",
         "runtime/gremlin/intervention.py",
         "runtime/gremlin/observers.py",
@@ -22682,6 +22859,7 @@
         "runtime/release_evidence.py",
         "runtime/release_identity.py",
         "runtime/release_preflight.py",
+        "runtime/release_process_custody.py",
         "runtime/release_repository_context.py",
         "runtime/release_signing.py",
         "runtime/release_skip_policy.py",
@@ -22801,6 +22979,7 @@
         "scripts/reconcile_nested_skill_source_hashes.py",
         "scripts/reconcile_studio_operation_projections.py",
         "scripts/reconcile_unverified_operational_controls.py",
+        "scripts/run_installed_operational_owner.py",
         "scripts/run_release_candidate.py",
         "scripts/run_release_stage_owner.py",
         "scripts/validate_certification_pipeline.py",
@@ -22808,6 +22987,7 @@
         "tests/__init__.py",
         "tests/foundry_publication_fixture.py",
         "tests/pytest_guards.py",
+        "tests/release_preflight_testkit.py",
         "tests/repository_copy.py",
         "tests/studio_approval_testkit.py",
         "tests/support/__init__.py",
@@ -22959,12 +23139,16 @@
         "tests/test_foundry_publication_custody.py",
         "tests/test_foundry_studio_bridge.py",
         "tests/test_generated_artifacts.py",
+        "tests/test_gremlin_composition.py",
         "tests/test_memory_vault.py",
+        "tests/test_model_group_preparation.py",
         "tests/test_operational_event_bus.py",
         "tests/test_operational_gap_ledger.py",
         "tests/test_provider_gateway_streaming.py",
+        "tests/test_publication_custody_guard.py",
         "tests/test_release_certification.py",
         "tests/test_release_identity_controls.py",
+        "tests/test_release_stage_owner.py",
         "tests/test_sanitation_assurance.py",
         "tests/test_state_invariants.py",
         "tests/test_studio_operation_mirror_custody.py"
@@ -22973,7 +23157,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "core-a-f",
-      "input_sha256": "12a9769bde5bd904750feea4d00151220bd59988e7d77b67d441bca6313eedda",
+      "input_sha256": "0482453f382f749ac42b01dfc26cc02975be38f8829c60cc4b0a88f0992d352b",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -23111,6 +23295,8 @@
         "runtime/gremlin/events.py",
         "runtime/gremlin/health.py",
         "runtime/gremlin/host_configuration.py",
+        "runtime/gremlin/host_enforcement_backend.py",
+        "runtime/gremlin/host_process_observer.py",
         "runtime/gremlin/identity.py",
         "runtime/gremlin/intervention.py",
         "runtime/gremlin/observers.py",
@@ -23246,6 +23432,7 @@
         "runtime/release_evidence.py",
         "runtime/release_identity.py",
         "runtime/release_preflight.py",
+        "runtime/release_process_custody.py",
         "runtime/release_repository_context.py",
         "runtime/release_signing.py",
         "runtime/release_skip_policy.py",
@@ -23365,6 +23552,7 @@
         "scripts/reconcile_nested_skill_source_hashes.py",
         "scripts/reconcile_studio_operation_projections.py",
         "scripts/reconcile_unverified_operational_controls.py",
+        "scripts/run_installed_operational_owner.py",
         "scripts/run_release_candidate.py",
         "scripts/run_release_stage_owner.py",
         "scripts/validate_certification_pipeline.py",
@@ -23372,6 +23560,7 @@
         "tests/__init__.py",
         "tests/foundry_publication_fixture.py",
         "tests/pytest_guards.py",
+        "tests/release_preflight_testkit.py",
         "tests/repository_copy.py",
         "tests/studio_approval_testkit.py",
         "tests/support/__init__.py",
@@ -23523,12 +23712,16 @@
         "tests/test_foundry_publication_custody.py",
         "tests/test_foundry_studio_bridge.py",
         "tests/test_generated_artifacts.py",
+        "tests/test_gremlin_composition.py",
         "tests/test_memory_vault.py",
+        "tests/test_model_group_preparation.py",
         "tests/test_operational_event_bus.py",
         "tests/test_operational_gap_ledger.py",
         "tests/test_provider_gateway_streaming.py",
+        "tests/test_publication_custody_guard.py",
         "tests/test_release_certification.py",
         "tests/test_release_identity_controls.py",
+        "tests/test_release_stage_owner.py",
         "tests/test_sanitation_assurance.py",
         "tests/test_state_invariants.py",
         "tests/test_studio_operation_mirror_custody.py"
@@ -23815,6 +24008,7 @@
         "runtime/gremlin/policy.py",
         "runtime/gremlin/receipts.py",
         "runtime/gremlin/recovery_authority.py",
+        "runtime/gremlin/recovery_verifier_console.py",
         "runtime/gremlin/registry.py",
         "runtime/gremlin/runtime_identity.py",
         "runtime/gremlin/supervisor.py",
@@ -24043,6 +24237,7 @@
         "runtime/workspace_manager.py",
         "runtime/world_state.py",
         "scripts/audit_sanitization.py",
+        "scripts/benchmark_local_models.py",
         "scripts/benchmark_model_routes.py",
         "scripts/build_completion_status.py",
         "scripts/build_contract_ownership_registry.py",
@@ -24131,6 +24326,7 @@
         "tests/test_local_model_runtime.py",
         "tests/test_memory_broker.py",
         "tests/test_memory_broker_regression.py",
+        "tests/test_memory_current_owner.py",
         "tests/test_memory_fabric.py",
         "tests/test_memory_input_contracts.py",
         "tests/test_memory_integrity_controls.py",
@@ -24162,6 +24358,7 @@
         "tests/test_mutating_producer_registry_hardening.py",
         "tests/test_operational_gap_ledger.py",
         "tests/test_provider_gateway_streaming.py",
+        "tests/test_publication_custody_guard.py",
         "tests/test_remote_attachment_identity.py",
         "tests/test_remote_group_attachment.py",
         "tests/test_remote_group_effect_owner.py",
@@ -24177,7 +24374,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "core-g-m",
-      "input_sha256": "dafc09d85d8af824c32471630241cca7607e841e98d382af7018de6bdac7a84d",
+      "input_sha256": "1b34fc891ed29bdd03802e42f2cb0ef3bd85fb1e20a60b503a645b69663e9e00",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -24307,6 +24504,7 @@
         "runtime/gremlin/policy.py",
         "runtime/gremlin/receipts.py",
         "runtime/gremlin/recovery_authority.py",
+        "runtime/gremlin/recovery_verifier_console.py",
         "runtime/gremlin/registry.py",
         "runtime/gremlin/runtime_identity.py",
         "runtime/gremlin/supervisor.py",
@@ -24535,6 +24733,7 @@
         "runtime/workspace_manager.py",
         "runtime/world_state.py",
         "scripts/audit_sanitization.py",
+        "scripts/benchmark_local_models.py",
         "scripts/benchmark_model_routes.py",
         "scripts/build_completion_status.py",
         "scripts/build_contract_ownership_registry.py",
@@ -24623,6 +24822,7 @@
         "tests/test_local_model_runtime.py",
         "tests/test_memory_broker.py",
         "tests/test_memory_broker_regression.py",
+        "tests/test_memory_current_owner.py",
         "tests/test_memory_fabric.py",
         "tests/test_memory_input_contracts.py",
         "tests/test_memory_integrity_controls.py",
@@ -24654,6 +24854,7 @@
         "tests/test_mutating_producer_registry_hardening.py",
         "tests/test_operational_gap_ledger.py",
         "tests/test_provider_gateway_streaming.py",
+        "tests/test_publication_custody_guard.py",
         "tests/test_remote_attachment_identity.py",
         "tests/test_remote_group_attachment.py",
         "tests/test_remote_group_effect_owner.py",
@@ -24665,7 +24866,7 @@
         "tests/test_trust_boundaries.py",
         "tests/workflow_group_owner_fixture.py"
       ],
-      "member_count": 85,
+      "member_count": 86,
       "members": [
         "tests/test_gemini_protocol.py",
         "tests/test_generated_dependency_graph.py",
@@ -24723,6 +24924,7 @@
         "tests/test_local_model_runtime.py",
         "tests/test_memory_broker.py",
         "tests/test_memory_broker_regression.py",
+        "tests/test_memory_current_owner.py",
         "tests/test_memory_fabric.py",
         "tests/test_memory_input_contracts.py",
         "tests/test_memory_integrity_controls.py",
@@ -25038,6 +25240,7 @@
         "runtime/release_evidence.py",
         "runtime/release_identity.py",
         "runtime/release_preflight.py",
+        "runtime/release_process_custody.py",
         "runtime/release_repository_context.py",
         "runtime/release_signing.py",
         "runtime/release_skip_policy.py",
@@ -25224,6 +25427,7 @@
         "scripts/build_reclamation_learning_promotion.py",
         "scripts/build_registry_envelope_inventory.py",
         "scripts/build_release_artifacts.py",
+        "scripts/build_release_successor_configs.py",
         "scripts/build_specialty_map.py",
         "scripts/clean_source_export.py",
         "scripts/cleanup_python_caches.py",
@@ -25270,8 +25474,10 @@
         "tests/test_agent_governed_integration.py",
         "tests/test_agent_runtime.py",
         "tests/test_data_subject_records.py",
+        "tests/test_gremlin_composition.py",
         "tests/test_memory_vault.py",
         "tests/test_model_group_preparation.py",
+        "tests/test_native_bridge_owner.py",
         "tests/test_native_job_operating_probe.py",
         "tests/test_native_job_probe_verdict.py",
         "tests/test_native_skills.py",
@@ -25349,6 +25555,7 @@
         "tests/test_py_cert_adapters.py",
         "tests/test_python_surface_boundaries.py",
         "tests/test_quarantine_paths.py",
+        "tests/test_query_plan_provenance.py",
         "tests/test_query_plan_regression.py",
         "tests/test_query_planner.py",
         "tests/test_quickstart_demo.py",
@@ -25529,6 +25736,7 @@
         "tests/test_source_boundary.py",
         "tests/test_source_boundary_conformance.py",
         "tests/test_source_freeze.py",
+        "tests/test_source_freeze_rollback.py",
         "tests/test_source_migration_receipt.py",
         "tests/test_source_reconciliation.py",
         "tests/test_source_requirement_coverage.py",
@@ -25559,7 +25767,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "core-n-s",
-      "input_sha256": "72066df119fe3ccc8cee508d7f917e4b86933acc05f0ba1ee4073d07110f46af",
+      "input_sha256": "37a00ad3810f8abe44c9dd3676840e3d5ba0e7414c79915ea6f3d85afec09464",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -25840,6 +26048,7 @@
         "runtime/release_evidence.py",
         "runtime/release_identity.py",
         "runtime/release_preflight.py",
+        "runtime/release_process_custody.py",
         "runtime/release_repository_context.py",
         "runtime/release_signing.py",
         "runtime/release_skip_policy.py",
@@ -26026,6 +26235,7 @@
         "scripts/build_reclamation_learning_promotion.py",
         "scripts/build_registry_envelope_inventory.py",
         "scripts/build_release_artifacts.py",
+        "scripts/build_release_successor_configs.py",
         "scripts/build_specialty_map.py",
         "scripts/clean_source_export.py",
         "scripts/cleanup_python_caches.py",
@@ -26072,8 +26282,10 @@
         "tests/test_agent_governed_integration.py",
         "tests/test_agent_runtime.py",
         "tests/test_data_subject_records.py",
+        "tests/test_gremlin_composition.py",
         "tests/test_memory_vault.py",
         "tests/test_model_group_preparation.py",
+        "tests/test_native_bridge_owner.py",
         "tests/test_native_job_operating_probe.py",
         "tests/test_native_job_probe_verdict.py",
         "tests/test_native_skills.py",
@@ -26151,6 +26363,7 @@
         "tests/test_py_cert_adapters.py",
         "tests/test_python_surface_boundaries.py",
         "tests/test_quarantine_paths.py",
+        "tests/test_query_plan_provenance.py",
         "tests/test_query_plan_regression.py",
         "tests/test_query_planner.py",
         "tests/test_quickstart_demo.py",
@@ -26331,6 +26544,7 @@
         "tests/test_source_boundary.py",
         "tests/test_source_boundary_conformance.py",
         "tests/test_source_freeze.py",
+        "tests/test_source_freeze_rollback.py",
         "tests/test_source_migration_receipt.py",
         "tests/test_source_reconciliation.py",
         "tests/test_source_requirement_coverage.py",
@@ -26357,8 +26571,9 @@
         "tests/test_workflow_studio.py",
         "tests/workflow_group_owner_fixture.py"
       ],
-      "member_count": 277,
+      "member_count": 280,
       "members": [
+        "tests/test_native_bridge_owner.py",
         "tests/test_native_job_operating_probe.py",
         "tests/test_native_job_probe_verdict.py",
         "tests/test_native_skills.py",
@@ -26436,6 +26651,7 @@
         "tests/test_py_cert_adapters.py",
         "tests/test_python_surface_boundaries.py",
         "tests/test_quarantine_paths.py",
+        "tests/test_query_plan_provenance.py",
         "tests/test_query_plan_regression.py",
         "tests/test_query_planner.py",
         "tests/test_quickstart_demo.py",
@@ -26615,6 +26831,7 @@
         "tests/test_source_boundary.py",
         "tests/test_source_boundary_conformance.py",
         "tests/test_source_freeze.py",
+        "tests/test_source_freeze_rollback.py",
         "tests/test_source_migration_receipt.py",
         "tests/test_source_reconciliation.py",
         "tests/test_source_requirement_coverage.py",
@@ -27006,6 +27223,7 @@
         "scripts/reconcile_declared_tool_hashes.py",
         "scripts/reconcile_nested_skill_source_hashes.py",
         "scripts/repair_operational_gap_ledger_delta.py",
+        "scripts/resolve_operational_gap_ledger_orphan.py",
         "tests/__init__.py",
         "tests/pytest_guards.py",
         "tests/studio_approval_testkit.py",
@@ -27060,7 +27278,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "core-t-z",
-      "input_sha256": "e7ca0402826726120c97123a59383fb419a697a743abee5b187e6caafdcdfdcd",
+      "input_sha256": "74161a6971da459bed154933e6a02c6f62cd4d170d2afc2e1fbc75a63be60599",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -27425,6 +27643,7 @@
         "scripts/reconcile_declared_tool_hashes.py",
         "scripts/reconcile_nested_skill_source_hashes.py",
         "scripts/repair_operational_gap_ledger_delta.py",
+        "scripts/resolve_operational_gap_ledger_orphan.py",
         "tests/__init__.py",
         "tests/pytest_guards.py",
         "tests/studio_approval_testkit.py",
@@ -27524,10 +27743,10 @@
       "timeout_seconds": 1600.0
     }
   ],
-  "index_sha256": "e648f860815bda3a53ac7ca446dbb535e7c43a452886ea9be69c1fad5dae248e",
+  "index_sha256": "222a274013ef0e8c98f2f4f4d779494c031549d25144ea36841beccf21080e1f",
   "schema_version": "px.test-group-index/1.2",
-  "test_file_count": 598,
+  "test_file_count": 602,
   "topology_sha256": "b7acfcbeb33b312d298f48d3f42a92160dc57eea6c2180b06e0cbbdaa76fdd0a",
-  "tracked_python_file_count": 1430,
-  "verified_file_count": 1430
+  "tracked_python_file_count": 1434,
+  "verified_file_count": 1434
 }

@@ -59,7 +59,7 @@ def test_schema_resolves_from_current_framework_layout(profile_config,tmp_path,m
     if installed:
         package=tmp_path/'site-packages/runtime';package.mkdir(parents=True)
         monkeypatch.setattr(paths,'__file__',str(package/'paths.py'))
-        data=tmp_path/'data';assets=data/'share/engineering-bootstrap';(assets/'bootstrap').mkdir(parents=True)
+        data=tmp_path/'data';assets=data/'share/agentic-engineering-os-px';(assets/'bootstrap').mkdir(parents=True)
         (assets/'bootstrap/startup.toml').write_text('# fixture asset marker')
         schema=Path('contracts/operations/remote-provider-profile.schema.json')
         (assets/schema).parent.mkdir(parents=True);(assets/schema).write_bytes(schema.read_bytes())
@@ -75,7 +75,7 @@ def test_protocol_mapping_resource_is_declared_for_actual_installed_package():
         assert service_protocol(adapter,provider)['provider_id']==provider
     with pytest.raises(PermissionError):service_protocol('openai-responses','custom')
     config=tomllib.loads(Path('pyproject.toml').read_text(encoding='utf-8'))
-    assert 'remote_service_protocols.json' in config['tool']['setuptools']['package-data']['engineering_bootstrap']
+    assert 'remote_service_protocols.json' in config['tool']['setuptools']['package-data']['agentic_engineering_os_px']
 
 
 def test_remote_profile_contract_has_source_authentic_owner_and_real_consumers():

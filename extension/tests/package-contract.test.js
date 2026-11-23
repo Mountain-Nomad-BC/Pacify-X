@@ -105,6 +105,21 @@ test('control center contribution and implementation agree on a demand-activated
   assert.match(extension, /registerWebviewViewProvider\('pacifyX\.controlCenter', sidebar/);
 });
 
+test('NSAI activity companion keeps the Control Center and is wired to the governed @px chat participant', () => {
+  const views = pkg.contributes.views.pacifyX;
+  const extension = fs.readFileSync(path.join(root, 'src', 'extension.js'), 'utf8');
+  assert.ok(views.some(item => item.id === 'pacifyX.controlCenter'), 'Control Center remains contributed');
+  assert.ok(views.some(item => item.id === 'pacifyX.nsaiActivity'), 'NSAI Activity is a companion view');
+  assert.ok(pkg.activationEvents.includes('onView:pacifyX.nsaiActivity'));
+  assert.ok(pkg.contributes.chatParticipants[0].commands.some(item => item.name === 'nsai'));
+  assert.match(extension, /runNsaiContext\(\{[\s\S]*modelFabricClient[\s\S]*workspaceSummaryRefs/);
+  assert.match(extension, /registerWebviewViewProvider\('pacifyX\.nsaiActivity'/);
+  assert.match(extension, /registerCommand\('pacifyX\.focusNsaiActivity'/);
+  for (const file of ['nsaiActivityCss.js', 'nsaiActivityClient.js']) {
+    assert.equal(fs.existsSync(path.join(root, 'src', file)), true, file);
+  }
+});
+
 test('all referenced local media assets exist', () => {
   for (const file of ['dashboard.css', 'px-activity.svg', 'px-shield-32.png', 'px-shield-128.png', 'px-shield-256.png', 'px-shield-mark-tight.png']) assert.equal(fs.existsSync(path.join(root, 'media', file)), true, file);
   assert.equal(fs.existsSync(path.join(root, 'media', 'dashboard', '90-controller.js')), true, 'dashboard/90-controller.js');

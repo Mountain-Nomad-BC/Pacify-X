@@ -15,10 +15,9 @@ PACIFY-X is the project and framework. `engineering-bootstrap` is its Python pac
 **Release status:** See [GitHub Releases](https://github.com/Mountain-Nomad-BC/Pacify-X/releases)
 for signed artifacts and their verification evidence.
 
-**Current line:** **v0.9.1** (see [`docs/release-process.md`](docs/release-process.md) for the
-canonical release contract and exact artifact verification steps).
+**Current release:**    v0.9.2
 
-**Requires:** Python 3.11–3.14, Git, OpenSSH Client (`ssh-keygen`), and an AI coding assistant.
+**Requires:** Python 3.14, Git, OpenSSH Client (`ssh-keygen`), and an AI coding assistant.
 Local model lanes additionally require a CUDA-capable GPU, CMake + an MSVC toolset + the
 **Windows SDK**, and the CUDA toolkit (see the install prompt below).
 

@@ -10,6 +10,7 @@ Authorization is unchanged: an approved owner still holds no standing write priv
 from __future__ import annotations
 
 import copy
+from collections.abc import Sequence
 
 from runtime.runtime_state_ownership import (
     validate_approved_resource_record,
@@ -192,7 +193,7 @@ def test_enforcement_applies_through_the_record_validator() -> None:
 # "exempt". These tests pin the closed behaviour.
 
 
-def _registry_document(record: dict, members: list[str]) -> dict:
+def _registry_document(record: dict, members: Sequence[str]) -> dict:
     return {
         "state": "approved_custodian_registrations",
         "resources": [{
@@ -216,10 +217,17 @@ def test_classifier_rejects_a_registered_entry_that_fails_the_contract(tmp_path)
     assert _registry_owned_verdict(tmp_path, members[0]) is None
 
 
-def test_classifier_accepts_a_registered_entry_that_satisfies_the_contract(tmp_path) -> None:
+def test_classifier_accepts_a_registered_entry_with_a_live_owner_decision(
+    tmp_path, monkeypatch
+) -> None:
     import json
+    import runtime.operational_gap_ledger as ledger
     from runtime.mutating_producer_registry import _registry_owned_verdict
 
+    monkeypatch.setattr(
+        ledger, "_read_events_unlocked", lambda _root: [_annotation_with_owner_decision()]
+    )
+    monkeypatch.setattr(ledger, "project_events", lambda events: {"event_count": len(events)})
     (tmp_path / "registry").mkdir()
     members = list(GROUP)
     (tmp_path / "registry/runtime_state_ownership.json").write_text(
@@ -227,6 +235,46 @@ def test_classifier_accepts_a_registered_entry_that_satisfies_the_contract(tmp_p
 
     verdict = _registry_owned_verdict(tmp_path, members[0])
     assert verdict == {"classification": "exempt", "reason": "owned_durable_resource"}
+
+
+def test_classifier_rejects_a_registered_entry_with_no_live_owner_decision(
+    tmp_path, monkeypatch
+) -> None:
+    import json
+    import runtime.operational_gap_ledger as ledger
+    from runtime.mutating_producer_registry import _registry_owned_verdict
+
+    monkeypatch.setattr(ledger, "_read_events_unlocked", lambda _root: [])
+    monkeypatch.setattr(ledger, "project_events", lambda events: {"event_count": len(events)})
+    (tmp_path / "registry").mkdir()
+    members = list(GROUP)
+    (tmp_path / "registry/runtime_state_ownership.json").write_text(
+        json.dumps(_registry_document(copy.deepcopy(RECORD), members)), encoding="utf-8")
+
+    assert _registry_owned_verdict(tmp_path, members[0]) is None
+
+
+def test_classifier_fails_closed_when_owner_event_ledger_is_invalid(
+    tmp_path, monkeypatch
+) -> None:
+    import json
+    import runtime.operational_gap_ledger as ledger
+    from runtime.mutating_producer_registry import _registry_owned_verdict
+
+    monkeypatch.setattr(
+        ledger, "_read_events_unlocked", lambda _root: [_annotation_with_owner_decision()]
+    )
+
+    def reject_ledger(_events):
+        raise ValueError("invalid event chain")
+
+    monkeypatch.setattr(ledger, "project_events", reject_ledger)
+    (tmp_path / "registry").mkdir()
+    members = list(GROUP)
+    (tmp_path / "registry/runtime_state_ownership.json").write_text(
+        json.dumps(_registry_document(copy.deepcopy(RECORD), members)), encoding="utf-8")
+
+    assert _registry_owned_verdict(tmp_path, members[0]) is None
 
 
 def test_classifier_still_refuses_an_owner_inside_its_own_group(tmp_path) -> None:

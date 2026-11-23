@@ -2,7 +2,7 @@
   "name": "pacify-x-vscode",
   "displayName": "Pacify-X Control Plane",
   "description": "Governed VS Code control plane for Pacify-X with source-linked architecture and audit evidence.",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "publisher": "mountain-nomad-bc",
   "license": "Apache-2.0",
   "repository": {
@@ -40,7 +40,8 @@
     "onCommand:pacifyX.manageSubjectData",
     "onCommand:pacifyX.setupStudio",
     "onUri",
-    "onView:pacifyX.controlCenter"
+    "onView:pacifyX.controlCenter",
+    "onView:pacifyX.nsaiActivity"
   ],
   "contributes": {
     "chatParticipants": [
@@ -62,6 +63,10 @@
           {
             "name": "skills",
             "description": "Show the separated PX, preserved, vendor, and enterprise skill domains"
+          },
+          {
+            "name": "nsai",
+            "description": "Retrieve bounded PX workflow, agent, memory, and metrics context, synthesize locally, then ask the selected chat model"
           }
         ]
       }
@@ -156,6 +161,12 @@
         "icon": "$(comment-discussion)"
       },
       {
+        "command": "pacifyX.focusNsaiActivity",
+        "title": "Open NSAI Activity Companion",
+        "category": "Pacify-X",
+        "icon": "$(pulse)"
+      },
+      {
         "command": "pacifyX.newAgentTask",
         "title": "New Agent Task",
         "category": "Pacify-X",
@@ -220,6 +231,11 @@
         {
           "id": "pacifyX.controlCenter",
           "name": "Control Center",
+          "type": "webview"
+        },
+        {
+          "id": "pacifyX.nsaiActivity",
+          "name": "NSAI Activity",
           "type": "webview"
         }
       ],
@@ -481,11 +497,12 @@
     "check:ui-actions": "node scripts/build-ui-action-inventory.js --check && node scripts/check-operational-control-owners.js",
     "check:operational-owners": "node scripts/check-operational-control-owners.js",
     "check:ui-scaffold": "node --check media/dashboard/00-foundation.js && node --check media/dashboard/10-state.js && node --check media/dashboard/20-bridge.js && node --check media/dashboard/25-health-state.js && node --check media/dashboard/30-components.js && node --check media/dashboard/40-surfaces.js && node --check media/dashboard/42-core-surfaces.js && node --check media/dashboard/43-catalog-surfaces.js && node --check media/dashboard/44-operational-surfaces.js && node --check media/dashboard/45-system-surfaces.js && node --check media/dashboard/46-observability-surfaces.js && node --check media/dashboard/47-advanced-surfaces.js && node --check media/dashboard/49-studio-editors.js && node --check media/dashboard/48-graph-surface.js && node --check scripts/audit-dashboard-css.js && node scripts/audit-dashboard-css.js --check",
+    "check:nsai": "node --check src/nsaiChat.js && node --check src/nsaiActivityMessages.js && node --check src/nsaiActivityView.js && node --check src/nsaiActivityClient.js && node --check src/nsaiActivityCss.js",
     "check": "npm run check:ui-actions && npm run check:ui-scaffold && node --check src/extension.js && node --check src/providerExecutionPolicy.js && node --check src/studioBootstrap.js && node --check src/studioPackage.js && node --check src/instrumentationSdk.js && node --check src/mcpActivityIntegration.js && node --check src/activityObservability.js && node --check src/canonicalEventPublisher.js && node --check src/healthState.js && node --check src/uiActionInventory.js && node --check src/workGovernor.js && node --check src/runtimeRevisions.js && node --check src/pxBridge.js && node --check src/sourceFingerprintWorker.js && node --check src/runtimeBridge.js && node --check src/contextBridge.js && node --check src/stateInvariants.js && node --check src/coordinationManager.js && node --check src/activityManager.js && node --check src/teamFabricManager.js && node --check src/teamFabricWorker.js && node --check src/enterpriseManager.js && node --check src/discoveryManager.js && node --check src/discoveryWorker.js && node --check src/environmentLifecycleManager.js && node --check src/cleanupManager.js && node --check src/ollamaProvider.js && node --check src/pxLanguageModelProvider.js && node --check src/mcpModelFabricBridge.js && node --check src/sidebarProjection.js && node --check src/sidebarMessages.js && node --check src/sidebarView.js && node --check media/sidebar.js && node --check media/dashboard/90-controller.js && node --check server/source.mjs && node --check scripts/build-mcp.js && node --check scripts/build-ui-action-inventory.js && node --check scripts/run-test-profile.js && node --check scripts/package-vsix.js && node --check scripts/owned-host-runner.js && node --check scripts/owned-vscode-test-cache.js && node --check scripts/run-vscode-host-smoke.js && node --check scripts/run-installed-vsix-smoke.js && node --check tests/vscode-host/index.js && node scripts/check-agent-harness.js && node scripts/check-telemetry-guard.js && node scripts/check-credential-handling.js",
     "test:unit": "node scripts/run-test-profile.js unit",
     "test:ui-e2e": "node scripts/run-test-profile.js ui-e2e",
     "test:performance": "node scripts/run-test-profile.js performance",
-    "test": "npm run check && npm run test:unit && npm run test:ui-e2e && npm run test:performance",
+    "test": "npm run check && npm run check:nsai && npm run test:unit && npm run test:ui-e2e && npm run test:performance",
     "test:vscode-host": "node scripts/run-vscode-host-smoke.js",
     "measure:efficiency": "node scripts/measure-runtime-efficiency.js",
     "build:mcp": "node scripts/build-mcp.js",

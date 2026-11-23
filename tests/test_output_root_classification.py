@@ -6,6 +6,7 @@ actually consulted by classification.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -39,6 +40,13 @@ def _grant(producer: str, digest: str = "0" * 64, root: str = "build") -> dict:
         "source_sha256": digest,
         "status": "active",
     }
+
+
+def _write_source(root: Path, source: str, producer: str = "p.py") -> str:
+    source_path = root / producer
+    source_path.parent.mkdir(parents=True, exist_ok=True)
+    source_path.write_text(source, encoding="utf-8")
+    return hashlib.sha256(source_path.read_bytes()).hexdigest()
 
 
 ROOTS = {
@@ -82,8 +90,10 @@ def _observe(tmp_path: Path, producer: str = "p.py", *, confined: bool = True, e
 
 
 def test_a_granted_destination_resolves_the_producer(tmp_path: Path) -> None:
-    root = _root(tmp_path, [_grant("p.py")], ROOTS)
-    (tmp_path / "p.py").write_text("from pathlib import Path\nPath('build/x').write_text('a')\n")
+    source_sha256 = _write_source(
+        tmp_path, "from pathlib import Path\nPath('build/x').write_text('a')\n"
+    )
+    root = _root(tmp_path, [_grant("p.py", source_sha256)], ROOTS)
     _observe(tmp_path)
     verdict = output_root_verdict(root, "p.py", ("filesystem_mutation",))
     assert verdict == {"classification": "exempt", "reason": "authorized_output_root"}
@@ -91,55 +101,115 @@ def test_a_granted_destination_resolves_the_producer(tmp_path: Path) -> None:
 
 def test_without_an_observation_a_grant_alone_never_resolves(tmp_path: Path) -> None:
     """A grant says where a producer may write; an observation says where it did."""
-    root = _root(tmp_path, [_grant("p.py")], ROOTS)
-    (tmp_path / "p.py").write_text("from pathlib import Path\nPath('build/x').write_text('a')\n")
+    source_sha256 = _write_source(
+        tmp_path, "from pathlib import Path\nPath('build/x').write_text('a')\n"
+    )
+    root = _root(tmp_path, [_grant("p.py", source_sha256)], ROOTS)
     assert output_root_verdict(root, "p.py", ("filesystem_mutation",)) is None
 
 
 def test_an_observation_of_other_bytes_does_not_vouch(tmp_path: Path) -> None:
-    root = _root(tmp_path, [_grant("p.py")], ROOTS)
-    (tmp_path / "p.py").write_text("from pathlib import Path\nPath('build/x').write_text('a')\n")
+    source_sha256 = _write_source(
+        tmp_path, "from pathlib import Path\nPath('build/x').write_text('a')\n"
+    )
+    root = _root(tmp_path, [_grant("p.py", source_sha256)], ROOTS)
     _observe(tmp_path)
     (tmp_path / "p.py").write_text("from pathlib import Path\nPath('build/y').write_text('b')\n")
     assert output_root_verdict(root, "p.py", ("filesystem_mutation",)) is None
 
 
 def test_an_observation_that_escaped_does_not_vouch(tmp_path: Path) -> None:
-    root = _root(tmp_path, [_grant("p.py")], ROOTS)
-    (tmp_path / "p.py").write_text("from pathlib import Path\nPath('build/x').write_text('a')\n")
+    source_sha256 = _write_source(
+        tmp_path, "from pathlib import Path\nPath('build/x').write_text('a')\n"
+    )
+    root = _root(tmp_path, [_grant("p.py", source_sha256)], ROOTS)
     _observe(tmp_path, escapes=["../escape.json"])
     assert output_root_verdict(root, "p.py", ("filesystem_mutation",)) is None
 
 
 def test_one_granted_destination_does_not_authorize_another(tmp_path: Path) -> None:
     """The decisive B8 rule: a second ungranted destination keeps the producer unresolved."""
-    root = _root(tmp_path, [_grant("p.py")], ROOTS)
-    (tmp_path / "p.py").write_text(
+    source_sha256 = _write_source(
+        tmp_path,
         "from pathlib import Path\n"
         "Path('build/ok').write_text('a')\n"
-        "Path('outside/escape').write_text('b')\n"
+        "Path('outside/escape').write_text('b')\n",
     )
+    root = _root(tmp_path, [_grant("p.py", source_sha256)], ROOTS)
+    _observe(tmp_path)
     assert output_root_verdict(root, "p.py", ("filesystem_mutation",)) is None
 
 
 def test_the_root_itself_is_not_contained_in_itself(tmp_path: Path) -> None:
-    root = _root(tmp_path, [_grant("p.py")], ROOTS)
-    (tmp_path / "p.py").write_text("from pathlib import Path\nPath('build').write_text('a')\n")
+    source_sha256 = _write_source(
+        tmp_path, "from pathlib import Path\nPath('build').write_text('a')\n"
+    )
+    root = _root(tmp_path, [_grant("p.py", source_sha256)], ROOTS)
+    _observe(tmp_path)
     assert output_root_verdict(root, "p.py", ("filesystem_mutation",)) is None
 
 
 def test_revoked_grants_do_not_resolve(tmp_path: Path) -> None:
-    grant = _grant("p.py")
+    source_sha256 = _write_source(
+        tmp_path, "from pathlib import Path\nPath('build/x').write_text('a')\n"
+    )
+    grant = _grant("p.py", source_sha256)
     grant["status"] = "revoked"
     root = _root(tmp_path, [grant], ROOTS)
-    (tmp_path / "p.py").write_text("from pathlib import Path\nPath('build/x').write_text('a')\n")
     assert output_root_verdict(root, "p.py", ("filesystem_mutation",)) is None
 
 
 def test_process_or_network_effects_are_not_covered(tmp_path: Path) -> None:
-    root = _root(tmp_path, [_grant("p.py")], ROOTS)
-    (tmp_path / "p.py").write_text("from pathlib import Path\nPath('build/x').write_text('a')\n")
+    source_sha256 = _write_source(
+        tmp_path, "from pathlib import Path\nPath('build/x').write_text('a')\n"
+    )
+    root = _root(tmp_path, [_grant("p.py", source_sha256)], ROOTS)
     assert output_root_verdict(root, "p.py", ("filesystem_mutation", "process")) is None
+
+
+def test_another_producers_grant_does_not_authorize_this_producer(tmp_path: Path) -> None:
+    producer_source = "from pathlib import Path\nPath('build/x').write_text('a')\n"
+    owner_source = "from pathlib import Path\nPath('build/y').write_text('b')\n"
+    producer_digest = _write_source(tmp_path, producer_source)
+    owner_digest = _write_source(tmp_path, owner_source, "owner.py")
+    root = _root(tmp_path, [_grant("owner.py", owner_digest)], ROOTS)
+    _observe(tmp_path)
+
+    assert producer_digest != owner_digest
+    assert output_root_verdict(root, "p.py", ("filesystem_mutation",)) is None
+
+
+def test_ambiguous_write_classes_do_not_authorize_a_destination(tmp_path: Path) -> None:
+    source_sha256 = _write_source(
+        tmp_path, "from pathlib import Path\nPath('build/x').write_text('a')\n"
+    )
+    grants = [
+        _grant("p.py", source_sha256),
+        dict(_grant("p.py", source_sha256), write_class="state"),
+    ]
+    root = _root(tmp_path, grants, ROOTS)
+    _observe(tmp_path)
+
+    assert output_root_verdict(root, "p.py", ("filesystem_mutation",)) is None
+
+
+@pytest.mark.parametrize(
+    "deletion_call",
+    ["Path('build/x').unlink()", "os.remove('build/x')"],
+)
+def test_destructive_effects_are_never_authorized_by_output_root_grants(
+    tmp_path: Path, deletion_call: str
+) -> None:
+    source_sha256 = _write_source(
+        tmp_path,
+        "from pathlib import Path\nimport os\n"
+        "Path('build/x').write_text('a')\n"
+        f"{deletion_call}\n",
+    )
+    root = _root(tmp_path, [_grant("p.py", source_sha256)], ROOTS)
+    _observe(tmp_path)
+
+    assert output_root_verdict(root, "p.py", ("filesystem_mutation",)) is None
 
 
 def test_and_effect_is_copied_in_classification() -> None:

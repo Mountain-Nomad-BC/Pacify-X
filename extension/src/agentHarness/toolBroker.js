@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 
 const { EFFECT_ORDER } = require('./taskStore');
 const { PxToolRequest, PxToolResult, parse } = require('./contracts');

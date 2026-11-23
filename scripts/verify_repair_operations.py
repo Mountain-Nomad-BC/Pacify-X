@@ -84,7 +84,9 @@ def produce_operational_verification(root: Path) -> dict[str, Any]:
     ):
         raise ProcessingOrderBlocked("operational proof requires closed zero-denominator intake")
     require_processing_stage(root, "operational_verification")
-    campaign_path = root / PROJECT_REPAIR_CAMPAIGN_PATH
+    from runtime.test_profiles import _repair_campaign_path
+
+    campaign_path, _managed = _repair_campaign_path(root)
     campaign_bytes = campaign_path.read_bytes()
     campaign = json.loads(campaign_bytes)
     relative_base = Path(".agentic_engineering_os_px/processing-order/operational-verification")

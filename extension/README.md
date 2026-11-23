@@ -57,7 +57,7 @@ disabled by default, and never installed or started by the extension.
 
 ## Install
 
-Requirements: Node.js 22+, npm, VS Code 1.132 or newer, Python 3.11–3.14, and a Pacify-X engine checkout containing `runtime/dashboard_api.py`. Local model lanes additionally need a built CUDA llama.cpp runtime and admitted GGUF models; the extension works without them and simply reports the lanes as unavailable.
+Requirements: Node.js 22+, npm, VS Code 1.132 or newer, Python 3.14, and a Pacify-X engine checkout containing `runtime/dashboard_api.py`. Local model lanes additionally need a built CUDA llama.cpp runtime and admitted GGUF models; the extension works without them and simply reports the lanes as unavailable.
 
 From this directory, install lockfile-exact dependencies, test, package, verify, and install:
 

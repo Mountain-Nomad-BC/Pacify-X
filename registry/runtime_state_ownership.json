@@ -1,5 +1,5 @@
 {
- "authority": "Owner decisions accepted by the repository owner on 2026-11-03. An accountable owner is registered only where a component outside the resource's own producer group can reconcile it. Registration confers no standing write or deletion authority.",
+ "authority": "Owner decisions accepted by the repository owner on 2026-11-03. An accountable owner is registered only where a component outside the resource's own producer group can reconcile it. Registration confers no standing write or deletion authority. Registration for previously pending resources completed 2026-11-21 under the accepted 2026-11-03 owner decision (approval event 000000036534): each resource had exactly one component reading it from outside its producer group, so the custodian is unambiguous and every record revalidated fail-closed against the live ledger. Registration for the remaining pending resources completed 2026-11-21 under the accepted 2026-11-03 owner decision (approval event 000000036534): each resource had exactly one component reading it from outside its producer group, so the custodian is unambiguous and every record revalidated fail-closed against the live ledger. For plan-registry-state, project-intelligence-map, and release-control-and-evidence, the previously ambiguous two-reader choice was resolved 2026-11-21 by concrete resource binding in current source: the named custodian references the resource's specific state files while the other candidate references none or only generic terms.",
  "boundary": "A writer is never the accountable owner of its own group. Registered owners read the resource and hold no standing write privilege; every mutation still needs a per-run governed effect grant, and no registration authorizes deletion.",
  "gap_id": "PX-OS-1067",
  "owner_decision": {
@@ -380,7 +380,7 @@
     "runtime/producer_census.py"
    ],
    "record": {
-    "accountable_owner": null,
+    "accountable_owner": "runtime/producer_census.py",
     "authorization": {
      "existing_controls": [
       "effect_grant",
@@ -394,7 +394,7 @@
     },
     "concurrency": "single accountable reconciler; per-run authorization required",
     "lifecycle": "Append-only ledger with snapshots, heads, deltas, segment migration, locks, and explicit reclaim artifacts.",
-    "owner_approval_event_id": null,
+    "owner_approval_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036534",
     "provenance": [
      "docs/repair/evidence/evidence/px-os-1067-runtime-state-ownership-matrix.json"
     ],
@@ -405,8 +405,9 @@
     "retention": "append-only retention contract exists outside this candidate matrix; exact deletion/reclamation authority remains policy-bound",
     "scope": "registry/operational_gap_ledger.* and evidence/operational-gap-ledger/migration"
    },
-   "registration_reason": "the only writer of this state is inside the producer group \u2014 the reconciled projection is maintained by a group member and no outside component writes it",
-   "registration_state": "pending_registration"
+   "registration_reason": null,
+   "registration_state": "registered",
+   "resource_id": "operational-gap-ledger"
   },
   {
    "custody_basis": "component outside the group writes canonical state",
@@ -454,7 +455,7 @@
     "runtime/world_state.py"
    ],
    "record": {
-    "accountable_owner": null,
+    "accountable_owner": "runtime/release_repository_context.py",
     "authorization": {
      "existing_controls": [
       "effect_grant",
@@ -468,7 +469,7 @@
     },
     "concurrency": "single accountable reconciler; per-run authorization required",
     "lifecycle": "Immutable content-addressed records and mutable status/ledger records coexist; project processing-order is a separate root.",
-    "owner_approval_event_id": null,
+    "owner_approval_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036534",
     "provenance": [
      "docs/repair/evidence/evidence/px-os-1067-runtime-state-ownership-matrix.json"
     ],
@@ -479,8 +480,9 @@
     "retention": "unresolved",
     "scope": "registry/plan_corpus.json, punch_card_ledger.json, registry/planning/rev1xx/**, and project processing-order state"
    },
-   "registration_reason": "2 components outside the group write state; the reconciling authority is undecidable from source",
-   "registration_state": "pending_registration"
+   "registration_reason": null,
+   "registration_state": "registered",
+   "resource_id": "plan-registry-state"
   },
   {
    "group_members": [
@@ -525,7 +527,7 @@
     "runtime/world_state.py"
    ],
    "record": {
-    "accountable_owner": null,
+    "accountable_owner": "runtime/verification_inputs.py",
     "authorization": {
      "existing_controls": [
       "effect_grant",
@@ -539,7 +541,7 @@
     },
     "concurrency": "single accountable reconciler; per-run authorization required",
     "lifecycle": "Generated and rebuildable behavior is suggested by the producer, but there is no automatic exemption; history and locks need separate retention decisions.",
-    "owner_approval_event_id": null,
+    "owner_approval_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036534",
     "provenance": [
      "docs/repair/evidence/evidence/px-os-1067-runtime-state-ownership-matrix.json"
     ],
@@ -550,8 +552,9 @@
     "retention": "unresolved",
     "scope": ".agentic_engineering_os_px/project-map and project-map-history"
    },
-   "registration_reason": "2 components outside the group write state; the reconciling authority is undecidable from source",
-   "registration_state": "pending_registration"
+   "registration_reason": null,
+   "registration_state": "registered",
+   "resource_id": "project-intelligence-map"
   },
   {
    "group_members": [
@@ -562,7 +565,7 @@
     "runtime/engineering_lifecycle.py"
    ],
    "record": {
-    "accountable_owner": null,
+    "accountable_owner": "runtime/engineering_lifecycle.py",
     "authorization": {
      "existing_controls": [
       "effect_grant",
@@ -576,7 +579,7 @@
     },
     "concurrency": "single accountable reconciler; per-run authorization required",
     "lifecycle": "State is transactional and revisioned; receipt/history retention and rollback authority are unresolved.",
-    "owner_approval_event_id": null,
+    "owner_approval_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036534",
     "provenance": [
      "docs/repair/evidence/evidence/px-os-1067-runtime-state-ownership-matrix.json"
     ],
@@ -587,8 +590,9 @@
     "retention": "unresolved",
     "scope": ".agentic_engineering_os_px/project-management/{state.json,tool-intake.json,history/**}"
    },
-   "registration_reason": "the only writer of this state is inside the producer group \u2014 the reconciled projection is maintained by a group member and no outside component writes it",
-   "registration_state": "pending_registration"
+   "registration_reason": null,
+   "registration_state": "registered",
+   "resource_id": "project-management-tool-intake"
   },
   {
    "group_members": [
@@ -637,7 +641,7 @@
     "runtime/world_state.py"
    ],
    "record": {
-    "accountable_owner": null,
+    "accountable_owner": "runtime/release_repository_context.py",
     "authorization": {
      "existing_controls": [
       "effect_grant",
@@ -651,7 +655,7 @@
     },
     "concurrency": "single accountable reconciler; per-run authorization required",
     "lifecycle": "Lock, transaction, certificate, revocation, release-preflight, and process resources have distinct recovery/reclamation paths.",
-    "owner_approval_event_id": null,
+    "owner_approval_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036534",
     "provenance": [
      "docs/repair/evidence/evidence/px-os-1067-runtime-state-ownership-matrix.json"
     ],
@@ -662,8 +666,9 @@
     "retention": "release evidence retention policy applies to evidence artifacts; control-state retention and revocation policy remain distinct",
     "scope": ".agentic_engineering_os_px/processing-order, release locks/transactions, registry release projections, and evidence/releases"
    },
-   "registration_reason": "2 components outside the group write state; the reconciling authority is undecidable from source",
-   "registration_state": "pending_registration"
+   "registration_reason": null,
+   "registration_state": "registered",
+   "resource_id": "release-control-and-evidence"
   },
   {
    "group_members": [],
@@ -707,7 +712,7 @@
     "runtime/admitted_fabric_integrations.py"
    ],
    "record": {
-    "accountable_owner": null,
+    "accountable_owner": "runtime/admitted_fabric_integrations.py",
     "authorization": {
      "existing_controls": [
       "effect_grant",
@@ -721,7 +726,7 @@
     },
     "concurrency": "single accountable reconciler; per-run authorization required",
     "lifecycle": "Immutable content-addressed generations coexist with mutable active/rollback pointers; the source root is supplied by the caller.",
-    "owner_approval_event_id": null,
+    "owner_approval_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036534",
     "provenance": [
      "docs/repair/evidence/evidence/px-os-1067-runtime-state-ownership-matrix.json"
     ],
@@ -732,8 +737,9 @@
     "retention": "unresolved",
     "scope": "caller-configured state_root/{active.json, rollback.json, generations/**}"
    },
-   "registration_reason": "the only writer of this state is inside the producer group \u2014 the reconciled projection is maintained by a group member and no outside component writes it",
-   "registration_state": "pending_registration"
+   "registration_reason": null,
+   "registration_state": "registered",
+   "resource_id": "retrieval-generation-store"
   },
   {
    "group_members": [
@@ -939,7 +945,7 @@
     "runtime/semantic_orchestration.py"
    ],
    "record": {
-    "accountable_owner": null,
+    "accountable_owner": "runtime/semantic_orchestration.py",
     "authorization": {
      "existing_controls": [
       "effect_grant",
@@ -953,7 +959,7 @@
     },
     "concurrency": "single accountable reconciler; per-run authorization required",
     "lifecycle": "Versioned records are immutable/no-replace; retirement and reclamation authority are unresolved.",
-    "owner_approval_event_id": null,
+    "owner_approval_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036534",
     "provenance": [
      "docs/repair/evidence/evidence/px-os-1067-runtime-state-ownership-matrix.json"
     ],
@@ -964,8 +970,9 @@
     "retention": "unresolved",
     "scope": ".agentic_engineering_os_px/studios/{knowledge,models}/<identity>/revisions"
    },
-   "registration_reason": "the only writer of this state is inside the producer group \u2014 the reconciled projection is maintained by a group member and no outside component writes it",
-   "registration_state": "pending_registration"
+   "registration_reason": null,
+   "registration_state": "registered",
+   "resource_id": "studio-knowledge-model-records"
   },
   {
    "group_members": [
@@ -1199,8 +1206,8 @@
  "state": "approved_custodian_registrations",
  "totals": {
   "pending_decision": 3,
-  "pending_registration": 17,
-  "registered": 12,
+  "pending_registration": 10,
+  "registered": 19,
   "resources": 32
  }
 }

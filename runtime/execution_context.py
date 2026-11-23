@@ -40,6 +40,10 @@ class ExecutionContext:
     workflow_adapter_revision: str | None = None
     lease_id: str | None = None
     effect_intent_id: str | None = None
+    # Absent for legacy/non-native contexts; never an authority grant.
+    task_owner_id: str | None = None
+    native_task_id: str | None = None
+    native_task_revision: int | None = None
 
     #: Fields whose value (when present) must be an exact lowercase SHA256.
     _DIGEST_FIELDS = (
@@ -52,6 +56,16 @@ class ExecutionContext:
     _CONTROL_ID_FIELDS = ("lease_id", "effect_intent_id")
 
     def __post_init__(self):
+        if (self.task_owner_id is None) != (self.native_task_id is None):
+            raise ValueError("native task and owner identities must be paired")
+        if (self.task_owner_id is None) != (self.native_task_revision is None):
+            raise ValueError("native task revision and owner identities must be paired")
+        if self.native_task_revision is not None and (type(self.native_task_revision) is not int or not 1 <= self.native_task_revision <= 2147483647):
+            raise ValueError("native task revision must be a positive bounded integer")
+        if self.native_task_id is not None and (type(self.native_task_id) is not str or not self.native_task_id.strip() or len(self.native_task_id) > 512 or any(ord(c) < 32 for c in self.native_task_id)):
+            raise ValueError("native task identity must be bounded nonempty text")
+        if self.task_owner_id is not None and (type(self.task_owner_id) is not str or re.fullmatch(r"[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}", self.task_owner_id) is None):
+            raise ValueError("execution task owner must be a canonical UUID4")
         for field in ("execution_id", "root_execution_id", "project_id", "session_id", "cancellation_scope_id", "actor_id", "trace_root_id"):
             value = getattr(self, field)
             if type(value) is not str or not value.strip() or len(value) > 512 or any(ord(c) < 32 for c in value):
@@ -91,7 +105,12 @@ class ExecutionContext:
             raise ValueError("execution deadline must be timezone-aware")
 
     def _body(self):
-        return {"schema_version": SCHEMA_VERSION, **asdict(self), "authority_granted": False}
+        body = asdict(self)
+        if self.task_owner_id is None:
+            del body["task_owner_id"]
+            del body["native_task_id"]
+            del body["native_task_revision"]
+        return {"schema_version": SCHEMA_VERSION, **body, "authority_granted": False}
 
     @property
     def context_sha256(self):

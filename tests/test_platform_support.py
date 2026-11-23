@@ -14,8 +14,8 @@ ROOT = Path(__file__).parents[1]
 def test_platform_support_policy_matches_declared_ci_matrix() -> None:
     result = validate_support_matrix(ROOT)
     assert result["valid"], result["errors"]
-    assert result["python_requires"] == ">=3.11,<3.15"
-    assert result["python_minors"] == ["3.11", "3.12", "3.13", "3.14"]
+    assert result["python_requires"] == ">=3.14,<3.15"
+    assert result["python_minors"] == ["3.14"]
     assert set(result["operating_systems"]) == {"Windows", "Linux", "Darwin"}
     assert set(result["ci_runners"].values()) == {
         "windows-latest",
@@ -27,9 +27,11 @@ def test_platform_support_policy_matches_declared_ci_matrix() -> None:
 def test_runtime_python_support_enforces_both_bounds() -> None:
     policy = support_matrix(ROOT)
     assert not python_minor_supported((3, 10), policy)
-    for minor in (11, 12, 13, 14):
-        assert python_minor_supported((3, minor), policy)
-        assert runtime_python_status(ROOT, (3, minor, 0))["supported"]
+    for minor in (11, 12, 13):
+        assert not python_minor_supported((3, minor), policy)
+        assert not runtime_python_status(ROOT, (3, minor, 0))["supported"]
+    assert python_minor_supported((3, 14), policy)
+    assert runtime_python_status(ROOT, (3, 14, 0))["supported"]
     assert not python_minor_supported((3, 15), policy)
     assert (
         runtime_python_status(ROOT, (3, 15, 0))["reason"]

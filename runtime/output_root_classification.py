@@ -15,6 +15,7 @@ for", not "this producer may write anywhere".
 from __future__ import annotations
 
 import ast
+import hashlib
 import json
 import os
 import re
@@ -630,46 +631,119 @@ def _confinement_symbol(tree: ast.AST, source: str) -> str | None:
 
 
 def _granted_destination(
-    grants: Mapping[str, Any], destination: str, now_utc: str, repo_root: str
+    grants: Mapping[str, Any],
+    producer: str,
+    source_sha256: str,
+    write_class: str,
+    destination: str,
+    now_utc: str,
+    repo_root: str,
 ) -> bool:
-    """True when an active, unexpired grant root strictly contains `destination`.
+    """True when this producer's pinned grant strictly contains `destination`.
 
     The destination text comes from source, so it carries quotes (`'build/x'`) and sometimes a
-    constructor (`Path('build/x')`). Every quoted literal it contains must be contained; if it
-    names none, the text itself is used.
+    constructor (`Path('build/x')`). Every quoted literal it contains must be contained. The
+    canonical grant resolver binds each destination to the producer, source fingerprint, root,
+    and write class.
     """
-    roots = grants.get("roots") or {}
     if destination == UNRESOLVED_RELATIVE:
         return False
     if destination == CONFINED_DESTINATION:
-        # The producer's own helper confines this to the repository root and refuses the root
-        # itself, traversal, and symlinks. It is admissible only when a root record exists.
-        return bool(roots)
+        # This marker is emitted only for the canonical publisher that confines output to the
+        # repository root. Probe below that named root so the common grant resolver can still
+        # verify producer, source, class, status, expiry, and retention.
+        return _resolved_for_root(
+            grants,
+            producer=producer,
+            source_sha256=source_sha256,
+            root_name="REPOSITORY_ROOT",
+            destination="REPOSITORY_ROOT/__px_confined_output__",
+            now_utc=now_utc,
+            write_class=write_class,
+        )
     literals = re.findall(r"'([^']*)'|\"([^\"]*)\"", destination)
     candidates = [first or second for first, second in literals] or [destination]
-    for grant in grants.get("grants") or []:
-        if grant.get("status") != "active":
+    roots = grants.get("roots") or {}
+    for candidate in candidates:
+        resolved = _resolve_against(repo_root, candidate)
+        if not resolved or not output_roots.contained_in(repo_root, resolved):
+            return False
+        destination_relative = os.path.relpath(resolved, repo_root).replace(os.sep, "/")
+        if not any(
+            output_roots.contained_in(root_name, candidate)
+            and _resolved_for_root(
+                grants,
+                producer=producer,
+                source_sha256=source_sha256,
+                write_class=write_class,
+                root_name=root_name,
+                destination=destination_relative,
+                now_utc=now_utc,
+            )
+            for root_name in roots
+        ):
+            return False
+    return True
+
+
+def _resolved_for_root(
+    grants: Mapping[str, Any],
+    *,
+    producer: str,
+    source_sha256: str,
+    write_class: str,
+    root_name: str,
+    destination: str,
+    now_utc: str,
+) -> bool:
+    grant, _ = output_roots.resolve_grant(
+        grants,
+        producer=producer,
+        source_sha256=source_sha256,
+        root=root_name,
+        destination=destination,
+        now_utc=now_utc,
+        write_class=write_class,
+    )
+    root_record = (grants.get("roots") or {}).get(root_name)
+    return (
+        grant is not None
+        and grant.get("deletion_authorized") is not True
+        and not (
+            isinstance(root_record, Mapping)
+            and root_record.get("deletion_authorized") is True
+        )
+    )
+
+
+def _single_active_write_class(
+    grants: Mapping[str, Any], producer: str, source_sha256: str, now_utc: str
+) -> str | None:
+    active_classes: set[str] = set()
+    rows = grants.get("grants")
+    if not isinstance(rows, list):
+        return None
+    for grant in rows:
+        if not isinstance(grant, Mapping):
+            continue
+        if (
+            output_roots._normalize(str(grant.get("producer") or "")) != producer
+            or str(grant.get("source_sha256") or "") != source_sha256
+            or grant.get("status") != "active"
+        ):
             continue
         expires = grant.get("expires_utc")
         if expires and now_utc > str(expires):
             continue
-        root_name = str(grant.get("root") or "")
-        if root_name not in roots:
-            continue
-        if all(
-            output_roots.contained_in(
-                output_roots._normalize(root_name), output_roots._normalize(candidate)
+        try:
+            active_classes.add(
+                output_roots._normalize_write_class(
+                    str(grant.get("write_class", output_roots.DEFAULT_WRITE_CLASS))
+                )
             )
-            # A relative literal is resolved against the *repository root*, which is what the
-            # grant names, not against whatever directory the process happens to run from.
-            # `confined_output` resolves the same way and is the mechanism that enforces it.
-            and output_roots.contained_in(
-                repo_root, _resolve_against(repo_root, candidate)
-            )
-            for candidate in candidates
-        ):
-            return True
-    return False
+        except output_roots.OutputRootError:
+            return None
+    return next(iter(active_classes)) if len(active_classes) == 1 else None
 
 
 def root_of(root: Path) -> str:
@@ -715,11 +789,35 @@ def output_root_verdict(
     grants = load_grants(root)
     if not grants.get("grants"):
         return None
+    source = (Path(root) / relative).read_bytes()
+    source_sha256 = hashlib.sha256(source).hexdigest()
+    producer = output_roots._normalize(relative)
+    write_class = _single_active_write_class(
+        grants, producer, source_sha256, now_utc
+    )
+    if write_class is None:
+        return None
+    from .effect_surface import classify_source_file
+
+    source_text = source.decode("utf-8-sig")
+    if any(
+        record.get("destructive")
+        for record in classify_source_file(source_text, relative)
+    ):
+        return None
     destinations = produced_destinations(root, relative)
     if not destinations:
         return None
     if not all(
-        _granted_destination(grants, destination, now_utc, os.path.realpath(root))
+        _granted_destination(
+            grants,
+            producer,
+            source_sha256,
+            write_class,
+            destination,
+            now_utc,
+            os.path.realpath(root),
+        )
         for destination in destinations
     ):
         return None
