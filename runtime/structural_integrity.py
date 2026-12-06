@@ -23,6 +23,13 @@ from .version import VERSION
 
 
 DUPLICATE_CLASSIFICATIONS = {
+    "mirrored-control-documents": {
+        "owner": "runtime.engineering_os_paths",
+        "rationale": "Canonical control documents retain byte-identical legacy compatibility copies.",
+        "authoritative_source": ".agentic_engineering_os_px",
+        "regeneration_command": None,
+        "equivalence_rule": "byte-for-byte",
+    },
     "generated-domain-tool-logic": {
         "owner": "templates/generated/domain_tool.py",
         "rationale": "canonical generated domain-tool behavior is projected into skill-local entrypoints",

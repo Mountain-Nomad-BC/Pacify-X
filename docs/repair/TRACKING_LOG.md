@@ -139,7 +139,7 @@ is resolved on semantic grounds.
 
 ## Session 4 — batch 4: external export verification (2026-10-25)
 
-User asked to verify that `C:\Users\Ben\Music\Pacify-X-main` had been properly diffed before going deeper
+User asked to verify that `%USERPROFILE%\Music\Pacify-X-main` had been properly diffed before going deeper
 into certification. Finding: it is a **loose non-Git export and a snapshot of the rollout worktree**, not
 an upstream authority (57,490 files, no `.git`, sampled source byte-identical to rollout). Full report:
 `bootstrap_project\PACIFY_X_MAIN_DIR_VERIFICATION_2026-10-25.md`; survey JSON: `pacifyx_threeway.json`.
@@ -425,7 +425,7 @@ Actual LocalModelRuntime writes legacy event log while bridge only read canonica
 
 ### Resume13 - host metadata and real catalog timeout
 
-Scoped host discovery: expected llama-server executable exists under C:/Users/Ben/.px/runtime/llama.cpp/build/bin. SSH public fingerprints inspected; none matched active repository release signers. No private key contents read/copied/printed, no trust edits or signing attempted. Matching signer may exist elsewhere; request its path or real signed successor artifacts. Actual post-discovery catalog probe failed with native localhost URLError timeout; tree closed and resource inactive. This is failed operating evidence, not a passed model/inference test. It unexpectedly exercised a localhost health request not separately declared by the execute/read admission; timing/authority gap disclosed, no subsequent actual network attempt. Future health/service probes require exact single-effect admissions before launch. Two causal timeout/invalid-runtime catalog tests reproduced. Native list now disables local models with sanitized runtime_unreachable_or_invalid instead of traceback while retaining independent remote configuration reporting. Controlled failures do not establish real router health.35catalog/protocol/profile neighbors passed; changed governed native section remains phaseblocked. Existing 4B model/profile found; model path question withdrawn. Real runtime commissioning, signed successor activation, remaining source integrations and certification still unfinished. No service/restart, merge, package, install or VSIX. Evidence: docs/repair/evidence/resume13-host-catalog-timeout.json.
+Scoped host discovery: expected llama-server executable exists under %USERPROFILE%/.px/runtime/llama.cpp/build/bin. SSH public fingerprints inspected; none matched active repository release signers. No private key contents read/copied/printed, no trust edits or signing attempted. Matching signer may exist elsewhere; request its path or real signed successor artifacts. Actual post-discovery catalog probe failed with native localhost URLError timeout; tree closed and resource inactive. This is failed operating evidence, not a passed model/inference test. It unexpectedly exercised a localhost health request not separately declared by the execute/read admission; timing/authority gap disclosed, no subsequent actual network attempt. Future health/service probes require exact single-effect admissions before launch. Two causal timeout/invalid-runtime catalog tests reproduced. Native list now disables local models with sanitized runtime_unreachable_or_invalid instead of traceback while retaining independent remote configuration reporting. Controlled failures do not establish real router health.35catalog/protocol/profile neighbors passed; changed governed native section remains phaseblocked. Existing 4B model/profile found; model path question withdrawn. Real runtime commissioning, signed successor activation, remaining source integrations and certification still unfinished. No service/restart, merge, package, install or VSIX. Evidence: docs/repair/evidence/resume13-host-catalog-timeout.json.
 
 ### Resume14 segment 1 — namespace review, handoff, corrections (2026-10-27)
 
@@ -502,7 +502,7 @@ Checkpoint `…36238`. No commit, push, package, install, network, service or ce
 
 ### External tree scan — Music/Videos (2026-10-27)
 
-Search-only pass over `C:\Users\Ben\Music\Pacify-X-main` (nesting at `Pacify-X-main\Pacify-X-main`) and `C:\Users\Ben\Videos\Pacify-X-main`; report at `docs/repair/TREE_SCAN_AND_DECISION_2026-10-27.md`, inventory at `evidence/treescan-inventory.py|.json`.
+Search-only pass over `%USERPROFILE%\Music\Pacify-X-main` (nesting at `Pacify-X-main\Pacify-X-main`) and `%USERPROFILE%\Videos\Pacify-X-main`; report at `docs/repair/TREE_SCAN_AND_DECISION_2026-10-27.md`, inventory at `evidence/treescan-inventory.py|.json`.
 
 **Both trees are full source checkouts.** My first scan read the Music *root*, which holds no `runtime/`, and reported everything absent — a **path error**, corrected before any conclusion.
 

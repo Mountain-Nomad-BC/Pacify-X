@@ -558,7 +558,7 @@ def rewind_invalid_release_identity_reconciliation(root: Path) -> dict[str, Any]
     }
 
 
-def rewind_consumed_cleared_release_campaign_repair(root: Path) -> dict[str, Any]:
+def rewind_consumed_cleared_release_campaign_repair(root: Path, *, admission_event_id: str | None = None) -> dict[str, Any]:
     """Return one unused reconciled cleared campaign to repair freeze."""
 
     root = root.resolve(strict=True)
@@ -576,6 +576,15 @@ def rewind_consumed_cleared_release_campaign_repair(root: Path) -> dict[str, Any
         raise ReleaseCampaignBlocked(
             "cleared campaign rewind requires one unused supersedable campaign"
         )
+    from .project_revision_succession import current_revision_root
+    if current_revision_root(root) is not None:
+        from .revision_campaign_lifecycle import advance_release_phase
+        result = advance_release_phase(
+            root, before="revision_reconciled", after="repair_frozen",
+            admission_event_id=admission_event_id or os.environ.get("PX_RELEASE_ADMISSION_EVENT_ID", ""),
+        )
+        return {"schema_version": "px.consumed-cleared-reconciliation-rewind/1.0",
+                "campaign_id": value["campaign_id"], "phase": result["phase"], "valid": True}
     repair["phase"] = "repair_frozen"
     _write(root / REPAIR_CAMPAIGN_PATH, repair)
     return {
@@ -586,7 +595,7 @@ def rewind_consumed_cleared_release_campaign_repair(root: Path) -> dict[str, Any
     }
 
 
-def rewind_failed_release_campaign_repair(root: Path) -> dict[str, Any]:
+def rewind_failed_release_campaign_repair(root: Path, *, admission_event_id: str | None = None) -> dict[str, Any]:
     """Return one terminal failed stage from its exact phase to repair freeze."""
 
     root = root.resolve(strict=True)
@@ -615,6 +624,14 @@ def rewind_failed_release_campaign_repair(root: Path) -> dict[str, Any]:
         raise ReleaseCampaignBlocked(
             "failed campaign rewind requires the failed stage's exact repair phase"
         )
+    from .project_revision_succession import current_revision_root
+    if current_revision_root(root) is not None:
+        from .revision_campaign_lifecycle import advance_release_phase
+        result = advance_release_phase(root, before=expected_phase, after="repair_frozen",
+            admission_event_id=admission_event_id or os.environ.get("PX_RELEASE_ADMISSION_EVENT_ID", ""))
+        return {"schema_version": "px.failed-release-campaign-repair-rewind/1.0",
+                "campaign_id": value["campaign_id"], "failed_stage": failed_stage,
+                "prior_phase": expected_phase, "phase": result["phase"], "valid": True}
     repair["phase"] = "repair_frozen"
     _write(root / REPAIR_CAMPAIGN_PATH, repair)
     return {
@@ -703,7 +720,7 @@ def release_orphaned_release_stage_claim(root: Path) -> dict[str, Any]:
     }
 
 
-def rewind_invalid_active_release_campaign_repair(root: Path) -> dict[str, Any]:
+def rewind_invalid_active_release_campaign_repair(root: Path, *, admission_event_id: str | None = None) -> dict[str, Any]:
     """Return a source-invalid active campaign's passed prefix to repair freeze."""
 
     root = root.resolve(strict=True)
@@ -744,8 +761,17 @@ def rewind_invalid_active_release_campaign_repair(root: Path) -> dict[str, Any]:
         raise ReleaseCampaignBlocked(
             "invalid active campaign rewind requires the passed prefix's exact repair phase"
         )
-    repair["phase"] = "repair_frozen"
-    _write(root / REPAIR_CAMPAIGN_PATH, repair)
+    from .project_revision_succession import current_revision_root
+    if current_revision_root(root) is not None:
+        from .revision_campaign_lifecycle import advance_release_phase
+        result = advance_release_phase(
+            root, before=expected_phase, after="repair_frozen",
+            admission_event_id=admission_event_id or os.environ.get("PX_RELEASE_ADMISSION_EVENT_ID", ""),
+        )
+        assert result["phase"] == "repair_frozen"
+    else:
+        repair["phase"] = "repair_frozen"
+        _write(root / REPAIR_CAMPAIGN_PATH, repair)
     return {
         "schema_version": "px.invalid-active-release-campaign-repair-rewind/1.0",
         "campaign_id": value["campaign_id"],

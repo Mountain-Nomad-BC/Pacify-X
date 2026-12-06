@@ -1,6 +1,6 @@
 # PX-OS-1067 — Continuation Handoff, 2026-11-03
 
-**Repository:** `C:\Users\Ben\Documents\bootstrap_project\Pacify-X`
+**Repository:** `%USERPROFILE%\Documents\bootstrap_project\Pacify-X`
 **Branch:** `work/px-os-1067-b7-runtime-state`
 **Baseline HEAD:** `a4bddfde` (as recorded); latest task commits: `b083595d`, `d014d5a2`, plus the registry tranche (see `git log --oneline -5`)
 **Supersedes:** `REV1XX_DAY1_EXECUTION_PASS_HANDOFF_2026-11-01.md` for status only — that document's architecture and restrictions still apply.

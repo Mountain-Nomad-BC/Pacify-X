@@ -3768,7 +3768,8 @@
     },
     {
       "consumers": [
-        "runtime/contracts.py"
+        "runtime/contracts.py",
+        "runtime/librarian_semantic_map.py"
       ],
       "contract_id": "urn:engineering-loop-bootstrap:contract:semantic:compact-address-record",
       "contract_version": "1.0.0",
@@ -3777,16 +3778,19 @@
       "packaged": true,
       "path": "contracts/semantic/compact-address-record.schema.json",
       "producers": [
-        "runtime/compact_address.py"
+        "runtime/compact_address.py",
+        "runtime/librarian_semantic_map.py"
       ],
       "tests": [
-        "tests/test_contract_runtime.py"
+        "tests/test_contract_runtime.py",
+        "tests/test_librarian_semantic_map.py"
       ],
       "title": "PX Compact Semantic Address Record"
     },
     {
       "consumers": [
-        "runtime/contracts.py"
+        "runtime/contracts.py",
+        "runtime/librarian_semantic_map.py"
       ],
       "contract_id": "urn:engineering-loop-bootstrap:contract:semantic:locator-record",
       "contract_version": "1.0.0",
@@ -3795,16 +3799,19 @@
       "packaged": true,
       "path": "contracts/semantic/locator-record.schema.json",
       "producers": [
-        "runtime/semantic_locator.py"
+        "runtime/semantic_locator.py",
+        "runtime/librarian_semantic_map.py"
       ],
       "tests": [
-        "tests/test_contract_runtime.py"
+        "tests/test_contract_runtime.py",
+        "tests/test_librarian_semantic_map.py"
       ],
       "title": "PX Semantic Locator Record"
     },
     {
       "consumers": [
-        "runtime/contracts.py"
+        "runtime/contracts.py",
+        "runtime/librarian_semantic_map.py"
       ],
       "contract_id": "urn:engineering-loop-bootstrap:contract:semantic:relation-record",
       "contract_version": "1.0.0",
@@ -3813,16 +3820,19 @@
       "packaged": true,
       "path": "contracts/semantic/relation-record.schema.json",
       "producers": [
-        "runtime/semantic_locator.py"
+        "runtime/semantic_locator.py",
+        "runtime/librarian_semantic_map.py"
       ],
       "tests": [
-        "tests/test_contract_runtime.py"
+        "tests/test_contract_runtime.py",
+        "tests/test_librarian_semantic_map.py"
       ],
       "title": "PX Semantic Relation Record"
     },
     {
       "consumers": [
-        "runtime/contracts.py"
+        "runtime/contracts.py",
+        "runtime/librarian_semantic_map.py"
       ],
       "contract_id": "urn:engineering-loop-bootstrap:contract:semantic:semantic-entity",
       "contract_version": "1.0.0",
@@ -3831,17 +3841,21 @@
       "packaged": true,
       "path": "contracts/semantic/semantic-entity.schema.json",
       "producers": [
-        "runtime/semantic_entity.py"
+        "runtime/semantic_entity.py",
+        "runtime/librarian_semantic_map.py"
       ],
       "tests": [
         "tests/test_contract_runtime.py",
-        "tests/test_semantic_entity_contract.py"
+        "tests/test_semantic_entity_contract.py",
+        "tests/test_librarian_semantic_map.py"
       ],
       "title": "Canonical semantic entity snapshot record"
     },
     {
       "consumers": [
-        "runtime/contracts.py"
+        "runtime/contracts.py",
+        "runtime/semantic_taxonomy_census.py",
+        "runtime/semantic_prefreeze_census.py"
       ],
       "contract_id": "urn:engineering-loop-bootstrap:contract:semantic:source-census-binding",
       "contract_version": "1.0.0",
@@ -3850,10 +3864,13 @@
       "packaged": true,
       "path": "contracts/semantic/source-census-binding.schema.json",
       "producers": [
-        "runtime/semantic_surfaces.py"
+        "runtime/semantic_surfaces.py",
+        "runtime/semantic_taxonomy_census.py",
+        "runtime/semantic_prefreeze_census.py"
       ],
       "tests": [
-        "tests/test_contract_runtime.py"
+        "tests/test_contract_runtime.py",
+        "tests/test_semantic_surfaces.py"
       ],
       "title": "PX Source Census Binding"
     },

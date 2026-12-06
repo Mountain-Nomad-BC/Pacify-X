@@ -5,13 +5,13 @@ Everything below marked ✅ was executed against this checkout and has a retaine
 
 | | |
 |---|---|
-| Checkout | `C:/Users/Ben/Documents/bootstrap_project/Pacify-X` |
+| Checkout | `%USERPROFILE%/Documents/bootstrap_project/Pacify-X` |
 | Branch | `codex/repair-reconcile-20261025` |
 | HEAD | `9583fcd9` (local; not pushed) |
 | Working tree | 16 modified + 39 untracked (mostly inherited) |
 | Ledger | valid, last checkpoint `…36236` |
 | Finding denominator | 105 cards, `reviewed_closed: 0` |
-| Reference worktree | `C:/Users/Ben/Music/Pacify-X-rollout-20261024` @ `5ebc7368`, untouched |
+| Reference worktree | `%USERPROFILE%/Music/Pacify-X-rollout-20261024` @ `5ebc7368`, untouched |
 
 ---
 
@@ -135,7 +135,7 @@ Also: do not start `llama-server.exe` under an ordinary repair admission, and do
 ## 5. Immediate next command
 
 ```powershell
-Set-Location 'C:\Users\Ben\Documents\bootstrap_project\Pacify-X'
+Set-Location '%USERPROFILE%\Documents\bootstrap_project\Pacify-X'
 Test-Path AGENTS.md                      # authoritative; read it first
 git rev-parse HEAD; git status --porcelain=v2 --branch
 python scripts/operational_gap_ledger.py validate

@@ -1,7 +1,7 @@
 {
   "dependency_parser": {
     "python": "3.14.10",
-    "source_sha256": "baaad2c39a9aa914c24b084e45503659bda79228b7a7c53334fdcc83dd8ba929",
+    "source_sha256": "da70bbc11be878e786ae12d1eecc33b14531fd57eb4e214308632c5f85e9d691",
     "version": "px.static-local-import-closure/2"
   },
   "files": {
@@ -1662,7 +1662,7 @@
         "runtime/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "3bf395c004c5787327b7f1de069ed2104801146b69034571b49f5c40c3ddcba3"
+      "sha256": "f715d84c0fece4e5c15c30e2cec847231cac754b7b9558f96dbd7096788d81f7"
     },
     "runtime/certification_readiness.py": {
       "dependencies": [
@@ -3907,7 +3907,7 @@
         "runtime/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "cc1b12dca77faf1e603fa1b57fd809f350c1fe58ada4ae28c571e053b857d39d"
+      "sha256": "9bd2d3216a1a155426fece288bff1e3375e9b3530e325e7e65ddaf131e878a5a"
     },
     "runtime/mutating_producer_registry.py": {
       "dependencies": [
@@ -3918,11 +3918,12 @@
         "runtime/guarded_registry_projection.py",
         "runtime/json_io.py",
         "runtime/mutating_producer_custody_reviewed.py",
+        "runtime/operational_gap_ledger.py",
         "runtime/output_root_classification.py",
         "runtime/runtime_state_ownership.py"
       ],
       "index_state": "verified",
-      "sha256": "037fcdcfe5f3f8de682bfafc980cdd7a1d0655f7d7c608c0416f1e1063ce001d"
+      "sha256": "b192de9206ca11e74e6e957be56da7da85f8acde3edd3619a1745a3a0fd94609"
     },
     "runtime/mutation_queue.py": {
       "dependencies": [
@@ -3944,7 +3945,7 @@
         "runtime/json_io.py"
       ],
       "index_state": "verified",
-      "sha256": "1c8e72b27eaea04510254cdddf32d5529309b4416f154d977bd35011a128962b"
+      "sha256": "1b49e929a9c8223c6e74c12705ab25b810164b435fd26f449cd08307c253547b"
     },
     "runtime/nsai_knowledge.py": {
       "dependencies": [
@@ -4090,7 +4091,7 @@
         "runtime/output_roots.py"
       ],
       "index_state": "verified",
-      "sha256": "1676d70171a266a7a4a756826dd781a0e621ef053ef2bb47c09f48ef023b824f"
+      "sha256": "6b8a700005591afa9fb0e6bc6148319c83dd6d1b5ee76038d0795f7648cde4ea"
     },
     "runtime/output_roots.py": {
       "dependencies": [
@@ -4491,7 +4492,7 @@
         "runtime/repository_scope.py"
       ],
       "index_state": "verified",
-      "sha256": "e8c350eed96d6fb3dda4ae841c3172d06d7191f4f28ad5689dba7fd24480a08a"
+      "sha256": "97c6553582dc28c9dbae2a0610b59dc4ed13c81b1bad42a2081926e2bf346ae8"
     },
     "runtime/query_certification.py": {
       "dependencies": [
@@ -4567,7 +4568,7 @@
         "runtime/json_io.py"
       ],
       "index_state": "verified",
-      "sha256": "49687e26d6c51c5c3a91e953961b21a3ff6542b7c89db72de1b1f8f0dd07c570"
+      "sha256": "b906810fc22b38ce7c5f2fd6ffe6004e114f6f9df3ed38e0d8a29eee578c8380"
     },
     "runtime/release_artifacts.py": {
       "dependencies": [
@@ -4580,7 +4581,7 @@
         "runtime/repository_scope.py"
       ],
       "index_state": "verified",
-      "sha256": "75a607e4ffce6badf4f086080a30ca6d5cae9f6f585060ca4d4bca0df9d514b1"
+      "sha256": "ec943c4f412a5390a849f145f146b953d39a1dc90f2b891ab77ba2dfdda58fda"
     },
     "runtime/release_audit.py": {
       "dependencies": [
@@ -4627,10 +4628,11 @@
         "runtime/release_artifacts.py",
         "runtime/release_identity.py",
         "runtime/release_repository_context.py",
-        "runtime/release_source_identity.py"
+        "runtime/release_source_identity.py",
+        "runtime/revision_campaign_lifecycle.py"
       ],
       "index_state": "verified",
-      "sha256": "40101119ac7aa5bae46a48140f47183735a8a1b6706134e47a537bd3400010d2"
+      "sha256": "ef4e288e9d7cc7e5546c86568b3763d97aceaadccd2157574b63be6de5fcc692"
     },
     "runtime/release_certification.py": {
       "dependencies": [
@@ -4783,10 +4785,12 @@
         "runtime/scope_lease.py",
         "runtime/studio_authority.py",
         "runtime/studio_models.py",
+        "runtime/test_profiles.py",
+        "runtime/test_runner.py",
         "scripts/run_release_stage_owner.py"
       ],
       "index_state": "verified",
-      "sha256": "846db92576b15361fd519aaf9400f3b229c07bd2756b6b95b7fc9651bc22a8da"
+      "sha256": "bc8e614dfda22b784e4510912394f873e111bf2719699ebd3840cae6e554c32e"
     },
     "runtime/release_repository_context.py": {
       "dependencies": [
@@ -4835,7 +4839,7 @@
         "runtime/release_repository_context.py"
       ],
       "index_state": "verified",
-      "sha256": "e18c85532acc83f7d0260a373d66543822c7f8d2f01cd41ee8bacf55e9037ecb"
+      "sha256": "13d417fa4f4bec8214104434bc0b2ce370d26121dbeaff2144cedd6211ea4ec6"
     },
     "runtime/remote_member_execution.py": {
       "dependencies": [
@@ -4986,7 +4990,7 @@
         "runtime/wal_transaction.py"
       ],
       "index_state": "verified",
-      "sha256": "4b5fea7bf8fe9d5656d451a58bfbd7acb4929ef97c6c3d2567fcf6ae1b3989ea"
+      "sha256": "61a94c8ca71dac8bf509caafc900463c7cace74da7188ff82958f255400e0bea"
     },
     "runtime/resource_storage.py": {
       "dependencies": [
@@ -5040,11 +5044,12 @@
         "runtime/file_lock.py",
         "runtime/json_io.py",
         "runtime/project_revision_succession.py",
+        "runtime/release_campaign.py",
         "runtime/test_profiles.py",
         "runtime/wal_transaction.py"
       ],
       "index_state": "verified",
-      "sha256": "b0309c4d8e1dfb1421e3e099a4c1447a14997de07658f74f2745b912f84b57d8"
+      "sha256": "0e95528c4cc4c86455ffadd276c6d7c7541d3d95c6fd2f202e707bbb82f9c6e5"
     },
     "runtime/runtime_lifecycle.py": {
       "dependencies": [
@@ -6265,7 +6270,7 @@
         "runtime/secure_publish.py"
       ],
       "index_state": "verified",
-      "sha256": "6bbcc5dd67534139399faaea3f69eac5f9cdc5dc734f856f6c3c158275927d7a"
+      "sha256": "48266234f288aa8658751bc979c02d5c9dc0be7232259ec780e46b7c1c7307e3"
     },
     "runtime/source_coverage.py": {
       "dependencies": [
@@ -6339,7 +6344,7 @@
         "runtime/workflow_inputs.py"
       ],
       "index_state": "verified",
-      "sha256": "8de4b5291b1e7fdf2d4911238e5940cd1eaefc2221ad1f79d5d9810b326f796a"
+      "sha256": "a7ba2275add07d81fdeadfdd830093702f87b144e06bcdf8952f7e151b3d8e98"
     },
     "runtime/studio_api.py": {
       "dependencies": [
@@ -6381,7 +6386,7 @@
         "runtime/studio_models.py"
       ],
       "index_state": "verified",
-      "sha256": "02ba9a2efe85ff567a55bd24aefe1321059692401daee67a64fba1e2e839696f"
+      "sha256": "f566164b36c14b53a4950853bd2cbc86c713b1469bc2e5db5bbb10010ae2020e"
     },
     "runtime/studio_catalog_status.py": {
       "dependencies": [
@@ -6528,7 +6533,7 @@
         "runtime/work_admission.py"
       ],
       "index_state": "verified",
-      "sha256": "cd176e68f18ad436fc70eb814e2956dc17c8598ccb1a28df7dbcc0b1b92ef62e"
+      "sha256": "12a2d00a7a7df5e5be780b9e4707b519535c97d3ac8e9d3662d91093dc52c1e0"
     },
     "runtime/test_runner.py": {
       "dependencies": [
@@ -6661,7 +6666,7 @@
         "runtime/test_runner.py"
       ],
       "index_state": "verified",
-      "sha256": "baaad2c39a9aa914c24b084e45503659bda79228b7a7c53334fdcc83dd8ba929"
+      "sha256": "da70bbc11be878e786ae12d1eecc33b14531fd57eb4e214308632c5f85e9d691"
     },
     "runtime/verification_receipts.py": {
       "dependencies": [
@@ -6697,7 +6702,7 @@
         "runtime/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "53aec639ff18e73788f3b3fa6ad5d3666b76cc1005e56061f451996f4d62c750"
+      "sha256": "09bfc3b59e619a7422cc1ca1dab1a8d1232211c5b8aacd20147e9f13821070a2"
     },
     "runtime/vscode_model_bridge.py": {
       "dependencies": [
@@ -6875,7 +6880,7 @@
         "runtime/workflow_resume.py"
       ],
       "index_state": "verified",
-      "sha256": "1589a1b8ad277be5c0d9277ee90adb117aa55bff7d62f05f9e2e0719e89ef84f"
+      "sha256": "97c834b86709bb089af62a410eae37ab5b7a31eba47eeed692f2549f3aad984d"
     },
     "runtime/workflow_worker.py": {
       "dependencies": [
@@ -6912,7 +6917,7 @@
         "runtime/workflow_studio.py"
       ],
       "index_state": "verified",
-      "sha256": "44bc8168801318e9225fd975ee734a0fa8b3f58e0e860848c934716630cde451"
+      "sha256": "f484c0c2221881b1805e2ec330e588a2ead48caeb8096869fd0f8537b0f67238"
     },
     "runtime/workspace_manager.py": {
       "dependencies": [
@@ -7380,7 +7385,7 @@
         "runtime/json_io.py"
       ],
       "index_state": "verified",
-      "sha256": "cdfa56c3875243c6a3b2e2a703483e780370a838b5762d26669184710a8d9eba"
+      "sha256": "e49acddec8096874774839ccebd41f481189979708f134ce40c469d4693ad15f"
     },
     "scripts/build_python_surface_ownership.py": {
       "dependencies": [
@@ -7409,7 +7414,7 @@
         "runtime/guarded_registry_projection.py"
       ],
       "index_state": "verified",
-      "sha256": "ad54d8bc0b703b1adbd11ba61accda868d584c97dbdc3dd78ee7aab30638ef58"
+      "sha256": "14e99e60dc1e65673fc3deedd585ec62a2a688f954f4dab47085103ce0911543"
     },
     "scripts/build_registry_graphs.py": {
       "dependencies": [
@@ -7444,7 +7449,7 @@
         "scripts/run_release_stage_owner.py"
       ],
       "index_state": "verified",
-      "sha256": "562f9b3f146a5e144be33ad1abaa6abf89e153ab8de271e6e17daa16fdb39c7a"
+      "sha256": "ab0dd2ee2ddcb1c23a942d9a01dd5d5e34029a2c5f9f150b9088b9bfd5df65dc"
     },
     "scripts/build_semantic_capability_index.py": {
       "dependencies": [
@@ -7775,7 +7780,7 @@
         "scripts/migration/sync_skill_packaging.py"
       ],
       "index_state": "verified",
-      "sha256": "0b54f08964389bf3d458fab1599b934dd10ac5008f4f5959ff56bedfa8bb3c42"
+      "sha256": "32bf6cf06ce0e8632f66def1e40fabf71c53fb90217a8da7ca1aaa87bf0a8483"
     },
     "scripts/migrate_resource_ledger.py": {
       "dependencies": [
@@ -7920,7 +7925,7 @@
         "scripts/run_release_stage_owner.py"
       ],
       "index_state": "verified",
-      "sha256": "aeb1bf0633264d15fa325c7705a184feb99275a0f6e3490ba20f7a36bd38a03f"
+      "sha256": "d2cd7e5a30e459dc7bd3be204ca84abe1fa86bd1c396d0e6cec6a0334fe8e747"
     },
     "scripts/probe_native_job_containment.py": {
       "dependencies": [
@@ -8361,7 +8366,7 @@
         "scripts/run_release_stage_owner.py"
       ],
       "index_state": "verified",
-      "sha256": "ba3e074801a405f6ad920ec7ae3bdd385adff5106bd3f9abd2bac35b42506f76"
+      "sha256": "150297522643049cdc3a5fe3eae4121e9c1a8a1743694aebda4c7de77d8ab233"
     },
     "scripts/run_release_candidate_dry.py": {
       "dependencies": [
@@ -8404,7 +8409,7 @@
         "runtime/test_profiles.py"
       ],
       "index_state": "verified",
-      "sha256": "9d65c6e684e41c81741a8d36a7a88bc8228384a4f67b28140f62285574e527fb"
+      "sha256": "d4b94e4f930f40873322e2476b46cccafa0f990e41c4ebf6732661d606a18206"
     },
     "scripts/sanitize_host_bound_cleanup_evidence.py": {
       "dependencies": [
@@ -8477,7 +8482,7 @@
         "conftest.py"
       ],
       "index_state": "verified",
-      "sha256": "34fd3b8486c667ff57940765d73b2034391a347fc4cae10448c757c8f5cedd80"
+      "sha256": "a907b20df83e36a06671a6df7d0d587c6e1841151dd2f14775bcc0c0b798144b"
     },
     "scripts/verify_evidence_custody.py": {
       "dependencies": [
@@ -8515,7 +8520,7 @@
         "conftest.py"
       ],
       "index_state": "verified",
-      "sha256": "38495481a422517d5e2e8af6f0e1f28127304316be2eb1697873e5575651b986"
+      "sha256": "191b5a9c278814fc8a066a8a4fb67dbe078dad0de9d9e57bf750bebbb2c5f7e1"
     },
     "scripts/verify_release_publication.py": {
       "dependencies": [
@@ -8537,7 +8542,7 @@
         "runtime/version.py"
       ],
       "index_state": "verified",
-      "sha256": "b05474ea1349b47dbe0a9b68cf4240fd1cfdb8bb8ea201286e469f1d861e113e"
+      "sha256": "10ec8fcc32688fa29b5e1f789e4435e50caf073dcc23d77010bcb1381facc81f"
     },
     "sitecustomize.py": {
       "dependencies": [
@@ -9033,7 +9038,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "4785955f8248aca26db458f91ab03fde8a730c4500cefcc3ac24c4cb43c06947"
+      "sha256": "f8d15cd9679ff2d8e662c020c71f37bf7fad8cde5078546291f6c26ec76f8d37"
     },
     "tests/test_audit_regressions_rounds_1_5.py": {
       "dependencies": [
@@ -9197,7 +9202,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "34e4649b7122d6b1187451d107a321c14a41999b4813cd997f9227ee601dd939"
+      "sha256": "356fbbf34a25de46f7d36b3ac0ae6732cef0540b9a3d76c2dce1908372124d9f"
     },
     "tests/test_build_installed_host_control_evidence.py": {
       "dependencies": [
@@ -9234,7 +9239,7 @@
         "tests/test_release_stage_owner.py"
       ],
       "index_state": "verified",
-      "sha256": "c78cced00ef944fa88dcb0451a3f15a919dffe60991d85af7a43316421c4cacb"
+      "sha256": "916f32b2923567a5ef4bda8238b594fb67421ffa475eba3a380b25b6e2b70676"
     },
     "tests/test_build_support_modules.py": {
       "dependencies": [
@@ -9455,7 +9460,7 @@
         "tests/test_sanitation_assurance.py"
       ],
       "index_state": "verified",
-      "sha256": "2f9263d45b54cb7a4a3dd6e2f04a680648395ebfec93f37eeecac520d6d95fa2"
+      "sha256": "ca59091434882e05cb8a0f037e56d13bdf048704fdc34ab81a4c4c87d4b7edad"
     },
     "tests/test_cli_commands.py": {
       "dependencies": [
@@ -9725,7 +9730,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "c78a38b84440bbf26d6d6ddb1d74ba5189b5732c37c72bd70a16e450481fbe79"
+      "sha256": "bb691a2cadecb1e24706e6fc266f847c144679bdd0d0a9fde1a3b2dc43957cd1"
     },
     "tests/test_context_checkpoint_regression.py": {
       "dependencies": [
@@ -9848,7 +9853,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "2440edb389e38492f8cde4a08f5ddc06544dc1423c0a1861701f0180d2d3472f"
+      "sha256": "488b46b192e727bb49e93bc74a71c0ddd466a580f036780099ec8a57b61f564c"
     },
     "tests/test_cybersecurity_provider.py": {
       "dependencies": [
@@ -10129,7 +10134,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "8c0da1b177e1b2cd8fff7da1bcb3ee5f65537115273b6ad9c467554738fef559"
+      "sha256": "2683b2d1da5b4cc4d43210de4e48c667f5de86751fc2a8b6a5b3cb783dcd4908"
     },
     "tests/test_effect_stream_discovery.py": {
       "dependencies": [
@@ -10168,7 +10173,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "5d36eac3c9b02129b0a6da9a6f9e8faaf25a906c60262b837294db30c671a669"
+      "sha256": "3c1a82e6ea1522ac583bc6d80f72cafe05870161bb09ee85381bdc81b37b30bf"
     },
     "tests/test_engineering_intelligence.py": {
       "dependencies": [
@@ -10550,7 +10555,7 @@
         "tests/test_remote_model_bridge.py"
       ],
       "index_state": "verified",
-      "sha256": "50ca44291e27c7ce861e9b84158b0398cf078275d81076bc50846f9ab133c6da"
+      "sha256": "d27991256b5d59e361892edf441ec0d8a1b06230be8aaa35c2c490df03b73e8b"
     },
     "tests/test_generated_artifacts.py": {
       "dependencies": [
@@ -10565,7 +10570,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "c87678fa0e40220cee96e33c8b646c58809d5bf1dd8f282563cc5a69d862c37a"
+      "sha256": "3e808d17257ad2742ad9196849715d3bb480bf4b7a858150d38d6320eeaeea87"
     },
     "tests/test_generated_dependency_graph.py": {
       "dependencies": [
@@ -10578,7 +10583,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "e578ec0608ecfebc314c3428eba6f567daf03e2da43c40f7a22c3adc95797b43"
+      "sha256": "e75ec378444c8614c8da0ab09af9573b89e4f0240ef9bad185307b1579a7a6f5"
     },
     "tests/test_generation_bound_verdict.py": {
       "dependencies": [
@@ -10632,7 +10637,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "8aec9a1b344cb506653f98f677c06b33f8cb9880ef7fea09092736b7e0d9b61c"
+      "sha256": "aee10add5f40e86679ef31c99fc0cc430e822dbd7c43212054acaa7af565d5e3"
     },
     "tests/test_graphs_and_orchestrations.py": {
       "dependencies": [
@@ -11350,7 +11355,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "b79a192f5c3c10c80fee681bafb633ebf379efdde6d6dd36c4650ca583eccab0"
+      "sha256": "c36a5b5a10990d1e656c7a1adeb3cd29654f9edb104bd0b643d20cf9cf13d3f0"
     },
     "tests/test_mixed_provider_custody.py": {
       "dependencies": [
@@ -11363,7 +11368,7 @@
         "tests/test_remote_model_bridge.py"
       ],
       "index_state": "verified",
-      "sha256": "ec88a69a8807850d850863f8b7a7e632a89b525ee7a30f7b922c219c1ba68cbd"
+      "sha256": "edda54638a94e98fd81090c99af60f3955ff87dc67534b231f4cb7a462b17eb7"
     },
     "tests/test_model_attachment.py": {
       "dependencies": [
@@ -11615,7 +11620,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "e9995fc32da3fbcb0032b30715db30f0df3be87f6febaae53b8d9bcc1ba0c56d"
+      "sha256": "aec7437fb59409206c364c59e60c8bb59ffa6fee28fbab275f162784684fcdec"
     },
     "tests/test_native_bridge_owner.py": {
       "dependencies": [
@@ -11657,7 +11662,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "e9a359e75aad05c4589873f5741586718b96b3045021412667d27f2ec7269d42"
+      "sha256": "6840adf504f0fda14e11cb4e1d672b074a4fed03e8c4d26d87a88f340b7bc9ae"
     },
     "tests/test_nsai_knowledge.py": {
       "dependencies": [
@@ -11836,10 +11841,12 @@
     "tests/test_operational_ledger_consumer_proof.py": {
       "dependencies": [
         "conftest.py",
+        "runtime/__init__.py",
+        "runtime/operational_gap_ledger.py",
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "8b0aeaec7ce1a69c407b6c4b41517adfe2be54bf7c63f9541653df26deaf8bd7"
+      "sha256": "77c2ad3f3fdd473a1abbf6fd0dedc4718d650891148489cef3d85891d45fcb62"
     },
     "tests/test_operational_observers.py": {
       "dependencies": [
@@ -11920,7 +11927,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "6e9d73837e39503b2701f259928003bf61b2476df389a3b3d33eefd66ad16537"
+      "sha256": "d6a629521c2e78521a9d947e029a0aae0f6d7958d6424f1563eedc42d79b8933"
     },
     "tests/test_output_root_grant_integrity.py": {
       "dependencies": [
@@ -11931,7 +11938,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "08a2d44bdc04a35ddf2d86cf42cd60d812e7c8bc5983e2aff6786bb9c8621b8b"
+      "sha256": "b9d5d30725bd2977e1bd2caa97a134ba8f07692ce4c5b5fde70f405b8eb52ee5"
     },
     "tests/test_output_roots.py": {
       "dependencies": [
@@ -12099,7 +12106,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "bc5757a17869810ad174b690eb34e974ad4e3b5a5ed54e6b04b23982f08bde46"
+      "sha256": "0b23b9c85ca4cc3d565c735e2443f943c50905895ced6c65f187591704be4d63"
     },
     "tests/test_portable_audit_bundle.py": {
       "dependencies": [
@@ -12126,12 +12133,18 @@
       "dependencies": [
         "conftest.py",
         "runtime/__init__.py",
+        "runtime/release_artifacts.py",
+        "runtime/release_audit.py",
         "runtime/release_campaign.py",
+        "runtime/resource_lifecycle.py",
+        "runtime/test_profiles.py",
+        "runtime/verification_status.py",
         "scripts/pre_candidate_hygiene.py",
+        "scripts/run_release_stage_owner.py",
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "708952eb299386b9e45d0d572fc0ac79987305f295bd6176cc86a394fa415791"
+      "sha256": "684e9fa490663fff6dd2f5c2afcdbfaf265548597da6519d6567aec62e9211a5"
     },
     "tests/test_prepared_group_operation_approval.py": {
       "dependencies": [
@@ -12160,10 +12173,11 @@
         "runtime/workflow_studio.py",
         "tests/__init__.py",
         "tests/test_model_group_preparation.py",
-        "tests/test_workflow_studio.py"
+        "tests/test_workflow_studio.py",
+        "tests/workflow_group_owner_fixture.py"
       ],
       "index_state": "verified",
-      "sha256": "daf0656a650ba84a8a13ede929b5f694e647610abfc9cdaf45b7c76c503e71d7"
+      "sha256": "5dd8c85e14c5c2895f159b3426fb228a3821f92a83641bd5361aa43e555019fb"
     },
     "tests/test_primitive_authority.py": {
       "dependencies": [
@@ -12392,7 +12406,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "9460701b66433067274ef098ab4b67160c5e9ab63fac13a4c50173c5af129bb7"
+      "sha256": "494e3ba738c7b39ba926c71e642c4e6ee8dc1e1013ffa324b47b27aa808aa675"
     },
     "tests/test_project_map_history_archive.py": {
       "dependencies": [
@@ -12613,10 +12627,12 @@
     "tests/test_public_repository_surface.py": {
       "dependencies": [
         "conftest.py",
+        "runtime/__init__.py",
+        "runtime/release_identity.py",
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "3eafaf8fd003d5ae153844b98ac713d671dc39d56f64a97c7f9dc66c284125e9"
+      "sha256": "f769638aa294c86ba2e24c6d65cc6de0de8ee0eab69473e195c1fc056a57eff2"
     },
     "tests/test_publication_custody_guard.py": {
       "dependencies": [
@@ -12671,7 +12687,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "36f6c7c5a521322661bdcd40b875e996da1edb542051277aa4cd8d18515cc25d"
+      "sha256": "0863094ccfba721f34836d718d1948d918d36d0ac17de99f774059e41a87cf1b"
     },
     "tests/test_quarantine_paths.py": {
       "dependencies": [
@@ -12884,7 +12900,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "f6a1c8103691be756c68e63f60e2b75027e96da8a7889ae33ea669df8ab16f81"
+      "sha256": "d6eb70e168ae12d84add269afff339494d3558f3c5f5e2f46ede2bee201845eb"
     },
     "tests/test_rel008_assimilation.py": {
       "dependencies": [
@@ -12907,10 +12923,11 @@
         "conftest.py",
         "runtime/__init__.py",
         "runtime/release_certification.py",
+        "runtime/release_identity.py",
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "e0dc1c0ea82c50d6c1713b794bf47c8480274e3e35ec67a9a26a4d3ae6c2df6f"
+      "sha256": "313a9e794c732fe2c58da0c9b84357a256e24944d6ff4922ce23364c00d1a769"
     },
     "tests/test_release_artifacts.py": {
       "dependencies": [
@@ -12923,7 +12940,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "c9387d51335381ea96e046e87cdcb607c537bd6b697961c97f6a99a70135e301"
+      "sha256": "0f833c70def4dbb4cc4d9bbfb5304f1f57100feb1db4406c822411b0fee2ddc1"
     },
     "tests/test_release_audit.py": {
       "dependencies": [
@@ -12945,7 +12962,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "1eb71e06e3117637f23e0f0bd7eae813df3291cd2ad9fd0306295426714e1b41"
+      "sha256": "330bdf5538863c0b5b1b7235b56ea0753ed5955a971a20fb1c4ec186ff64aab7"
     },
     "tests/test_release_boundary_diff.py": {
       "dependencies": [
@@ -13042,7 +13059,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "fa19d81f0612cca9186f6fc1f6ad596ea6f9dfd3a8816020ba996fb62915a024"
+      "sha256": "ec7147525725f4300a2954df8e00c5b8ba79726c8c883bfcd48660d53bcebee9"
     },
     "tests/test_release_evidence_budget.py": {
       "dependencies": [
@@ -13135,11 +13152,13 @@
     "tests/test_release_invariants.py": {
       "dependencies": [
         "conftest.py",
+        "runtime/__init__.py",
+        "runtime/release_boundary.py",
         "scripts/verify_release_invariants.py",
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "3d0bfb9bce8c494f34484f996d23f9ce3d2316e7d1d742c07704fea651a87a05"
+      "sha256": "b3ba9124207b610b477ca3af609f2a5d0b0257173dd3557a645530f6094753e5"
     },
     "tests/test_release_mutation_probe.py": {
       "dependencies": [
@@ -13185,6 +13204,21 @@
       ],
       "index_state": "verified",
       "sha256": "ab0455be9703e652a23ace7bc12e036f1eece3528a6d32768c15470fe2e40f03"
+    },
+    "tests/test_release_process_custody.py": {
+      "dependencies": [
+        "conftest.py",
+        "runtime/__init__.py",
+        "runtime/execution_context.py",
+        "runtime/process_supervisor.py",
+        "runtime/release_process_custody.py",
+        "runtime/resource_lifecycle.py",
+        "runtime/test_profiles.py",
+        "runtime/test_runner.py",
+        "tests/__init__.py"
+      ],
+      "index_state": "verified",
+      "sha256": "05d8d41a30b2fa36206f171b22788d595dce4bd844aae83b0b3096e8653f9315"
     },
     "tests/test_release_source_identity.py": {
       "dependencies": [
@@ -13317,6 +13351,7 @@
         "runtime/model_execution_group.py",
         "runtime/model_group_preparation.py",
         "runtime/provider_gateway.py",
+        "runtime/remote_member_execution.py",
         "runtime/remote_model_attachment.py",
         "runtime/remote_provider_adapters.py",
         "runtime/remote_provider_placement.py",
@@ -13328,11 +13363,13 @@
         "tests/__init__.py",
         "tests/test_model_group_preparation.py",
         "tests/test_remote_group_attachment.py",
+        "tests/test_remote_member_effect_owner.py",
         "tests/test_remote_model_bridge.py",
+        "tests/test_trust_boundaries.py",
         "tests/workflow_group_owner_fixture.py"
       ],
       "index_state": "verified",
-      "sha256": "04238fa1905acfb605cfa4bc77109f23d3c62c85187c1c67fd3e394dd07aa002"
+      "sha256": "637c2d7311f34bade1ad4282ee8659db146440b037dfda41f0e9be1553537d52"
     },
     "tests/test_remote_member_effect_owner.py": {
       "dependencies": [
@@ -13347,7 +13384,7 @@
         "tests/test_remote_model_bridge.py"
       ],
       "index_state": "verified",
-      "sha256": "5603a8b71cbc6d81b9a58fa5952d3fb80a95b847b01f5b96bc10fe0483a8ee07"
+      "sha256": "2e008efc9aff783a0eb8bada31321d4dfe5cac63070ca4c900ae997871040409"
     },
     "tests/test_remote_model_bridge.py": {
       "dependencies": [
@@ -13384,7 +13421,7 @@
         "tests/test_remote_model_bridge.py"
       ],
       "index_state": "verified",
-      "sha256": "a7731ac0501d9ddfeac1a1b2aa40246fd9c17f60bb1b2a1da995bd6f8bcf461a"
+      "sha256": "a4c08ebbd180059691a13cd514974018f83979ebe3b19430ed582486c3b57762"
     },
     "tests/test_remote_profile_asset_layout.py": {
       "dependencies": [
@@ -13450,7 +13487,7 @@
         "tests/test_remote_model_bridge.py"
       ],
       "index_state": "verified",
-      "sha256": "a59651fef0422a80a4fae872b2a3d15cc37c70aeb404459bc0235c13e3e27631"
+      "sha256": "529addb76a996c5e30c6a93a06cba275e7d83295bf54af8628abff6e07a22e1f"
     },
     "tests/test_remote_service_protocols.py": {
       "dependencies": [
@@ -13470,11 +13507,12 @@
         "conftest.py",
         "runtime/__init__.py",
         "runtime/test_profiles.py",
+        "runtime/version.py",
         "scripts/verify_repair_operations.py",
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "394a17f1bb36f0e562284da29a21c23aa5baf65e8ac317c5e168ddd8726f036c"
+      "sha256": "536944c1ca3abcd05c3403453ab404bf74594fd0a68e2eed06b77e236b601ad0"
     },
     "tests/test_repair_root_analysis.py": {
       "dependencies": [
@@ -13647,15 +13685,17 @@
         "conftest.py",
         "runtime/__init__.py",
         "runtime/project_revision_succession.py",
+        "runtime/release_campaign.py",
         "runtime/release_signing.py",
         "runtime/revision_campaign_lifecycle.py",
+        "runtime/source_boundary.py",
         "runtime/test_profiles.py",
         "runtime/wal_transaction.py",
         "tests/__init__.py",
         "tests/test_project_revision_succession.py"
       ],
       "index_state": "verified",
-      "sha256": "285ebd546fc9fafec4a854fb2201f9d5d6a91052a02ca34287e8f416de2fd2ef"
+      "sha256": "9283cc587dc0b2ccb7b86afcadb71e9f2d53b25af20b7771266503d20c33d942"
     },
     "tests/test_rollout_inventory.py": {
       "dependencies": [
@@ -13708,11 +13748,12 @@
         "conftest.py",
         "runtime/__init__.py",
         "runtime/mutating_producer_registry.py",
+        "runtime/operational_gap_ledger.py",
         "runtime/runtime_state_ownership.py",
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "46669a0d7ae9297a2d59eb9dfa9d6d96fae2986b9a9f18f2b22704eb32594b26"
+      "sha256": "9403751ba36759c50e971e5c287fa684acf03d3731c4ab89c6900b1906cde013"
     },
     "tests/test_runtime_wave4.py": {
       "dependencies": [
@@ -13843,7 +13884,7 @@
         "tests/test_workflow_studio.py"
       ],
       "index_state": "verified",
-      "sha256": "0ed579ce6d3063fa18763049e4c94b0cba146fd7d93eaddf55e6d027e0e85a45"
+      "sha256": "fd3160b6e0350f93bd4e186de040d5ba7483221df31658e1e925557cbdd25bdc"
     },
     "tests/test_secret_sanitizer_regression.py": {
       "dependencies": [
@@ -14980,11 +15021,12 @@
         "runtime/engineering_os_paths.py",
         "runtime/semantic_surfaces.py",
         "runtime/source_boundary.py",
+        "runtime/source_freeze.py",
         "runtime/usage_memory.py",
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "9229627b5ad29b93a1e33fe22284181ae834d7008d96b006ce1c647d11e5ddfa"
+      "sha256": "305d552ae8573fb4cddf013db76ce2283e77d5fc7dbea766cfc355a8be2684c1"
     },
     "tests/test_source_boundary_conformance.py": {
       "dependencies": [
@@ -15148,12 +15190,18 @@
       "dependencies": [
         "conftest.py",
         "runtime/__init__.py",
+        "runtime/engineering_os_paths.py",
+        "runtime/hash_utils.py",
+        "runtime/local_model_runtime.py",
+        "runtime/provider_gateway.py",
         "runtime/repository_scope.py",
         "runtime/structural_integrity.py",
+        "scripts/run_installed_operational_owner.py",
+        "scripts/run_release_stage_owner.py",
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "bfe0195741c90bd4a10738864478d56ce086551cdf88247c2f93e493fd258ea1"
+      "sha256": "4b969aa23ac9e4be90cddefaeb33d6ea7927ce1592e26fe5387cc77ddcf5b244"
     },
     "tests/test_structural_integrity_reconciliation.py": {
       "dependencies": [
@@ -15289,7 +15337,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "5fcad3a290c8ce0bd93edfb79cc283e92ff4db880b8ee5bbb6de150d6f88fce2"
+      "sha256": "011215650302f554417d80d4014b1f0257e2b156ea9c40190f619c50a8bd9c0b"
     },
     "tests/test_test_evidence_inputs.py": {
       "dependencies": [
@@ -15311,7 +15359,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "0ecd213a1bc7dbd20507c721ce5a701b6cda3c225f536b73222f37b2dba9b645"
+      "sha256": "dff6134ee2e4af8eaecab8ec49fa2df8d75de700f211ae85531b484ba3a54955"
     },
     "tests/test_test_runner_controls.py": {
       "dependencies": [
@@ -15324,7 +15372,7 @@
         "tests/pytest_guards.py"
       ],
       "index_state": "verified",
-      "sha256": "eb3629c34e17a48bf691ad5df3017c2be12148f6a0791644c95d897ec4cf9f63"
+      "sha256": "85ce82dc67cd452fa3a2accff82688228afca3012c967b81c9291899b0c8879c"
     },
     "tests/test_tie_fusion.py": {
       "dependencies": [
@@ -15534,13 +15582,17 @@
         "runtime/__init__.py",
         "runtime/input_files.py",
         "runtime/project_revision_succession.py",
+        "runtime/release_signing.py",
+        "runtime/revision_campaign_lifecycle.py",
         "runtime/test_profiles.py",
         "runtime/verification_inputs.py",
+        "runtime/verification_receipts.py",
         "tests/__init__.py",
+        "tests/test_revision_campaign_lifecycle.py",
         "tests/verification_fixtures.py"
       ],
       "index_state": "verified",
-      "sha256": "004544a987469e9ee97e8a66a1a4b1dba579d13aba0dd307b0430704711e4f5a"
+      "sha256": "7d34a2268621f0bf5b7f46c0893c97a01de7d3f52cc24c66ba85383e6dcbe85f"
     },
     "tests/test_verification_receipts.py": {
       "dependencies": [
@@ -15717,7 +15769,7 @@
         "tests/test_workflow_studio.py"
       ],
       "index_state": "verified",
-      "sha256": "7e28049e835d839696297d6da152559805ccdff160f11edf9d61f8501d1ecd78"
+      "sha256": "0ece224910264e1e64e7db9c58ebed52e0501d13759c6b58c62986cc762b4a9f"
     },
     "tests/test_workflow_group_config.py": {
       "dependencies": [
@@ -15749,7 +15801,7 @@
         "tests/workflow_group_owner_fixture.py"
       ],
       "index_state": "verified",
-      "sha256": "3e5acb930f2f47124295d8881e502f28a8bd7b221574a32ebad0feb6fee96ad3"
+      "sha256": "b3bbaec49eb562fe59b74acd016e7ee1e7ccae729434f5b737049934b596fb75"
     },
     "tests/test_workflow_group_transport.py": {
       "dependencies": [
@@ -15770,7 +15822,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "94980c437476989ca58366964345bbc3dbf3655741be1b927ffd751f2245919f"
+      "sha256": "30353d464f9b7fd519c18d409eb300f6e14dfacfef1475e8457f1624ad88bff0"
     },
     "tests/test_workflow_resume.py": {
       "dependencies": [
@@ -15926,7 +15978,7 @@
         "tests/test_agent_governed_integration.py"
       ],
       "index_state": "verified",
-      "sha256": "fcd56ee9a6e2421d8738cb5b1487346665e8f244348dbc833da271990c143cf7"
+      "sha256": "2d21fcf662775371298c32485028ce1df321c5fbecb6c4558e0ce2a0b466cde4"
     }
   },
   "groups": [
@@ -16225,7 +16277,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "process-recovery",
-      "input_sha256": "2f0c5e2d700bf5268e39b7571db1750d0e3e193615a8f071f4f515047a3d0101",
+      "input_sha256": "58a8f1a57edfe6e3e3a3cb2d20b935f9ce1d6221c7717e33bf10f95222c8b2e5",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -16907,7 +16959,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "exact-installed",
-      "input_sha256": "9d5f6e207a2e83bcdf5b84f72add743653f7c01d6cd82bd7b6405e2b917fddfd",
+      "input_sha256": "fb120ad59e032610010071fe3ec1e8aef957a4ce35bb8225efd9965643933a33",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -17567,7 +17619,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "release-build",
-      "input_sha256": "4576da6076f11c9a428c5598768779fc801cb30f7a82085f2efeecb89ba32fb1",
+      "input_sha256": "fb6ca98637a319fb489e700ef3002a50414b98b5a57e416a75829aa23dc9cd53",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -18130,7 +18182,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "release-audit",
-      "input_sha256": "8315360447204399ecba9513f019ee19dbc392678798c516e6d9b7b54ea0fd7d",
+      "input_sha256": "494be28a890f0f0da249a3adaa4651d9d2f21c2fd41a5e74ff059d2086fcfc60",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -18464,6 +18516,7 @@
         "runtime/execution_context.py",
         "runtime/execution_contract.py",
         "runtime/execution_placement.py",
+        "runtime/external_evidence.py",
         "runtime/external_toolchain.py",
         "runtime/file_lock.py",
         "runtime/foundry_studio_bridge.py",
@@ -18484,6 +18537,8 @@
         "runtime/gremlin/events.py",
         "runtime/gremlin/health.py",
         "runtime/gremlin/host_configuration.py",
+        "runtime/gremlin/host_enforcement_backend.py",
+        "runtime/gremlin/host_process_observer.py",
         "runtime/gremlin/identity.py",
         "runtime/gremlin/intervention.py",
         "runtime/gremlin/observers.py",
@@ -18504,6 +18559,7 @@
         "runtime/isolated_sandbox.py",
         "runtime/json_io.py",
         "runtime/knowledge_foundry.py",
+        "runtime/licensing.py",
         "runtime/llama_cpp_capabilities.py",
         "runtime/local_model_runtime.py",
         "runtime/member_execution.py",
@@ -18556,9 +18612,12 @@
         "runtime/provider_gateway.py",
         "runtime/python_surface_certification.py",
         "runtime/registry.py",
+        "runtime/registry_envelope.py",
         "runtime/release_artifacts.py",
+        "runtime/release_audit.py",
         "runtime/release_campaign.py",
         "runtime/release_identity.py",
+        "runtime/release_process_custody.py",
         "runtime/release_repository_context.py",
         "runtime/release_signing.py",
         "runtime/release_source_identity.py",
@@ -18627,8 +18686,13 @@
         "scripts/build_python_dependency_ownership.py",
         "scripts/build_registry_envelope_inventory.py",
         "scripts/migration/sync_skill_packaging.py",
+        "scripts/pre_candidate_hygiene.py",
         "scripts/reconcile_commissioned_skill_registry.py",
         "scripts/reconcile_declared_tool_hashes.py",
+        "scripts/reconcile_unverified_operational_controls.py",
+        "scripts/run_installed_operational_owner.py",
+        "scripts/run_release_candidate.py",
+        "scripts/run_release_stage_owner.py",
         "templates/generated/domain_tool.py",
         "tests/__init__.py",
         "tests/pytest_guards.py",
@@ -18638,7 +18702,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "structural-adversarial",
-      "input_sha256": "82bf343641aab6fd7ee91ee06c6dda615caf6ce5d56df8e3d1bbcb73be6a053a",
+      "input_sha256": "0fe762d78f15553e3963a170daae82ef816981d014e6a347172d9310d09949fb",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -18892,6 +18956,11 @@
         "extension/src/mcpModelFabricBridge.js",
         "extension/src/mcpMutationAuthority.js",
         "extension/src/mcpRuntimeObservation.js",
+        "extension/src/nsaiActivityClient.js",
+        "extension/src/nsaiActivityCss.js",
+        "extension/src/nsaiActivityMessages.js",
+        "extension/src/nsaiActivityView.js",
+        "extension/src/nsaiChat.js",
         "extension/src/ollamaProvider.js",
         "extension/src/operationAuthority.js",
         "extension/src/processTree.js",
@@ -18975,6 +19044,7 @@
         "extension/tests/mcp-project-authority.test.js",
         "extension/tests/mcp-runtime-observation.test.js",
         "extension/tests/mcp-server.test.js",
+        "extension/tests/nsai-activity.test.js",
         "extension/tests/ollama-provider.test.js",
         "extension/tests/operation-authority.test.js",
         "extension/tests/operational-fault-recovery-walk.test.js",
@@ -20098,6 +20168,7 @@
         "tests/test_release_preflight.py",
         "tests/test_release_preflight_inputs.py",
         "tests/test_release_preflight_integration.py",
+        "tests/test_release_process_custody.py",
         "tests/test_release_source_identity.py",
         "tests/test_release_stage_owner.py",
         "tests/test_release_state_source_boundary.py",
@@ -20579,6 +20650,11 @@
         "extension/src/mcpModelFabricBridge.js",
         "extension/src/mcpMutationAuthority.js",
         "extension/src/mcpRuntimeObservation.js",
+        "extension/src/nsaiActivityClient.js",
+        "extension/src/nsaiActivityCss.js",
+        "extension/src/nsaiActivityMessages.js",
+        "extension/src/nsaiActivityView.js",
+        "extension/src/nsaiChat.js",
         "extension/src/ollamaProvider.js",
         "extension/src/operationAuthority.js",
         "extension/src/processTree.js",
@@ -20662,6 +20738,7 @@
         "extension/tests/mcp-project-authority.test.js",
         "extension/tests/mcp-runtime-observation.test.js",
         "extension/tests/mcp-server.test.js",
+        "extension/tests/nsai-activity.test.js",
         "extension/tests/ollama-provider.test.js",
         "extension/tests/operation-authority.test.js",
         "extension/tests/operational-fault-recovery-walk.test.js",
@@ -21775,6 +21852,7 @@
         "tests/test_release_preflight.py",
         "tests/test_release_preflight_inputs.py",
         "tests/test_release_preflight_integration.py",
+        "tests/test_release_process_custody.py",
         "tests/test_release_source_identity.py",
         "tests/test_release_stage_owner.py",
         "tests/test_release_state_source_boundary.py",
@@ -22001,7 +22079,7 @@
         "tests/verification_fixtures.py",
         "tests/workflow_group_owner_fixture.py"
       ],
-      "timeout_seconds": 1200.0
+      "timeout_seconds": 2400.0
     },
     {
       "base_inputs": [
@@ -22289,7 +22367,7 @@
       "disk_consumption_limit_bytes": 51539607552,
       "disk_work_units": 6,
       "group": "derived-integrity",
-      "input_sha256": "60eb4aabc55c73287d82b9fef2bb1aae295221041e96c7527dea7d703353d13f",
+      "input_sha256": "0bd29a3b08f3631852cc4cc805ebfc79be78fcb5826e12b26d9ea5e357466225",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -23157,7 +23235,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "core-a-f",
-      "input_sha256": "0482453f382f749ac42b01dfc26cc02975be38f8829c60cc4b0a88f0992d352b",
+      "input_sha256": "cafe310e754d8225288cffd6b3b4093706bfad3eebc6a87d408271f74c370d89",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -24374,7 +24452,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "core-g-m",
-      "input_sha256": "1b34fc891ed29bdd03802e42f2cb0ef3bd85fb1e20a60b503a645b69663e9e00",
+      "input_sha256": "322122478ed53f839c8b74a7633e6fd6ad57627e59b05e367a90a636a4e66517",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -25587,6 +25665,7 @@
         "tests/test_release_preflight.py",
         "tests/test_release_preflight_inputs.py",
         "tests/test_release_preflight_integration.py",
+        "tests/test_release_process_custody.py",
         "tests/test_release_source_identity.py",
         "tests/test_release_stage_owner.py",
         "tests/test_release_state_source_boundary.py",
@@ -25767,7 +25846,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "core-n-s",
-      "input_sha256": "37a00ad3810f8abe44c9dd3676840e3d5ba0e7414c79915ea6f3d85afec09464",
+      "input_sha256": "3dac0a5b4434a9d72278aa3640cb833eeaa5b6aa1d4ab008adb02f7b8f32caf0",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -26395,6 +26474,7 @@
         "tests/test_release_preflight.py",
         "tests/test_release_preflight_inputs.py",
         "tests/test_release_preflight_integration.py",
+        "tests/test_release_process_custody.py",
         "tests/test_release_source_identity.py",
         "tests/test_release_stage_owner.py",
         "tests/test_release_state_source_boundary.py",
@@ -26571,7 +26651,7 @@
         "tests/test_workflow_studio.py",
         "tests/workflow_group_owner_fixture.py"
       ],
-      "member_count": 280,
+      "member_count": 281,
       "members": [
         "tests/test_native_bridge_owner.py",
         "tests/test_native_job_operating_probe.py",
@@ -26682,6 +26762,7 @@
         "tests/test_release_preflight.py",
         "tests/test_release_preflight_inputs.py",
         "tests/test_release_preflight_integration.py",
+        "tests/test_release_process_custody.py",
         "tests/test_release_source_identity.py",
         "tests/test_release_stage_owner.py",
         "tests/test_release_state_source_boundary.py",
@@ -26856,7 +26937,7 @@
       ],
       "parallel_safe": false,
       "scan_inputs": [],
-      "timeout_seconds": 1600.0
+      "timeout_seconds": 4800.0
     },
     {
       "base_inputs": [
@@ -27230,6 +27311,8 @@
         "tests/test_agent_governed_integration.py",
         "tests/test_agent_runtime.py",
         "tests/test_model_group_preparation.py",
+        "tests/test_project_revision_succession.py",
+        "tests/test_revision_campaign_lifecycle.py",
         "tests/test_task_execution_plan.py",
         "tests/test_temp2_completeness.py",
         "tests/test_test_evidence_inputs.py",
@@ -27278,7 +27361,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "core-t-z",
-      "input_sha256": "74161a6971da459bed154933e6a02c6f62cd4d170d2afc2e1fbc75a63be60599",
+      "input_sha256": "a5f39d0ce2dcd80e5a4ce5a793f4a3f3a777f34b6d254b698225d244f1e92e82",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -27650,6 +27733,8 @@
         "tests/test_agent_governed_integration.py",
         "tests/test_agent_runtime.py",
         "tests/test_model_group_preparation.py",
+        "tests/test_project_revision_succession.py",
+        "tests/test_revision_campaign_lifecycle.py",
         "tests/test_task_execution_plan.py",
         "tests/test_temp2_completeness.py",
         "tests/test_test_evidence_inputs.py",
@@ -27743,10 +27828,10 @@
       "timeout_seconds": 1600.0
     }
   ],
-  "index_sha256": "222a274013ef0e8c98f2f4f4d779494c031549d25144ea36841beccf21080e1f",
+  "index_sha256": "07e14116ca4bc29cb0d0b3b593264049b78b55d73f24b77643ccf13ed4256c9e",
   "schema_version": "px.test-group-index/1.2",
-  "test_file_count": 602,
-  "topology_sha256": "b7acfcbeb33b312d298f48d3f42a92160dc57eea6c2180b06e0cbbdaa76fdd0a",
-  "tracked_python_file_count": 1434,
-  "verified_file_count": 1434
+  "test_file_count": 603,
+  "topology_sha256": "0c650c48e4fb4b74a0fe7cf8b952f46dc091dac8b86a77bc0cd2125913dd4890",
+  "tracked_python_file_count": 1435,
+  "verified_file_count": 1435
 }

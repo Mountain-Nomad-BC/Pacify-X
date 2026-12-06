@@ -8,7 +8,7 @@ Every figure below was measured against this checkout just before writing.
 
 | | |
 |---|---|
-| Checkout | `C:\Users\Ben\Documents\bootstrap_project\Pacify-X` |
+| Checkout | `%USERPROFILE%\Documents\bootstrap_project\Pacify-X` |
 | Branch / HEAD | `codex/repair-reconcile-20261025` / `9583fcd9` (local, not pushed) |
 | Working tree | 18 modified + 66 untracked (largely inherited; preserved) |
 | Ledger | valid · last checkpoint `…36239` · 44 execution-log records |

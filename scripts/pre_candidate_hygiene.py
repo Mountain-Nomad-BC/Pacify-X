@@ -776,12 +776,20 @@ def assess(
         if cleared_preidentity_lineage
         else None
     )
-    artifact_valid = (
-        artifact.is_file()
-        and not artifact.is_symlink()
-        and artifact.stat().st_size == artifact_size
-        and _sha256(artifact) == artifact_sha256
-    )
+    # Planned-mode artifact identity: a successor whose artifact is not yet built
+    # carries empty planned identity fields. The artifact bytes cannot be judged
+    # pre-build; their identity is authenticated by the package stage owner's
+    # receipt, so the check is deferred (null) rather than failed.
+    planned_artifact_mode = artifact_sha256 == "" and artifact_size == 0 and not _lexists(artifact)
+    if planned_artifact_mode:
+        artifact_valid = None
+    else:
+        artifact_valid = (
+            artifact.is_file()
+            and not artifact.is_symlink()
+            and artifact.stat().st_size == artifact_size
+            and _sha256(artifact) == artifact_sha256
+        )
     reparse: list[dict[str, str]] = []
     preserved_reparse: list[dict[str, str]] = []
     for current, directories, files in os.walk(root, followlinks=False):
@@ -837,6 +845,10 @@ def assess(
         "candidate_lineage_valid": lineage_valid,
         "release_artifact_identity_valid": artifact_valid,
     }
+    # In planned mode the artifact identity cannot be evaluated pre-build; the
+    # ready conjunction excludes it (recorded as deferred/null) instead of
+    # failing the gate on an artifact that does not exist yet.
+    artifact_identity_required = artifact_valid is not None
     ready = (
         assertions["repository_valid"] is True
         and assertions["product_valid"] is True
@@ -848,7 +860,11 @@ def assess(
             "cross_workspace_contamination", "certification_self_contamination",
         ))
         and assertions["candidate_lineage_valid"] is True
-        and assertions["release_artifact_identity_valid"] is True
+        and (
+            assertions["release_artifact_identity_valid"] is True
+            if artifact_identity_required
+            else planned_artifact_mode
+        )
     )
     return {
         "schema_version": SCHEMA,
@@ -923,9 +939,11 @@ def assess(
         },
         "release_artifact_identity_result": {
             "valid": artifact_valid,
+            "planned": planned_artifact_mode,
+            "deferred_until_package_stage": planned_artifact_mode,
             "path": artifact.relative_to(root).as_posix() if _inside(artifact, root) else str(artifact),
-            "sha256": _sha256(artifact) if artifact.is_file() else None,
-            "size": artifact.stat().st_size if artifact.is_file() else None,
+            "sha256": None if planned_artifact_mode else (_sha256(artifact) if artifact.is_file() else None),
+            "size": None if planned_artifact_mode else (artifact.stat().st_size if artifact.is_file() else None),
         },
         "git_identity": {
             "head": _git(root, "rev-parse", "HEAD"),

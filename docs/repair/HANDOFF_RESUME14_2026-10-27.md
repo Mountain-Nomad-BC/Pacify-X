@@ -8,10 +8,10 @@ Written by the successor that received Resume13. Everything marked `VERIFIED_NOW
 
 | Item | Value |
 |---|---|
-| Checkout | `C:/Users/Ben/Documents/bootstrap_project/Pacify-X` |
+| Checkout | `%USERPROFILE%/Documents/bootstrap_project/Pacify-X` |
 | Branch | `codex/repair-reconcile-20261025` |
 | HEAD at handoff | `9583fcd9` (local; not pushed) |
-| Reference worktree | `C:/Users/Ben/Music/Pacify-X-rollout-20261024` @ `5ebc7368`, unchanged |
+| Reference worktree | `%USERPROFILE%/Music/Pacify-X-rollout-20261024` @ `5ebc7368`, unchanged |
 | Status ledger | `docs/repair/REPAIR_STATUS.json`: 105 cards, `reviewed_closed: 0`, zero cards `closed` |
 | Plan | `docs/repair/ROLLOUT_COMPLETION_PLAN.md` (R01–R14, definitions of done) |
 | Last checkpoint / admission | checkpoint `…36232` (`VERIFIED_NOW`) / sessions `repair-resume13-host-discovery` (36231) and `repair-resume13-release-completion` (36228) |
@@ -78,7 +78,7 @@ Because of this, the 2 open `NAMESPACE_MIGRATION_REVIEW_REQUIRED` records stay o
 ## 7. Immediate next command sequence
 
 ```powershell
-$repo = 'C:\Users\Ben\Documents\bootstrap_project\Pacify-X'
+$repo = '%USERPROFILE%\Documents\bootstrap_project\Pacify-X'
 Set-Location $repo
 Test-Path AGENTS.md                                  # re-check governing instructions
 git rev-parse HEAD; git status --porcelain=v2 --branch

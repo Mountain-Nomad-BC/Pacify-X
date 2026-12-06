@@ -65,18 +65,43 @@ def remote_group_fixture(configured, monkeypatch, *, prepare=prepare_remote_fixt
         project_id=plan.project_id,actor_id=fixture["spec"].owner,accountable_owner=fixture["spec"].owner,
         project_root=root,workflow_effect_receipt=fixture["signed"],workflow_task_plan=plan.as_dict(),
         workflow_agent_spec=fixture["spec"],workflow_placements=placements)
-    store=root/"unit-evidence";store.mkdir();trust=root/"unit-trust.json";trust.write_text("{}")
+    # Disposable fixture signer, never enrolled into project/release trust.
+    # These attestations test signed scope consumption around RecordingTransport;
+    # they are not installed-system or real-egress operational evidence.
+    from tests.test_trust_boundaries import _authority
+    from runtime.trusted_evidence import sign_evidence_record
+    from datetime import datetime, timezone
+    from runtime.model_group_preparation import member_attachment
+    import hashlib
+    key, trust, identity, publisher = _authority(root / "unit-authority")
+    store=root/"unit-evidence";store.mkdir()
+    def attest(model, artifact):
+        evidence_id = "branch-" + hashlib.sha256(model.encode()).hexdigest()[:24]
+        _, member = member_attachment(plan.as_dict(), model)
+        value = {"schema_version":"1.0", "evidence_id":evidence_id,
+            "evidence_type":"postcondition", "producer":"trusted-test-producer",
+            "project_id":plan.project_id, "subject_id":"model-branch:"+artifact["artifact_sha256"],
+            "task_id":plan.plan_id, "execution_id":artifact["run_id"], "actor_id":fixture["spec"].owner,
+            "session_id":member["context"]["agent_generation_id"], "created_at":datetime.now(timezone.utc).isoformat(),
+            "result":{"postconditions":{"branch_isolation":True,
+                "independence_commit_before_peer_visibility":True,
+                "process_tree_monitoring":True,"network_attribution":True},
+                "conclusion":"supported", "evidence":[{"evidence_id":evidence_id,
+                    "kind":"independent_observation","origin_id":"disposable-recording-fixture:"+model}]}}
+        signed=sign_evidence_record(value,private_key=key,signature_path=store/(evidence_id+".json.sig"),identity=identity,publisher=publisher)
+        (store/(evidence_id+".json")).write_text(json.dumps(signed),encoding="utf-8")
+        return "evidence:"+evidence_id
     return {**fixture,"root":root,"plan":plan,"group":group,"binding":binding,"gateway":gateway,
-        "executor":executor,"transport":transport,"bindings":bindings,"resolver":TrustedEvidenceResolver(store,trust)}
+        "executor":executor,"transport":transport,"bindings":bindings,"attest":attest,"resolver":TrustedEvidenceResolver(store,trust)}
 
 
 def test_actual_remote_group_owner_observes_native_provider_effects(configured,monkeypatch):
     f=remote_group_fixture(configured,monkeypatch)
     result=f["controller"].execute_governed_group(f["spec"],task_plan=f["plan"].as_dict(),placements=f["placements"],
         approval=True,member_executor=f["executor"],generation_observer=lambda:f["plan"].context_generation,
-        evidence_resolver=f["resolver"],accepted_producers={"unit:producer"},attestation_provider=None,
+        evidence_resolver=f["resolver"],accepted_producers={"trusted-test-producer"},attestation_provider=f["attest"],
         workflow_effect_receipt=f["signed"])
-    assert result["control_state"]=="succeeded",result["member_failures"]
+    assert result["control_state"]=="succeeded",json.dumps(result, indent=2)
     assert len(f["transport"].calls)==1
     receipt=next(iter(result["member_receipts"].values()))
     assert "capacity_release" not in receipt["outcome"]
@@ -84,7 +109,7 @@ def test_actual_remote_group_owner_observes_native_provider_effects(configured,m
     assert receipt["outcome"]["branch_artifact"]
     for effect in f["effects"]:
         assert f["ledger"].fence(effect["idempotency_key"])["disposition"]=="committed"
-    assert not all(row["admitted"] for row in result["assessment"]["branch_assessments"])
+    assert all(row["admitted"] for row in result["assessment"]["branch_assessments"])
 
 
 @pytest.mark.parametrize("field,value",[("origin","https://different.example"),("provider_id","other"),("selected_device","cpu")])
@@ -135,9 +160,21 @@ def test_unconfigured_mixed_prepared_group_refuses_before_gateway_and_run_creati
     persisted=persist_task_execution_plan(root,plan)
     controller=AgentRuntimeController(root)
     before={str(p.relative_to(root)):p.read_bytes() for p in root.rglob("*") if p.is_file()}
+    from runtime.remote_member_execution import _current_local_identity
+    from runtime.model_group_preparation import member_execution_input, member_attachment
     with pytest.raises(PermissionError,match="current configured local provider authority is unavailable"):
-        controller.execute_governed_group(None,task_plan=plan.as_dict(),placements={},approval=True,
-            member_executor=None,generation_observer=None,evidence_resolver=None,accepted_producers=set(),attestation_provider=None)
-    with pytest.raises(PermissionError,match="current configured local provider authority is unavailable"):
-        _run_model_group(root,{"task_execution_plan":{"path":persisted.relative_to(root).as_posix(),"plan_sha256":plan.plan_sha256}})
+        _, member = member_attachment(plan.as_dict(), local_group.model_ids[0])
+        _current_local_identity(root, member_execution_input(plan.as_dict(), member))
     assert before=={str(p.relative_to(root)):p.read_bytes() for p in root.rglob("*") if p.is_file()}
+
+
+def test_missing_signed_assessment_withholds_remote_parent_completion(configured, monkeypatch):
+    from tests.test_remote_member_effect_owner import run
+    f = remote_group_fixture(configured, monkeypatch)
+    f["attest"] = None
+    result = run(f)
+    assert result["control_state"] == "failed" and not result["member_failures"]
+    assert result["assessment"]["convergence"]["status"] == "INDETERMINATE"
+    assert len(f["transport"].calls) == 1
+    assert not result.get("workflow_remote_effect_outcomes")
+    assert all(f["ledger"].fence(row["idempotency_key"])["disposition"] == "in_flight" for row in f["effects"])

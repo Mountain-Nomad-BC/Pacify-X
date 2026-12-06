@@ -94,7 +94,7 @@ REVIEWED_PRODUCER_CUSTODY: dict[str, dict[str, str]] = {
     'runtime/model_health.py': {'classification': 'exempt', 'reason': 'read_only_classifier', 'sha256': '83bf420f14a3729a13b718ab1845e7d6449b8b5abbb844e000f70d273822fadf'},
     'runtime/mutating_producer_registry.py': {'classification': 'exempt', 'reason': 'read_only_classifier', 'sha256': '2a1382dcdac258c09f677e8e40cabdb923f830ad97d9291a678a149563a8b782'},
     'runtime/mutation_queue.py': {'classification': 'leased', 'reason': 'canonical_lease_intent_owner', 'sha256': '8f5b04c7c6d39206ea4c09bd1088b36cf14e054f419396657d022bff74a0eefb'},
-    'runtime/native_skills.py': {'classification': 'leased', 'reason': 'canonical_lease_intent_owner', 'sha256': '1c8e72b27eaea04510254cdddf32d5529309b4416f154d977bd35011a128962b'},
+    'runtime/native_skills.py': {'classification': 'leased', 'reason': 'canonical_lease_intent_owner', 'sha256': '1b49e929a9c8223c6e74c12705ab25b810164b435fd26f449cd08307c253547b'},
     'runtime/nsai_knowledge.py': {'classification': 'leased', 'reason': 'canonical_lease_intent_owner', 'sha256': '5c8453a73dfab036e9b77ac6df79fb32a9f6ef2fb1d6fd43684c32072f90e274'},
     'runtime/operation_coverage.py': {'classification': 'exempt', 'reason': 'read_only_classifier', 'sha256': 'c35bba64f2399959da0c84f9869a5dd83f66ed7e15ed83c388015a242ec9e8d3'},
     'runtime/operational_event_bus.py': {'classification': 'leased', 'reason': 'canonical_lease_intent_owner', 'sha256': 'ab8c3574af97c6d892e53ab5bf14c97269ec894065323675336d63281f7c1b35'},
@@ -791,7 +791,7 @@ DECLARED_OUTPUT_TARGET_RECONCILED.update({
     'scripts/build_release_successor_configs.py': {
         'classification': 'exempt',
         'reason': 'declared_output_target',
-        'sha256': '562f9b3f146a5e144be33ad1abaa6abf89e153ab8de271e6e17daa16fdb39c7a',
+        'sha256': 'ab0dd2ee2ddcb1c23a942d9a01dd5d5e34029a2c5f9f150b9088b9bfd5df65dc',
         'target_origin': ['caller_parameter:path'],
     },
     'scripts/cleanup_python_caches.py': {
@@ -1432,8 +1432,9 @@ REVIEWED_PRODUCER_CUSTODY.update({
     'runtime/test_profiles.py': {
         'classification': 'exempt',
         'reason': 'read_only_classifier',
-        'sha256': 'cd176e68f18ad436fc70eb814e2956dc17c8598ccb1a28df7dbcc0b1b92ef62e',
+        'sha256': '12a2d00a7a7df5e5be780b9e4707b519535c97d3ac8e9d3662d91093dc52c1e0',
         'target_origin': ['caller_parameter:path'],
+        'evidence': '.tmp/093l-producer-review.json',
     },
 
     'runtime/test_runner.py': {
@@ -1607,15 +1608,16 @@ REVIEWED_PRODUCER_CUSTODY.update({
     'scripts/run_release_candidate.py': {
         'classification': 'exempt',
         'reason': 'declared_output_target',
-        'sha256': 'ba3e074801a405f6ad920ec7ae3bdd385adff5106bd3f9abd2bac35b42506f76',
+        'sha256': '150297522643049cdc3a5fe3eae4121e9c1a8a1743694aebda4c7de77d8ab233',
         'target_origin': ['caller_parameter:path'],
     },
 
     'scripts/run_release_stage_owner.py': {
         'classification': 'exempt',
         'reason': 'owned_ephemeral_reclamation',
-        'sha256': '9d65c6e684e41c81741a8d36a7a88bc8228384a4f67b28140f62285574e527fb',
+        'sha256': 'bdcb9e5d3435bc16900992fd21c6b915460343e198904f66bd7657b727ceeb52',
         'target_origin': ['caller_parameter:path'],
+        'evidence': '.tmp/093l-producer-review.json',
     },
 
     'scripts/sanitize_tree.py': {
@@ -2094,7 +2096,7 @@ DECLARED_OUTPUT_TARGET_RECONCILED.update({
     'scripts/build_release_successor_configs.py': {
         'classification': 'exempt',
         'reason': 'declared_output_target',
-        'sha256': '562f9b3f146a5e144be33ad1abaa6abf89e153ab8de271e6e17daa16fdb39c7a',
+        'sha256': 'ab0dd2ee2ddcb1c23a942d9a01dd5d5e34029a2c5f9f150b9088b9bfd5df65dc',
         'target_origin': ['caller_parameter:automation_output', 'caller_parameter:path', 'caller_parameter:stage_output'],
     },
 
@@ -2458,7 +2460,7 @@ REVIEWED_PRODUCER_CUSTODY.update({
     'scripts/migrate_px_skills.py': {
         'classification': 'exempt',
         'reason': 'declared_output_target',
-        'sha256': '0b54f08964389bf3d458fab1599b934dd10ac5008f4f5959ff56bedfa8bb3c42',
+        'sha256': '32bf6cf06ce0e8632f66def1e40fabf71c53fb90217a8da7ca1aaa87bf0a8483',
         'target_origin': ['caller_parameter:path'],
     },
 
@@ -2938,7 +2940,7 @@ DECLARED_OUTPUT_TARGET_RECONCILED.update({
     'scripts/migrate_px_skills.py': {
         'classification': 'exempt',
         'reason': 'declared_output_target',
-        'sha256': '0b54f08964389bf3d458fab1599b934dd10ac5008f4f5959ff56bedfa8bb3c42',
+        'sha256': '32bf6cf06ce0e8632f66def1e40fabf71c53fb90217a8da7ca1aaa87bf0a8483',
         'target_origin': ['caller_parameter:path'],
     },
 
@@ -3022,7 +3024,7 @@ DECLARED_OUTPUT_TARGET_RECONCILED.update({
     'scripts/pre_candidate_hygiene.py': {
         'classification': 'exempt',
         'reason': 'declared_output_target',
-        'sha256': 'aeb1bf0633264d15fa325c7705a184feb99275a0f6e3490ba20f7a36bd38a03f',
+        'sha256': 'd2cd7e5a30e459dc7bd3be204ca84abe1fa86bd1c396d0e6cec6a0334fe8e747',
         'target_origin': ['caller_parameter:path'],
     },
 
@@ -3190,7 +3192,7 @@ DECLARED_OUTPUT_TARGET_RECONCILED.update({
     'scripts/run_release_candidate.py': {
         'classification': 'exempt',
         'reason': 'declared_output_target',
-        'sha256': 'ba3e074801a405f6ad920ec7ae3bdd385adff5106bd3f9abd2bac35b42506f76',
+        'sha256': '150297522643049cdc3a5fe3eae4121e9c1a8a1743694aebda4c7de77d8ab233',
         'target_origin': ['caller_parameter:path'],
     },
 
@@ -3239,7 +3241,7 @@ DECLARED_OUTPUT_TARGET_RECONCILED.update({
     'scripts/verify_repair_operations.py': {
         'classification': 'exempt',
         'reason': 'declared_output_target',
-        'sha256': 'b05474ea1349b47dbe0a9b68cf4240fd1cfdb8bb8ea201286e469f1d861e113e',
+        'sha256': '10ec8fcc32688fa29b5e1f789e4435e50caf073dcc23d77010bcb1381facc81f',
         'target_origin': ['caller_parameter:path'],
     },
 
@@ -3264,3 +3266,42 @@ REVIEWED_PRODUCER_CUSTODY.update({
     },
 
 })
+
+# --- PX-OS-1067: audit-qualified overlay row refresh (owner decision 000000036823) ---
+# scripts/pre_candidate_hygiene.py changed for the planned-mode artifact-identity
+# repair (handoff §2 Option B); scripts/verify_repair_operations.py changed for the
+# active-campaign binding fix. Both were re-qualified by the canonical
+# declared-output-target predicate on their CURRENT bytes (all write destinations
+# caller-directed); the rows below re-pin those exact bytes with fresh evidence.
+REVIEWED_PRODUCER_CUSTODY.update({
+    'scripts/pre_candidate_hygiene.py': {
+        'classification': 'exempt',
+        'reason': 'declared_output_target',
+        'sha256': 'd2cd7e5a30e459dc7bd3be204ca84abe1fa86bd1c396d0e6cec6a0334fe8e747',
+        'target_origin': ['caller_parameter:path'],
+        'evidence': 'docs/repair/evidence/px1067-finish-2026-11-11/nov23-planned-mode-hygiene-repair.json',
+    },
+
+    'scripts/verify_repair_operations.py': {
+        'classification': 'exempt',
+        'reason': 'declared_output_target',
+        'sha256': '10ec8fcc32688fa29b5e1f789e4435e50caf073dcc23d77010bcb1381facc81f',
+        'target_origin': ['caller_parameter:path'],
+        'evidence': 'docs/repair/evidence/px1067-finish-2026-11-11/nov23-planned-mode-hygiene-repair.json',
+    },
+
+    'scripts/run_release_candidate.py': {
+        'classification': 'exempt',
+        'reason': 'declared_output_target',
+        'sha256': '150297522643049cdc3a5fe3eae4121e9c1a8a1743694aebda4c7de77d8ab233',
+        'target_origin': ['caller_parameter:path'],
+        'evidence': 'docs/repair/evidence/px1067-finish-2026-11-11/nov23-planned-mode-hygiene-repair.json',
+    },
+
+})
+
+# Exact source re-review: bounded native supervisor wiring and validation clock alignment.
+REVIEWED_PRODUCER_CUSTODY.update({'scripts/run_release_stage_owner.py': {'classification': 'exempt', 'reason': 'owned_ephemeral_reclamation', 'sha256': 'd4b94e4f930f40873322e2476b46cccafa0f990e41c4ebf6732661d606a18206', 'target_origin': ['caller_parameter:path'], 'evidence': 'docs/repair/evidence/px1067-finish-2026-11-11/nov26-native-supervisor-envelope-wiring.json'}})
+
+# Exact review: stable verification identity across authenticated phase publication.
+REVIEWED_PRODUCER_CUSTODY.update({'runtime/verification_inputs.py': {'classification': 'leased', 'reason': 'canonical_lease_intent_owner', 'sha256': 'da70bbc11be878e786ae12d1eecc33b14531fd57eb4e214308632c5f85e9d691', 'target_origin': ['caller_parameter:path'], 'evidence': 'docs/repair/evidence/px1067-finish-2026-11-11/nov27-revision-verification-identity.json'}})

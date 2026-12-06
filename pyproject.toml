@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "engineering-loop-bootstrap"
-version = "0.9.2"
+version = "0.9.3"
 description = "PACIFY-X governed engineering framework and agentic-engineering-os-px control plane"
 readme = "README.md"
 requires-python = ">=3.14,<3.15"
@@ -255,7 +255,6 @@ agentic_engineering_os_px = ["studio_operations.json", "remote_model_contracts.j
   "registry/python_dependency_ownership.json",
   "registry/python_surface_ownership.json",
   "registry/reference_candidate_admission.json",
-  "registry/registry_envelope_inventory.json",
   "registry/release_fault_campaign.json",
   "registry/root_intake_admission.json",
   "registry/scheduling_capabilities.json",
@@ -280,7 +279,6 @@ agentic_engineering_os_px = ["studio_operations.json", "remote_model_contracts.j
   "registry/state_artifact_classes.json",
   "registry/structural_integrity_policy.json",
   "registry/studio_operations.json",
-  "registry/test_group_index.json",
   "registry/test_profiles.json",
   "registry/tools.json",
   "registry/workflow_execution_bindings.json",

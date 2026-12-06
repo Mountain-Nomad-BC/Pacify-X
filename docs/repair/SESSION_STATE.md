@@ -15,15 +15,15 @@
 ```text
 Timestamp: 2026-10-25 (session start ~11:41 local)
 Authoritative checkout path / branch / HEAD:
-  C:\Users\Ben\Documents\bootstrap_project\Pacify-X
+  %USERPROFILE%\Documents\bootstrap_project\Pacify-X
   main @ 67827f97b9d101befb4007e8ad19757ceeb74455 (tracking origin/main, +0/-0)
 Second worktree path / branch / HEAD:
-  C:\Users\Ben\Music\Pacify-X-rollout-20261024
+  %USERPROFILE%\Music\Pacify-X-rollout-20261024
   codex/rollout-day1-20261024 @ 75eb8363b2858e3c02951dad9fed59dd798d698b  (7 commits ahead of main,
   0 behind; NOT pushed — no refs/remotes/origin/codex/rollout-day1-20261024 exists)
   Stale/prunable registrations (paths do NOT exist, do not create them):
-    C:\Users\Ben\Downloads\bootstrap_project\Pacify-X-resource-hardware (detached c8e9067e)
-    C:\Users\Ben\Music\Pacify-X-Day1                           (codex/day1-revision 67827f97)
+    %USERPROFILE%\Downloads\bootstrap_project\Pacify-X-resource-hardware (detached c8e9067e)
+    %USERPROFILE%\Music\Pacify-X-Day1                           (codex/day1-revision 67827f97)
 Pre-existing user edits protected: YES
   main    : 23 modified + 24 untracked (tracked in .audit-handoff/status-main-20261025-114100.txt)
   rollout : 11 modified +  3 untracked (tracked in .audit-handoff/status-rollout-20261025-114100.txt)
@@ -72,9 +72,9 @@ True blockers (evidence-backed):
 
 ## Repair kits (imported read-only for reference; outside workspace originally)
 
-- `C:\Users\Ben\Downloads\PacifyX_All_89_Findings_Repair_Punchcards_Patches_Evidence` (89 cards)
-- `C:\Users\Ben\Downloads\PacifyX_105_Findings_Complete_Repair_Kit.zip` (105 cards)
-- `C:\Users\Ben\Downloads\PX_REPAIR_UNBLOCK_AND_COMPLETION_PLAN.zip`
+- `%USERPROFILE%\Downloads\PacifyX_All_89_Findings_Repair_Punchcards_Patches_Evidence` (89 cards)
+- `%USERPROFILE%\Downloads\PacifyX_105_Findings_Complete_Repair_Kit.zip` (105 cards)
+- `%USERPROFILE%\Downloads\PX_REPAIR_UNBLOCK_AND_COMPLETION_PLAN.zip`
 - Imported copies: `..\remote-kits-import-20261025\` (workspace staging, not repo source)
 - **`Pacify-X-main_docs.zip` is NOT present on this machine.**
 
@@ -288,7 +288,7 @@ User explicitly stopped implementation. Current authoritative bootstrap HEAD7b25
 No stray test processes remain. Ledger validates (`scripts/operational_gap_ledger.py validate`, exit 0; reports 251/251 findings reconciled). Working tree still dirty by inheritance; this segment committed nothing.
 
 **Next exact command (Phase B, R01):**
-`git -C C:\Users\Ben\Documents\bootstrap_project\Pacify-X worktree list --porcelain` then build the file-by-file adjudication record for the 214-contract candidate corpus from `.tmp/resume9/rollout-port-review` + `resume4-conflict-table.json`, hashing each path against both trees. Do not bulk-copy and do not regenerate projections before freeze.
+`git -C %USERPROFILE%\Documents\bootstrap_project\Pacify-X worktree list --porcelain` then build the file-by-file adjudication record for the 214-contract candidate corpus from `.tmp/resume9/rollout-port-review` + `resume4-conflict-table.json`, hashing each path against both trees. Do not bulk-copy and do not regenerate projections before freeze.
 
 
 ## Resume10 started (2026-10-26)
@@ -381,7 +381,7 @@ Actual LocalModelRuntime writes legacy event log while bridge only read canonica
 
 ### Resume13 - host metadata and real catalog timeout
 
-Scoped host discovery: expected llama-server executable exists under C:/Users/Ben/.px/runtime/llama.cpp/build/bin. SSH public fingerprints inspected; none matched active repository release signers. No private key contents read/copied/printed, no trust edits or signing attempted. Matching signer may exist elsewhere; request its path or real signed successor artifacts. Actual post-discovery catalog probe failed with native localhost URLError timeout; tree closed and resource inactive. This is failed operating evidence, not a passed model/inference test. It unexpectedly exercised a localhost health request not separately declared by the execute/read admission; timing/authority gap disclosed, no subsequent actual network attempt. Future health/service probes require exact single-effect admissions before launch. Two causal timeout/invalid-runtime catalog tests reproduced. Native list now disables local models with sanitized runtime_unreachable_or_invalid instead of traceback while retaining independent remote configuration reporting. Controlled failures do not establish real router health.35catalog/protocol/profile neighbors passed; changed governed native section remains phaseblocked. Existing 4B model/profile found; model path question withdrawn. Real runtime commissioning, signed successor activation, remaining source integrations and certification still unfinished. No service/restart, merge, package, install or VSIX. Evidence: docs/repair/evidence/resume13-host-catalog-timeout.json.
+Scoped host discovery: expected llama-server executable exists under %USERPROFILE%/.px/runtime/llama.cpp/build/bin. SSH public fingerprints inspected; none matched active repository release signers. No private key contents read/copied/printed, no trust edits or signing attempted. Matching signer may exist elsewhere; request its path or real signed successor artifacts. Actual post-discovery catalog probe failed with native localhost URLError timeout; tree closed and resource inactive. This is failed operating evidence, not a passed model/inference test. It unexpectedly exercised a localhost health request not separately declared by the execute/read admission; timing/authority gap disclosed, no subsequent actual network attempt. Future health/service probes require exact single-effect admissions before launch. Two causal timeout/invalid-runtime catalog tests reproduced. Native list now disables local models with sanitized runtime_unreachable_or_invalid instead of traceback while retaining independent remote configuration reporting. Controlled failures do not establish real router health.35catalog/protocol/profile neighbors passed; changed governed native section remains phaseblocked. Existing 4B model/profile found; model path question withdrawn. Real runtime commissioning, signed successor activation, remaining source integrations and certification still unfinished. No service/restart, merge, package, install or VSIX. Evidence: docs/repair/evidence/resume13-host-catalog-timeout.json.
 
 ### Resume14 segment 1 — namespace review (2026-10-27)
 
@@ -394,7 +394,7 @@ Added `control_path()` / `resolve_project_management()` to `runtime/engineering_
 **Current task:** R01 dependency reviews (12 open).
 **Next exact command:**
 ```powershell
-Set-Location 'C:\Users\Ben\Documents\bootstrap_project\Pacify-X'
+Set-Location '%USERPROFILE%\Documents\bootstrap_project\Pacify-X'
 .\.venv-repair\Scripts\python.exe -c "import json;d=json.load(open('docs/repair/evidence/resume10-contract-adjudication.json',encoding='utf-8'));[print(r['path'],'|',r.get('reason','')[:120]) for r in d['records'] if r.get('state')=='DEPENDENCY_REVIEW_REQUIRED']"
 ```
 Then review each listed contract's real producer/consumer imports before changing any state.
@@ -409,7 +409,7 @@ All 12 `DEPENDENCY_REVIEW_REQUIRED` records reviewed (`evidence/resume14-depende
 
 **Next exact command (repair the entity contract resolution):**
 ```powershell
-Set-Location 'C:\Users\Ben\Documents\bootstrap_project\Pacify-X'
+Set-Location '%USERPROFILE%\Documents\bootstrap_project\Pacify-X'
 .\.venv-repair\Scripts\python.exe -m pytest tests/test_secure_publish.py -k entity -q --no-header -p no:cacheprovider
 .\.venv-repair\Scripts\python.exe docs\repair\evidence\resume14-entity-durability.py
 ```
@@ -423,7 +423,7 @@ Add a failing test that asserts publication fails closed (or that reload succeed
 
 **Next exact command (R02 secure persistence — hostile path/reparse/hardlink):**
 ```powershell
-Set-Location 'C:\Users\Ben\Documents\bootstrap_project\Pacify-X'
+Set-Location '%USERPROFILE%\Documents\bootstrap_project\Pacify-X'
 .\.venv-repair\Scripts\python.exe -m pytest tests/test_secure_publish.py tests/test_hostile_paths.py -q --no-header -p no:cacheprovider
 ```
 If `tests/test_hostile_paths.py` is absent, enumerate path-boundary owners first (`runtime/path_boundary*.py`, `runtime/safe_paths*.py`, reparse checks) before writing any test.
@@ -444,7 +444,7 @@ Verified by execution (not assumption): R02 **94 pass**, R03, R05 **18 Py + 20 N
 
 **Next exact command (only remaining engineering work that needs no authority):** finish the R01 source adjudication by dispositioning the 9 `PORTED_COMPONENT_TESTED_GENERATED_PENDING` records:
 ```powershell
-Set-Location 'C:\Users\Ben\Documents\bootstrap_project\Pacify-X'
+Set-Location '%USERPROFILE%\Documents\bootstrap_project\Pacify-X'
 .\.venv-repair\Scripts\python.exe -c "import json;d=json.load(open('docs/repair/evidence/resume10-contract-adjudication.json',encoding='utf-8'));[print(r['path']) for r in d['records'] if r.get('state')=='PORTED_COMPONENT_TESTED_GENERATED_PENDING']"
 ```
 
@@ -459,7 +459,7 @@ Current source failure, unchanged and intentional: published ownership 196 vs so
 **Next exact action (Lane A, no authority needed):** trace the WorkflowStudio approval producers/consumers (runbook §5B) — inventory every place a group/effect approval is created or consumed and prove `approved_by` alone cannot grant an effect.
 
 ```powershell
-Set-Location 'C:\Users\Ben\Documents\bootstrap_project\Pacify-X'
+Set-Location '%USERPROFILE%\Documents\bootstrap_project\Pacify-X'
 Select-String -Path runtime\*.py,extension\src\**\*.js -Pattern 'approved_by|approval' | Select-Object -ExpandProperty Filename | Sort-Object -Unique
 ```
 

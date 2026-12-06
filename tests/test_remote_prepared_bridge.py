@@ -22,9 +22,13 @@ def test_bridge_reads_real_committed_member_and_never_replays(configured,monkeyp
     class MockHostTransport:
         def __init__(self,project): self.run_control=SimpleNamespace(read_snapshot=lambda run:snapshot)
         def resolve_prepared_group_owner(self,reference): return owner
-        def execute_prepared_group_node(self,reference,*,approved_by):
-            calls.append(approved_by)
-            result=f["controller"].execute_governed_group(f["spec"],task_plan=f["plan"].as_dict(),placements=f["placements"],approval=True,member_executor=f["executor"],generation_observer=lambda:f["plan"].context_generation,evidence_resolver=f["resolver"],accepted_producers={"unit:producer"},attestation_provider=None,workflow_effect_receipt=f["signed"])
+        def execute_prepared_group_node(self,reference,*,approval_capability,selection=None,assert_current=None):
+            if assert_current is not None:
+                assert_current()
+            approved = authority.consume_host_operation_approval(approval_capability,
+                kind="remote-model", operation="chat", supplied_payload=selection)
+            calls.append(approved["approved_by"])
+            result=f["controller"].execute_governed_group(f["spec"],task_plan=f["plan"].as_dict(),placements=f["placements"],approval=True,member_executor=f["executor"],generation_observer=lambda:f["plan"].context_generation,evidence_resolver=f["resolver"],accepted_producers={"trusted-test-producer"},attestation_provider=f["attest"],workflow_effect_receipt=f["signed"])
             assert result["control_state"]=="succeeded",result["member_failures"]
             committed=[{**row,"result_sha256":f["ledger"].fence(row["idempotency_key"])["result_sha256"]} for row in result["workflow_effect_bindings"]]
             results={"node:group":{"control_state":"succeeded","group_run_sha256":result["group_run_sha256"]}}

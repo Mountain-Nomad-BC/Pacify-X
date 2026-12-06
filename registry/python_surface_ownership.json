@@ -1,10 +1,10 @@
 {
   "direct_behavior_count": 63,
   "errors": [],
-  "evidence_association_count": 221,
+  "evidence_association_count": 224,
   "map_current": true,
-  "packaged_file_count": 1202,
-  "python_file_count": 1430,
+  "packaged_file_count": 1207,
+  "python_file_count": 1435,
   "records": [
     {
       "bytes": 894,
@@ -1646,6 +1646,7 @@
         "tests/test_bytecode_guard.py",
         "tests/test_independent_gate_runner.py",
         "tests/test_release_distribution_controls.py",
+        "tests/test_release_stage_owner.py",
         "tests/test_verification_input_boundaries.py",
         "tests/test_verification_inputs.py",
         "tests/test_workflow_worker_import_custody.py"
@@ -1999,8 +2000,7 @@
     {
       "bytes": 590,
       "evidence": [
-        "tests/test_hash_adapter_review.py",
-        "tests/test_structural_integrity.py"
+        "tests/test_hash_adapter_review.py"
       ],
       "owner": "project-certification-control",
       "packaged": false,
@@ -2063,8 +2063,7 @@
       "bytes": 600,
       "evidence": [
         "tests/test_effect_surface.py",
-        "tests/test_hash_adapter_review.py",
-        "tests/test_structural_integrity.py"
+        "tests/test_hash_adapter_review.py"
       ],
       "owner": "project-certification-control",
       "packaged": false,
@@ -2090,8 +2089,7 @@
     {
       "bytes": 590,
       "evidence": [
-        "tests/test_hash_adapter_review.py",
-        "tests/test_structural_integrity.py"
+        "tests/test_hash_adapter_review.py"
       ],
       "owner": "project-certification-control",
       "packaged": false,
@@ -2118,7 +2116,7 @@
         "tests/test_effect_surface.py",
         "tests/test_hash_adapter_review.py",
         "tests/test_py_cert_adapters.py",
-        "tests/test_structural_integrity.py"
+        "tests/test_release_stage_owner.py"
       ],
       "owner": "project-certification-control",
       "packaged": false,
@@ -2149,6 +2147,7 @@
         "tests/test_bytecode_guard.py",
         "tests/test_independent_gate_runner.py",
         "tests/test_release_distribution_controls.py",
+        "tests/test_release_stage_owner.py",
         "tests/test_verification_input_boundaries.py",
         "tests/test_verification_inputs.py",
         "tests/test_workflow_worker_import_custody.py"
@@ -2329,20 +2328,21 @@
       "validation_level": "evidence-association"
     },
     {
-      "bytes": 143929,
+      "bytes": 145204,
       "evidence": [
-        "tests/test_reconcile_cohesion_cards.py"
+        "tests/test_reconcile_cohesion_cards.py",
+        "tests/test_workflow_group_effect_owner.py"
       ],
       "owner": "agentic_engineering_os_px",
       "packaged": true,
       "path": "runtime/agent_runtime.py",
       "role": "installed-runtime",
-      "sha256": "fb363f7947ec039b738f924bbd665db1a1ced282300e64e7a531f744f5f67045",
+      "sha256": "41afef0aeae36074ab3a177f24e27fc27ebb6bff43b4f2a8d4c3a2dbf21f0482",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
     {
-      "bytes": 15276,
+      "bytes": 18244,
       "evidence": [
         "tests/test_hash_adapter_review.py"
       ],
@@ -2350,7 +2350,7 @@
       "packaged": true,
       "path": "runtime/airllm_runtime.py",
       "role": "installed-runtime",
-      "sha256": "04e478f982a487c557882aea203005683675915d268edbf7483478a01f4ec387",
+      "sha256": "173f1ed72c5fc1e25b5168a1fa131ac46d97c63278d138a15b4fef4159b32caf",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
@@ -2520,7 +2520,7 @@
       "validation_level": "evidence-association"
     },
     {
-      "bytes": 6700,
+      "bytes": 7401,
       "evidence": [
         "tests",
         "tests/test_installed_wheel_e2e.py"
@@ -2529,7 +2529,7 @@
       "packaged": true,
       "path": "runtime/cancellation_scope.py",
       "role": "installed-runtime",
-      "sha256": "83674bcdb52d0eb4dc632ac2f2aed53bc9380536eab1013dd12e67d7aa17d958",
+      "sha256": "207b904ebc8d9d98cb9fcb3db610cbe71c32a0d9433ffdd50815e24fefbf56ad",
       "syntax_valid": true,
       "validation_level": "full-suite-and-installed-integration"
     },
@@ -2575,7 +2575,7 @@
       "validation_level": "evidence-association"
     },
     {
-      "bytes": 19832,
+      "bytes": 20110,
       "evidence": [
         "tests",
         "tests/test_installed_wheel_e2e.py"
@@ -2584,7 +2584,7 @@
       "packaged": true,
       "path": "runtime/capability_scheduler.py",
       "role": "installed-runtime",
-      "sha256": "662b12de9a39797664842da772562e55cf4f118ccef2c836dabf6f00fc176144",
+      "sha256": "a40dd88abe4c46715eecdcf55f6de8e58dad26600c355738a1c1d5e2612922de",
       "syntax_valid": true,
       "validation_level": "full-suite-and-installed-integration"
     },
@@ -2603,7 +2603,7 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 7525,
+      "bytes": 8428,
       "evidence": [
         "tests/test_structural_integrity.py"
       ],
@@ -2611,7 +2611,7 @@
       "packaged": true,
       "path": "runtime/certification_contract.py",
       "role": "installed-runtime",
-      "sha256": "84c457b401a79ac1ce4cf6b548dc5387e74166b52789bf21a3cdd4fdefe52690",
+      "sha256": "f715d84c0fece4e5c15c30e2cec847231cac754b7b9558f96dbd7096788d81f7",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
@@ -2700,9 +2700,10 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 168096,
+      "bytes": 173905,
       "evidence": [
         "tests/test_architecture_atlas.py",
+        "tests/test_build_release_successor_configs.py",
         "tests/test_bytecode_guard.py",
         "tests/test_certification_readiness.py",
         "tests/test_clean_source_export.py",
@@ -2710,6 +2711,7 @@
         "tests/test_integration_acceptance.py",
         "tests/test_project_reasoning.py",
         "tests/test_public_repository_surface.py",
+        "tests/test_release_stage_owner.py",
         "tests/test_repository_scope.py",
         "tests/test_source_archive_audit.py",
         "tests/test_source_archive_member_safety.py",
@@ -2719,12 +2721,12 @@
       "packaged": true,
       "path": "runtime/cli.py",
       "role": "installed-runtime",
-      "sha256": "4953b7a4524da209bf8b33fee55b5fa012681640443d624c77484a933ccfb3ab",
+      "sha256": "5b139e94e36f2b82f0755381e869d919ad06443e98d8067e7ca84298fb92f1ba",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
     {
-      "bytes": 14593,
+      "bytes": 14817,
       "evidence": [
         "tests",
         "tests/test_installed_wheel_e2e.py"
@@ -2733,7 +2735,7 @@
       "packaged": true,
       "path": "runtime/cognitive_assurance.py",
       "role": "installed-runtime",
-      "sha256": "c397fa39843fa087f6528478405113776711af11f23747cd26c7a2e55a48fd58",
+      "sha256": "41db58d379d522359e6daf9ab7c7a6a0927117e6d3a3905d7b427e7c96684fc0",
       "syntax_valid": true,
       "validation_level": "full-suite-and-installed-integration"
     },
@@ -2744,6 +2746,7 @@
         "tests/test_bytecode_guard.py",
         "tests/test_independent_gate_runner.py",
         "tests/test_release_distribution_controls.py",
+        "tests/test_release_stage_owner.py",
         "tests/test_verification_input_boundaries.py",
         "tests/test_verification_inputs.py",
         "tests/test_workflow_worker_import_custody.py"
@@ -3022,7 +3025,8 @@
     {
       "bytes": 7670,
       "evidence": [
-        "tests/test_project_mapping.py"
+        "tests/test_project_mapping.py",
+        "tests/test_workflow_group_transport.py"
       ],
       "owner": "agentic_engineering_os_px",
       "packaged": true,
@@ -3090,8 +3094,7 @@
     {
       "bytes": 43692,
       "evidence": [
-        "tests/test_hash_adapter_review.py",
-        "tests/test_structural_integrity.py"
+        "tests/test_hash_adapter_review.py"
       ],
       "owner": "agentic_engineering_os_px",
       "packaged": true,
@@ -3307,7 +3310,7 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 12236,
+      "bytes": 15274,
       "evidence": [
         "tests",
         "tests/test_installed_wheel_e2e.py"
@@ -3316,7 +3319,7 @@
       "packaged": true,
       "path": "runtime/docker_model_runtime.py",
       "role": "installed-runtime",
-      "sha256": "9e815aaf194173d9158c9e1b7b073b48a3ceca3d4fb85dc14c5e439ff5f727b9",
+      "sha256": "e46db46dda4fb0fbd8d6075577b83552517b6f8635a1bac94f9342e2965fec95",
       "syntax_valid": true,
       "validation_level": "full-suite-and-installed-integration"
     },
@@ -3349,7 +3352,7 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 14683,
+      "bytes": 14610,
       "evidence": [
         "tests/test_mutating_producer_registry.py"
       ],
@@ -3357,7 +3360,7 @@
       "packaged": true,
       "path": "runtime/effect_intent.py",
       "role": "installed-runtime",
-      "sha256": "b4654b46403a5c8758aa899b171b515584100f42c90443d819e166d778fd2fa8",
+      "sha256": "cffae5d7e86bed9a34f92ec4e175cdad8fbfe0f2be9c145bb4eb25b7da7c4b9c",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
@@ -3555,7 +3558,7 @@
       "validation_level": "evidence-association"
     },
     {
-      "bytes": 7058,
+      "bytes": 8559,
       "evidence": [
         "tests",
         "tests/test_installed_wheel_e2e.py"
@@ -3564,7 +3567,7 @@
       "packaged": true,
       "path": "runtime/execution_context.py",
       "role": "installed-runtime",
-      "sha256": "977df7db44776bb0c2858cbf6d98577778fdfc909b3a0703c2fc4c7283893a28",
+      "sha256": "9c88b186c118de0dc8c3b75cd893aff344badfc529df65257abc0610cfb0b747",
       "syntax_valid": true,
       "validation_level": "full-suite-and-installed-integration"
     },
@@ -3583,7 +3586,7 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 29720,
+      "bytes": 30820,
       "evidence": [
         "tests",
         "tests/test_installed_wheel_e2e.py"
@@ -3592,7 +3595,7 @@
       "packaged": true,
       "path": "runtime/execution_placement.py",
       "role": "installed-runtime",
-      "sha256": "14183d044e8ae476fb7612f76504558879b0af7309842933838ce19b630afbbe",
+      "sha256": "139e673e72702aa3d9bbbfe7e728f3b117c30a07bdba38e05d9116dd1ea70fc2",
       "syntax_valid": true,
       "validation_level": "full-suite-and-installed-integration"
     },
@@ -3837,6 +3840,7 @@
         "tests/test_bytecode_guard.py",
         "tests/test_independent_gate_runner.py",
         "tests/test_release_distribution_controls.py",
+        "tests/test_release_stage_owner.py",
         "tests/test_verification_input_boundaries.py",
         "tests/test_verification_inputs.py",
         "tests/test_workflow_worker_import_custody.py"
@@ -3922,7 +3926,7 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 36995,
+      "bytes": 37658,
       "evidence": [
         "tests/test_native_job_operating_probe.py"
       ],
@@ -3930,7 +3934,7 @@
       "packaged": true,
       "path": "runtime/gremlin/containment.py",
       "role": "installed-runtime",
-      "sha256": "67759c8d8a24b17c3917da3fd2451ed43f3c53ff75a489d6ef8a968a90fe5aab",
+      "sha256": "2d1de885b038c890c773b954c0b4c1495d6a73ca8f73bf3d98436c3bf7104a11",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
@@ -3991,7 +3995,7 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 5101,
+      "bytes": 5235,
       "evidence": [
         "tests",
         "tests/test_installed_wheel_e2e.py"
@@ -4000,7 +4004,7 @@
       "packaged": true,
       "path": "runtime/gremlin/host_configuration.py",
       "role": "installed-runtime",
-      "sha256": "d33285dc66cb0b6c174c7744bcef5d1b7b1ee42a24488663b9dcd14a5d888cfb",
+      "sha256": "c898b6cbd320df56758bf89b913ec62e784f63ae9944b54704f596555d99d821",
       "syntax_valid": true,
       "validation_level": "full-suite-and-installed-integration"
     },
@@ -4074,7 +4078,7 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 9469,
+      "bytes": 10285,
       "evidence": [
         "tests",
         "tests/test_installed_wheel_e2e.py"
@@ -4083,7 +4087,7 @@
       "packaged": true,
       "path": "runtime/gremlin/policy.py",
       "role": "installed-runtime",
-      "sha256": "dc7ff798d03ce30bc554055d443680dcfff9c8b8cf209b01ecea1afad4f0420b",
+      "sha256": "502f83932006766c2b4515f16a5577d613c336f70ddc786fa16d2a3c6b134102",
       "syntax_valid": true,
       "validation_level": "full-suite-and-installed-integration"
     },
@@ -4116,7 +4120,7 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 2970,
+      "bytes": 3203,
       "evidence": [
         "tests",
         "tests/test_installed_wheel_e2e.py"
@@ -4125,7 +4129,7 @@
       "packaged": true,
       "path": "runtime/gremlin/recovery_verifier_console.py",
       "role": "installed-runtime",
-      "sha256": "1cc1ee659d1d9f330c3d2b0d1a0b8657082a933f8022e4215c95991e0112ddf4",
+      "sha256": "f8d4f2b17c7aa922dfae249073c8d4e8b3bd3b47de0c1c7ff985c619c2f6f3bb",
       "syntax_valid": true,
       "validation_level": "full-suite-and-installed-integration"
     },
@@ -4187,9 +4191,10 @@
       "validation_level": "evidence-association"
     },
     {
-      "bytes": 12944,
+      "bytes": 12995,
       "evidence": [
         "tests/test_delegated_publication.py",
+        "tests/test_generated_dependency_graph.py",
         "tests/test_mixed_destination_effects.py",
         "tests/test_mutating_producer_registry_hardening.py",
         "tests/test_publication_custody_guard.py",
@@ -4199,7 +4204,7 @@
       "packaged": true,
       "path": "runtime/guarded_registry_projection.py",
       "role": "installed-runtime",
-      "sha256": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+      "sha256": "5509919561d7f5260f5c3ea3b9656eca4e5d28721ce461abed074e39f724e1ef",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
@@ -4581,17 +4586,16 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 48262,
+      "bytes": 58924,
       "evidence": [
         "tests/test_contract_ownership_registry.py",
-        "tests/test_llama_cpp_capabilities.py",
-        "tests/test_structural_integrity.py"
+        "tests/test_llama_cpp_capabilities.py"
       ],
       "owner": "agentic_engineering_os_px",
       "packaged": true,
       "path": "runtime/local_model_runtime.py",
       "role": "installed-runtime",
-      "sha256": "8cb8312335262c5c2be04371e3e86ba10ef581fa80532cf4db46ea2cff115960",
+      "sha256": "5cedaf478b258bd8db6976bcff5629d3d9c17560316e3eef95db66ca29e483a7",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
@@ -4677,7 +4681,7 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 40296,
+      "bytes": 44311,
       "evidence": [
         "tests",
         "tests/test_installed_wheel_e2e.py"
@@ -4686,7 +4690,7 @@
       "packaged": true,
       "path": "runtime/memory_vault.py",
       "role": "installed-runtime",
-      "sha256": "8d3ed407735aa7fef6e69ddfcf2fb665d0c23e5b4a66fed965718f7b18e3b758",
+      "sha256": "9a3abcf7c0639de71f181a0fd5cea8f6be28cd029f5708c41a1467e1963d7a89",
       "syntax_valid": true,
       "validation_level": "full-suite-and-installed-integration"
     },
@@ -4697,6 +4701,7 @@
         "tests/test_bytecode_guard.py",
         "tests/test_independent_gate_runner.py",
         "tests/test_release_distribution_controls.py",
+        "tests/test_release_stage_owner.py",
         "tests/test_verification_input_boundaries.py",
         "tests/test_verification_inputs.py",
         "tests/test_workflow_worker_import_custody.py"
@@ -4716,6 +4721,7 @@
         "tests/test_bytecode_guard.py",
         "tests/test_independent_gate_runner.py",
         "tests/test_release_distribution_controls.py",
+        "tests/test_release_stage_owner.py",
         "tests/test_verification_input_boundaries.py",
         "tests/test_verification_inputs.py",
         "tests/test_workflow_worker_import_custody.py"
@@ -4749,6 +4755,7 @@
         "tests/test_bytecode_guard.py",
         "tests/test_independent_gate_runner.py",
         "tests/test_release_distribution_controls.py",
+        "tests/test_release_stage_owner.py",
         "tests/test_verification_input_boundaries.py",
         "tests/test_verification_inputs.py",
         "tests/test_workflow_worker_import_custody.py"
@@ -4782,6 +4789,7 @@
         "tests/test_bytecode_guard.py",
         "tests/test_independent_gate_runner.py",
         "tests/test_release_distribution_controls.py",
+        "tests/test_release_stage_owner.py",
         "tests/test_verification_input_boundaries.py",
         "tests/test_verification_inputs.py",
         "tests/test_workflow_worker_import_custody.py"
@@ -4828,6 +4836,7 @@
         "tests/test_bytecode_guard.py",
         "tests/test_independent_gate_runner.py",
         "tests/test_release_distribution_controls.py",
+        "tests/test_release_stage_owner.py",
         "tests/test_verification_input_boundaries.py",
         "tests/test_verification_inputs.py",
         "tests/test_workflow_worker_import_custody.py"
@@ -4875,6 +4884,7 @@
         "tests/test_bytecode_guard.py",
         "tests/test_independent_gate_runner.py",
         "tests/test_release_distribution_controls.py",
+        "tests/test_release_stage_owner.py",
         "tests/test_verification_input_boundaries.py",
         "tests/test_verification_inputs.py",
         "tests/test_workflow_worker_import_custody.py"
@@ -4908,6 +4918,7 @@
         "tests/test_bytecode_guard.py",
         "tests/test_independent_gate_runner.py",
         "tests/test_release_distribution_controls.py",
+        "tests/test_release_stage_owner.py",
         "tests/test_verification_input_boundaries.py",
         "tests/test_verification_inputs.py",
         "tests/test_workflow_worker_import_custody.py"
@@ -4941,6 +4952,7 @@
         "tests/test_bytecode_guard.py",
         "tests/test_independent_gate_runner.py",
         "tests/test_release_distribution_controls.py",
+        "tests/test_release_stage_owner.py",
         "tests/test_verification_input_boundaries.py",
         "tests/test_verification_inputs.py",
         "tests/test_workflow_worker_import_custody.py"
@@ -4988,6 +5000,7 @@
         "tests/test_bytecode_guard.py",
         "tests/test_independent_gate_runner.py",
         "tests/test_release_distribution_controls.py",
+        "tests/test_release_stage_owner.py",
         "tests/test_verification_input_boundaries.py",
         "tests/test_verification_inputs.py",
         "tests/test_workflow_worker_import_custody.py"
@@ -5034,6 +5047,7 @@
         "tests/test_bytecode_guard.py",
         "tests/test_independent_gate_runner.py",
         "tests/test_release_distribution_controls.py",
+        "tests/test_release_stage_owner.py",
         "tests/test_verification_input_boundaries.py",
         "tests/test_verification_inputs.py",
         "tests/test_workflow_worker_import_custody.py"
@@ -5067,6 +5081,7 @@
         "tests/test_bytecode_guard.py",
         "tests/test_independent_gate_runner.py",
         "tests/test_release_distribution_controls.py",
+        "tests/test_release_stage_owner.py",
         "tests/test_verification_input_boundaries.py",
         "tests/test_verification_inputs.py",
         "tests/test_workflow_worker_import_custody.py"
@@ -5233,7 +5248,7 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 23551,
+      "bytes": 25838,
       "evidence": [
         "tests",
         "tests/test_installed_wheel_e2e.py"
@@ -5242,7 +5257,7 @@
       "packaged": true,
       "path": "runtime/model_pool.py",
       "role": "installed-runtime",
-      "sha256": "ac8148465bcede9904367cbdd0aca479548b5ed4f32170950e7111f226068c03",
+      "sha256": "e1838bb17711600d743ec35e118dcfbfed51d4e2105f35c2c6c58fbc7f65a581",
       "syntax_valid": true,
       "validation_level": "full-suite-and-installed-integration"
     },
@@ -5365,7 +5380,7 @@
       "validation_level": "evidence-association"
     },
     {
-      "bytes": 137456,
+      "bytes": 185066,
       "evidence": [
         "tests",
         "tests/test_installed_wheel_e2e.py"
@@ -5374,12 +5389,12 @@
       "packaged": true,
       "path": "runtime/mutating_producer_custody_reviewed.py",
       "role": "installed-runtime",
-      "sha256": "cc1b12dca77faf1e603fa1b57fd809f350c1fe58ada4ae28c571e053b857d39d",
+      "sha256": "9bd2d3216a1a155426fece288bff1e3375e9b3530e325e7e65ddaf131e878a5a",
       "syntax_valid": true,
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 48645,
+      "bytes": 54401,
       "evidence": [
         "tests",
         "tests/test_installed_wheel_e2e.py"
@@ -5388,7 +5403,7 @@
       "packaged": true,
       "path": "runtime/mutating_producer_registry.py",
       "role": "installed-runtime",
-      "sha256": "9474ba64807cdb1b5c836bc33f78fbc0e4ec636789d60c59f2c78a9e33162c5d",
+      "sha256": "b192de9206ca11e74e6e957be56da7da85f8acde3edd3619a1745a3a0fd94609",
       "syntax_valid": true,
       "validation_level": "full-suite-and-installed-integration"
     },
@@ -5407,7 +5422,7 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 33257,
+      "bytes": 36183,
       "evidence": [
         "tests",
         "tests/test_installed_wheel_e2e.py"
@@ -5416,7 +5431,7 @@
       "packaged": true,
       "path": "runtime/native_skills.py",
       "role": "installed-runtime",
-      "sha256": "1c8e72b27eaea04510254cdddf32d5529309b4416f154d977bd35011a128962b",
+      "sha256": "1b49e929a9c8223c6e74c12705ab25b810164b435fd26f449cd08307c253547b",
       "syntax_valid": true,
       "validation_level": "full-suite-and-installed-integration"
     },
@@ -5518,7 +5533,7 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 212659,
+      "bytes": 213583,
       "evidence": [
         "tests/test_evidence_revalidation.py",
         "tests/test_mixed_destination_effects.py",
@@ -5532,7 +5547,7 @@
       "packaged": true,
       "path": "runtime/operational_gap_ledger.py",
       "role": "installed-runtime",
-      "sha256": "8a5cf0bbdc96d2bf65055b2a51671b8c02a90d00209483c904e590d36f2f2332",
+      "sha256": "c66e428e82a9628d7caa3c02fd7463475ef353a296268cae13f3fa7a80a50207",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
@@ -5607,7 +5622,7 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 35325,
+      "bytes": 38109,
       "evidence": [
         "tests/test_effect_stream_discovery.py"
       ],
@@ -5615,7 +5630,7 @@
       "packaged": true,
       "path": "runtime/output_root_classification.py",
       "role": "installed-runtime",
-      "sha256": "1676d70171a266a7a4a756826dd781a0e621ef053ef2bb47c09f48ef023b824f",
+      "sha256": "6b8a700005591afa9fb0e6bc6148319c83dd6d1b5ee76038d0795f7648cde4ea",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
@@ -5694,7 +5709,7 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 97514,
+      "bytes": 97572,
       "evidence": [
         "tests/test_plan_status_authority.py"
       ],
@@ -5702,7 +5717,7 @@
       "packaged": true,
       "path": "runtime/plan_registry.py",
       "role": "installed-runtime",
-      "sha256": "30ad5e5275e11b2a8633065b92bcc304bfde19a1af24a5ef1bf03b8d0afd2bd3",
+      "sha256": "8da4b0834bf76e93cffd8aad0809a0aed955e21c5c30dbdb4962df2269cb5ff6",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
@@ -5838,7 +5853,8 @@
         "tests/test_contract_ownership_registry.py",
         "tests/test_release_state_source_boundary.py",
         "tests/test_remote_profile_catalog.py",
-        "tests/test_test_profiles.py"
+        "tests/test_test_profiles.py",
+        "tests/test_workflow_group_effect_owner.py"
       ],
       "owner": "agentic_engineering_os_px",
       "packaged": true,
@@ -5852,8 +5868,7 @@
       "bytes": 34397,
       "evidence": [
         "tests/test_artifact_reachability_inputs.py",
-        "tests/test_hash_adapter_review.py",
-        "tests/test_structural_integrity.py"
+        "tests/test_hash_adapter_review.py"
       ],
       "owner": "agentic_engineering_os_px",
       "packaged": true,
@@ -5881,8 +5896,7 @@
       "bytes": 137532,
       "evidence": [
         "tests/test_dependency_audit.py",
-        "tests/test_hash_adapter_review.py",
-        "tests/test_structural_integrity.py"
+        "tests/test_hash_adapter_review.py"
       ],
       "owner": "agentic_engineering_os_px",
       "packaged": true,
@@ -5927,6 +5941,7 @@
         "tests/test_bytecode_guard.py",
         "tests/test_independent_gate_runner.py",
         "tests/test_release_distribution_controls.py",
+        "tests/test_release_stage_owner.py",
         "tests/test_verification_input_boundaries.py",
         "tests/test_verification_inputs.py",
         "tests/test_workflow_worker_import_custody.py"
@@ -5985,6 +6000,7 @@
       "bytes": 81566,
       "evidence": [
         "tests/test_contract_ownership_registry.py",
+        "tests/test_dependency_audit.py",
         "tests/test_project_revision_succession.py"
       ],
       "owner": "agentic_engineering_os_px",
@@ -6078,18 +6094,17 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 87104,
+      "bytes": 87372,
       "evidence": [
         "tests/test_bridge_stream_regressions.py",
         "tests/test_local_model_runtime.py",
-        "tests/test_provider_gateway.py",
-        "tests/test_structural_integrity.py"
+        "tests/test_provider_gateway.py"
       ],
       "owner": "agentic_engineering_os_px",
       "packaged": true,
       "path": "runtime/provider_gateway.py",
       "role": "installed-runtime",
-      "sha256": "ac2789762f19ad5bbdb966b5b3c88efb556aa9f596cd37874c6b3ef13737adf3",
+      "sha256": "e71f8e48bd7f73c5e3aff80f850ef2fc8467d2100b296d23e269394af4ba4fdc",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
@@ -6108,7 +6123,7 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 15907,
+      "bytes": 15955,
       "evidence": [
         "tests/test_stage4_wiring.py"
       ],
@@ -6116,7 +6131,7 @@
       "packaged": true,
       "path": "runtime/python_surface_certification.py",
       "role": "installed-runtime",
-      "sha256": "e8c350eed96d6fb3dda4ae841c3172d06d7191f4f28ad5689dba7fd24480a08a",
+      "sha256": "97c6553582dc28c9dbae2a0610b59dc4ed13c81b1bad42a2081926e2bf346ae8",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
@@ -6135,7 +6150,7 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 8888,
+      "bytes": 8921,
       "evidence": [
         "tests",
         "tests/test_installed_wheel_e2e.py"
@@ -6144,7 +6159,7 @@
       "packaged": true,
       "path": "runtime/query_planner.py",
       "role": "installed-runtime",
-      "sha256": "a1956b4f7e9692c49fd58bfef2a46eab3e4d4015650186825bc2ae1941a20d95",
+      "sha256": "5b9c35adc358da8e1cab1557add675f0e8c7bdf53987e51f7e80d70526112cd1",
       "syntax_valid": true,
       "validation_level": "full-suite-and-installed-integration"
     },
@@ -6192,7 +6207,7 @@
       "validation_level": "evidence-association"
     },
     {
-      "bytes": 15953,
+      "bytes": 17502,
       "evidence": [
         "tests",
         "tests/test_installed_wheel_e2e.py"
@@ -6201,12 +6216,12 @@
       "packaged": true,
       "path": "runtime/registry_envelope.py",
       "role": "installed-runtime",
-      "sha256": "49687e26d6c51c5c3a91e953961b21a3ff6542b7c89db72de1b1f8f0dd07c570",
+      "sha256": "b906810fc22b38ce7c5f2fd6ffe6004e114f6f9df3ed38e0d8a29eee578c8380",
       "syntax_valid": true,
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 37912,
+      "bytes": 37947,
       "evidence": [
         "tests/test_release_artifacts.py"
       ],
@@ -6214,7 +6229,7 @@
       "packaged": true,
       "path": "runtime/release_artifacts.py",
       "role": "installed-runtime",
-      "sha256": "75a607e4ffce6badf4f086080a30ca6d5cae9f6f585060ca4d4bca0df9d514b1",
+      "sha256": "ec943c4f412a5390a849f145f146b953d39a1dc90f2b891ab77ba2dfdda58fda",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
@@ -6247,7 +6262,7 @@
       "validation_level": "evidence-association"
     },
     {
-      "bytes": 45693,
+      "bytes": 47519,
       "evidence": [
         "tests/test_py_cert_adapters.py",
         "tests/test_release_state_source_boundary.py"
@@ -6256,7 +6271,7 @@
       "packaged": true,
       "path": "runtime/release_campaign.py",
       "role": "installed-runtime",
-      "sha256": "40101119ac7aa5bae46a48140f47183735a8a1b6706134e47a537bd3400010d2",
+      "sha256": "ef4e288e9d7cc7e5546c86568b3763d97aceaadccd2157574b63be6de5fcc692",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
@@ -6290,7 +6305,7 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 68933,
+      "bytes": 69533,
       "evidence": [
         "tests/test_stage4_wiring.py"
       ],
@@ -6298,7 +6313,7 @@
       "packaged": true,
       "path": "runtime/release_distribution.py",
       "role": "installed-runtime",
-      "sha256": "297114dc05b221013717cf09bbf2227072f7f0f7e772c774500c39147ab70bb1",
+      "sha256": "1ac17249d6815a756f89ca8b8c8d33f973742141f24d6b4c4401b4eb93a2bc6e",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
@@ -6357,7 +6372,7 @@
       "validation_level": "evidence-association"
     },
     {
-      "bytes": 10396,
+      "bytes": 23158,
       "evidence": [
         "tests",
         "tests/test_installed_wheel_e2e.py"
@@ -6366,7 +6381,7 @@
       "packaged": true,
       "path": "runtime/release_process_custody.py",
       "role": "installed-runtime",
-      "sha256": "ee603c7c1245ce2196e96bf6eb3b42bf4c2815e57d2d7b37259e55b0a4e5c493",
+      "sha256": "bc8e614dfda22b784e4510912394f873e111bf2719699ebd3840cae6e554c32e",
       "syntax_valid": true,
       "validation_level": "full-suite-and-installed-integration"
     },
@@ -6413,7 +6428,7 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 6985,
+      "bytes": 7523,
       "evidence": [
         "tests",
         "tests/test_installed_wheel_e2e.py"
@@ -6422,7 +6437,7 @@
       "packaged": true,
       "path": "runtime/release_source_identity.py",
       "role": "installed-runtime",
-      "sha256": "c481ec51069da35f5eeae20dd523f599282131a8c2e99293a04186c70912421b",
+      "sha256": "13d417fa4f4bec8214104434bc0b2ce370d26121dbeaff2144cedd6211ea4ec6",
       "syntax_valid": true,
       "validation_level": "full-suite-and-installed-integration"
     },
@@ -6485,8 +6500,7 @@
     {
       "bytes": 4735,
       "evidence": [
-        "tests",
-        "tests/test_installed_wheel_e2e.py"
+        "tests/test_mixed_provider_custody.py"
       ],
       "owner": "agentic_engineering_os_px",
       "packaged": true,
@@ -6494,7 +6508,7 @@
       "role": "installed-runtime",
       "sha256": "11a1f5172e8eeda9ae2beffdceea6bba38802d8387f751042ec0528fdf658f25",
       "syntax_valid": true,
-      "validation_level": "full-suite-and-installed-integration"
+      "validation_level": "evidence-association"
     },
     {
       "bytes": 5856,
@@ -6567,7 +6581,7 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 122875,
+      "bytes": 127246,
       "evidence": [
         "tests/test_native_job_operating_probe.py",
         "tests/test_reclamation_learning_promotion.py",
@@ -6577,7 +6591,7 @@
       "packaged": true,
       "path": "runtime/resource_lifecycle.py",
       "role": "installed-runtime",
-      "sha256": "4b5fea7bf8fe9d5656d451a58bfbd7acb4929ef97c6c3d2567fcf6ae1b3989ea",
+      "sha256": "61a94c8ca71dac8bf509caafc900463c7cace74da7188ff82958f255400e0bea",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
@@ -6596,7 +6610,7 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 11850,
+      "bytes": 12491,
       "evidence": [
         "tests/test_hybrid_retrieval.py",
         "tests/test_retrieval_model_service.py"
@@ -6605,7 +6619,7 @@
       "packaged": true,
       "path": "runtime/retrieval.py",
       "role": "installed-runtime",
-      "sha256": "a642366f5db254579d7e5e934adc2d275b49d40b10bdacc0c25a0b0a9d9f4eea",
+      "sha256": "2c72ed0e527740400c2086fe3e4e1e030e4647bba805b1c389ab3df0f5fbdd7b",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
@@ -6652,7 +6666,7 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 12067,
+      "bytes": 15846,
       "evidence": [
         "tests/test_contract_ownership_registry.py",
         "tests/test_project_revision_succession.py"
@@ -6661,7 +6675,7 @@
       "packaged": true,
       "path": "runtime/revision_campaign_lifecycle.py",
       "role": "installed-runtime",
-      "sha256": "c9ea37bdf4ec6a070e190e675ceb0ffe1fc34c3dfb9beaa3ca0195568142a24d",
+      "sha256": "0e95528c4cc4c86455ffadd276c6d7c7541d3d95c6fd2f202e707bbb82f9c6e5",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
@@ -8213,7 +8227,7 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 51227,
+      "bytes": 52477,
       "evidence": [
         "tests/test_boundary_conformance.py",
         "tests/test_source_boundary.py"
@@ -8222,7 +8236,7 @@
       "packaged": true,
       "path": "runtime/source_boundary.py",
       "role": "installed-runtime",
-      "sha256": "6bbcc5dd67534139399faaea3f69eac5f9cdc5dc734f856f6c3c158275927d7a",
+      "sha256": "48266234f288aa8658751bc979c02d5c9dc0be7232259ec780e46b7c1c7307e3",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
@@ -8241,7 +8255,7 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 14971,
+      "bytes": 18659,
       "evidence": [
         "tests/test_plan_registry_integrity.py",
         "tests/test_plan_status_authority.py",
@@ -8251,7 +8265,7 @@
       "packaged": true,
       "path": "runtime/source_freeze.py",
       "role": "installed-runtime",
-      "sha256": "5c70b4dee5c49e7032256ba58ea623b498c8be5195e74e316145f09db15c9b09",
+      "sha256": "d3381768de258a4e63f12d2ce3c5c5def0584fe2875a22f794b72b24a03e6e9e",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
@@ -8283,7 +8297,7 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 57741,
+      "bytes": 58081,
       "evidence": [
         "tests/test_artifact_reachability_inputs.py",
         "tests/test_stage4_wiring.py",
@@ -8294,7 +8308,7 @@
       "packaged": true,
       "path": "runtime/structural_integrity.py",
       "role": "installed-runtime",
-      "sha256": "8de4b5291b1e7fdf2d4911238e5940cd1eaefc2221ad1f79d5d9810b326f796a",
+      "sha256": "a7ba2275add07d81fdeadfdd830093702f87b144e06bcdf8952f7e151b3d8e98",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
@@ -8327,7 +8341,7 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 39590,
+      "bytes": 40315,
       "evidence": [
         "tests",
         "tests/test_installed_wheel_e2e.py"
@@ -8336,7 +8350,7 @@
       "packaged": true,
       "path": "runtime/studio_authority.py",
       "role": "installed-runtime",
-      "sha256": "02ba9a2efe85ff567a55bd24aefe1321059692401daee67a64fba1e2e839696f",
+      "sha256": "f566164b36c14b53a4950853bd2cbc86c713b1469bc2e5db5bbb10010ae2020e",
       "syntax_valid": true,
       "validation_level": "full-suite-and-installed-integration"
     },
@@ -8399,8 +8413,7 @@
     {
       "bytes": 27696,
       "evidence": [
-        "tests",
-        "tests/test_installed_wheel_e2e.py"
+        "tests/test_workflow_effect_custody.py"
       ],
       "owner": "agentic_engineering_os_px",
       "packaged": true,
@@ -8408,7 +8421,7 @@
       "role": "installed-runtime",
       "sha256": "4c7199b25d941749a05b574974e7454980d89a68711d812d85e8772a7a7a6b57",
       "syntax_valid": true,
-      "validation_level": "full-suite-and-installed-integration"
+      "validation_level": "evidence-association"
     },
     {
       "bytes": 11379,
@@ -8507,17 +8520,18 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 58609,
+      "bytes": 61038,
       "evidence": [
         "tests/test_contract_ownership_registry.py",
         "tests/test_release_state_source_boundary.py",
-        "tests/test_test_profiles.py"
+        "tests/test_test_profiles.py",
+        "tests/test_workflow_group_effect_owner.py"
       ],
       "owner": "agentic_engineering_os_px",
       "packaged": true,
       "path": "runtime/test_profiles.py",
       "role": "installed-runtime",
-      "sha256": "cd176e68f18ad436fc70eb814e2956dc17c8598ccb1a28df7dbcc0b1b92ef62e",
+      "sha256": "12a2d00a7a7df5e5be780b9e4707b519535c97d3ac8e9d3662d91093dc52c1e0",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
@@ -8564,7 +8578,7 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 16537,
+      "bytes": 17289,
       "evidence": [
         "tests",
         "tests/test_installed_wheel_e2e.py"
@@ -8573,7 +8587,7 @@
       "packaged": true,
       "path": "runtime/tool_intake.py",
       "role": "installed-runtime",
-      "sha256": "0dda93efa8bfa9670e839aaaf119b30d97490b3ffcc6e6a7fd28548c670a9c8e",
+      "sha256": "c7020596fd9e41bda0ed9930db009cb066509a557698cc09e66411ddec38a26e",
       "syntax_valid": true,
       "validation_level": "full-suite-and-installed-integration"
     },
@@ -8606,7 +8620,7 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 22127,
+      "bytes": 22660,
       "evidence": [
         "tests",
         "tests/test_installed_wheel_e2e.py"
@@ -8615,7 +8629,7 @@
       "packaged": true,
       "path": "runtime/transcript_analysis.py",
       "role": "installed-runtime",
-      "sha256": "58fd56a719a503aadb9c1e40709455b3faaf231e36641158d12d6f72d4d8fc16",
+      "sha256": "4b080482dc9e4d07efd90b796a3086f6d5582f7a73fe132bbb2e33c84c0d5287",
       "syntax_valid": true,
       "validation_level": "full-suite-and-installed-integration"
     },
@@ -8662,7 +8676,7 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 45385,
+      "bytes": 46863,
       "evidence": [
         "tests",
         "tests/test_installed_wheel_e2e.py"
@@ -8671,7 +8685,7 @@
       "packaged": true,
       "path": "runtime/verification_inputs.py",
       "role": "installed-runtime",
-      "sha256": "baaad2c39a9aa914c24b084e45503659bda79228b7a7c53334fdcc83dd8ba929",
+      "sha256": "da70bbc11be878e786ae12d1eecc33b14531fd57eb4e214308632c5f85e9d691",
       "syntax_valid": true,
       "validation_level": "full-suite-and-installed-integration"
     },
@@ -8704,7 +8718,7 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 128,
+      "bytes": 134,
       "evidence": [
         "tests/test_release_compliance.py",
         "tests/test_release_identity_controls.py",
@@ -8714,12 +8728,12 @@
       "packaged": true,
       "path": "runtime/version.py",
       "role": "installed-runtime",
-      "sha256": "bbe2ce1fc9210938066f8c427f7174aaa1b60f09019491b968c1ddc8c6a1312d",
+      "sha256": "09bfc3b59e619a7422cc1ca1dab1a8d1232211c5b8aacd20147e9f13821070a2",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
     {
-      "bytes": 22997,
+      "bytes": 26497,
       "evidence": [
         "tests/test_bridge_stream_regressions.py",
         "tests/test_effect_stream_discovery.py",
@@ -8729,7 +8743,7 @@
       "packaged": true,
       "path": "runtime/vscode_model_bridge.py",
       "role": "installed-runtime",
-      "sha256": "f224a88155011acb631c0c7d9f15833c9f081046a45b08109b8819341c6352c0",
+      "sha256": "1098117825f8d9371dbed937b387723e7eff0c33d58afc2421c1f965e714f690",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
@@ -8834,8 +8848,7 @@
     {
       "bytes": 7353,
       "evidence": [
-        "tests",
-        "tests/test_installed_wheel_e2e.py"
+        "tests/test_workflow_group_transport.py"
       ],
       "owner": "agentic_engineering_os_px",
       "packaged": true,
@@ -8843,7 +8856,7 @@
       "role": "installed-runtime",
       "sha256": "29f4857e21741f7e16044c8cd61381d81b258904671f27e1f30d6913891f7857",
       "syntax_valid": true,
-      "validation_level": "full-suite-and-installed-integration"
+      "validation_level": "evidence-association"
     },
     {
       "bytes": 5500,
@@ -8874,7 +8887,7 @@
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 116713,
+      "bytes": 115201,
       "evidence": [
         "tests",
         "tests/test_installed_wheel_e2e.py"
@@ -8883,34 +8896,34 @@
       "packaged": true,
       "path": "runtime/workflow_studio.py",
       "role": "installed-runtime",
-      "sha256": "1589a1b8ad277be5c0d9277ee90adb117aa55bff7d62f05f9e2e0719e89ef84f",
+      "sha256": "97c834b86709bb089af62a410eae37ab5b7a31eba47eeed692f2549f3aad984d",
       "syntax_valid": true,
       "validation_level": "full-suite-and-installed-integration"
     },
     {
-      "bytes": 38667,
+      "bytes": 38707,
       "evidence": [
+        "tests/test_mixed_provider_custody.py",
         "tests/test_workflow_worker_import_custody.py"
       ],
       "owner": "agentic_engineering_os_px",
       "packaged": true,
       "path": "runtime/workflow_worker.py",
       "role": "installed-runtime",
-      "sha256": "44bc8168801318e9225fd975ee734a0fa8b3f58e0e860848c934716630cde451",
+      "sha256": "f484c0c2221881b1805e2ec330e588a2ead48caeb8096869fd0f8537b0f67238",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
     {
-      "bytes": 123034,
+      "bytes": 123057,
       "evidence": [
-        "tests/test_hash_adapter_review.py",
-        "tests/test_structural_integrity.py"
+        "tests/test_hash_adapter_review.py"
       ],
       "owner": "agentic_engineering_os_px",
       "packaged": true,
       "path": "runtime/workspace_manager.py",
       "role": "installed-runtime",
-      "sha256": "e2542da46c4331fdf6668b51d757eb31abeecdf2136212de3fe7872877607552",
+      "sha256": "31dfd06ba4c7ce25025ea4eb622d7698e423fa2377682d1d4b5c25def430c6e9",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
@@ -9001,8 +9014,7 @@
     {
       "bytes": 32469,
       "evidence": [
-        "tests/test_hash_adapter_review.py",
-        "tests/test_structural_integrity.py"
+        "tests/test_hash_adapter_review.py"
       ],
       "owner": "project-release-control",
       "packaged": false,
@@ -9108,7 +9120,7 @@
       "validation_level": "evidence-association"
     },
     {
-      "bytes": 14297,
+      "bytes": 14265,
       "evidence": [
         "structural AST validation",
         "project-management release boundary"
@@ -9117,7 +9129,7 @@
       "packaged": false,
       "path": "scripts/benchmark_local_models.py",
       "role": "source-build-control",
-      "sha256": "7cf9fe083645e2c42e9ad585e7f3941c4b3cd6a69272102f92873ca278cad62d",
+      "sha256": "44659f0575a7f13ed8ad14fe6783510a3d8986ce7436bce138359c2bb1085a1c",
       "syntax_valid": true,
       "validation_level": "source-only-structural"
     },
@@ -9287,7 +9299,7 @@
       "validation_level": "source-only-structural"
     },
     {
-      "bytes": 47541,
+      "bytes": 48539,
       "evidence": [
         "tests/test_mutating_producer_registry_hardening.py"
       ],
@@ -9295,7 +9307,7 @@
       "packaged": false,
       "path": "scripts/build_contract_ownership_registry.py",
       "role": "source-build-control",
-      "sha256": "1997de2a898cccecd9f34892efaa3a8628688a35dfe45da293300bc4ecb1df03",
+      "sha256": "9afd53d60c51b0db2076fd620f4335051d51c530221f6a77ba92f68e4546ccb1",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
@@ -9573,7 +9585,7 @@
       "packaged": false,
       "path": "scripts/build_python_dependency_ownership.py",
       "role": "source-build-control",
-      "sha256": "cdfa56c3875243c6a3b2e2a703483e780370a838b5762d26669184710a8d9eba",
+      "sha256": "e49acddec8096874774839ccebd41f481189979708f134ce40c469d4693ad15f",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
@@ -9606,7 +9618,7 @@
       "validation_level": "evidence-association"
     },
     {
-      "bytes": 19621,
+      "bytes": 19983,
       "evidence": [
         "tests/test_delegated_publication.py",
         "tests/test_regenerate_projections_admission.py",
@@ -9616,7 +9628,7 @@
       "packaged": false,
       "path": "scripts/build_registry_envelope_inventory.py",
       "role": "source-build-control",
-      "sha256": "ad54d8bc0b703b1adbd11ba61accda868d584c97dbdc3dd78ee7aab30638ef58",
+      "sha256": "14e99e60dc1e65673fc3deedd585ec62a2a688f954f4dab47085103ce0911543",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
@@ -9649,7 +9661,7 @@
       "validation_level": "source-only-structural"
     },
     {
-      "bytes": 29454,
+      "bytes": 39083,
       "evidence": [
         "tests/test_hash_adapter_review.py",
         "tests/test_structural_integrity.py"
@@ -9658,7 +9670,7 @@
       "packaged": false,
       "path": "scripts/build_release_successor_configs.py",
       "role": "source-build-control",
-      "sha256": "f585c1209778bae0eafcc0832a973e690bc63140695c017e89a451c8f662a31d",
+      "sha256": "ab0dd2ee2ddcb1c23a942d9a01dd5d5e34029a2c5f9f150b9088b9bfd5df65dc",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
@@ -9746,7 +9758,7 @@
       "validation_level": "evidence-association"
     },
     {
-      "bytes": 10728,
+      "bytes": 10709,
       "evidence": [
         "structural AST validation",
         "project-management release boundary"
@@ -9755,7 +9767,7 @@
       "packaged": false,
       "path": "scripts/certify_local_model_profiles.py",
       "role": "source-build-control",
-      "sha256": "6b9442ea22b25712c803c18f1e03ce31c281786e5fb57a7348dd9021a61f49c7",
+      "sha256": "5ac348ac9cbc8296d566193c35ed45d6400898fd249e2e749646dca1f0147b04",
       "syntax_valid": true,
       "validation_level": "source-only-structural"
     },
@@ -10124,7 +10136,7 @@
       "validation_level": "source-only-structural"
     },
     {
-      "bytes": 30073,
+      "bytes": 30926,
       "evidence": [
         "structural AST validation",
         "project-management release boundary"
@@ -10133,7 +10145,7 @@
       "packaged": false,
       "path": "scripts/migrate_px_skills.py",
       "role": "source-build-control",
-      "sha256": "0b54f08964389bf3d458fab1599b934dd10ac5008f4f5959ff56bedfa8bb3c42",
+      "sha256": "32bf6cf06ce0e8632f66def1e40fabf71c53fb90217a8da7ca1aaa87bf0a8483",
       "syntax_valid": true,
       "validation_level": "source-only-structural"
     },
@@ -10209,8 +10221,7 @@
     {
       "bytes": 10957,
       "evidence": [
-        "tests/test_hash_adapter_review.py",
-        "tests/test_structural_integrity.py"
+        "tests/test_hash_adapter_review.py"
       ],
       "owner": "project-release-control",
       "packaged": false,
@@ -10236,6 +10247,7 @@
     {
       "bytes": 5904,
       "evidence": [
+        "tests/test_mutating_producer_registry_hardening.py",
         "tests/test_packaging_projection_delegation.py",
         "tests/test_skill_packaging_projection.py",
         "tests/test_source_boundary.py"
@@ -10338,16 +10350,15 @@
       "validation_level": "source-only-structural"
     },
     {
-      "bytes": 44057,
+      "bytes": 44689,
       "evidence": [
-        "tests/test_hash_adapter_review.py",
-        "tests/test_structural_integrity.py"
+        "tests/test_hash_adapter_review.py"
       ],
       "owner": "project-release-control",
       "packaged": false,
       "path": "scripts/pre_candidate_hygiene.py",
       "role": "source-build-control",
-      "sha256": "157dd101ff79040ed68d5f41f6fc436c8691fdcd1c78545f47bc16baf0205ec7",
+      "sha256": "d2cd7e5a30e459dc7bd3be204ca84abe1fa86bd1c396d0e6cec6a0334fe8e747",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
@@ -10728,7 +10739,7 @@
       "validation_level": "source-only-structural"
     },
     {
-      "bytes": 18955,
+      "bytes": 19785,
       "evidence": [
         "structural AST validation",
         "project-management release boundary"
@@ -10737,7 +10748,7 @@
       "packaged": false,
       "path": "scripts/regenerate_projections.py",
       "role": "source-build-control",
-      "sha256": "6e01a93c14ab93458e90d82897762dad21a865bcba04109d9e79eef045bebdea",
+      "sha256": "e179dbe327d1bae11d815699a33a536af1399a2aba186bbf8e943cddf263ad56",
       "syntax_valid": true,
       "validation_level": "source-only-structural"
     },
@@ -10910,7 +10921,7 @@
       "validation_level": "source-only-structural"
     },
     {
-      "bytes": 4399,
+      "bytes": 2938,
       "evidence": [
         "structural AST validation",
         "project-management release boundary"
@@ -10919,7 +10930,7 @@
       "packaged": false,
       "path": "scripts/resolve_operational_gap_ledger_orphan.py",
       "role": "source-build-control",
-      "sha256": "e74762238a48eb3634764094d3fb1a1162866d6c878800f0ed87325cf7e165fd",
+      "sha256": "11bbd519e8bb11ef1353997a6511a89583390e88760b77bc7bdb273b29d409ef",
       "syntax_valid": true,
       "validation_level": "source-only-structural"
     },
@@ -10952,31 +10963,29 @@
       "validation_level": "source-only-structural"
     },
     {
-      "bytes": 34374,
+      "bytes": 43552,
       "evidence": [
         "tests/test_effect_surface.py",
-        "tests/test_hash_adapter_review.py",
-        "tests/test_structural_integrity.py"
+        "tests/test_hash_adapter_review.py"
       ],
       "owner": "project-release-control",
       "packaged": false,
       "path": "scripts/run_installed_operational_owner.py",
       "role": "source-build-control",
-      "sha256": "cdee1403cfe7e628c2c03f89938d19debc4525f12e02bef80ef64b41d115be96",
+      "sha256": "19fe36cf684c99c04f12348da6d810c6d4acd8a96b988cae3467bcc9611155e8",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
     {
-      "bytes": 74342,
+      "bytes": 87086,
       "evidence": [
-        "tests/test_hash_adapter_review.py",
-        "tests/test_structural_integrity.py"
+        "tests/test_hash_adapter_review.py"
       ],
       "owner": "project-release-control",
       "packaged": false,
       "path": "scripts/run_release_candidate.py",
       "role": "source-build-control",
-      "sha256": "71ba12c294f30c9465092177f104caad19cf9f98b9e3d1bffe8aa36fc883ca60",
+      "sha256": "150297522643049cdc3a5fe3eae4121e9c1a8a1743694aebda4c7de77d8ab233",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
@@ -11009,18 +11018,18 @@
       "validation_level": "source-only-structural"
     },
     {
-      "bytes": 68597,
+      "bytes": 95056,
       "evidence": [
         "tests/test_effect_surface.py",
         "tests/test_hash_adapter_review.py",
         "tests/test_py_cert_adapters.py",
-        "tests/test_structural_integrity.py"
+        "tests/test_release_stage_owner.py"
       ],
       "owner": "project-release-control",
       "packaged": false,
       "path": "scripts/run_release_stage_owner.py",
       "role": "source-build-control",
-      "sha256": "91617e29aef2596ceffd7a3f6d2f56d9c266c070ec85229c8a5f2a73730607dd",
+      "sha256": "d4b94e4f930f40873322e2476b46cccafa0f990e41c4ebf6732661d606a18206",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
@@ -11123,7 +11132,7 @@
       "validation_level": "source-only-structural"
     },
     {
-      "bytes": 8189,
+      "bytes": 15822,
       "evidence": [
         "structural AST validation",
         "project-management release boundary"
@@ -11132,7 +11141,7 @@
       "packaged": false,
       "path": "scripts/verify_encoding_integrity.py",
       "role": "source-build-control",
-      "sha256": "34fd3b8486c667ff57940765d73b2034391a347fc4cae10448c757c8f5cedd80",
+      "sha256": "a907b20df83e36a06671a6df7d0d587c6e1841151dd2f14775bcc0c0b798144b",
       "syntax_valid": true,
       "validation_level": "source-only-structural"
     },
@@ -11193,7 +11202,7 @@
       "validation_level": "source-only-structural"
     },
     {
-      "bytes": 15420,
+      "bytes": 16252,
       "evidence": [
         "structural AST validation",
         "project-management release boundary"
@@ -11202,7 +11211,7 @@
       "packaged": false,
       "path": "scripts/verify_release_invariants.py",
       "role": "source-build-control",
-      "sha256": "38495481a422517d5e2e8af6f0e1f28127304316be2eb1697873e5575651b986",
+      "sha256": "191b5a9c278814fc8a066a8a4fb67dbe078dad0de9d9e57bf750bebbb2c5f7e1",
       "syntax_valid": true,
       "validation_level": "source-only-structural"
     },
@@ -11211,8 +11220,7 @@
       "evidence": [
         "tests/test_effect_surface.py",
         "tests/test_hash_adapter_review.py",
-        "tests/test_public_repository_surface.py",
-        "tests/test_structural_integrity.py"
+        "tests/test_public_repository_surface.py"
       ],
       "owner": "project-release-control",
       "packaged": false,
@@ -11223,7 +11231,7 @@
       "validation_level": "evidence-association"
     },
     {
-      "bytes": 6272,
+      "bytes": 6493,
       "evidence": [
         "tests/test_repair_operational_verification.py"
       ],
@@ -11231,7 +11239,7 @@
       "packaged": false,
       "path": "scripts/verify_repair_operations.py",
       "role": "source-build-control",
-      "sha256": "b05474ea1349b47dbe0a9b68cf4240fd1cfdb8bb8ea201286e469f1d861e113e",
+      "sha256": "10ec8fcc32688fa29b5e1f789e4435e50caf073dcc23d77010bcb1381facc81f",
       "syntax_valid": true,
       "validation_level": "evidence-association"
     },
@@ -11615,7 +11623,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 14832,
+      "bytes": 28541,
       "evidence": [
         "tests/test_agent_governed_integration.py"
       ],
@@ -11623,7 +11631,7 @@
       "packaged": true,
       "path": "tests/test_agent_governed_integration.py",
       "role": "release-test",
-      "sha256": "89dbb27dccef2a3c7bf636a687b664342c853cd4b2f60f98f362d69e34fb0faf",
+      "sha256": "311d7d2f5ea96f5974a85698b8fa78ba67d62271adad47bd85d832107501700e",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -11680,7 +11688,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 7224,
+      "bytes": 12569,
       "evidence": [
         "tests/test_airllm_runtime.py"
       ],
@@ -11688,7 +11696,7 @@
       "packaged": true,
       "path": "tests/test_airllm_runtime.py",
       "role": "release-test",
-      "sha256": "a73e17107d6379ef3bb5558104f61ba1f444df61853df8eccca915d5654c6796",
+      "sha256": "eda53176cec563a021d6c77a6bdf57f5dd5a40c4cbcb7fd66459d25d2f9d02d7",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -11823,7 +11831,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 3863,
+      "bytes": 4112,
       "evidence": [
         "tests/test_ast_node_budget_headroom.py"
       ],
@@ -11831,12 +11839,12 @@
       "packaged": true,
       "path": "tests/test_ast_node_budget_headroom.py",
       "role": "release-test",
-      "sha256": "4785955f8248aca26db458f91ab03fde8a730c4500cefcc3ac24c4cb43c06947",
+      "sha256": "f8d15cd9679ff2d8e662c020c71f37bf7fad8cde5078546291f6c26ec76f8d37",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
     {
-      "bytes": 25090,
+      "bytes": 25806,
       "evidence": [
         "tests/test_audit_regressions_rounds_1_5.py"
       ],
@@ -11844,7 +11852,7 @@
       "packaged": true,
       "path": "tests/test_audit_regressions_rounds_1_5.py",
       "role": "release-test",
-      "sha256": "cb63000870d94e0db3fbb5732b15f5707598796415ab4f90a15d4864b4c2886f",
+      "sha256": "0b8ca5ff2a42d54db27206fae9d8ffc594f9e990cad745993823bc3c5ada9527",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -12013,7 +12021,7 @@
       "packaged": true,
       "path": "tests/test_build_claims.py",
       "role": "release-test",
-      "sha256": "34e4649b7122d6b1187451d107a321c14a41999b4813cd997f9227ee601dd939",
+      "sha256": "356fbbf34a25de46f7d36b3ac0ae6732cef0540b9a3d76c2dce1908372124d9f",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -12044,7 +12052,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 4550,
+      "bytes": 19124,
       "evidence": [
         "tests/test_build_release_successor_configs.py"
       ],
@@ -12052,7 +12060,7 @@
       "packaged": true,
       "path": "tests/test_build_release_successor_configs.py",
       "role": "release-test",
-      "sha256": "abe506baae5d1e853e75b17de73d46ea29f15ff293039a1cc9a4d60965bf22db",
+      "sha256": "916f32b2923567a5ef4bda8238b594fb67421ffa475eba3a380b25b6e2b70676",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -12161,7 +12169,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 5021,
+      "bytes": 6212,
       "evidence": [
         "tests/test_capability_scheduler.py"
       ],
@@ -12169,7 +12177,7 @@
       "packaged": true,
       "path": "tests/test_capability_scheduler.py",
       "role": "release-test",
-      "sha256": "6f2e17d9ef7637486f7a5f5b1c7b56e73d67f22724d29c240672e8f561ec6020",
+      "sha256": "8402d61fee1fb83923d7993a826ddcda8f6c7a185bbb36cfa6bfff1ec051e61e",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -12278,7 +12286,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 16192,
+      "bytes": 17886,
       "evidence": [
         "tests/test_clean_source_export.py"
       ],
@@ -12286,12 +12294,12 @@
       "packaged": true,
       "path": "tests/test_clean_source_export.py",
       "role": "release-test",
-      "sha256": "2f9263d45b54cb7a4a3dd6e2f04a680648395ebfec93f37eeecac520d6d95fa2",
+      "sha256": "ca59091434882e05cb8a0f037e56d13bdf048704fdc34ab81a4c4c87d4b7edad",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
     {
-      "bytes": 53572,
+      "bytes": 54576,
       "evidence": [
         "tests/test_cli_commands.py"
       ],
@@ -12299,7 +12307,7 @@
       "packaged": true,
       "path": "tests/test_cli_commands.py",
       "role": "release-test",
-      "sha256": "c93d55bb356129ea4d5989f410a76137dc8a3defefa1e9a84f3309f2e035feee",
+      "sha256": "1f5d10f3bc6c0f0fd42a1bbeb0fe35e1c43268eb2ae4a810464b5c2ecdad3ea1",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -12330,7 +12338,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 5058,
+      "bytes": 5581,
       "evidence": [
         "tests/test_cognitive_assurance.py"
       ],
@@ -12338,7 +12346,7 @@
       "packaged": true,
       "path": "tests/test_cognitive_assurance.py",
       "role": "release-test",
-      "sha256": "8bbc64d205aa08900b492109cd816c53411b6c4ebe845aace26f1c453cd7fab7",
+      "sha256": "7ecb2ff719624bd6dea4a08e4b336dff4a5d172b2dc70f48861df7b8bfd8e56b",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -12564,7 +12572,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 1936,
+      "bytes": 2219,
       "evidence": [
         "tests/test_context_checkpoint.py"
       ],
@@ -12572,7 +12580,7 @@
       "packaged": true,
       "path": "tests/test_context_checkpoint.py",
       "role": "release-test",
-      "sha256": "c78a38b84440bbf26d6d6ddb1d74ba5189b5732c37c72bd70a16e450481fbe79",
+      "sha256": "bb691a2cadecb1e24706e6fc266f847c144679bdd0d0a9fde1a3b2dc43957cd1",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -12629,7 +12637,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 2288,
+      "bytes": 2655,
       "evidence": [
         "tests/test_contract_ownership_registry_source.py"
       ],
@@ -12637,7 +12645,7 @@
       "packaged": true,
       "path": "tests/test_contract_ownership_registry_source.py",
       "role": "release-test",
-      "sha256": "ac350dbf9b7c7b7ba86c52ffa6cfacec69a92baed83fbec51934dab5751125da",
+      "sha256": "6d503cfacc1d9fdc627ce41c9a2ee66129b16a81e7ef7ca8868f7e4ef4df982b",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -12707,7 +12715,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 17682,
+      "bytes": 22785,
       "evidence": [
         "tests/test_custody_reconciliation.py"
       ],
@@ -12715,7 +12723,7 @@
       "packaged": true,
       "path": "tests/test_custody_reconciliation.py",
       "role": "release-test",
-      "sha256": "2440edb389e38492f8cde4a08f5ddc06544dc1423c0a1861701f0180d2d3472f",
+      "sha256": "488b46b192e727bb49e93bc74a71c0ddd466a580f036780099ec8a57b61f564c",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -12928,7 +12936,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 1861,
+      "bytes": 1906,
       "evidence": [
         "tests/test_dependency_audit.py"
       ],
@@ -12936,7 +12944,7 @@
       "packaged": true,
       "path": "tests/test_dependency_audit.py",
       "role": "release-test",
-      "sha256": "c9f3f8f402f89d1cc9e4161bbaa0da37d8de091ae6bad229808bf3b110683970",
+      "sha256": "b7c88cd0e9ed5f80fd495f85979303df5f180f82420edd86a6934b9a6623524e",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -12980,7 +12988,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 5803,
+      "bytes": 16429,
       "evidence": [
         "tests/test_docker_model_runtime.py"
       ],
@@ -12988,7 +12996,7 @@
       "packaged": true,
       "path": "tests/test_docker_model_runtime.py",
       "role": "release-test",
-      "sha256": "9c8ae4e574e9e1078ce1770b8499d5536ba06dfeac857baa2ffdf070c03b34d1",
+      "sha256": "28c06440feb82808beab89da560bb903de17dae3697284e1902ac874eca8e23c",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -13019,7 +13027,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 2325,
+      "bytes": 3306,
       "evidence": [
         "tests/test_effect_pure_string_discovery.py"
       ],
@@ -13027,7 +13035,7 @@
       "packaged": true,
       "path": "tests/test_effect_pure_string_discovery.py",
       "role": "release-test",
-      "sha256": "8c0da1b177e1b2cd8fff7da1bcb3ee5f65537115273b6ad9c467554738fef559",
+      "sha256": "2683b2d1da5b4cc4d43210de4e48c667f5de86751fc2a8b6a5b3cb783dcd4908",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -13071,7 +13079,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 4117,
+      "bytes": 4455,
       "evidence": [
         "tests/test_encoding_integrity.py"
       ],
@@ -13079,7 +13087,7 @@
       "packaged": true,
       "path": "tests/test_encoding_integrity.py",
       "role": "release-test",
-      "sha256": "5d36eac3c9b02129b0a6da9a6f9e8faaf25a906c60262b837294db30c671a669",
+      "sha256": "3c1a82e6ea1522ac583bc6d80f72cafe05870161bb09ee85381bdc81b37b30bf",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -13331,7 +13339,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 12744,
+      "bytes": 14066,
       "evidence": [
         "tests/test_execution_placement.py"
       ],
@@ -13339,7 +13347,7 @@
       "packaged": true,
       "path": "tests/test_execution_placement.py",
       "role": "release-test",
-      "sha256": "109597a06cd78b780ca63d7dc2be867fd0d9e9310fa43e41cfac41f766520522",
+      "sha256": "4cbe9585f78614c757fd1d21152ad5f7b73d9e8a7d3e02db5e0c500c310a4b85",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -13513,7 +13521,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 5403,
+      "bytes": 5691,
       "evidence": [
         "tests/test_gemini_protocol.py"
       ],
@@ -13521,12 +13529,12 @@
       "packaged": true,
       "path": "tests/test_gemini_protocol.py",
       "role": "release-test",
-      "sha256": "50ca44291e27c7ce861e9b84158b0398cf078275d81076bc50846f9ab133c6da",
+      "sha256": "d27991256b5d59e361892edf441ec0d8a1b06230be8aaa35c2c490df03b73e8b",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
     {
-      "bytes": 4656,
+      "bytes": 5164,
       "evidence": [
         "tests/test_generated_artifacts.py"
       ],
@@ -13534,12 +13542,12 @@
       "packaged": true,
       "path": "tests/test_generated_artifacts.py",
       "role": "release-test",
-      "sha256": "c87678fa0e40220cee96e33c8b646c58809d5bf1dd8f282563cc5a69d862c37a",
+      "sha256": "3e808d17257ad2742ad9196849715d3bb480bf4b7a858150d38d6320eeaeea87",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
     {
-      "bytes": 3238,
+      "bytes": 3770,
       "evidence": [
         "tests/test_generated_dependency_graph.py"
       ],
@@ -13547,7 +13555,7 @@
       "packaged": true,
       "path": "tests/test_generated_dependency_graph.py",
       "role": "release-test",
-      "sha256": "e578ec0608ecfebc314c3428eba6f567daf03e2da43c40f7a22c3adc95797b43",
+      "sha256": "e75ec378444c8614c8da0ab09af9573b89e4f0240ef9bad185307b1579a7a6f5",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -13591,7 +13599,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 1493,
+      "bytes": 1800,
       "evidence": [
         "tests/test_graph_authority_manifest.py"
       ],
@@ -13599,7 +13607,7 @@
       "packaged": true,
       "path": "tests/test_graph_authority_manifest.py",
       "role": "release-test",
-      "sha256": "8aec9a1b344cb506653f98f677c06b33f8cb9880ef7fea09092736b7e0d9b61c",
+      "sha256": "aee10add5f40e86679ef31c99fc0cc430e822dbd7c43212054acaa7af565d5e3",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -13630,7 +13638,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 5017,
+      "bytes": 9141,
       "evidence": [
         "tests/test_gremlin_composition.py"
       ],
@@ -13638,12 +13646,12 @@
       "packaged": true,
       "path": "tests/test_gremlin_composition.py",
       "role": "release-test",
-      "sha256": "7e2cb58207e1b3e14e19d97b83e32078036dd7ea74b5a5589ce9e5c0fe1577be",
+      "sha256": "1c470b47c6975c68406eef1da936151f4f78ab597dd492ba90bf845fa177430f",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
     {
-      "bytes": 24699,
+      "bytes": 25147,
       "evidence": [
         "tests/test_gremlin_containment.py"
       ],
@@ -13651,12 +13659,12 @@
       "packaged": true,
       "path": "tests/test_gremlin_containment.py",
       "role": "release-test",
-      "sha256": "c27313d7d792748df8b7a8fe52f324a9c632eca4ed5254c65db03fdf4ba2cc53",
+      "sha256": "d85c7e668960342dd0fb74c9e24d3adb42fb6476851e418756cff30c6497b0e7",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
     {
-      "bytes": 1748,
+      "bytes": 2802,
       "evidence": [
         "tests/test_gremlin_host_configuration.py"
       ],
@@ -13664,7 +13672,7 @@
       "packaged": true,
       "path": "tests/test_gremlin_host_configuration.py",
       "role": "release-test",
-      "sha256": "b372b512e836f31bbe69f09d44ba0ef8e59c7d18377bf2753651c40dcfcc0f2d",
+      "sha256": "1257a689104c39b0d345866bcdd02c9fbf0610c435fbba8b7cdf04d2128479f0",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -13851,7 +13859,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 3316,
+      "bytes": 4489,
       "evidence": [
         "tests/test_host_model_currentness.py"
       ],
@@ -13859,7 +13867,7 @@
       "packaged": true,
       "path": "tests/test_host_model_currentness.py",
       "role": "release-test",
-      "sha256": "09c2e187d18c600ab06624358b325e56cd34859b42a0866463081a76f640bb4a",
+      "sha256": "183ea41ec4664de467b1e406075f494e0c851cf29dada3d865a47504dc738d82",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -14228,7 +14236,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 10122,
+      "bytes": 13045,
       "evidence": [
         "tests/test_local_model_runtime.py"
       ],
@@ -14236,7 +14244,7 @@
       "packaged": true,
       "path": "tests/test_local_model_runtime.py",
       "role": "release-test",
-      "sha256": "6da9381aeb91ef5c0970368124d87932f385b96f6d8b5b145f390bf064001bb3",
+      "sha256": "ec8912e3d4caf539f9fb76c421f1b6a8388aa6505b06ae81fbf99a66e42fb64c",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -14263,6 +14271,19 @@
       "path": "tests/test_memory_broker_regression.py",
       "role": "release-test",
       "sha256": "5a5a36ea70eb29a88b2c1c2106f031fe3601f53b969809cc6739cddb14a9d895",
+      "syntax_valid": true,
+      "validation_level": "executable-test"
+    },
+    {
+      "bytes": 4720,
+      "evidence": [
+        "tests/test_memory_current_owner.py"
+      ],
+      "owner": "release-verification",
+      "packaged": true,
+      "path": "tests/test_memory_current_owner.py",
+      "role": "release-test",
+      "sha256": "2d406e5bd104329772f8759ffd9287c7a515fff61960c4478a28ef06e1044476",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -14358,7 +14379,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 25781,
+      "bytes": 25522,
       "evidence": [
         "tests/test_mixed_destination_effects.py"
       ],
@@ -14366,12 +14387,12 @@
       "packaged": true,
       "path": "tests/test_mixed_destination_effects.py",
       "role": "release-test",
-      "sha256": "b79a192f5c3c10c80fee681bafb633ebf379efdde6d6dd36c4650ca583eccab0",
+      "sha256": "c36a5b5a10990d1e656c7a1adeb3cd29654f9edb104bd0b643d20cf9cf13d3f0",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
     {
-      "bytes": 3745,
+      "bytes": 4819,
       "evidence": [
         "tests/test_mixed_provider_custody.py"
       ],
@@ -14379,7 +14400,7 @@
       "packaged": true,
       "path": "tests/test_mixed_provider_custody.py",
       "role": "release-test",
-      "sha256": "ec88a69a8807850d850863f8b7a7e632a89b525ee7a30f7b922c219c1ba68cbd",
+      "sha256": "edda54638a94e98fd81090c99af60f3955ff87dc67534b231f4cb7a462b17eb7",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -14501,7 +14522,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 26193,
+      "bytes": 44271,
       "evidence": [
         "tests/test_model_pool.py"
       ],
@@ -14509,12 +14530,12 @@
       "packaged": true,
       "path": "tests/test_model_pool.py",
       "role": "release-test",
-      "sha256": "6a4ddd8e2249af8885ea74c5588c58250df455856fbc8795b402c255418dbb4f",
+      "sha256": "bb765c3f3976d2d5b728b986168962954b78161eeb40e534dbd23bca61e306ce",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
     {
-      "bytes": 8280,
+      "bytes": 10776,
       "evidence": [
         "tests/test_model_profile.py"
       ],
@@ -14522,7 +14543,7 @@
       "packaged": true,
       "path": "tests/test_model_profile.py",
       "role": "release-test",
-      "sha256": "771c8f37f365e89db59b14a2dbc989dd03319176a8ecce773749f83554cc023a",
+      "sha256": "5ae46e69f3a11af78046812e30c5268a45d2bd2839b3636004e9b3fac4d7317a",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -14631,7 +14652,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 14369,
+      "bytes": 17225,
       "evidence": [
         "tests/test_mutating_producer_registry_hardening.py"
       ],
@@ -14639,7 +14660,20 @@
       "packaged": true,
       "path": "tests/test_mutating_producer_registry_hardening.py",
       "role": "release-test",
-      "sha256": "e9995fc32da3fbcb0032b30715db30f0df3be87f6febaae53b8d9bcc1ba0c56d",
+      "sha256": "aec7437fb59409206c364c59e60c8bb59ffa6fee28fbab275f162784684fcdec",
+      "syntax_valid": true,
+      "validation_level": "executable-test"
+    },
+    {
+      "bytes": 9545,
+      "evidence": [
+        "tests/test_native_bridge_owner.py"
+      ],
+      "owner": "release-verification",
+      "packaged": true,
+      "path": "tests/test_native_bridge_owner.py",
+      "role": "release-test",
+      "sha256": "d0ee61f4e1286a8e14f0879337d40a7328e6b751f2fb68c39fbc30a7c0ffd821",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -14670,7 +14704,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 19053,
+      "bytes": 20769,
       "evidence": [
         "tests/test_native_skills.py"
       ],
@@ -14678,7 +14712,7 @@
       "packaged": true,
       "path": "tests/test_native_skills.py",
       "role": "release-test",
-      "sha256": "e9a359e75aad05c4589873f5741586718b96b3045021412667d27f2ec7269d42",
+      "sha256": "6840adf504f0fda14e11cb4e1d672b074a4fed03e8c4d26d87a88f340b7bc9ae",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -14839,7 +14873,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 116913,
+      "bytes": 121004,
       "evidence": [
         "tests/test_operational_gap_ledger.py"
       ],
@@ -14847,7 +14881,7 @@
       "packaged": true,
       "path": "tests/test_operational_gap_ledger.py",
       "role": "release-test",
-      "sha256": "47d748cc040988a121c2764f15575112bbdf04104e8bbf44aa70d3e10de241bd",
+      "sha256": "497c822167cafe800beaa512b928599cd175b53583e43ff47987376e9c2c34e6",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -14891,7 +14925,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 3534,
+      "bytes": 3726,
       "evidence": [
         "tests/test_operational_ledger_consumer_proof.py"
       ],
@@ -14899,7 +14933,7 @@
       "packaged": true,
       "path": "tests/test_operational_ledger_consumer_proof.py",
       "role": "release-test",
-      "sha256": "8b0aeaec7ce1a69c407b6c4b41517adfe2be54bf7c63f9541653df26deaf8bd7",
+      "sha256": "77c2ad3f3fdd473a1abbf6fd0dedc4718d650891148489cef3d85891d45fcb62",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -14982,7 +15016,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 9691,
+      "bytes": 12009,
       "evidence": [
         "tests/test_output_root_classification.py"
       ],
@@ -14990,12 +15024,12 @@
       "packaged": true,
       "path": "tests/test_output_root_classification.py",
       "role": "release-test",
-      "sha256": "6e9d73837e39503b2701f259928003bf61b2476df389a3b3d33eefd66ad16537",
+      "sha256": "d6a629521c2e78521a9d947e029a0aae0f6d7958d6424f1563eedc42d79b8933",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
     {
-      "bytes": 4628,
+      "bytes": 4244,
       "evidence": [
         "tests/test_output_root_grant_integrity.py"
       ],
@@ -15003,7 +15037,7 @@
       "packaged": true,
       "path": "tests/test_output_root_grant_integrity.py",
       "role": "release-test",
-      "sha256": "08a2d44bdc04a35ddf2d86cf42cd60d812e7c8bc5983e2aff6786bb9c8621b8b",
+      "sha256": "b9d5d30725bd2977e1bd2caa97a134ba8f07692ce4c5b5fde70f405b8eb52ee5",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -15112,7 +15146,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 4750,
+      "bytes": 6418,
       "evidence": [
         "tests/test_plan_current_campaign.py"
       ],
@@ -15120,7 +15154,7 @@
       "packaged": true,
       "path": "tests/test_plan_current_campaign.py",
       "role": "release-test",
-      "sha256": "c52cf8d0d2876c149bd4ecab1c8257d67ec1f396a2b78374935b78005b9c2884",
+      "sha256": "33ca5639fc8a6f680dd6606cd550f7234f3436ee96573707b8977af7c4d2562c",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -15190,7 +15224,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 3098,
+      "bytes": 3193,
       "evidence": [
         "tests/test_platform_support.py"
       ],
@@ -15198,7 +15232,7 @@
       "packaged": true,
       "path": "tests/test_platform_support.py",
       "role": "release-test",
-      "sha256": "bc5757a17869810ad174b690eb34e974ad4e3b5a5ed54e6b04b23982f08bde46",
+      "sha256": "0b23b9c85ca4cc3d565c735e2443f943c50905895ced6c65f187591704be4d63",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -15216,7 +15250,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 4612,
+      "bytes": 5121,
       "evidence": [
         "tests/test_powershell_campaign_controls.py"
       ],
@@ -15224,12 +15258,12 @@
       "packaged": true,
       "path": "tests/test_powershell_campaign_controls.py",
       "role": "release-test",
-      "sha256": "cbeb350f6519dc4ad033a3c42322382b8020fba58c071a098837f0382f938fcd",
+      "sha256": "ea2bec2d1eefd25153b3eab8ebd9da39cced9931b9d3a5d9dcb434001b75f0bd",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
     {
-      "bytes": 9690,
+      "bytes": 15041,
       "evidence": [
         "tests/test_pre_candidate_hygiene.py"
       ],
@@ -15237,7 +15271,7 @@
       "packaged": true,
       "path": "tests/test_pre_candidate_hygiene.py",
       "role": "release-test",
-      "sha256": "07d70bd06ab0147f598b0be22e59a55ce45b66c0f387be7ae955dd3a69637796",
+      "sha256": "684e9fa490663fff6dd2f5c2afcdbfaf265548597da6519d6567aec62e9211a5",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -15255,7 +15289,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 5023,
+      "bytes": 5112,
       "evidence": [
         "tests/test_prepared_group_workflow_owner.py"
       ],
@@ -15263,7 +15297,7 @@
       "packaged": true,
       "path": "tests/test_prepared_group_workflow_owner.py",
       "role": "release-test",
-      "sha256": "daf0656a650ba84a8a13ede929b5f694e647610abfc9cdaf45b7c76c503e71d7",
+      "sha256": "5dd8c85e14c5c2895f159b3426fb228a3821f92a83641bd5361aa43e555019fb",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -15528,7 +15562,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 28777,
+      "bytes": 28891,
       "evidence": [
         "tests/test_project_control_plane.py"
       ],
@@ -15536,7 +15570,7 @@
       "packaged": true,
       "path": "tests/test_project_control_plane.py",
       "role": "release-test",
-      "sha256": "9460701b66433067274ef098ab4b67160c5e9ab63fac13a4c50173c5af129bb7",
+      "sha256": "494e3ba738c7b39ba926c71e642c4e6ee8dc1e1013ffa324b47b27aa808aa675",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -15593,7 +15627,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 38261,
+      "bytes": 39404,
       "evidence": [
         "tests/test_project_revision_succession.py"
       ],
@@ -15601,7 +15635,7 @@
       "packaged": true,
       "path": "tests/test_project_revision_succession.py",
       "role": "release-test",
-      "sha256": "bd7638548f74fe23b0a167c8f6eadb01eaeaaae5059b7f726a3ca7932e175f51",
+      "sha256": "a902355ff877c6ade57ad333ebb5d2cef22281333e21455d5024dc7564d2952f",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -15658,7 +15692,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 8012,
+      "bytes": 10109,
       "evidence": [
         "tests/test_projection_process_custody.py"
       ],
@@ -15666,7 +15700,7 @@
       "packaged": true,
       "path": "tests/test_projection_process_custody.py",
       "role": "release-test",
-      "sha256": "6eb7116b98325f20c3106fc9ccfe99bf29d4f2c443814cbc3d23b2538a3e2283",
+      "sha256": "ca223cc198bffbb050d0a8905be861f05d1cbdfc8c63024c7c7d0a25916a89ea",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -15710,7 +15744,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 18065,
+      "bytes": 19874,
       "evidence": [
         "tests/test_provider_gateway.py"
       ],
@@ -15718,7 +15752,7 @@
       "packaged": true,
       "path": "tests/test_provider_gateway.py",
       "role": "release-test",
-      "sha256": "ec06df50de58b6e7f0a2be26e77268dcaa666096144dcbcf0c28df45b91c7346",
+      "sha256": "07c40089e4c09cef0c65f49314d2dd6574509a4bf916eab15a9e02499bd7d8a8",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -15762,7 +15796,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 8717,
+      "bytes": 8944,
       "evidence": [
         "tests/test_public_repository_surface.py"
       ],
@@ -15770,7 +15804,7 @@
       "packaged": true,
       "path": "tests/test_public_repository_surface.py",
       "role": "release-test",
-      "sha256": "3eafaf8fd003d5ae153844b98ac713d671dc39d56f64a97c7f9dc66c284125e9",
+      "sha256": "f769638aa294c86ba2e24c6d65cc6de0de8ee0eab69473e195c1fc056a57eff2",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -15827,7 +15861,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 5185,
+      "bytes": 5652,
       "evidence": [
         "tests/test_python_surface_boundaries.py"
       ],
@@ -15835,7 +15869,7 @@
       "packaged": true,
       "path": "tests/test_python_surface_boundaries.py",
       "role": "release-test",
-      "sha256": "36f6c7c5a521322661bdcd40b875e996da1edb542051277aa4cd8d18515cc25d",
+      "sha256": "0863094ccfba721f34836d718d1948d918d36d0ac17de99f774059e41a87cf1b",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -15853,7 +15887,20 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 5821,
+      "bytes": 3725,
+      "evidence": [
+        "tests/test_query_plan_provenance.py"
+      ],
+      "owner": "release-verification",
+      "packaged": true,
+      "path": "tests/test_query_plan_provenance.py",
+      "role": "release-test",
+      "sha256": "8fe0d06b67701404fee29628d25bc5d7a1406b8289386dd5e99d3b312de4f32c",
+      "syntax_valid": true,
+      "validation_level": "executable-test"
+    },
+    {
+      "bytes": 5906,
       "evidence": [
         "tests/test_query_plan_regression.py"
       ],
@@ -15861,7 +15908,7 @@
       "packaged": true,
       "path": "tests/test_query_plan_regression.py",
       "role": "release-test",
-      "sha256": "a089ba89688527efbb7cc99daac9cbe0dae23e698cabac94540e455b60e5871b",
+      "sha256": "f5236e46e9dec3d10a9753bfb3c2b932fd4f4f135705c4750306a309df9d569d",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -16035,7 +16082,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 4322,
+      "bytes": 6307,
       "evidence": [
         "tests/test_regenerate_projections_admission.py"
       ],
@@ -16043,12 +16090,12 @@
       "packaged": true,
       "path": "tests/test_regenerate_projections_admission.py",
       "role": "release-test",
-      "sha256": "967c8e100d547e4af3042255623c8eeeacd51a9dabc136e27f1b50f530a1923f",
+      "sha256": "ddcc76ad0e848360442ef21239645a5d3364f6048fa5588434f4ddfde3413733",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
     {
-      "bytes": 11639,
+      "bytes": 12372,
       "evidence": [
         "tests/test_registry_envelopes.py"
       ],
@@ -16056,7 +16103,7 @@
       "packaged": true,
       "path": "tests/test_registry_envelopes.py",
       "role": "release-test",
-      "sha256": "f6a1c8103691be756c68e63f60e2b75027e96da8a7889ae33ea669df8ab16f81",
+      "sha256": "d6eb70e168ae12d84add269afff339494d3558f3c5f5e2f46ede2bee201845eb",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -16087,7 +16134,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 2506,
+      "bytes": 2653,
       "evidence": [
         "tests/test_rel011_revocation.py"
       ],
@@ -16095,12 +16142,12 @@
       "packaged": true,
       "path": "tests/test_rel011_revocation.py",
       "role": "release-test",
-      "sha256": "e0dc1c0ea82c50d6c1713b794bf47c8480274e3e35ec67a9a26a4d3ae6c2df6f",
+      "sha256": "313a9e794c732fe2c58da0c9b84357a256e24944d6ff4922ce23364c00d1a769",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
     {
-      "bytes": 55968,
+      "bytes": 56433,
       "evidence": [
         "tests/test_release_artifacts.py"
       ],
@@ -16108,7 +16155,7 @@
       "packaged": true,
       "path": "tests/test_release_artifacts.py",
       "role": "release-test",
-      "sha256": "c9387d51335381ea96e046e87cdcb607c537bd6b697961c97f6a99a70135e301",
+      "sha256": "0f833c70def4dbb4cc4d9bbfb5304f1f57100feb1db4406c822411b0fee2ddc1",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -16126,7 +16173,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 3303,
+      "bytes": 3782,
       "evidence": [
         "tests/test_release_boundary_classification.py"
       ],
@@ -16134,7 +16181,7 @@
       "packaged": true,
       "path": "tests/test_release_boundary_classification.py",
       "role": "release-test",
-      "sha256": "1eb71e06e3117637f23e0f0bd7eae813df3291cd2ad9fd0306295426714e1b41",
+      "sha256": "330bdf5538863c0b5b1b7235b56ea0753ed5955a971a20fb1c4ec186ff64aab7",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -16152,7 +16199,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 37325,
+      "bytes": 40696,
       "evidence": [
         "tests/test_release_candidate_driver.py"
       ],
@@ -16160,7 +16207,7 @@
       "packaged": true,
       "path": "tests/test_release_candidate_driver.py",
       "role": "release-test",
-      "sha256": "95b6a242c54ae463c9b54140e020a1e05c040a1a0f3f90a19ae4ef7960f167ee",
+      "sha256": "aa808e9c76ce15723fdfd98d07dfcc64bd884194ccc4b195df3338b677fcd0da",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -16217,7 +16264,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 25358,
+      "bytes": 26321,
       "evidence": [
         "tests/test_release_distribution_controls.py"
       ],
@@ -16225,12 +16272,12 @@
       "packaged": true,
       "path": "tests/test_release_distribution_controls.py",
       "role": "release-test",
-      "sha256": "cd81b2dd43f997422c744c534773125ec71a7b9e7126054e5cf40b4bfccbf7b3",
+      "sha256": "dfb2538fa50b07f00ac2b4cd1dbcf7772c0bc3873ba19f61c211a7187295eed1",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
     {
-      "bytes": 5779,
+      "bytes": 5755,
       "evidence": [
         "tests/test_release_environment.py"
       ],
@@ -16238,7 +16285,7 @@
       "packaged": true,
       "path": "tests/test_release_environment.py",
       "role": "release-test",
-      "sha256": "fa19d81f0612cca9186f6fc1f6ad596ea6f9dfd3a8816020ba996fb62915a024",
+      "sha256": "ec7147525725f4300a2954df8e00c5b8ba79726c8c883bfcd48660d53bcebee9",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -16347,7 +16394,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 7513,
+      "bytes": 8938,
       "evidence": [
         "tests/test_release_invariants.py"
       ],
@@ -16355,7 +16402,7 @@
       "packaged": true,
       "path": "tests/test_release_invariants.py",
       "role": "release-test",
-      "sha256": "3d0bfb9bce8c494f34484f996d23f9ce3d2316e7d1d742c07704fea651a87a05",
+      "sha256": "b3ba9124207b610b477ca3af609f2a5d0b0257173dd3557a645530f6094753e5",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -16412,7 +16459,20 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 13389,
+      "bytes": 11481,
+      "evidence": [
+        "tests/test_release_process_custody.py"
+      ],
+      "owner": "release-verification",
+      "packaged": true,
+      "path": "tests/test_release_process_custody.py",
+      "role": "release-test",
+      "sha256": "05d8d41a30b2fa36206f171b22788d595dce4bd844aae83b0b3096e8653f9315",
+      "syntax_valid": true,
+      "validation_level": "executable-test"
+    },
+    {
+      "bytes": 16627,
       "evidence": [
         "tests/test_release_source_identity.py"
       ],
@@ -16420,12 +16480,12 @@
       "packaged": true,
       "path": "tests/test_release_source_identity.py",
       "role": "release-test",
-      "sha256": "65370568f1e4e795e7ba965d7fd299c27d92d89740d2c1261f64420f2fe4d53f",
+      "sha256": "4fbecb2bd77f1ba13dea29c826e624d61b6cbd36acaf371b6ecde70d19f7e765",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
     {
-      "bytes": 36173,
+      "bytes": 74127,
       "evidence": [
         "tests/test_release_stage_owner.py"
       ],
@@ -16433,7 +16493,7 @@
       "packaged": true,
       "path": "tests/test_release_stage_owner.py",
       "role": "release-test",
-      "sha256": "a84bc61135940500addd7252dd3d0751fa3a699eaaaf3b0ce35a39bfe2f8dd7f",
+      "sha256": "49d9823405d1c3fbf163b2e0ffd14ddfe004e428e6d68ccef3b5fec16344063d",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -16503,7 +16563,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 10095,
+      "bytes": 12597,
       "evidence": [
         "tests/test_remote_group_effect_owner.py"
       ],
@@ -16511,12 +16571,12 @@
       "packaged": true,
       "path": "tests/test_remote_group_effect_owner.py",
       "role": "release-test",
-      "sha256": "04238fa1905acfb605cfa4bc77109f23d3c62c85187c1c67fd3e394dd07aa002",
+      "sha256": "637c2d7311f34bade1ad4282ee8659db146440b037dfda41f0e9be1553537d52",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
     {
-      "bytes": 5488,
+      "bytes": 5650,
       "evidence": [
         "tests/test_remote_member_effect_owner.py"
       ],
@@ -16524,7 +16584,7 @@
       "packaged": true,
       "path": "tests/test_remote_member_effect_owner.py",
       "role": "release-test",
-      "sha256": "5603a8b71cbc6d81b9a58fa5952d3fb80a95b847b01f5b96bc10fe0483a8ee07",
+      "sha256": "2e008efc9aff783a0eb8bada31321d4dfe5cac63070ca4c900ae997871040409",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -16542,7 +16602,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 3536,
+      "bytes": 3900,
       "evidence": [
         "tests/test_remote_prepared_bridge.py"
       ],
@@ -16550,7 +16610,7 @@
       "packaged": true,
       "path": "tests/test_remote_prepared_bridge.py",
       "role": "release-test",
-      "sha256": "a7731ac0501d9ddfeac1a1b2aa40246fd9c17f60bb1b2a1da995bd6f8bcf461a",
+      "sha256": "a4c08ebbd180059691a13cd514974018f83979ebe3b19430ed582486c3b57762",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -16568,7 +16628,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 5412,
+      "bytes": 5420,
       "evidence": [
         "tests/test_remote_profile_catalog.py"
       ],
@@ -16576,7 +16636,7 @@
       "packaged": true,
       "path": "tests/test_remote_profile_catalog.py",
       "role": "release-test",
-      "sha256": "4da9d6bb4c5322fc7d37512f74f397b06e6411bab8979fbd4986ef97672ab6c9",
+      "sha256": "c3e504987daeae0d12a079e8f647ddbf616ec042a9c49ef3594c45aa2d29e509",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -16594,7 +16654,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 5808,
+      "bytes": 5961,
       "evidence": [
         "tests/test_remote_qualified_identity.py"
       ],
@@ -16602,7 +16662,7 @@
       "packaged": true,
       "path": "tests/test_remote_qualified_identity.py",
       "role": "release-test",
-      "sha256": "a59651fef0422a80a4fae872b2a3d15cc37c70aeb404459bc0235c13e3e27631",
+      "sha256": "529addb76a996c5e30c6a93a06cba275e7d83295bf54af8628abff6e07a22e1f",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -16620,7 +16680,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 4346,
+      "bytes": 4514,
       "evidence": [
         "tests/test_repair_operational_verification.py"
       ],
@@ -16628,7 +16688,7 @@
       "packaged": true,
       "path": "tests/test_repair_operational_verification.py",
       "role": "release-test",
-      "sha256": "394a17f1bb36f0e562284da29a21c23aa5baf65e8ac317c5e168ddd8726f036c",
+      "sha256": "536944c1ca3abcd05c3403453ab404bf74594fd0a68e2eed06b77e236b601ad0",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -16828,7 +16888,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 11379,
+      "bytes": 19254,
       "evidence": [
         "tests/test_revision_campaign_lifecycle.py"
       ],
@@ -16836,7 +16896,7 @@
       "packaged": true,
       "path": "tests/test_revision_campaign_lifecycle.py",
       "role": "release-test",
-      "sha256": "c78407bf44f9b93e58589f7a103d7d610a1db038524e40b4e55eda2eb2b199ad",
+      "sha256": "9283cc587dc0b2ccb7b86afcadb71e9f2d53b25af20b7771266503d20c33d942",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -16854,7 +16914,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 17237,
+      "bytes": 27071,
       "evidence": [
         "tests/test_run_installed_operational_owner.py"
       ],
@@ -16862,7 +16922,7 @@
       "packaged": true,
       "path": "tests/test_run_installed_operational_owner.py",
       "role": "release-test",
-      "sha256": "d0b54a8e9d1bbde9efcb59889700558e772d4c366d27926ffac03bc6aed596f3",
+      "sha256": "477e49a0b47db9fca91ceb11f05f2567eceb8d867fb3a5d08cf660e9af87c220",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -16893,7 +16953,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 9376,
+      "bytes": 11228,
       "evidence": [
         "tests/test_runtime_state_ownership_approved.py"
       ],
@@ -16901,12 +16961,12 @@
       "packaged": true,
       "path": "tests/test_runtime_state_ownership_approved.py",
       "role": "release-test",
-      "sha256": "46669a0d7ae9297a2d59eb9dfa9d6d96fae2986b9a9f18f2b22704eb32594b26",
+      "sha256": "9403751ba36759c50e971e5c287fa684acf03d3731c4ab89c6900b1906cde013",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
     {
-      "bytes": 8052,
+      "bytes": 8265,
       "evidence": [
         "tests/test_runtime_wave4.py"
       ],
@@ -16914,7 +16974,7 @@
       "packaged": true,
       "path": "tests/test_runtime_wave4.py",
       "role": "release-test",
-      "sha256": "cd5700eff3c9ebea639d955a1bb414c500a93df4462f14e0a37d9254bea19f94",
+      "sha256": "d2e18fc2f1d3d5506dd7daf43c4ab8d920e92f84b856c1ab71aaf320a88fe74d",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -17036,7 +17096,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 14893,
+      "bytes": 18276,
       "evidence": [
         "tests/test_scope_quarantine.py"
       ],
@@ -17044,7 +17104,7 @@
       "packaged": true,
       "path": "tests/test_scope_quarantine.py",
       "role": "release-test",
-      "sha256": "0ed579ce6d3063fa18763049e4c94b0cba146fd7d93eaddf55e6d027e0e85a45",
+      "sha256": "fd3160b6e0350f93bd4e186de040d5ba7483221df31658e1e925557cbdd25bdc",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -18336,7 +18396,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 21583,
+      "bytes": 26411,
       "evidence": [
         "tests/test_source_boundary.py"
       ],
@@ -18344,7 +18404,7 @@
       "packaged": true,
       "path": "tests/test_source_boundary.py",
       "role": "release-test",
-      "sha256": "9229627b5ad29b93a1e33fe22284181ae834d7008d96b006ce1c647d11e5ddfa",
+      "sha256": "305d552ae8573fb4cddf013db76ce2283e77d5fc7dbea766cfc355a8be2684c1",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -18371,6 +18431,19 @@
       "path": "tests/test_source_freeze.py",
       "role": "release-test",
       "sha256": "77539995d426fa0b5b84a00630ed166b355fae6c9268b2539110e05397b25bc4",
+      "syntax_valid": true,
+      "validation_level": "executable-test"
+    },
+    {
+      "bytes": 3786,
+      "evidence": [
+        "tests/test_source_freeze_rollback.py"
+      ],
+      "owner": "release-verification",
+      "packaged": true,
+      "path": "tests/test_source_freeze_rollback.py",
+      "role": "release-test",
+      "sha256": "adacca9bed34a18b4c898b036648a0e8c6f07e4627f269333620e915bbb2d725",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -18531,7 +18604,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 15139,
+      "bytes": 15170,
       "evidence": [
         "tests/test_structural_integrity.py"
       ],
@@ -18539,7 +18612,7 @@
       "packaged": true,
       "path": "tests/test_structural_integrity.py",
       "role": "release-test",
-      "sha256": "bfe0195741c90bd4a10738864478d56ce086551cdf88247c2f93e493fd258ea1",
+      "sha256": "4b969aa23ac9e4be90cddefaeb33d6ea7927ce1592e26fe5387cc77ddcf5b244",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -18609,7 +18682,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 7086,
+      "bytes": 8302,
       "evidence": [
         "tests/test_studio_operation_mirror_custody.py"
       ],
@@ -18617,7 +18690,7 @@
       "packaged": true,
       "path": "tests/test_studio_operation_mirror_custody.py",
       "role": "release-test",
-      "sha256": "3cce47b3f9a55b4ada3a406a48ea15e623336f466b12fbf1686f307f32de0afc",
+      "sha256": "986f9780850955ddf746b29c7f693a8903b029415562396e65c7aaa25dd78ed0",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -18674,7 +18747,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 19075,
+      "bytes": 19189,
       "evidence": [
         "tests/test_temp2_completeness.py"
       ],
@@ -18682,7 +18755,7 @@
       "packaged": true,
       "path": "tests/test_temp2_completeness.py",
       "role": "release-test",
-      "sha256": "5fcad3a290c8ce0bd93edfb79cc283e92ff4db880b8ee5bbb6de150d6f88fce2",
+      "sha256": "011215650302f554417d80d4014b1f0257e2b156ea9c40190f619c50a8bd9c0b",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -18700,7 +18773,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 64946,
+      "bytes": 65960,
       "evidence": [
         "tests/test_test_profiles.py"
       ],
@@ -18708,12 +18781,12 @@
       "packaged": true,
       "path": "tests/test_test_profiles.py",
       "role": "release-test",
-      "sha256": "0ecd213a1bc7dbd20507c721ce5a701b6cda3c225f536b73222f37b2dba9b645",
+      "sha256": "dff6134ee2e4af8eaecab8ec49fa2df8d75de700f211ae85531b484ba3a54955",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
     {
-      "bytes": 22978,
+      "bytes": 22878,
       "evidence": [
         "tests/test_test_runner_controls.py"
       ],
@@ -18721,7 +18794,7 @@
       "packaged": true,
       "path": "tests/test_test_runner_controls.py",
       "role": "release-test",
-      "sha256": "eb3629c34e17a48bf691ad5df3017c2be12148f6a0791644c95d897ec4cf9f63",
+      "sha256": "85ce82dc67cd452fa3a2accff82688228afca3012c967b81c9291899b0c8879c",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -18765,7 +18838,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 6156,
+      "bytes": 7930,
       "evidence": [
         "tests/test_tool_intake.py"
       ],
@@ -18773,7 +18846,7 @@
       "packaged": true,
       "path": "tests/test_tool_intake.py",
       "role": "release-test",
-      "sha256": "2b3ed37cb52e7f9be3eb5144af8f7093ac4556721cc3b725a552d18a0124e575",
+      "sha256": "def68e7f49908994c68071c3b7abf6ef304ef5381ff55dbccd2950f77b58708d",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -18817,7 +18890,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 9492,
+      "bytes": 12911,
       "evidence": [
         "tests/test_transcript_analysis.py"
       ],
@@ -18825,7 +18898,7 @@
       "packaged": true,
       "path": "tests/test_transcript_analysis.py",
       "role": "release-test",
-      "sha256": "580e858d0f9a304bf3df843ce825e150439fcbca96ac34415d68a513f42cb2dd",
+      "sha256": "9ec864de8555d580cf599dd3b5f2116320b1a740a57feccdf1d0657595c51f16",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -18908,7 +18981,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 13899,
+      "bytes": 15225,
       "evidence": [
         "tests/test_utility_secure_publication.py"
       ],
@@ -18916,7 +18989,7 @@
       "packaged": true,
       "path": "tests/test_utility_secure_publication.py",
       "role": "release-test",
-      "sha256": "1a7b11d829254400c8fc349c778685e7e92a0eda003eed26498b57db15b3770f",
+      "sha256": "7daad12c9037f7bebb9db148ab1f6103555cdf4c1f1ebddc7aac848ff02fd4f3",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -18947,7 +19020,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 11255,
+      "bytes": 14023,
       "evidence": [
         "tests/test_verification_inputs.py"
       ],
@@ -18955,7 +19028,7 @@
       "packaged": true,
       "path": "tests/test_verification_inputs.py",
       "role": "release-test",
-      "sha256": "004544a987469e9ee97e8a66a1a4b1dba579d13aba0dd307b0430704711e4f5a",
+      "sha256": "7d34a2268621f0bf5b7f46c0893c97a01de7d3f52cc24c66ba85383e6dcbe85f",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -19116,7 +19189,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 7967,
+      "bytes": 9166,
       "evidence": [
         "tests/test_workflow_effect_custody.py"
       ],
@@ -19124,7 +19197,7 @@
       "packaged": true,
       "path": "tests/test_workflow_effect_custody.py",
       "role": "release-test",
-      "sha256": "7e28049e835d839696297d6da152559805ccdff160f11edf9d61f8501d1ecd78",
+      "sha256": "0ece224910264e1e64e7db9c58ebed52e0501d13759c6b58c62986cc762b4a9f",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -19142,7 +19215,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 4243,
+      "bytes": 6389,
       "evidence": [
         "tests/test_workflow_group_effect_owner.py"
       ],
@@ -19150,12 +19223,12 @@
       "packaged": true,
       "path": "tests/test_workflow_group_effect_owner.py",
       "role": "release-test",
-      "sha256": "3e5acb930f2f47124295d8881e502f28a8bd7b221574a32ebad0feb6fee96ad3",
+      "sha256": "b3bbaec49eb562fe59b74acd016e7ee1e7ccae729434f5b737049934b596fb75",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
     {
-      "bytes": 9492,
+      "bytes": 10199,
       "evidence": [
         "tests/test_workflow_group_transport.py"
       ],
@@ -19163,7 +19236,7 @@
       "packaged": true,
       "path": "tests/test_workflow_group_transport.py",
       "role": "release-test",
-      "sha256": "94980c437476989ca58366964345bbc3dbf3655741be1b927ffd751f2245919f",
+      "sha256": "30353d464f9b7fd519c18d409eb300f6e14dfacfef1475e8457f1624ad88bff0",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -19207,7 +19280,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 14501,
+      "bytes": 15279,
       "evidence": [
         "tests/test_workflow_worker.py"
       ],
@@ -19215,7 +19288,7 @@
       "packaged": true,
       "path": "tests/test_workflow_worker.py",
       "role": "release-test",
-      "sha256": "0258b224c3fdc0b2f274de07bc1e12a0bc56ad15a616f65ae7866dcd3467a06a",
+      "sha256": "04744a9f666e18f5de4d7f82e422d52794169a06249fbd8e60ed7736ce96f1c6",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -19259,7 +19332,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 51189,
+      "bytes": 52649,
       "evidence": [
         "tests/test_workspace_manager.py"
       ],
@@ -19267,7 +19340,7 @@
       "packaged": true,
       "path": "tests/test_workspace_manager.py",
       "role": "release-test",
-      "sha256": "8fa8746dcd4ac9e4f4ee7f2b35fed439dd8928789855bb4dcaef51cbb6552faf",
+      "sha256": "5e4ab94e4ffcf84daff35575f51846b60f2846c41dcb805d1b2035278b7f13a5",
       "syntax_valid": true,
       "validation_level": "executable-test"
     },
@@ -19311,7 +19384,7 @@
       "validation_level": "executable-test"
     },
     {
-      "bytes": 5918,
+      "bytes": 7238,
       "evidence": [
         "tests/workflow_group_owner_fixture.py"
       ],
@@ -19319,7 +19392,7 @@
       "packaged": true,
       "path": "tests/workflow_group_owner_fixture.py",
       "role": "release-test",
-      "sha256": "fcd56ee9a6e2421d8738cb5b1487346665e8f244348dbc833da271990c143cf7",
+      "sha256": "2d21fcf662775371298c32485028ce1df321c5fbecb6c4558e0ce2a0b466cde4",
       "syntax_valid": true,
       "validation_level": "executable-test"
     }
@@ -19331,7 +19404,7 @@
     "installed-generator-template": 1,
     "installed-runtime": 481,
     "installed-skill-tool": 89,
-    "release-test": 620,
+    "release-test": 625,
     "release-test-harness": 3,
     "repair-tooling": 37,
     "source-build-control": 166,
@@ -19340,13 +19413,13 @@
   },
   "schema_version": "1.0",
   "source_only_structural_count": 116,
-  "syntax_valid_count": 1429,
+  "syntax_valid_count": 1434,
   "valid": true,
   "validation_counts": {
     "direct-isolated-behavior": 63,
-    "evidence-association": 221,
-    "executable-test": 623,
-    "full-suite-and-installed-integration": 364,
+    "evidence-association": 224,
+    "executable-test": 628,
+    "full-suite-and-installed-integration": 361,
     "source-only-structural": 116,
     "unvalidated": 43
   }

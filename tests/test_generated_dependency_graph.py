@@ -53,12 +53,22 @@ def test_invalid_graph_never_calls_publication_owner(tmp_path, monkeypatch):
     assert not (tmp_path / 'registry').exists()
 
 
-def test_graph_producer_delegation_is_proven_without_granting_review_approval():
+def test_graph_producer_delegation_is_proven_without_granting_review_approval(tmp_path):
     from pathlib import Path
     from runtime.effect_surface import classify_source_file
     from runtime.mutating_producer_registry import default_classification, _delegated_publication_verdict
-    root = Path(__file__).resolve().parents[1]
-    relative = 'scripts/generated_dependency_graph.py'
+    repository = Path(__file__).resolve().parents[1]
+    root = tmp_path
+    relative = 'scripts/unreviewed_dependency_graph.py'
+    # Exercise a genuinely unreviewed caller. The production graph publisher now
+    # has an independent, source-pinned custody review, which must remain valid.
+    for target, source in [
+        (relative, 'scripts/generated_dependency_graph.py'),
+        ('runtime/guarded_registry_projection.py', 'runtime/guarded_registry_projection.py'),
+    ]:
+        path = root / target
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes((repository / source).read_bytes())
     records = classify_source_file((root / relative).read_text(), relative)
     assert _delegated_publication_verdict(root, relative, records) == {
         'classification': 'exempt', 'reason': 'delegated_publication'}

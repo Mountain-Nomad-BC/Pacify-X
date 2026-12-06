@@ -18,7 +18,7 @@
 |---|---|---|---|
 | **Bootstrap (canonical integration target)** | `codex/repair-reconcile-20261025` | `3df5e53e` (+ base `6174918a`) | **dirty: 106 paths (32 modified, 74 untracked)** |
 | **Rollout (source of newer functionality)** | `codex/rollout-day1-20261024` | `5ebc7368` | clean apart from `.agentic_engineering_os_px/` |
-| **`C:\Users\Ben\Music\Pacify-X-main`** | none — **not a Git repo** | n/a | loose export, 57,490 files |
+| **`%USERPROFILE%\Music\Pacify-X-main`** | none — **not a Git repo** | n/a | loose export, 57,490 files |
 
 Commits this session:
 
@@ -34,8 +34,8 @@ Commits this session:
 ## 1. Mandatory references (still in force)
 
 ```
-C:\Users\Ben\Downloads\PACIFY_X_REPAIR_AND_CERTIFICATION_HANDOFF_2026-10-25.md
-C:\Users\Ben\Downloads\PACIFY_X_UPDATED_CONTINUATION_HANDOFF_2026-10-25.md
+%USERPROFILE%\Downloads\PACIFY_X_REPAIR_AND_CERTIFICATION_HANDOFF_2026-10-25.md
+%USERPROFILE%\Downloads\PACIFY_X_UPDATED_CONTINUATION_HANDOFF_2026-10-25.md
 ```
 
 Its rules are unbroken: no self-certification, no fabricated receipts, no `git reset --hard` /
@@ -244,7 +244,7 @@ numbers, any failure with a traceable cause, and the 186 large conflicts (ordina
 ## 7. Environment and commands
 
 ```powershell
-cd C:\Users\Ben\Documents\bootstrap_project\Pacify-X
+cd %USERPROFILE%\Documents\bootstrap_project\Pacify-X
 $py = '.venv-repair\Scripts\python.exe'   # Python 3.14.5, pytest 9.1.1
 
 # targeted

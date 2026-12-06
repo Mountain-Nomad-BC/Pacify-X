@@ -195,10 +195,6 @@ def test_frozen_candidate_identity_rejects_preflight_mutation(tmp_path: Path) ->
         )
 
 
-@pytest.mark.skipif(
-    os.name == "nt" or shutil.which("unzip") is None,
-    reason="ordinary POSIX unzip execution is verified on a host with unzip",
-)
 def test_posix_unzip_restores_and_directly_executes_script(tmp_path: Path) -> None:
     root = tmp_path / "source"
     root.mkdir()
@@ -207,6 +203,41 @@ def test_posix_unzip_restores_and_directly_executes_script(tmp_path: Path) -> No
     )
     archive = tmp_path / "candidate.zip"
     create_clean_export(root, archive)
+    if os.name == "nt":
+        # Verify real POSIX permissions on Ubuntu's filesystem, not DrvFS's
+        # synthesized Windows permission bits. Retain native custody receipts
+        # beside the test inputs and reclaim the Linux workspace canonically.
+        wsl = ["wsl.exe", "--distribution", "Ubuntu", "--exec"]
+
+        def linux_path(path: Path) -> str:
+            return subprocess.check_output(
+                wsl + ["wslpath", "-a", str(path.resolve())],
+                text=True, timeout=30,
+            ).strip()
+
+        probe = "\n".join([
+            "import subprocess, sys",
+            "from pathlib import Path",
+            "sys.path.insert(0, sys.argv[1])",
+            "from runtime.resource_lifecycle import ResourceManager, resource_status",
+            "manager = ResourceManager(Path(sys.argv[3]))",
+            "with manager.workspace(Path('/tmp'), project_id='clean-export-test',",
+            "        run_id='posix-unzip', lane_id='ubuntu', creator='test_clean_source_export') as extracted:",
+            "    subprocess.run(['unzip', '-q', sys.argv[2], '-d', str(extracted)], check=True, timeout=30)",
+            "    script = extracted / 'verify.sh'",
+            "    assert script.stat().st_mode & 0o111 == 0o111",
+            "    subprocess.run([str(script)], check=True, timeout=10)",
+            "assert not extracted.exists()",
+            "status = resource_status(Path(sys.argv[3]))",
+            "assert status['active_paths'] == status['reclaimable_paths'] == status['cleanup_failures'] == 0",
+        ])
+        subprocess.run(
+            wsl + ["python3", "-B", "-c", probe,
+                   linux_path(Path(__file__).resolve().parents[1]),
+                   linux_path(archive), linux_path(tmp_path / "wsl-resource-ledger.json")],
+            check=True, timeout=90,
+        )
+        return
     extracted = tmp_path / "extracted"
     extracted.mkdir()
     subprocess.run(

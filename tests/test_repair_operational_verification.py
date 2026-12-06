@@ -6,6 +6,7 @@ import sys
 
 import pytest
 
+from runtime.version import VERSION
 from runtime.test_profiles import ProcessingOrderBlocked, freeze_repair_campaign
 from scripts.verify_repair_operations import produce_operational_verification
 
@@ -33,12 +34,12 @@ def _project(tmp_path, *, phase="operational_verification", unresolved=None):
         "intake_open": phase != "operational_verification",
         "unresolved": unresolved or [],
     }) + "\n", encoding="utf-8")
-    (tmp_path / "pyproject.toml").write_text('[project]\nversion = "0.9.0"\n', encoding="utf-8")
+    (tmp_path / "pyproject.toml").write_text(f'[project]\nversion = "{VERSION}"\n', encoding="utf-8")
     extension = tmp_path / "extension"
     extension.mkdir()
-    (extension / "package.json").write_text('{"version":"0.9.0"}\n', encoding="utf-8")
+    (extension / "package.json").write_text(json.dumps({'version': VERSION}) + '\n', encoding="utf-8")
     (extension / "package-lock.json").write_text(
-        '{"version":"0.9.0","packages":{"":{"version":"0.9.0"}}}\n', encoding="utf-8"
+        json.dumps({'version': VERSION, 'packages': {'': {'version': VERSION}}}) + '\n', encoding="utf-8"
     )
     return campaign
 

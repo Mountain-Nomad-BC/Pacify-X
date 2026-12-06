@@ -56,10 +56,11 @@ from runtime.test_profiles import (
 
 
 def test_governed_section_stage_envelope_composes_every_child_and_cleanup():
+    from runtime.test_profiles import NESTED_COMMAND_AUTHORITY_ALLOWANCE_SECONDS
     config = json.loads((ROOT / "registry/test_profiles.json").read_text(encoding="utf-8"))
     envelope = governed_section_timeout_envelope(ROOT)
     assert envelope["__sequential_stage__"] == sum(
-        definition["timeout_seconds"] + 120
+        definition["timeout_seconds"] + 120 + NESTED_COMMAND_AUTHORITY_ALLOWANCE_SECONDS
         for definition in config["sections"].values()
     )
     assert all(
@@ -68,7 +69,24 @@ def test_governed_section_stage_envelope_composes_every_child_and_cleanup():
     )
 
 
+def test_nested_command_envelope_is_authoritative_and_bounded():
+    from runtime.test_profiles import (
+        NESTED_COMMAND_AUTHORITY_ALLOWANCE_SECONDS,
+        nested_command_timeout_envelope,
+    )
+    envelope = nested_command_timeout_envelope(180)
+    assert envelope == {
+        "child_timeout_seconds": 180,
+        "authority_expiry_seconds": 180 + NESTED_COMMAND_AUTHORITY_ALLOWANCE_SECONDS,
+    }
+    with pytest.raises(ValueError):
+        nested_command_timeout_envelope(0)
+    with pytest.raises(ValueError):
+        nested_command_timeout_envelope(-1)
+
+
 def test_governed_full_profile_envelope_composes_refresh_certification_and_owners():
+    from runtime.test_profiles import NESTED_COMMAND_AUTHORITY_ALLOWANCE_SECONDS
     config = json.loads((ROOT / "registry/test_profiles.json").read_text(encoding="utf-8"))
     envelope = governed_full_profile_timeout_envelope(ROOT)
     refresh = max(
@@ -84,7 +102,8 @@ def test_governed_full_profile_envelope_composes_refresh_certification_and_owner
         + 120,
         "__sequential_stage__": refresh
         + config["certification"]["cross_group_timeout_seconds"]
-        + 240,
+        + 240
+        + NESTED_COMMAND_AUTHORITY_ALLOWANCE_SECONDS,
     }
 
 
@@ -340,7 +359,9 @@ def test_large_sections_are_serially_partitioned_with_exact_bounded_membership()
         "runtime-domain-contracts": {
             "chunk_size": 8,
             "chunk_timeout": 300,
-            "section_timeout": 900,
+            # Raised from 900 to 1800 (PX-OS-1067): worst observed section duration was 881 s
+            # against a 900 s budget, leaving 19 s of headroom before a false timeout.
+            "section_timeout": 1800,
         },
     }
     for name, limits in expected.items():

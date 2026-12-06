@@ -217,8 +217,26 @@ def _preserved_records(root: Path, source: Path, relative_backup: str) -> list[d
     return records
 
 
+IGNORED_TREE_PATTERNS = ("__pycache__", ".pytest_cache", ".ruff_cache")
+
+
+def _retained(row: dict[str, object]) -> bool:
+    """True when a snapshot row is content the backup actually keeps.
+
+    Retained backups are written with `ignore_patterns("__pycache__", "*.pyc", ...)` (see
+    _native_package), so an inventory that records bytecode describes a tree that never exists.
+    That produced a manifest promising files the copy deliberately excludes, which made
+    verify_backup fail permanently on file-inventory/file-count/tree-hash even though no authored
+    content was lost - every unmatched entry was __pycache__/*.pyc.
+    """
+    parts = Path(str(row["path"])).parts
+    return not any(part in IGNORED_TREE_PATTERNS for part in parts) and not any(
+        part.endswith(".pyc") for part in parts
+    )
+
+
 def _snapshot_record(source: Path, snapshot_id: str) -> dict[str, object]:
-    records = inventory_tree(source)
+    records = [row for row in inventory_tree(source) if _retained(row)]
     return {
         "schema_version": "px.skill-tree-snapshot/1.0",
         "snapshot_id": snapshot_id,

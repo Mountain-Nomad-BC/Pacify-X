@@ -170,9 +170,25 @@ CONTRACT_BY_STEP: Mapping[str, StageContract] = MappingProxyType(
 )
 
 STEP_ORDER = tuple(item.step for item in CONTRACTS)
-# The section owner serializes all required section clocks. Its aggregate
-# budget is distinct from the four-hour bound on each other stage owner.
-STAGE_TIMEOUT_LIMITS = MappingProxyType({step: 43_200 if step == "sections" else 14_400 for step in STEP_ORDER})
+# The section owner serializes all required section clocks, and each nested
+# native command spends the shared NESTED_COMMAND_AUTHORITY_ALLOWANCE_SECONDS
+# pre-launch/post-closure allowance inside its enclosing aggregate clock (see
+# runtime.test_profiles). The explicit caps below cover those envelopes with
+# bounded margin; they are deliberately raised, never clamped, so an
+# undersized aggregate fails the build instead of silently wrapping.
+SECTIONS_STAGE_TIMEOUT_LIMIT_SECONDS = 46_800
+DEFAULT_STAGE_TIMEOUT_LIMIT_SECONDS = 15_600
+FULL_PROFILE_STAGE_TIMEOUT_LIMIT_SECONDS = 19_800
+STAGE_TIMEOUT_LIMITS = MappingProxyType({
+    step: (
+        SECTIONS_STAGE_TIMEOUT_LIMIT_SECONDS
+        if step == "sections" else (
+            FULL_PROFILE_STAGE_TIMEOUT_LIMIT_SECONDS
+            if step == "full_profile" else DEFAULT_STAGE_TIMEOUT_LIMIT_SECONDS
+        )
+    )
+    for step in STEP_ORDER
+})
 
 STAGE_OWNER_STEPS = tuple(
     item.step for item in CONTRACTS if item.owner_kind == "stage_owner"

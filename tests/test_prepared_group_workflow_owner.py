@@ -17,8 +17,10 @@ def owner_case(tmp_path, monkeypatch):
     plan = plan_for(group, preparation)
     persist_task_execution_plan(root, plan)
     reference = {"schema_version": "px.prepared-group-reference/1.0", "plan_id": plan.plan_id, "plan_sha256": plan.plan_sha256}
+    from tests.workflow_group_owner_fixture import workflow_group_fixture
+    group_owner = workflow_group_fixture(root, plan, group)
     definition, bindings, grants = fixture()
-    node = replace(definition.nodes[0], approval_required=True, config={"execution_mode": "prepared-model-group", "prepared_group_reference": reference})
+    node = replace(definition.nodes[0], approval_required=True, config=group_owner["task"]["node_config"])
     definition = replace(definition, nodes=(node,), edges=())
     studio = WorkflowStudio(root)
     studio.save_revision(definition)

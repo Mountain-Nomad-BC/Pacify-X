@@ -1,6 +1,6 @@
 # PX-OS-1067 — Full Handoff, 2026-11-03 (end of session 5)
 
-**Repository:** `C:\Users\Ben\Documents\bootstrap_project\Pacify-X`
+**Repository:** `%USERPROFILE%\Documents\bootstrap_project\Pacify-X`
 **Branch:** `work/px-os-1067-b7-runtime-state`
 **Baseline HEAD:** `a4bddfde` · **Latest work:** `5b1073ff`
 **Gap:** `PX-OS-1067` · **Project:** `prj_pacify_x_rev1xx_day1_20261029`

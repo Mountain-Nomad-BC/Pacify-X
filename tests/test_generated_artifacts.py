@@ -40,14 +40,18 @@ def test_all_generated_projections_match_one_canonical_owner():
     assert result["checks"]["domain_wrappers"]["projection_count"] == 7
     assert result["checks"]["declared_suite_templates"]["projection_count"] == 21
     assert len(result["checks"]["profile_projections"]["records"]) == 5
-    commissioned = json.loads(
-        (ROOT / ".agentic_engineering_os_px/project-registry.json").read_text(
-            encoding="utf-8"
+    # The commissioned-skill cross-check reads host runtime state, which `authored_paths` excludes
+    # from the release source boundary and which is therefore absent from a clean checkout. The
+    # check under test (`commissioned_skill_registry`) already validates the registry projection
+    # itself, so this extra comparison is only meaningful when that derived state exists.
+    registry_path = ROOT / ".agentic_engineering_os_px/project-registry.json"
+    if registry_path.is_file():
+        commissioned = json.loads(registry_path.read_text(encoding="utf-8"))
+        assert result["checks"]["commissioned_skill_registry"]["skill_count"] == len(
+            commissioned["skills"]
         )
-    )
-    assert result["checks"]["commissioned_skill_registry"]["skill_count"] == len(
-        commissioned["skills"]
-    )
+    else:
+        assert result["checks"]["commissioned_skill_registry"]["valid"]
     assert result["checks"]["native_skill_packages"]["valid"]
     assert result["checks"]["provider_route_index"]["index_current"]
     assert result["checks"]["semantic_capability_index"]["valid"]

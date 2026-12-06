@@ -230,3 +230,96 @@ def test_release_phase_cannot_consume_open_unresolved_campaign(project):
     with pytest.raises(lifecycle.RevisionCampaignBlocked,match="predecessor phase"):
         lifecycle.advance_release_phase(root,before="repair_frozen",after="revision_reconciled",admission_event_id=ADMISSION)
     assert (revision/"repair-campaign.json").read_bytes() == image
+
+
+@pytest.mark.parametrize("terminal_failure", [False, True])
+def test_pre_identity_rewind_preserves_revision_bindings_and_legacy_state(project, terminal_failure):
+    from runtime.release_campaign import (
+        clear_release_identity, mark_pre_identity_owner_failure,
+        rewind_consumed_cleared_release_campaign_repair,
+    )
+    from runtime.source_boundary import authored_paths
+
+    root, revision = repair(project)
+    close_repair_intake(root, admission_event_id=ADMISSION, closure_authority="fixture-owner")
+    freeze_repair_campaign(root, admission_event_id=ADMISSION, evidence_path=receipt(root, revision))
+    clear_release_identity(root, campaign_id="fixture-release")
+    legacy = root / ".agentic_engineering_os_px/processing-order/repair-campaign.json"
+    legacy.write_text("preserved legacy campaign", encoding="utf-8")
+    before = {name: hashlib.sha256((root / name).read_bytes()).hexdigest() for name in authored_paths(root)}
+    lifecycle.advance_release_phase(root, before="repair_frozen", after="revision_reconciled", admission_event_id=ADMISSION)
+    assert {name: hashlib.sha256((root / name).read_bytes()).hexdigest() for name in authored_paths(root)} == before
+    if terminal_failure:
+        mark_pre_identity_owner_failure(root, campaign_id="fixture-release", owner="identity", error="observed fixture identity failure")
+        result = rewind_consumed_cleared_release_campaign_repair(root, admission_event_id=ADMISSION)
+        assert result["valid"] and result["phase"] == "repair_frozen"
+        assert current_revision_root(root) == revision
+        assert lifecycle.status(root)["phase"] == "repair_frozen"
+        assert {name: hashlib.sha256((root / name).read_bytes()).hexdigest() for name in authored_paths(root)} == before
+    else:
+        with pytest.raises(lifecycle.RevisionCampaignBlocked, match="terminal pre-identity"):
+            rewind_consumed_cleared_release_campaign_repair(root, admission_event_id=ADMISSION)
+        assert lifecycle.status(root)["phase"] == "revision_reconciled"
+    assert legacy.read_text(encoding="utf-8") == "preserved legacy campaign"
+
+
+def test_terminal_failed_stage_rewinds_through_revision_owner(project):
+    from runtime.release_campaign import (clear_release_identity, release_state_relative,
+        rewind_failed_release_campaign_repair, _sha)
+    root, revision = repair(project)
+    close_repair_intake(root, admission_event_id=ADMISSION, closure_authority="fixture-owner")
+    freeze_repair_campaign(root, admission_event_id=ADMISSION, evidence_path=receipt(root, revision))
+    clear_release_identity(root, campaign_id="fixture-failed-release")
+    lifecycle.advance_release_phase(root, before="repair_frozen", after="revision_reconciled", admission_event_id=ADMISSION)
+    # A structurally valid terminal fixture, not production certification evidence.
+    path = root / release_state_relative(root)
+    value = json.loads(path.read_text())
+    identity = {"schema_version": "px.release-identity-kernel/2.0",
+                "campaign_id": value["campaign_id"], "repair_campaign_id": value["repair_campaign_id"]}
+    identity["release_identity_sha256"] = _sha(identity)
+    value.update(state="failed", apply_count=1, identity=identity)
+    value["stages"]["sections"].update(status="failed", claim_id="fixture-failed-claim")
+    path.write_text(json.dumps(value), encoding="utf-8")
+    legacy = root / ".agentic_engineering_os_px/processing-order/repair-campaign.json"
+    legacy.write_text("preserved predecessor", encoding="utf-8")
+    result = rewind_failed_release_campaign_repair(root, admission_event_id=ADMISSION)
+    assert result["valid"] and result["failed_stage"] == "sections"
+    assert current_revision_root(root) == revision
+    assert lifecycle.status(root)["phase"] == "repair_frozen"
+    assert legacy.read_text(encoding="utf-8") == "preserved predecessor"
+    assert json.loads(path.read_text())["state"] == "failed"
+
+
+@pytest.mark.parametrize('coherent', [False, True])
+def test_retained_prefix_rewind_preserves_revision_and_rejects_coherent_source(project, monkeypatch, coherent):
+    from runtime import release_campaign as release
+    root, revision = repair(project)
+    close_repair_intake(root, admission_event_id=ADMISSION, closure_authority='fixture-owner')
+    freeze_repair_campaign(root, admission_event_id=ADMISSION, evidence_path=receipt(root, revision))
+    release.clear_release_identity(root, campaign_id='fixture-retained-prefix')
+    lifecycle.advance_release_phase(root, before='repair_frozen', after='revision_reconciled', admission_event_id=ADMISSION)
+    lifecycle.advance_release_phase(root, before='revision_reconciled', after='sections_current', admission_event_id=ADMISSION)
+    path = root / release.release_state_relative(root)
+    value = json.loads(path.read_text())
+    identity = {'schema_version': 'px.release-identity-kernel/2.0',
+                'campaign_id': value['campaign_id'], 'repair_campaign_id': value['repair_campaign_id']}
+    identity['release_identity_sha256'] = release._sha(identity)
+    value.update(state='active', apply_count=1, identity=identity)
+    value['stages']['sections'].update(status='passed', claim_id='disposable-retained-claim')
+    path.write_text(json.dumps(value))
+    legacy = root / '.agentic_engineering_os_px/processing-order/repair-campaign.json'
+    legacy.write_text('preserved legacy predecessor')
+    # Isolate source classification from the real revision/WAL transition.
+    monkeypatch.setattr(release, 'release_campaign_status', lambda *a, **kw:
+                        {'valid': coherent, 'errors': [] if coherent else ['source product digest changed']})
+    if coherent:
+        with pytest.raises(release.ReleaseCampaignBlocked, match='source-coherent'):
+            release.rewind_invalid_active_release_campaign_repair(root, admission_event_id=ADMISSION)
+        assert lifecycle.status(root)['phase'] == 'sections_current'
+    else:
+        result = release.rewind_invalid_active_release_campaign_repair(root, admission_event_id=ADMISSION)
+        assert result['last_passed_stage'] == 'sections'
+        assert lifecycle.status(root)['phase'] == 'repair_frozen'
+        assert current_revision_root(root) == revision
+    assert legacy.read_text() == 'preserved legacy predecessor'
+    assert json.loads(path.read_text()) == value

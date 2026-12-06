@@ -103,3 +103,15 @@ def test_malformed_semantic_code_fixture_does_not_fail_surface_certification(tmp
     assert broken_record["role"] == "release-test"
     assert not any("broken.py" in error for error in result["errors"])
 
+
+
+def test_python_named_directory_is_not_a_source_surface(tmp_path: Path) -> None:
+    from runtime.python_surface_certification import _source_python_candidate
+
+    directory = tmp_path / "runtime" / "retained.py"
+    directory.mkdir(parents=True)
+    source = tmp_path / "runtime" / "owned.py"
+    source.write_text("VALUE = 1\n", encoding="utf-8")
+
+    assert not _source_python_candidate(directory, tmp_path)
+    assert _source_python_candidate(source, tmp_path)

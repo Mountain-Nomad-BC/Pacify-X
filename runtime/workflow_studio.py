@@ -94,28 +94,35 @@ _MAX_WORKFLOW_REVISION_FILE_BYTES = 4 * 1024 * 1024
 
 
 def _python_startup_margin() -> float:
-    """Measured interpreter-start margin for child process startup budgets.
+    """Measured worker-start margin for child process startup budgets.
 
-    The child must import the full runtime worker before its first liveness
-    output, so the startup window scales with the actual interpreter start on
-    this host instead of a fixed two-second guess. The measurement is cached
-    after the first call; a failed probe falls back to the fixed floor.
+    The child must import the full runtime worker and initialize its authority
+    store before its first liveness output. A bare ``python -c pass`` under-
+    measures that real startup by several times (the worker imports the whole
+    ``runtime`` namespace), so the probe runs the same import the supervised
+    worker performs. The result is floored at two seconds, scaled with headroom,
+    and cached after the first call; a failed probe falls back to the floor.
     """
 
     global _PYTHON_STARTUP_MARGIN_CACHE
     cached = _PYTHON_STARTUP_MARGIN_CACHE
     if cached is not None:
         return cached
+    import os
     import subprocess
     import time
 
+    environment = dict(os.environ)
+    environment["PYTHONPATH"] = str(Path(__file__).resolve().parent.parent)
+    environment["PYTHONUTF8"] = "1"
+    environment["PYTHONDONTWRITEBYTECODE"] = "1"
     samples = []
     for _ in range(2):
         try:
             started = time.monotonic()
             subprocess.run(
-                [sys.executable, "-c", "pass"],
-                check=True, timeout=15,
+                [sys.executable, "-P", "-c", "import runtime.workflow_worker"],
+                check=True, timeout=60, env=environment,
                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
             )
             samples.append(time.monotonic() - started)
@@ -1385,23 +1392,30 @@ class WorkflowStudio:
         request_dir = Path(request_resource.path)
         request_path = request_dir / "request.json"
         timeout = float(node.timeout_seconds)
+        # The worker imports the full `runtime` namespace and starts before it can
+        # acknowledge liveness. Measured import is a few hundred ms, but the section
+        # walk deschedules node processes under heavy host contention, and an
+        # observably healthy worker can then take several seconds to reach its first
+        # line. The startup window is therefore a generous fixed floor (not the
+        # micro-measured import), and it is always added on top of the node timeout
+        # for both the total deadline and the force-shutdown allowance. This keeps
+        # a healthy worker from being killed as `startup_timeout` while still
+        # bounding a genuinely silent worker.
+        startup_window = max(30.0, _python_startup_margin())
         budget = {
-            # The worker must import the full runtime module before its first
-            # liveness line. A fixed 2-second window kills a healthy worker
-            # under host load, so the window uses the measured interpreter-
-            # start calibration. It is NOT capped by the node timeout: the
-            # total budget below absorbs the startup window so a healthy
-            # worker is never killed mid-import, while a genuinely silent
-            # worker is still bounded by startup + idle.
-            "startup_timeout_seconds": max(2.0, _python_startup_margin()),
+            "startup_timeout_seconds": startup_window,
+            # The node timeout bounds idle time *after* liveness. It is never
+            # widened: a node that goes silent longer than its own timeout is
+            # still stopped.
             "idle_timeout_seconds": timeout,
-            "total_timeout_seconds": timeout + max(2.0, _python_startup_margin()),
+            "total_timeout_seconds": timeout + startup_window,
             "graceful_shutdown_seconds": min(1.0, timeout),
             # The node timeout bounds execution. Physical process/output-pipe
             # settlement needs its own bounded allowance: tying it to a tiny
             # execution timeout makes a correctly timed-out node look like an
             # unrelated drain failure when the host is briefly descheduled.
-            "force_shutdown_seconds": min(2.0, max(timeout, 1.0)),
+            # A worker stopped mid-startup needs enough time to close its Job.
+            "force_shutdown_seconds": min(10.0, max(timeout, 4.0)),
             "stdout_limit_bytes": 65536,
             "stderr_limit_bytes": 65536,
         }

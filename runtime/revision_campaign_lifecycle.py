@@ -220,6 +220,8 @@ def advance_release_phase(root: Path, *, before: str, after: str, admission_even
     from .certification_contract import STAGE_OWNER_PHASES
     pairs = {pair for pair in STAGE_OWNER_PHASES.values() if pair[0] != pair[1]}
     pairs.add(("installed", "installed_operational"))
+    from .certification_contract import RELEASE_STAGE_PHASES
+    pairs.update((phase, "repair_frozen") for phase in RELEASE_STAGE_PHASES.values() if phase != "repair_frozen")
     if (before, after) not in pairs:
         raise RevisionCampaignBlocked("unknown release phase transition")
     root = Path(root).resolve(strict=True)
@@ -232,6 +234,30 @@ def advance_release_phase(root: Path, *, before: str, after: str, admission_even
                 or state.get("phase") != before or state.get("intake_open") is not False
                 or state.get("unresolved") != []):
             raise RevisionCampaignBlocked("release transition requires exact closed, resolved predecessor phase")
+        if after == "repair_frozen":
+            from .release_campaign import release_state_relative, cleared_campaign_can_be_superseded
+            release = json.loads((root / release_state_relative(root)).read_text(encoding="utf-8"))
+            pre_identity = (before == "revision_reconciled" and cleared_campaign_can_be_superseded(release)
+                            and bool(release.get("pre_identity_failure")))
+            failed = [name for name, row in release.get("stages", {}).items() if row.get("status") == "failed"]
+            terminal_stage = (release.get("state") == "failed" and release.get("active_claim") is None
+                              and len(failed) == 1 and RELEASE_STAGE_PHASES.get(failed[0]) == before)
+            from .certification_contract import RELEASE_STAGES
+            from .release_campaign import release_campaign_status
+            statuses = [release.get("stages", {}).get(name, {}).get("status") for name in RELEASE_STAGES]
+            passed = next((i for i, value in enumerate(statuses) if value != "passed"), len(statuses))
+            retained_prefix = (
+                release.get("state") == "active" and release.get("apply_count") == 1
+                and isinstance(release.get("identity"), dict)
+                and release.get("active_claim") is None and 0 < passed < len(statuses)
+                and statuses == ["passed"] * passed + ["pending"] * (len(statuses) - passed)
+                and RELEASE_STAGE_PHASES[RELEASE_STAGES[passed]] == before
+            )
+            if retained_prefix:
+                verification = release_campaign_status(root, verify_source=True)
+                retained_prefix = verification.get("valid") is False and bool(verification.get("errors"))
+            if not pre_identity and not terminal_stage and not retained_prefix:
+                raise RevisionCampaignBlocked("rewind requires exact terminal pre-identity or release-stage failure")
         state["phase"] = after
         history = state.setdefault("phase_history", [])
         if not isinstance(history, list):

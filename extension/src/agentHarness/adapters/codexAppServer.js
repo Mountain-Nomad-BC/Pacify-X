@@ -107,7 +107,7 @@ class CodexAppServerAdapter extends ExecutionAdapter {
       state.unsubscribe=state.handle.subscribe(line=>{
         state.queue=(state.queue || Promise.resolve()).then(()=>this._message(state,line)).catch(error=>{state.failure ||= error;state.finished=true;for(const pending of [...state.pending.values()]) pending.reject(error);});
       });
-      await this._request(state,'initialize',{clientInfo:{name:'pacify-x',title:'Pacify-X Agent Console',version:String(this.options.clientVersion || '0.9.0')},capabilities:{experimentalApi:false}});
+      await this._request(state,'initialize',{clientInfo:{name:'pacify-x',title:'Pacify-X Agent Console',version:String(this.options.clientVersion || '0.9.3')},capabilities:{experimentalApi:false}});
       await this._write(state,{method:'initialized'});
       const started=await this._request(state,'thread/start',{model:state.modelId,approvalPolicy:'on-request',sandbox:'read-only',ephemeral:true});
       state.threadId=started?.thread?.id;

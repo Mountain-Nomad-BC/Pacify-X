@@ -126,7 +126,8 @@ class ProjectControlPlaneTests(unittest.TestCase):
                         "owned_paths": ["src/a/file"],
                     },
                 ],
-                {"agents": 0},
+                {"agents": 0, "memory_percent": 10, "gpu_percent": 0,
+                     "wsl_memory_percent": 0, "docker_memory_percent": 0},
             )
             self.assertEqual(len(dispatched["assignments"]), 1)
             self.assertEqual(len(dispatched["blocked"]), 1)

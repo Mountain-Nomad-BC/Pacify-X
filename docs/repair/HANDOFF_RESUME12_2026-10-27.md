@@ -6,7 +6,7 @@ The requested full rollout is unfinished. Continue the complete R01–R14 plan i
 
 ## Source and preserved custody
 
-Canonical checkout: `C:/Users/Ben/Documents/bootstrap_project/Pacify-X`, branch `codex/repair-reconcile-20261025`. Segment started at `710b7a6ff32ec69b4eb38af119eda48289eae4d0`; resolve the final source checkpoint using Git log. The Music export is not source authority. The reference worktree remains `C:/Users/Ben/Music/Pacify-X-rollout-20261024` at5ebc7368.
+Canonical checkout: `%USERPROFILE%/Documents/bootstrap_project/Pacify-X`, branch `codex/repair-reconcile-20261025`. Segment started at `710b7a6ff32ec69b4eb38af119eda48289eae4d0`; resolve the final source checkpoint using Git log. The Music export is not source authority. The reference worktree remains `%USERPROFILE%/Music/Pacify-X-rollout-20261024` at5ebc7368.
 
 Keep `.audit-handoff`, `.tmp`, retained fixtures, original failed receipts, beta history and quarantine transactions intact. Source changes in this segment were confined to the bootstrap checkout; external tracking append went to the first repair kit. No user data cleanup, installation, projection regeneration, remote change or network attempt occurred. User reports the branch is updated and says merge after certification; that instruction remains in force. The prior SSH authentication failure is historical; no new remote verification claim is made.
 
@@ -20,7 +20,7 @@ These are conservative synchronous observed-path/identity checks. They do **not*
 
 Current mandatory membership: **38 required suites**,27section definitions. `evidence/resume12-coverage.json` reports structural coverage valid. This is not certification. Tool and context governed attempts are still phase-blocked before execution. Exact process receipts were copied into `evidence/resume10-custody/manifest.json` (71copies after these segments), preserving original locations and SHA256. Do not sum overlapping suite totals.
 
-Every segment is logged in SESSION_STATE, TRACKING_LOG, REPAIR_STATUS and `C:/Users/Ben/Downloads/PX_REPAIR_UNBLOCK_AND_COMPLETION_PLAN/tracking/EXECUTION_LOG.jsonl`.
+Every segment is logged in SESSION_STATE, TRACKING_LOG, REPAIR_STATUS and `%USERPROFILE%/Downloads/PX_REPAIR_UNBLOCK_AND_COMPLETION_PLAN/tracking/EXECUTION_LOG.jsonl`.
 
 ## Current blockers and required inputs
 

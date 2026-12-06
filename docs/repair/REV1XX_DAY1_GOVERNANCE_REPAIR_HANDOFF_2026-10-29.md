@@ -6,7 +6,7 @@ Supersedes the work-state portion of `REV1XX_DAY1_RESUME_HANDOFF_2026-10-29.md`;
 
 The existing signed Day1 successor is already active. Do not replay activation or invent another authorization. Project `prj_pacify_x_rev1xx_day1_20261029`, campaign `pacify-x-rev1xx-day1-20261029`, phase repair, intake open, unresolved 112; independently reviewed closures remain 0/105. No generated projection refresh, full profile, broad validation, package, installation, network publication or certification occurred here.
 
-Active gap is PX-OS-1067. This continuation used checkpoint `gap-event:PX-OPERATIONAL-GAPS-20260816:000000036306` and session admission `...000000036307`, `project-day1-governance-external-fixtures`. Exact read/write roots: repository and `C:/Users/Ben/AppData/Local/Temp/Pacify-X-day1-owned`. Read, write and execute guards passed individually. Admission evidence: `evidence/day1-governance-external-temp-admission.json`. A final checkpoint/session closure is retained in `evidence/day1-governance-repair-final-checkpoint.json`; obtain fresh admission before subsequent work.
+Active gap is PX-OS-1067. This continuation used checkpoint `gap-event:PX-OPERATIONAL-GAPS-20260816:000000036306` and session admission `...000000036307`, `project-day1-governance-external-fixtures`. Exact read/write roots: repository and `%USERPROFILE%/AppData/Local/Temp/Pacify-X-day1-owned`. Read, write and execute guards passed individually. Admission evidence: `evidence/day1-governance-external-temp-admission.json`. A final checkpoint/session closure is retained in `evidence/day1-governance-repair-final-checkpoint.json`; obtain fresh admission before subsequent work.
 
 ## Repairs in this continuation
 

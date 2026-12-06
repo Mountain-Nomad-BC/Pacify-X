@@ -10,13 +10,13 @@ Everything below was measured against this checkout while writing it. Anything m
 
 | | |
 |---|---|
-| Checkout | `C:\Users\Ben\Documents\bootstrap_project\Pacify-X` |
+| Checkout | `%USERPROFILE%\Documents\bootstrap_project\Pacify-X` |
 | Branch | `codex/repair-reconcile-20261025` |
 | HEAD | `e4c6806f` **(verified)** — the Resume15 handoff said `9583fcd9`, which is stale |
 | **Merge in progress** | **`MERGE_HEAD` present** — merging `codex/rollout-day1-20261024` (`5ebc7368`), 8 commits, merge base `67827f97` |
 | Staged | ~794 files (+405,311 / −440,946) |
 | Unmerged paths | 4 remaining `AA` conflicts |
-| Test interpreter | `.venv-repair` → Python **3.11.9** at `C:\Users\Ben\AppData\Local\Programs\Python\Python311` |
+| Test interpreter | `.venv-repair` → Python **3.11.9** at `%USERPROFILE%\AppData\Local\Programs\Python\Python311` |
 | Old broken venv | preserved as `.venv-repair-broken-tempbase` — **do not delete** |
 | Ledger | valid; last checkpoint `…36256` |
 
@@ -80,7 +80,7 @@ All fixed; `test_secure_publish` 32/32, `test_rollout_inventory` 25/25, `test_ev
 
 **Step 2 — finish the ownership rules.** Add the orphan contract's disposition (§2.2), then run:
 ```powershell
-Set-Location 'C:\Users\Ben\Documents\bootstrap_project\Pacify-X'
+Set-Location '%USERPROFILE%\Documents\bootstrap_project\Pacify-X'
 & '.\.venv-repair\Scripts\python.exe' -c "import sys; sys.path.insert(0,'.'); from pathlib import Path; from scripts.build_contract_ownership_registry import build; print(len(build(Path('.'))['records']))"
 ```
 

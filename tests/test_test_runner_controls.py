@@ -447,9 +447,7 @@ def test_abrupt_outer_owner_death_kills_tree_and_reconciles_workspace(
         cwd=ROOT,
         env={
             **os.environ,
-            "PYTHONPATH": os.pathsep.join(
-                filter(None, (str(ROOT), os.environ.get("PYTHONPATH", "")))
-            ),
+            "PYTHONPATH": str(ROOT),
             "PX_ABRUPT_CHILD_PID": str(child_pid_path),
         },
         stdout=subprocess.PIPE,

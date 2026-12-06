@@ -16,11 +16,11 @@ Session `repair-resume11-completion-boundary`, admission36222, binds checkpoint3
 
 ## Source and Git custody
 
-- Work in `C:/Users/Ben/Documents/bootstrap_project/Pacify-X`, branch `codex/repair-reconcile-20261025`.
+- Work in `%USERPROFILE%/Documents/bootstrap_project/Pacify-X`, branch `codex/repair-reconcile-20261025`.
 - Source checkpoint `f7e8fd940215a1f61b72e47d2ddcadf933d2e10b` includes inherited dirty source additions and Resume10 segments 1–9. Its parent is `7b25e2e8bc9bef6e99fe5a1aa77c6f99f2b49368` (actual message: Fix agent task persistence and event observer custody). Earlier transcript attribution to a stop commit was incorrect.
 - A subsequent checkpoint contains segment10/tool authority and this handoff; resolve its exact SHA with `git log -2 --oneline`. A document cannot contain its own final commit hash.
 - Normal SSH push and both remote branch checks failed: `Permission denied (publickey)`. No successful remote verification or push. The aggregate shell exit0 came from a final successful local `rev-parse`, not Git network success. Do not claim synchronized. No force, reset, clean, remote change or credential modification occurred.
-- Reference only: `C:/Users/Ben/Music/Pacify-X-rollout-20261024` at `5ebc7368e466eebba981cd6e986113b09ee357f1`. The loose Music export is not authority.
+- Reference only: `%USERPROFILE%/Music/Pacify-X-rollout-20261024` at `5ebc7368e466eebba981cd6e986113b09ee357f1`. The loose Music export is not authority.
 - `.audit-handoff/20261026-resume10/protected-state.zip` and manifest preserve 261 inherited paths; existing older audit archives were excluded and retained in place. Do not delete them. Git checkpoints exclude `.audit-handoff` and `.tmp`.
 - The source checkpoint deliberately preserves inherited generated registry changes; no Resume10 generated reconciliation was performed. These registries are not current acceptance evidence.
 
@@ -70,7 +70,7 @@ Important latest files:
 
 ## Full remaining execution plan
 
-`ROLLOUT_COMPLETION_PLAN.md` retains R01–R14 and per-card acceptance. Do not replace the full denominator with a convenient subset. First kit is `C:/Users/Ben/Downloads/PX_REPAIR_UNBLOCK_AND_COMPLETION_PLAN`; tracking is its `tracking` directory. Subsequent standalone kit is `C:/Users/Ben/Downloads/PacifyX_105_Findings_Complete_Repair_Kit`, after first-kit acceptance; it has not been declared complete.
+`ROLLOUT_COMPLETION_PLAN.md` retains R01–R14 and per-card acceptance. Do not replace the full denominator with a convenient subset. First kit is `%USERPROFILE%/Downloads/PX_REPAIR_UNBLOCK_AND_COMPLETION_PLAN`; tracking is its `tracking` directory. Subsequent standalone kit is `%USERPROFILE%/Downloads/PacifyX_105_Findings_Complete_Repair_Kit`, after first-kit acceptance; it has not been declared complete.
 
 1. Finish source reconciliation: `evidence/resume10-contract-adjudication.json` accounts for214 reference JSON files (213 schemas +1 memory-provider contract). Target197 JSON (196 schemas +1 provider contract).188 byte-equal,2 JSON-equal,1 stronger target authorization retained,1 component port tested/generated pending,20 dependency reviews and2 namespace migrations still open. Do not copy the weaker reference authorization. Reference ownership registry itself misses4 succession contracts. Review missing runtime owners and actual lazy imports/callers; do not bulk-copy.
 2. Resolve actual namespace/caller/distribution migration: `.agentic_engineering_os_px` is forward-write canonical under `engineering_os_paths`, but current callers and signed predecessor still use `.engineering-bootstrap`. Two schema differences need a real compatible migration, not a spelling edit. Packaging still has legacy distribution ownership to review.

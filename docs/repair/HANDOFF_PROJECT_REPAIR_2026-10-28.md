@@ -1,10 +1,10 @@
 # Pacify-X stopped-work handoff — 2026-10-28
 
-This is the successor to `C:\Users\Ben\Downloads\PACIFY_X_SESSION_HANDOFF_RESUME15_2026-10-27.md`. The user explicitly stopped engineering and requested this handoff. Do not interpret this document as permission to continue in the stopped session. No engineering, tests, commits or pushes were performed to complete this handoff.
+This is the successor to `%USERPROFILE%\Downloads\PACIFY_X_SESSION_HANDOFF_RESUME15_2026-10-27.md`. The user explicitly stopped engineering and requested this handoff. Do not interpret this document as permission to continue in the stopped session. No engineering, tests, commits or pushes were performed to complete this handoff.
 
 ## Exact stopping point
 
-- Repository: `C:\Users\Ben\Documents\bootstrap_project\Pacify-X`; PowerShell on Windows.
+- Repository: `%USERPROFILE%\Documents\bootstrap_project\Pacify-X`; PowerShell on Windows.
 - Branch: `main`, HEAD `28564f623b8d92e0ac2d0fbe4d31a327754f7595`, one commit ahead of `origin/main`.
 - Last verified published main and repair tip: `36e1dd3019a40b1eed114204b340b98f3cf08728`. Local `codex/repair-reconcile-20261025` also remains there. No later fetch/push was performed during handoff.
 - Nothing staged. Native prepared-group approval repair and its evidence are uncommitted. The working tree intentionally remains dirty; do not reset or clean it.
@@ -90,7 +90,7 @@ The development pytest is 9.2.0, whereas release pin is 9.1.1; this is not a cer
 Local ignored helpers `.tmp/resume10/run_project_gate.py` and `run_governed_section.py` register owned workspaces/processes and retain closure receipts. The section helper derives its timeout from the native section envelope. Example, only after fresh admission and only if a rerun is justified:
 
 ```powershell
-Set-Location C:\Users\Ben\Documents\bootstrap_project\Pacify-X
+Set-Location %USERPROFILE%\Documents\bootstrap_project\Pacify-X
 & .\.venv-repair\Scripts\python.exe .tmp/resume10/run_governed_section.py <unique-run-name> -m runtime.cli test-section run studio-memory-graph
 ```
 
@@ -140,6 +140,6 @@ That text does not override open-intake prerequisites. Do not fabricate signatur
 
 ## Tracking precedence and retained state
 
-Final stop entries in `SESSION_STATE.md`, `TRACKING_LOG.md` and `REPAIR_STATUS.json` supersede earlier entries saying gates are active or PyYAML is missing. Older entries/failed receipts remain for chronology. The external append-only execution log is `C:\Users\Ben\Downloads\PX_REPAIR_UNBLOCK_AND_COMPLETION_PLAN\tracking\EXECUTION_LOG.jsonl`; it was successfully writable under the latest exact scope, superseding an older denied append claim.
+Final stop entries in `SESSION_STATE.md`, `TRACKING_LOG.md` and `REPAIR_STATUS.json` supersede earlier entries saying gates are active or PyYAML is missing. Older entries/failed receipts remain for chronology. The external append-only execution log is `%USERPROFILE%\Downloads\PX_REPAIR_UNBLOCK_AND_COMPLETION_PLAN\tracking\EXECUTION_LOG.jsonl`; it was successfully writable under the latest exact scope, superseding an older denied append claim.
 
 Stopped-state snapshot contains status, branch/worktree inventory, binary diff and a hash inventory of dirty/untracked files. The final handoff and ledger closure receipt are intentionally uncommitted. Review these alongside source before any later commit. No cleanup, reset, branch deletion, certification or publication was performed after the stop request.

@@ -10,12 +10,16 @@
 
 Engineering Loop Utilization & Harnessing turns a general-purpose AI assistant into a governed, evidence-driven engineering system. It gives the AI the skills, rules, project memory, safety checks, and repeatable workflows it needs to manage software work responsibly.
 
-PACIFY-X is the project and framework. `engineering-bootstrap` is its Python package and command-line control plane.
+PACIFY-X is the project and framework. `agentic-engineering-os-px` is its Python package and command-line control plane.
 
 **Release status:** See [GitHub Releases](https://github.com/Mountain-Nomad-BC/Pacify-X/releases)
 for signed artifacts and their verification evidence.
 
-**Current release:**    v0.9.2
+**Current release:**    v0.9.3
+
+This changing tree is a private release candidate. It has no current release certification;
+historical release evidence does not certify this changing tree. Git reconciliation is
+explicitly deferred by owner decision until the authorized release checks complete.
 
 **Requires:** Python 3.14, Git, OpenSSH Client (`ssh-keygen`), and an AI coding assistant.
 Local model lanes additionally require a CUDA-capable GPU, CMake + an MSVC toolset + the
@@ -192,7 +196,7 @@ These exact counts are checked automatically for drift; ordinary users do not ne
 |---|---:|
 | Runtime modules | 481 |
 | Contracts | 214 |
-| Registry artifacts | 535 |
+| Registry artifacts | 532 |
 | Tool and support scripts | 235 |
 
 The machine-readable source for release and inventory claims is [`registry/build_claims.json`](registry/build_claims.json).

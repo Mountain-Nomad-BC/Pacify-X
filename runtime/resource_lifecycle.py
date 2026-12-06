@@ -168,6 +168,16 @@ def _host_boot_generation() -> str | None:
     return None
 
 
+def _windows_boot_follows(prior: object, current: object) -> bool:
+    """Require increasing native boot counters on the exact same Windows host."""
+    if not isinstance(prior, str) or not isinstance(current, str):
+        return False
+    before = re.fullmatch(r"windows:([^:]+):([0-9]+)", prior)
+    after = re.fullmatch(r"windows:([^:]+):([0-9]+)", current)
+    return bool(before and after and before[1] == after[1]
+                and int(after[2]) > int(before[2]))
+
+
 def _path_is_link_or_reparse(path: Path) -> bool:
     try:
         if path.is_symlink():
@@ -619,15 +629,78 @@ class ResourceManager:
         body = StudioAuthorityStore(root).verify_receipt(decode_json_object(
             _bounded_image(path, limit=65536), max_bytes=65536))
         unsigned = {key:value for key,value in body.items() if key != "receipt_sha256"}
-        if (set(body) != {"schema_version","identity","closure_method","verified_utc","authority_granted","receipt_sha256"}
-                or body["schema_version"] != "px.physical-process-tree-closure/1.0"
+        fields = {"schema_version","identity","closure_method","verified_utc","authority_granted","receipt_sha256"}
+        if body.get("closure_method") == "native-windows-boot-transition":
+            fields.add("observed_boot_generation")
+            observed = body.get("observed_boot_generation")
+            current = _host_boot_generation()
+            method_valid = (
+                os.name == "nt"
+                and body.get("schema_version") == "px.physical-process-tree-closure/2.0"
+                and _windows_boot_follows(record.host_boot_generation, observed)
+                and (current == observed or _windows_boot_follows(observed, current))
+            )
+        else:
+            method_valid = (body.get("closure_method") == "native-windows-job-zero"
+                            and body.get("schema_version") == "px.physical-process-tree-closure/1.0")
+        if (set(body) != fields or not method_valid
                 or body["authority_granted"] is not False
                 or body["receipt_sha256"] != digest(unsigned) or body["identity"] != identity
-                or body["closure_method"] != "native-windows-job-zero"
                 or record.resource_type != "process" or not record.process_identity
                 or type(record.pid) is not int or record.pid <= 0):
             raise PermissionError("physical closure proof is stale or mismatched")
         return body
+
+    def reconcile_rebooted_process_tree_closure(self, resource_id: str, *,
+                                               project_root: Path, job_object_id: str) -> dict:
+        """Recover lost Job evidence only from a later native Windows boot.
+
+        No PID is killed or adopted. Every process from the recorded earlier
+        boot has ended, including all descendants of its anonymous Job. This
+        produces a distinct proof; it never claims the Job was observed empty.
+        Same-boot owner loss remains quarantined without retained Job proof.
+        """
+        from .studio_authority import StudioAuthorityStore
+        from .studio_models import digest, write_json_atomic
+        root = Path(project_root).resolve(strict=True)
+        reject_path_links(root)
+        reject_path_links(self.ledger.path)
+        state_path = self.ledger.path.relative_to(root).as_posix()
+        if not state_path.startswith(".agentic_engineering_os_px/"):
+            raise PermissionError("physical closure requires native project state")
+        with self.ledger._lock, _wal_lock(self.ledger.lock_path, 30.0):
+            records = self.ledger._load_unlocked()
+            record = next(row for row in records if row.resource_id == resource_id)
+            observed = _host_boot_generation()
+            if (os.name != "nt" or record.resource_type != "process"
+                    or not record.process_identity or type(record.pid) is not int
+                    or record.pid <= 0 or not isinstance(job_object_id, str)
+                    or not job_object_id
+                    or not _windows_boot_follows(record.host_boot_generation, observed)):
+                raise PermissionError("later native Windows boot is not independently proven")
+            identity = self._process_closure_identity(record,
+                manager_state_path=state_path, job_object_id=job_object_id)
+            path = self._physical_closure_path(root, identity)
+            reject_path_links(path)
+            if not path.exists():
+                body = {"schema_version": "px.physical-process-tree-closure/2.0",
+                        "identity": identity,
+                        "closure_method": "native-windows-boot-transition",
+                        "observed_boot_generation": observed,
+                        "verified_utc": _utc_now(), "authority_granted": False}
+                body["receipt_sha256"] = digest(body)
+                if _host_boot_generation() != observed:
+                    raise PermissionError("native boot changed during closure observation")
+                write_json_atomic(path, StudioAuthorityStore(root).sign_receipt(body))
+            body = self._verified_physical_process_tree_closure(record,
+                project_root=root, job_object_id=job_object_id)
+            terminal = record.run_state if record.run_state not in {
+                RunState.ACTIVE.value, RunState.RECOVERABLE.value} else RunState.ABANDONED.value
+            self.ledger._upsert_unlocked(replace(record, active=False,
+                status=ResourceStatus.RECLAIMED.value, run_state=terminal,
+                cleanup_result="physical_tree_closure:" + body["receipt_sha256"],
+                last_activity_at=_utc_now()))
+            return body
 
     def read_physical_process_tree_closure(self, resource_id: str, *, project_root: Path,
                                          job_object_id: str) -> dict:

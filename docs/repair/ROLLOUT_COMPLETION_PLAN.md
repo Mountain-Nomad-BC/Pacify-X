@@ -2,7 +2,7 @@
 
 Status: implementation in progress; intake remains open; no release certificate.
 
-The integration authority is `C:/Users/Ben/Documents/bootstrap_project/Pacify-X`, branch `codex/repair-reconcile-20261025`. The newer implementation source is the Git worktree `C:/Users/Ben/Music/Pacify-X-rollout-20261024` at `5ebc7368`. The loose Music export has no Git provenance. Preserve inherited edits, source snapshots, beta receipts and quarantine transactions; they are historical evidence and cannot satisfy current release acceptance.
+The integration authority is `%USERPROFILE%/Documents/bootstrap_project/Pacify-X`, branch `codex/repair-reconcile-20261025`. The newer implementation source is the Git worktree `%USERPROFILE%/Music/Pacify-X-rollout-20261024` at `5ebc7368`. The loose Music export has no Git provenance. Preserve inherited edits, source snapshots, beta receipts and quarantine transactions; they are historical evidence and cannot satisfy current release acceptance.
 
 ## Complete denominator and execution contract
 

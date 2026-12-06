@@ -17,7 +17,7 @@
 The user explicitly requires this document be kept in scope:
 
 ```
-C:\Users\Ben\Downloads\PACIFY_X_REPAIR_AND_CERTIFICATION_HANDOFF_2026-10-25.md
+%USERPROFILE%\Downloads\PACIFY_X_REPAIR_AND_CERTIFICATION_HANDOFF_2026-10-25.md
 ```
 
 **[OBSERVED]** It is byte-identical (SHA-256 `BA0E5A2BB8542EB5A08C380948F735A809C088F34038BDD04F8E55CC3A11C1C5`)
@@ -43,13 +43,13 @@ Repair kits (read-only reference, imported to `bootstrap_project\remote-kits-imp
 
 | Role | Path | Branch | HEAD |
 |---|---|
-| **Authoritative checkout** | `C:\Users\Ben\Documents\bootstrap_project\Pacify-X` | `main` (tracks `origin/main`, +0/−0) | `67827f97b9d101befb4007e8ad19757ceeb74455` |
-| **Second worktree (live)** | `C:\Users\Ben\Music\Pacify-X-rollout-20261024` | `codex/rollout-day1-20261024` | `75eb8363b2858e3c02951dad9fed59dd798d698b` (7 commits ahead of `main`, 0 behind) |
+| **Authoritative checkout** | `%USERPROFILE%\Documents\bootstrap_project\Pacify-X` | `main` (tracks `origin/main`, +0/−0) | `67827f97b9d101befb4007e8ad19757ceeb74455` |
+| **Second worktree (live)** | `%USERPROFILE%\Music\Pacify-X-rollout-20261024` | `codex/rollout-day1-20261024` | `75eb8363b2858e3c02951dad9fed59dd798d698b` (7 commits ahead of `main`, 0 behind) |
 
 - The rollout branch is **NOT pushed** — no `refs/remotes/origin/codex/rollout-day1-20261024` exists.
 - Two **stale/prunable** worktree registrations point at paths that do not exist. **Do not create them.**
-  - `C:\Users\Ben\Downloads\bootstrap_project\Pacify-X-resource-hardware` (detached `c8e9067e`)
-  - `C:\Users\Ben\Music\Pacify-X-Day1` (`codex/day1-revision` @ `67827f97`)
+  - `%USERPROFILE%\Downloads\bootstrap_project\Pacify-X-resource-hardware` (detached `c8e9067e`)
+  - `%USERPROFILE%\Music\Pacify-X-Day1` (`codex/day1-revision` @ `67827f97`)
 
 ### 1.2 Session snapshot artifacts **[OBSERVED]**
 
@@ -87,7 +87,7 @@ Untracked contents were archived **before** any mutation. A duplicate of the mai
 | Working test env | `.venv-repair\Scripts\python.exe` — Python 3.14.5, pytest 9.1.1 ✅ |
 | Extra dependency added | `pyyaml==6.0.3` (installed from pip cache; matches `THIRD_PARTY_NOTICES.md`) |
 | `.venv-certify` | **broken** — points at missing `C:\Python314\python.exe`. Do not use; repair or rebuild. |
-| Also available | `C:\Users\Ben\AppData\Local\Programs\Python\Python311\python.exe` (has pytest 9.1.1) |
+| Also available | `%USERPROFILE%\AppData\Local\Programs\Python\Python311\python.exe` (has pytest 9.1.1) |
 | Node / npm | v24.16.0 / 11.13.0 |
 | Pinned toolchain file | `requirements-release.txt` (exact pins + hashes; contains **no** PyYAML entry) |
 | Test inventory | 443 `tests/test_*.py`, 71 `extension/tests/*.test.js`, ~5,620 pytest cases |
@@ -95,7 +95,7 @@ Untracked contents were archived **before** any mutation. A duplicate of the mai
 ### 2.1 Run commands
 
 ```powershell
-cd C:\Users\Ben\Documents\bootstrap_project\Pacify-X
+cd %USERPROFILE%\Documents\bootstrap_project\Pacify-X
 $py = '.venv-repair\Scripts\python.exe'
 
 # targeted
@@ -344,8 +344,8 @@ you have to write yourself, outdated line numbers, and any failure with a tracea
 
 ## 10. One-copy prompt for the successor
 
-> Resume Pacify-X from `C:\Users\Ben\Documents\bootstrap_project\Pacify-X` (`main` @ `67827f97`).
-> Read `C:\Users\Ben\Downloads\PACIFY_X_REPAIR_AND_CERTIFICATION_HANDOFF_2026-10-25.md` and
+> Resume Pacify-X from `%USERPROFILE%\Documents\bootstrap_project\Pacify-X` (`main` @ `67827f97`).
+> Read `%USERPROFILE%\Downloads\PACIFY_X_REPAIR_AND_CERTIFICATION_HANDOFF_2026-10-25.md` and
 > `Pacify-X\docs\repair\SESSION_STATE.md` first. The prior session captured a baseline (47 failed /
 > 5569 passed / 11 errors → `docs/repair/evidence/baseline-main-py-stdout.log`), repaired a corrupted
 > hardlinked `registry/test_profiles.json`, and made the contract-ownership generator derive purely

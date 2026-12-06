@@ -58,7 +58,7 @@ def test_two_qualified_members_use_actual_native_provider_owner(configured, monk
     from tests.test_remote_member_effect_owner import run
     f = remote_group_fixture(configured, monkeypatch, prepare=prepare_qualified_fixture)
     receipt = run(f)
-    assert receipt['control_state'] == 'succeeded', receipt['member_failures']
+    assert receipt['control_state'] == 'succeeded', receipt
     assert len(receipt['member_receipts']) == 2
     assert len(f['transport'].calls) == 2
 
@@ -73,6 +73,7 @@ def test_preparation_resolves_installed_framework_contracts(configured, monkeypa
                      'contracts/remote_model_attachment.schema.json',
                      'contracts/operations/remote-provider-profile.schema.json',
                      'contracts/models/model-group-preparation.schema.json',
+                     'contracts/models/model-execution-group.schema.json',
                      'contracts/models/member-execution-input.schema.json'):
         target = share / relative
         target.parent.mkdir(parents=True, exist_ok=True)

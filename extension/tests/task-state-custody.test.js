@@ -338,7 +338,7 @@ test('legacy migration durably imports validated immutable rows and preserves re
   const fs = require('node:fs'), path = require('node:path');
   const { DurableTaskState } = require('../src/agentHarness/durableTaskState');
   const { migrateLegacyTaskState } = require('../src/agentHarness/legacyTaskMigration');
-  const project = path.join(process.env.TMPDIR, 'legacy-migration-native'); fs.mkdirSync(project);
+  const project = path.join(process.env.TMPDIR, `legacy-migration-native-${process.pid}-${Date.now()}`); fs.mkdirSync(project);
   const source = new TaskStore(); const task = source.createTask(input('legacy-native'));
   const run = source.createRun(task.taskId, { dispatchMode: 'mesh' }); source.beginMeshDispatch(run.runId);
   const snapshot = structuredClone(source.snapshot());
@@ -376,7 +376,7 @@ test('legacy import cannot attach a run to a conflicting native task', async () 
 test('legacy migration awaits durable acknowledgement before publishing its receipt', async () => {
   const fs = require('node:fs'), path = require('node:path');
   const { migrateLegacyTaskState } = require('../src/agentHarness/legacyTaskMigration');
-  const project = path.join(process.env.TMPDIR, 'legacy-migration-ack'); fs.mkdirSync(project);
+  const project = path.join(process.env.TMPDIR, `legacy-migration-ack-${process.pid}-${Date.now()}`); fs.mkdirSync(project);
   const source = new TaskStore(); source.createTask(input('await-import'));
   let acknowledge; const pending = new Promise(resolve => { acknowledge = resolve; });
   const target = new TaskStore({ persistence: { save: () => pending } });

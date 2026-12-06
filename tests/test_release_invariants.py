@@ -222,3 +222,26 @@ def test_every_enforced_invariant_declares_a_verifier() -> None:
             assert "verification" in invariant, invariant["id"]
             if invariant["id"] in invariants.CHECKS:
                 assert invariant["id"] in invariants.CHECKS
+
+
+def test_pii_scan_keeps_immutable_unshipped_receipts_but_rejects_authored_paths(tmp_path):
+    import json
+    from runtime.release_boundary import copy_clean_product
+    receipt = tmp_path / "docs/repair/evidence/receipt.json"
+    receipt.parent.mkdir(parents=True)
+    machine_path = "C:" + chr(92) + "Users" + chr(92) + "private-user"
+    receipt.write_text(json.dumps({"scope": machine_path}), encoding="utf-8")
+    prose = tmp_path / "docs/guide.md"
+    prose.write_text(machine_path, encoding="utf-8")
+    manifest = json.loads((ROOT / invariants.MANIFEST).read_text(encoding="utf-8"))
+    result = invariants.check_pii(tmp_path, manifest)
+    assert not result["passed"]
+    assert {row["path"] for row in result["findings"]} == {"docs/guide.md"}
+    before = receipt.read_bytes()
+    prose.write_text("Use your home directory.", encoding="utf-8")
+    assert invariants.check_pii(tmp_path, manifest)["passed"]
+    product = tmp_path.parent / (tmp_path.name + "-clean-product")
+    copy_clean_product(tmp_path, product)
+    assert (product / "docs/guide.md").is_file()
+    assert not (product / "docs/repair/evidence").exists()
+    assert receipt.read_bytes() == before

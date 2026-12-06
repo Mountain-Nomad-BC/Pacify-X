@@ -9,7 +9,7 @@ def run(f):
     return f['controller'].execute_governed_group(f['spec'], task_plan=f['plan'].as_dict(),
         placements=f['placements'], approval=True, member_executor=f['executor'],
         generation_observer=lambda: f['plan'].context_generation, evidence_resolver=f['resolver'],
-        accepted_producers={'unit:producer'}, attestation_provider=None, workflow_effect_receipt=f['signed'])
+        accepted_producers={'trusted-test-producer'}, attestation_provider=f['attest'], workflow_effect_receipt=f['signed'])
 
 
 @pytest.mark.parametrize('failure', ['transport', 'child-commit'])
@@ -50,6 +50,7 @@ def test_remote_service_cannot_be_dispatched_as_local_cpu(configured, monkeypatc
     original = f['executor']
     def wrong_device(invocation, **kwargs):
         return original(invocation, **{**kwargs, 'device': 'cpu'})
+    wrong_device.adapter_for = original.adapter_for
     f['executor'] = wrong_device
     result = run(f)
     assert result['control_state'] == 'failed' and not f['transport'].calls

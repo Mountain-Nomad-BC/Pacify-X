@@ -441,7 +441,8 @@ class TempTwoCompletenessTests(unittest.TestCase):
                             "owned_paths": ("src",),
                         },
                     ),
-                    "resource_snapshot": {"agents": 0},
+                    "resource_snapshot": {"agents": 0, "memory_percent": 10, "gpu_percent": 0,
+                     "wsl_memory_percent": 0, "docker_memory_percent": 0},
                 },
             }
             self.assertEqual(set(effects), set(payloads))

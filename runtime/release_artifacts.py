@@ -168,7 +168,7 @@ _CONTROL_NAMESPACE_DIRS = frozenset(
 # receive their explicit control-output disposition (declared in the release
 # policy's control_output_paths) instead of disappearing as runtime state.
 _RELEASE_VISIBLE_CONTROL_PROJECTIONS = frozenset(
-    {"registry/operational_gap_ledger.head.json"}
+    {"registry/operational_gap_ledger.head.json", "registry/completion_status.json"}
 )
 
 

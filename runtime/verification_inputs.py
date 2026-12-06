@@ -129,6 +129,8 @@ class CapturedInputs:
         self.probes = {}
         self.directories = {}
         self.digests = {}
+        self.authority_fingerprints = {}
+        self.revision_authority_inputs = {}
         self.edges = {}
         self.unresolved = {}
         self.aliases = {}
@@ -541,6 +543,10 @@ class CapturedInputs:
                     (revision / "validation-policy.json").relative_to(self.root).as_posix(),
                     ACTIVE_REVISION_PATH.as_posix(),
                 }
+                self.revision_authority_inputs.update({
+                    ACTIVE_REVISION_PATH.as_posix(): 'pointer',
+                    (revision / 'validation-policy.json').relative_to(self.root).as_posix(): 'policy',
+                })
                 for selected in sorted(revision_inputs):
                     self.capture(selected)
                 if current_revision_root(self.root) != revision:
@@ -574,6 +580,21 @@ class CapturedInputs:
         self.aliases[identity] = relative
         self.physical[physical] = relative
         self.digests[relative] = hashlib.sha256(raw).digest()
+        if relative in self.revision_authority_inputs:
+            # The live selector validates exact campaign/policy/pointer hashes.
+            # Phase publication changes those hashes without changing test inputs.
+            # Keep raw digests for capture.verify(), but bind receipt identity to
+            # the selected revision and complete policy semantics, not its cursor.
+            authority = decode_json_object(raw, max_bytes=MAX_FILE_BYTES,
+                                           max_depth=32, max_nodes=100000)
+            if self.revision_authority_inputs[relative] == 'pointer':
+                authority.pop('campaign_sha256', None)
+                authority.pop('policy_sha256', None)
+            elif isinstance(authority.get('revision_succession'), dict):
+                authority['revision_succession'].pop('campaign_state_sha256', None)
+            image = json.dumps(authority, sort_keys=True, separators=(',', ':')).encode('utf-8')
+            self.authority_fingerprints[relative] = hashlib.sha256(
+                b'px.verification-revision-authority/1\0' + image).digest()
         if relative == POLICY:
             self.config = decode_json_object(
                 raw, max_bytes=1024**2, max_depth=32, max_nodes=100000
@@ -680,7 +701,7 @@ class CapturedInputs:
         for relative in paths:
             digest.update(relative.encode("utf-8"))
             digest.update(b"\0")
-            digest.update(self.digests[relative])
+            digest.update(self.authority_fingerprints.get(relative, self.digests[relative]))
         return digest.hexdigest()
 
     def verify(self):

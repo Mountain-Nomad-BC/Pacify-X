@@ -33,6 +33,20 @@ def _now() -> datetime:
     return datetime.now(timezone.utc)
 
 
+# Closed registry of workflow executor adapters that may be admitted.
+#
+# `model-group` is the production prepared-group adapter: runtime/workflow_studio.py and
+# runtime/workflow_worker.py both dispatch on `adapter_id == "model-group"`, and
+# runtime/model_group_preparation.py owns its preparation contract. It was omitted here, so any
+# authority transaction that registered the real production executor raised
+# "workflow executor adapter is not in the closed registry", which broke workflow group effect
+# ownership and transport. The registry is deliberately explicit rather than inferred from
+# workflow_studio, because admission must stay fail-closed for adapters nothing implements.
+CLOSED_EXECUTOR_ADAPTERS = frozenset(
+    {"identity", "increment", "double", "fail", "sleep", "model-group"}
+)
+
+
 def _timestamp(value: datetime | None = None) -> str:
     return (value or _now()).isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
@@ -383,7 +397,7 @@ class StudioAuthorityStore:
                 raise ValueError(f"one capability version has conflicting authority definitions: {identity}")
             capability_records[identity] = record
             adapter = executor_map.get(binding.binding_id)
-            if adapter is not None and adapter not in {"identity", "increment", "double", "fail", "sleep"}:
+            if adapter is not None and adapter not in CLOSED_EXECUTOR_ADAPTERS:
                 raise ValueError(f"workflow executor adapter is not in the closed registry: {adapter}")
         unknown_executors = sorted(set(executor_map) - set(binding_map))
         if unknown_executors:
@@ -708,7 +722,7 @@ class StudioAuthorityStore:
     def admit_executor(
         self, binding_id: str, adapter_id: str, *, approved_by: str
     ) -> dict[str, Any]:
-        if adapter_id not in {"identity", "increment", "double", "fail", "sleep"}:
+        if adapter_id not in CLOSED_EXECUTOR_ADAPTERS:
             raise ValueError("workflow executor adapter is not in the closed registry")
         if not approved_by.strip():
             raise ValueError("workflow executor admission requires an approver")
@@ -725,13 +739,10 @@ class StudioAuthorityStore:
 
     def resolve_executor(self, binding_id: str) -> tuple[dict[str, Any], str]:
         record = self._resolve("executors", binding_id)
-        if record.get("state") != "admitted" or record.get("adapter_id") not in {
-            "identity",
-            "increment",
-            "double",
-            "fail",
-            "sleep",
-        }:
+        if (
+            record.get("state") != "admitted"
+            or record.get("adapter_id") not in CLOSED_EXECUTOR_ADAPTERS
+        ):
             raise PermissionError(f"workflow executor is not admitted: {binding_id}")
         return record, hashlib.sha256(canonical_bytes(record)).hexdigest()
 

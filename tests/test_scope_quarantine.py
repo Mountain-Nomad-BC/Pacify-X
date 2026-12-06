@@ -5,6 +5,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from dataclasses import replace
 from types import SimpleNamespace
+from pathlib import Path
 import pytest
 from runtime.scope_lease import ScopeLeaseStore, ScopeLeaseError
 from runtime.execution_context import ExecutionContext
@@ -176,9 +177,9 @@ def test_workflow_unknown_failure_fences_actual_next_execution_before_intent(tmp
 
 
 @pytest.mark.skipif(os.name!="nt",reason="native suspended Windows Job custody required")
-def test_actual_workflow_worker_quarantine_resolves_from_native_custody_not_effect_claim(tmp_path):
+def test_actual_pure_workflow_worker_never_manufactures_mutating_custody(tmp_path):
     from tests.test_workflow_studio import fixture
-    from runtime.workflow_studio import WorkflowStudio,_WorkflowEffectReconciliationRequired
+    from runtime.workflow_studio import WorkflowStudio
     from runtime.studio_run_control import DurableControlSignal
     from runtime.effect_intent import EffectIntentLedger
     definition, bindings, grants = fixture()
@@ -189,35 +190,34 @@ def test_actual_workflow_worker_quarantine_resolves_from_native_custody_not_effe
         run=studio.run_control.create(kind="workflow",subject_id=definition.workflow_id,
             version=definition.version,owner=definition.owner,revision_sha256="a"*64,request_sha256="b"*64)
         run=studio.run_control.transition(run["run_id"],"running",actor=definition.owner,approved=True)
-        with pytest.raises(_WorkflowEffectReconciliationRequired):
-            studio._run_node(definition,definition.nodes[0],{"value":2},run["run_id"],1,
-                DurableControlSignal(studio.run_control,run["run_id"]),None)
+        outputs, receipt = studio._run_node(
+            definition,definition.nodes[0],{"value":2},run["run_id"],1,
+            DurableControlSignal(studio.run_control,run["run_id"]),None)
+        assert outputs == {"value": 3}
+        assert receipt["tree_closed"] is True
+        native = json.loads(Path(receipt["process_receipt"]).read_text())
+        assert native["tree_closed"] is True
         # Pure arithmetic did not perform a workspace write, despite permission.
         assert ScopeLeaseStore(tmp_path).quarantines()==()
         assert ScopeLeaseStore(tmp_path).active(effect="write")==()
     rows=ScopeLeaseStore(tmp_path)._load()
-    assert len(rows)==2 and all(row["quarantine"]["state"]=="resolved" for row in rows)
-    assert all(row["quarantine"]["closure_receipt_sha256"] for row in rows)
-    assert all(row["state"]=="failed" for row in EffectIntentLedger(tmp_path)._load()["intents"])
-    assert len(list((tmp_path/".agentic_engineering_os_px/runtime-core/process-tree-closures").glob("*.json")))==2
+    assert rows == []
+    assert EffectIntentLedger(tmp_path)._load()["intents"] == []
 
 
 def test_known_unsupported_prelaunch_does_not_invent_unknown_custody(tmp_path,monkeypatch):
-    from tests.test_workflow_studio import fixture
+    from tests.test_workflow_studio import _effect_fence_studio
     import runtime.workflow_studio as workflow_module
-    from runtime.workflow_studio import WorkflowStudio,_WorkflowEffectReconciliationRequired
+    from runtime.workflow_studio import _WorkflowEffectReconciliationRequired
     from runtime.effect_intent import EffectIntentLedger
-    definition,bindings,grants=fixture()
-    studio=WorkflowStudio(tmp_path)
-    studio.register_authority(bindings[:1],[replace(grants[0],effects=("write",))],
-        {bindings[0].binding_id:"increment"})
+    studio, definition, node = _effect_fence_studio(tmp_path, monkeypatch)
     calls=[]
     monkeypatch.setattr(studio.supervisor,"run",lambda *args,**kwargs:calls.append("launch"))
     # Only this owner's platform capability is simulated; global filesystem/OS
     # modules retain the actual host so no native identity proof is fabricated.
     monkeypatch.setattr(workflow_module,"os",SimpleNamespace(name="posix"))
     with pytest.raises(_WorkflowEffectReconciliationRequired):
-        studio._run_node(definition,definition.nodes[0],{"value":2},"run:unsupported",1,None,None)
+        studio._run_node(definition,node,{"value":2},"run:unsupported",1,None,None)
     assert calls==[]
     assert ScopeLeaseStore(tmp_path).quarantines()==()
     assert ScopeLeaseStore(tmp_path).active(effect="write")==()
@@ -235,3 +235,65 @@ def test_stored_resolution_claim_without_native_proof_never_admits_overlap(tmp_p
     store._store(rows)
     with pytest.raises(ScopeLeaseError,match="no native physical closure custody"):
         _acquire(ScopeLeaseStore(tmp_path),lease_id="lease:fresh",execution_id="execution:fresh",now=LATER,expiry=FUTURE)
+
+
+def _reboot_fixture(tmp_path):
+    """Synthetic earlier-boot record; no production closure evidence is asserted."""
+    from runtime.resource_lifecycle import ResourceRecord
+    manager = ResourceManager(tmp_path / ".agentic_engineering_os_px/reboot/resources.json")
+    record = ResourceRecord(
+        resource_id="process:reboot-fixture", resource_type="process",
+        project_id="project:unit", run_id="run:unit", lane_id="reboot",
+        creator="test", classification="ephemeral", created_at=NOW,
+        last_activity_at=NOW, expected_cleanup_event="process_exit",
+        retention_required=False, pid=123456,
+        process_identity="process-start:" + "a" * 64,
+        host_boot_generation="windows:unit:18")
+    manager.ledger.upsert(record)
+    return manager, record
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Windows native boot contract")
+@pytest.mark.parametrize("observed", [None, "windows:unit:18", "windows:unit:17",
+                                    "windows:other:19", "linux:unit:19", "invalid"])
+def test_reboot_recovery_rejects_missing_same_older_or_foreign_boot(tmp_path, monkeypatch, observed):
+    import runtime.resource_lifecycle as lifecycle
+    manager, record = _reboot_fixture(tmp_path)
+    monkeypatch.setattr(lifecycle, "_host_boot_generation", lambda: observed)
+    with pytest.raises(PermissionError, match="later native Windows boot"):
+        manager.reconcile_rebooted_process_tree_closure(record.resource_id,
+            project_root=tmp_path, job_object_id="job:prior")
+    assert manager.ledger.get(record.resource_id).active
+    assert not list((tmp_path / ".agentic_engineering_os_px/runtime-core/process-tree-closures").glob("*.json"))
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Windows native boot contract")
+def test_reboot_proof_is_distinct_signed_identity_bound_and_rechecked(tmp_path, monkeypatch):
+    import runtime.resource_lifecycle as lifecycle
+    manager, record = _reboot_fixture(tmp_path)
+    # Only the native boot primitive is simulated; signatures, storage,
+    # resource locks and proof validation execute through production owners.
+    monkeypatch.setattr(lifecycle, "_host_boot_generation", lambda: "windows:unit:19")
+    proof = manager.reconcile_rebooted_process_tree_closure(record.resource_id,
+        project_root=tmp_path, job_object_id="job:prior")
+    assert proof["closure_method"] == "native-windows-boot-transition"
+    assert proof["observed_boot_generation"] == "windows:unit:19"
+    assert proof["identity"]["host_boot_generation"] == "windows:unit:18"
+    assert proof["authority_granted"] is False
+    assert not manager.ledger.get(record.resource_id).active
+    assert manager.read_physical_process_tree_closure(record.resource_id,
+        project_root=tmp_path, job_object_id="job:prior") == proof
+    monkeypatch.setattr(lifecycle, "_host_boot_generation", lambda: "windows:unit:18")
+    with pytest.raises(PermissionError):
+        manager.read_physical_process_tree_closure(record.resource_id,
+            project_root=tmp_path, job_object_id="job:prior")
+    monkeypatch.setattr(lifecycle, "_host_boot_generation", lambda: "windows:unit:20")
+    assert manager.read_physical_process_tree_closure(record.resource_id,
+        project_root=tmp_path, job_object_id="job:prior") == proof
+    path = manager._physical_closure_path(tmp_path, proof["identity"])
+    signed = json.loads(path.read_text())
+    signed["observed_boot_generation"] = "windows:unit:999"
+    path.write_text(json.dumps(signed))
+    with pytest.raises((PermissionError, ValueError)):
+        manager.read_physical_process_tree_closure(record.resource_id,
+            project_root=tmp_path, job_object_id="job:prior")

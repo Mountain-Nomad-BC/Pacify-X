@@ -252,17 +252,29 @@ def test_nested_object_filtered_count_tracks_current_receipts():
     assert validate_envelope_document(payload, record)
 
 
-def test_current_source_receipts_have_explicit_count_owners(tmp_path):
+def test_current_source_receipts_are_capture_evidence_not_envelope_rows(tmp_path):
+    """Freeze-retention receipts are enforced at capture, not by a live envelope invariant.
+
+    They cannot be envelope rows: the set of receipts grows with every freeze, so "own every
+    receipt" is unsatisfiable by a fixed projection, and a projection naming one receipt moves
+    whenever the walk captures its own freeze - which made reconcile's post-audit disagree with
+    itself (candidate 093u). runtime/source_freeze.py verifies the archive inventory, byte counts
+    and per-file digests when the receipt is created and refuses a differing receipt.
+    """
     directory = tmp_path / "registry/source-freeze/current-campaign" / ("a" * 64)
     directory.mkdir(parents=True)
     receipt = directory / "receipt-current.json"
-    receipt.write_text('{}', encoding="utf-8")
+    receipt.write_text('{"file_count": 1, "byte_count": 3, "files": []}', encoding="utf-8")
     relative = receipt.relative_to(tmp_path).as_posix()
+
+    # No inventory rows are published for a campaign freeze receipt.
     rows = [row for row in build_inventory(tmp_path)["records"] if row["path"] == relative]
-    assert {row["count_key"] for row in rows} == {"file_count", "byte_count"}
-    assert all(row["builder"] == "runtime/source_freeze.py" for row in rows)
-    payload = {"files": [{"bytes": 3}], "file_count": 1, "byte_count": 3}
-    for row in rows:
-        assert validate_envelope_document(payload, row) == []
-    payload["file_count"] = 2
-    assert validate_envelope_document(payload, rows[0])
+    assert rows == []
+
+    # The live envelope invariant does not claim the receipt's count fields either, so the
+    # ownership invariant and the inventory agree.
+    assert discover_count_fields(tmp_path) == set()
+
+    # The fields are still present in the document; they are simply capture-enforced.
+    payload = json.loads(receipt.read_text(encoding="utf-8"))
+    assert payload["file_count"] == 1 and payload["byte_count"] == 3

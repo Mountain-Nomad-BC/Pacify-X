@@ -290,17 +290,24 @@ def test_current_builder_refuses_unsafe_plan_before_output(tmp_path,monkeypatch,
 
 
 def test_builder_accepts_actual_sequential_section_envelope_without_widening_other_stages():
-    from runtime.test_profiles import governed_section_timeout_envelope
+    from runtime.test_profiles import governed_section_timeout_envelope, NESTED_COMMAND_AUTHORITY_ALLOWANCE_SECONDS
     from runtime.certification_contract import STAGE_TIMEOUT_LIMITS
     root=Path(__file__).resolve().parents[1]
     expected=governed_section_timeout_envelope(root)['__sequential_stage__']
     result=owner._timeout_map(root,None)
     assert result['sections']==expected and result['sections']<=STAGE_TIMEOUT_LIMITS['sections']
-    assert STAGE_TIMEOUT_LIMITS['package']==14400
+    assert STAGE_TIMEOUT_LIMITS['package']==15600
+    # The nested command clock contract: every nested command envelope fits its
+    # enclosing outer stage clock and explicit cap. section clocks cover child
+    # + 120s owner closure + the shared nested-command authority allowance.
+    assert expected == sum(
+        definition['timeout_seconds'] + 120 + NESTED_COMMAND_AUTHORITY_ALLOWANCE_SECONDS
+        for definition in json.loads((root/'registry/test_profiles.json').read_text(encoding='utf-8'))['sections'].values()
+    )
     with pytest.raises(owner.BuildBlocked,match='limit'):
         owner._timeout_map(root,{'sections':STAGE_TIMEOUT_LIMITS['sections']+1})
     with pytest.raises(owner.BuildBlocked,match='limit'):
-        owner._timeout_map(root,{'package':14401})
+        owner._timeout_map(root,{'package':15601})
     with pytest.raises(owner.BuildBlocked,match='sequential envelope'):
         owner._timeout_map(root,{'sections':expected-1})
 
@@ -325,7 +332,7 @@ def test_installed_owner_budget_covers_sequential_phases(tmp_path, monkeypatch, 
             owner.build(spec, automation, stage)
 
 @pytest.mark.parametrize('surface', ['root', 'spec', 'code', 'automation-output', 'stage-output', 'artifact', 'installation', 'python'])
-def test_current_builder_rejects_original_path_aliases(tmp_path, monkeypatch, surface):
+def test_current_builder_rejects_original_path_aliases(tmp_path, monkeypatch, request, surface):
     spec, automation, stage, fixture = current_build_fixture(tmp_path, monkeypatch)
     value = json.loads(spec.read_bytes())
     root_alias = tmp_path / 'root-alias'
@@ -344,6 +351,9 @@ def test_current_builder_rejects_original_path_aliases(tmp_path, monkeypatch, su
         import sys
         alias = tmp_path / 'python-alias.exe'
         alias.symlink_to(Path(sys.executable))
+        # This deliberately external alias belongs to this test. Remove the
+        # link itself before the governed workspace reclamation gate runs.
+        request.addfinalizer(alias.unlink)
         value['python_command'] = str(alias)
     elif surface == 'automation-output':
         automation = root_alias / automation.relative_to(fixture.root)

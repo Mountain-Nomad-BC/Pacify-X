@@ -12,11 +12,11 @@ Nothing in the 105-row ledger is independently reviewed; `reviewed_closed` is st
 
 | Item | Value |
 |---|---|
-| Integration checkout | `C:\Users\Ben\Documents\bootstrap_project\Pacify-X` |
+| Integration checkout | `%USERPROFILE%\Documents\bootstrap_project\Pacify-X` |
 | Branch | `codex/repair-reconcile-20261025` |
 | HEAD | `3df5e53e` — **nothing was committed this session** |
 | Working tree | **dirty, preserved** (17 modified + new untracked; see §7) |
-| Rollout worktree | `C:\Users\Ben\Music\Pacify-X-rollout-20261024` @ `5ebc7368` — **untouched** |
+| Rollout worktree | `%USERPROFILE%\Music\Pacify-X-rollout-20261024` @ `5ebc7368` — **untouched** |
 | Backup this session | `.audit-handoff/20261026-resume7/` (status, unstaged patch, untracked tar, SHA-256 CSV) |
 
 I deliberately left everything uncommitted: the source freeze and the commit decision are yours.
@@ -198,7 +198,7 @@ product test; a real Job probe is not sandbox certification; a push is not remot
 
 ## 9. Copy-paste resume prompt
 
-> Resume Pacify-X from `C:\Users\Ben\Documents\bootstrap_project\Pacify-X` on
+> Resume Pacify-X from `%USERPROFILE%\Documents\bootstrap_project\Pacify-X` on
 > `codex/repair-reconcile-20261025` @ `3df5e53e`, dirty tree (nothing committed in resume 7).
 > Read `AGENTS.md`, `docs/repair/SESSION_STATE.md`, `TRACKING_LOG.md`, `ROLLOUT_COMPLETION_PLAN.md`
 > and this handoff. Gate state is green: registry valid, generated artifacts 21/21, structural

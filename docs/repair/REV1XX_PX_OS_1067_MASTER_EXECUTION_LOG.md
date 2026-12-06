@@ -2,7 +2,7 @@
 
 **Current phase:** Priorities 4–6 complete for their authorized scope — 135/135 scripts references traced, `.px/skills` evidence complete, census tooling hardened; every custody disposition remains unresolved  
 **Updated:** 2026-11-03    
-**Repository:** `C:\Users\Ben\Documents\bootstrap_project\Pacify-X`
+**Repository:** `%USERPROFILE%\Documents\bootstrap_project\Pacify-X`
 
 ## Live baseline
 

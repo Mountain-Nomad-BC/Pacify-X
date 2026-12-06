@@ -85,8 +85,33 @@ def _read_document(path: Path, byte_budget: list[int], *, max_bytes: int = 64 * 
 
 
 def _owned_fields(relative: str, payload: Mapping[str, Any]) -> set[tuple[str, str]]:
+    if _is_historical_freeze_receipt(relative):
+        # Campaign freeze-retention receipts are immutable capture evidence, not live envelope
+        # invariants. Their count fields describe the authored tree AT THE MOMENT OF CAPTURE and
+        # are enforced there: runtime/source_freeze.py re-verifies the archive member inventory,
+        # byte counts and per-file digests, and refuses to return a receipt that differs
+        # (SourceFreezeError "current source archive member inventory differs").
+        #
+        # They cannot be envelope invariants for two independent reasons:
+        #   1. the set is unbounded - every freeze adds a receipt, so "own every receipt" can
+        #      never be satisfied by a fixed projection;
+        #   2. a projection that owns them changes whenever a freeze is captured, including the
+        #      freeze captured during the very candidate that published it, so reconcile's
+        #      post-audit could never agree with itself (candidate 093u).
+        # This is the same shape as the other capture/externally-derived exclusions above.
+        return set()
     return {(relative, key) for key in _count_fields(payload)
             if (relative, key) not in UNOWNED_COUNT_FIELDS}
+
+
+def _is_historical_freeze_receipt(relative: str) -> bool:
+    """True for a campaign freeze-retention receipt under current-campaign/<tree>/"."""
+    prefix = "registry/source-freeze/current-campaign/"
+    if not relative.startswith(prefix) or not relative.endswith(".json"):
+        return False
+    remainder = relative[len(prefix):]
+    parts = remainder.split("/")
+    return len(parts) == 2 and parts[1].startswith("receipt-")
 
 
 def _contained_path(root: Path, relative: Any) -> Path:

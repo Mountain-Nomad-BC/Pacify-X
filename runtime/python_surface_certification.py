@@ -21,6 +21,8 @@ def _source_python_candidate(path: Path, root: Path) -> bool:
     installations. They are inventoried by environment discovery and must not
     inflate the application ownership/certification surface.
     """
+    if not path.is_file():
+        return False
     relative = path.relative_to(root)
     if "__pycache__" in relative.parts:
         return False

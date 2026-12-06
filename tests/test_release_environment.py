@@ -119,8 +119,8 @@ def test_network_is_not_required_during_certification() -> None:
 def test_requires_python_matches_ci_matrix() -> None:
     result = validate_support_matrix(ROOT)
     assert result["valid"], result["errors"]
-    assert result["python_requires"] == ">=3.11,<3.15"
-    assert result["python_minors"] == ["3.11", "3.12", "3.13", "3.14"]
+    assert result["python_requires"] == ">=3.14,<3.15"
+    assert result["python_minors"] == ["3.14"]
 
 
 def test_platform_claims_match_ci_matrix() -> None:

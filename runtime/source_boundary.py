@@ -377,11 +377,27 @@ BOUNDARY_RULES: tuple[BoundaryRule, ...] = (
     BoundaryRule("registry/.operational-gap-ledger.lock", RUNTIME_STATE, exact=True, owner="runtime/operational_gap_ledger.py", reason="writer lease created by the actual ledger owner"),
     BoundaryRule("extension/.engineering-bootstrap/resource-lifecycle", RUNTIME_STATE, owner="runtime/resource_lifecycle.py", reason="declared extension subproject resource custody"),
     BoundaryRule("registry/operational_gap_ledger.reclaim", RUNTIME_STATE, owner="runtime/operational_gap_ledger.py", reason="governed reclaim set and receipt"),
+    BoundaryRule("registry/operational_gap_ledger.reclaim.json", RUNTIME_STATE, exact=True, owner="runtime/operational_gap_ledger.py", reason="native ledger compaction reclaim set"),
     BoundaryRule("registry/engine_identity.json", RUNTIME_STATE, owner="runtime/engine_identity.py", reason="derived identity output"),
     BoundaryRule("registry/current_evidence_index.json", RUNTIME_STATE, owner="runtime", reason="derived evidence index"),
+    BoundaryRule("registry/completion_status.json", RUNTIME_STATE, exact=True,
+                 owner="scripts/build_completion_status.py",
+                 reason="current non-certifying completion projection refreshed by governed test-group owner"),
     # Source freeze artifacts are DERIVED identity outputs, never authored source.
     # Without these rules a freeze would classify its own receipt and archive as
     # authored and swallow itself into the next freeze.
+    # This inventory enumerates retained freeze receipts. Including its bytes
+    # in authored identity creates a cycle: a freeze adds a receipt, which changes
+    # the inventory, which invalidates that freeze. Its builder and the envelope
+    # verifier still enforce every dynamically discovered receipt count.
+    # Test input hashes include the dynamic inventory. This index is likewise
+    # derived from authored test topology and must not feed back into a freeze.
+    BoundaryRule("registry/test_group_index.json", RUNTIME_STATE, exact=True,
+                 owner="runtime/test_profiles.py",
+                 reason="regenerable test input hash projection; topology remains authored"),
+    BoundaryRule("registry/registry_envelope_inventory.json", RUNTIME_STATE, exact=True,
+                 owner="scripts/build_registry_envelope_inventory.py",
+                 reason="dynamic registry envelope projection, including freeze receipts"),
     BoundaryRule("registry/source_freeze.json", RUNTIME_STATE, owner="runtime/source_freeze.py", reason="derived freeze receipt"),
     BoundaryRule("registry/source-freeze", RUNTIME_STATE, owner="runtime/source_freeze.py", reason="retained freeze archive"),
     # Vendored dependency trees.
@@ -397,6 +413,9 @@ BOUNDARY_RULES: tuple[BoundaryRule, ...] = (
     # so a generated bundle can never become canonical design authority.
     BoundaryRule("extension/build/", RUNTIME_STATE, owner="extension/build", reason="extension build output"),
     BoundaryRule("extension/dist/", RUNTIME_STATE, owner="extension/dist", reason="extension packaged output"),
+    BoundaryRule("extension/SHA256SUMS.txt", RUNTIME_STATE, exact=True,
+                 owner="extension/scripts/package-vsix.js",
+                 reason="package producer checksum output; not authored source"),
     BoundaryRule("preserved-extension-installations", RUNTIME_STATE, exact=True, owner="extension", reason="preserved install output"),
     BoundaryRule("preserved-skills", RUNTIME_STATE, exact=True, owner="runtime", reason="preserved skill output"),
     BoundaryRule(".engineering-bootstrap/receipts", EVIDENCE, owner="runtime", reason="retained cleanup receipts"),
@@ -478,6 +497,9 @@ BOUNDARY_RULES: tuple[BoundaryRule, ...] = (
     BoundaryRule(".engineering-bootstrap/owned-processes", RUNTIME_STATE, owner="runtime/resource_lifecycle.py", reason="owned process custody"),
     BoundaryRule(".engineering-bootstrap/model-client-gateway", RUNTIME_STATE, owner="runtime/vscode_model_bridge.py", reason="model gateway state"),
     BoundaryRule(".engineering-bootstrap/extension-evidence", EVIDENCE, owner="extension", reason="mutable evidence tree"),
+    BoundaryRule(".engineering-bootstrap/project-revision-succession", RUNTIME_STATE,
+                 owner="runtime/project_revision_succession.py",
+                 reason="native succession transaction journal, locks and recovery state"),
     BoundaryRule(".engineering-bootstrap/processing-order/architecture-repair-wal", RUNTIME_STATE, owner="runtime", reason="governed repair wal"),
     BoundaryRule(".px/mcp-runtime-probe.json", RUNTIME_STATE, owner="runtime", reason="mutable runtime projection"),
 )
@@ -566,11 +588,14 @@ def classify_path(relative: str, *, agent_directories: frozenset[str] = frozense
     # These are exact mutable pointers written by the native stage owners.
     # Policies, neighboring files and unrecognized campaign paths remain source.
     lifecycle_owner = {
+        '.engineering-bootstrap/processing-order/active-revision.json': 'runtime/project_revision_succession.py',
         '.engineering-bootstrap/processing-order/repair-campaign.json': 'runtime/test_profiles.py',
         '.engineering-bootstrap/processing-order/release-identity.json': 'runtime/release_campaign.py',
     }.get(path)
     if re.fullmatch(r'\.engineering-bootstrap/processing-order/current-campaigns/[a-f0-9]{64}/release-identity\.json', path):
         lifecycle_owner = 'runtime/release_campaign.py'
+    if re.fullmatch(r'\.engineering-bootstrap/project-revisions/[^/]+/(repair-campaign|validation-policy)\.json', path):
+        lifecycle_owner = 'runtime/revision_campaign_lifecycle.py'
     if lifecycle_owner is not None:
         return {'classification': RUNTIME_STATE, 'owner': lifecycle_owner,
                 'reason': 'exact native mutable campaign lifecycle pointer'}
@@ -901,6 +926,7 @@ CONFORMANCE_CORPUS: tuple[tuple[str, str], ...] = (
     # Nested build/package output is generated build state, never authored source.
     ("extension/build/generated.py", RUNTIME_STATE),
     ("extension/dist/bundle.js", RUNTIME_STATE),
+    ("extension/SHA256SUMS.txt", RUNTIME_STATE),
     ("extension/node_modules/", VENDORED),
     (".px/skills/demo/memory/usage.jsonl", RUNTIME_STATE),
     ("tmp_scratch/x.txt", RUNTIME_STATE),

@@ -341,6 +341,12 @@ def check_pii(root: Path, manifest: dict) -> dict:
     findings: list[dict] = []
     for path in _iter_files(root, areas):
         rel = path.relative_to(root).as_posix()
+        # copy_clean_product (runtime.release_boundary) prunes directories named
+        # evidence. Immutable receipts record actual host scope and must retain
+        # their original bytes; those records are not shipped product source.
+        # Authored prose and executable/config surfaces remain scanned.
+        if "evidence" in path.relative_to(root).parts[:-1]:
+            continue
         for number, line in _lines(path):
             for name, pattern in PII_SHAPES:
                 match = pattern.search(line)

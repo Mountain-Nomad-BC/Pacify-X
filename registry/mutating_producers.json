@@ -810,7 +810,7 @@
       "classification": "leased",
       "effects": "filesystem_mutation, process",
       "reason": "canonical_lease_intent_owner",
-      "source_sha256": "95b4f06b738407824fe9e165103ee1234d2c5744f9e519154bcb69a2a4ef32cc"
+      "source_sha256": "b192de9206ca11e74e6e957be56da7da85f8acde3edd3619a1745a3a0fd94609"
     },
     "runtime/mutation_queue.py": {
       "classification": "exempt",
@@ -822,7 +822,7 @@
       "classification": "leased",
       "effects": "filesystem_mutation",
       "reason": "canonical_lease_intent_owner",
-      "source_sha256": "1c8e72b27eaea04510254cdddf32d5529309b4416f154d977bd35011a128962b"
+      "source_sha256": "1b49e929a9c8223c6e74c12705ab25b810164b435fd26f449cd08307c253547b"
     },
     "runtime/nsai_knowledge.py": {
       "classification": "exempt",
@@ -972,7 +972,7 @@
       "classification": "exempt",
       "effects": "filesystem_mutation",
       "reason": "owned_durable_resource",
-      "source_sha256": "75a607e4ffce6badf4f086080a30ca6d5cae9f6f585060ca4d4bca0df9d514b1"
+      "source_sha256": "ec943c4f412a5390a849f145f146b953d39a1dc90f2b891ab77ba2dfdda58fda"
     },
     "runtime/release_boundary.py": {
       "classification": "exempt",
@@ -984,7 +984,7 @@
       "classification": "exempt",
       "effects": "filesystem_mutation",
       "reason": "owned_durable_resource",
-      "source_sha256": "40101119ac7aa5bae46a48140f47183735a8a1b6706134e47a537bd3400010d2"
+      "source_sha256": "ef4e288e9d7cc7e5546c86568b3763d97aceaadccd2157574b63be6de5fcc692"
     },
     "runtime/release_certification.py": {
       "classification": "exempt",
@@ -1020,7 +1020,7 @@
       "classification": "exempt",
       "effects": "filesystem_mutation",
       "reason": "owned_durable_resource",
-      "source_sha256": "846db92576b15361fd519aaf9400f3b229c07bd2756b6b95b7fc9651bc22a8da"
+      "source_sha256": "bc8e614dfda22b784e4510912394f873e111bf2719699ebd3840cae6e554c32e"
     },
     "runtime/release_repository_context.py": {
       "classification": "exempt",
@@ -1050,7 +1050,7 @@
       "classification": "exempt",
       "effects": "filesystem_mutation, process",
       "reason": "canonical_control_custody_owner",
-      "source_sha256": "4b5fea7bf8fe9d5656d451a58bfbd7acb4929ef97c6c3d2567fcf6ae1b3989ea"
+      "source_sha256": "61a94c8ca71dac8bf509caafc900463c7cace74da7188ff82958f255400e0bea"
     },
     "runtime/resource_storage.py": {
       "classification": "leased",
@@ -1242,7 +1242,7 @@
       "classification": "exempt",
       "effects": "filesystem_mutation",
       "reason": "owned_durable_resource",
-      "source_sha256": "6bbcc5dd67534139399faaea3f69eac5f9cdc5dc734f856f6c3c158275927d7a"
+      "source_sha256": "48266234f288aa8658751bc979c02d5c9dc0be7232259ec780e46b7c1c7307e3"
     },
     "runtime/source_freeze.py": {
       "classification": "exempt",
@@ -1266,7 +1266,7 @@
       "classification": "exempt",
       "effects": "filesystem_mutation",
       "reason": "canonical_control_custody_owner",
-      "source_sha256": "02ba9a2efe85ff567a55bd24aefe1321059692401daee67a64fba1e2e839696f"
+      "source_sha256": "f566164b36c14b53a4950853bd2cbc86c713b1469bc2e5db5bbb10010ae2020e"
     },
     "runtime/studio_filesystem.py": {
       "classification": "exempt",
@@ -1314,7 +1314,7 @@
       "classification": "exempt",
       "effects": "filesystem_mutation",
       "reason": "read_only_classifier",
-      "source_sha256": "cd176e68f18ad436fc70eb814e2956dc17c8598ccb1a28df7dbcc0b1b92ef62e"
+      "source_sha256": "12a2d00a7a7df5e5be780b9e4707b519535c97d3ac8e9d3662d91093dc52c1e0"
     },
     "runtime/test_runner.py": {
       "classification": "leased",
@@ -1368,7 +1368,7 @@
       "classification": "leased",
       "effects": "filesystem_mutation",
       "reason": "canonical_lease_intent_owner",
-      "source_sha256": "baaad2c39a9aa914c24b084e45503659bda79228b7a7c53334fdcc83dd8ba929"
+      "source_sha256": "da70bbc11be878e786ae12d1eecc33b14531fd57eb4e214308632c5f85e9d691"
     },
     "runtime/verification_receipts.py": {
       "classification": "leased",
@@ -1422,7 +1422,7 @@
       "classification": "exempt",
       "effects": "filesystem_mutation, process",
       "reason": "owned_durable_resource",
-      "source_sha256": "1589a1b8ad277be5c0d9277ee90adb117aa55bff7d62f05f9e2e0719e89ef84f"
+      "source_sha256": "97c834b86709bb089af62a410eae37ab5b7a31eba47eeed692f2549f3aad984d"
     },
     "runtime/workspace_manager.py": {
       "classification": "exempt",
@@ -1668,7 +1668,7 @@
       "classification": "leased",
       "effects": "filesystem_mutation",
       "reason": "canonical_lease_intent_delegate",
-      "source_sha256": "ad54d8bc0b703b1adbd11ba61accda868d584c97dbdc3dd78ee7aab30638ef58"
+      "source_sha256": "14e99e60dc1e65673fc3deedd585ec62a2a688f954f4dab47085103ce0911543"
     },
     "scripts/build_release_artifacts.py": {
       "classification": "exempt",
@@ -1680,7 +1680,7 @@
       "classification": "exempt",
       "effects": "filesystem_mutation, process",
       "reason": "declared_output_target",
-      "source_sha256": "562f9b3f146a5e144be33ad1abaa6abf89e153ab8de271e6e17daa16fdb39c7a"
+      "source_sha256": "ab0dd2ee2ddcb1c23a942d9a01dd5d5e34029a2c5f9f150b9088b9bfd5df65dc"
     },
     "scripts/build_semantic_capability_index.py": {
       "classification": "leased",
@@ -1842,7 +1842,7 @@
       "classification": "exempt",
       "effects": "filesystem_mutation",
       "reason": "declared_output_target",
-      "source_sha256": "0b54f08964389bf3d458fab1599b934dd10ac5008f4f5959ff56bedfa8bb3c42"
+      "source_sha256": "32bf6cf06ce0e8632f66def1e40fabf71c53fb90217a8da7ca1aaa87bf0a8483"
     },
     "scripts/migrate_resource_ledger.py": {
       "classification": "exempt",
@@ -1914,7 +1914,7 @@
       "classification": "exempt",
       "effects": "filesystem_mutation, process",
       "reason": "declared_output_target",
-      "source_sha256": "aeb1bf0633264d15fa325c7705a184feb99275a0f6e3490ba20f7a36bd38a03f"
+      "source_sha256": "d2cd7e5a30e459dc7bd3be204ca84abe1fa86bd1c396d0e6cec6a0334fe8e747"
     },
     "scripts/probe_native_job_containment.py": {
       "classification": "exempt",
@@ -2088,7 +2088,7 @@
       "classification": "exempt",
       "effects": "filesystem_mutation, process",
       "reason": "declared_output_target",
-      "source_sha256": "ba3e074801a405f6ad920ec7ae3bdd385adff5106bd3f9abd2bac35b42506f76"
+      "source_sha256": "150297522643049cdc3a5fe3eae4121e9c1a8a1743694aebda4c7de77d8ab233"
     },
     "scripts/run_release_candidate_dry.py": {
       "classification": "exempt",
@@ -2106,7 +2106,7 @@
       "classification": "exempt",
       "effects": "filesystem_mutation, network, process",
       "reason": "owned_ephemeral_reclamation",
-      "source_sha256": "9d65c6e684e41c81741a8d36a7a88bc8228384a4f67b28140f62285574e527fb"
+      "source_sha256": "d4b94e4f930f40873322e2476b46cccafa0f990e41c4ebf6732661d606a18206"
     },
     "scripts/sanitize_host_bound_cleanup_evidence.py": {
       "classification": "exempt",
@@ -2142,7 +2142,7 @@
       "classification": "exempt",
       "effects": "filesystem_mutation",
       "reason": "declared_output_target",
-      "source_sha256": "b05474ea1349b47dbe0a9b68cf4240fd1cfdb8bb8ea201286e469f1d861e113e"
+      "source_sha256": "10ec8fcc32688fa29b5e1f789e4435e50caf073dcc23d77010bcb1381facc81f"
     }
   },
   "schema_version": "px.mutating-producer-registry/1.0"

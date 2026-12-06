@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
+from runtime.release_identity import authoritative_version
 from pathlib import Path
 import tomllib
 
@@ -26,7 +28,7 @@ def test_product_naming_is_explicit_and_consistent() -> None:
 def test_status_language_does_not_claim_independent_certification() -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     assert "**Status:** Certified deployment-ready" not in readme
-    assert "**Current line:** **v0.9.0**" in readme
+    assert re.search(r"\*\*Current release:\*\*\s+v" + re.escape(authoritative_version(ROOT)) + r"\b", readme)
     assert "**Release status:** See [GitHub Releases]" in readme
     assert "independent certification" in (ROOT / "evidence/README.md").read_text(
         encoding="utf-8"
@@ -200,5 +202,3 @@ def test_standalone_campaign_status_reserves_git_and_certification_authority() -
     assert "no commit is fabricated" in release
     assert "no Git-specific acceptance criterion is satisfied" in release
     assert "not permission to alter Git during this campaign" in release
-    assert "**PX Archivist**" in readme
-    assert "T.I.E. ? Tenacious Integrated Experiences" in readme

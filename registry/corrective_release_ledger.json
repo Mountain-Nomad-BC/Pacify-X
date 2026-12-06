@@ -84,7 +84,7 @@
       "id": "REG-010-B",
       "owning_paths": [
         "runtime/registry_envelope.py",
-        "registry/registry_envelope_inventory.json",
+        "scripts/build_registry_envelope_inventory.py",
         "tests/test_registry_envelopes.py"
       ],
       "priority": "P1",
@@ -492,7 +492,7 @@
       "disposition": "Newly discovered during REL-010 containment; project-check must pass from the final tree.",
       "id": "REL-010-F01",
       "owning_paths": [
-        ".agentic_engineering_os_px/project-registry.json",
+        "policies/rev1xx-validation.json",
         ".px/skills/audit-source-capabilities/SKILL.md",
         "tests/test_commissioning_apply.py"
       ],

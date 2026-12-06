@@ -422,12 +422,14 @@ def build_inventory(root: Path | None = None) -> dict[str, object]:
         ),
         record("registry/workflow_execution_bindings.json", "count", "bindings"),
     ]
-    for path in sorted((root / "registry/source-freeze/current-campaign").glob("*/receipt-*.json")):
-        relative = path.relative_to(root).as_posix()
-        rows.extend([
-            record(relative, "file_count", "files"),
-            record(relative, "byte_count", "files", "sum_bytes", field="bytes"),
-        ])
+    # Campaign freeze-retention receipts are NOT envelope rows. Their count fields describe the
+    # authored tree at the instant of capture and are enforced by runtime/source_freeze.py, which
+    # re-verifies the archive inventory, byte counts and per-file digests before returning a
+    # receipt. Projecting them here is unsatisfiable: the set grows with every freeze, so an
+    # "own every receipt" projection can never be stable, and a projection that names one receipt
+    # changes whenever the walk captures its own freeze (candidate 093u).
+    # runtime/registry_envelope.py::_is_historical_freeze_receipt excludes them from the live
+    # invariant for the same reason.
     for path in sorted((root / "registry/planning/rev1xx").glob("corpus-*.json")):
         relative = path.relative_to(root).as_posix()
         rows.extend([

@@ -47,9 +47,13 @@ DEFAULT_TIMEOUTS: dict[str, int] = {
     "identity": 300,
     "sections": 12000,  # replaced with the current profile envelope below
     "full_profile": 14190,  # replaced with the current profile envelope below
-    "validate": 1800,
-    "package": 600,
-    "install": 900,
+    # Each nested native release command spends the shared nested-command
+    # authority allowance inside its enclosing stage clock (see
+    # runtime.test_profiles), so these outer clocks cover their nested
+    # command envelope plus bounded owner work rather than undercutting it.
+    "validate": 2400,
+    "package": 1200,
+    "install": 2400,
     "installed_operational": 7200,
     "card_reconcile": 1800,
     "preflight": 3600,

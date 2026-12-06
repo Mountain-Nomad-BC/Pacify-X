@@ -1,6 +1,6 @@
 # Merge recovery and completion plan ? 2026-10-28
 
-Authoritative checkout: C:/Users/Ben/Documents/bootstrap_project/Pacify-X. Branch codex/repair-reconcile-20261025; inspected HEAD e4c6806f, MERGE_HEAD5ebc7368. The user started this merge between sessions. Do not abort/reset or choose an entire side. Preserve original index at .audit-handoff/merge-2026-10-28/git-index.before-resolution and conflicted preimages in docs/repair/evidence/merge-2026-10-28. These are retained evidence, not temporary cleanup targets.
+Authoritative checkout: %USERPROFILE%/Documents/bootstrap_project/Pacify-X. Branch codex/repair-reconcile-20261025; inspected HEAD e4c6806f, MERGE_HEAD5ebc7368. The user started this merge between sessions. Do not abort/reset or choose an entire side. Preserve original index at .audit-handoff/merge-2026-10-28/git-index.before-resolution and conflicted preimages in docs/repair/evidence/merge-2026-10-28. These are retained evidence, not temporary cleanup targets.
 
 ## Completed and proven within the bounded scope
 

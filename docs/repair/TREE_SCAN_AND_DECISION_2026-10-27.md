@@ -1,6 +1,6 @@
 # External tree scan — what we're missing, and how to proceed
 
-**Date:** 2026-10-27 · **Scope:** `C:\Users\Ben\Music\Pacify-X-main` and `C:\Users\Ben\Videos\Pacify-X-main` searched for every item this project currently lacks.
+**Date:** 2026-10-27 · **Scope:** `%USERPROFILE%\Music\Pacify-X-main` and `%USERPROFILE%\Videos\Pacify-X-main` searched for every item this project currently lacks.
 **Method:** read-only path/function scan (`tree_scan.json`), then behavioural probes that executed the external code against our own runtime. Nothing was copied into the checkout.
 
 ---

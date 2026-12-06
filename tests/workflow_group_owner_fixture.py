@@ -76,5 +76,27 @@ def workflow_group_fixture(tmp_path, plan, group, *, placements=None, claims=(("
         "node_config":{"execution_mode":"prepared-model-group", "prepared_group_reference":{
             "schema_version":"px.prepared-group-reference/1.0", "plan_id":plan.plan_id,"plan_sha256":plan.plan_sha256},
             "agent_spec":json.loads(json.dumps(asdict(spec))), "placements":placements}}
+    # The production host consumes a single-use approval before dispatching a prepared group
+    # (runtime/workflow_studio.py), and runtime/workflow_worker.py::_group_approval accepts only
+    # that host-consumed evidence. The fixture previously attached none, so the real production
+    # gate rejected it. Issue and consume the approval through the same canonical authority API
+    # the host uses, so the fixture exercises the production contract instead of bypassing it.
+    approval = authority.issue_approval(
+        subject_id="workflow:effect", revision_sha256=str(plan.plan_sha256),
+        node_id="node:group", effects=(effect["effect"],), approved_by="human:owner",
+        expires_utc=expiry)["record"]
+    approval_record, approval_sha256 = authority.consume_approval(
+        approval["approval_id"], subject_id="workflow:effect",
+        revision_sha256=str(plan.plan_sha256), node_id="node:group",
+        effects=(effect["effect"],), run_id=run_id)
+    task["approval_required"] = True
+    task["approval_execution"] = {
+        "required": True,
+        "host_consumed": True,
+        "approved_by": approval_record.get("approved_by"),
+        "approval_sha256": approval_sha256,
+        "approval_id_sha256": hashlib.sha256(
+            approval["approval_id"].encode("utf-8")).hexdigest(),
+    }
     signed = authority.sign_receipt(task)
     return {key:value for key,value in locals().items() if key in ("spec","controller","placements","authority","control","run_id","context","ledger","effects","effect","signed","task")}

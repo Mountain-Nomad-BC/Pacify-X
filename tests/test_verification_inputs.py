@@ -10,6 +10,55 @@ from runtime import test_profiles as owner
 from runtime.verification_inputs import CapturedInputs, resolve_test_section
 from runtime.input_files import cooperative_deadline
 from tests.verification_fixtures import fixture
+from tests.test_revision_campaign_lifecycle import project as revision_project
+
+
+def test_revision_phase_publication_preserves_receipts_but_policy_changes_do_not(revision_project):
+    from runtime import revision_campaign_lifecycle as lifecycle
+    from runtime.project_revision_succession import ACTIVE_REVISION_PATH, current_revision_root
+    from runtime.release_signing import canonical_bytes
+    from runtime.verification_receipts import make_receipt
+    from tests.test_revision_campaign_lifecycle import repair, receipt as operational_receipt, ADMISSION
+    import hashlib
+
+    root, revision, _ = revision_project
+    fixture(root, count=2)
+    repair(revision_project)
+    lifecycle.close_intake(root, admission_event_id=ADMISSION, closure_authority='fixture-owner')
+    lifecycle.freeze_repair(root, admission_event_id=ADMISSION,
+                            evidence_path=operational_receipt(root, revision))
+    lifecycle.advance_release_phase(root, before='repair_frozen', after='revision_reconciled',
+                                    admission_event_id=ADMISSION)
+    first = resolve_test_section(root, 'fixture')
+    # A real receipt from a disposable successful execution, never live evidence.
+    execution = {'valid': True, 'exit_code': 0, 'timed_out': False, 'duration_seconds': 1}
+    receipt = make_receipt('section', first, execution)
+    lifecycle.advance_release_phase(root, before='revision_reconciled', after='sections_current',
+                                    admission_event_id=ADMISSION)
+    second = resolve_test_section(root, 'fixture')
+    assert first['input_sha256'] == second['input_sha256']
+    assert first['chunks'] == second['chunks']
+    assert receipt['input_sha256'] == second['input_sha256']
+
+    # Semantic policy changes remain detectable even with a valid updated pointer.
+    policy_path = revision / 'validation-policy.json'
+    policy = json.loads(policy_path.read_text())
+    policy['required_checks'] = ['new-real-requirement']
+    policy_path.write_bytes(canonical_bytes(policy))
+    pointer_path = root / ACTIVE_REVISION_PATH
+    pointer = json.loads(pointer_path.read_text())
+    pointer['policy_sha256'] = hashlib.sha256(policy_path.read_bytes()).hexdigest()
+    pointer_path.write_bytes(canonical_bytes(pointer))
+    assert current_revision_root(root) == revision
+    third = resolve_test_section(root, 'fixture')
+    assert third['input_sha256'] != second['input_sha256']
+    assert third['chunks'][0]['input_sha256'] != second['chunks'][0]['input_sha256']
+
+    # Raw authority tampering still fails the production selector.
+    pointer['campaign_sha256'] = '0' * 64
+    pointer_path.write_bytes(canonical_bytes(pointer))
+    with pytest.raises(ValueError):
+        resolve_test_section(root, 'fixture')
 
 
 def test_successor_capture_keeps_authored_test_config_and_binds_revision_policy(tmp_path, monkeypatch):

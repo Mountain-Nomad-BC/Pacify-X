@@ -468,3 +468,99 @@ def test_registered_directory_boundary_matches_directory_and_children() -> None:
         assert classify_path(directory)["classification"] != AUTHORED
         assert classify_path(directory + "/owned.json")["classification"] != AUTHORED
         assert classify_path(directory + "-authored/owned.json")["classification"] == AUTHORED
+
+
+def test_completion_projection_refresh_preserves_authored_hashes_and_neighbors(tmp_path):
+    import hashlib
+    registry = tmp_path / 'registry'
+    registry.mkdir()
+    projection = registry / 'completion_status.json'
+    neighbor = registry / 'completion_status_policy.json'
+    neighbor.write_text('{"required":true}')
+    projection.write_text('{"complete":false}')
+
+    def identity():
+        return {p: hashlib.sha256((tmp_path / p).read_bytes()).hexdigest()
+                for p in authored_paths(tmp_path)}
+
+    before = identity()
+    projection.write_text('{"complete":true,"generation":"fresh-receipts"}')
+    assert identity() == before == {
+        'registry/completion_status_policy.json': hashlib.sha256(neighbor.read_bytes()).hexdigest()}
+    assert classify_path('registry/completion_status.json')['classification'] == RUNTIME_STATE
+    assert classify_path('registry/completion_status.json.backup')['classification'] == AUTHORED
+    neighbor.write_text('{"required":false}')
+    assert identity() != before
+
+
+def test_freeze_receipt_inventory_does_not_feed_authored_identity(tmp_path):
+    from runtime.source_boundary import authored_paths, classify_path, RUNTIME_STATE
+
+    registry = tmp_path / "registry"
+    registry.mkdir()
+    inventory = registry / "registry_envelope_inventory.json"
+    inventory.write_text('{"records": []}', encoding="utf-8")
+    source = tmp_path / "owner.py"
+    source.write_text("VALUE = 1\n", encoding="utf-8")
+    index = registry / "test_group_index.json"
+    index.write_text('{"groups": []}', encoding="utf-8")
+    before = authored_paths(tmp_path)
+    index.write_text('{"groups": [{"input_sha256": "new"}]}', encoding="utf-8")
+    inventory.write_text('{"records": [{"path": "new-freeze-receipt"}]}', encoding="utf-8")
+
+    assert classify_path("registry/registry_envelope_inventory.json")["classification"] == RUNTIME_STATE
+    assert classify_path("registry/test_group_index.json")["classification"] == RUNTIME_STATE
+    assert authored_paths(tmp_path) == before == ["owner.py"]
+
+
+@pytest.mark.parametrize("path", [
+    ".agentic_engineering_os_px/processing-order/active-revision.json",
+    ".agentic_engineering_os_px/project-revision-succession/activation.lock",
+    ".agentic_engineering_os_px/project-revision-succession/wal/committed/transaction/manifest.json",
+    ".agentic_engineering_os_px/project-revisions/project/repair-campaign.json",
+    ".agentic_engineering_os_px/project-revisions/project/validation-policy.json",
+])
+def test_revision_lifecycle_projections_are_not_authored(path):
+    from runtime.source_boundary import classify_path, RUNTIME_STATE
+    assert classify_path(path)["classification"] == RUNTIME_STATE
+
+
+def test_revision_authored_neighbors_remain_authored():
+    from runtime.source_boundary import classify_path, AUTHORED
+    assert classify_path(".agentic_engineering_os_px/project-revisions/project/design.json")["classification"] == AUTHORED
+
+
+def test_operational_ledger_reclaim_set_does_not_change_authored_identity(tmp_path):
+    from runtime.source_boundary import authored_paths
+
+    registry = tmp_path / "registry"
+    registry.mkdir()
+    reclaim = registry / "operational_gap_ledger.reclaim.json"
+    reclaim.write_text('{"pending": {}}', encoding="utf-8")
+    policy = registry / "operational_gap_ledger.reclaim-policy.json"
+    policy.write_text('{"approval": "required"}', encoding="utf-8")
+    before = authored_paths(tmp_path)
+    reclaim.write_text('{"pending": {"old-delta": "superseded"}}', encoding="utf-8")
+
+    assert classify_path(reclaim.relative_to(tmp_path).as_posix())["classification"] == RUNTIME_STATE
+    assert classify_path(policy.relative_to(tmp_path).as_posix())["classification"] == AUTHORED
+    assert authored_paths(tmp_path) == before == [policy.relative_to(tmp_path).as_posix()]
+
+
+def test_package_checksum_publication_preserves_freeze_but_source_edit_drifts(tmp_path):
+    from runtime.source_freeze import freeze_source, verify_freeze
+    extension = tmp_path / "extension"
+    extension.mkdir()
+    source = extension / "package.json"
+    source.write_text('{"version":"0.9.3"}', encoding="utf-8")
+    checksum = extension / "SHA256SUMS.txt"
+    checksum.write_text("old package checksum\n", encoding="utf-8")
+    freeze_source(tmp_path, freeze_id="checksum-boundary-regression", note="Causal package output boundary")
+    checksum.write_text("new package checksum\n", encoding="utf-8")
+    assert verify_freeze(tmp_path)["valid"]
+    assert classify_path("extension/SHA256SUMS.txt.policy")["classification"] == AUTHORED
+    assert classify_path("other/SHA256SUMS.txt")["classification"] == AUTHORED
+    source.write_text('{"version":"0.9.4"}', encoding="utf-8")
+    drift = verify_freeze(tmp_path)
+    assert not drift["valid"]
+    assert drift["changed"] == ["extension/package.json"]

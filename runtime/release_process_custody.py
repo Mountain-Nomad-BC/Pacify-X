@@ -3,6 +3,12 @@ import os
 from .gremlin.host_configuration import (resolve_recovery_verifier_from_environment,
                                          load_configured_gremlin_runtime)
 
+# Covers the registered aggregate profile, including structural-adversarial2400s
+# and core-n-s3200s after 093ad exhausted their old group budgets. The profile
+# envelope is composed by governed_full_profile_timeout_envelope; the outer
+# full-profile stage has its own explicit19800s cap. Child limits stay bounded.
+MAX_RELEASE_COMMAND_SECONDS = 20000
+
 
 def require_release_host(root, *, supervisor_lookup=None):
     # Observational commissioning resolution; never create identity, key or approval.
@@ -114,6 +120,57 @@ def assert_release_command_argv(config, name, argv):
         raise PermissionError("current release command differs from its closed native owner role")
 
 
+def release_command_budget(timeout_seconds):
+    """Bound finite batch owners by their admitted completion envelope.
+
+    These commands intentionally print only their terminal structured result.
+    Silence is not evidence that a batch failed to start.
+    """
+    from .test_runner import validate_timeout
+    timeout = validate_timeout(timeout_seconds)
+    return {"startup_timeout_seconds": timeout, "idle_timeout_seconds": timeout,
+            "total_timeout_seconds": timeout, "graceful_shutdown_seconds": 5,
+            "force_shutdown_seconds": 5, "stdout_limit_bytes": 1048576,
+            "stderr_limit_bytes": 1048576}
+
+
+def release_command_disk_work_units(root, name):
+    """Compose the profile coordinator's admitted units without widening a unit.
+
+    A full profile refreshes registered groups (some have multiple disk work
+    units) before its cross-group run. Its enclosing native owner must cover
+    that aggregate, rather than terminate a valid group at the single-unit cap.
+    """
+    if name != "full_profile":
+        return 1
+    import json
+    from .test_runner import aggregate_test_disk_consumption_limit
+    groups = json.loads((root / "registry/test_profiles.json").read_text(encoding="utf-8"))["groups"]
+    if not isinstance(groups, dict) or not 1 <= len(groups) <= 64:
+        raise ValueError("full profile requires bounded registered test groups")
+    units = 1  # The cross-group run is an independently bounded work unit.
+    for definition in groups.values():
+        work_units = definition.get("disk_work_units", 1)
+        aggregate_test_disk_consumption_limit(work_units)  # Validate each policy value.
+        units += work_units
+    return units
+
+
+def release_command_supervision_budget(timeout_seconds, *, disk_work_units=1):
+    """Bound the native wrapper, including its synchronous authority checks.
+
+    Governed CLI commands retain their own policy deadlines. The native owner
+    also performs source scans before launch and after physical closure, so its
+    supervisor must use the same enclosing clock as its leases and parent stage.
+    """
+    from .test_profiles import nested_command_timeout_envelope
+    from .test_runner import aggregate_test_disk_consumption_limit
+    envelope = nested_command_timeout_envelope(timeout_seconds)
+    budget = release_command_budget(envelope["authority_expiry_seconds"])
+    budget["disk_consumption_limit_bytes"] = aggregate_test_disk_consumption_limit(disk_work_units)
+    return budget
+
+
 def run_release_command(config, name, argv, *, timeout_seconds):
     """Refuse unavailable custody before allocation; retain ambiguity after launch."""
     import hashlib, re
@@ -131,6 +188,7 @@ def run_release_command(config, name, argv, *, timeout_seconds):
     from .gremlin.enrollment import enroll_supervised_process
     from .archive_io import reject_path_links
     from .isolated_sandbox import load_sandbox_policy
+    from .test_profiles import nested_command_timeout_envelope
     root = config.root
     manager = None
     def native_job(job_id):
@@ -141,7 +199,7 @@ def run_release_command(config, name, argv, *, timeout_seconds):
         return None
     host = require_release_host(root, supervisor_lookup=native_job)
     StudioAuthorityStore.open_existing(root)
-    if type(timeout_seconds) is not int or not 1 <= timeout_seconds <= 14400 or not re.fullmatch(r"[A-Za-z0-9_-]{1,120}", name):
+    if type(timeout_seconds) is not int or not 1 <= timeout_seconds <= MAX_RELEASE_COMMAND_SECONDS or not re.fullmatch(r"[A-Za-z0-9_-]{1,120}", name):
         raise ValueError("release command name/budget is invalid")
     if not argv or any(type(x) is not str or not x or "\0" in x for x in argv):
         raise ValueError("exact non-shell argv required")
@@ -174,7 +232,14 @@ def run_release_command(config, name, argv, *, timeout_seconds):
     binding = {"candidate_id": config.candidate_id, "name": name, "argv": list(argv), "source": source}
     key = "release-command-" + digest(binding)
     execution = key
-    expiry = (datetime.now(timezone.utc) + timedelta(seconds=timeout_seconds + 120)).isoformat()
+    # The authority/lease expiry is derived from the same authoritative nested
+    # envelope as the child's supervised budget: pre-launch authority checks,
+    # suspended creation/Gremlin enrollment, the child's bounded run, polling
+    # fences, physical closure, receipt/log publication and final authority
+    # checks all spend one admitted envelope. No clock is reset after spawn.
+    envelope = nested_command_timeout_envelope(timeout_seconds)
+    expiry = (datetime.now(timezone.utc) + timedelta(
+        seconds=envelope["authority_expiry_seconds"])).isoformat()
     context = ExecutionContext(execution, None, execution, str(root), config.candidate_id, 1, 1, None,
         digest(binding), digest({"timeout_seconds": timeout_seconds}), execution, expiry,
         "native-release-owner", None, execution, gremlin_revision=host.nanny.gremlin_revision)
@@ -224,9 +289,8 @@ def run_release_command(config, name, argv, *, timeout_seconds):
         host.nanny.apply_sandbox_policy(load_sandbox_policy(root))
         enrollment = enroll_supervised_process(host.nanny, manager, proof, execution_id=execution,
             agent_id="native-release-owner", policy_profile="release-command", orchestration_id=config.candidate_id)
-    budget = {"startup_timeout_seconds": min(30, timeout_seconds), "idle_timeout_seconds": timeout_seconds,
-        "total_timeout_seconds": timeout_seconds, "graceful_shutdown_seconds": 5, "force_shutdown_seconds": 5,
-        "stdout_limit_bytes": 1048576, "stderr_limit_bytes": 1048576}
+    budget = release_command_supervision_budget(timeout_seconds,
+        disk_work_units=release_command_disk_work_units(root, name))
     environment = {k: v for k, v in os.environ.items() if k not in {"NODE_OPTIONS", "NODE_PATH"}}
     environment["PYTHONDONTWRITEBYTECODE"] = "1"
     if stage == "install":
@@ -251,14 +315,35 @@ def run_release_command(config, name, argv, *, timeout_seconds):
             raise PermissionError("native release process correlation is missing")
         host.nanny.close_supervised_execution(execution, manager, result.resource_id)
         closure = manager.read_physical_process_tree_closure(result.resource_id, project_root=root, job_object_id=custody.job_object_id)
+        # Publish the retained native output BEFORE any post-closure currentness
+        # fence can run: k proved that a fence rejection after supervision
+        # otherwise discards the wrapper's per-command log forever. The retained
+        # stdout/stderr bytes and the receipt path are already custody evidence;
+        # publication cannot authorize another effect.
         current(context)
-        if (result.status != "exited" or result.exit_code != 0 or not result.tree_closed
-            or result.stdout.truncated or result.stderr.truncated):
-            raise RuntimeError("native release command failed or exceeded output budget; outcome remains fenced")
         reject_path_links(log)
         config.log_dir.mkdir(parents=True, exist_ok=True)
         with log.open("x", encoding="utf-8") as stream:
             stream.write(result.stdout.text + result.stderr.text)
+            if result.status != "exited" or result.exit_code != 0:
+                stream.write(f"\nNative terminal status={result.status} exit_code={result.exit_code} receipt={result.receipt_path}\n")
+        if (result.status != "exited" or result.exit_code != 0 or not result.tree_closed
+            or result.stdout.truncated or result.stderr.truncated):
+            # Physical closure above is independent native evidence. Release
+            # exclusion for a successor while retaining terminal failure fences.
+            # Settle only from that independent physical-closure proof: on any
+            # ambiguous closure the quarantines are retained rather than resolved.
+            # read_physical_process_tree_closure above authenticates the native
+            # proof or raises; its result is a proof body, not a status wrapper.
+            # Resolution independently authenticates that proof again and keeps
+            # the quarantine held if any identity or closure check fails.
+            for lease in acquired:
+                leases.resolve_quarantine(lease_id=lease, execution_id=execution, manager=manager)
+            for lease, intent, _, _ in reversed(owned):
+                intents.fail(idempotency_key=intent, execution_id=execution,
+                             failure_type="terminal:" + result.status)
+                leases.release(lease_id=lease, execution_id=execution)
+            raise RuntimeError("native release command failed or exceeded output budget; see retained log " + relative + "; outcome remains fenced")
         receipt = {"path": relative, "sha256": hashlib.sha256(log.read_bytes()).hexdigest(), "size": log.stat().st_size,
             "argv": list(argv), "returncode": result.exit_code, "timeout_seconds": timeout_seconds,
             "process_receipt_path": Path(result.receipt_path).relative_to(root).as_posix(),
@@ -266,7 +351,6 @@ def run_release_command(config, name, argv, *, timeout_seconds):
             "admission_event_id": admission_id,
             "install_admission_event_id": install_admission if name == "install-realize" else None,
             "enrollment": enrollment.as_dict(), "source_identity": source, "valid": True}
-        current(context)
         # Retain exclusion through host log publication. Resolved tombstones are
         # intentionally not active leases and must never authorize another write.
         for lease in acquired:

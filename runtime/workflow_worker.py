@@ -615,6 +615,24 @@ def main() -> int:
     parser.add_argument("--project-root", type=Path, required=True)
     parser.add_argument("--task", type=Path, required=True)
     args = parser.parse_args()
+    # Emit process-start liveness *first*, before the RSA authority verification.
+    # FVAL-002: business output must never be the process-start signal, and the
+    # adapter must not run before the signed task is validated -- but the liveness
+    # acknowledgement itself must precede the multi-hundred-millisecond key/verify
+    # work, or a healthy worker is killed as `startup_timeout` before it can prove
+    # it started. This line is an acknowledgement only; no effect has occurred.
+    print(
+        json.dumps(
+            {
+                "schema_version": "px.workflow-node-liveness/1.0",
+                "status": "started",
+                "node_id": "pending",
+                "attempt": 0,
+            },
+            sort_keys=True,
+        ),
+        flush=True,
+    )
     authority = StudioAuthorityStore(args.project_root)
     signed_task = json.loads(args.task.read_text(encoding="utf-8"))
     task = authority.verify_receipt(signed_task)

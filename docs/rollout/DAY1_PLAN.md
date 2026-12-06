@@ -8,8 +8,8 @@ The live execution journal is `evidence/rollout-2026-10-24/SEGMENT_LOG.md`.
 
 ## What the inspection established
 
-The candidate is `C:\Users\Ben\Music\Pacify-X-main\Pacify-X-main`, not its outer directory.
-It has no Git metadata. The incumbent is `C:\Users\Ben\Documents\bootstrap_project\Pacify-X`,
+The candidate is `%USERPROFILE%\Music\Pacify-X-main\Pacify-X-main`, not its outer directory.
+It has no Git metadata. The incumbent is `%USERPROFILE%\Documents\bootstrap_project\Pacify-X`,
 on `main`, initially clean at `67827f97b9d101befb4007e8ad19757ceeb74455`, with origin
 `git@github.com:Mountain-Nomad-BC/Pacify-X.git`. Preserve that history; integrate on a reviewable branch.
 The enclosing bootstrap directory also contains an adopted project workspace, plugin/reference
@@ -53,7 +53,7 @@ denominator, not proof that 470 modules are correct. Details and hashes are in `
 The extension's Python resolver already supports an explicit constructor path, project-local
 certification environment, and ambient fallback; `pacifyX.pythonPath` exists. Its local
 `.venv-certify` and Chocolatey 3.14 launcher refer to a missing `C:\Python314\python.exe`.
-A working interpreter is `C:\Users\Ben\AppData\Local\Temp\py3145t\python.exe` (3.14.5).
+A working interpreter is `%USERPROFILE%\AppData\Local\Temp\py3145t\python.exe` (3.14.5).
 That temporary path is a diagnostic tool, not a supported rollout default.
 
 Initial readiness failed on the missing pinned Python build package, unfinished campaign,

@@ -6,11 +6,11 @@ User explicitly requested stop and an updated handoff. Implementation is stopped
 
 **Not finished, not certified, not pushed.** Independent reviewed closure remains 0 of 105 cards. Repair intake is open. Focused tests and real operating probes improved confidence in specific owners; they do not constitute rollout acceptance. Certification prerequisites remain false, with substantial source reconciliation outstanding.
 
-Authoritative checkout: `C:/Users/Ben/Documents/bootstrap_project/Pacify-X`, branch `codex/repair-reconcile-20261025`.
+Authoritative checkout: `%USERPROFILE%/Documents/bootstrap_project/Pacify-X`, branch `codex/repair-reconcile-20261025`.
 
 Current local HEAD: `7b25e2e8bc9bef6e99fe5a1aa77c6f99f2b49368`, message `Fix agent task persistence and event observer custody`. Previous HEAD was `3df5e53e`. Eleven explicit JS source/test paths were committed. Additional Python, provider adapter, certification topology, documentation and inherited work remain dirty/untracked. No network/push occurred; remote equality was not checked. The bootstrap Git checkout was updated, not merely the loose Music export.
 
-Reference source is `C:/Users/Ben/Music/Pacify-X-rollout-20261024` at `5ebc7368`, branch `codex/rollout-day1-20261024`, untouched this session. `C:/Users/Ben/Music/Pacify-X-main` is a loose export, not Git authority. Never bulk overlay these trees: newer source can regress bootstrap fixes.
+Reference source is `%USERPROFILE%/Music/Pacify-X-rollout-20261024` at `5ebc7368`, branch `codex/rollout-day1-20261024`, untouched this session. `%USERPROFILE%/Music/Pacify-X-main` is a loose export, not Git authority. Never bulk overlay these trees: newer source can regress bootstrap fixes.
 
 ## Custody and exact recovery evidence
 
@@ -122,9 +122,9 @@ Source-only inventory includes 54 runtime owners, 6 extension owners, 39 scripts
 6. **Certification topology:** integrate real release lifecycle and billing-accounting owners/tests, resolve all missing memberships/files, run preflight without deselection and changed governed sections under legitimate authority. Keep failures visible. Do not refresh generated hashes during intake.
 7. **Fresh Day1 rollout:** only after explicit intake closure and legitimate successor activation perform canonical freeze/reconciliation, current required sections/groups, one owned full profile plus validate, package/install, installed operating proof and fresh Day1 certification namespace. Preserve beta evidence historically; do not carry its verdicts forward as new acceptance.
 8. **Git completion:** inspect explicit staging and commit remaining coherent changes. Original user authorized push; acquire required network admission and independently verify remote SHA before claiming synchronization. This session made only a local checkpoint.
-9. **Additional kit:** standalone `C:/Users/Ben/Downloads/PacifyX_105_Findings_Complete_Repair_Kit` remains queued after first-kit acceptance; do not silently skip it.
+9. **Additional kit:** standalone `%USERPROFILE%/Downloads/PacifyX_105_Findings_Complete_Repair_Kit` remains queued after first-kit acceptance; do not silently skip it.
 
-Primary repair kit: `C:/Users/Ben/Downloads/PX_REPAIR_UNBLOCK_AND_COMPLETION_PLAN`; first-kit card requirements under REFERENCE_105_KIT/02_PUNCH_CARDS, external progress under tracking. Bootstrap REPAIR_STATUS.json and external additive receipts were updated for AUD039/041/042/043/044/045/065/078 as TESTED_INTEGRATION only. Reviewed_closed remains zero.
+Primary repair kit: `%USERPROFILE%/Downloads/PX_REPAIR_UNBLOCK_AND_COMPLETION_PLAN`; first-kit card requirements under REFERENCE_105_KIT/02_PUNCH_CARDS, external progress under tracking. Bootstrap REPAIR_STATUS.json and external additive receipts were updated for AUD039/041/042/043/044/045/065/078 as TESTED_INTEGRATION only. Reviewed_closed remains zero.
 
 ## Resume tools and logging
 

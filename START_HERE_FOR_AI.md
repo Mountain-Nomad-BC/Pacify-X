@@ -2,7 +2,7 @@
 
 This is the required orientation document for any AI assistant entering the Engineering Loop & Bootstrap Framework.
 
-Version 0.9.0 is the current package line. Confirm signed release assets and their
+Version 0.9.3 is the current package line. Confirm signed release assets and their
 verification evidence on GitHub Releases before installing a release tag.
 
 Your job is not to load the repository into context. Your job is to establish one bounded project scope, discover only the capabilities needed for the current task, operate through governed interfaces, and prove outcomes with current evidence.

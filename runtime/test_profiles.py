@@ -53,6 +53,19 @@ CLOSURE_STAGES = frozenset({
 SECTION_OWNER_CLOSURE_ALLOWANCE_SECONDS = 120
 FULL_PROFILE_OWNER_CLOSURE_ALLOWANCE_SECONDS = 120
 FULL_PROFILE_STAGE_CLOSURE_ALLOWANCE_SECONDS = 120
+# One bounded allowance for every phase of a nested native release command
+# that its child budget alone does not cover. Retained k evidence (terminal
+# candidate pacify-x-private-20261122-093k, native execution key
+# release-command-91bfff6a...) measured about 142 seconds of pre-launch
+# authority checks (admission guards, source-identity capture, lease
+# acquisition) plus suspended creation/Gremlin enrollment before the child
+# process existed, and further post-closure work (physical-closure read,
+# receipt/log publication, quarantine resolution, intent settlement and the
+# final authority checks) after the child ended. A 120-second post-child
+# allowance alone is measured against the wrong reference: it must not also
+# have to absorb pre-launch supervision. This allowance is spent inside the
+# enclosing aggregate stage clock, so every aggregate below composes it.
+NESTED_COMMAND_AUTHORITY_ALLOWANCE_SECONDS = 600
 
 
 class ProcessingOrderBlocked(ValueError):
@@ -109,6 +122,29 @@ def _require_campaign_write_admission(root: Path, admission_event_id: str) -> No
         ) from error
 
 
+def nested_command_timeout_envelope(child_timeout_seconds: int) -> dict[str, int]:
+    """Return the one authoritative clock envelope for a nested native command.
+
+    A release command runs under a supervised child whose own budget is bounded
+    by its admitted policy value. The enclosing command owner must additionally
+    cover, in order, pre-launch authority checks, suspended creation/Gremlin
+    enrollment, polling fences, physical closure, receipt/log publication and
+    final authority checks. This function is the single source of that
+    composition: the command's authority/lease expiry is derived from the same
+    envelope (never reset after spawn), and every aggregate stage clock that
+    serializes nested commands composes the same allowance. Genuine expiry and
+    cancellation keep rejecting: only the admitted envelope is larger, never
+    the underlying child budget.
+    """
+    child = int(validate_timeout(child_timeout_seconds))
+    return {
+        "child_timeout_seconds": child,
+        "authority_expiry_seconds": (
+            child + NESTED_COMMAND_AUTHORITY_ALLOWANCE_SECONDS
+        ),
+    }
+
+
 def governed_section_timeout_envelope(root: Path) -> dict[str, int]:
     """Return child and sequential-stage clocks from one section policy image."""
 
@@ -126,7 +162,13 @@ def governed_section_timeout_envelope(root: Path) -> dict[str, int]:
         child[name] = int(timeout + SECTION_OWNER_CLOSURE_ALLOWANCE_SECONDS)
     return {
         **child,
-        "__sequential_stage__": sum(child.values()),
+        # The sequential stage clock must cover each nested command's full
+        # authoritative envelope (child budget plus pre-launch/post-closure
+        # authority work), not just the sum of child budgets.
+        "__sequential_stage__": sum(
+            value + NESTED_COMMAND_AUTHORITY_ALLOWANCE_SECONDS
+            for value in child.values()
+        ),
     }
 
 
@@ -175,6 +217,7 @@ def governed_full_profile_timeout_envelope(root: Path) -> dict[str, int]:
         "__profile_owner__": profile_owner,
         "__sequential_stage__": (
             profile_owner + FULL_PROFILE_STAGE_CLOSURE_ALLOWANCE_SECONDS
+            + NESTED_COMMAND_AUTHORITY_ALLOWANCE_SECONDS
         ),
     }
 

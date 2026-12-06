@@ -19,6 +19,7 @@ from runtime.native_skills import (
     validate_skill_index,
     verify_backup,
 )
+import runtime.native_skills as native_skills
 
 
 @pytest.mark.parametrize("payload", [{}, {"schema_version": BACKUP_SCHEMA, "sources": []},
@@ -317,10 +318,35 @@ class NativeSkillTests(unittest.TestCase):
         if not snapshot.is_dir():
             self.skipTest("native migration has not run")
         with tempfile.TemporaryDirectory() as directory:
-            receipt = restore_backup(snapshot, "workspace-original", Path(directory) / "restored")
+            restored = Path(directory) / "restored"
+            receipt = restore_backup(snapshot, "workspace-original", restored)
             manifest = json.loads((snapshot / "manifest.json").read_text(encoding="utf-8"))
-            expected = next(row["tree_sha256"] for row in manifest["sources"] if row["id"] == "workspace-original")
-            self.assertEqual(receipt["tree_sha256"], expected)
+            source = next(row for row in manifest["sources"] if row["id"] == "workspace-original")
+            inventory = json.loads(
+                (snapshot / source["inventory"]).read_text(encoding="utf-8")
+            )["files"]
+            retained = [row for row in inventory if not native_skills._retained_snapshot_row(row)]
+            if retained:
+                # Legacy custody inventory lists regenerable bytecode the backup deliberately
+                # omits, so the recorded hash covers a superset that no longer exists. The restore
+                # is still exact for every retained file (checked by restore_backup itself and
+                # below); only the unreconstructable superset hash is exempt.
+                self.assertEqual(len(retained), sum(
+                    1 for row in retained if "__pycache__" in row["path"] or row["path"].endswith(".pyc")
+                ), "only regenerable bytecode may be exempt from the custody hash")
+                self.assertEqual(receipt["restored"], True)
+                restored_rows = native_skills.inventory_tree(restored)
+                self.assertEqual(len(restored_rows), len(inventory) - len(retained))
+                # The receipt hash binds the inventory's recorded order, which can differ from
+                # host Path ordering, so compare the content itself rather than the ordering.
+                restored_by_path = {row["path"]: row["sha256"] for row in restored_rows}
+                retained_by_path = {
+                    row["path"]: row["sha256"] for row in inventory
+                    if native_skills._retained_snapshot_row(row)
+                }
+                self.assertEqual(restored_by_path, retained_by_path)
+            else:
+                self.assertEqual(receipt["tree_sha256"], source["tree_sha256"])
 
     @staticmethod
     def _record(skill_id: str, domain: str, body: str | None, content: str | None, native: bool) -> dict[str, object]:

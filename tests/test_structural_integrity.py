@@ -267,7 +267,8 @@ def test_stale_release_pinned_execution_plan_fails_closed(tmp_path) -> None:
 
 def test_project_management_checkpoint_drift_fails_closed(tmp_path) -> None:
     root = _clone(tmp_path)
-    path = root / ".engineering-bootstrap/project-management/state.json"
+    from runtime.engineering_os_paths import resolve_project_management
+    path = resolve_project_management(root, "state.json")
     _detach_for_mutation(path)
     state = json.loads(path.read_text(encoding="utf-8"))
     state["checkpoint"]["next_safe_action"] = "different"
@@ -363,59 +364,49 @@ def test_portable_hash_helpers_have_behavioral_parity() -> None:
     assert all(item["equivalence_rule"] == "behavioral parity" for item in helpers)
 
 
-def test_runtime_file_digest_helpers_are_reviewed_digest_adapters() -> None:
-    result = _root_audit()
-    helpers = [
-        item
-        for item in result["duplicate_logic_groups"]
-        if {
-            location.rsplit(":", 1)[-1]
-            for location in item["locations"]
-        } >= {"_digest_file", "_file_sha256"}
-        and {
-            location.split(":", 1)[0]
-            for location in item["locations"]
-        } >= {
-            "runtime/local_model_runtime.py",
-            "runtime/provider_gateway.py",
-        }
-    ]
-    assert len(helpers) == 1
-    assert helpers[0]["classification"] == "digest-adapters"
-    assert helpers[0]["equivalence_rule"] == "behavioral parity"
+def test_runtime_file_digest_helpers_are_reviewed_digest_adapters(tmp_path) -> None:
+    from runtime.hash_utils import file_sha256
+    from runtime.local_model_runtime import LocalModelRuntime
+    from runtime.provider_gateway import _file_sha256
+
+    # Consolidation removed the duplicate bodies; verify their shared owner and
+    # exact binary digest behavior instead of requiring duplication to return.
+    assert _file_sha256 is file_sha256
+    path = tmp_path / "binary.dat"
+    data = b"\x00\xff" * 600_000
+    path.write_bytes(data)
+    expected = hashlib.sha256(data).hexdigest()
+    assert LocalModelRuntime._digest_file(path) == expected
+    assert _file_sha256(path) == expected
 
 
-def test_release_owner_digest_and_json_helpers_are_reviewed() -> None:
-    result = _root_audit()
-    groups = result["duplicate_logic_groups"]
-    digest_paths = {
-        "runtime/project_control_plane.py",
-        "runtime/project_intelligence.py",
-        "runtime/workspace_manager.py",
-        "scripts/archive_project_map_history.py",
-        "scripts/migration/extract_behavior_contracts.py",
-        "scripts/pre_candidate_hygiene.py",
-        "scripts/run_installed_operational_owner.py",
-        "scripts/run_release_candidate.py",
-        "scripts/run_release_stage_owner.py",
-        "scripts/verify_release_publication.py",
+def test_release_owner_digest_and_json_helpers_are_reviewed(tmp_path) -> None:
+    import importlib
+    import pytest
+    from scripts.run_installed_operational_owner import _object
+    from scripts.run_release_stage_owner import load_object
+
+    path = tmp_path / "input.json"
+    raw = b'{"value":"\\u00e9"}'
+    path.write_bytes(raw)
+    expected = hashlib.sha256(raw).hexdigest()
+    adapters = {
+        "runtime.project_control_plane": "_sha",
+        "runtime.project_intelligence": "_sha_file",
+        "runtime.workspace_manager": "_sha",
+        "scripts.archive_project_map_history": "_sha256",
+        "scripts.migration.extract_behavior_contracts": "_sha",
+        "scripts.pre_candidate_hygiene": "_sha256",
+        "scripts.run_installed_operational_owner": "_sha256",
+        "scripts.run_release_candidate": "_sha256",
+        "scripts.run_release_stage_owner": "sha256",
+        "scripts.verify_release_publication": "_sha256",
     }
-    digest_group = next(
-        item
-        for item in groups
-        if {location.split(":", 1)[0] for location in item["locations"]}
-        >= digest_paths
-    )
-    loader_group = next(
-        item
-        for item in groups
-        if {location.split(":", 1)[0] for location in item["locations"]}
-        >= {
-            "scripts/run_installed_operational_owner.py",
-            "scripts/run_release_stage_owner.py",
-        }
-        and {location.rsplit(":", 1)[-1] for location in item["locations"]}
-        == {"_object", "load_object"}
-    )
-    assert digest_group["classification"] == "expanded-release-digest-adapters"
-    assert loader_group["classification"] == "bounded-json-loaders"
+    for module, name in adapters.items():
+        assert getattr(importlib.import_module(module), name)(path) == expected, module
+    for loader in (_object, load_object):
+        assert loader(path) == {"value": chr(0xE9)}
+        path.write_text("[]", encoding="utf-8")
+        with pytest.raises((ValueError, RuntimeError)):
+            loader(path)
+        path.write_bytes(raw)

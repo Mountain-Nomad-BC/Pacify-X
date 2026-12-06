@@ -300,3 +300,80 @@ def test_resume_does_not_replace_mismatching_before_evidence(tmp_path, monkeypat
     recovered = quarantine(root, manifest, run_id="interrupted", resume=True)
     assert recovered["valid"] is True
     assert recovered["records"][0]["evidence"] == before
+
+
+# --- PX-OS-1067 planned-mode artifact-identity regression (handoff §2 Option B)
+
+def _stub_projections(monkeypatch, *, lineage_valid: bool = True) -> None:
+    """Make assess() read synthetic-current projections without live probes."""
+    from scripts import pre_candidate_hygiene as mod
+
+    monkeypatch.setattr(mod, "cleanup_targets", lambda _root: ([], []))
+    monkeypatch.setattr(mod, "_git", lambda *_a, **_k: "0" * 40)
+    import runtime.release_artifacts as ra
+    import runtime.release_audit as ru
+    import runtime.release_campaign as rc
+    import runtime.resource_lifecycle as rl
+    import runtime.verification_status as vs
+    import runtime.test_profiles as tp
+
+    monkeypatch.setattr(ra, "classify_tree", lambda _root: {"valid": True, "product_valid": True})
+    monkeypatch.setattr(ru, "audit_generated_artifact_hygiene", lambda _root: {"passed": True})
+    monkeypatch.setattr(rl, "resource_status", lambda _path: {
+        "active_processes": 0, "active_paths": 0, "cleanup_failures": 0,
+    })
+    monkeypatch.setattr(rc, "release_campaign_status", lambda _root, verify_source=False: {
+        "valid": True, "campaign_id": "pred", "state": "cleared",
+        "apply_count": 0, "identity": None, "active_claim": None,
+        "stages": {},
+    })
+    monkeypatch.setattr(vs, "group_status", lambda _root, historical_index=False: {"valid": True, "groups": []})
+    monkeypatch.setattr(tp, "section_status", lambda _root: {"valid": True, "sections": []})
+    # Pin lineage: assess() calls into run_release_stage_owner.already_established_
+    # successor via importlib; stub it through the try/except boundary instead.
+    from scripts import run_release_stage_owner as rso
+
+    monkeypatch.setattr(rso, "already_established_successor", lambda *_a, **_k: lineage_valid)
+
+
+def test_planned_mode_defers_artifact_identity(tmp_path, monkeypatch) -> None:
+    """sha256='' size=0 with the artifact absent → deferred (null), gate READY."""
+    from scripts import pre_candidate_hygiene as mod
+
+    _stub_projections(monkeypatch)
+    report = mod.assess(
+        tmp_path,
+        predecessor_campaign_id="pred",
+        artifact=Path("extension/dist/pacify-x-vscode-0.9.3.vsix"),
+        artifact_sha256="",
+        artifact_size=0,
+        candidate_campaign_id="cand",
+    )
+    identity = report["release_artifact_identity_result"]
+    assert identity["planned"] is True
+    assert identity["valid"] is None
+    assert identity["sha256"] is None and identity["size"] is None
+    assert report["assertions"]["release_artifact_identity_valid"] is None
+    assert report["final_readiness_decision"] == "READY_FOR_SUCCESSOR"
+    assert report["valid"] is True
+
+
+def test_issued_mode_still_requires_exact_identity(tmp_path, monkeypatch) -> None:
+    """Non-planned invocations keep the exact-bytes requirement (no regression)."""
+    from scripts import pre_candidate_hygiene as mod
+
+    _stub_projections(monkeypatch)
+    artifact = tmp_path / "extension" / "dist" / "artifact.vsix"
+    artifact.parent.mkdir(parents=True, exist_ok=True)
+    artifact.write_bytes(b"payload")
+    report = mod.assess(
+        tmp_path,
+        predecessor_campaign_id="pred",
+        artifact=artifact,
+        artifact_sha256="deadbeef",  # wrong hash on purpose
+        artifact_size=len(b"payload"),
+        candidate_campaign_id=None,
+    )
+    assert report["assertions"]["release_artifact_identity_valid"] is False
+    assert report["final_readiness_decision"] == "BLOCKED"
+    assert report["valid"] is False
