@@ -2239,7 +2239,7 @@
         "runtime/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "9457de0250e1e456a167b655c22684a6e607bdc6027fe882f05b20be1942c649"
+      "sha256": "c00a6903187bbd53a07b93cfec13da9a1db69b6a41c73a5bf79ade990c313d14"
     },
     "runtime/declared_suite.py": {
       "dependencies": [
@@ -3907,7 +3907,7 @@
         "runtime/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "9bd2d3216a1a155426fece288bff1e3375e9b3530e325e7e65ddaf131e878a5a"
+      "sha256": "fa0882bb8f72eadc7d61d75111c7c121e3014dbe3498a4d3fa405fe288c527eb"
     },
     "runtime/mutating_producer_registry.py": {
       "dependencies": [
@@ -3923,7 +3923,7 @@
         "runtime/runtime_state_ownership.py"
       ],
       "index_state": "verified",
-      "sha256": "b192de9206ca11e74e6e957be56da7da85f8acde3edd3619a1745a3a0fd94609"
+      "sha256": "6c533e8c88df3430be72a3b7dbf346eff956b167bfd2867a3cd6d0a76e3f432a"
     },
     "runtime/mutation_queue.py": {
       "dependencies": [
@@ -4792,6 +4792,30 @@
       "index_state": "verified",
       "sha256": "bc8e614dfda22b784e4510912394f873e111bf2719699ebd3840cae6e554c32e"
     },
+    "runtime/release_recovery.py": {
+      "dependencies": [
+        "conftest.py",
+        "runtime/__init__.py",
+        "runtime/archive_io.py",
+        "runtime/certification_contract.py",
+        "runtime/file_lock.py",
+        "runtime/hash_utils.py",
+        "runtime/json_io.py",
+        "runtime/operational_gap_ledger.py",
+        "runtime/release_campaign.py",
+        "runtime/release_process_custody.py",
+        "runtime/release_repository_context.py",
+        "runtime/release_source_identity.py",
+        "runtime/resource_lifecycle.py",
+        "runtime/scope_lease.py",
+        "runtime/studio_authority.py",
+        "runtime/wal_transaction.py",
+        "scripts/run_release_candidate.py",
+        "scripts/run_release_stage_owner.py"
+      ],
+      "index_state": "verified",
+      "sha256": "81f0c6cb95e2935f8542a4d55adda98a526ea3fdb6d037861da0a73c8fd5f4cb"
+    },
     "runtime/release_repository_context.py": {
       "dependencies": [
         "conftest.py",
@@ -5049,7 +5073,7 @@
         "runtime/wal_transaction.py"
       ],
       "index_state": "verified",
-      "sha256": "0e95528c4cc4c86455ffadd276c6d7c7541d3d95c6fd2f202e707bbb82f9c6e5"
+      "sha256": "8a2cfdd402d56b8d943c511abfae21a3d2c38aeb7aac2582d09860469a834aee"
     },
     "runtime/runtime_lifecycle.py": {
       "dependencies": [
@@ -7440,6 +7464,7 @@
         "runtime/certification_contract.py",
         "runtime/hash_utils.py",
         "runtime/project_revision_succession.py",
+        "runtime/release_campaign.py",
         "runtime/release_identity.py",
         "runtime/release_repository_context.py",
         "runtime/release_source_identity.py",
@@ -7449,7 +7474,7 @@
         "scripts/run_release_stage_owner.py"
       ],
       "index_state": "verified",
-      "sha256": "ab0dd2ee2ddcb1c23a942d9a01dd5d5e34029a2c5f9f150b9088b9bfd5df65dc"
+      "sha256": "79c7740f65992910e9ad6d2733918fd972cf754048db578e3a7794f5ef6aca56"
     },
     "scripts/build_semantic_capability_index.py": {
       "dependencies": [
@@ -8356,6 +8381,7 @@
         "runtime/release_campaign.py",
         "runtime/release_identity.py",
         "runtime/release_process_custody.py",
+        "runtime/release_recovery.py",
         "runtime/release_repository_context.py",
         "runtime/release_source_identity.py",
         "runtime/resource_lifecycle.py",
@@ -8366,7 +8392,7 @@
         "scripts/run_release_stage_owner.py"
       ],
       "index_state": "verified",
-      "sha256": "150297522643049cdc3a5fe3eae4121e9c1a8a1743694aebda4c7de77d8ab233"
+      "sha256": "68ae5780ebfb43869fab14d0c71c8d5e6cb40bb2f8c1fe88bf5f21f50b8c12d3"
     },
     "scripts/run_release_candidate_dry.py": {
       "dependencies": [
@@ -8409,7 +8435,7 @@
         "runtime/test_profiles.py"
       ],
       "index_state": "verified",
-      "sha256": "d4b94e4f930f40873322e2476b46cccafa0f990e41c4ebf6732661d606a18206"
+      "sha256": "231defb7dec76684a53449069397d3008f09c27c4c3882ccebab95cbccda32b6"
     },
     "scripts/sanitize_host_bound_cleanup_evidence.py": {
       "dependencies": [
@@ -9239,7 +9265,7 @@
         "tests/test_release_stage_owner.py"
       ],
       "index_state": "verified",
-      "sha256": "916f32b2923567a5ef4bda8238b594fb67421ffa475eba3a380b25b6e2b70676"
+      "sha256": "215c3ad6577bc4adae2c1aad2efbf9bbfb13c6b7d6f2de60400fcbc8b1b62578"
     },
     "tests/test_build_support_modules.py": {
       "dependencies": [
@@ -9969,7 +9995,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "5661a51b5bc283b2f58bdb7c2bf0e5c789e6ae980d590284a653d8060441afae"
+      "sha256": "9371e77e1b0d945afde7c60e91183f52625b7ded4a87984cd81936647adfed02"
     },
     "tests/test_declared_suite_domains.py": {
       "dependencies": [
@@ -12144,7 +12170,7 @@
         "tests/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "684e9fa490663fff6dd2f5c2afcdbfaf265548597da6519d6567aec62e9211a5"
+      "sha256": "4b8b96f5a5dd14f6268008b6911e6e8539f9aa23b5ade3ba72d1df38e22e8953"
     },
     "tests/test_prepared_group_operation_approval.py": {
       "dependencies": [
@@ -12987,7 +13013,7 @@
         "tests/test_publication_custody_guard.py"
       ],
       "index_state": "verified",
-      "sha256": "aa808e9c76ce15723fdfd98d07dfcc64bd884194ccc4b195df3338b677fcd0da"
+      "sha256": "373c67dad5957dbe21023573af46907f2912512d14428c2b78d1cddff3a2ee03"
     },
     "tests/test_release_certification.py": {
       "dependencies": [
@@ -13271,7 +13297,7 @@
         "tests/test_publication_custody_guard.py"
       ],
       "index_state": "verified",
-      "sha256": "49d9823405d1c3fbf163b2e0ffd14ddfe004e428e6d68ccef3b5fec16344063d"
+      "sha256": "c24e729bfdc17adb3bd7f965b64de7dab158a20ea62ca0d44e29809d51ac8892"
     },
     "tests/test_release_state_source_boundary.py": {
       "dependencies": [
@@ -16159,6 +16185,7 @@
         "runtime/release_campaign.py",
         "runtime/release_identity.py",
         "runtime/release_process_custody.py",
+        "runtime/release_recovery.py",
         "runtime/release_repository_context.py",
         "runtime/release_signing.py",
         "runtime/release_source_identity.py",
@@ -16277,7 +16304,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "process-recovery",
-      "input_sha256": "58a8f1a57edfe6e3e3a3cb2d20b935f9ce1d6221c7717e33bf10f95222c8b2e5",
+      "input_sha256": "7a979a176bfc4a52f3bc89f4d9039413d540c22c4cfaf314d909c3f50061f714",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -16454,6 +16481,7 @@
         "runtime/release_campaign.py",
         "runtime/release_identity.py",
         "runtime/release_process_custody.py",
+        "runtime/release_recovery.py",
         "runtime/release_repository_context.py",
         "runtime/release_signing.py",
         "runtime/release_source_identity.py",
@@ -16959,7 +16987,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "exact-installed",
-      "input_sha256": "fb120ad59e032610010071fe3ec1e8aef957a4ce35bb8225efd9965643933a33",
+      "input_sha256": "b70c4a24292a1b0d5aacaa5b5314e1af69a17c52255c78483eee5b55203303e8",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -17619,7 +17647,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "release-build",
-      "input_sha256": "fb6ca98637a319fb489e700ef3002a50414b98b5a57e416a75829aa23dc9cd53",
+      "input_sha256": "0d04c450bbca2635d1f6af0c7fd33f76468a399cd19b5cd56832b8e9218aaa77",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -18182,7 +18210,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "release-audit",
-      "input_sha256": "494be28a890f0f0da249a3adaa4651d9d2f21c2fd41a5e74ff059d2086fcfc60",
+      "input_sha256": "e7f95592a789723fce5adbdf7655c2095fc61849ce8df7bf551806335e05d778",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -18618,6 +18646,7 @@
         "runtime/release_campaign.py",
         "runtime/release_identity.py",
         "runtime/release_process_custody.py",
+        "runtime/release_recovery.py",
         "runtime/release_repository_context.py",
         "runtime/release_signing.py",
         "runtime/release_source_identity.py",
@@ -18702,7 +18731,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "structural-adversarial",
-      "input_sha256": "0fe762d78f15553e3963a170daae82ef816981d014e6a347172d9310d09949fb",
+      "input_sha256": "f98fb3689d3c783a1d58faa6635e455bca14d5c89415b64385afc94a8161c0e2",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -19417,6 +19446,7 @@
         "runtime/release_identity.py",
         "runtime/release_preflight.py",
         "runtime/release_process_custody.py",
+        "runtime/release_recovery.py",
         "runtime/release_repository_context.py",
         "runtime/release_signing.py",
         "runtime/release_skip_policy.py",
@@ -21101,6 +21131,7 @@
         "runtime/release_identity.py",
         "runtime/release_preflight.py",
         "runtime/release_process_custody.py",
+        "runtime/release_recovery.py",
         "runtime/release_repository_context.py",
         "runtime/release_signing.py",
         "runtime/release_skip_policy.py",
@@ -22367,7 +22398,7 @@
       "disk_consumption_limit_bytes": 51539607552,
       "disk_work_units": 6,
       "group": "derived-integrity",
-      "input_sha256": "0bd29a3b08f3631852cc4cc805ebfc79be78fcb5826e12b26d9ea5e357466225",
+      "input_sha256": "6a9941f1e21fdf3c9cc18614df0457f03287846c996fa73bfe5dbab5093d4658",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -22938,6 +22969,7 @@
         "runtime/release_identity.py",
         "runtime/release_preflight.py",
         "runtime/release_process_custody.py",
+        "runtime/release_recovery.py",
         "runtime/release_repository_context.py",
         "runtime/release_signing.py",
         "runtime/release_skip_policy.py",
@@ -23235,7 +23267,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "core-a-f",
-      "input_sha256": "cafe310e754d8225288cffd6b3b4093706bfad3eebc6a87d408271f74c370d89",
+      "input_sha256": "d05df49b24a52d2fc77d193ef68ee0f0740f1ef560ff9054d82d269d3b481476",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -23511,6 +23543,7 @@
         "runtime/release_identity.py",
         "runtime/release_preflight.py",
         "runtime/release_process_custody.py",
+        "runtime/release_recovery.py",
         "runtime/release_repository_context.py",
         "runtime/release_signing.py",
         "runtime/release_skip_policy.py",
@@ -24452,7 +24485,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "core-g-m",
-      "input_sha256": "322122478ed53f839c8b74a7633e6fd6ad57627e59b05e367a90a636a4e66517",
+      "input_sha256": "28be2f27b13f549ab336cd7743c6db48d0feb50c0ea3830886416e4712d3d520",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -25319,6 +25352,7 @@
         "runtime/release_identity.py",
         "runtime/release_preflight.py",
         "runtime/release_process_custody.py",
+        "runtime/release_recovery.py",
         "runtime/release_repository_context.py",
         "runtime/release_signing.py",
         "runtime/release_skip_policy.py",
@@ -25846,7 +25880,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "core-n-s",
-      "input_sha256": "3dac0a5b4434a9d72278aa3640cb833eeaa5b6aa1d4ab008adb02f7b8f32caf0",
+      "input_sha256": "98fd24acfce057db2fc52d8684387b6c3bd7158cb2c23984e2a7e7b1b964e47d",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -26128,6 +26162,7 @@
         "runtime/release_identity.py",
         "runtime/release_preflight.py",
         "runtime/release_process_custody.py",
+        "runtime/release_recovery.py",
         "runtime/release_repository_context.py",
         "runtime/release_signing.py",
         "runtime/release_skip_policy.py",
@@ -27361,7 +27396,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "core-t-z",
-      "input_sha256": "a5f39d0ce2dcd80e5a4ce5a793f4a3f3a777f34b6d254b698225d244f1e92e82",
+      "input_sha256": "3a7ef22176270563abb47c7765e4ec84717a5d5452c003cacd96128eadc8182a",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -27828,10 +27863,10 @@
       "timeout_seconds": 1600.0
     }
   ],
-  "index_sha256": "07e14116ca4bc29cb0d0b3b593264049b78b55d73f24b77643ccf13ed4256c9e",
+  "index_sha256": "8d2ad99be80f9af035ee86efd23c629656c989fb33ff21daec08959e0db9dd45",
   "schema_version": "px.test-group-index/1.2",
   "test_file_count": 603,
   "topology_sha256": "0c650c48e4fb4b74a0fe7cf8b952f46dc091dac8b86a77bc0cd2125913dd4890",
-  "tracked_python_file_count": 1435,
-  "verified_file_count": 1435
+  "tracked_python_file_count": 1436,
+  "verified_file_count": 1436
 }
