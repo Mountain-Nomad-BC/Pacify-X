@@ -23,6 +23,7 @@ import shlex
 import stat
 import subprocess
 import sys
+from types import SimpleNamespace
 from typing import Any, Mapping
 import zipfile
 
@@ -336,6 +337,7 @@ def build(spec_path: Path, automation_output: Path, stage_output: Path) -> dict[
     root = _original_path(Path(_required(spec, "root")), "root")
     if not root.is_dir():
         raise BuildBlocked(f"repository root is unavailable: {root}")
+    from runtime.release_repository_context import verify_source_anchor
     from runtime.release_source_identity import require_release_configuration_mode
     require_release_configuration_mode(root, current=current)
     automation_output = _original_path(automation_output, "automation output")
@@ -355,9 +357,13 @@ def build(spec_path: Path, automation_output: Path, stage_output: Path) -> dict[
     if not SAFE_PREFIX_RE.fullmatch(prefix):
         raise BuildBlocked("evidence_prefix is not path-safe")
 
+    reference: dict[str, Any] | None = None
+    planned: dict[str, str] | None = None
+    head: str | None = None
+    upstream: str | None = None
+    upstream_head: str | None = None
+    installed_file_count: int | None = None
     if current:
-        from types import SimpleNamespace
-        from runtime.release_repository_context import verify_source_anchor
         from runtime.release_source_identity import release_configuration_relative, release_private_installation_relative
         from runtime.project_revision_succession import current_campaign_path
         from runtime.archive_io import reject_path_links
@@ -365,14 +371,53 @@ def build(spec_path: Path, automation_output: Path, stage_output: Path) -> dict[
         if automation_output != root / release_configuration_relative(candidate_id, "automation") or stage_output != root / release_configuration_relative(candidate_id, "stage-owner"):
             raise BuildBlocked("current configurations require their exact native locators")
         reference = spec.get("source_freeze")
+        if not isinstance(reference, dict):
+            raise BuildBlocked("current configuration requires a source-freeze reference")
         verified = verify_source_anchor(root, reference, require_live=True)
-        reference = verified["reference"]
+        verified_reference = verified.get("reference")
+        if not isinstance(verified_reference, dict):
+            raise BuildBlocked("source verification did not return its exact reference")
+        reference = verified_reference
         repair = _object(current_campaign_path(root))
-        if (repair.get("campaign_id") != repair_campaign_id or repair.get("phase") != "repair_frozen"
-                or repair.get("intake_open") is not False or repair.get("unresolved") != []):
+        phase = repair.get("phase")
+        coherent_pre_stage_identity = False
+        if phase == "revision_reconciled":
+            from runtime.release_campaign import release_campaign_status
+            release = release_campaign_status(root, verify_source=True)
+            coherent_active_identity = (
+                release.get("valid") is True
+                and release.get("campaign_id") == candidate_id
+                and release.get("state") == "active"
+                and release.get("apply_count") == 1
+                and release.get("active_claim") is None
+                and all(
+                    row.get("status") in {"pending", "passed"}
+                    for row in release.get("stages", {}).values()
+                    if isinstance(row, dict)
+                )
+            )
+            coherent_cleared_identity = (
+                release.get("valid") is True
+                and release.get("campaign_id") == candidate_id
+                and release.get("state") == "cleared"
+                and release.get("apply_count") == 0
+                and release.get("identity") is None
+                and release.get("active_claim") is None
+                and all(
+                    row.get("status") == "pending"
+                    for row in release.get("stages", {}).values()
+                    if isinstance(row, dict)
+                )
+                and isinstance(release.get("supersedes"), dict)
+            )
+            coherent_pre_stage_identity = coherent_active_identity or coherent_cleared_identity
+        if (repair.get("campaign_id") != repair_campaign_id
+                or repair.get("intake_open") is not False
+                or repair.get("unresolved") != []
+                or (phase != "repair_frozen" and not coherent_pre_stage_identity)):
             raise BuildBlocked("current configuration requires the exact frozen resolved campaign")
         release_version = _release_version(root, spec.get("release_version"))
-        package = extension_identity(SimpleNamespace(root=root))
+        package = extension_identity(root)
         if package["version"] != release_version:
             raise BuildBlocked("extension and release versions differ")
         artifact = _resolve_inside(root, _required(spec, "artifact"), "artifact")
@@ -561,14 +606,46 @@ def build(spec_path: Path, automation_output: Path, stage_output: Path) -> dict[
     ]
 
     if current:
-        from scripts.run_installed_operational_owner import _validate_commands, OwnerBlocked
+        from scripts.run_installed_operational_owner import (
+            Config as OperationalConfig,
+            MemberPaths,
+            OwnerBlocked,
+            _validate_commands,
+        )
         # Validate template structure with its explicitly deferred slot. No digest,
         # process, installation or receipt observation is asserted here.
-        template = SimpleNamespace(root=root, artifact=artifact, artifact_sha256=OBSERVED_SHA_SLOT,
+        template = OperationalConfig(
+            root=root,
+            candidate_id=candidate_id,
+            artifact=artifact,
+            artifact_sha256=OBSERVED_SHA_SLOT,
+            artifact_size=0,
+            artifact_mtime_ns=0,
+            summary_output=root / installed_summary,
+            package_receipt=root / package_receipt,
+            install_receipt=root / install_receipt,
+            smoke_timeout_seconds=smoke_timeout,
+            exhaustive_timeout_seconds=exhaustive_timeout,
+            windows=MemberPaths(
+                command=tuple(windows_argv),
+                log=root / installed_root / "windows-smoke.log",
+                receipt=root / windows_receipt,
+                lifecycle=root / windows_lifecycle,
+            ),
+            ubuntu=MemberPaths(
+                command=tuple(ubuntu_argv),
+                log=root / installed_root / "ubuntu-smoke.log",
+                receipt=root / ubuntu_receipt,
+                lifecycle=root / ubuntu_lifecycle,
+            ),
+            exhaustive=MemberPaths(
+                command=tuple(exhaustive_argv),
+                log=root / installed_root / "exhaustive.log",
+                receipt=root / exhaustive_receipt,
+                report=root / exhaustive_report,
+            ),
             stage_owner_config=stage_output,
-            windows=SimpleNamespace(command=tuple(windows_argv), receipt=root/windows_receipt, lifecycle=root/windows_lifecycle),
-            ubuntu=SimpleNamespace(command=tuple(ubuntu_argv), receipt=root/ubuntu_receipt, lifecycle=root/ubuntu_lifecycle),
-            exhaustive=SimpleNamespace(command=tuple(exhaustive_argv), receipt=root/exhaustive_receipt, report=root/exhaustive_report))
+        )
         try:
             _validate_commands(template)
         except OwnerBlocked as error:
@@ -801,6 +878,8 @@ def build(spec_path: Path, automation_output: Path, stage_output: Path) -> dict[
     }
 
     if current:
+        if reference is None:
+            raise BuildBlocked("current configuration lost its source-freeze reference")
         planned = {"state":"planned", "path":artifact_rel, "type":"vsix", "build_owner":"extension/scripts/package-vsix.js"}
         identity = {"identity_kind":"standalone_current_campaign", "source_freeze":reference}
         automation["schema_version"] = "px.release-candidate-automation/2.0"
@@ -840,11 +919,15 @@ def build(spec_path: Path, automation_output: Path, stage_output: Path) -> dict[
         raise BuildBlocked("generated config pair has identity-manifest mismatch")
 
     if current:
+        if reference is None or planned is None:
+            raise BuildBlocked("current build result is missing its source or planned artifact identity")
         return {"schema_version":"px.release-candidate-build-result/2.0", "valid":True,
                 "candidate_id":candidate_id, "automation_config":automation_relative, "stage_config":stage_relative,
                 "source_freeze":reference, "artifact":dict(planned), "install":dict(stage["install"]),
                 "git_acceptance":{"state":"deferred_by_owner", "satisfied":False}, "timeouts_seconds":timeouts}
 
+    if head is None or upstream is None or upstream_head is None or installed_file_count is None:
+        raise BuildBlocked("legacy build observations are incomplete")
     return {
         "schema_version": "px.release-candidate-build-result/1.0",
         "valid": True,

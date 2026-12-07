@@ -1,0 +1,8 @@
+{
+  "reviewed_utc": "2026-12-04T21:50:56.530373+00:00",
+  "producer": "runtime/release_process_custody.py",
+  "source_sha256": "bc8e614dfda22b784e4510912394f873e111bf2719699ebd3840cae6e554c32e",
+  "review": "Only command budget ceiling/comment changed from16000 to20000. Reviewed full current source: caller-bound exclusive log publication, canonical ResourceManager/ProcessSupervisor custody, lease/intent ownership, independent physical closure validation and quarantine settlement unchanged. Registered release custodian remains authoritative; no new mutation surface, path or authority.",
+  "evidence": ".tmp/093ae-causal-tests.json",
+  "result": "73 tests and9 subtests passed; native tree closed/workspace reclaimed; aggregate sequential17590<=explicit19800 cap."
+}

@@ -1034,3 +1034,11 @@ def test_current_driver_child_receives_exact_native_admission(tmp_path, monkeypa
     assert result["valid"] is True
     assert (value.log_root / "candidate-validate.log").read_text().strip() == admitted["event_id"]
     assert result["commands"][0]["lifecycle"]["process_tree_closed_verified"] is True
+
+
+@pytest.mark.parametrize("value", [True, 1.5, {"unexpected": "shape"}])
+def test_derived_count_rejects_non_integral_receipt_values(value):
+    from scripts.run_release_candidate import _derived_count
+
+    with pytest.raises(AutomationBlocked, match="invalid host_errors value"):
+        _derived_count({"host_errors": value}, "host_errors")

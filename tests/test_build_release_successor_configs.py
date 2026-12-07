@@ -269,6 +269,68 @@ def test_current_builder_emits_planned_native_pair_without_git_or_artifact(tmp_p
     assert stage_path.read_bytes()==first
 
 
+def test_current_builder_accepts_coherent_unclaimed_identity_at_revision_reconciled(tmp_path,monkeypatch):
+    from runtime.project_revision_succession import current_campaign_path
+    spec, automation, stage, fixture = current_build_fixture(tmp_path, monkeypatch)
+    actual_timeouts = owner._timeout_map(Path(__file__).resolve().parents[1], None)
+    monkeypatch.setattr(owner, "_timeout_map", lambda *args: dict(actual_timeouts))
+
+    campaign = current_campaign_path(fixture.root)
+    state = json.loads(campaign.read_text(encoding="utf-8"))
+    state["phase"] = "revision_reconciled"
+    state["intake_open"] = False
+    state["unresolved"] = []
+    campaign.write_text(json.dumps(state), encoding="utf-8")
+
+    spec_value = json.loads(spec.read_text(encoding="utf-8"))
+    monkeypatch.setattr(
+        "runtime.release_campaign.release_campaign_status",
+        lambda *args, **kwargs: {
+            "valid": True,
+            "campaign_id": spec_value["candidate_id"],
+            "state": "active",
+            "apply_count": 1,
+            "active_claim": None,
+            "stages": {
+                "sections": {"status": "pending"},
+                "full_profile": {"status": "pending"},
+                "validate": {"status": "pending"},
+                "package": {"status": "pending"},
+                "install": {"status": "pending"},
+                "installed_operational": {"status": "pending"},
+                "certify": {"status": "pending"},
+            },
+        },
+    )
+
+    result = owner.build(spec, automation, stage)
+    assert result["valid"] is True
+    assert json.loads(automation.read_text(encoding="utf-8"))["candidate_id"] == spec_value["candidate_id"]
+
+
+def test_current_builder_accepts_established_cleared_successor_at_revision_reconciled(tmp_path, monkeypatch):
+    spec, automation, stage, fixture = current_build_fixture(tmp_path, monkeypatch)
+    actual_timeouts = owner._timeout_map(Path(__file__).resolve().parents[1], None)
+    monkeypatch.setattr(owner, "_timeout_map", lambda *args: dict(actual_timeouts))
+    spec_value = json.loads(spec.read_text(encoding="utf-8"))
+    monkeypatch.setattr(
+        "runtime.release_campaign.release_campaign_status",
+        lambda *_args, **_kwargs: {
+            "valid": True,
+            "campaign_id": spec_value["candidate_id"],
+            "state": "cleared",
+            "apply_count": 0,
+            "identity": None,
+            "active_claim": None,
+            "stages": {name: {"status": "pending"} for name in owner.STEP_ORDER[:7]},
+            "supersedes": {"campaign_id": "predecessor", "archive": "evidence/failed.json"},
+        },
+    )
+
+    result = owner.build(spec, automation, stage)
+    assert result["valid"] is True
+
+
 @pytest.mark.parametrize('mutation',['open_intake','unresolved','wrong_locator','issued_artifact','wrong_install','source_changed','wrong_distro'])
 def test_current_builder_refuses_unsafe_plan_before_output(tmp_path,monkeypatch,mutation):
     from runtime.project_revision_succession import current_campaign_path

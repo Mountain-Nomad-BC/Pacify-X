@@ -526,10 +526,10 @@
       "violations": []
     },
     {
-      "bytes": 35847,
+      "bytes": 36487,
       "path": "runtime/declared_output_target.py",
       "scan_state": "verified",
-      "sha256": "9457de0250e1e456a167b655c22684a6e607bdc6027fe882f05b20be1942c649",
+      "sha256": "c00a6903187bbd53a07b93cfec13da9a1db69b6a41c73a5bf79ade990c313d14",
       "violations": []
     },
     {
@@ -1583,17 +1583,17 @@
       "violations": []
     },
     {
-      "bytes": 185066,
+      "bytes": 187036,
       "path": "runtime/mutating_producer_custody_reviewed.py",
       "scan_state": "verified",
-      "sha256": "9bd2d3216a1a155426fece288bff1e3375e9b3530e325e7e65ddaf131e878a5a",
+      "sha256": "fa0882bb8f72eadc7d61d75111c7c121e3014dbe3498a4d3fa405fe288c527eb",
       "violations": []
     },
     {
-      "bytes": 54401,
+      "bytes": 55061,
       "path": "runtime/mutating_producer_registry.py",
       "scan_state": "verified",
-      "sha256": "b192de9206ca11e74e6e957be56da7da85f8acde3edd3619a1745a3a0fd94609",
+      "sha256": "6c533e8c88df3430be72a3b7dbf346eff956b167bfd2867a3cd6d0a76e3f432a",
       "violations": []
     },
     {
@@ -2080,6 +2080,13 @@
       "violations": []
     },
     {
+      "bytes": 21892,
+      "path": "runtime/release_recovery.py",
+      "scan_state": "verified",
+      "sha256": "81f0c6cb95e2935f8542a4d55adda98a526ea3fdb6d037861da0a73c8fd5f4cb",
+      "violations": []
+    },
+    {
       "bytes": 7520,
       "path": "runtime/release_repository_context.py",
       "scan_state": "verified",
@@ -2220,10 +2227,10 @@
       "violations": []
     },
     {
-      "bytes": 15846,
+      "bytes": 16540,
       "path": "runtime/revision_campaign_lifecycle.py",
       "scan_state": "verified",
-      "sha256": "0e95528c4cc4c86455ffadd276c6d7c7541d3d95c6fd2f202e707bbb82f9c6e5",
+      "sha256": "8a2cfdd402d56b8d943c511abfae21a3d2c38aeb7aac2582d09860469a834aee",
       "violations": []
     },
     {
@@ -3725,10 +3732,10 @@
       "violations": []
     },
     {
-      "bytes": 39083,
+      "bytes": 42637,
       "path": "scripts/build_release_successor_configs.py",
       "scan_state": "verified",
-      "sha256": "ab0dd2ee2ddcb1c23a942d9a01dd5d5e34029a2c5f9f150b9088b9bfd5df65dc",
+      "sha256": "79c7740f65992910e9ad6d2733918fd972cf754048db578e3a7794f5ef6aca56",
       "violations": []
     },
     {
@@ -4383,10 +4390,10 @@
       "violations": []
     },
     {
-      "bytes": 87086,
+      "bytes": 90008,
       "path": "scripts/run_release_candidate.py",
       "scan_state": "verified",
-      "sha256": "150297522643049cdc3a5fe3eae4121e9c1a8a1743694aebda4c7de77d8ab233",
+      "sha256": "68ae5780ebfb43869fab14d0c71c8d5e6cb40bb2f8c1fe88bf5f21f50b8c12d3",
       "violations": []
     },
     {
@@ -4404,10 +4411,10 @@
       "violations": []
     },
     {
-      "bytes": 95056,
+      "bytes": 94652,
       "path": "scripts/run_release_stage_owner.py",
       "scan_state": "verified",
-      "sha256": "d4b94e4f930f40873322e2476b46cccafa0f990e41c4ebf6732661d606a18206",
+      "sha256": "231defb7dec76684a53449069397d3008f09c27c4c3882ccebab95cbccda32b6",
       "violations": []
     },
     {
@@ -4528,5 +4535,5 @@
     "violations": []
   },
   "schema_version": "px.provider-route-index/1.3",
-  "verified_file_count": 645
+  "verified_file_count": 646
 }

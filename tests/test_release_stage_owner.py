@@ -803,6 +803,27 @@ def test_command_timeout_closes_owned_process_tree(
     assert waits == 2
 
 
+def test_probe_output_preserves_existing_file_when_exclusive_create_fails(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from uuid import UUID
+    import scripts.run_release_stage_owner as owner
+
+    probe_id = UUID("00000000-0000-4000-8000-000000000001")
+    monkeypatch.setattr(owner, "uuid4", lambda: probe_id)
+    output = tmp_path / "receipt.json"
+    probe = output.with_name(f".{output.name}.{probe_id.hex}.probe")
+    probe.write_bytes(b"pre-existing")
+
+    with pytest.raises(FileExistsError):
+        owner.ProductionEffects().probe_output(output)
+
+    assert probe.read_bytes() == b"pre-existing"
+    probe.unlink()
+    owner.ProductionEffects().probe_output(output)
+    assert not probe.exists()
+
+
 def test_installed_extension_listing_isolates_host_vscode_environment(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
@@ -1008,6 +1029,64 @@ def test_identity_requires_exact_mutable_control_manifest(
     )
     with pytest.raises(OwnerBlocked, match="mutable control changes differ"):
         ProductionEffects().identity(config)
+
+
+@pytest.mark.parametrize(
+    ("release_state", "apply_expected"),
+    [("cleared", True), ("active", False)],
+)
+def test_current_identity_applies_only_for_cleared_established_successor(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    release_state: str,
+    apply_expected: bool,
+) -> None:
+    from dataclasses import replace
+    from scripts import run_release_stage_owner as owner
+
+    config = replace(
+        fixture(tmp_path, "identity"),
+        identity_kind="standalone_current_campaign",
+    )
+    current = {"state": release_state}
+    applied: list[Path] = []
+    source = {
+        "valid": True,
+        "git_acceptance": {},
+        "release_identity_sha256": "a" * 64,
+        "source_product_digest": "b" * 64,
+        "source_harness_digest": "c" * 64,
+    }
+
+    monkeypatch.setattr(owner, "identity_manifest", lambda _config: None)
+    monkeypatch.setattr(owner, "release", lambda _config: current)
+    monkeypatch.setattr(owner, "already_established_successor", lambda *_args: True)
+    monkeypatch.setattr(
+        "runtime.release_campaign.apply_release_identity",
+        lambda root, **_kwargs: applied.append(root) or {"valid": True},
+    )
+    monkeypatch.setattr(
+        "runtime.release_campaign.release_campaign_status",
+        lambda *_args, **_kwargs: {"valid": True},
+    )
+    monkeypatch.setattr(
+        "runtime.release_identity.authoritative_version",
+        lambda _root: "0.9.3",
+    )
+    monkeypatch.setattr(
+        "runtime.release_source_identity.capture_release_source_identity",
+        lambda *_args, **_kwargs: source,
+    )
+    monkeypatch.setattr(
+        ProductionEffects,
+        "receipt",
+        lambda _self, _config, _step, payload: payload,
+    )
+
+    result = ProductionEffects().identity(config)
+
+    assert result["valid"] is True
+    assert bool(applied) is apply_expected
 
 
 def test_failed_precheck_never_calls_effects(tmp_path: Path) -> None:
@@ -1525,3 +1604,12 @@ def test_current_release_command_uses_real_job_observer_and_enforcement(tmp_path
     assert result['admission_event_id']==admitted['event_id']
     text=(stage.root/result['path']).read_text();assert 'disposable validation workload' in text
     assert all(not host.nanny.registry.active() for host in hosts)
+
+
+def test_package_build_command_fails_closed_without_node(tmp_path, monkeypatch):
+    from scripts import run_release_stage_owner as owner
+
+    config = fixture(tmp_path, "package")
+    monkeypatch.setattr(owner.shutil, "which", lambda _name: None)
+    with pytest.raises(OwnerBlocked, match="Node.js is required"):
+        owner._package_build_argv(config)

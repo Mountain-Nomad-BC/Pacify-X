@@ -175,6 +175,12 @@ REVIEWED_CONTROL_CUSTODY = {'runtime/gremlin/audit.py': {'evidence': '__call__ v
                                           'locked authenticated ledger',
                               'reason': 'canonical_control_audit_custody',
                               'sha256': '38d493c650b74f2858eb194866b2f0fa75651c8d353ae920cc2b85819eaa8bfb'},
+ 'runtime/release_recovery.py': {'evidence': 'Recovery module owns hash-chained attempt state and atomic custody transitions.',
+                                 'reason': 'owned_durable_resource',
+                                 'sha256': '81f0c6cb95e2935f8542a4d55adda98a526ea3fdb6d037861da0a73c8fd5f4cb'},
+ 'scripts/run_release_candidate.py': {'evidence': 'Release candidate driver owns admitted campaign and attempt dispatch with immutable journal lineage.',
+                                      'reason': 'declared_output_target',
+                                      'sha256': '0515bc0fca1ae0511849dba291fbeccdc6348acd9f87f98fa10e82d2703ac287'},
  'runtime/gremlin/recovery_authority.py': {'evidence': 'authorize verifies independent '
                                                        'approval, rejects revocation, '
                                                        'consumes replay once; lifecycle audit '

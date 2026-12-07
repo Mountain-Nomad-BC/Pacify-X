@@ -181,7 +181,7 @@ REVIEWED_PRODUCER_CUSTODY: dict[str, dict[str, str]] = {
     'scripts/build_installed_host_control_evidence.py': {'classification': 'exempt', 'reason': 'declared_output_target', 'sha256': '97de099ed10f435581bbccf1cdbefc9a5d84cff698cc9c83753160e308a2f558'},
     'scripts/build_installed_probe_control_evidence.py': {'classification': 'exempt', 'reason': 'declared_output_target', 'sha256': 'aa73cb9a65e712af69199a40a5f5c9cce3c462d52df3f5905c049a853a00c4aa'},
     'scripts/build_release_artifacts.py': {'classification': 'exempt', 'reason': 'declared_output_target', 'sha256': 'b603f28e9075170cbf65b859f613fab602fa419cb6c3b7f78761e78c0bde92df'},
-    'scripts/build_release_successor_configs.py': {'classification': 'exempt', 'reason': 'owned_ephemeral_reclamation', 'sha256': '3f3b6012271452acc66fdfcbc9106bdb1143cbf0239fbe68c6e435a726622439'},
+    'scripts/build_release_successor_configs.py': {'classification': 'exempt', 'reason': 'owned_ephemeral_reclamation', 'sha256': '9e47cd78808f54158a8965fa82fb95e8553de77435ac3c483b90ffcb03e2037b'},
     'scripts/certify_local_model_profiles.py': {'classification': 'exempt', 'reason': 'owned_ephemeral_reclamation', 'sha256': '027c4d2d149d23014494d10a343c213f7bf44e7ea04a7005fd1653ac1c98e306'},
     'scripts/cleanup_python_caches.py': {'classification': 'exempt', 'reason': 'declared_output_target', 'sha256': 'e945b7a196196dc6ae76e3c8bb85fac6d56d1882561e8425c9d5860aa56200b8'},
     'scripts/inventory/merge_inventory_partitions.py': {'classification': 'exempt', 'reason': 'declared_output_target', 'sha256': '5a4d1f077bf1c507a9d2097838520facb51f65a15debea088b8e5213c01632af'},
@@ -791,7 +791,7 @@ DECLARED_OUTPUT_TARGET_RECONCILED.update({
     'scripts/build_release_successor_configs.py': {
         'classification': 'exempt',
         'reason': 'declared_output_target',
-        'sha256': 'ab0dd2ee2ddcb1c23a942d9a01dd5d5e34029a2c5f9f150b9088b9bfd5df65dc',
+        'sha256': '9e47cd78808f54158a8965fa82fb95e8553de77435ac3c483b90ffcb03e2037b',
         'target_origin': ['caller_parameter:path'],
     },
     'scripts/cleanup_python_caches.py': {
@@ -1608,16 +1608,16 @@ REVIEWED_PRODUCER_CUSTODY.update({
     'scripts/run_release_candidate.py': {
         'classification': 'exempt',
         'reason': 'declared_output_target',
-        'sha256': '150297522643049cdc3a5fe3eae4121e9c1a8a1743694aebda4c7de77d8ab233',
+        'sha256': 'f418560a6e742828176dfcc0166cecc4b1e87e56293fe1e44c07b9cc64688542',
         'target_origin': ['caller_parameter:path'],
     },
 
     'scripts/run_release_stage_owner.py': {
         'classification': 'exempt',
         'reason': 'owned_ephemeral_reclamation',
-        'sha256': 'bdcb9e5d3435bc16900992fd21c6b915460343e198904f66bd7657b727ceeb52',
+        'sha256': '12b85c4933d539ed1371308ad561f58f73a1813cdc4c597245cf8067deb22ebd',
         'target_origin': ['caller_parameter:path'],
-        'evidence': '.tmp/093l-producer-review.json',
+        'evidence': 'docs/repair/evidence/px1067-finish-2026-11-11/nov26-native-supervisor-envelope-wiring.json',
     },
 
     'scripts/sanitize_tree.py': {
@@ -2096,7 +2096,7 @@ DECLARED_OUTPUT_TARGET_RECONCILED.update({
     'scripts/build_release_successor_configs.py': {
         'classification': 'exempt',
         'reason': 'declared_output_target',
-        'sha256': 'ab0dd2ee2ddcb1c23a942d9a01dd5d5e34029a2c5f9f150b9088b9bfd5df65dc',
+        'sha256': '9e47cd78808f54158a8965fa82fb95e8553de77435ac3c483b90ffcb03e2037b',
         'target_origin': ['caller_parameter:automation_output', 'caller_parameter:path', 'caller_parameter:stage_output'],
     },
 
@@ -3192,7 +3192,7 @@ DECLARED_OUTPUT_TARGET_RECONCILED.update({
     'scripts/run_release_candidate.py': {
         'classification': 'exempt',
         'reason': 'declared_output_target',
-        'sha256': '150297522643049cdc3a5fe3eae4121e9c1a8a1743694aebda4c7de77d8ab233',
+        'sha256': 'f418560a6e742828176dfcc0166cecc4b1e87e56293fe1e44c07b9cc64688542',
         'target_origin': ['caller_parameter:path'],
     },
 
@@ -3293,15 +3293,71 @@ REVIEWED_PRODUCER_CUSTODY.update({
     'scripts/run_release_candidate.py': {
         'classification': 'exempt',
         'reason': 'declared_output_target',
-        'sha256': '150297522643049cdc3a5fe3eae4121e9c1a8a1743694aebda4c7de77d8ab233',
+        'sha256': 'f418560a6e742828176dfcc0166cecc4b1e87e56293fe1e44c07b9cc64688542',
         'target_origin': ['caller_parameter:path'],
         'evidence': 'docs/repair/evidence/px1067-finish-2026-11-11/nov23-planned-mode-hygiene-repair.json',
     },
 
 })
 
-# Exact source re-review: bounded native supervisor wiring and validation clock alignment.
-REVIEWED_PRODUCER_CUSTODY.update({'scripts/run_release_stage_owner.py': {'classification': 'exempt', 'reason': 'owned_ephemeral_reclamation', 'sha256': 'd4b94e4f930f40873322e2476b46cccafa0f990e41c4ebf6732661d606a18206', 'target_origin': ['caller_parameter:path'], 'evidence': 'docs/repair/evidence/px1067-finish-2026-11-11/nov26-native-supervisor-envelope-wiring.json'}})
-
 # Exact review: stable verification identity across authenticated phase publication.
 REVIEWED_PRODUCER_CUSTODY.update({'runtime/verification_inputs.py': {'classification': 'leased', 'reason': 'canonical_lease_intent_owner', 'sha256': 'da70bbc11be878e786ae12d1eecc33b14531fd57eb4e214308632c5f85e9d691', 'target_origin': ['caller_parameter:path'], 'evidence': 'docs/repair/evidence/px1067-finish-2026-11-11/nov27-revision-verification-identity.json'}})
+
+# Exact-source re-review under admission 037619. The live predicate qualified all
+# durable output destinations; the existing classification is unchanged.
+DECLARED_OUTPUT_TARGET_RECONCILED.update({
+    'scripts/build_release_successor_configs.py': {
+        'classification': 'exempt',
+        'reason': 'declared_output_target',
+        'sha256': '79c7740f65992910e9ad6d2733918fd972cf754048db578e3a7794f5ef6aca56',
+        'target_origin': [
+            'caller_parameter:automation_output',
+            'caller_parameter:path',
+            'caller_parameter:stage_output',
+        ],
+        'evidence': '.tmp/093aq-build-config-custody-review-037619.json',
+    },
+})
+REVIEWED_PRODUCER_CUSTODY.update({
+    'scripts/build_release_successor_configs.py': {
+        'classification': 'exempt',
+        'reason': 'declared_output_target',
+        'sha256': '79c7740f65992910e9ad6d2733918fd972cf754048db578e3a7794f5ef6aca56',
+        'target_origin': [
+            'caller_parameter:automation_output',
+            'caller_parameter:path',
+            'caller_parameter:stage_output',
+        ],
+        'evidence': '.tmp/093aq-build-config-custody-review-037619.json',
+    },
+})
+
+# Exact-source re-review under admission 037627. The live predicate now resolves
+# os.replace's destination; direct source tracing confirms all durable paths are
+# caller/config supplied and confined to the project root.
+DECLARED_OUTPUT_TARGET_RECONCILED.update({
+    'scripts/run_release_candidate.py': {
+        'classification': 'exempt',
+        'reason': 'declared_output_target',
+        'sha256': '68ae5780ebfb43869fab14d0c71c8d5e6cb40bb2f8c1fe88bf5f21f50b8c12d3',
+        'target_origin': [
+            'caller_parameter:config',
+            'caller_parameter:path',
+            'caller_parameter:report_path',
+        ],
+        'evidence': '.tmp/093aq-candidate-custody-renewal-037627.json',
+    },
+})
+REVIEWED_PRODUCER_CUSTODY.update({
+    'scripts/run_release_candidate.py': {
+        'classification': 'exempt',
+        'reason': 'declared_output_target',
+        'sha256': '68ae5780ebfb43869fab14d0c71c8d5e6cb40bb2f8c1fe88bf5f21f50b8c12d3',
+        'target_origin': [
+            'caller_parameter:config',
+            'caller_parameter:path',
+            'caller_parameter:report_path',
+        ],
+        'evidence': '.tmp/093aq-candidate-custody-renewal-037627.json',
+    },
+})

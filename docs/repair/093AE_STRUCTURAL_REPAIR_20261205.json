@@ -1,0 +1,9 @@
+{
+  "reviewed_utc": "2026-12-05T02:33:17.165017+00:00",
+  "source": "runtime/structural_integrity.py",
+  "change": "Added equivalence metadata to existing mirrored-control-documents classification; classifier/path rules and mutation surfaces unchanged. Corrected tests to canonical path resolution and consolidated hash behavior. Structural measurement20pass/4fail2107.432s; changed4 tests resolved by3passing focused plus Unicode fixture correction verified in final suite.",
+  "evidence": [
+    ".tmp/093ae-structural-repairs.json",
+    ".tmp/093ae-structural-final-tests.json"
+  ]
+}

@@ -260,13 +260,13 @@ class Config:
             raise AutomationBlocked("candidate and predecessor IDs must differ")
         current=raw["schema_version"]==CURRENT_CONFIG_SCHEMA
         reference=None
+        artifact = raw.get("artifact")
         if current:
             from runtime.release_source_identity import release_configuration_relative
             if path.resolve()!=root/release_configuration_relative(candidate_id,"automation"):
                 raise AutomationBlocked("current automation config must migrate to its closed native derived-control locator")
             from runtime.release_source_identity import current_campaign
             identity=raw.get("identity")
-            artifact=raw.get("artifact")
             if not current_campaign(root) or type(identity) is not dict or set(identity)!={"identity_kind","source_freeze"} or identity["identity_kind"]!="standalone_current_campaign":
                 raise AutomationBlocked("current automation requires exact native source identity")
             reference=identity["source_freeze"]
@@ -279,6 +279,12 @@ class Config:
         digest = "" if current else _required(raw, "artifact_sha256").lower()
         if not current and not SHA256_RE.fullmatch(digest):
             raise AutomationBlocked("artifact_sha256 is invalid")
+        if current:
+            if not isinstance(artifact, dict):
+                raise AutomationBlocked("current automation requires an exact planned artifact object")
+            artifact_path = artifact["path"]
+        else:
+            artifact_path = _required(raw, "artifact")
         prefix = _required(raw, "evidence_prefix")
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,79}", prefix):
             raise AutomationBlocked("evidence_prefix is not path-safe")
@@ -307,7 +313,6 @@ class Config:
                 )
             owners[step] = tuple(parsed)
         cards = owners["card_reconcile"]
-        first, second, third, fourth = cards
         if any("python" not in Path(command[0]).name.lower() for command in cards):
             raise AutomationBlocked("card_reconcile commands must use Python")
         installed_relative = installed_summary.relative_to(root).as_posix()
@@ -377,7 +382,7 @@ class Config:
             predecessor_campaign_id=predecessor,
             repair_campaign_id=_required(raw, "repair_campaign_id"),
             evidence_prefix=prefix,
-            artifact=_inside(root, artifact["path"] if current else _required(raw, "artifact"), "artifact"),
+            artifact=_inside(root, artifact_path, "artifact"),
             artifact_sha256=digest,
             artifact_size=artifact_size,
             artifact_mtime_ns=artifact_mtime_ns,
@@ -391,7 +396,7 @@ class Config:
             fresh_paths=fresh_paths,
             owners=owners,
             identity_kind="standalone_current_campaign" if current else "git",
-            source_freeze_reference=dict(reference) if current else None,
+            source_freeze_reference=dict(reference) if reference is not None else None,
             artifact_state="planned" if current else "committed_legacy",
         )
         return current_observed_configuration(result) if current else result
@@ -675,8 +680,12 @@ def readiness(config: Config) -> dict[str, Any]:
                     and repair_phase in {"repair_frozen", "revision_reconciled"}
                     and cleared_campaign_can_be_superseded(release)
                 )
-            active_kind = _invalid_active_predecessor_kind(config, release)
-            if release.get("state") == "active":
+            active_kind = (
+                _invalid_active_predecessor_kind(config, release)
+                if not established
+                else None
+            )
+            if not established and release.get("state") == "active":
                 retained_passes = [
                     name
                     for name in RELEASE_STAGE_PHASES
@@ -817,7 +826,22 @@ def _derived_count(receipt: object, key: str) -> int:
     values = _find_named(receipt, re.sub(r"[^a-z0-9]", "", key.lower()))
     if not values:
         raise AutomationBlocked(f"exhaustive receipt omits {key}")
-    counts = [len(value) if isinstance(value, list) else int(value) for value in values]
+    counts: list[int] = []
+    for value in values:
+        if isinstance(value, list):
+            count = len(value)
+        elif isinstance(value, int) and not isinstance(value, bool):
+            count = value
+        elif isinstance(value, str):
+            try:
+                count = int(value)
+            except ValueError as exc:
+                raise AutomationBlocked(f"exhaustive receipt has an invalid {key} value") from exc
+        else:
+            raise AutomationBlocked(f"exhaustive receipt has an invalid {key} value")
+        if count < 0:
+            raise AutomationBlocked(f"exhaustive receipt has a negative {key} value")
+        counts.append(count)
     if len(set(counts)) != 1:
         raise AutomationBlocked(f"exhaustive receipt has conflicting {key} values")
     return counts[0]
@@ -1083,9 +1107,12 @@ def _prepare_identity_manifest(config: Config) -> dict[str, Any]:
 
     if config.identity_kind=="standalone_current_campaign":
         from runtime.release_repository_context import verify_source_anchor
-        if config.identity_path_manifest!=config.root/config.source_freeze_reference["path"]:
+        reference = config.source_freeze_reference
+        if reference is None:
+            raise AutomationBlocked("current identity requires a source-freeze reference")
+        if config.identity_path_manifest!=config.root/reference["path"]:
             raise AutomationBlocked("current source input locator differs from native reference")
-        verified=verify_source_anchor(config.root,config.source_freeze_reference,require_live=True)
+        verified=verify_source_anchor(config.root,reference,require_live=True)
         return {"identity_kind":config.identity_kind,"source_freeze":verified["reference"],"git_acceptance":{"state":"deferred_by_owner","satisfied":False}}
     from runtime.release_identity import _release_dirty_state
 
@@ -1096,10 +1123,21 @@ def _prepare_identity_manifest(config: Config) -> dict[str, Any]:
     dirty = _release_dirty_state(config.root)
     if dirty.get("classifier_errors"):
         raise AutomationBlocked("release source classification is invalid")
-    source_paths = sorted(set(dirty.get("blocking_paths", ())), key=str.casefold)
+    def path_set(value: object, label: str) -> set[str]:
+        if not isinstance(value, (list, tuple, set)):
+            raise AutomationBlocked(f"release source {label} must be a path collection")
+        result: set[str] = set()
+        for path in value:
+            if not isinstance(path, str) or not path:
+                raise AutomationBlocked(f"release source {label} contains an invalid path")
+            result.add(path)
+        return result
+
+    source_paths = sorted(path_set(dirty.get("blocking_paths", ()), "blocking_paths"), key=str.casefold)
     manifest_path = config.relative(config.identity_path_manifest)
     mutable_paths = sorted(
-        set(dirty.get("mutable_control_paths", ())), key=str.casefold
+        path_set(dirty.get("mutable_control_paths", ()), "mutable_control_paths"),
+        key=str.casefold,
     )
     if manifest_path not in mutable_paths:
         mutable_paths.append(manifest_path)
@@ -1149,6 +1187,8 @@ class SubprocessOwners:
         environment = dict(os.environ)
         environment.update(PYTHONDONTWRITEBYTECODE="1", PYTHONPATH=str(self.config.root))
         if self.config.identity_kind == "standalone_current_campaign":
+            if not admission_event_id:
+                raise AutomationBlocked("current release owner requires a native admission event")
             environment["PX_RELEASE_ADMISSION_EVENT_ID"] = admission_event_id
             environment.pop("PX_RELEASE_INSTALL_ADMISSION_EVENT_ID", None)
             if install_admission_event_id:
@@ -1358,6 +1398,8 @@ def next_pending_step(config: Config, owners: OwnerRunner) -> str | None:
     value = _object(config.automation_state)
     if value.get("schema_version") != STATE_SCHEMA or value.get("candidate_id") != config.candidate_id:
         raise AutomationBlocked("automation state identity is invalid")
+    from runtime.release_recovery import verify_journal_history
+    verify_journal_history(config, value)
     steps = value.get("steps")
     if not isinstance(steps, dict):
         raise AutomationBlocked("automation state steps are invalid")
@@ -1382,6 +1424,23 @@ def execute_next(
     config: Config, owners: OwnerRunner, *, admission_event_id: str, gap_id: str,
     install_admission_event_id: str | None = None,
 ) -> dict[str, Any]:
+    if config.identity_kind == "standalone_current_campaign" and config.automation_state.exists():
+        journal_value = _object(config.automation_state)
+        steps = journal_value.get("steps", {})
+        interrupted = [
+            step for step in STEP_ORDER
+            if isinstance(steps.get(step), dict)
+            and steps[step].get("status") in {"failed", "running"}
+        ]
+        if interrupted:
+            if len(interrupted) != 1:
+                raise AutomationBlocked("one failed or interrupted step is required for recovery")
+            from runtime.release_recovery import prepare_resume, stage_config
+            prepare_resume(config, admission_event_id=admission_event_id, gap_id=gap_id)
+            recovered_step = interrupted[0]
+            config = stage_config(config, recovered_step)
+            if isinstance(owners, SubprocessOwners):
+                owners.config = config
     step = next_pending_step(config, owners)
     if step is None:
         raise AutomationBlocked("candidate already has every step passed")
@@ -1421,20 +1480,25 @@ def execute_next(
     }
 
 
-class ReadOnlyOwners:
+class ReadOnlyOwners(SubprocessOwners):
     """Postcondition verifier that never constructs the resource manager."""
 
     def __init__(self, config: Config):
         self.config = config
 
     def run(
-        self, step: str, commands: tuple[tuple[str, ...], ...]
+        self,
+        step: str,
+        commands: tuple[tuple[str, ...], ...],
+        *,
+        admission_event_id: str | None = None,
+        install_admission_event_id: str | None = None,
     ) -> Mapping[str, Any]:
+        _ = (step, commands, admission_event_id, install_admission_event_id)
         raise AutomationBlocked("read-only verifier cannot execute owners")
 
     def verify(self, step: str) -> None:
-        # SubprocessOwners.verify uses only self.config and performs no owner launch.
-        SubprocessOwners.verify(self, step)
+        super().verify(step)
 
 
 class LedgerCampaignGovernance:
@@ -1651,7 +1715,8 @@ def execute_all(
     report_path = _inside(config.root, report_path, "campaign_report")
     if report_path.exists():
         raise AutomationBlocked(f"campaign report already exists: {report_path}")
-    governance = governance or LedgerCampaignGovernance(config, gap_id)
+    if governance is None:
+        governance = LedgerCampaignGovernance(config, gap_id)
     started = _now()
     stages: list[dict[str, Any]] = []
     failure: str | None = None

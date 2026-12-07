@@ -1,0 +1,86 @@
+{
+  "schema_version": "px.policy/1.0",
+  "id": "declared-output-target",
+  "version": "1.0.0",
+  "status": "active",
+  "summary": "Defines the only evidence by which a mutating producer may be classified as a caller-directed output operation (declared_output_target) rather than an independently owned durable-state producer. Writing durable output does not confer ownership of that output's lifecycle; the classification records where custody actually lives, and never authorises writing an arbitrary path.",
+  "applies_to": [
+    "registry/mutating_producers.json",
+    "runtime/mutating_producer_registry.py",
+    "runtime/effect_surface.py"
+  ],
+  "distinction": {
+    "caller_directed_output": "The producer writes to a destination whose value is supplied by its caller (a parameter, a validated self-owned root derived from a constructor parameter, or a governed temporary region). The caller owns placement, retention and lifecycle. The producer may be classified declared_output_target.",
+    "self_owned_persistent_state": "The producer resolves a durable location itself (a module constant, a package-relative path, a fixed application directory) and manages its contents across runs. It remains unclassified until it cites a lease/intent owner, a custody owner, or a lifecycle owner.",
+    "governed_temporary_resource": "The producer creates a temporary region it both owns and removes within one scope. This is owned_ephemeral_reclamation, not declared_output_target; it is not an output contract.",
+    "reclamation": "Deletion, replacement, cleanup and recursive reclamation are never authorised by this policy. They remain subject to recoverable-reclamation registration or resource-lifecycle ownership."
+  },
+  "predicate": {
+    "id": "declared_output_target/2",
+    "all_of": [
+      {
+        "condition": "target_provenance",
+        "statement": "Every durable filesystem write in the producer resolves to an allowed origin.",
+        "allowed_origins": [
+          "caller_parameter: the written path is a parameter of the writing function, or derived from one (attribute access, join, subscript, or a single-assignment local backed by it)",
+          "validated_self_root: a self attribute assigned in __init__ from a constructor parameter and additionally contained by a construction-time guard (for example an _inside/allowed-root check that raises on escape)",
+          "governed_temp_region: a TemporaryDirectory/mkdtemp region created and removed inside the same scope"
+        ],
+        "excludes": [
+          "module-level literal or constant paths",
+          "package-relative paths resolved by the producer itself",
+          "paths returned by a function of unknown origin",
+          "naming conventions, suffixes, or directory names as evidence"
+        ]
+      },
+      {
+        "condition": "authorization",
+        "statement": "The producer must not be the authority for the destination. A caller-supplied path is not proof of authorization: the caller's own admitted write scope governs it. The classification asserts that the producer performs no authorization decision of its own and therefore cannot widen scope."
+      },
+      {
+        "condition": "ownership",
+        "statement": "The producer creates or manages no durable state outside the declared write, and holds no state across invocations whose lifecycle it controls."
+      },
+      {
+        "condition": "containment",
+        "statement": "Where the producer resolves a root itself, canonical containment is enforced (component-aware relative check, no traversal, no sibling-prefix confusion, no symlink escape) by an existing guard. Producers whose targets come from caller parameters without their own resolution rely on the caller's containment and must not perform path concatenation from untrusted segments."
+      },
+      {
+        "condition": "mutation_coverage",
+        "statement": "Every filesystem mutation the producer performs, including indirect writes through helpers it calls within the same file, is accounted for. A producer that delegates a write to a helper with an unresolvable target is unresolved."
+      },
+      {
+        "condition": "destructive_effects",
+        "statement": "Any destructive site remains governed by the existing recoverable-reclamation or resource-lifecycle registration; this policy neither grants nor implies it."
+      },
+      {
+        "condition": "evidence",
+        "statement": "The classification records the target origin, the authorization boundary, and the enforcing mechanism. An entry lacking any of the three is rejected."
+      }
+    ],
+    "on_any_condition_unestablished": "unresolved"
+  },
+  "non_overrides": [
+    "policies/artifact-preservation.json",
+    "policies/contained-execution.json",
+    "policies/resource-lifecycle-retention.json",
+    "policies/canonical-owner.json"
+  ],
+  "enforcement": {
+    "mechanism": "runtime/declared_output_target.py evaluates the predicate deterministically from the abstract syntax tree and the effect-surface discovery. It assigns no classification; it returns a verdict with evidence or a precise unresolved reason.",
+    "integration": "runtime/mutating_producer_registry.default_classification accepts a source-backed verdict only; the published registry stays refused while any producer is unresolved.",
+    "determinism": "The evaluation uses only Python-grammar structure and the canonical effect-surface discovery. It performs no type inference beyond explicit annotations, no filename matching, and no string heuristics.",
+    "fail_closed": "Every condition that cannot be established yields unresolved. A classification cannot be produced by assigning the label; only the predicate can produce it.",
+    "audit_required": "Existing declared_output_target entries are subject to the same predicate. Prior publication is not evidence."
+  },
+  "invariants": [
+    "The classification never authorises a write outside the caller's admitted scope.",
+    "The classification never covers a destructive site.",
+    "The classification never covers self-owned durable state.",
+    "No producer is classified by name, suffix, directory, or generated-table history."
+  ],
+  "evidence_requirements": {
+    "per_classification": ["target_origin", "authorization_boundary", "enforcement_mechanism"],
+    "recorded_at": "docs/repair/evidence/day1-declared-output-target-audit.json"
+  }
+}

@@ -65,6 +65,19 @@ def _original_path(path: Path, label: str) -> Path:
         raise OwnerBlocked(f"unsafe or linked {label} path") from error
 
 
+def _package_build_argv(config: Config) -> list[str]:
+    """Exact argv of the closed native `package-build` owner role.
+
+    The role admits only the native Node executable running the repository's own
+    VSIX packager. A missing Node is a hard stop: the package cannot be built by
+    any other runner, so this fails closed rather than falling back.
+    """
+    node = shutil.which("node")
+    if not node:
+        raise OwnerBlocked("Node.js is required to build the VSIX package")
+    return [str(Path(node).resolve()), str(config.root / "extension/scripts/package-vsix.js")]
+
+
 def load_object(path: Path) -> dict[str, Any]:
     _original_path(path, "JSON input")
     value = json.loads(path.read_text(encoding="utf-8"))
@@ -241,10 +254,12 @@ def private_installation_root(config: Config) -> Path:
     return config.root / release_private_installation_relative(config.candidate_id)
 
 
-def extension_identity(config: Config) -> dict[str, str]:
+def extension_identity(config: Config | Path) -> dict[str, str]:
     from runtime.archive_io import reject_path_links, portable_member_name
     from runtime.json_io import load_json_object
-    path = config.root / "extension/package.json"
+
+    root = config.root if isinstance(config, Config) else Path(config)
+    path = root / "extension/package.json"
     reject_path_links(path)
     package = load_json_object(path, max_bytes=1024 * 1024)
     for key in ("name", "publisher"):
@@ -856,13 +871,18 @@ class ProductionEffects:
         if path.exists():
             raise OwnerBlocked(f"fresh owner output already exists: {path}")
         probe = path.with_name(f".{path.name}.{uuid4().hex}.probe")
+        created = False
         try:
             with probe.open("x", encoding="utf-8", newline="\n") as stream:
+                created = True
                 stream.write("probe\n")
                 stream.flush()
                 os.fsync(stream.fileno())
         finally:
-            if probe.exists():
+            # Only remove the probe this call actually created. If exclusive
+            # creation failed, the path belongs to someone else and deleting it
+            # would destroy an existing file (colliding probe UUID).
+            if created and probe.exists():
                 probe.unlink()
 
     def receipt(
@@ -1052,6 +1072,14 @@ class ProductionEffects:
         if config.identity_kind == "standalone_current_campaign":
             from runtime.release_source_identity import capture_release_source_identity
             identity_manifest(config)
+            # Reapply identity only for a cleared successor that has not yet been applied.
+            # An already-active, source-valid successor is a different shape: applying again
+            # would be a replay of a completed transition.
+            current = release(config)
+            established = already_established_successor(config, current)
+            if established and current.get("state") == "active":
+                return self.receipt(config,"identity",{"schema_version":"px.single-identity-transition-receipt/1.0",
+                    "campaign_id":config.candidate_id,"already_applied":True,"valid":True})
             status=apply_release_identity(config.root,source_freeze_reference=config.source_freeze_reference)
             source=capture_release_source_identity(config.root,version=authoritative_version(config.root))
             if not status.get("valid") or not source.get("valid"):

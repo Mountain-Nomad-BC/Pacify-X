@@ -117,19 +117,27 @@ def test_preserved_evidence_reparse_is_explained_but_product_reparse_is_not(
 
 
 def test_exact_terminal_predecessor_accepts_only_intact_stale_group_receipts() -> None:
-    rows = [
-        {"group": "passed-before-change", "passed": True, "fresh": False, "current": False},
-        {"group": "failed-predecessor", "passed": False, "fresh": False, "current": False},
-    ]
+    passed_stale = {"group": "passed-before-change", "passed": True, "fresh": False, "current": False}
+    assert _terminal_predecessor_intentionally_stale(True, [passed_stale])
+    assert not _terminal_predecessor_intentionally_stale(False, [passed_stale])
 
-    assert _terminal_predecessor_intentionally_stale(True, rows)
-    assert not _terminal_predecessor_intentionally_stale(False, rows)
-    assert not _terminal_predecessor_intentionally_stale(
-        True, [{"group": "missing-receipt", "passed": None, "fresh": False, "current": False}]
-    )
+    for row in (
+        {"group": "failed-predecessor", "passed": False, "fresh": False, "current": False},
+        {"group": "missing-receipt", "passed": None, "fresh": False, "current": False},
+        {"group": "corrupt-receipt", "passed": False, "fresh": False, "current": False},
+        {"group": "stale-index-only", "passed": True, "fresh": True, "current": False},
+        {"group": "still-current", "passed": True, "fresh": False, "current": True},
+    ):
+        assert not _terminal_predecessor_intentionally_stale(True, [row])
+
     assert _terminal_predecessor_intentionally_stale(
         True,
         [{"section": "testing-governance", "passed": True, "fresh": False, "current": False}],
+        identity_key="section",
+    )
+    assert not _terminal_predecessor_intentionally_stale(
+        True,
+        [{"section": "unpassed-section", "passed": False, "fresh": False, "current": False}],
         identity_key="section",
     )
 
@@ -156,6 +164,70 @@ def test_cleanup_denominator_preserves_durable_tmp_evidence_and_release_custody(
     assert ".tmp/audit_walks_plans" not in displays
     assert ".tmp/ledger-payloads" not in displays
     assert any("release-wheelhouse" in item["path"] for item in preserved)
+
+
+def test_release_resume_pytest_basetemps_are_quarantined_with_reparse_points(
+    tmp_path: Path, monkeypatch,
+) -> None:
+    root = tmp_path / "repo"
+    temp = tmp_path / "system-temp"
+    temp.mkdir()
+    monkeypatch.setenv("TEMP", str(temp))
+    target = tmp_path / "fixture-target"
+    target.mkdir()
+    workspace_paths = (
+        ".agentic_engineering_os_px/runtime-core/release/resume-development/integration-test-workspace",
+        ".agentic_engineering_os_px/runtime-core/release/resume-development/integration-regression-workspace",
+    )
+    for relative in workspace_paths:
+        workspace = root / relative
+        workspace.mkdir(parents=True)
+        (workspace / "retained.txt").write_text(relative, encoding="utf-8")
+        (workspace / "pytest-current").symlink_to(target, target_is_directory=True)
+
+    targets, _ = cleanup_targets(root)
+    target_rows = {
+        row["display_path"]: row for row in targets
+        if row["display_path"] in workspace_paths
+    }
+
+    assert set(target_rows) == set(workspace_paths)
+    assert all(
+        row["classification"] == "DISPOSABLE_CERTIFICATION_TRANSIENT"
+        and row["owner"] == "release-resume-integration-test-owner"
+        for row in target_rows.values()
+    )
+
+    manifest = Path("evidence/release/pre-candidate-quarantine-manifest.json")
+    receipt = quarantine(
+        root,
+        manifest,
+        run_id="release-resume-basetemp",
+        expected_target_paths=[row["path"] for row in targets],
+    )
+
+    assert receipt["valid"] is True
+    for relative in workspace_paths:
+        destination = (
+            root / ".quarantine/release-resume-basetemp/workspace" / relative
+        )
+        link = destination / "pytest-current"
+        assert not (root / relative).exists()
+        assert (destination / "retained.txt").read_text(encoding="utf-8") == relative
+        assert link.is_symlink()
+        assert link.resolve() == target
+
+    with patch(
+        "runtime.resource_lifecycle.resource_status",
+        return_value={
+            "valid": True,
+            "active_processes": 0,
+            "active_paths": 0,
+            "cleanup_failures": 0,
+        },
+    ):
+        validation = validate_quarantine(root, manifest)
+    assert validation["valid"] is True
 
 
 def test_cleanup_discovers_nested_generated_roots_and_preserves_extension_dist(
@@ -334,6 +406,40 @@ def _stub_projections(monkeypatch, *, lineage_valid: bool = True) -> None:
     from scripts import run_release_stage_owner as rso
 
     monkeypatch.setattr(rso, "already_established_successor", lambda *_a, **_k: lineage_valid)
+
+
+def test_already_established_successor_accepts_active_source_valid_identity(tmp_path, monkeypatch) -> None:
+    from types import SimpleNamespace
+    from scripts import run_release_stage_owner as owner
+    from runtime.release_campaign import STAGES
+
+    root = tmp_path
+    config = SimpleNamespace(
+        root=root,
+        candidate_id="candidate-093ah",
+        predecessor_id="candidate-093ag",
+    )
+    state = {
+        "campaign_id": "candidate-093ah",
+        "state": "active",
+        "apply_count": 1,
+        "identity": {"release_identity_sha256": "fixture"},
+        "active_claim": None,
+        "stages": {name: {"status": "pending"} for name in STAGES},
+        "supersedes": {
+            "campaign_id": "candidate-093ag",
+            "archive": "evidence/release/failed-093ag.json",
+            "archive_sha256": "fixture-archive",
+        },
+    }
+    monkeypatch.setattr(owner, "_valid_supersession_archive", lambda *_args: True)
+    monkeypatch.setattr(owner, "_archive_binding", lambda *_args: "fixture-archive")
+    monkeypatch.setattr(
+        "runtime.release_campaign.release_campaign_status",
+        lambda *_args, **_kwargs: {"valid": True},
+    )
+
+    assert owner.already_established_successor(config, state) is True
 
 
 def test_planned_mode_defers_artifact_identity(tmp_path, monkeypatch) -> None:

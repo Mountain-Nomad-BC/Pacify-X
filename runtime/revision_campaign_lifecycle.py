@@ -256,7 +256,18 @@ def advance_release_phase(root: Path, *, before: str, after: str, admission_even
             if retained_prefix:
                 verification = release_campaign_status(root, verify_source=True)
                 retained_prefix = verification.get("valid") is False and bool(verification.get("errors"))
-            if not pre_identity and not terminal_stage and not retained_prefix:
+            invalid_unused_identity = (
+                before == "revision_reconciled"
+                and release.get("state") == "active"
+                and release.get("apply_count") == 1
+                and isinstance(release.get("identity"), dict)
+                and release.get("active_claim") is None
+                and all(row.get("status") == "pending" for row in release.get("stages", {}).values())
+            )
+            if invalid_unused_identity:
+                verification = release_campaign_status(root, verify_source=True)
+                invalid_unused_identity = verification.get("valid") is False and bool(verification.get("errors"))
+            if not pre_identity and not terminal_stage and not retained_prefix and not invalid_unused_identity:
                 raise RevisionCampaignBlocked("rewind requires exact terminal pre-identity or release-stage failure")
         state["phase"] = after
         history = state.setdefault("phase_history", [])

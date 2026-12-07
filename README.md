@@ -194,7 +194,7 @@ These exact counts are checked automatically for drift; ordinary users do not ne
 
 | Layer | Exact count |
 |---|---:|
-| Runtime modules | 481 |
+| Runtime modules | 482 |
 | Contracts | 214 |
 | Registry artifacts | 532 |
 | Tool and support scripts | 235 |

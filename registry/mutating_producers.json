@@ -1,6 +1,6 @@
 {
   "authority": "Phase 1C classification of every mutating producer as leased (uses the canonical lease+intent path) or exempt (proven reason). Fails closed on any new unclassified producer.",
-  "producer_count": 357,
+  "producer_count": 358,
   "producers": {
     ".px/skills/analyze-repository-intelligence/scripts/authoritative_agents_md_generator.py": {
       "classification": "exempt",
@@ -810,7 +810,7 @@
       "classification": "leased",
       "effects": "filesystem_mutation, process",
       "reason": "canonical_lease_intent_owner",
-      "source_sha256": "b192de9206ca11e74e6e957be56da7da85f8acde3edd3619a1745a3a0fd94609"
+      "source_sha256": "6c533e8c88df3430be72a3b7dbf346eff956b167bfd2867a3cd6d0a76e3f432a"
     },
     "runtime/mutation_queue.py": {
       "classification": "exempt",
@@ -1021,6 +1021,12 @@
       "effects": "filesystem_mutation",
       "reason": "owned_durable_resource",
       "source_sha256": "bc8e614dfda22b784e4510912394f873e111bf2719699ebd3840cae6e554c32e"
+    },
+    "runtime/release_recovery.py": {
+      "classification": "exempt",
+      "effects": "filesystem_mutation",
+      "reason": "owned_durable_resource",
+      "source_sha256": "81f0c6cb95e2935f8542a4d55adda98a526ea3fdb6d037861da0a73c8fd5f4cb"
     },
     "runtime/release_repository_context.py": {
       "classification": "exempt",
@@ -1680,7 +1686,7 @@
       "classification": "exempt",
       "effects": "filesystem_mutation, process",
       "reason": "declared_output_target",
-      "source_sha256": "ab0dd2ee2ddcb1c23a942d9a01dd5d5e34029a2c5f9f150b9088b9bfd5df65dc"
+      "source_sha256": "9e47cd78808f54158a8965fa82fb95e8553de77435ac3c483b90ffcb03e2037b"
     },
     "scripts/build_semantic_capability_index.py": {
       "classification": "leased",
@@ -2088,7 +2094,7 @@
       "classification": "exempt",
       "effects": "filesystem_mutation, process",
       "reason": "declared_output_target",
-      "source_sha256": "150297522643049cdc3a5fe3eae4121e9c1a8a1743694aebda4c7de77d8ab233"
+      "source_sha256": "f418560a6e742828176dfcc0166cecc4b1e87e56293fe1e44c07b9cc64688542"
     },
     "scripts/run_release_candidate_dry.py": {
       "classification": "exempt",
@@ -2106,7 +2112,7 @@
       "classification": "exempt",
       "effects": "filesystem_mutation, network, process",
       "reason": "owned_ephemeral_reclamation",
-      "source_sha256": "d4b94e4f930f40873322e2476b46cccafa0f990e41c4ebf6732661d606a18206"
+      "source_sha256": "12b85c4933d539ed1371308ad561f58f73a1813cdc4c597245cf8067deb22ebd"
     },
     "scripts/sanitize_host_bound_cleanup_evidence.py": {
       "classification": "exempt",
