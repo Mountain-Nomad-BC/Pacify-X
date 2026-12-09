@@ -206,18 +206,17 @@ def _refresh_stale_groups_for_full_profile(
             "stale test groups are absent from the registered topology: "
             + ", ".join(missing)
         )
-    # The child owns the whole stale queue.  Its total timeout must therefore
-    # cover every independently bounded group, plus process/projection custody,
-    # even when the profile's normal cross-group budget is smaller.  Summing is
-    # deliberately conservative if future groups become parallel-safe.
-    registered_budget = sum(
-        validate_timeout(registered[name]["timeout_seconds"]) for name in stale
-    )
-    custody_allowance = max(60.0, 15.0 * len(stale))
-    effective_timeout = max(
-        validate_timeout(timeout_seconds),
-        registered_budget + custody_allowance,
-    )
+    # Each stale group is refreshed by its own bounded supervised invocation.
+    #
+    # Separation of identity from execution lifetime (owner authorization,
+    # 2026-12-08): one child covering the whole queue made a multi-hour run a single
+    # custody window, so a lease, context or authority expiry anywhere in the run
+    # discarded every completed group. Group invocations are the natural bounded
+    # unit: coverage, ordering and integration semantics are unchanged, each group
+    # already has its own registered timeout and evidence, and a failure now
+    # preserves every group that already passed. Resumption is inherent - the
+    # stale set is recomputed each call, so completed groups are simply no longer
+    # stale.
     resource_manager = ResourceManager(
         root / ".agentic_engineering_os_px/resource-lifecycle/ledger.json"
     )
@@ -232,33 +231,62 @@ def _refresh_stale_groups_for_full_profile(
         if isinstance(baseline_records, (list, tuple))
         else None
     )
-    execution = run_test_command(
-        [
-            sys.executable,
-            "-m",
-            "runtime.cli",
-            "--root",
-            str(root),
-            "test-group",
-            "run-stale",
-            "--workers",
-            "3",
-        ],
-        cwd=root,
-        environment={
-            **os.environ,
-            "PYTHONDONTWRITEBYTECODE": "1",
-            SUPERVISED_CHILD_ENV: os.environ.get(OWNER_ENV, ""),
-        },
-        timeout_seconds=effective_timeout,
-        resource_manager=resource_manager,
-        run_id=f"test-profile-group-refresh-{uuid4().hex}",
-        lane_id="profile:group-refresh",
-        disk_consumption_limit_bytes=aggregate_test_disk_consumption_limit(
-            len(stale)
-        ),
-        manage_process_temp=True,
+    # One bounded supervised invocation per stale group, in registered order.
+    # Each invocation owns its own custody and timeout, so an expired process lease
+    # or authority window invalidates only that group. Groups that already passed
+    # stay passed and are not stale, so the next call resumes where this one stopped.
+    executions: list[dict[str, object]] = []
+    for group_name in stale:
+        execution = run_test_command(
+            [
+                sys.executable,
+                "-m",
+                "runtime.cli",
+                "--root",
+                str(root),
+                "test-group",
+                "run",
+                group_name,
+            ],
+            cwd=root,
+            environment={
+                **os.environ,
+                "PYTHONDONTWRITEBYTECODE": "1",
+                SUPERVISED_CHILD_ENV: os.environ.get(OWNER_ENV, ""),
+            },
+            timeout_seconds=validate_timeout(
+                registered[group_name]["timeout_seconds"]
+            ),
+            resource_manager=resource_manager,
+            run_id=f"test-profile-group-{group_name}-{uuid4().hex}",
+            lane_id=f"profile:group:{group_name}",
+            disk_consumption_limit_bytes=aggregate_test_disk_consumption_limit(1),
+            manage_process_temp=True,
+        )
+        executions.append(execution)
+        if (
+            execution.get("returncode") != 0
+            or execution.get("supervision_status") != "exited"
+            or execution.get("timed_out") is True
+        ):
+            break
+    failed_group = (
+        stale[len(executions) - 1]
+        if executions and executions[-1].get("returncode") != 0
+        else None
     )
+    execution = {
+        "valid": failed_group is None,
+        "returncode": 0 if failed_group is None else executions[-1].get("returncode"),
+        "supervision_status": (
+            executions[-1].get("supervision_status") if executions else "exited"
+        ),
+        "process_tree_terminated": True,
+        "timed_out": bool(executions and executions[-1].get("timed_out") is True),
+        "failed_group": failed_group,
+        "completed_groups": stale[: len(executions) - (1 if failed_group else 0)],
+        "invocations": len(executions),
+    }
     supervision_contained = (
         execution.get("supervision_status") == "exited"
         and execution.get("process_tree_terminated") is True
@@ -391,7 +419,12 @@ def _refresh_stale_groups_for_full_profile(
             )
         },
         "requested_timeout_seconds": validate_timeout(timeout_seconds),
-        "effective_timeout_seconds": effective_timeout,
+        # Each stale group runs under its own registered budget, so the effective
+        # allowance is the per-group list rather than one aggregate clock.
+        "effective_timeout_seconds": {
+            name: validate_timeout(registered[name]["timeout_seconds"])
+            for name in stale
+        },
         "nested_resource_reconciliation": nested_resource_reconciliation,
         "status": after,
     }

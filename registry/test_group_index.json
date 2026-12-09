@@ -1827,7 +1827,7 @@
         "scripts/cleanup_python_caches.py"
       ],
       "index_state": "verified",
-      "sha256": "5b139e94e36f2b82f0755381e869d919ad06443e98d8067e7ca84298fb92f1ba"
+      "sha256": "25b0d8e4d7f1b0172de83a5ee344ecda8c655121082176b70c386b07c72c5bbd"
     },
     "runtime/cognitive_assurance.py": {
       "dependencies": [
@@ -4863,7 +4863,7 @@
         "runtime/release_repository_context.py"
       ],
       "index_state": "verified",
-      "sha256": "13d417fa4f4bec8214104434bc0b2ce370d26121dbeaff2144cedd6211ea4ec6"
+      "sha256": "1a86ab77d766092a4996e19c1c7ccc5e3bca5ef219641935ae9287ea45da5aaa"
     },
     "runtime/release_stage_state.py": {
       "dependencies": [
@@ -6303,7 +6303,7 @@
         "runtime/secure_publish.py"
       ],
       "index_state": "verified",
-      "sha256": "1f35b0e326294439c35697b438d440b767d6e017d9883504c29e5d0f9976cec9"
+      "sha256": "7dbe157364e3108a7b9d9cd23d4c37ce145b0b8e11b7907b16251e8f8fc25c94"
     },
     "runtime/source_coverage.py": {
       "dependencies": [
@@ -13172,6 +13172,24 @@
       "index_state": "verified",
       "sha256": "aefa943faeeffc8961170e6f5ae30d7e70fa4c15716cb7a5e2c59c0cdf64a459"
     },
+    "tests/test_release_identity_execution_lifetime.py": {
+      "dependencies": [
+        "conftest.py",
+        "runtime/__init__.py",
+        "runtime/cli.py",
+        "runtime/release_campaign.py",
+        "runtime/release_identity.py",
+        "runtime/release_repository_context.py",
+        "runtime/release_source_identity.py",
+        "runtime/resource_lifecycle.py",
+        "runtime/test_orchestration_lock.py",
+        "runtime/test_profiles.py",
+        "runtime/test_runner.py",
+        "tests/__init__.py"
+      ],
+      "index_state": "verified",
+      "sha256": "bd980811066442692b28daab01cb624e82ce6c2efd67706ba8dbc068deec5046"
+    },
     "tests/test_release_identity_inputs.py": {
       "dependencies": [
         "conftest.py",
@@ -16316,7 +16334,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "process-recovery",
-      "input_sha256": "8ddcd21dee29a93281cc99d2762060593765175ab4632852f3507aacc0bd5a83",
+      "input_sha256": "0affe1ca08f124770bf2feed665c26d89f959a26897bc0e6c2338a372a689a50",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -17001,7 +17019,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "exact-installed",
-      "input_sha256": "8cabd9cb86ed10a27fad2c13718cdb15bfaeee35a171b01898dce25762908626",
+      "input_sha256": "62651dcc909dc4ac8164ddb37907184408518799d4eda72e924d0057db035a16",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -17661,7 +17679,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "release-build",
-      "input_sha256": "e4274d0760d381c3211b1020b777d308266c6158b9df69c39794fa99a8590b9a",
+      "input_sha256": "a50b5c0d7d18e9e02debca5e85ef862440bdd5c23e5bdb7375f2ff1e4d381033",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -18224,7 +18242,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "release-audit",
-      "input_sha256": "58cf06b12831e84122b4e92f8fe9da0caa22968758ce1739607874d1751b11c5",
+      "input_sha256": "232a2a10567c982b57b7c9282e54f7cde39a58f91c2bca399dbe1b022a26a38e",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -18747,7 +18765,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "structural-adversarial",
-      "input_sha256": "c70f6e8f01dfe44e9e8cf76a9716ebda037aaea4973720ab2667593b9398f436",
+      "input_sha256": "c51a7a7bc75a575eee708872618da223f0b79651373df552b617d9585189f978",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -20209,6 +20227,7 @@
         "tests/test_release_feedback_audit.py",
         "tests/test_release_fixed_point.py",
         "tests/test_release_identity_controls.py",
+        "tests/test_release_identity_execution_lifetime.py",
         "tests/test_release_identity_inputs.py",
         "tests/test_release_invariants.py",
         "tests/test_release_mutation_probe.py",
@@ -21895,6 +21914,7 @@
         "tests/test_release_feedback_audit.py",
         "tests/test_release_fixed_point.py",
         "tests/test_release_identity_controls.py",
+        "tests/test_release_identity_execution_lifetime.py",
         "tests/test_release_identity_inputs.py",
         "tests/test_release_invariants.py",
         "tests/test_release_mutation_probe.py",
@@ -22416,7 +22436,7 @@
       "disk_consumption_limit_bytes": 51539607552,
       "disk_work_units": 6,
       "group": "derived-integrity",
-      "input_sha256": "9f58d637897f4ba9cb2e2525293279db92f26d01ab0dba4faab099d0bdfd1cad",
+      "input_sha256": "d58ef0bce87f276c17213d58c42f0ac95858bfb0755777adca7d79bde990586d",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -23286,7 +23306,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "core-a-f",
-      "input_sha256": "88b3af6fd91815978d2b8b71aa48c2f9044fd683ff50bd968fcf8ff15c1ee53a",
+      "input_sha256": "14655ea11178a8fde4a463029fab5e80e37c1ea8bcc2199aed3f89e000542173",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -24505,7 +24525,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "core-g-m",
-      "input_sha256": "1a2a69b73dee6f98e6491fa3e4a243773881916590be0833841b767cc7fbc0ab",
+      "input_sha256": "1c0eef953f5429a2d6002145e64ba1c09b7236e843be2907e5d0de56935fa919",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -25714,6 +25734,7 @@
         "tests/test_release_feedback_audit.py",
         "tests/test_release_fixed_point.py",
         "tests/test_release_identity_controls.py",
+        "tests/test_release_identity_execution_lifetime.py",
         "tests/test_release_identity_inputs.py",
         "tests/test_release_invariants.py",
         "tests/test_release_mutation_probe.py",
@@ -25901,7 +25922,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "core-n-s",
-      "input_sha256": "b02f303d0481a4081990b2e9a54a1481e54652d39acd567554718c33b1e918a2",
+      "input_sha256": "ee643041617cdfe192cacf591c3387067f8ef2c4e26107078dd53fe96ca4acde",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -26525,6 +26546,7 @@
         "tests/test_release_feedback_audit.py",
         "tests/test_release_fixed_point.py",
         "tests/test_release_identity_controls.py",
+        "tests/test_release_identity_execution_lifetime.py",
         "tests/test_release_identity_inputs.py",
         "tests/test_release_invariants.py",
         "tests/test_release_mutation_probe.py",
@@ -26708,7 +26730,7 @@
         "tests/test_workflow_studio.py",
         "tests/workflow_group_owner_fixture.py"
       ],
-      "member_count": 281,
+      "member_count": 282,
       "members": [
         "tests/test_native_bridge_owner.py",
         "tests/test_native_job_operating_probe.py",
@@ -26813,6 +26835,7 @@
         "tests/test_release_fault_campaign.py",
         "tests/test_release_feedback_audit.py",
         "tests/test_release_fixed_point.py",
+        "tests/test_release_identity_execution_lifetime.py",
         "tests/test_release_identity_inputs.py",
         "tests/test_release_invariants.py",
         "tests/test_release_mutation_probe.py",
@@ -27418,7 +27441,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "core-t-z",
-      "input_sha256": "9c4ba04f946a14ad39b64eddf2f37d9916205f4ba5671e6cc347417b915979fc",
+      "input_sha256": "d1ee8b4dec18cf05261601c1c7d7ae051ee8024592463f77b99a9dc50bf641fa",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -27885,10 +27908,10 @@
       "timeout_seconds": 1600.0
     }
   ],
-  "index_sha256": "f5203d6713d07f9177e3352ea74edf19d60f077807612ce800507613a55e09c7",
+  "index_sha256": "db5032dde7a44bffc674853786275cd93d686cb7d47f0257a89579cec439ca95",
   "schema_version": "px.test-group-index/1.2",
-  "test_file_count": 603,
+  "test_file_count": 604,
   "topology_sha256": "0c650c48e4fb4b74a0fe7cf8b952f46dc091dac8b86a77bc0cd2125913dd4890",
-  "tracked_python_file_count": 1437,
-  "verified_file_count": 1437
+  "tracked_python_file_count": 1438,
+  "verified_file_count": 1438
 }
