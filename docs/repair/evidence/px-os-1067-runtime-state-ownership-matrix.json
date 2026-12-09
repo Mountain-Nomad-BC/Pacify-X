@@ -1,0 +1,1599 @@
+{
+  "schema_version": "px.os-1067-runtime-state-ownership-matrix/1.0",
+  "gap_id": "PX-OS-1067",
+  "baseline": {
+    "census_command": ".venv-repair\\Scripts\\python.exe -m runtime.producer_census",
+    "runtime_producers": 68,
+    "effect_records": 480,
+    "filesystem_mutation_labelled_records": 471,
+    "note": "The effect label is a candidate, not proof of persistent filesystem mutation."
+  },
+  "decision_state": "candidate_graph_only_no_owner_approval",
+  "source_review": {
+    "method": "Source inspection of effect call sites and path bindings; Pylance references used to confirm selected cross-module call sites.",
+    "limitations": [
+      "Caller-supplied destinations are not assigned a durable owner by this graph.",
+      "Unknown retention, deletion authority, or approval is recorded as unresolved rather than inferred.",
+      "Candidate owner names identify source components that currently reconcile state; they are not assignments or permissions."
+    ]
+  },
+  "resources": [
+    {
+      "resource_id": "run-scoped-resource-lifecycle",
+      "resource": ".agentic_engineering_os_px/resource-lifecycle/ledger.json, cleanup receipts, and registered run workspaces",
+      "durability": "durable_lifecycle_metadata_for_ephemeral_allocations",
+      "writers": [
+        "runtime/resource_lifecycle.py",
+        "runtime/agent_runtime.py",
+        "runtime/cli.py",
+        "runtime/knowledge_foundry.py",
+        "runtime/personal_record_store.py",
+        "runtime/plan_registry.py",
+        "runtime/process_supervisor.py",
+        "runtime/studio_session_worker.py",
+        "runtime/studio_worker_launch.py",
+        "runtime/test_runner.py",
+        "runtime/tie_experience.py",
+        "runtime/usage_memory.py",
+        "runtime/workflow_studio.py"
+      ],
+      "readers": [
+        "runtime/resource_lifecycle.py",
+        "runtime/agent_runtime.py",
+        "runtime/cli.py",
+        "runtime/knowledge_foundry.py",
+        "runtime/personal_record_store.py",
+        "runtime/plan_registry.py",
+        "runtime/process_supervisor.py",
+        "runtime/studio_session_worker.py",
+        "runtime/test_runner.py",
+        "runtime/tie_experience.py",
+        "runtime/usage_memory.py",
+        "runtime/workflow_studio.py"
+      ],
+      "candidate_owner": [
+        "runtime/resource_lifecycle.py"
+      ],
+      "candidate_owner_evidence": "The existing ResourceManager records allocated paths, run/resource identity, cleanup roots, and reclamation receipts. Its lifecycle role does not establish ownership of unrelated durable state.",
+      "provenance": [
+        "runtime/resource_lifecycle.py",
+        "runtime/cli.py:221-2405",
+        "runtime/personal_record_store.py:124-127",
+        "runtime/plan_registry.py:763-771",
+        "runtime/process_supervisor.py:917-991",
+        "runtime/test_runner.py:186",
+        "runtime/tie_experience.py:228-230",
+        "runtime/usage_memory.py:147-151"
+      ],
+      "retention": "run-scoped resource records and cleanup receipts; exact lifecycle policy applies, while durable product-state retention is separate",
+      "lifecycle": "Allocated resources register beneath cleanup roots and can be reclaimed through ResourceManager; this is the representative ephemeral/run-scoped mechanism.",
+      "authorization": "Resource registration/reclamation is not permanent ownership and does not grant writes to arbitrary durable roots.",
+      "unresolved_questions": [
+        "Which call paths are fully covered by ResourceManager?",
+        "Are cleanup receipt retention and deletion authority aligned with policy?",
+        "Which current effect records are temporary staging rather than persistent product state?"
+      ]
+    },
+    {
+      "resource_id": "agent-studio-state",
+      "resource": "project-root/.agentic_engineering_os_px/studios/agents",
+      "durability": "durable_with_run_scoped_subtrees",
+      "writers": [
+        "runtime/agent_runtime.py",
+        "runtime/studio_models.py",
+        "runtime/studio_session_worker.py"
+      ],
+      "readers": [
+        "runtime/agent_runtime.py",
+        "runtime/studio_api.py",
+        "runtime/studio_session_worker.py"
+      ],
+      "candidate_owner": [
+        "runtime/agent_runtime.py",
+        "runtime/studio_models.py"
+      ],
+      "candidate_owner_evidence": "AgentRuntimeController binds ResourceManager and DurableRunControl to this root; Studio API and worker reopen the run-control state. Candidate only.",
+      "provenance": [
+        "runtime/agent_runtime.py:216",
+        "runtime/agent_runtime.py:551-585",
+        "runtime/studio_api.py:1217",
+        "runtime/studio_session_worker.py:187-237"
+      ],
+      "retention": "unresolved",
+      "lifecycle": "ResourceManager tracks allocated resources; durable agent revisions and run records have distinct lifecycles not yet unified by an accountable authority.",
+      "authorization": "Existing studio authority, run admission, scope lease, and effect controls apply at different boundaries; no standing write grant is established here.",
+      "unresolved_questions": [
+        "Who is the accountable reconciling authority for revisions versus run records?",
+        "What retention and deletion authority applies to each subtree?",
+        "Which concurrent writers are serialized for every durable artifact?"
+      ]
+    },
+    {
+      "resource_id": "workflow-studio-state",
+      "resource": "project-root/.agentic_engineering_os_px/studios/workflows",
+      "durability": "durable_with_run_scoped_subtrees",
+      "writers": [
+        "runtime/workflow_studio.py",
+        "runtime/studio_models.py",
+        "runtime/studio_session_worker.py"
+      ],
+      "readers": [
+        "runtime/workflow_studio.py",
+        "runtime/studio_api.py",
+        "runtime/studio_session_worker.py"
+      ],
+      "candidate_owner": [
+        "runtime/workflow_studio.py",
+        "runtime/studio_models.py"
+      ],
+      "candidate_owner_evidence": "WorkflowStudio binds ResourceManager and DurableRunControl to this root; Studio API and worker reopen run state. Candidate only.",
+      "provenance": [
+        "runtime/workflow_studio.py:369",
+        "runtime/studio_api.py:1317",
+        "runtime/studio_session_worker.py:187-237"
+      ],
+      "retention": "unresolved",
+      "lifecycle": "Allocated worker/request resources are tracked separately from durable workflow revisions and run records.",
+      "authorization": "Existing studio authority and per-run admission/lease/intent controls are distinct; this graph creates no write authority.",
+      "unresolved_questions": [
+        "Who reconciles workflow revisions and run records?",
+        "What are retention, migration, deletion, and recovery rules?",
+        "Is every shared write path serialized?"
+      ]
+    },
+    {
+      "resource_id": "studio-knowledge-model-records",
+      "resource": "project-root/.agentic_engineering_os_px/studios/{knowledge,models}/<identity>/revisions",
+      "durability": "durable_immutable_versioned_records",
+      "writers": [
+        "runtime/studio_models.py"
+      ],
+      "readers": [
+        "runtime/studio_models.py",
+        "runtime/semantic_orchestration.py"
+      ],
+      "candidate_owner": [
+        "runtime/studio_models.py"
+      ],
+      "candidate_owner_evidence": "studio_revision_root selects the knowledge/models roots from an explicit kind; write_versioned_record publishes immutable versioned records under a publication lock. Candidate only.",
+      "provenance": [
+        "runtime/studio_models.py:38-47",
+        "runtime/studio_models.py:216-229",
+        "runtime/studio_models.py:1189-1247",
+        "runtime/semantic_orchestration.py:164-167"
+      ],
+      "retention": "unresolved",
+      "lifecycle": "Versioned records are immutable/no-replace; retirement and reclamation authority are unresolved.",
+      "authorization": "The caller's studio admission/authority remains required; this record creates no standing write permission.",
+      "unresolved_questions": [
+        "Who owns knowledge/model revision histories?",
+        "Which lifecycle and reclamation rules apply to each kind?",
+        "How does T.I.E. usage memory attach to these roots?"
+      ]
+    },
+    {
+      "resource_id": "fleet-session-state",
+      "resource": "injected-store-root/registry.json and per-session state paths",
+      "durability": "durable_shared",
+      "writers": [
+        "runtime/agent_fleet_controls.py"
+      ],
+      "readers": [
+        "runtime/agent_fleet_controls.py"
+      ],
+      "candidate_owner": [
+        "runtime/agent_fleet_controls.py"
+      ],
+      "candidate_owner_evidence": "AgentSessionStore resolves session paths beneath an injected store root, loads state, and performs registration, heartbeat, transition, and reconstruction. Candidate only.",
+      "provenance": [
+        "runtime/agent_fleet_controls.py:296-401",
+        "runtime/agent_fleet_controls.py:455-456",
+        "runtime/agent_fleet_controls.py:809-945"
+      ],
+      "retention": "unresolved",
+      "lifecycle": "State is read across invocations; registry and session records have authenticated/hash and locking/WAL mechanisms, but reclamation authority is not established by this matrix.",
+      "authorization": "Caller supplies the store root; per-operation admission and exact root authority require separate verification.",
+      "unresolved_questions": [
+        "Who controls the injected root?",
+        "What is the session-record retention/reclamation policy?",
+        "How are concurrent registry and per-session updates coordinated?"
+      ]
+    },
+    {
+      "resource_id": "campaign-certification-state",
+      "resource": ".engineering-bootstrap/runtime-core/campaign_state.json and release-preflight evidence",
+      "durability": "durable",
+      "writers": [
+        "runtime/certification_state.py"
+      ],
+      "readers": [
+        "runtime/certification_state.py",
+        "runtime/release_boundary.py"
+      ],
+      "candidate_owner": [
+        "runtime/certification_state.py"
+      ],
+      "candidate_owner_evidence": "Certification state is atomically replaced and its evidence is written beneath the legacy runtime-core release-preflight root. Candidate only.",
+      "provenance": [
+        "runtime/certification_state.py:33",
+        "runtime/certification_state.py:80",
+        "runtime/certification_state.py:183-190"
+      ],
+      "retention": "unresolved",
+      "lifecycle": "Atomic replacement is present; migration from the legacy control root, recovery, and reclamation authority are unresolved.",
+      "authorization": "Must remain under governed per-run authorization; this candidate graph does not authorize writes.",
+      "unresolved_questions": [
+        "Is this canonical campaign state or a projection?",
+        "What migration/recovery and retention rules govern the legacy root?",
+        "Who can authorize deletion?"
+      ]
+    },
+    {
+      "resource_id": "execution-placement-state",
+      "resource": "project-root/.agentic_engineering_os_px/runtime-core/placement",
+      "durability": "durable",
+      "writers": [
+        "runtime/execution_placement.py"
+      ],
+      "readers": [
+        "runtime/execution_placement.py"
+      ],
+      "candidate_owner": [
+        "runtime/execution_placement.py"
+      ],
+      "candidate_owner_evidence": "Placement decisions and capacity reservations are serialized under the fixed project placement root and read back for later operations. Candidate only.",
+      "provenance": [
+        "runtime/execution_placement.py:158",
+        "runtime/execution_placement.py:174-181",
+        "runtime/execution_placement.py:195-234",
+        "runtime/execution_placement.py:618-629"
+      ],
+      "retention": "unresolved",
+      "lifecycle": "Atomic JSON replacement is present; reservation expiry/release exists, but durable decision retention and deletion authority are unresolved.",
+      "authorization": "Per-run task/model admission is distinct from durable root ownership; no standing grant is implied.",
+      "unresolved_questions": [
+        "Who is accountable for reconciling placement decisions?",
+        "Which artifacts are canonical versus regenerable?",
+        "What are concurrency and retention rules for reservations?"
+      ]
+    },
+    {
+      "resource_id": "knowledge-foundry-state",
+      "resource": "project-root/.agentic_engineering_os_px/runtime-core/knowledge-foundry",
+      "durability": "durable_with_generated_candidate_packages",
+      "writers": [
+        "runtime/knowledge_foundry.py"
+      ],
+      "readers": [
+        "runtime/knowledge_foundry.py"
+      ],
+      "candidate_owner": [
+        "runtime/knowledge_foundry.py"
+      ],
+      "candidate_owner_evidence": "Candidate packages are created beneath the fixed candidates root; ResourceManager separately tracks allocated resources. Candidate only.",
+      "provenance": [
+        "runtime/knowledge_foundry.py:806",
+        "runtime/knowledge_foundry.py:854",
+        "runtime/knowledge_foundry.py:912",
+        "runtime/knowledge_foundry.py:1001-1017"
+      ],
+      "retention": "unresolved",
+      "lifecycle": "Candidate package creation is no-replace and bounded; package retention, promotion, and reclamation authority are unresolved.",
+      "authorization": "Publication custody is distinct from candidate creation and must use existing per-run authorization.",
+      "unresolved_questions": [
+        "Which package outputs are authoritative versus regenerable?",
+        "Who authorizes promotion, retention, and deletion?",
+        "How are shared candidates reconciled?"
+      ]
+    },
+    {
+      "resource_id": "retrieval-generation-store",
+      "resource": "caller-configured state_root/{active.json, rollback.json, generations/**}",
+      "durability": "durable_immutable_generations_with_mutable_activation",
+      "writers": [
+        "runtime/retrieval_generation.py"
+      ],
+      "readers": [
+        "runtime/retrieval_generation.py",
+        "runtime/admitted_fabric_integrations.py"
+      ],
+      "candidate_owner": [
+        "runtime/retrieval_generation.py"
+      ],
+      "candidate_owner_evidence": "RetrievalGenerationStore stages immutable manifests and validation receipts, then activates/rolls back using a caller-supplied state_root and explicit supplied_authority flag.",
+      "provenance": [
+        "runtime/retrieval_generation.py:156-202",
+        "runtime/retrieval_generation.py:225-290",
+        "runtime/admitted_fabric_integrations.py:46-48"
+      ],
+      "retention": "unresolved",
+      "lifecycle": "Immutable content-addressed generations coexist with mutable active/rollback pointers; the source root is supplied by the caller.",
+      "authorization": "Activation and rollback require explicit supplied_authority; staging/validation still need governed per-run authorization.",
+      "unresolved_questions": [
+        "Who controls each state_root?",
+        "What is the generation retention/reclamation policy?",
+        "What concurrency mechanism protects active/rollback pointer updates?"
+      ]
+    },
+    {
+      "resource_id": "configured-durable-state-migration",
+      "resource": "caller-configured durable state file plus sibling .migrations/<name>/wal and .history/<name> sidecars",
+      "durability": "authoritative_durable_state_and_recovery_history",
+      "writers": [
+        "runtime/recovery.py"
+      ],
+      "readers": [
+        "runtime/recovery.py"
+      ],
+      "candidate_owner": [],
+      "candidate_owner_evidence": "RecoveryCoordinator accepts explicitly configured durable_state_paths and calls migrate_state; persist_state/migrate_state use the provided file's parent for WAL/history. Direct persist_state callers found by Pylance are tests; runtime migration is coordinator-configured.",
+      "provenance": [
+        "runtime/recovery.py:191-194",
+        "runtime/recovery.py:222-235",
+        "runtime/recovery.py:460-467",
+        "runtime/recovery.py:497-543"
+      ],
+      "retention": "unresolved",
+      "lifecycle": "Explicit version migrations preserve history and WAL state; the actual durable state owner is the subsystem configuring each path.",
+      "authorization": "A configured path is not a grant. Migration apply must remain under the configuring authority's governed per-run admission.",
+      "unresolved_questions": [
+        "Which production components configure durable_state_paths?",
+        "Who owns state versus sidecar history/WAL for each configured path?",
+        "What policy governs history retention and deletion?"
+      ]
+    },
+    {
+      "resource_id": "memory-intelligence-state",
+      "resource": ".memory-control/evidence, offload/objects, offload/pointers, and write-queue",
+      "durability": "durable_shared",
+      "writers": [
+        "runtime/memory_intelligence.py"
+      ],
+      "readers": [
+        "runtime/memory_intelligence.py",
+        "runtime/memory_vault.py",
+        "runtime/workspace_manager.py"
+      ],
+      "candidate_owner": [
+        "runtime/memory_intelligence.py"
+      ],
+      "candidate_owner_evidence": "The module writes evidence, content-addressed offload objects and pointers, and a durable write queue; it also moves completed queue items. Candidate only.",
+      "provenance": [
+        "runtime/memory_intelligence.py:208",
+        "runtime/memory_intelligence.py:816-822",
+        "runtime/memory_intelligence.py:918",
+        "runtime/memory_intelligence.py:1028",
+        "runtime/memory_intelligence.py:1095-1096"
+      ],
+      "retention": "unresolved",
+      "lifecycle": "Content-addressed and queued state is cross-invocation; expiration, purge, and recovery authority are not established here.",
+      "authorization": "Writes require the owning governed operation; this document does not infer a grant from the fixed path.",
+      "unresolved_questions": [
+        "Who owns memory content and offload pointers?",
+        "What retention/deletion policy applies to evidence and objects?",
+        "How are queue replay and concurrent consumers fenced?"
+      ]
+    },
+    {
+      "resource_id": "memory-vault-state",
+      "resource": ".memory-control/lifecycle, lifecycle-authority, index/generations, and index/activation",
+      "durability": "durable_shared",
+      "writers": [
+        "runtime/memory_vault.py",
+        "runtime/workspace_manager.py"
+      ],
+      "readers": [
+        "runtime/memory_vault.py",
+        "runtime/memory_intelligence.py",
+        "runtime/workspace_manager.py"
+      ],
+      "candidate_owner": [
+        "runtime/memory_vault.py",
+        "runtime/workspace_manager.py"
+      ],
+      "candidate_owner_evidence": "MemoryVault writes lifecycle records and generations, validates/reconciles indexes, and activates index heads. Candidate only.",
+      "provenance": [
+        "runtime/memory_vault.py:415-419",
+        "runtime/memory_vault.py:734-785",
+        "runtime/memory_vault.py:848-929"
+      ],
+      "retention": "unresolved",
+      "lifecycle": "Generation and activation records are durable and read back; lifecycle authority is separate from index activation, while deletion authority is unresolved.",
+      "authorization": "Existing memory-operation controls and per-run admission must be retained; no standing write privilege is created.",
+      "unresolved_questions": [
+        "Which component is the one reconciling authority across lifecycle and index state?",
+        "What retention and deletion rules apply to generations?",
+        "What concurrency guarantees apply across multiple processes?"
+      ]
+    },
+    {
+      "resource_id": "operational-event-bus",
+      "resource": "injected bus_root/state.json, head.json, revisions, receipts, and replay records",
+      "durability": "durable_shared",
+      "writers": [
+        "runtime/operational_event_bus.py"
+      ],
+      "readers": [
+        "runtime/operational_event_bus.py",
+        "runtime/agent_fleet_controls.py"
+      ],
+      "candidate_owner": [
+        "runtime/operational_event_bus.py"
+      ],
+      "candidate_owner_evidence": "OperationalEventBus takes bus_root from its caller, appends/replays revisions, and consumes a separate route registry. Candidate only.",
+      "provenance": [
+        "runtime/operational_event_bus.py:34-55",
+        "runtime/operational_event_bus.py:89-118",
+        "runtime/operational_event_bus.py:213-250",
+        "runtime/operational_event_bus.py:320-364"
+      ],
+      "retention": "unresolved",
+      "lifecycle": "Append/replay is durable; the constructor's injected root and caller lifecycle are not equivalent to an owner approval.",
+      "authorization": "Bus publication uses existing publication locking/authority boundaries; root authority must be traced at each constructor.",
+      "unresolved_questions": [
+        "Who approves each bus_root?",
+        "Which consumers can publish versus replay?",
+        "What retention, compaction, and recovery authority applies?"
+      ]
+    },
+    {
+      "resource_id": "operational-gap-ledger",
+      "resource": "registry/operational_gap_ledger.* and evidence/operational-gap-ledger/migration",
+      "durability": "canonical_append_only_control_state",
+      "writers": [
+        "runtime/operational_gap_ledger.py"
+      ],
+      "readers": [
+        "runtime/operational_gap_ledger.py",
+        "runtime/producer_census.py",
+        "ledger validation tools"
+      ],
+      "candidate_owner": [
+        "runtime/operational_gap_ledger.py"
+      ],
+      "candidate_owner_evidence": "The module owns the canonical ledger append, snapshot/head, deltas, locks, segments, and validation paths. Self-custody is evidence, not owner approval.",
+      "provenance": [
+        "runtime/operational_gap_ledger.py:34-40",
+        "runtime/operational_gap_ledger.py:776",
+        "runtime/operational_gap_ledger.py:2131",
+        "runtime/operational_gap_ledger.py:3425-3470",
+        "runtime/operational_gap_ledger.py:4098-4192"
+      ],
+      "retention": "append-only retention contract exists outside this candidate matrix; exact deletion/reclamation authority remains policy-bound",
+      "lifecycle": "Append-only ledger with snapshots, heads, deltas, segment migration, locks, and explicit reclaim artifacts.",
+      "authorization": "Governed admission/checkpoint guards existing ledger writes; this row does not grant further ledger effects.",
+      "unresolved_questions": [
+        "Which existing policy is authoritative for the ledger's retention/reclamation lifecycle?",
+        "What is the approved custody classification for the ledger module itself?"
+      ]
+    },
+    {
+      "resource_id": "output-root-grant-registry",
+      "resource": "registry/producer_output_roots.json",
+      "durability": "durable_policy_registry",
+      "writers": [
+        "runtime/output_roots.py"
+      ],
+      "readers": [
+        "runtime/output_roots.py",
+        "runtime/mutating_producer_registry.py"
+      ],
+      "candidate_owner": [
+        "runtime/output_roots.py"
+      ],
+      "candidate_owner_evidence": "output_roots.py loads and structurally validates root grants and exposes registration; this registry does not establish ownership of runtime self-state.",
+      "provenance": [
+        "runtime/output_roots.py:21",
+        "runtime/output_roots.py:load_registry",
+        "runtime/output_roots.py:validate_registry",
+        "runtime/output_roots.py:register"
+      ],
+      "retention": "durable policy record; retention and deletion authority remain governed by the output-root ADR",
+      "lifecycle": "Grant revocation is preserved as a first-class record; no grants are present in the inherited registry baseline.",
+      "authorization": "Existing output-root grant semantics apply only to caller-directed output roots; not to self-owned state.",
+      "unresolved_questions": [
+        "Does this registry's own write require a separate control-custody decision?",
+        "Which governed actor can approve and revoke entries?"
+      ]
+    },
+    {
+      "resource_id": "plan-registry-state",
+      "resource": "registry/plan_corpus.json, punch_card_ledger.json, registry/planning/rev1xx/**, and project processing-order state",
+      "durability": "durable_shared",
+      "writers": [
+        "runtime/plan_registry.py"
+      ],
+      "readers": [
+        "runtime/plan_registry.py",
+        "runtime/world_state.py",
+        "runtime/release_repository_context.py"
+      ],
+      "candidate_owner": [
+        "runtime/plan_registry.py"
+      ],
+      "candidate_owner_evidence": "Plan registry writes content-addressed corpus/decision/history records, reconciles current status, and reads those records for readiness. Candidate only.",
+      "provenance": [
+        "runtime/plan_registry.py:37-40",
+        "runtime/plan_registry.py:182-240",
+        "runtime/plan_registry.py:347",
+        "runtime/plan_registry.py:621-739",
+        "runtime/plan_registry.py:1351",
+        "runtime/plan_registry.py:1755"
+      ],
+      "retention": "unresolved",
+      "lifecycle": "Immutable content-addressed records and mutable status/ledger records coexist; project processing-order is a separate root.",
+      "authorization": "Readiness/status authority and write admission are distinct; no standing write privilege is inferred.",
+      "unresolved_questions": [
+        "Which subresources share one accountable authority?",
+        "What retention and history archive policy applies?",
+        "How does project processing-order ownership relate to repository registry ownership?"
+      ]
+    },
+    {
+      "resource_id": "project-intelligence-map",
+      "resource": "project-root/.agentic_engineering_os_px/project-map and project-map-history",
+      "durability": "durable_generated_projection",
+      "writers": [
+        "runtime/project_intelligence.py"
+      ],
+      "readers": [
+        "runtime/project_intelligence.py",
+        "runtime/verification_inputs.py",
+        "runtime/world_state.py"
+      ],
+      "candidate_owner": [
+        "runtime/project_intelligence.py"
+      ],
+      "candidate_owner_evidence": "The producer builds, validates, and publishes project-map artifacts and history; the projection is consumed by verification and world-state code. Candidate only.",
+      "provenance": [
+        "runtime/project_intelligence.py:35",
+        "runtime/project_intelligence.py:2977-3002",
+        "runtime/project_intelligence.py:3352"
+      ],
+      "retention": "unresolved",
+      "lifecycle": "Generated and rebuildable behavior is suggested by the producer, but there is no automatic exemption; history and locks need separate retention decisions.",
+      "authorization": "Project-scoped writes still require per-run governed authorization.",
+      "unresolved_questions": [
+        "Which map files are canonical inputs versus derived outputs?",
+        "Who authorizes retention/deletion of history and lock records?",
+        "What is the verified rebuild procedure?"
+      ]
+    },
+    {
+      "resource_id": "provider-routing-registry",
+      "resource": "registry/provider_adapters.json and registry/provider_route_scan.json",
+      "durability": "durable_control_and_scan_state",
+      "writers": [
+        "runtime/provider_gateway.py"
+      ],
+      "readers": [
+        "runtime/provider_gateway.py"
+      ],
+      "candidate_owner": [
+        "runtime/provider_gateway.py"
+      ],
+      "candidate_owner_evidence": "Provider gateway reads adapter declarations and writes route-scan results; adapter registry may be an authored control input while route scan is generated state.",
+      "provenance": [
+        "runtime/provider_gateway.py:41",
+        "runtime/provider_gateway.py:1072"
+      ],
+      "retention": "unresolved",
+      "lifecycle": "Authored adapter policy and generated scan output have different provenance and must not be conflated.",
+      "authorization": "Per-run provider routing controls remain separate from storage ownership.",
+      "unresolved_questions": [
+        "Is provider_adapters actually written by this producer or only read?",
+        "Who owns route-scan regeneration and retention?",
+        "Which operation writes each file?"
+      ]
+    },
+    {
+      "resource_id": "release-control-and-evidence",
+      "resource": ".agentic_engineering_os_px/processing-order, release locks/transactions, registry release projections, and evidence/releases",
+      "durability": "durable_control_and_append_only_evidence",
+      "writers": [
+        "runtime/release_stage_state.py",
+        "runtime/release_campaign.py",
+        "runtime/release_certification.py",
+        "runtime/release_preflight.py",
+        "runtime/release_process_custody.py",
+        "runtime/release_artifacts.py"
+      ],
+      "readers": [
+        "runtime/release_campaign.py",
+        "runtime/release_certification.py",
+        "runtime/release_preflight.py",
+        "runtime/release_repository_context.py",
+        "runtime/world_state.py"
+      ],
+      "candidate_owner": [
+        "runtime/release_stage_state.py",
+        "runtime/release_campaign.py",
+        "runtime/release_certification.py",
+        "runtime/release_preflight.py",
+        "runtime/release_process_custody.py",
+        "runtime/release_artifacts.py"
+      ],
+      "candidate_owner_evidence": "Release identity/campaign, transaction journals, preflight receipts, process custody, and certificates are separate stores with cross-module readers. Candidate only.",
+      "provenance": [
+        "runtime/release_campaign.py:27-29",
+        "runtime/release_certification.py:1296",
+        "runtime/release_certification.py:1500-1544",
+        "runtime/release_certification.py:1639-1661",
+        "runtime/release_preflight.py:34-39",
+        "runtime/release_process_custody.py:58-86"
+      ],
+      "retention": "release evidence retention policy applies to evidence artifacts; control-state retention and revocation policy remain distinct",
+      "lifecycle": "Lock, transaction, certificate, revocation, release-preflight, and process resources have distinct recovery/reclamation paths.",
+      "authorization": "Release gates and governed release authorization are required; this matrix grants neither publication nor certification.",
+      "unresolved_questions": [
+        "Which component reconciles each separate release store?",
+        "What is the approved retention and revocation authority for each artifact?",
+        "Which release-process resource is ephemeral versus durable?"
+      ]
+    },
+    {
+      "resource_id": "remote-provider-profile-state",
+      "resource": "project-root/.agentic_engineering_os_px/runtime-core/remote-models/profiles.json",
+      "durability": "durable_configuration_readback",
+      "writers": [],
+      "readers": [
+        "runtime/remote_provider_profiles.py"
+      ],
+      "candidate_owner": [],
+      "candidate_owner_evidence": "Source binds a fixed profile path and reads/validates configuration; the only mutation-shaped call in the scan is datetime/string replacement.",
+      "provenance": [
+        "runtime/remote_provider_profiles.py:15",
+        "runtime/remote_provider_profiles.py:55"
+      ],
+      "retention": "unresolved",
+      "lifecycle": "No filesystem writer was verified in this producer; ownership of any external profile writer is not identified.",
+      "authorization": "This producer's source is read-only for this path; no write authorization is established.",
+      "unresolved_questions": [
+        "Which producer, if any, writes profiles.json?",
+        "Is the file authored configuration or generated state?"
+      ]
+    },
+    {
+      "resource_id": "semantic-entity-registry",
+      "resource": "project-root/.agentic_engineering_os_px/runtime-core/semantic/entity-registry.json",
+      "durability": "durable_authoritative_candidate",
+      "writers": [
+        "runtime/semantic_entity.py"
+      ],
+      "readers": [
+        "runtime/semantic_entity.py",
+        "runtime/semantic_prefreeze_census.py"
+      ],
+      "candidate_owner": [
+        "runtime/semantic_entity.py"
+      ],
+      "candidate_owner_evidence": "semantic_entity publishes and reads the entity registry; acceptance/lifecycle transitions are explicit in source. Candidate only.",
+      "provenance": [
+        "runtime/semantic_entity.py:337-348",
+        "runtime/semantic_entity.py:550",
+        "runtime/semantic_entity.py:573"
+      ],
+      "retention": "unresolved",
+      "lifecycle": "Proposed/accepted lifecycle states exist; supersession, deletion, and recovery authority are unresolved.",
+      "authorization": "Publication must use existing per-run effect controls; entity lifecycle state is not itself write authority.",
+      "unresolved_questions": [
+        "Who approves acceptance and supersession?",
+        "What retention/reclamation rule applies to retired entities?",
+        "Which readers treat this registry as authoritative?"
+      ]
+    },
+    {
+      "resource_id": "skill-studio-and-projections",
+      "resource": ".px/skills, .agentic_engineering_os_px/studios/skills, and skill-related registry projections",
+      "durability": "durable_authored_and_derived_mixed",
+      "writers": [
+        "runtime/skill_studio.py"
+      ],
+      "readers": [
+        "runtime/skill_studio.py",
+        "runtime/semantic_surfaces.py",
+        "runtime/source_boundary.py"
+      ],
+      "candidate_owner": [
+        "runtime/skill_studio.py"
+      ],
+      "candidate_owner_evidence": "Skill Studio performs source admission, lifecycle transactions, backups, and projections; authored skill files and generated indexes are distinct resources.",
+      "provenance": [
+        "runtime/skill_studio.py:510",
+        "runtime/skill_studio.py:1082",
+        "runtime/skill_studio.py:1302-1337",
+        "runtime/skill_studio.py:1379-1394",
+        "runtime/skill_studio.py:1596-1600",
+        "runtime/skill_studio.py:1774-1821",
+        "runtime/skill_studio.py:1950-1958"
+      ],
+      "retention": "unresolved",
+      "lifecycle": "Admission, promotion, backup, and transaction journals are present; authored content, backup, and derived index retention must be decided separately.",
+      "authorization": "Skill source admission and per-run writes remain governed; registry presence is not approval.",
+      "unresolved_questions": [
+        "What is the architectural role/owner of .px/skills?",
+        "Who authorizes source mutation, backup deletion, and projection regeneration?",
+        "Which exact outputs are canonical versus derived?"
+      ]
+    },
+    {
+      "resource_id": "source-boundary-and-freeze",
+      "resource": "registry/source_boundary.json, registry/source_freeze.json, registry/source-freeze/**",
+      "durability": "durable_control_and_archive",
+      "writers": [
+        "runtime/source_boundary.py",
+        "runtime/source_freeze.py"
+      ],
+      "readers": [
+        "runtime/source_boundary.py",
+        "runtime/source_freeze.py",
+        "runtime/semantic_surfaces.py"
+      ],
+      "candidate_owner": [
+        "runtime/source_boundary.py",
+        "runtime/source_freeze.py"
+      ],
+      "candidate_owner_evidence": "Source-boundary rules and frozen source archives are read back; source-freeze writes content-addressed archive/campaign artifacts.",
+      "provenance": [
+        "runtime/source_boundary.py:49",
+        "runtime/source_boundary.py:364",
+        "runtime/source_freeze.py:46-47",
+        "runtime/source_freeze.py:172"
+      ],
+      "retention": "unresolved",
+      "lifecycle": "Boundary registry, current-freeze pointer, and content-addressed archive have distinct mutability and retention properties.",
+      "authorization": "Boundary enforcement and source-freeze admission are existing controls; no additional standing authority is created.",
+      "unresolved_questions": [
+        "Who approves boundary changes versus freeze creation?",
+        "What archive retention/reclamation rule applies?",
+        "How are stale freeze pointers recovered?"
+      ]
+    },
+    {
+      "resource_id": "test-profile-and-run-state",
+      "resource": "registry/test_profiles.json, registry/repair_campaign.json, project repair-campaign state, and run-scoped test work",
+      "durability": "mixed_policy_and_run_scoped",
+      "writers": [
+        "runtime/test_profiles.py",
+        "runtime/test_runner.py",
+        "runtime/cli.py"
+      ],
+      "readers": [
+        "runtime/test_profiles.py",
+        "runtime/verification_inputs.py",
+        "runtime/release_artifacts.py"
+      ],
+      "candidate_owner": [
+        "runtime/test_profiles.py"
+      ],
+      "candidate_owner_evidence": "Test profiles and campaign files are read back; run work is separately allocated through ResourceManager.",
+      "provenance": [
+        "runtime/test_profiles.py:18-20",
+        "runtime/test_profiles.py:115",
+        "runtime/test_profiles.py:1224-1349",
+        "runtime/test_runner.py:186",
+        "runtime/cli.py:221-2405",
+        "runtime/verification_inputs.py:29"
+      ],
+      "retention": "policy/config retention unresolved; run-scoped work follows ResourceManager records",
+      "lifecycle": "Policy inputs, generated test-group indexes, and transient run directories are distinct resources.",
+      "authorization": "Test admission and per-run execution controls apply; this row creates no permission to edit policy.",
+      "unresolved_questions": [
+        "Which files are authored policy versus generated projections?",
+        "Who authorizes profile changes and index regeneration?",
+        "What exact cleanup boundary applies to test work?"
+      ]
+    },
+    {
+      "resource_id": "tie-receipts-and-subject-usage-memory",
+      "resource": "project-root/.agentic_engineering_os_px/runtime-core/tie-migrations/receipts and subject-root memory/usage.jsonl plus stats.json",
+      "durability": "durable_append_only_with_derived_rollup",
+      "writers": [
+        "runtime/tie_experience.py",
+        "runtime/usage_memory.py"
+      ],
+      "readers": [
+        "runtime/tie_experience.py",
+        "runtime/usage_memory.py",
+        "runtime/yaml_subject_files.py"
+      ],
+      "candidate_owner": [
+        "runtime/tie_experience.py",
+        "runtime/usage_memory.py"
+      ],
+      "candidate_owner_evidence": "Tie migration receipts record outcomes; usage observations append to per-subject logs and a derived rollup is rebuildable from the log.",
+      "provenance": [
+        "runtime/tie_experience.py:50",
+        "runtime/tie_experience.py:228-230",
+        "runtime/usage_memory.py:187-205",
+        "runtime/usage_memory.py:279",
+        "runtime/usage_memory.py:448-467",
+        "runtime/usage_memory.py:702"
+      ],
+      "retention": "unresolved",
+      "lifecycle": "Receipt workspaces use ResourceManager; usage log is append-only and stats rollup is derived. Subject roots span skills, agents, workflows, and models.",
+      "authorization": "Each subject-root write needs governed per-run authorization; a derived rollup is not automatically exempt.",
+      "unresolved_questions": [
+        "Who owns each subject's usage log?",
+        "What retention and deletion policy applies to logs and migration receipts?",
+        "What locking guarantees cover cross-process appends and rollup replacement?"
+      ]
+    },
+    {
+      "resource_id": "workspace-and-project-control-state",
+      "resource": "projects_tracking/** and project-root/.agentic_engineering_os_px project records/bindings/staging",
+      "durability": "durable_shared_project_state",
+      "writers": [
+        "runtime/workspace_manager.py"
+      ],
+      "readers": [
+        "runtime/workspace_manager.py",
+        "runtime/contracts.py"
+      ],
+      "candidate_owner": [
+        "runtime/workspace_manager.py"
+      ],
+      "candidate_owner_evidence": "Workspace manager creates/reconciles project registries, seals, sessions, local bindings, staging, and project memory. Candidate only.",
+      "provenance": [
+        "runtime/workspace_manager.py:567-927",
+        "runtime/workspace_manager.py:2247",
+        "runtime/workspace_manager.py:2376",
+        "runtime/workspace_manager.py:2723-2728",
+        "runtime/workspace_manager.py:3100-3197"
+      ],
+      "retention": "unresolved",
+      "lifecycle": "Project tracking, rollback journals, quarantine, local metadata, and memory are separately reconciled artifacts.",
+      "authorization": "Project-specific admission and bounded path controls exist, but path containment is not permanent ownership.",
+      "unresolved_questions": [
+        "Which project metadata is authoritative and who reconciles it?",
+        "Who approves rollback, quarantine, and deletion?",
+        "How do project-local and central tracking roots coordinate concurrent updates?"
+      ]
+    },
+    {
+      "resource_id": "project-control-transactions",
+      "resource": "caller-configured project roots/targets, transaction journals, rollback images, and quarantine",
+      "durability": "durable_transactional_dynamic",
+      "writers": [
+        "runtime/project_control_plane.py"
+      ],
+      "readers": [
+        "runtime/project_control_plane.py"
+      ],
+      "candidate_owner": [
+        "runtime/project_control_plane.py"
+      ],
+      "candidate_owner_evidence": "ProjectControlPlane creates transaction and quarantine trees, copies/moves state, and uses before-images for recovery; destinations derive from operation inputs.",
+      "provenance": [
+        "runtime/project_control_plane.py:92-104",
+        "runtime/project_control_plane.py:424-435",
+        "runtime/project_control_plane.py:914-970"
+      ],
+      "retention": "unresolved",
+      "lifecycle": "Transactional prepare/commit/rollback and quarantine are implemented; retention and deletion authority are unresolved.",
+      "authorization": "Operation-specific admission and bounded destination checks remain required; path construction alone does not grant authority.",
+      "unresolved_questions": [
+        "Which project component owns each supplied target?",
+        "Who authorizes rollback and quarantine reclamation?",
+        "How long are committed and failed transaction journals retained?"
+      ]
+    },
+    {
+      "resource_id": "studio-authored-skill-revisions",
+      "resource": "project-root/.agentic_engineering_os_px/studios/skills/<identity>/revisions and .px/skills authored sources",
+      "durability": "durable_authored_source_with_immutable_revisions",
+      "writers": [
+        "runtime/studio_models.py",
+        "runtime/skill_studio.py"
+      ],
+      "readers": [
+        "runtime/studio_models.py",
+        "runtime/skill_studio.py",
+        "runtime/semantic_surfaces.py",
+        "runtime/source_boundary.py"
+      ],
+      "candidate_owner": [
+        "runtime/studio_models.py",
+        "runtime/skill_studio.py"
+      ],
+      "candidate_owner_evidence": "Studio version API writes immutable skill revision records while Skill Studio performs source admission, promotion, backups, and projections. Candidate only.",
+      "provenance": [
+        "runtime/studio_models.py:38-47",
+        "runtime/studio_models.py:216-229",
+        "runtime/studio_models.py:1189-1247",
+        "runtime/skill_studio.py:510",
+        "runtime/skill_studio.py:1082",
+        "runtime/skill_studio.py:1379-1394"
+      ],
+      "retention": "unresolved",
+      "lifecycle": "Immutable admitted revisions and mutable authored .px/skills files are related but distinct; backup/transaction cleanup remains unresolved.",
+      "authorization": "Existing skill admission/promotion and per-run effect controls apply; no owner or exemption is granted by this matrix.",
+      "unresolved_questions": [
+        "Who owns authored skill sources versus versioned revision records?",
+        "What retention/reclamation rules apply to rejected/retired revisions and backups?",
+        "Which writes are authorized by Skill Studio admission versus other callers?"
+      ]
+    },
+    {
+      "resource_id": "project-management-tool-intake",
+      "resource": "project-root/.agentic_engineering_os_px/project-management/{state.json,tool-intake.json,history/**}",
+      "durability": "durable_project_lifecycle_and_evidence",
+      "writers": [
+        "runtime/tool_intake.py",
+        "runtime/workspace_manager.py"
+      ],
+      "readers": [
+        "runtime/tool_intake.py",
+        "runtime/workspace_manager.py",
+        "runtime/engineering_lifecycle.py"
+      ],
+      "candidate_owner": [
+        "runtime/tool_intake.py",
+        "runtime/workspace_manager.py"
+      ],
+      "candidate_owner_evidence": "Tool intake requires a commissioned project-management state, then updates its revision/evidence list and writes a tool-intake receipt/history through JsonWal.",
+      "provenance": [
+        "runtime/tool_intake.py:363-402",
+        "runtime/workspace_manager.py:567-591",
+        "runtime/engineering_lifecycle.py:30"
+      ],
+      "retention": "unresolved",
+      "lifecycle": "State is transactional and revisioned; receipt/history retention and rollback authority are unresolved.",
+      "authorization": "Tool intake requires explicit apply and commissioned state; apply is not a substitute for governed per-run authorization.",
+      "unresolved_questions": [
+        "Who reconciles project-management state with workspace tracking?",
+        "What is the retention policy for tool-intake records/history?",
+        "Who may authorize rollback or deletion?"
+      ]
+    },
+    {
+      "resource_id": "world-state-projection",
+      "resource": "registry/px_world_state.json",
+      "durability": "durable_derived_projection",
+      "writers": [
+        "runtime/world_state.py"
+      ],
+      "readers": [
+        "runtime/world_state.py",
+        "runtime/release_repository_context.py"
+      ],
+      "candidate_owner": [
+        "runtime/world_state.py"
+      ],
+      "candidate_owner_evidence": "world_state reads named component registries and atomically writes the aggregate projection; derived status does not imply automatic exemption.",
+      "provenance": [
+        "runtime/world_state.py:22",
+        "runtime/world_state.py:188",
+        "runtime/world_state.py:261-277"
+      ],
+      "retention": "unresolved",
+      "lifecycle": "Projection can be regenerated from inputs in principle; exact source completeness and regeneration guarantees are not established.",
+      "authorization": "Per-run write controls remain required unless an owner-approved classification is later admitted.",
+      "unresolved_questions": [
+        "Are all projection inputs authoritative and complete?",
+        "Who owns regeneration and stale projection recovery?",
+        "What retention/reclamation policy applies?"
+      ]
+    },
+    {
+      "resource_id": "usage-memory-manifest",
+      "resource": ".px/usage-memory and subject-root manifests",
+      "durability": "durable_configuration_or_derived_manifest_unresolved",
+      "writers": [
+        "runtime/yaml_subject_files.py"
+      ],
+      "readers": [
+        "runtime/yaml_subject_files.py",
+        "runtime/usage_memory.py"
+      ],
+      "candidate_owner": [
+        "runtime/yaml_subject_files.py"
+      ],
+      "candidate_owner_evidence": "The module binds a .px/usage-memory manifest root and writes bytes; source_skill_manifests and imported_research_ops are also referenced as roots.",
+      "provenance": [
+        "runtime/yaml_subject_files.py:41",
+        "runtime/yaml_subject_files.py:48"
+      ],
+      "retention": "unresolved",
+      "lifecycle": "Manifest authoring versus generated subject discovery is not determined by the root binding alone.",
+      "authorization": "No path-based authority is inferred; governed writes remain required.",
+      "unresolved_questions": [
+        "Which exact files are written and read back?",
+        "Is the manifest authored, generated, or an import receipt?",
+        "Who approves lifecycle and retention?"
+      ]
+    },
+    {
+      "resource_id": "delegated-persistent-mutation",
+      "resource": "destination owned by the supplied evidence/package/publication authority",
+      "durability": "delegated_persistent_destination_not_self_owned",
+      "writers": [
+        "runtime/cli.py",
+        "runtime/evidence_custody.py",
+        "runtime/gremlin/containment.py",
+        "runtime/gremlin/deviation.py",
+        "runtime/secure_publish.py",
+        "runtime/transcript_analysis.py"
+      ],
+      "readers": [
+        "runtime/cli.py",
+        "runtime/evidence_custody.py",
+        "runtime/gremlin/deviation.py",
+        "runtime/transcript_analysis.py"
+      ],
+      "candidate_owner": [],
+      "candidate_owner_evidence": "These modules publish through supplied package, output, or destination interfaces; their destination authority must be traced to the caller/owner and is not inferred from the writer module.",
+      "provenance": [
+        "runtime/evidence_custody.py:219-286",
+        "runtime/gremlin/containment.py:691-697",
+        "runtime/gremlin/deviation.py:95-120",
+        "runtime/secure_publish.py:69-175",
+        "runtime/transcript_analysis.py:261-291",
+        "runtime/transcript_analysis.py:575-576"
+      ],
+      "retention": "destination-specific; unresolved here",
+      "lifecycle": "Prepared/staged output is atomically published or delegated to a supplied package interface; destination-specific cleanup authority is external.",
+      "authorization": "Must reuse the destination owner's existing grant/admission/lease/intent path; this resource group does not grant a writer authority.",
+      "unresolved_questions": [
+        "Which caller/authority owns each destination?",
+        "Which outputs are append-only evidence versus replaceable output?",
+        "What cleanup/recovery policy applies to partial publication?"
+      ]
+    }
+  ],
+  "representative_validation_cases": {
+    "authoritative_durable": "operational-gap-ledger",
+    "regenerable_durable": "world-state-projection",
+    "ephemeral_process_local": "run-scoped-resource-lifecycle",
+    "shared_state": "memory-vault-state",
+    "delegated_persistent_mutation": "delegated-persistent-mutation"
+  },
+  "producer_dispositions": [
+    {
+      "producer": "runtime/agent_fleet_controls.py",
+      "resource_ids": [
+        "fleet-session-state"
+      ],
+      "disposition": "durable_readback",
+      "evidence": "Injected store root; registry.json and per-session state are loaded and updated."
+    },
+    {
+      "producer": "runtime/agent_runtime.py",
+      "resource_ids": [
+        "agent-studio-state",
+        "run-scoped-resource-lifecycle"
+      ],
+      "disposition": "durable_plus_run_scoped",
+      "evidence": "Fixed studios/agents root; revisions and DurableRunControl coexist with ResourceManager allocations."
+    },
+    {
+      "producer": "runtime/airllm_runtime.py",
+      "resource_ids": [],
+      "disposition": "non_filesystem_candidate",
+      "evidence": "Mutation-labelled opener.open is an HTTP GET /health."
+    },
+    {
+      "producer": "runtime/capability_routing.py",
+      "resource_ids": [],
+      "disposition": "non_filesystem_candidate",
+      "evidence": "Mutation-labelled item.replace normalizes strings."
+    },
+    {
+      "producer": "runtime/certification_state.py",
+      "resource_ids": [
+        "campaign-certification-state"
+      ],
+      "disposition": "durable_readback",
+      "evidence": "Atomic replacement of fixed campaign_state.json; release-preflight evidence path."
+    },
+    {
+      "producer": "runtime/cli.py",
+      "resource_ids": [
+        "run-scoped-resource-lifecycle",
+        "delegated-persistent-mutation"
+      ],
+      "disposition": "mixed_dynamic",
+      "evidence": "Creates caller-derived configuration parent and an admitted allowed root; ResourceManager paths are separate."
+    },
+    {
+      "producer": "runtime/completion_controls.py",
+      "resource_ids": [],
+      "disposition": "non_filesystem_candidate",
+      "evidence": "datetime.min/max.replace only."
+    },
+    {
+      "producer": "runtime/contracts.py",
+      "resource_ids": [],
+      "disposition": "non_filesystem_candidate",
+      "evidence": "String/path normalization only."
+    },
+    {
+      "producer": "runtime/coverage_assurance.py",
+      "resource_ids": [],
+      "disposition": "non_filesystem_candidate",
+      "evidence": "path.replace normalizes separators."
+    },
+    {
+      "producer": "runtime/declared_output_target.py",
+      "resource_ids": [],
+      "disposition": "non_filesystem_candidate",
+      "evidence": "String argument normalization only."
+    },
+    {
+      "producer": "runtime/evidence_custody.py",
+      "resource_ids": [
+        "delegated-persistent-mutation"
+      ],
+      "disposition": "caller_directed_and_temporary",
+      "evidence": "Output/work directories are supplied by operation; prepared bundles are staged and atomically published."
+    },
+    {
+      "producer": "runtime/execution_placement.py",
+      "resource_ids": [
+        "execution-placement-state"
+      ],
+      "disposition": "durable_readback",
+      "evidence": "Fixed placement directory and atomic decision/reservation files."
+    },
+    {
+      "producer": "runtime/gremlin/admin.py",
+      "resource_ids": [],
+      "disposition": "non_filesystem_candidate",
+      "evidence": "Dataclass and timestamp replacement only."
+    },
+    {
+      "producer": "runtime/gremlin/containment.py",
+      "resource_ids": [
+        "delegated-persistent-mutation"
+      ],
+      "disposition": "delegated_persistent_package",
+      "evidence": "Writes named package entries through the supplied package interface; destination owner/custody is external to this module."
+    },
+    {
+      "producer": "runtime/gremlin/deviation.py",
+      "resource_ids": [
+        "delegated-persistent-mutation"
+      ],
+      "disposition": "caller_directed_persistent_output",
+      "evidence": "Writes manifest/timeline/hash files beneath an instance target."
+    },
+    {
+      "producer": "runtime/gremlin/recovery_verifier_console.py",
+      "resource_ids": [],
+      "disposition": "stream_output",
+      "evidence": "Writes to the configured output stream, not a verified file destination."
+    },
+    {
+      "producer": "runtime/isolated_sandbox.py",
+      "resource_ids": [],
+      "disposition": "read_only",
+      "evidence": "The mutation-labelled target.open uses rb."
+    },
+    {
+      "producer": "runtime/knowledge_foundry.py",
+      "resource_ids": [
+        "knowledge-foundry-state",
+        "run-scoped-resource-lifecycle"
+      ],
+      "disposition": "durable_candidate_packages",
+      "evidence": "No-replace candidate package writes and ResourceManager registry."
+    },
+    {
+      "producer": "runtime/librarian_answer.py",
+      "resource_ids": [],
+      "disposition": "non_filesystem_candidate",
+      "evidence": "String token replacement only."
+    },
+    {
+      "producer": "runtime/llama_cpp_capabilities.py",
+      "resource_ids": [],
+      "disposition": "non_filesystem_candidate",
+      "evidence": "Decoded text normalization only."
+    },
+    {
+      "producer": "runtime/member_execution.py",
+      "resource_ids": [],
+      "disposition": "non_filesystem_candidate",
+      "evidence": "Timestamp replacement only."
+    },
+    {
+      "producer": "runtime/memory_intelligence.py",
+      "resource_ids": [
+        "memory-intelligence-state"
+      ],
+      "disposition": "durable_readback",
+      "evidence": "Evidence, content-addressed offload pointers/objects, and queued writes."
+    },
+    {
+      "producer": "runtime/memory_vault.py",
+      "resource_ids": [
+        "memory-vault-state"
+      ],
+      "disposition": "durable_readback",
+      "evidence": "Lifecycle records, index generations, activation, and reconciliation."
+    },
+    {
+      "producer": "runtime/model_protocol_translate.py",
+      "resource_ids": [],
+      "disposition": "non_filesystem_candidate",
+      "evidence": "String newline normalization only."
+    },
+    {
+      "producer": "runtime/operational_event_bus.py",
+      "resource_ids": [
+        "operational-event-bus"
+      ],
+      "disposition": "durable_shared_readback",
+      "evidence": "Injected bus root; state/head/revision publication and replay."
+    },
+    {
+      "producer": "runtime/operational_gap_ledger.py",
+      "resource_ids": [
+        "operational-gap-ledger"
+      ],
+      "disposition": "canonical_durable_control_state",
+      "evidence": "Append-only ledger, snapshots, head, deltas, locks, migration segments, and explicit reclamation records."
+    },
+    {
+      "producer": "runtime/output_roots.py",
+      "resource_ids": [
+        "output-root-grant-registry"
+      ],
+      "disposition": "durable_policy_registry",
+      "evidence": "Loads, validates, and registers exact named-output-root grants."
+    },
+    {
+      "producer": "runtime/personal_record_store.py",
+      "resource_ids": [
+        "run-scoped-resource-lifecycle"
+      ],
+      "disposition": "run_scoped_resource_lifecycle",
+      "evidence": "Personal workspaces are allocated beneath ResourceManager lifecycle roots."
+    },
+    {
+      "producer": "runtime/plan_registry.py",
+      "resource_ids": [
+        "plan-registry-state",
+        "run-scoped-resource-lifecycle"
+      ],
+      "disposition": "durable_shared_readback",
+      "evidence": "Content-addressed plan records, mutable ledgers/status, history, and project processing-order state."
+    },
+    {
+      "producer": "runtime/process_supervisor.py",
+      "resource_ids": [
+        "run-scoped-resource-lifecycle"
+      ],
+      "disposition": "run_scoped_resource_lifecycle",
+      "evidence": "Persists process receipts through ResourceManager; process containment is not itself durable resource ownership."
+    },
+    {
+      "producer": "runtime/project_control_plane.py",
+      "resource_ids": [
+        "project-control-transactions"
+      ],
+      "disposition": "durable_transactional_dynamic",
+      "evidence": "Transaction, rollback, quarantine, and destination paths are constructed from operation inputs."
+    },
+    {
+      "producer": "runtime/project_intelligence.py",
+      "resource_ids": [
+        "project-intelligence-map"
+      ],
+      "disposition": "durable_generated_projection",
+      "evidence": "Builds, publishes, validates, and reads project-map artifacts/history."
+    },
+    {
+      "producer": "runtime/provider_gateway.py",
+      "resource_ids": [
+        "provider-routing-registry"
+      ],
+      "disposition": "mixed_authored_and_generated",
+      "evidence": "Reads provider adapters and writes provider route scan."
+    },
+    {
+      "producer": "runtime/recovery.py",
+      "resource_ids": [
+        "configured-durable-state-migration"
+      ],
+      "disposition": "dynamic_authoritative_state_migration",
+      "evidence": "RecoveryCoordinator migrates explicitly configured durable_state_paths; WAL and history are siblings of the supplied state path."
+    },
+    {
+      "producer": "runtime/release_artifacts.py",
+      "resource_ids": [
+        "release-control-and-evidence"
+      ],
+      "disposition": "read_and_materialize_release_artifact",
+      "evidence": "Reads repository/control inputs and materializes release source under supplied target."
+    },
+    {
+      "producer": "runtime/release_campaign.py",
+      "resource_ids": [
+        "release-control-and-evidence"
+      ],
+      "disposition": "durable_control_and_archive",
+      "evidence": "Fixed release identity/campaign paths and failed identity evidence archive."
+    },
+    {
+      "producer": "runtime/release_certification.py",
+      "resource_ids": [
+        "release-control-and-evidence"
+      ],
+      "disposition": "durable_transaction_and_certificate",
+      "evidence": "Release lock/journal, certificate/signature, revocation, and evidence outputs."
+    },
+    {
+      "producer": "runtime/release_preflight.py",
+      "resource_ids": [
+        "release-control-and-evidence",
+        "test-profile-and-run-state"
+      ],
+      "disposition": "durable_receipt_cache_and_run_state",
+      "evidence": "Preflight receipt/cache/resources and generated test evidence."
+    },
+    {
+      "producer": "runtime/release_process_custody.py",
+      "resource_ids": [
+        "release-control-and-evidence"
+      ],
+      "disposition": "run_scoped_resource_lifecycle",
+      "evidence": "ResourceManager root includes binding-specific release process resources."
+    },
+    {
+      "producer": "runtime/release_repository_context.py",
+      "resource_ids": [
+        "release-control-and-evidence"
+      ],
+      "disposition": "read_only_candidate",
+      "evidence": "Bundle open is read mode; required release inputs are enumerated."
+    },
+    {
+      "producer": "runtime/remote_provider_profiles.py",
+      "resource_ids": [
+        "remote-provider-profile-state"
+      ],
+      "disposition": "read_only_candidate",
+      "evidence": "Fixed profile root is read; mutation-shaped call is timestamp normalization."
+    },
+    {
+      "producer": "runtime/remote_service_protocols.py",
+      "resource_ids": [],
+      "disposition": "non_filesystem_candidate",
+      "evidence": "String endpoint replacement only."
+    },
+    {
+      "producer": "runtime/retrieval_generation.py",
+      "resource_ids": [
+        "retrieval-generation-store"
+      ],
+      "disposition": "dynamic_durable_destination",
+      "evidence": "Atomic writes under a caller-supplied state_root; immutable generations and mutable activation/rollback records are read back."
+    },
+    {
+      "producer": "runtime/secure_publish.py",
+      "resource_ids": [
+        "delegated-persistent-mutation"
+      ],
+      "disposition": "shared_filesystem_primitive",
+      "evidence": "Implements secure generic filesystem primitives; the resource destination and authority belong to its caller."
+    },
+    {
+      "producer": "runtime/semantic_authored_sources.py",
+      "resource_ids": [],
+      "disposition": "non_filesystem_candidate",
+      "evidence": "Effect candidate is source extraction/analysis, not a verified filesystem write."
+    },
+    {
+      "producer": "runtime/semantic_code_service.py",
+      "resource_ids": [],
+      "disposition": "process_local_session_cache_and_project_reads",
+      "evidence": "SemanticSessionManager keeps bounded sessions/indexes in process memory; the observed session.open does not write a persistent filesystem root."
+    },
+    {
+      "producer": "runtime/semantic_entity.py",
+      "resource_ids": [
+        "semantic-entity-registry"
+      ],
+      "disposition": "durable_authoritative_candidate",
+      "evidence": "Publishes and reads fixed semantic entity registry with lifecycle transitions."
+    },
+    {
+      "producer": "runtime/semantic_lsp_transport.py",
+      "resource_ids": [],
+      "disposition": "network_stream_output",
+      "evidence": "Writes framed messages to a stream."
+    },
+    {
+      "producer": "runtime/semantic_prefreeze_census.py",
+      "resource_ids": [],
+      "disposition": "non_filesystem_candidate",
+      "evidence": "Path-token string normalization only."
+    },
+    {
+      "producer": "runtime/semantic_surfaces.py",
+      "resource_ids": [],
+      "disposition": "read_only",
+      "evidence": "All candidate file opens shown in the effect report use rb."
+    },
+    {
+      "producer": "runtime/skill_studio.py",
+      "resource_ids": [
+        "skill-studio-and-projections",
+        "studio-authored-skill-revisions"
+      ],
+      "disposition": "durable_authored_and_derived_mixed",
+      "evidence": "Mutates skill sources, creates transaction backups/journals, and writes registry projections."
+    },
+    {
+      "producer": "runtime/source_boundary.py",
+      "resource_ids": [
+        "source-boundary-and-freeze"
+      ],
+      "disposition": "durable_control_and_dynamic_target",
+      "evidence": "Writes source-boundary registry and applies rules to dynamic target paths."
+    },
+    {
+      "producer": "runtime/source_freeze.py",
+      "resource_ids": [
+        "source-boundary-and-freeze"
+      ],
+      "disposition": "durable_control_and_archive",
+      "evidence": "Writes source-freeze pointer and content-addressed current-campaign archive."
+    },
+    {
+      "producer": "runtime/studio_api.py",
+      "resource_ids": [],
+      "disposition": "non_filesystem_candidate",
+      "evidence": "Candidate calls are stderr output and string normalization; session reads route through studio controllers."
+    },
+    {
+      "producer": "runtime/studio_models.py",
+      "resource_ids": [
+        "agent-studio-state",
+        "workflow-studio-state",
+        "studio-authored-skill-revisions",
+        "studio-knowledge-model-records"
+      ],
+      "disposition": "durable_studio_artifacts",
+      "evidence": "Pylance references confirm write_versioned_record callers in agent/workflow controllers; kind mapping also resolves skill, knowledge, and model revision roots."
+    },
+    {
+      "producer": "runtime/studio_session_worker.py",
+      "resource_ids": [
+        "agent-studio-state",
+        "workflow-studio-state",
+        "run-scoped-resource-lifecycle"
+      ],
+      "disposition": "run_scoped_plus_session_receipt",
+      "evidence": "Rebinds and reclaims request resources, then writes worker cleanup receipt under the selected studio session root."
+    },
+    {
+      "producer": "runtime/studio_worker_launch.py",
+      "resource_ids": [
+        "run-scoped-resource-lifecycle"
+      ],
+      "disposition": "run_scoped_request_root",
+      "evidence": "Creates request root passed to worker; cleanup/lifecycle is mediated by ResourceManager in the launch path."
+    },
+    {
+      "producer": "runtime/test_profiles.py",
+      "resource_ids": [
+        "test-profile-and-run-state"
+      ],
+      "disposition": "durable_policy_and_projection",
+      "evidence": "Reads/writes registry test-profile and campaign inputs; run-time work is separate."
+    },
+    {
+      "producer": "runtime/test_runner.py",
+      "resource_ids": [
+        "run-scoped-resource-lifecycle"
+      ],
+      "disposition": "run_scoped_temporary",
+      "evidence": "Creates process/pytest work roots through ResourceManager."
+    },
+    {
+      "producer": "runtime/tie_experience.py",
+      "resource_ids": [
+        "tie-receipts-and-subject-usage-memory",
+        "run-scoped-resource-lifecycle"
+      ],
+      "disposition": "durable_receipt_plus_run_scoped_workspace",
+      "evidence": "Writes migration receipts and tracks receipt workspaces through ResourceManager."
+    },
+    {
+      "producer": "runtime/tool_intake.py",
+      "resource_ids": [
+        "project-management-tool-intake"
+      ],
+      "disposition": "durable_transactional_project_state",
+      "evidence": "Explicit apply updates commissioned project-management state, intake receipt, and history using JsonWal."
+    },
+    {
+      "producer": "runtime/transcript_analysis.py",
+      "resource_ids": [
+        "delegated-persistent-mutation"
+      ],
+      "disposition": "caller_directed_durable_output_and_staging",
+      "evidence": "Builds a staged run directory then publishes to target/output paths supplied by analysis inputs."
+    },
+    {
+      "producer": "runtime/usage_memory.py",
+      "resource_ids": [
+        "tie-receipts-and-subject-usage-memory",
+        "run-scoped-resource-lifecycle"
+      ],
+      "disposition": "durable_shared_append_only_and_derived",
+      "evidence": "Appends subject-scoped usage logs and atomically replaces a rebuildable stats rollup."
+    },
+    {
+      "producer": "runtime/verification_inputs.py",
+      "resource_ids": [],
+      "disposition": "non_filesystem_candidate",
+      "evidence": "Path separator normalization only; reads configured verification inputs."
+    },
+    {
+      "producer": "runtime/workflow_studio.py",
+      "resource_ids": [
+        "workflow-studio-state",
+        "run-scoped-resource-lifecycle"
+      ],
+      "disposition": "durable_plus_run_scoped",
+      "evidence": "Fixed workflows root; durable revisions and DurableRunControl coexist with ResourceManager allocations."
+    },
+    {
+      "producer": "runtime/workspace_manager.py",
+      "resource_ids": [
+        "workspace-and-project-control-state",
+        "project-management-tool-intake",
+        "memory-vault-state"
+      ],
+      "disposition": "durable_shared_transactional",
+      "evidence": "Project registry/seals/sessions, local binding/staging, project memory, rollback, and memory-generation quarantine."
+    },
+    {
+      "producer": "runtime/world_state.py",
+      "resource_ids": [
+        "world-state-projection"
+      ],
+      "disposition": "durable_derived_projection",
+      "evidence": "Reads component registries and atomically replaces registry/px_world_state.json."
+    },
+    {
+      "producer": "runtime/yaml_subject_files.py",
+      "resource_ids": [
+        "usage-memory-manifest"
+      ],
+      "disposition": "durable_manifest_candidate",
+      "evidence": "Binds .px/usage-memory and writes subject/manifests; exact authored-versus-derived contract unresolved."
+    }
+  ],
+  "producers_without_local_durable_resource": [
+    "runtime/airllm_runtime.py",
+    "runtime/capability_routing.py",
+    "runtime/completion_controls.py",
+    "runtime/contracts.py",
+    "runtime/coverage_assurance.py",
+    "runtime/declared_output_target.py",
+    "runtime/gremlin/admin.py",
+    "runtime/gremlin/recovery_verifier_console.py",
+    "runtime/isolated_sandbox.py",
+    "runtime/librarian_answer.py",
+    "runtime/llama_cpp_capabilities.py",
+    "runtime/member_execution.py",
+    "runtime/model_protocol_translate.py",
+    "runtime/remote_service_protocols.py",
+    "runtime/semantic_authored_sources.py",
+    "runtime/semantic_code_service.py",
+    "runtime/semantic_lsp_transport.py",
+    "runtime/semantic_prefreeze_census.py",
+    "runtime/semantic_surfaces.py",
+    "runtime/studio_api.py",
+    "runtime/verification_inputs.py"
+  ],
+  "unresolved_approval_decisions": [
+    "No accountable owner, retention class, deletion authority, or policy exemption is approved by this matrix.",
+    "Owner approval is required per distinct durable resource, including resources that appear generated or regenerable.",
+    "The source-backed candidates and unresolved caller/root bindings must be reviewed by the accountable owner before any producer classification or registry activation."
+  ]
+}

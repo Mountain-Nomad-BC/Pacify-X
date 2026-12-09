@@ -1,0 +1,42 @@
+{
+  "schema_version": "px1067.runtime-stage-state-refactor/1.0",
+  "recorded_at_utc": "2026-12-08",
+  "owner_authorization": "Explicit owner authorization in this session: move durable release-state mutations into an appropriately owned runtime/ module admitted under the B7 matrix; stage owner remains a thin orchestration driver.",
+  "change": {
+    "new_owner": "runtime/release_stage_state.py owns stage receipts, stage logs, running markers, the private installation root, and private JSON reads.",
+    "stage_owner": "scripts/run_release_stage_owner.py has zero durable write call sites; it delegates every durable mutation to the runtime owner. Its remaining filesystem_mutation effect is dataclasses.replace (in-memory config copies), not a filesystem write.",
+    "matrix": "release-control-and-evidence already names runtime/release_process_custody.py as a verified writer and candidate owner; runtime/release_stage_state.py is added to that same verified writer set. The 68-producer baseline is unchanged."
+  },
+  "classification_reconciliation": {
+    "extension/SHA256SUMS.txt": {
+      "source_boundary": "GENERATED (previously RUNTIME_STATE) - generated package integrity manifest, never authored source",
+      "release_walk": "release-visible control projection - included in release traversal, integrity verification, and evidence collection",
+      "effect": "authoritative for release custody; excluded from authored identity and every source-freeze digest because GENERATED != authored"
+    }
+  },
+  "surfaces": {
+    "files": {
+      "scripts/run_release_stage_owner.py": {
+        "sha256": "4b282cff3348dc4f52c3bf5da18206a5df337f813dc35d2bbe74042bb9cc2a90",
+        "bytes": 96808
+      },
+      "runtime/release_stage_state.py": {
+        "sha256": "4bc31ff235e14bacd3ac4fbbd8deb49ae24ee785a3951f75855ca8f257a1821b",
+        "bytes": 9708
+      },
+      "runtime/release_artifacts.py": {
+        "sha256": "26f6589f0cff375a70b240ebbe9d9da53f73a615c859dff8ec5667bac35b1d36",
+        "bytes": 39165
+      },
+      "runtime/source_boundary.py": {
+        "sha256": "1f35b0e326294439c35697b438d440b767d6e017d9883504c29e5d0f9976cec9",
+        "bytes": 52504
+      }
+    }
+  },
+  "verification": {
+    "tests/test_release_stage_owner.py": "72 passed",
+    "tests/test_release_artifacts.py": "66 passed"
+  },
+  "owner_decision_preserved": "Native event 037642 remains historical evidence for scripts/run_release_stage_owner.py hash 273b4d71f6a6484e31c0a1085c929dfa7e9ad5d2ec7b71389fcafa040d7e1761 and is NOT acceptance of the refactored bytes."
+}

@@ -3907,7 +3907,7 @@
         "runtime/__init__.py"
       ],
       "index_state": "verified",
-      "sha256": "fa0882bb8f72eadc7d61d75111c7c121e3014dbe3498a4d3fa405fe288c527eb"
+      "sha256": "55600f154de3c71ed91668ba32d4e69fea422340ca43636ba49e20a40a299a45"
     },
     "runtime/mutating_producer_registry.py": {
       "dependencies": [
@@ -4581,7 +4581,7 @@
         "runtime/repository_scope.py"
       ],
       "index_state": "verified",
-      "sha256": "ec943c4f412a5390a849f145f146b953d39a1dc90f2b891ab77ba2dfdda58fda"
+      "sha256": "26f6589f0cff375a70b240ebbe9d9da53f73a615c859dff8ec5667bac35b1d36"
     },
     "runtime/release_audit.py": {
       "dependencies": [
@@ -4864,6 +4864,15 @@
       ],
       "index_state": "verified",
       "sha256": "13d417fa4f4bec8214104434bc0b2ce370d26121dbeaff2144cedd6211ea4ec6"
+    },
+    "runtime/release_stage_state.py": {
+      "dependencies": [
+        "conftest.py",
+        "runtime/__init__.py",
+        "runtime/confined_output.py"
+      ],
+      "index_state": "verified",
+      "sha256": "4bc31ff235e14bacd3ac4fbbd8deb49ae24ee785a3951f75855ca8f257a1821b"
     },
     "runtime/remote_member_execution.py": {
       "dependencies": [
@@ -6294,7 +6303,7 @@
         "runtime/secure_publish.py"
       ],
       "index_state": "verified",
-      "sha256": "48266234f288aa8658751bc979c02d5c9dc0be7232259ec780e46b7c1c7307e3"
+      "sha256": "1f35b0e326294439c35697b438d440b767d6e017d9883504c29e5d0f9976cec9"
     },
     "runtime/source_coverage.py": {
       "dependencies": [
@@ -8429,13 +8438,14 @@
         "runtime/release_process_custody.py",
         "runtime/release_repository_context.py",
         "runtime/release_source_identity.py",
+        "runtime/release_stage_state.py",
         "runtime/resource_lifecycle.py",
         "runtime/revision_campaign_lifecycle.py",
         "runtime/studio_authority.py",
         "runtime/test_profiles.py"
       ],
       "index_state": "verified",
-      "sha256": "231defb7dec76684a53449069397d3008f09c27c4c3882ccebab95cbccda32b6"
+      "sha256": "4b282cff3348dc4f52c3bf5da18206a5df337f813dc35d2bbe74042bb9cc2a90"
     },
     "scripts/sanitize_host_bound_cleanup_evidence.py": {
       "dependencies": [
@@ -16055,6 +16065,7 @@
         "runtime/cognitive_query.py",
         "runtime/commissioning.py",
         "runtime/config.py",
+        "runtime/confined_output.py",
         "runtime/context_checkpoint.py",
         "runtime/context_generation.py",
         "runtime/contracts.py",
@@ -16189,6 +16200,7 @@
         "runtime/release_repository_context.py",
         "runtime/release_signing.py",
         "runtime/release_source_identity.py",
+        "runtime/release_stage_state.py",
         "runtime/remote_member_execution.py",
         "runtime/remote_model_attachment.py",
         "runtime/remote_model_bridge.py",
@@ -16304,7 +16316,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "process-recovery",
-      "input_sha256": "7a979a176bfc4a52f3bc89f4d9039413d540c22c4cfaf314d909c3f50061f714",
+      "input_sha256": "282b9a2cc4610c34b966dfd902e645ad7303c59d814f7a0fa628e73ff4c11ec3",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -16351,6 +16363,7 @@
         "runtime/cognitive_query.py",
         "runtime/commissioning.py",
         "runtime/config.py",
+        "runtime/confined_output.py",
         "runtime/context_checkpoint.py",
         "runtime/context_generation.py",
         "runtime/contracts.py",
@@ -16485,6 +16498,7 @@
         "runtime/release_repository_context.py",
         "runtime/release_signing.py",
         "runtime/release_source_identity.py",
+        "runtime/release_stage_state.py",
         "runtime/remote_member_execution.py",
         "runtime/remote_model_attachment.py",
         "runtime/remote_model_bridge.py",
@@ -16987,7 +17001,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "exact-installed",
-      "input_sha256": "b70c4a24292a1b0d5aacaa5b5314e1af69a17c52255c78483eee5b55203303e8",
+      "input_sha256": "97dfd6a624fc7c3f23c6cba654e7301f54776ddf603452c5eddb38fcb92d20e0",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -17647,7 +17661,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "release-build",
-      "input_sha256": "0d04c450bbca2635d1f6af0c7fd33f76468a399cd19b5cd56832b8e9218aaa77",
+      "input_sha256": "927d63199757a148fdd5cda5dfca5640f4d87955a74f40f87ed532753470b847",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -18210,7 +18224,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "release-audit",
-      "input_sha256": "e7f95592a789723fce5adbdf7655c2095fc61849ce8df7bf551806335e05d778",
+      "input_sha256": "0d7122af8eaab0793ac068a9d4beefda55c2570dd2f6dbde008e962db557bc82",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -18524,6 +18538,7 @@
         "runtime/cognitive_query.py",
         "runtime/commissioning.py",
         "runtime/config.py",
+        "runtime/confined_output.py",
         "runtime/context_checkpoint.py",
         "runtime/context_generation.py",
         "runtime/contracts.py",
@@ -18650,6 +18665,7 @@
         "runtime/release_repository_context.py",
         "runtime/release_signing.py",
         "runtime/release_source_identity.py",
+        "runtime/release_stage_state.py",
         "runtime/remote_member_execution.py",
         "runtime/remote_model_attachment.py",
         "runtime/remote_model_bridge.py",
@@ -18731,7 +18747,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "structural-adversarial",
-      "input_sha256": "f98fb3689d3c783a1d58faa6635e455bca14d5c89415b64385afc94a8161c0e2",
+      "input_sha256": "6f7fabc2919f87f6c5ec07e9747d502ae545a6f6d11a8868b445eaafad90775c",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -19451,6 +19467,7 @@
         "runtime/release_signing.py",
         "runtime/release_skip_policy.py",
         "runtime/release_source_identity.py",
+        "runtime/release_stage_state.py",
         "runtime/remote_member_execution.py",
         "runtime/remote_model_attachment.py",
         "runtime/remote_model_bridge.py",
@@ -21136,6 +21153,7 @@
         "runtime/release_signing.py",
         "runtime/release_skip_policy.py",
         "runtime/release_source_identity.py",
+        "runtime/release_stage_state.py",
         "runtime/remote_member_execution.py",
         "runtime/remote_model_attachment.py",
         "runtime/remote_model_bridge.py",
@@ -22398,7 +22416,7 @@
       "disk_consumption_limit_bytes": 51539607552,
       "disk_work_units": 6,
       "group": "derived-integrity",
-      "input_sha256": "6a9941f1e21fdf3c9cc18614df0457f03287846c996fa73bfe5dbab5093d4658",
+      "input_sha256": "c3ae8c880a6a0ea6c2645b9a0e063a62e04e49738873b44290c9438147b82244",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -22974,6 +22992,7 @@
         "runtime/release_signing.py",
         "runtime/release_skip_policy.py",
         "runtime/release_source_identity.py",
+        "runtime/release_stage_state.py",
         "runtime/remote_member_execution.py",
         "runtime/remote_model_attachment.py",
         "runtime/remote_model_bridge.py",
@@ -23267,7 +23286,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "core-a-f",
-      "input_sha256": "d05df49b24a52d2fc77d193ef68ee0f0740f1ef560ff9054d82d269d3b481476",
+      "input_sha256": "d19385d3d7057fa1e8dd05108ac4cf52e37318edcda2b26cd44f6f0ccdab788b",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -23548,6 +23567,7 @@
         "runtime/release_signing.py",
         "runtime/release_skip_policy.py",
         "runtime/release_source_identity.py",
+        "runtime/release_stage_state.py",
         "runtime/remote_member_execution.py",
         "runtime/remote_model_attachment.py",
         "runtime/remote_model_bridge.py",
@@ -24485,7 +24505,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "core-g-m",
-      "input_sha256": "28be2f27b13f549ab336cd7743c6db48d0feb50c0ea3830886416e4712d3d520",
+      "input_sha256": "3fd5ce8e2fd9d8b2890ea094dd7f7e08fa3c098671cd2b2c13ea30ce3cb31700",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -25357,6 +25377,7 @@
         "runtime/release_signing.py",
         "runtime/release_skip_policy.py",
         "runtime/release_source_identity.py",
+        "runtime/release_stage_state.py",
         "runtime/remote_member_execution.py",
         "runtime/remote_model_attachment.py",
         "runtime/remote_model_bridge.py",
@@ -25880,7 +25901,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "core-n-s",
-      "input_sha256": "98fd24acfce057db2fc52d8684387b6c3bd7158cb2c23984e2a7e7b1b964e47d",
+      "input_sha256": "2d5dc576827ac4762828c98e3fc6e400f1f3142b05273943c9088d4c39cf159d",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -26167,6 +26188,7 @@
         "runtime/release_signing.py",
         "runtime/release_skip_policy.py",
         "runtime/release_source_identity.py",
+        "runtime/release_stage_state.py",
         "runtime/remote_member_execution.py",
         "runtime/remote_model_attachment.py",
         "runtime/remote_model_bridge.py",
@@ -27396,7 +27418,7 @@
       "disk_consumption_limit_bytes": 8589934592,
       "disk_work_units": 1,
       "group": "core-t-z",
-      "input_sha256": "3a7ef22176270563abb47c7765e4ec84717a5d5452c003cacd96128eadc8182a",
+      "input_sha256": "bc0b385febecdebde3f57e8a806eea67420b8b82d0ad5d258c52ee424c4d40e7",
       "inputs": [
         ".agentic_engineering_os_px/processing-order/active-revision.json",
         ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
@@ -27863,10 +27885,10 @@
       "timeout_seconds": 1600.0
     }
   ],
-  "index_sha256": "8d2ad99be80f9af035ee86efd23c629656c989fb33ff21daec08959e0db9dd45",
+  "index_sha256": "adad51d6db58c38b33525cf2dd8344c4fc046250ca7f52e14ec1a983b6b47512",
   "schema_version": "px.test-group-index/1.2",
   "test_file_count": 603,
   "topology_sha256": "0c650c48e4fb4b74a0fe7cf8b952f46dc091dac8b86a77bc0cd2125913dd4890",
-  "tracked_python_file_count": 1436,
-  "verified_file_count": 1436
+  "tracked_python_file_count": 1437,
+  "verified_file_count": 1437
 }

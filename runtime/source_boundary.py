@@ -413,9 +413,9 @@ BOUNDARY_RULES: tuple[BoundaryRule, ...] = (
     # so a generated bundle can never become canonical design authority.
     BoundaryRule("extension/build/", RUNTIME_STATE, owner="extension/build", reason="extension build output"),
     BoundaryRule("extension/dist/", RUNTIME_STATE, owner="extension/dist", reason="extension packaged output"),
-    BoundaryRule("extension/SHA256SUMS.txt", RUNTIME_STATE, exact=True,
+    BoundaryRule("extension/SHA256SUMS.txt", GENERATED, exact=True,
                  owner="extension/scripts/package-vsix.js",
-                 reason="package producer checksum output; not authored source"),
+                 reason="package producer integrity manifest; generated control output, never authored source"),
     BoundaryRule("preserved-extension-installations", RUNTIME_STATE, exact=True, owner="extension", reason="preserved install output"),
     BoundaryRule("preserved-skills", RUNTIME_STATE, exact=True, owner="runtime", reason="preserved skill output"),
     BoundaryRule(".engineering-bootstrap/receipts", EVIDENCE, owner="runtime", reason="retained cleanup receipts"),

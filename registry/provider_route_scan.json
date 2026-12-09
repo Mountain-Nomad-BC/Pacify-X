@@ -1583,10 +1583,10 @@
       "violations": []
     },
     {
-      "bytes": 187036,
+      "bytes": 191624,
       "path": "runtime/mutating_producer_custody_reviewed.py",
       "scan_state": "verified",
-      "sha256": "fa0882bb8f72eadc7d61d75111c7c121e3014dbe3498a4d3fa405fe288c527eb",
+      "sha256": "55600f154de3c71ed91668ba32d4e69fea422340ca43636ba49e20a40a299a45",
       "violations": []
     },
     {
@@ -1996,10 +1996,10 @@
       "violations": []
     },
     {
-      "bytes": 37947,
+      "bytes": 39165,
       "path": "runtime/release_artifacts.py",
       "scan_state": "verified",
-      "sha256": "ec943c4f412a5390a849f145f146b953d39a1dc90f2b891ab77ba2dfdda58fda",
+      "sha256": "26f6589f0cff375a70b240ebbe9d9da53f73a615c859dff8ec5667bac35b1d36",
       "violations": []
     },
     {
@@ -2112,6 +2112,13 @@
       "path": "runtime/release_source_identity.py",
       "scan_state": "verified",
       "sha256": "13d417fa4f4bec8214104434bc0b2ce370d26121dbeaff2144cedd6211ea4ec6",
+      "violations": []
+    },
+    {
+      "bytes": 9708,
+      "path": "runtime/release_stage_state.py",
+      "scan_state": "verified",
+      "sha256": "4bc31ff235e14bacd3ac4fbbd8deb49ae24ee785a3951f75855ca8f257a1821b",
       "violations": []
     },
     {
@@ -3011,10 +3018,10 @@
       "violations": []
     },
     {
-      "bytes": 52477,
+      "bytes": 52504,
       "path": "runtime/source_boundary.py",
       "scan_state": "verified",
-      "sha256": "48266234f288aa8658751bc979c02d5c9dc0be7232259ec780e46b7c1c7307e3",
+      "sha256": "1f35b0e326294439c35697b438d440b767d6e017d9883504c29e5d0f9976cec9",
       "violations": []
     },
     {
@@ -4411,10 +4418,10 @@
       "violations": []
     },
     {
-      "bytes": 94652,
+      "bytes": 96808,
       "path": "scripts/run_release_stage_owner.py",
       "scan_state": "verified",
-      "sha256": "231defb7dec76684a53449069397d3008f09c27c4c3882ccebab95cbccda32b6",
+      "sha256": "4b282cff3348dc4f52c3bf5da18206a5df337f813dc35d2bbe74042bb9cc2a90",
       "violations": []
     },
     {
@@ -4535,5 +4542,5 @@
     "violations": []
   },
   "schema_version": "px.provider-route-index/1.3",
-  "verified_file_count": 646
+  "verified_file_count": 647
 }

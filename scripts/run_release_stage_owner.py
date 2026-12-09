@@ -114,17 +114,17 @@ def inside(root: Path, raw: object, label: str) -> Path:
     return path
 
 
-def atomic_json(path: Path, value: object) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    if path.parent.is_symlink():
-        raise OwnerBlocked(f"output parent is a symlink: {path.parent}")
-    prepared = path.with_name(f".{path.name}.{uuid4().hex}.new")
-    with prepared.open("x", encoding="utf-8", newline="\n") as stream:
-        json.dump(value, stream, indent=2, sort_keys=True)
-        stream.write("\n")
-        stream.flush()
-        os.fsync(stream.fileno())
-    os.replace(prepared, path)
+def atomic_json(path: Path, value: object, root: Path | None = None) -> None:
+    """Publish one durable stage receipt through its accountable runtime owner.
+
+    The stage driver sequences stages; it does not own the durable state they
+    produce. `runtime.release_stage_state` is the verified writer of the
+    `release-control-and-evidence` resource in the B7 matrix and performs the
+    mutation itself, proving the destination stays inside the project root.
+    """
+    from runtime.release_stage_state import publish_receipt
+
+    publish_receipt(Path(root) if root is not None else ROOT, Path(path), value)
 
 
 @dataclass(frozen=True)
@@ -794,14 +794,20 @@ class ProductionEffects:
             require_release_admission(config.root, os.environ.get("PX_RELEASE_INSTALL_ADMISSION_EVENT_ID"),
                                       (("install", str(private)),))
         path = config.evidence_dir / f"{config.candidate_id}-{step}.json"
-        self.probe_output(path)
+        from runtime.release_stage_state import (
+            prepare_private_installation,
+            probe_receipt_destination,
+            publish_running_marker,
+        )
+
+        probe_receipt_destination(config.root, path)
         claim = claim_release_stage(config.root, step)
         finished = False
         installation_manager = None
         installation_run = "private-installation-" + hashlib.sha256(config.candidate_id.encode()).hexdigest()
         receipt_written = False
         try:
-            atomic_json(path, {"schema_version": "px.release-stage-owner-terminal-marker/1.0",
+            publish_running_marker(config.root, path, {"schema_version": "px.release-stage-owner-terminal-marker/1.0",
                 "candidate_id": config.candidate_id, "step": step, "claim_id": claim["claim_id"],
                 "status": "running", "valid": False, "retry_policy": "no-replay; inspect canonical state"})
             if step == "package":
@@ -817,12 +823,11 @@ class ProductionEffects:
                     config.artifact_sha256, config.artifact_size, config.artifact_mtime_ns):
                     raise OwnerBlocked("package changed before private installation")
                 installation_manager = ResourceManager(config.root / ".agentic_engineering_os_px/resource-lifecycle/ledger.json")
-                private.parent.mkdir(parents=True, exist_ok=True)
+                prepare_private_installation(config.root, private)
                 installation_manager.register_path(private, allowed_cleanup_root=private.parent,
                     project_id=str(config.root), run_id=installation_run, lane_id="install",
                     creator="native-release-owner", classification=ResourceClassification.PROTECTED,
                     retention_required=True, expected_cleanup_event="explicit owner retirement only")
-                private.mkdir(exist_ok=False)
                 command = self.command(config, "install-realize", vscode_cli_argv(config,
                     "--user-data-dir", str(private / "user-data"), "--extensions-dir", str(private / "extensions"),
                     "--install-extension", str(config.artifact)), timeout_seconds=900)
@@ -860,36 +865,30 @@ class ProductionEffects:
                 atomic_json(path, {"schema_version": "px.release-stage-owner-terminal-marker/1.0",
                     "candidate_id": config.candidate_id, "step": step, "claim_id": claim["claim_id"],
                     "status": "indeterminate" if finished else "failed", "valid": False,
-                    "failure_type": type(error).__name__, "retry_policy": "no-replay; inspect canonical state"})
+                    "failure_type": type(error).__name__, "retry_policy": "no-replay; inspect canonical state"},
+                    config.root)
             if installation_manager is not None:
                 installation_manager.mark_run_ended(installation_run, RunState.FAILED,
                     retain_reason="Retained private installation attempt; never replay or delete automatically")
             raise
 
-    def probe_output(self, path: Path) -> None:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        if path.exists():
-            raise OwnerBlocked(f"fresh owner output already exists: {path}")
-        probe = path.with_name(f".{path.name}.{uuid4().hex}.probe")
-        created = False
-        try:
-            with probe.open("x", encoding="utf-8", newline="\n") as stream:
-                created = True
-                stream.write("probe\n")
-                stream.flush()
-                os.fsync(stream.fileno())
-        finally:
-            # Only remove the probe this call actually created. If exclusive
-            # creation failed, the path belongs to someone else and deleting it
-            # would destroy an existing file (colliding probe UUID).
-            if created and probe.exists():
-                probe.unlink()
+    def probe_output(self, path: Path, root: Path | None = None) -> None:
+        """Prove a receipt destination is writable and fresh via its runtime owner.
+
+        When the caller supplies no project root, the destination's own parent is the
+        root of proof: a standalone probe still must not traverse a link, and it must
+        never unlink a file it did not create.
+        """
+        from runtime.release_stage_state import probe_receipt_destination
+
+        probe_root = Path(root) if root is not None else Path(path).parent
+        probe_receipt_destination(probe_root, path, token=uuid4().hex)
 
     def receipt(
         self, config: Config, step: str, payload: Mapping[str, Any]
     ) -> dict[str, Any]:
         path = config.evidence_dir / f"{config.candidate_id}-{step}.json"
-        atomic_json(path, dict(payload))
+        atomic_json(path, dict(payload), config.root)
         return {
             "path": config.relative(path),
             "sha256": sha256(path),
@@ -913,7 +912,7 @@ class ProductionEffects:
         ):
             raise OwnerBlocked(f"repair phase cannot advance {before} -> {after}")
         value["phase"] = after
-        atomic_json(path, value)
+        atomic_json(path, value, config.root)
 
     def command(
         self,
@@ -926,9 +925,10 @@ class ProductionEffects:
         if config.identity_kind == "standalone_current_campaign":
             from runtime.release_process_custody import run_release_command
             return run_release_command(config, name, argv, timeout_seconds=timeout_seconds)
-        config.log_dir.mkdir(parents=True, exist_ok=True)
-        log = config.log_dir / f"{config.candidate_id}-{name}.log"
-        with log.open("x", encoding="utf-8", newline="\n") as stream:
+        from runtime.release_stage_state import open_log
+
+        log, log_stream = open_log(config.root, config.log_dir, f"{config.candidate_id}-{name}.log")
+        with log_stream as stream:
             process = subprocess.Popen(
                 argv,
                 cwd=config.root,
@@ -1491,7 +1491,7 @@ class ProductionEffects:
                 for name in stale
             )
         for output in outputs:
-            self.probe_output(output)
+            self.probe_output(output, config.root)
         atomic_json(
             receipt_path,
             {
@@ -1507,6 +1507,7 @@ class ProductionEffects:
                 "attempt_id": uuid4().hex,
                 "retry_policy": "no-replay; inspect canonical state",
             },
+            config.root,
         )
         if step == "archive_clear":
             current = release(config)
@@ -1725,7 +1726,7 @@ class ProductionEffects:
                 else self.install_audit(config, claim)
             )
             audit_log = config.log_dir / f"{config.candidate_id}-{step}.log"
-            atomic_json(audit_log, payload)
+            atomic_json(audit_log, payload, config.root)
             payload.update(
                 audit_log=config.relative(audit_log),
                 audit_log_sha256=sha256(audit_log),

@@ -168,7 +168,16 @@ _CONTROL_NAMESPACE_DIRS = frozenset(
 # receive their explicit control-output disposition (declared in the release
 # policy's control_output_paths) instead of disappearing as runtime state.
 _RELEASE_VISIBLE_CONTROL_PROJECTIONS = frozenset(
-    {"registry/operational_gap_ledger.head.json", "registry/completion_status.json"}
+    {
+        "registry/operational_gap_ledger.head.json",
+        "registry/completion_status.json",
+        # Generated package integrity manifest owned by the native package producer.
+        # It is a declared control output in the release artifact policy, so release
+        # traversal, inclusion, and integrity verification must see it. It remains a
+        # GENERATED boundary class in source_boundary, so it never enters authored
+        # source identity or a source-freeze digest.
+        "extension/sha256sums.txt",
+    }
 )
 
 
@@ -558,14 +567,26 @@ def classify_tree(root: Path) -> dict[str, Any]:
             folded_parts = [item.casefold() for item in parts]
             folded = relative.casefold()
             suffix = path.suffix.casefold()
+            # A declared control output is a control transaction even when an intermediate
+            # name such as `dist` appears in its path: `extension/SHA256SUMS.txt` records the
+            # package image under a product dist directory and must stay a classified control,
+            # not vanish as a generated intermediate. Declared controls win over the coarse
+            # intermediate-name heuristic; every other path keeps the existing precedence.
+            folded = relative.casefold()
+            declared_control = folded in control_outputs or any(
+                folded.startswith(prefix) for prefix in control_output_prefixes
+            )
             if (
-                any(item in intermediate_names for item in folded_parts)
-                or any(
-                    item.endswith(ending)
-                    for item in folded_parts
-                    for ending in intermediate_name_suffixes
+                not declared_control
+                and (
+                    any(item in intermediate_names for item in folded_parts)
+                    or any(
+                        item.endswith(ending)
+                        for item in folded_parts
+                        for ending in intermediate_name_suffixes
+                    )
+                    or suffix in intermediate_suffixes
                 )
-                or suffix in intermediate_suffixes
             ):
                 classification = "generated_intermediate"
                 reason = "narrow generated-artifact exclusion"

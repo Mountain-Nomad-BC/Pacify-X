@@ -3361,3 +3361,26 @@ REVIEWED_PRODUCER_CUSTODY.update({
         'evidence': '.tmp/093aq-candidate-custody-renewal-037627.json',
     },
 })
+
+# Exact-source re-review under the 2026-12-08 owner-authorized refactor. The stage
+# owner no longer holds a durable write path: it delegates every durable mutation to
+# runtime/release_stage_state.py, which is the accountable writer of the
+# release-control-and-evidence resource in the B7 matrix. The two pins below record
+# exactly those reviewed bytes; the historical owner decision at event 037642 applies
+# to the pre-refactor hash and is not acceptance of these bytes.
+REVIEWED_PRODUCER_CUSTODY.update({
+    'scripts/run_release_stage_owner.py': {
+        'classification': 'exempt',
+        'reason': 'delegated_publication',
+        'sha256': '4b282cff3348dc4f52c3bf5da18206a5df337f813dc35d2bbe74042bb9cc2a90',
+        'target_origin': [],
+        'evidence': 'docs/repair/evidence/px-os-1067-runtime-stage-state-refactor-2026-12-08.json',
+    },
+    'runtime/release_stage_state.py': {
+        'classification': 'exempt',
+        'reason': 'owned_durable_resource',
+        'sha256': '4bc31ff235e14bacd3ac4fbbd8deb49ae24ee785a3951f75855ca8f257a1821b',
+        'target_origin': [],
+        'evidence': 'docs/repair/evidence/px-os-1067-runtime-stage-state-refactor-2026-12-08.json',
+    },
+})
