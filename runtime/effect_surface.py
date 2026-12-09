@@ -74,6 +74,9 @@ RECOVERABLE_RECLAMATION_OWNERS = {
     "scripts/verify_release_publication.py": "policies/operational-evidence-retention.json",
     # Atomic-write owners remove only the ephemeral temp/probe/stage path they created
     # in the same scope (os.replace publishes it, or the write is rolled back).
+    # runtime/release_stage_state.py removes only the exclusive probe file it created in
+    # the same call, and only when its own `x` create succeeded.
+    "runtime/release_stage_state.py": "policies/artifact-preservation.json",
     "runtime/semantic_code_transaction.py": "policies/artifact-preservation.json",
     "runtime/semantic_lsp_transaction.py": "policies/artifact-preservation.json",
     # Rollback compensation removes only the prepared replacement path the
