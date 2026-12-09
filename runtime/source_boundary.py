@@ -257,6 +257,29 @@ GENERATED_ARTIFACTS: tuple[GeneratedArtifact, ...] = (
         ),
     ),
     GeneratedArtifact(
+        path="docs/architecture/vault/",
+        classification=GENERATED,
+        generator="obsidian",
+        generator_path="docs/architecture/vault/.obsidian/",
+        generator_owner="repository owner (Obsidian vault)",
+        regeneration_command="obsidian sync (external application)",
+        inputs=("docs/architecture/notes (authored notes)",),
+        consumers=("docs/architecture presentation (vault view)",),
+        deterministic=False,
+        unbuilt_presence="optional",
+        regenerable=False,
+        notes=(
+            "Obsidian vault working state: application cache, workspace layout, "
+            "plugin data and derived indexes. runtime/engine_identity.py already "
+            "excludes this prefix from the source-engine identity; the source "
+            "boundary previously fell through to AUTHORED, so thousands of vault "
+            "application files entered the authored digest and made an unchanged "
+            "tree look like source drift. Authored notes inside the vault remain "
+            "normal product content; this entry classifies the generated vault "
+            "surface, matching engine identity."
+        ),
+    ),
+    GeneratedArtifact(
         path="pyproject.toml#/tool.setuptools.data-files",
         classification=PACKAGING_GENERATED,
         generator="sync_skill_packaging.py",

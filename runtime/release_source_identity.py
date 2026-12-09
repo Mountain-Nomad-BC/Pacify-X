@@ -67,8 +67,27 @@ def capture_release_source_identity(root,*,version):
         from .release_campaign import release_campaign_status
         from .release_repository_context import verify_source_anchor
         status=release_campaign_status(root,verify_source=True)
-        if not status["valid"] or status["state"] not in ("active","certified"):
-            raise ValueError("current source requires its genuine applied release identity")
+        # Separation of identity from execution lifetime (owner authorization,
+        # 2026-12-08): an applied release identity is valid for the whole governed
+        # campaign as long as the identity-bearing source has not changed.
+        #
+        # The campaign lifecycle state is NOT drift. A failed stage, an in-flight
+        # stage that has advanced the repair phase, or a closed-stage wait all leave
+        # the applied identity describing exactly the same source bytes. Coupling
+        # this check to `state in (active, certified)` made an unchanged two-hour run
+        # look like a source-invalid release at its final fence.
+        #
+        # `status["valid"]` is the source check: it is True only when the live source
+        # matches the applied identity and the campaign structure is coherent. The
+        # live byte comparison below is the authoritative test; time and lifecycle
+        # do not invalidate it.
+        if status.get("identity") is None:
+            raise ValueError("no applied release identity is recorded for this campaign")
+        if not status["valid"]:
+            raise ValueError(
+                "current source no longer matches its applied release identity: "
+                + "; ".join(status.get("errors") or [])
+            )
         kernel=status["identity"]
         if kernel["release_version"]!=_version(version): raise ValueError("current source release version differs")
         verified=verify_source_anchor(root,kernel.get("source_freeze"),require_live=True)
