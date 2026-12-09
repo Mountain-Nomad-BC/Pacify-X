@@ -1,0 +1,23 @@
+..F.....                                                                 [100%]
+================================== FAILURES ===================================
+____________ test_every_current_package_matches_live_source_bytes _____________
+
+    def test_every_current_package_matches_live_source_bytes() -> None:
+        index = _index()
+        drifted = []
+        for entry in index["current"]:
+            path = ROOT / entry["producer"]
+            if not path.is_file():
+                drifted.append((entry["producer"], "missing"))
+                continue
+            if _sha(path) != entry["recorded_sha256"]:
+                drifted.append((entry["producer"], "hash mismatch"))
+>       assert not drifted, f"current packages have drifted sources: {drifted}"
+E       AssertionError: current packages have drifted sources: [('scripts/benchmark_model_routes.py', 'hash mismatch')]
+E       assert not [('scripts/benchmark_model_routes.py', 'hash mismatch')]
+
+tests\test_review_package_freshness.py:61: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_review_package_freshness.py::test_every_current_package_matches_live_source_bytes
+1 failed, 7 passed in 0.19s
+

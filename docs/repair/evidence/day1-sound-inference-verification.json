@@ -1,0 +1,62 @@
+{
+  "schema_version": "px.day1-sound-inference-verification/1.0",
+  "repair": {
+    "source": "runtime/effect_surface.py",
+    "sha256": "28c38a34a0bf5cf3c47d7d7712663d01df25eb8e8fb04d4561861ca17e81c93a",
+    "defect": "The mutation census inventoried `x.replace(...)` as a filesystem mutation whenever the receiver's type was not statically known, even where a sound proof existed.",
+    "rules_added": [
+      "parameter annotated exactly `str`",
+      "str() constructor receiver (zero/one argument, no keywords)",
+      "chained exact builtin str-returning methods over a proven str source",
+      "loop name bound to a generator defined in the module whose every yield is statically str (str param, str subscript, literal, or bytes(...).decode())"
+    ],
+    "rules_deliberately_refused": [
+      "arbitrary `.decode()` calls (unknown return type) \u2014 an unsound version was caught by the new regression test and corrected before publication",
+      "`datetime.replace(...)` \u2014 carries keywords and is not a string operation",
+      "unknown receivers, unknown iterables, rebound loop names"
+    ],
+    "false_positives_removed": 18,
+    "producers_before": 387,
+    "producers_after": 378
+  },
+  "registry": {
+    "record_count": 1708,
+    "previous_record_count": 1812,
+    "note": "Republished under admission ...036397. The 143-record drop is exactly the string-method false positives leaving the census, not missing code."
+  },
+  "remaining": {
+    "gate_errors": 220,
+    "non_producer_errors": [],
+    "discovered_producers": 378,
+    "unresolved_by_source": 103,
+    "unresolved_by_root": {
+      "runtime": 72,
+      "scripts": 31
+    },
+    "discovered_but_unpublished": [
+      "runtime/gremlin/recovery_verifier_console.py",
+      "runtime/memory_broker.py",
+      "runtime/model_protocol_translate.py",
+      "runtime/project_revision_succession.py",
+      "runtime/secure_publish.py",
+      "runtime/yaml_subject_files.py",
+      "scripts/inventory_repair_reconciliation.py",
+      "scripts/probe_native_job_containment.py",
+      "scripts/rollout/compare_trees.py",
+      "scripts/rollout/integration_plan.py"
+    ]
+  },
+  "tests": {
+    "added": [
+      "test_str_receiver_proofs_are_sound_and_narrow",
+      "test_loop_bound_str_proof_requires_a_provable_generator"
+    ],
+    "focused_result": "53 passed, 1 failed (the producer-custody gate node only)"
+  },
+  "not_performed": [
+    "producer fingerprint renewal",
+    "mutating producer registry republication (correctly refused while 103 are unresolved)",
+    "commit or staging",
+    "full profile, validation, package, install, certification, push"
+  ]
+}

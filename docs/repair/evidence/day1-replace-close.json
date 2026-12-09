@@ -1,0 +1,25 @@
+{
+  "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036472",
+  "evidence": [
+    {
+      "claim": "All four flagged producers still appeared as mutating producers under corrected discovery, disproving the earlier claim that the str.replace hardening had cleared them.",
+      "reference": "docs/repair/evidence/day1-replace-reeval.json"
+    },
+    {
+      "claim": "A narrow real defect was fixed: the isoformat chain returned str unconditionally but required a proven-str receiver, so it was counted as a mutation. Four regression tests added and 25 effect-surface tests pass with only the expected gate failure.",
+      "reference": "tests/test_effect_surface.py"
+    },
+    {
+      "claim": "Every removed record is a string operation or read-mode open; no real mutation lost. Two producers remain correctly unproven because their receivers come from json.load.",
+      "reference": "docs/repair/evidence/day1-census-delta.py.txt"
+    },
+    {
+      "claim": "Census 374 producers / 212 resolved / 162 unresolved / 1666 records / 299 gate findings; movement is false-positive removal, not classification.",
+      "reference": "docs/repair/evidence/day1-replace-annotation.json"
+    }
+  ],
+  "gap_id": "PX-OS-1067",
+  "outcome": "completed",
+  "outcome_note": "Scope completed: recommendation step 1 of the delegation design is done, with a real discovery defect found and fixed. The gap remains blocked on B6-D1 and B6-D2 contract acceptance, B7 runtime-state ownership, the reports/ retirement decision, B2, B5 and the held B4 retirement mutation. Ledger schema admits only completed/cancelled/superseded; partial/blocked is recorded here and in the checkpoint.",
+  "session_id": "day1-replace-reevaluation-20261101"
+}

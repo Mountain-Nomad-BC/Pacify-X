@@ -1,0 +1,55 @@
+{
+  "producer": "runtime/semantic_lsp_transport.py",
+  "current_sha256": "c94b3ba97f75ca8625e0a41885fe5643a716abc6766c539064bc6c2fd72938f9",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "c94b3ba97f75ca8625e0a41885fe5643a716abc6766c539064bc6c2fd72938f9"
+  },
+  "imports": [
+    "from .semantic_lsp_framing import LspFramingError, encode_message, read_message",
+    "from .semantic_lsp_process import ManagedLanguageServerProcess",
+    "from .semantic_lsp_protocol import CONTENT_MODIFIED, LspProtocolError, LspRemoteError, classify_message, make_error_response, make_notification, make_request, make_response, parse_response",
+    "from .semantic_lsp_types import ServerSpec",
+    "from __future__ import annotations",
+    "from concurrent.futures import ThreadPoolExecutor",
+    "from dataclasses import dataclass",
+    "from queue import Empty, Full, Queue",
+    "from typing import Any, Callable",
+    "import math",
+    "import threading",
+    "import time"
+  ],
+  "candidate_calls": [
+    {
+      "line": 145,
+      "expression": "stream.write(framed)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance",
+      "evidence"
+    ],
+    "producer": "runtime/semantic_lsp_transport.py",
+    "unresolved_targets": [],
+    "write_calls": []
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/runtime__semantic_lsp_transport",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

@@ -1,0 +1,25 @@
+{
+  "gap_id": "PX-OS-1067",
+  "session_id": "day1-b4-retirement-20261101",
+  "authority": "Owner authorises B4: Option 2 additive retirement of the five specifically identified stale review entries, preserving historical evidence, without converting retirement into review approval.",
+  "checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036481",
+  "expires_utc": "2026-11-05T06:06:22Z",
+  "expected_effect": "The five stale reviews are retired additively with their identity and provenance preserved; their three sites remain unreviewed; no replacement review is written.",
+  "rollback": "Move the retired records back from historical_records into records. The change is additive and reversible.",
+  "effect_scopes": [
+    {"effect": "read", "scope": ["C:/Users/Ben/Documents/bootstrap_project/Pacify-X"]},
+    {"effect": "write", "scope": [
+      "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/registry/incomplete_finding_reviews.json",
+      "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair/evidence"
+    ]},
+    {"effect": "execute", "scope": [
+      "B4 Option 2 additive retirement of exactly five stale review entries with preservation verification, focused tests, ledger checkpoint and close; no review approval, no new review, no producer classification, no registry publication of ownership registries, no commit/stage/push/merge/reset, no certification"
+    ]}
+  ],
+  "evidence": [
+    {
+      "claim": "Four stale reviews point at 16-line px/py_cert compatibility shims whose recorded lines do not exist; the fifth points at runtime/model_protocol_translate.py:546 which now raises a different error. None is rebindable.",
+      "reference": "docs/repair/evidence/day1-b4-disposition.json"
+    }
+  ]
+}

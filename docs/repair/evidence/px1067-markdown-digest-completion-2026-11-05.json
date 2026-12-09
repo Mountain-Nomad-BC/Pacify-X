@@ -1,0 +1,41 @@
+{
+  "claim": "Inventory rehash refuses existing markdown summaries missing the digest marker before rewriting any partition. Empty/missing-field failures reproduced; 98 focused tests pass and final-source disposable observation succeeds.",
+  "proofs": {
+    "reproduced": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-markdown-digest\\cleanup-receipts\\process-34ac5f8dcdde4dad97c31b557011ba8b.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-2crb88jm",
+      "log_sha256": "1fa670a42f43aa0d4a3e2e458d231ebbed09846d20553d05d2d029b976902a57"
+    },
+    "focused-final": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-markdown-digest\\cleanup-receipts\\process-c00797784c584a0ca9c1aeee5df7c497.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-0kqb_en1",
+      "log_sha256": "0f16c1f3ac4a18959357109c9f964a9c6f267508b509598c903d1d657980bf73"
+    },
+    "inventory-observed": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-markdown-digest\\cleanup-receipts\\process-c3968d1bf67943b1a584c18df4643421.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-45511o4u",
+      "log_sha256": "d647e49fdb70eefd73b6e4cb684da38c0d369993676651823d37e230751ac839"
+    }
+  },
+  "source_sha256": {
+    "scripts/inventory/rehash_inventory_partitions.py": "a01dc6b91a8dcd3f88ccfbf68f0dc72e49afab3db2ca08efc4020c1c569246b7",
+    "tests/test_utility_secure_publication.py": "1a7b11d829254400c8fc349c778685e7e92a0eda003eed26498b57db15b3770f"
+  },
+  "observation_source_sha256": "a01dc6b91a8dcd3f88ccfbf68f0dc72e49afab3db2ca08efc4020c1c569246b7",
+  "native_gate_run": false,
+  "authority_changes": false,
+  "limits": [
+    "Utility-only change; earlier native section receipt predates this source.",
+    "Observation covers one fixture/mode, not independent review or universal confinement.",
+    "Per-file atomic publication remains distinct from a multi-file transaction."
+  ]
+}

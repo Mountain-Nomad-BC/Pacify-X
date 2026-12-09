@@ -1,0 +1,25 @@
+{
+  "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036472",
+  "evidence": [
+    {
+      "claim": "Helper-mediated resolution corrected after two defects in my own audit tooling: a bound open read its mode from args[1] instead of args[0], and a single local binding from args.<option> was not followed. Population corrected from 84 to 82 producers.",
+      "reference": "docs/repair/evidence/day1-destination-audit.json"
+    },
+    {
+      "claim": "Three producers are now provably caller-directed and the residual is 23 untraced rather than 26; caller_directed is what declared_output_target already means, so those are existing-predicate candidates and not new classifications.",
+      "reference": "docs/repair/evidence/day1-param-resolution-corrected.md"
+    },
+    {
+      "claim": "reports/ still has zero compatible candidates and remains dormant, still recommended for retirement. A general interprocedural resolver remains unjustified.",
+      "reference": "docs/repair/evidence/day1-param-annotation.json"
+    },
+    {
+      "claim": "Validation: 69 passed, 1 expected gate failure; repository census unchanged at 374/212/162 because only audit tooling changed.",
+      "reference": "docs/repair/evidence/day1-param-resolution.json"
+    }
+  ],
+  "gap_id": "PX-OS-1067",
+  "outcome": "completed",
+  "outcome_note": "Scope completed: the helper-mediated population is resolved as far as static analysis supports, with two measurement defects corrected and three producers reclassified as provably caller-directed. The gap remains blocked on B6-D1 and B6-D2 contract acceptance, B7 runtime-state ownership, the reports/ retirement decision, B2, B5 and the held B4 retirement mutation. Ledger schema admits only completed/cancelled/superseded; partial/blocked is recorded here and in the checkpoint.",
+  "session_id": "day1-replace-reevaluation-20261101"
+}

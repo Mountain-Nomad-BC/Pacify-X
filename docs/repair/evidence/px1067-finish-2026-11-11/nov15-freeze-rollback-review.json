@@ -1,0 +1,50 @@
+{
+  "recorded_utc": "2026-11-15T15:29:01.502762+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036730",
+  "registered_card": "PX-AUD-051",
+  "source_images": {
+    "runtime/source_freeze.py": "d3381768de258a4e63f12d2ce3c5c5def0584fe2875a22f794b72b24a03e6e9e",
+    "tests/test_source_freeze_rollback.py": "adacca9bed34a18b4c898b036648a0e8c6f07e4627f269333620e915bbb2d725",
+    "registry/test_profiles.json": "ae4d6b03531d274bb7c860e898a373bebd657b4c63c4e050ab7f28772ad21ab0"
+  },
+  "pre_source_sha256": "5c70b4dee5c49e7032256ba58ea623b498c8be5195e74e316145f09db15c9b09",
+  "causal_failures": 5,
+  "red_log": "nov15-freeze-rollback-red.log",
+  "initial_focused_collection_error": "nov15-freeze-rollback-focused.log: named nonexistent neighboring test file; no tests collected; owned tree closed. Corrected command in focused2 and later runs.",
+  "focused_passed": 64,
+  "focused_log": "nov15-freeze-rollback-final-focused.log",
+  "repair": "Preserve valid as source equality and add source_identity_equal plus separately labeled archive_present/archive_sha_valid/recoverable/rollback_readiness. Recovery readiness requires a bounded exact byte snapshot, archive size/hash, bounded ZIP directory, complete manifest identity/totals/inventory and every member payload digest. Missing/corrupt evidence reports false without healing or extraction. Live drift can still have valid retained rollback bytes.",
+  "coverage": [
+    "missing archive retained under alternate fixture name",
+    "tampered bytes",
+    "resealed archive hash with missing inventory or wrong member payload",
+    "positive equality and recoverability",
+    "live drift with retained recoverability",
+    "twelve concurrent read-only probes, reopening persisted receipt",
+    "escaping archive descriptor refused"
+  ],
+  "source_review": {
+    "reviewer": "engineering-agent",
+    "kind": "complete_source_plus_card_delta",
+    "callers": [
+      "runtime.release_repository_context.verify_source_anchor",
+      "source-freeze and release owner tests"
+    ],
+    "caller_note": "Current source-anchor verification already independently verifies retained archive bytes before optional live equality; this repair clarifies and strengthens the shared diagnostic equality API without bypassing that owner. No production rollback caller changed.",
+    "effects": "Read-only bounded archive probe. Existing freeze/restore publishers unchanged. Only disposable fixture freezes executed.",
+    "limits": [
+      "Archive reads bounded to512MiB, manifest total512MiB and each member128MiB; no performance or restoration-to-host guarantee.",
+      "Observed lexical path checks, no pinned-handle race claim.",
+      "Independent reviewer and private installed operational acceptance NOT VERIFIED."
+    ]
+  },
+  "governed_sections": [
+    "runtime-domain-contracts",
+    "secure-persistence"
+  ],
+  "gates_pending": true,
+  "owner_approval": false,
+  "source_pins_updated": false,
+  "findings_closed": false,
+  "deployed": false
+}

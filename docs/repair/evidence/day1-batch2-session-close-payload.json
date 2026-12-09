@@ -1,0 +1,20 @@
+{
+  "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036427",
+  "evidence": [
+    {
+      "claim": "Batch 2 complete: all 123 live scripts/ producers audited against declared_output_target/2; 34 qualified with cited target origins, 89 left unresolved with their exact failing condition. Census 1712 records, 378 producers, 214 classified, 164 unresolved (85 under scripts/), 298 gate errors, structural policy []. Batch 0 (13) and batch 1 (29) resolved producers all still resolve; no destructive site holds an output classification; no duplicate effect-surface id.",
+      "reference": "docs/repair/REV1XX_DAY1_PRODUCER_EVIDENCE_BATCH2_HANDOFF_2026-10-30.md"
+    },
+    {
+      "claim": "Exact before/after census, gate findings by cause and the per-audit provenance of every overlay entry.",
+      "reference": "docs/repair/evidence/day1-batch2-census.json"
+    },
+    {
+      "claim": "The required architectural decision record is written and deliberately left unregistered and unimplemented.",
+      "reference": "docs/adr/ADR-REV1XX-PRODUCER-OUTPUT-ROOT-001.md"
+    }
+  ],
+  "gap_id": "PX-OS-1067",
+  "outcome": "completed",
+  "session_id": "day1-producer-evidence-batch2-20261030"
+}

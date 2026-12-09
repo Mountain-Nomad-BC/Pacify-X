@@ -1,0 +1,36 @@
+{
+  "schema_version": "px.operational-gap-ledger-event/1.0",
+  "sequence": 36429,
+  "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036429",
+  "event_type": "work_session_closed",
+  "timestamp": "2026-10-31T20:06:47.786104Z",
+  "actor": "codex",
+  "previous_event_sha256": "b61d90993bc89a4d36829388d230a28d6e1486d316cde1c0ee8a9c89bae241f8",
+  "payload": {
+    "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036427",
+    "evidence": [
+      {
+        "artifact_sha256": "bca25f364b91f3fb3a9f551e429df1f45eaffb8c310fff13a94b1aec42c4e7bb",
+        "artifact_size": 18970,
+        "claim": "Batch 2 complete: all 123 live scripts/ producers audited against declared_output_target/2; 34 qualified with cited target origins, 89 left unresolved with their exact failing condition. Census 1712 records, 378 producers, 214 classified, 164 unresolved (85 under scripts/), 298 gate errors, structural policy []. Batch 0 (13) and batch 1 (29) resolved producers all still resolve; no destructive site holds an output classification; no duplicate effect-surface id.",
+        "reference": "docs/repair/REV1XX_DAY1_PRODUCER_EVIDENCE_BATCH2_HANDOFF_2026-10-30.md"
+      },
+      {
+        "artifact_sha256": "d8cc71f71358d3e9829ce73bbff3af05d68ae31f0fe68167cb554aabac58f53f",
+        "artifact_size": 56376,
+        "claim": "Exact before/after census, gate findings by cause and the per-audit provenance of every overlay entry.",
+        "reference": "docs/repair/evidence/day1-batch2-census.json"
+      },
+      {
+        "artifact_sha256": "3af5eff542c064043149141db85cd3092ac2e959236719d11a5c4f12de37ff27",
+        "artifact_size": 16311,
+        "claim": "The required architectural decision record is written and deliberately left unregistered and unimplemented.",
+        "reference": "docs/adr/ADR-REV1XX-PRODUCER-OUTPUT-ROOT-001.md"
+      }
+    ],
+    "gap_id": "PX-OS-1067",
+    "outcome": "completed",
+    "session_id": "day1-producer-evidence-batch2-20261030"
+  },
+  "event_sha256": "d082910f557b997f9c7a7220428c5e83593ba8dc02ecd23a64f0709ddc5d3fc3"
+}

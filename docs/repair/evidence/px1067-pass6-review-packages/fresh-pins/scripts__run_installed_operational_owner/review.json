@@ -1,0 +1,109 @@
+{
+  "producer": "scripts/run_installed_operational_owner.py",
+  "current_sha256": "cdee1403cfe7e628c2c03f89938d19debc4525f12e02bef80ef64b41d115be96",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "owned_ephemeral_reclamation",
+    "sha256": "d4c9843a73b86a6ac555294544c8b2786f0802a9780113cff4d298d2bea1bc6b"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from dataclasses import dataclass",
+    "from datetime import datetime, timezone",
+    "from pathlib import Path",
+    "from runtime.hash_utils import file_sha256",
+    "from runtime.release_campaign import claim_release_stage",
+    "from runtime.release_campaign import finish_release_stage",
+    "from runtime.release_campaign import release_state_relative",
+    "from typing import Any, Mapping, Protocol, Sequence",
+    "from uuid import uuid4",
+    "import argparse",
+    "import hashlib",
+    "import json",
+    "import os",
+    "import shlex",
+    "import signal",
+    "import subprocess",
+    "import sys",
+    "import time"
+  ],
+  "candidate_calls": [
+    {
+      "line": 73,
+      "expression": "path.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 78,
+      "expression": "prepared.open(\"x\", encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 79,
+      "expression": "json.dump(value, stream, indent=2, sort_keys=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 80,
+      "expression": "stream.write(\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 83,
+      "expression": "os.replace(prepared, path)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 86,
+      "expression": "prepared.unlink()",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 247,
+      "expression": "prepared.open(\"x\", encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 248,
+      "expression": "json.dump(value, stream, indent=2, sort_keys=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 249,
+      "expression": "stream.write(\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 252,
+      "expression": "os.replace(prepared, path)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 255,
+      "expression": "paths.log.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 256,
+      "expression": "paths.log.open(\"x\", encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 770,
+      "expression": "datetime.now(timezone.utc).isoformat().replace(\"+00:00\", \"Z\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/scripts__run_installed_operational_owner",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

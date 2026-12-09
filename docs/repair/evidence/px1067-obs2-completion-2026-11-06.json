@@ -1,0 +1,81 @@
+{
+ "closures": [
+  {
+   "producer": "scripts/build_profile_projections.py",
+   "reason": "authorized_output_root"
+  },
+  {
+   "producer": "scripts/normalize_contract_ids.py",
+   "reason": "authorized_output_root"
+  },
+  {
+   "producer": "scripts/fix_boundary_rule_matching.py",
+   "reason": "authorized_output_root"
+  }
+ ],
+ "generated_utc": "2026-11-06",
+ "harness_defects_fixed": [
+  {
+   "consequence": "A run looked successful while the canonical evidence was never updated; a second run then overwrote the first run's cases.",
+   "defect": "The harness wrote beside itself in .engineering-bootstrap/repair-tools/scripts/ rather than to the canonical evidence the classifier reads.",
+   "fix": "OUTPUT now points at docs/repair/evidence/px-os-1067-sandbox-evidence.json."
+  },
+  {
+   "defect": "Each run rebuilt `cases` from the CASES tuple only, so removing a producer from the tuple silently deleted its retained observation.",
+   "fix": "`_existing_cases()` carries forward every earlier case whose producer bytes are unchanged. Cases whose producer changed are dropped, because the observation no longer describes those bytes."
+  },
+  {
+   "consequence": "A silent non-observation: exit 0 with zero output is indistinguishable from a successful confined run if only the exit code is checked.",
+   "defect": "The sandbox skeleton did not copy `bootstrap/profiles/`, so `build_profile_projections.py` found no owner TOML, exited 0 and wrote nothing.",
+   "fix": "The skeleton now copies bootstrap/profiles/."
+  },
+  {
+   "defect": "Duplicate cases appeared for producers named twice in CASES.",
+   "fix": "Deduplicated the evidence; one case per producer, first occurrence kept."
+  }
+ ],
+ "head": "33edd1ec",
+ "limits": [
+  "No pin was edited.",
+  "No approval was created.",
+  "The observation is evidence for one run per mode, not a universal confinement proof."
+ ],
+ "outcome": "3 more closures via the observation route.",
+ "schema_version": "px.px1067-observation-route/2.0",
+ "still_pending": {
+  "note": "The remaining batch-2 producers did not create output in the sandbox: each needs an input tree the skeleton does not supply. `build_claims.py` needs registry/agency_agent_registry.json; the reconcile_* and record_* producers need registries they read before writing. Extending the skeleton for each is real work, but it is fixture work, not closure work.",
+  "queue_pending": 22,
+  "queue_resolved": 8
+ },
+ "verification": {
+  "census_after": {
+   "effect_records": 1581,
+   "gate_findings": 323,
+   "gate_valid": false,
+   "mutating_producers": 359,
+   "producers_any_effect": 365,
+   "resolved": 238,
+   "unresolved": 121
+  },
+  "census_before": {
+   "effect_records": 1581,
+   "gate_findings": 323,
+   "gate_valid": false,
+   "mutating_producers": 359,
+   "producers_any_effect": 365,
+   "resolved": 235,
+   "unresolved": 124
+  },
+  "delta_attribution": {
+   "explanation": "Exactly the three intended producers gained a resolution. Nothing left the population, nothing was added, no other classification changed.",
+   "gained": [
+    "scripts/build_profile_projections.py",
+    "scripts/fix_boundary_rule_matching.py",
+    "scripts/normalize_contract_ids.py"
+   ],
+   "lost": [],
+   "producers_added": []
+  },
+  "tests": "131 passed, 1 failed (the gate test that must stay red)"
+ }
+}

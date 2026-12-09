@@ -1,0 +1,270 @@
+FFFFF                                                                    [100%]
+================================== FAILURES ===================================
+________ test_builder_refuses_output_collisions_before_writing[errors] ________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-4ji61sq2/pytest-of-Ben/pytest-0/test_builder_refuses_output_co0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000025EA149EF10>
+collision = 'errors'
+
+    @pytest.mark.parametrize("collision", ["errors", "summary", "markdown", "sidecars", "hardlink"])
+    def test_builder_refuses_output_collisions_before_writing(tmp_path, monkeypatch, collision):
+        root = tmp_path / "source"
+        root.mkdir()
+        (root / "a.md").write_text("# Retained input\n")
+        output = tmp_path / ("file_inventory_summary.md" if collision == "markdown" else "inventory.jsonl")
+        output.write_bytes(b"previous inventory")
+        args = ["inventory", "--root", f"fixture={root}", "--output", str(output)]
+        if collision in {"errors", "summary"}:
+            args += ["--" + collision, str(output)]
+        elif collision == "sidecars":
+            args += ["--errors", str(tmp_path / "sidecar.json"), "--summary", str(tmp_path / "sidecar.json")]
+        elif collision == "hardlink":
+            summary = tmp_path / "linked-summary.json"
+            os.link(output, summary)
+            args += ["--summary", str(summary)]
+        before = {p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
+        monkeypatch.setattr("sys.argv", args)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_inventory_builder_safety.py:49: Failed
+---------------------------- Captured stdout call -----------------------------
+{
+  "schema_version": "1.0",
+  "record_count": 1,
+  "error_count": 0,
+  "inventory_sha256": "62071fbae7f7e7e858c04efe1a840472fd62a184440da67ed61ab8a97fce29e8",
+  "roots": [
+    {
+      "label": "fixture",
+      "files_discovered": 1,
+      "records": 1,
+      "reconciled": true
+    }
+  ],
+  "content_kinds": {
+    "text": 1
+  },
+  "domains": {
+    "general": 1
+  },
+  "extensions": {
+    ".md": 1
+  }
+}
+_______ test_builder_refuses_output_collisions_before_writing[summary] ________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-4ji61sq2/pytest-of-Ben/pytest-0/test_builder_refuses_output_co1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000025EA149EB90>
+collision = 'summary'
+
+    @pytest.mark.parametrize("collision", ["errors", "summary", "markdown", "sidecars", "hardlink"])
+    def test_builder_refuses_output_collisions_before_writing(tmp_path, monkeypatch, collision):
+        root = tmp_path / "source"
+        root.mkdir()
+        (root / "a.md").write_text("# Retained input\n")
+        output = tmp_path / ("file_inventory_summary.md" if collision == "markdown" else "inventory.jsonl")
+        output.write_bytes(b"previous inventory")
+        args = ["inventory", "--root", f"fixture={root}", "--output", str(output)]
+        if collision in {"errors", "summary"}:
+            args += ["--" + collision, str(output)]
+        elif collision == "sidecars":
+            args += ["--errors", str(tmp_path / "sidecar.json"), "--summary", str(tmp_path / "sidecar.json")]
+        elif collision == "hardlink":
+            summary = tmp_path / "linked-summary.json"
+            os.link(output, summary)
+            args += ["--summary", str(summary)]
+        before = {p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
+        monkeypatch.setattr("sys.argv", args)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_inventory_builder_safety.py:49: Failed
+---------------------------- Captured stdout call -----------------------------
+{
+  "schema_version": "1.0",
+  "record_count": 1,
+  "error_count": 0,
+  "inventory_sha256": "62071fbae7f7e7e858c04efe1a840472fd62a184440da67ed61ab8a97fce29e8",
+  "roots": [
+    {
+      "label": "fixture",
+      "files_discovered": 1,
+      "records": 1,
+      "reconciled": true
+    }
+  ],
+  "content_kinds": {
+    "text": 1
+  },
+  "domains": {
+    "general": 1
+  },
+  "extensions": {
+    ".md": 1
+  }
+}
+_______ test_builder_refuses_output_collisions_before_writing[markdown] _______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-4ji61sq2/pytest-of-Ben/pytest-0/test_builder_refuses_output_co2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000025EA1690190>
+collision = 'markdown'
+
+    @pytest.mark.parametrize("collision", ["errors", "summary", "markdown", "sidecars", "hardlink"])
+    def test_builder_refuses_output_collisions_before_writing(tmp_path, monkeypatch, collision):
+        root = tmp_path / "source"
+        root.mkdir()
+        (root / "a.md").write_text("# Retained input\n")
+        output = tmp_path / ("file_inventory_summary.md" if collision == "markdown" else "inventory.jsonl")
+        output.write_bytes(b"previous inventory")
+        args = ["inventory", "--root", f"fixture={root}", "--output", str(output)]
+        if collision in {"errors", "summary"}:
+            args += ["--" + collision, str(output)]
+        elif collision == "sidecars":
+            args += ["--errors", str(tmp_path / "sidecar.json"), "--summary", str(tmp_path / "sidecar.json")]
+        elif collision == "hardlink":
+            summary = tmp_path / "linked-summary.json"
+            os.link(output, summary)
+            args += ["--summary", str(summary)]
+        before = {p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
+        monkeypatch.setattr("sys.argv", args)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_inventory_builder_safety.py:49: Failed
+---------------------------- Captured stdout call -----------------------------
+{
+  "schema_version": "1.0",
+  "record_count": 1,
+  "error_count": 0,
+  "inventory_sha256": "62071fbae7f7e7e858c04efe1a840472fd62a184440da67ed61ab8a97fce29e8",
+  "roots": [
+    {
+      "label": "fixture",
+      "files_discovered": 1,
+      "records": 1,
+      "reconciled": true
+    }
+  ],
+  "content_kinds": {
+    "text": 1
+  },
+  "domains": {
+    "general": 1
+  },
+  "extensions": {
+    ".md": 1
+  }
+}
+_______ test_builder_refuses_output_collisions_before_writing[sidecars] _______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-4ji61sq2/pytest-of-Ben/pytest-0/test_builder_refuses_output_co3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000025EA1690E50>
+collision = 'sidecars'
+
+    @pytest.mark.parametrize("collision", ["errors", "summary", "markdown", "sidecars", "hardlink"])
+    def test_builder_refuses_output_collisions_before_writing(tmp_path, monkeypatch, collision):
+        root = tmp_path / "source"
+        root.mkdir()
+        (root / "a.md").write_text("# Retained input\n")
+        output = tmp_path / ("file_inventory_summary.md" if collision == "markdown" else "inventory.jsonl")
+        output.write_bytes(b"previous inventory")
+        args = ["inventory", "--root", f"fixture={root}", "--output", str(output)]
+        if collision in {"errors", "summary"}:
+            args += ["--" + collision, str(output)]
+        elif collision == "sidecars":
+            args += ["--errors", str(tmp_path / "sidecar.json"), "--summary", str(tmp_path / "sidecar.json")]
+        elif collision == "hardlink":
+            summary = tmp_path / "linked-summary.json"
+            os.link(output, summary)
+            args += ["--summary", str(summary)]
+        before = {p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
+        monkeypatch.setattr("sys.argv", args)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_inventory_builder_safety.py:49: Failed
+---------------------------- Captured stdout call -----------------------------
+{
+  "schema_version": "1.0",
+  "record_count": 1,
+  "error_count": 0,
+  "inventory_sha256": "62071fbae7f7e7e858c04efe1a840472fd62a184440da67ed61ab8a97fce29e8",
+  "roots": [
+    {
+      "label": "fixture",
+      "files_discovered": 1,
+      "records": 1,
+      "reconciled": true
+    }
+  ],
+  "content_kinds": {
+    "text": 1
+  },
+  "domains": {
+    "general": 1
+  },
+  "extensions": {
+    ".md": 1
+  }
+}
+_______ test_builder_refuses_output_collisions_before_writing[hardlink] _______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-4ji61sq2/pytest-of-Ben/pytest-0/test_builder_refuses_output_co4')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000025EA1EE53D0>
+collision = 'hardlink'
+
+    @pytest.mark.parametrize("collision", ["errors", "summary", "markdown", "sidecars", "hardlink"])
+    def test_builder_refuses_output_collisions_before_writing(tmp_path, monkeypatch, collision):
+        root = tmp_path / "source"
+        root.mkdir()
+        (root / "a.md").write_text("# Retained input\n")
+        output = tmp_path / ("file_inventory_summary.md" if collision == "markdown" else "inventory.jsonl")
+        output.write_bytes(b"previous inventory")
+        args = ["inventory", "--root", f"fixture={root}", "--output", str(output)]
+        if collision in {"errors", "summary"}:
+            args += ["--" + collision, str(output)]
+        elif collision == "sidecars":
+            args += ["--errors", str(tmp_path / "sidecar.json"), "--summary", str(tmp_path / "sidecar.json")]
+        elif collision == "hardlink":
+            summary = tmp_path / "linked-summary.json"
+            os.link(output, summary)
+            args += ["--summary", str(summary)]
+        before = {p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
+        monkeypatch.setattr("sys.argv", args)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_inventory_builder_safety.py:49: Failed
+---------------------------- Captured stdout call -----------------------------
+{
+  "schema_version": "1.0",
+  "record_count": 1,
+  "error_count": 0,
+  "inventory_sha256": "62071fbae7f7e7e858c04efe1a840472fd62a184440da67ed61ab8a97fce29e8",
+  "roots": [
+    {
+      "label": "fixture",
+      "files_discovered": 1,
+      "records": 1,
+      "reconciled": true
+    }
+  ],
+  "content_kinds": {
+    "text": 1
+  },
+  "domains": {
+    "general": 1
+  },
+  "extensions": {
+    ".md": 1
+  }
+}
+=========================== short test summary info ===========================
+FAILED tests/test_inventory_builder_safety.py::test_builder_refuses_output_collisions_before_writing[errors]
+FAILED tests/test_inventory_builder_safety.py::test_builder_refuses_output_collisions_before_writing[summary]
+FAILED tests/test_inventory_builder_safety.py::test_builder_refuses_output_collisions_before_writing[markdown]
+FAILED tests/test_inventory_builder_safety.py::test_builder_refuses_output_collisions_before_writing[sidecars]
+FAILED tests/test_inventory_builder_safety.py::test_builder_refuses_output_collisions_before_writing[hardlink]
+5 failed, 2 deselected in 0.24s
+

@@ -1,0 +1,42 @@
+{
+  "status": "DRAFT_NOT_ACCEPTED_NOT_PUBLISHED",
+  "decision_required": "D7 accountable owner accepts graph route and confirms the reviewed source/dependencies.",
+  "input_sha256": {
+    "scripts/generated_dependency_graph.py": "3d7d07b3ead06c5af82c84da8b575c20b0c2c8f84871878f450f6a038cef4a7b",
+    "runtime/release_preflight.py": "779e58f129a321e105e676fd5f72008347d73f6fe037ba008ab5e0637b81d314",
+    "runtime/guarded_registry_projection.py": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+    "policies/release-preflight.json": "3e7ab6303f15d5ff463a495de89d0b5734541d61cc672bfa86f55d88a7d68a68",
+    "registry/generated_dependency_graph.json": "ffd4e14ba9d3dae912e061c31693f0d89de6591466934ca2b318f8e516820577"
+  },
+  "exact_write_scopes": [
+    "registry",
+    ".agentic_engineering_os_px/runtime-core",
+    ".agentic_engineering_os_px/resource-lifecycle"
+  ],
+  "acceptance_checklist": [
+    "Verify builder -> guarded publisher -> native lease/intent/resource custody, including failure settlement.",
+    "Review shared owner once plus exact caller route; no direct writer or import-only inference.",
+    "Verify missing admission, partial/sibling scopes, linked destinations and uncertain publication fail closed.",
+    "Record signer/reviewer identity, exact hashes, evidence and accepted route scope.",
+    "Only after campaign permits publication: admit and supervise the guarded command, then verify generated content and closure."
+  ],
+  "publication_template": [
+    ".venv-repair/Scripts/python.exe",
+    "scripts/generated_dependency_graph.py",
+    "--root",
+    "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X",
+    "--admission-event-id",
+    "<future-current-admission-id>"
+  ],
+  "existing_evidence_candidates": [
+    "px1067-pass3-blocker-graph-2026-11-05.json",
+    "resume10-integration-studio-memory-graph-section.json",
+    "resume10-integration-studio-memory-graph-section.log",
+    "resume10-merge-studio-memory-graph-section.json",
+    "resume10-merge-studio-memory-graph-section.log",
+    "resume10-sequential-studio-memory-graph-section.json",
+    "resume10-sequential-studio-memory-graph-section.log",
+    "resume5-closure-graph.json"
+  ],
+  "approval": null
+}

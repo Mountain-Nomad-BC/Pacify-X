@@ -1,0 +1,42 @@
+--- retained-prior-source
++++ runtime/confined_output.py
+@@ -20,11 +20,11 @@
+ 
+ from __future__ import annotations
+ 
+-import json
+-from pathlib import Path
++from pathlib import Path
+ from typing import Any, Mapping
+ 
+ from .secure_publish import atomic_write_bytes
++from .json_io import bounded_json_text
+ 
+ MAX_PAYLOAD_BYTES = 64 * 1024 * 1024
+ 
+@@ -78,12 +78,19 @@
+ 
+ 
+ def publish_json(root: Path, destination: Path, payload: Mapping[str, Any] | Any, *, label: str = "output") -> Path:
+-    """Atomically publish `payload` as JSON at a confined, repository-relative destination."""
+-    target = confined_path(root, destination, label=label)
+-    text = json.dumps(payload, indent=2, sort_keys=False) + "\n"
+-    encoded = text.encode("utf-8")
+-    if len(encoded) > MAX_PAYLOAD_BYTES:
+-        raise ConfinementError(f"{label} payload exceeds {MAX_PAYLOAD_BYTES} bytes")
++    """Publish bounded strict JSON values at a confined, repository-relative destination.
++
++    Payloads use JSON dictionaries/lists with string keys and finite numbers.
++    Validation and rendering finish before staging or destination creation.
++    """
++    target = confined_path(root, destination, label=label)
++    try:
++        # Reserve the newline within the publication ceiling. The shared
++        # renderer bounds structure and strings before encoder allocation.
++        text = bounded_json_text(payload, max_bytes=MAX_PAYLOAD_BYTES - 1) + "\n"
++        encoded = text.encode("utf-8")
++    except ValueError as error:
++        raise ConfinementError(f"{label} payload is not bounded valid JSON: {error}") from error
+     # The registered secure publisher owns exclusive randomized staging and
+     # cleanup. Never truncate or reclaim a pre-existing PID-named file here.
+     atomic_write_bytes(target, encoded)

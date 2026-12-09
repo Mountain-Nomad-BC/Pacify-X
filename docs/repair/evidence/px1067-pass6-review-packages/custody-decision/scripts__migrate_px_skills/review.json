@@ -1,0 +1,325 @@
+{
+  "producer": "scripts/migrate_px_skills.py",
+  "current_sha256": "0b54f08964389bf3d458fab1599b934dd10ac5008f4f5959ff56bedfa8bb3c42",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "0b54f08964389bf3d458fab1599b934dd10ac5008f4f5959ff56bedfa8bb3c42"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "from runtime.native_skills import BACKUP_SCHEMA, PACKAGE_SCHEMA, build_skill_index, copy_verified, inventory_tree, tree_hash, validate_skill_index, verify_backup",
+    "from scripts.migration.sync_skill_packaging import _owned_files",
+    "from uuid import uuid4",
+    "import argparse",
+    "import hashlib",
+    "import importlib.util",
+    "import json",
+    "import re",
+    "import shutil",
+    "import sys",
+    "import tomllib"
+  ],
+  "candidate_calls": [
+    {
+      "line": 36,
+      "expression": "path.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 38,
+      "expression": "prepared.write_text(\n        json.dumps(payload, indent=2, sort_keys=True) + \"\\n\", encoding=\"utf-8\"\n    )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 41,
+      "expression": "prepared.replace(path)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 85,
+      "expression": "target.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 87,
+      "expression": "prepared.write_bytes(after)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 88,
+      "expression": "prepared.replace(target)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 101,
+      "expression": "prepared_transaction.mkdir(parents=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 111,
+      "expression": "(prepared_transaction / image).write_bytes(after)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 127,
+      "expression": "prepared_transaction.replace(transaction)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 179,
+      "expression": "shutil.copytree(source, target, ignore=shutil.ignore_patterns(\"__pycache__\", \"*.pyc\", \".pytest_cache\", \".ruff_cache\"))",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 199,
+      "expression": "(target / \"skill.yaml\").write_text(json.dumps(capability, indent=2, sort_keys=True) + \"\\n\", encoding=\"utf-8\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 210,
+      "expression": "f\"{domain}/{relative}\".replace(\"_\", \"-\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 355,
+      "expression": "prepared_skills.mkdir(parents=True, exist_ok=False)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 375,
+      "expression": "source.replace(relocated)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 383,
+      "expression": "source.mkdir(parents=True, exist_ok=False)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 387,
+      "expression": "prepared_skills.replace(skills)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 442,
+      "expression": "before.replace('body = \".agents/skills/', 'body = \".px/skills/')",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 446,
+      "expression": "path.write_text(after, encoding=\"utf-8\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 531,
+      "expression": "path.write_text(text.replace(\".agents/skills\", \".px/skills\"), encoding=\"utf-8\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 531,
+      "expression": "text.replace(\".agents/skills\", \".px/skills\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 579,
+      "expression": "prepared.write_text(rendered, encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 580,
+      "expression": "prepared.replace(project)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [
+      "CONFINED_REPOSITORY_ROOT_DESTINATION",
+      "target.parent"
+    ],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance"
+    ],
+    "producer": "scripts/migrate_px_skills.py",
+    "unresolved_targets": [
+      {
+        "call": "prepared_transaction.replace",
+        "line": 127,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "prepared_transaction"
+      },
+      {
+        "call": "shutil.copytree",
+        "line": 179,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "shutil"
+      },
+      {
+        "line": 199,
+        "reason": "call_not_resolved"
+      },
+      {
+        "call": "before.replace",
+        "line": 442,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "before"
+      },
+      {
+        "call": "prepared.write_text",
+        "line": 579,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "prepared"
+      },
+      {
+        "call": "prepared.replace",
+        "line": 580,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "prepared"
+      },
+      {
+        "line": 111,
+        "reason": "call_not_resolved"
+      },
+      {
+        "call": "prepared_skills.replace",
+        "line": 387,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "prepared_skills"
+      },
+      {
+        "call": "path.write_text",
+        "line": 531,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "path"
+      },
+      {
+        "call": "prepared.write_bytes",
+        "line": 87,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "prepared"
+      },
+      {
+        "call": "prepared.replace",
+        "line": 88,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "prepared"
+      },
+      {
+        "call": "text.replace",
+        "line": 531,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "text"
+      },
+      {
+        "line": 210,
+        "reason": "call_not_resolved"
+      }
+    ],
+    "write_calls": [
+      [
+        36,
+        "path.parent.mkdir(parents=True, exist_ok=True)"
+      ],
+      [
+        38,
+        "prepared.write_text(json.dumps(payload, indent=2, sort_keys=True) + '\\n', encoding='utf-8'"
+      ],
+      [
+        41,
+        "prepared.replace(path)"
+      ],
+      [
+        101,
+        "prepared_transaction.mkdir(parents=True)"
+      ],
+      [
+        127,
+        "prepared_transaction.replace(transaction)"
+      ],
+      [
+        179,
+        "shutil.copytree(source, target, ignore=shutil.ignore_patterns('__pycache__', '*.pyc', '.py"
+      ],
+      [
+        199,
+        "(target / 'skill.yaml').write_text(json.dumps(capability, indent=2, sort_keys=True) + '\\n'"
+      ],
+      [
+        442,
+        "before.replace('body = \".agents/skills/', 'body = \".px/skills/')"
+      ],
+      [
+        446,
+        "path.write_text(after, encoding='utf-8')"
+      ],
+      [
+        579,
+        "prepared.write_text(rendered, encoding='utf-8', newline='\\n')"
+      ],
+      [
+        580,
+        "prepared.replace(project)"
+      ],
+      [
+        111,
+        "(prepared_transaction / image).write_bytes(after)"
+      ],
+      [
+        355,
+        "prepared_skills.mkdir(parents=True, exist_ok=False)"
+      ],
+      [
+        375,
+        "source.replace(relocated)"
+      ],
+      [
+        383,
+        "source.mkdir(parents=True, exist_ok=False)"
+      ],
+      [
+        387,
+        "prepared_skills.replace(skills)"
+      ],
+      [
+        531,
+        "path.write_text(text.replace('.agents/skills', '.px/skills'), encoding='utf-8')"
+      ],
+      [
+        85,
+        "target.parent.mkdir(parents=True, exist_ok=True)"
+      ],
+      [
+        87,
+        "prepared.write_bytes(after)"
+      ],
+      [
+        88,
+        "prepared.replace(target)"
+      ],
+      [
+        531,
+        "text.replace('.agents/skills', '.px/skills')"
+      ],
+      [
+        210,
+        "f'{domain}/{relative}'.replace('_', '-')"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__migrate_px_skills",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

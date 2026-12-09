@@ -1,0 +1,190 @@
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+_ CacheQuarantineTests.test_cli_absolute_report_inside_selected_project_is_accepted _
+
+root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-91j7sxft/tmpydk85jdo/installation')
+destination = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-91j7sxft/tmpydk85jdo/project/reports/cache.json')
+label = 'output'
+
+    def confined_path(root: Path, destination: Path, *, label: str = "output") -> Path:
+        """Resolve `destination` and refuse anything not strictly inside `root`."""
+        root = Path(root).resolve()
+        candidate = Path(destination)
+        resolved = (candidate if candidate.is_absolute() else root / candidate).resolve()
+        try:
+>           relative = resolved.relative_to(root)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+runtime\confined_output.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-91j7sxft/tmpydk85jdo/project/reports/cache.json')
+other = (WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-91j7sxft/tmpydk85jdo/installation'),)
+
+    def relative_to(self, *other):
+        """Return the relative path to another path identified by the passed
+        arguments.  If the operation is not possible (because this is not
+        a subpath of the other path), raise ValueError.
+        """
+        # For the purpose of this method, drive and root are considered
+        # separate parts, i.e.:
+        #   Path('c:/').relative_to('c:')  gives Path('/')
+        #   Path('c:/').relative_to('/')   raise ValueError
+        if not other:
+            raise TypeError("need at least one argument")
+        parts = self._parts
+        drv = self._drv
+        root = self._root
+        if root:
+            abs_parts = [drv, root] + parts[1:]
+        else:
+            abs_parts = parts
+        to_drv, to_root, to_parts = self._parse_args(other)
+        if to_root:
+            to_abs_parts = [to_drv, to_root] + to_parts[1:]
+        else:
+            to_abs_parts = to_parts
+        n = len(to_abs_parts)
+        cf = self._flavour.casefold_parts
+        if (root or drv) if n == 0 else cf(abs_parts[:n]) != cf(to_abs_parts):
+            formatted = self._format_parsed_parts(to_drv, to_root, to_parts)
+>           raise ValueError("{!r} is not in the subpath of {!r}"
+                    " OR one path is relative and the other is absolute."
+                             .format(str(self), str(formatted)))
+E           ValueError: 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-91j7sxft\\tmpydk85jdo\\project\\reports\\cache.json' is not in the subpath of 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-91j7sxft\\tmpydk85jdo\\installation' OR one path is relative and the other is absolute.
+
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:730: ValueError
+
+The above exception was the direct cause of the following exception:
+
+self = <tests.test_cache_quarantine.CacheQuarantineTests testMethod=test_cli_absolute_report_inside_selected_project_is_accepted>
+
+    def test_cli_absolute_report_inside_selected_project_is_accepted(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            project, installation = base / "project", base / "installation"
+            project.mkdir()
+            installation.mkdir()
+            target = project / "reports/cache.json"
+            with patch.object(MODULE, "ROOT", installation), patch(
+                "sys.argv", ["cleanup", "--root", str(project), "--output", str(target)]
+            ):
+>               self.assertEqual(MODULE.main(), 0)
+                                 ^^^^^^^^^^^^^
+
+tests\test_cache_quarantine.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\cleanup_python_caches.py:198: in main
+    publish_json(ROOT, args.output, result)
+runtime\confined_output.py:71: in publish_json
+    target = confined_path(root, destination, label=label)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-91j7sxft/tmpydk85jdo/installation')
+destination = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-91j7sxft/tmpydk85jdo/project/reports/cache.json')
+label = 'output'
+
+    def confined_path(root: Path, destination: Path, *, label: str = "output") -> Path:
+        """Resolve `destination` and refuse anything not strictly inside `root`."""
+        root = Path(root).resolve()
+        candidate = Path(destination)
+        resolved = (candidate if candidate.is_absolute() else root / candidate).resolve()
+        try:
+            relative = resolved.relative_to(root)
+        except ValueError as error:
+>           raise ConfinementError(f"{label} must stay inside the repository root: {resolved}") from error
+E           runtime.confined_output.ConfinementError: output must stay inside the repository root: C:\Users\Ben\AppData\Local\Temp\Pacify-X-session8-owned\pacifyx-91j7sxft\tmpydk85jdo\project\reports\cache.json
+
+runtime\confined_output.py:43: ConfinementError
+_ CacheQuarantineTests.test_cli_escaping_report_is_refused_before_cache_moves _
+
+self = <tests.test_cache_quarantine.CacheQuarantineTests testMethod=test_cli_escaping_report_is_refused_before_cache_moves>
+
+    def test_cli_escaping_report_is_refused_before_cache_moves(self) -> None:
+        from runtime.confined_output import ConfinementError
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            project, installation = base / "project", base / "installation"
+            source = project / "pkg/__pycache__/module.pyc"
+            source.parent.mkdir(parents=True)
+            source.write_bytes(b"owned")
+            installation.mkdir()
+            target = installation / "cache.json"
+            with patch.object(MODULE, "ROOT", installation), patch(
+                "sys.argv", ["cleanup", "--root", str(project), "--apply", "--output", str(target)]
+            ):
+>               with self.assertRaises(ConfinementError):
+E               AssertionError: ConfinementError not raised
+
+tests\test_cache_quarantine.py:59: AssertionError
+---------------------------- Captured stdout call -----------------------------
+{
+  "schema_version": "1.0",
+  "root": ".",
+  "apply": true,
+  "operation": "recoverable_cache_quarantine",
+  "cache_directory_count": 1,
+  "bytecode_file_count": 0,
+  "inventoried_file_count": 1,
+  "quarantine_destination": ".agentic_engineering_os_px/quarantine/disposable-cache/20261105T014822.851300Z",
+  "hard_delete": false
+}
+_____ CacheQuarantineTests.test_cli_relative_report_uses_selected_project _____
+
+self = <tests.test_cache_quarantine.CacheQuarantineTests testMethod=test_cli_relative_report_uses_selected_project>
+
+    def test_cli_relative_report_uses_selected_project(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            project, installation = base / "project", base / "installation"
+            project.mkdir()
+            installation.mkdir()
+            with patch.object(MODULE, "ROOT", installation), patch(
+                "sys.argv", ["cleanup", "--root", str(project), "--output", "reports/cache.json"]
+            ):
+                self.assertEqual(MODULE.main(), 0)
+>           report = json.loads((project / "reports/cache.json").read_text())
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_cache_quarantine.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-91j7sxft/tmps2h3zkfw/project/reports/cache.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-91j7sxft\\tmps2h3zkfw\\project\\reports\\cache.json'
+
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1044: FileNotFoundError
+---------------------------- Captured stdout call -----------------------------
+{
+  "schema_version": "1.0",
+  "root": ".",
+  "apply": false,
+  "operation": "quarantine_dry_run",
+  "cache_directory_count": 0,
+  "bytecode_file_count": 0,
+  "inventoried_file_count": 0,
+  "quarantine_destination": null,
+  "hard_delete": false
+}
+=========================== short test summary info ===========================
+FAILED tests/test_cache_quarantine.py::CacheQuarantineTests::test_cli_absolute_report_inside_selected_project_is_accepted
+FAILED tests/test_cache_quarantine.py::CacheQuarantineTests::test_cli_escaping_report_is_refused_before_cache_moves
+FAILED tests/test_cache_quarantine.py::CacheQuarantineTests::test_cli_relative_report_uses_selected_project
+3 failed, 10 deselected in 0.26s
+

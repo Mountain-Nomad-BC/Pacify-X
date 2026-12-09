@@ -1,0 +1,16 @@
+
+Traceback (most recent call last):
+  File "C:\Users\Ben\Documents\bootstrap_project\Pacify-X\.tmp\resume10\create_day1_successor.py", line 56, in <module>
+    signed=sign_evidence_record(proof,private_key=key,signature_path=store/'rev1xx-day1-owner-policy.json.sig',identity=identity,publisher=publisher)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ben\Documents\bootstrap_project\Pacify-X\runtime\trusted_evidence.py", line 262, in sign_evidence_record
+    raise ValueError(process.stderr.decode(errors="replace"))
+ValueError: Bad permissions. Try removing permissions for user: UNKNOWN\\UNKNOWN (S-1-5-21-2018033511-760800718-2455455406-3858652645) on file C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.git/pacify-x-release-key-2026.
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@         WARNING: UNPROTECTED PRIVATE KEY FILE!          @
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+Permissions for 'C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.git\\pacify-x-release-key-2026' are too open.
+It is required that your private key files are NOT accessible by others.
+This private key will be ignored.
+No private key found for "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.git\\pacify-x-release-key-2026"
+

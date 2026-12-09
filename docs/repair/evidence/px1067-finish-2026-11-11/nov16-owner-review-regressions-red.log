@@ -1,0 +1,106 @@
+.F.FFF                                                                   [100%]
+================================== FAILURES ===================================
+____ test_omitted_inventory_cannot_acknowledge_unload_or_release_capacity _____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-vytwj5q9/pytest-of-Ben/pytest-0/test_omitted_inventory_cannot_0')
+
+    def test_omitted_inventory_cannot_acknowledge_unload_or_release_capacity(tmp_path):
+        pool,physical,calls,events=_omission_router_fixture(tmp_path,omit=True)
+        lease=pool.acquire('a',owner='fixture',supplied_authority=True)
+        pool.drain('a',supplied_authority=True)
+        error=None
+        try: pool.release(lease)
+        except RuntimeError as caught: error=caught
+        print({'physical':physical,'pool_a':pool.entry('a').state,'native_events':events,'release_error':str(error),'calls':calls})
+        assert physical['a']=='loaded'
+>       assert pool.entry('a').state!='unloaded','Partial inventory falsely acknowledged physical unload'
+E       AssertionError: Partial inventory falsely acknowledged physical unload
+E       assert 'unloaded' != 'unloaded'
+E        +  where 'unloaded' = PoolEntry(spec=PoolModelSpec(model_id='a', profile_id='fixture-a', model_sha256='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...ds=None, exclusive_group='heavy'), state='unloaded', active_leases=(), last_used_monotonic=162797.703, last_error=None).state
+E        +    where PoolEntry(spec=PoolModelSpec(model_id='a', profile_id='fixture-a', model_sha256='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...ds=None, exclusive_group='heavy'), state='unloaded', active_leases=(), last_used_monotonic=162797.703, last_error=None) = entry('a')
+E        +      where entry = <runtime.model_pool.ModelPool object at 0x000001BA09C3CF10>.entry
+
+tests\test_local_model_runtime.py:283: AssertionError
+---------------------------- Captured stdout call -----------------------------
+{'physical': {'a': 'loaded', 'b': 'unloaded'}, 'pool_a': 'unloaded', 'native_events': [('router_model_unloaded', {'session_id': 'synthetic-session', 'resource_id': 'synthetic-resource', 'model_id': 'a', 'router_state': 'unloaded', 'model_deleted': False})], 'release_error': 'None', 'calls': [('POST', 'http://127.0.0.1:12345/models/unload', {'model': 'a'}), ('GET', 'http://127.0.0.1:12345/models', None)]}
+_________ test_installed_owner_budget_covers_sequential_phases[4200] __________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-vytwj5q9/pytest-of-Ben/pytest-0/test_installed_owner_budget_co1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001BA07EF22D0>
+budget = 4200
+
+    @pytest.mark.parametrize('budget', [7200, 4200])
+    def test_installed_owner_budget_covers_sequential_phases(tmp_path, monkeypatch, budget):
+        spec, automation, stage, fixture = current_build_fixture(tmp_path, monkeypatch)
+        value = json.loads(spec.read_bytes())
+        value['smoke_timeout_seconds'] = 600
+        value['exhaustive_timeout_seconds'] = 4200
+        spec.write_text(json.dumps(value), encoding='utf-8')
+        monkeypatch.setattr(owner, '_timeout_map', lambda *args: {
+            step: budget if step == 'installed_operational' else 7200
+            for step in owner.STEP_ORDER
+        })
+        if budget >= 600 + 4200:
+            result = owner.build(spec, automation, stage)
+            assert result['valid']
+            assert json.loads(automation.read_bytes())['timeouts_seconds']['installed_operational'] == budget
+        else:
+>           with pytest.raises(owner.BuildBlocked, match='timeout|budget|sequential'):
+E           Failed: DID NOT RAISE BuildBlocked
+
+tests\test_build_release_successor_configs.py:324: Failed
+_ test_cli_commission_rejects_original_project_alias_before_authority[False] __
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-vytwj5q9/pytest-of-Ben/pytest-0/test_cli_commission_rejects_or0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001BA09BFA410>
+nested = False
+
+    @pytest.mark.parametrize("nested", [False, True])
+    def test_cli_commission_rejects_original_project_alias_before_authority(tmp_path, monkeypatch, nested):
+        from runtime.cli import _gremlin_command
+        actual = tmp_path / "actual"
+        actual.mkdir()
+        alias = tmp_path / "alias"
+        alias.symlink_to(actual, target_is_directory=True)
+        project = alias
+        if nested:
+            (actual / "child").mkdir()
+            project = alias / "child"
+        key_root = tmp_path / "fixture-key-root"
+        monkeypatch.setenv("PX_STUDIO_KEY_ROOT", str(key_root))
+        backend = MemoryCredentialBackend()
+>       with pytest.raises(ValueError, match="link|reparse"):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_gremlin_composition.py:224: Failed
+__ test_cli_commission_rejects_original_project_alias_before_authority[True] __
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-vytwj5q9/pytest-of-Ben/pytest-0/test_cli_commission_rejects_or1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001BA08A4C210>
+nested = True
+
+    @pytest.mark.parametrize("nested", [False, True])
+    def test_cli_commission_rejects_original_project_alias_before_authority(tmp_path, monkeypatch, nested):
+        from runtime.cli import _gremlin_command
+        actual = tmp_path / "actual"
+        actual.mkdir()
+        alias = tmp_path / "alias"
+        alias.symlink_to(actual, target_is_directory=True)
+        project = alias
+        if nested:
+            (actual / "child").mkdir()
+            project = alias / "child"
+        key_root = tmp_path / "fixture-key-root"
+        monkeypatch.setenv("PX_STUDIO_KEY_ROOT", str(key_root))
+        backend = MemoryCredentialBackend()
+>       with pytest.raises(ValueError, match="link|reparse"):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_gremlin_composition.py:224: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_local_model_runtime.py::test_omitted_inventory_cannot_acknowledge_unload_or_release_capacity
+FAILED tests/test_build_release_successor_configs.py::test_installed_owner_budget_covers_sequential_phases[4200]
+FAILED tests/test_gremlin_composition.py::test_cli_commission_rejects_original_project_alias_before_authority[False]
+FAILED tests/test_gremlin_composition.py::test_cli_commission_rejects_original_project_alias_before_authority[True]
+4 failed, 2 passed, 30 deselected in 4.58s
+

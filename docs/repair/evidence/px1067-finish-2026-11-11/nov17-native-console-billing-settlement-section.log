@@ -1,0 +1,83 @@
+{
+  "schema_version": "px.test-section/1.0",
+  "valid": true,
+  "section": "billing-settlement",
+  "description": "Durable cumulative reservations, async host acknowledgment, settlement identity/restart, cancellation and unknown-charge holds; controlled host evidence, no credentialed billing claim.",
+  "dependencies": [],
+  "inputs": [
+    ".agentic_engineering_os_px/processing-order/active-revision.json",
+    ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
+    "extension/src/agentHarness/adapters/pxProviderGateway.js",
+    "extension/src/agentHarness/budgetLedger.js",
+    "extension/src/agentHarness/harnessController.js",
+    "extension/src/agentHarness/pxProviderInvoker.js",
+    "extension/src/agentHarness/registerAgentConsole.js",
+    "extension/tests/billing-settlement-audit.test.js",
+    "registry/test_profiles.json"
+  ],
+  "input_sha256": "ffabc9d0519489c16e99db20da99f0999d3d84935a48a29ffab31cf1a95ba631",
+  "command": [
+    "node",
+    "--test",
+    "tests/billing-settlement-audit.test.js"
+  ],
+  "cwd": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\extension",
+  "cwd_relative": "extension",
+  "timeout_seconds": 177.59399999998277,
+  "chunks": [],
+  "max_parallel_chunks": 1,
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "0"
+  },
+  "dependency_analysis": {
+    "kind": "static-local-python-plus-declared-assets",
+    "unresolved_dynamic_imports": {},
+    "runtime_coverage_complete": false
+  },
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 9.89,
+  "stdout": "\u2714 unknown, nonfinite and negative billable estimates fail closed (1.079ms)\n\u2714 concurrent reservations enforce the cumulative ceiling (0.3129ms)\n\u2714 unsettled reservations survive restart and still consume the task ceiling (0.1607ms)\n\u2714 zero policy ceiling is preserved by the view defaults (0.0929ms)\n\u2714 billable work cannot be reserved without durable persistence (0.3943ms)\n\u2714 gateway rejects forged settlement true (0.3667ms)\n\u2714 gateway rejects forged settlement {} (0.0909ms)\n\u2714 gateway rejects forged settlement {\"schema_version\":\"failure\",\"provider_receipt\":{}} (0.0598ms)\n\u2714 gateway rejects forged settlement {\"exact_receipt\":false} (0.081ms)\n\u2714 asynchronous disk acknowledgment retains settlement deduplication across owner restart (21.2502ms)\n\u2714 unknown actual costs remain held and cannot silently become zero (0.4246ms)\n\u2714 failed asynchronous reservation acknowledgment prevents dispatch admission (0.2888ms)\n\u2714 legacy untracked task spend remains blocked after restart while new owners may reserve (0.1317ms)\n\u2714 financial rows and returned receipts cannot be mutated to evade accumulated spend (0.2309ms)\n\u2714 sub-microunit task ceiling never rounds upward into extra authority (0.093ms)\n\u2714 actual host registration never invokes a provider before asynchronous reservation acknowledgment (8.3493ms)\n\u2714 native invoker carries the reserved invocation identity across the bridge (0.4482ms)\n\u2714 registered host settles a typed receipt under the reserved task/run/invocation exactly once (2.3838ms)\n\u25b6 cancelled paid attempt records its returned typed usage before rejecting late completion\n  \u2714 real durable owner retains settlements and rejects duplicate or conflicting charges (43.2196ms)\n  \u2714 reservation ownership, unknown actual costs and persistence failures fail closed (0.3246ms)\n  \u2714 controller settlement helper binds task and execution and flushes durable usage (0.1573ms)\n\u2714 cancelled paid attempt records its returned typed usage before rejecting late completion (46.3677ms)\n\u2139 tests 22\n\u2139 suites 0\n\u2139 pass 22\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 223.5932\n",
+  "stderr": "",
+  "process_tree_terminated": true,
+  "execution_started": true,
+  "termination": null,
+  "resource_id": "process-3293020cbc5d4aba9ba46a9eaf96d677",
+  "supervision_receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.agentic_engineering_os_px\\resource-lifecycle\\cleanup-receipts\\process-228ecf3a6e564c1983ad7583cca2ceb8.json",
+  "supervision_status": "exited",
+  "disk_consumption_limit_bytes": 8589934592,
+  "test_workspace": {
+    "kind": "managed_process_temp",
+    "path": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-ox5pn1rv\\pacify-x-process-5_t0r0ag",
+    "resource_id": "path-c3006181872c4cc1b589ccfee1a745be",
+    "cleanup_id": "cleanup-850d47fe1cfd414585ec5148ff3ce36d",
+    "reclaimed": true,
+    "errors": []
+  },
+  "section_receipt": {
+    "schema_version": "px.test-section-receipt/1.2",
+    "input_sha256": "ffabc9d0519489c16e99db20da99f0999d3d84935a48a29ffab31cf1a95ba631",
+    "execution_valid": true,
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_seconds": 6.828,
+    "section": "billing-settlement",
+    "dependencies": [],
+    "command": [
+      "node",
+      "--test",
+      "tests/billing-settlement-audit.test.js"
+    ],
+    "cwd": "extension",
+    "chunks": [],
+    "receipt_sha256": "5fa1e6aaf821efac08816194cde24a9feaa29a4d59c63d98c4b276e9fe56d171"
+  },
+  "receipt_path": "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.agentic_engineering_os_px/test-evidence/sections/billing-settlement.json",
+  "receipt_published": true,
+  "secondary_errors": [],
+  "deadline_exceeded_seconds": 0,
+  "deadline_scope": "section resolution, admission, scheduling, execution and observed closure; OS calls and cleanup remain cooperative"
+}
+

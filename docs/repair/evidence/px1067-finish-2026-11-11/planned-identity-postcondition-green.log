@@ -1,0 +1,147 @@
+...............F........................................................ [ 75%]
+........................                                                 [100%]
+================================== FAILURES ===================================
+________ test_current_identity_owner_verifies_its_real_planned_receipt ________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-4lf3u7us/pytest-of-Ben/pytest-0/test_current_identity_owner_ve0')
+
+    def test_current_identity_owner_verifies_its_real_planned_receipt(tmp_path):
+        from scripts.run_release_stage_owner import ProductionEffects, OwnerBlocked
+        config, raw, path = planned_stage_config(tmp_path)
+        effects = ProductionEffects()
+        reference = effects.identity(config)
+        receipt_path = config.root / reference["path"]
+        original = receipt_path.read_bytes()
+>       effects.verify("identity", config)
+
+tests\test_release_source_identity.py:223: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <scripts.run_release_stage_owner.ProductionEffects object at 0x00000209D67DF010>
+step = 'identity'
+config = Config(root=WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-4lf3u7us/pytest-of-Ben/pytes...ate='planned', artifact_type='vsix', artifact_build_owner='extension/scripts/package-vsix.js', install_state='planned')
+
+    def verify(self, step: str, config: Config) -> None:
+        current_release = release(config)
+        current_repair = repair(config)
+        if step == "archive_clear":
+            valid = (
+                current_release.get("campaign_id") == config.candidate_id
+                and current_release.get("state") == "cleared"
+                and current_release.get("apply_count") == 0
+                and current_release.get("identity") is None
+                and current_release.get("active_claim") is None
+                and tuple(current_release.get("stages", {})) == STAGES
+                and all(
+                    row.get("status") == "pending"
+                    for row in current_release["stages"].values()
+                )
+            )
+        elif step == "reconcile":
+            valid = (
+                current_release.get("state") == "cleared"
+                and current_repair.get("phase") == "revision_reconciled"
+            )
+        elif step == "identity":
+            valid = (
+                current_release.get("state") == "active"
+                and current_release.get("apply_count") == 1
+                and isinstance(current_release.get("identity"), dict)
+            )
+        else:
+            valid = (
+                current_release.get("stages", {}).get(step, {}).get("status")
+                == "passed"
+                and current_repair.get("phase") == PHASES[step][1]
+            )
+        receipt_path = config.evidence_dir / f"{config.candidate_id}-{step}.json"
+        receipt = load_object(receipt_path) if receipt_path.is_file() else {}
+        expected_schema = STAGE_RECEIPT_SCHEMAS[step]
+        receipt_campaign = receipt.get(STAGE_RECEIPT_CANDIDATE_FIELDS[step])
+        receipt_valid = (
+            receipt.get("schema_version") == expected_schema
+            and receipt_campaign == config.candidate_id
+            and receipt.get("valid") is True
+        )
+        if step == "sections":
+            from runtime.test_profiles import section_status
+            expected_sections = required_section_evidence(section_status(config.root))
+            receipt_valid = receipt_valid and all(
+                receipt.get(key) == value for key, value in expected_sections.items()
+            )
+        if step in {"sections", "package", "install"}:
+            expected_claim = current_release.get("stages", {}).get(step, {}).get("claim_id")
+            actual_claim = receipt.get("claim_id")
+            if step == "install" and actual_claim is None:
+                actual_claim = receipt.get("install_claim_id")
+            receipt_valid = receipt_valid and actual_claim == expected_claim
+        if step == "identity" and config.identity_kind == "standalone_current_campaign":
+            from runtime.release_source_identity import verify_release_source_identity
+    
+            source = receipt.get("source_identity")
+            source_valid = verify_release_source_identity(config.root, source).get("valid") is True
+            kernel = current_release.get("identity", {})
+            receipt_valid = (
+                receipt_valid
+                and source_valid
+                and isinstance(source, dict)
+                and source.get("source_freeze") == config.source_freeze_reference
+                and source.get("campaign_id") == config.candidate_id
+                and all(receipt.get(key) == kernel.get(key) for key in (
+                    "release_identity_sha256", "source_product_digest", "source_harness_digest"))
+                and receipt.get("git_acceptance") == {"state": "deferred_by_owner", "satisfied": False}
+                and receipt.get("commit_created") is False
+                and type(receipt.get("retag_count")) is int
+                and receipt["retag_count"] == 0
+                and receipt.get("artifact") == {
+                    "state": "planned", "path": config.relative(config.artifact),
+                    "type": config.artifact_type, "build_owner": config.artifact_build_owner,
+                }
+            )
+        elif step in {"identity", "package", "install"}:
+            artifact = receipt.get("artifact")
+            receipt_valid = receipt_valid and artifact == {
+                "path": config.relative(config.artifact),
+                "sha256": config.artifact_sha256,
+                "size": config.artifact_size,
+            }
+        if step in {"full_profile", "validate", "package", "install"}:
+            identity = current_release.get("identity", {})
+            receipt_valid = (
+                receipt_valid
+                and isinstance(identity, dict)
+                and receipt.get("release_identity_sha256")
+                == identity.get("release_identity_sha256")
+            )
+            if step in {"package", "install"}:
+                receipt_valid = receipt_valid and all(
+                    receipt.get(key) == identity.get(key)
+                    for key in ("source_product_digest", "source_harness_digest")
+                )
+        resources = resource_postcondition(config)
+        clean = resources.get("valid") is True
+        if (
+            not valid
+            or not clean
+            or not receipt_path.is_file()
+            or receipt_path.is_symlink()
+            or not receipt_valid
+        ):
+            details = {
+                "state_valid": valid,
+                "resource_valid": clean,
+                "receipt_exists": receipt_path.is_file(),
+                "receipt_is_link": receipt_path.is_symlink(),
+                "receipt_valid": receipt_valid,
+            }
+>           raise OwnerBlocked(
+                f"{step} postcondition is not exact: "
+                + json.dumps(details, sort_keys=True, separators=(",", ":"))
+            )
+E           scripts.run_release_stage_owner.OwnerBlocked: identity postcondition is not exact: {"receipt_exists":true,"receipt_is_link":false,"receipt_valid":false,"resource_valid":true,"state_valid":true}
+
+scripts\run_release_stage_owner.py:1503: OwnerBlocked
+=========================== short test summary info ===========================
+FAILED tests/test_release_source_identity.py::test_current_identity_owner_verifies_its_real_planned_receipt
+1 failed, 95 passed in 11.30s
+

@@ -1,0 +1,112 @@
+"""Fixed peer guardian; pidfds only, no ancestry/restart claim."""
+import ctypes
+import json
+import os
+from pathlib import Path
+import select
+import signal
+import sys
+import time
+
+workspace=Path(sys.argv[1])
+def publish(name, value):
+    pending=workspace/(name+'.pending')
+    with pending.open('x') as stream:
+        json.dump(value,stream);stream.flush();os.fsync(stream.fileno())
+    os.rename(pending,workspace/name)
+
+def wait_file(name, seconds=10):
+    deadline=time.monotonic()+seconds
+    while not (workspace/name).is_file():
+        if time.monotonic()>deadline:raise TimeoutError(name)
+        time.sleep(.02)
+    return workspace/name
+
+def identity(pid):
+    return dict(pid=pid,session_id=os.getsid(pid),start_ticks=Path(f'/proc/{pid}/stat').read_text().rsplit(')',1)[1].split()[19],
+        namespaces={n:os.readlink(f'/proc/{pid}/ns/'+n) for n in ('pid','user','mnt')})
+
+libc=ctypes.CDLL(None,use_errno=True)
+libc.ioctl.argtypes=[ctypes.c_int,ctypes.c_ulong,ctypes.c_void_p]
+libc.ioctl.restype=ctypes.c_int
+class Info(ctypes.Structure):
+    _fields_=[('mask',ctypes.c_uint64),('cgroupid',ctypes.c_uint64)]+[
+        (n,ctypes.c_uint32) for n in ('pid','tgid','ppid','ruid','rgid','euid','egid','suid','sgid','fsuid','fsgid')
+    ]+[('exit_code',ctypes.c_int32),('core',ctypes.c_uint32),('spare',ctypes.c_uint32)]
+assert ctypes.sizeof(Info)==72
+
+def exited_reaped(fd, seconds=5):
+    deadline=time.monotonic()+seconds
+    if not select.select([fd],[],[],seconds)[0]:raise TimeoutError('pidfd exit')
+    while True:
+        text=Path(f'/proc/self/fdinfo/{fd}').read_text()
+        value=next(x.split()[1] for x in text.splitlines() if x.startswith('Pid:'))
+        if value=='-1':break
+        if time.monotonic()>deadline:raise TimeoutError('pidfd reaping')
+        time.sleep(.02)
+    while True:
+        info=Info(mask=8)
+        if libc.ioctl(fd,0xC048FF0B,ctypes.byref(info))<0:
+            raise OSError(ctypes.get_errno(),'PIDFD_GET_INFO')
+        if info.mask&8:
+            return dict(mask=info.mask,raw_wait_status=info.exit_code,
+                        exit_code=os.waitstatus_to_exitcode(info.exit_code),pidfd_reaped=True)
+        if time.monotonic()>deadline:raise TimeoutError('retained exit status availability')
+        time.sleep(.02)
+
+fds={}
+success=False
+try:
+    ready=json.loads(wait_file('observer-ready.json').read_text())
+    own=identity(os.getpid())
+    assert int(Path('/proc/self/stat').read_text().split()[0])==os.getpid()
+    assert ready['boot']==Path('/proc/sys/kernel/random/boot_id').read_text().strip()
+    assert ready['observer_pid_namespace']==own['namespaces']['pid']
+    assert set(ready['custody'])=={'observer','writer','launcher','namespace_init','detached_orphan'}
+    assert ready['custody']['observer']['session_id']!=ready['custody']['launcher']['session_id']
+    assert ready['custody']['launcher']['session_id']==ready['custody']['launcher']['pid']
+    for role,row in ready['custody'].items():
+        fd=os.pidfd_open(row['pid']);fds[role]=fd
+        assert not select.select([fd],[],[],0)[0]
+        assert identity(row['pid'])==row
+        text=Path(f'/proc/self/fdinfo/{fd}').read_text()
+        assert int(next(x.split()[1] for x in text.splitlines() if x.startswith('Pid:')))==row['pid']
+    publish('guardian-ready.json',dict(enrolled_roles=list(fds),guardian=own))
+    wait_file('observer-handoff')
+    wait_file('cancel-intent.json')
+    for fd in fds.values():assert not select.select([fd],[],[],0)[0]
+    publish('guardian-armed',dict(all_enrolled_live=True))
+    statuses={role:exited_reaped(fds[role],6) for role in
+              ('observer','launcher','namespace_init','detached_orphan')}
+    assert statuses['observer']['exit_code']==-signal.SIGHUP,statuses
+    assert all(statuses[role]['exit_code']==-signal.SIGKILL for role in
+               ('launcher','namespace_init','detached_orphan')),statuses
+    assert not select.select([fds['writer']],[],[],0)[0], 'writer must remain alive in phase one'
+    publish('guardian-observer-closed.json',dict(statuses=statuses,guardian_alive=True,writer_live=True))
+    statuses['writer']=exited_reaped(fds['writer'],6)
+    assert statuses['writer']['exit_code']==-signal.SIGHUP,statuses
+    result=dict(passed=True,guest_scope_closed=True,statuses=statuses,guardian_identity=own,
+        cleanup_signals_used=False,waitpid_reaping_claimed=False,production_custody_proved=False,
+        host_death_proved=False,restart_recovery_proved=False)
+    publish('guardian-result.json',result)
+    success=True
+    print(json.dumps(result),flush=True)
+finally:
+    if not success:
+        failure=str(sys.exception())
+        cleanup_errors=[]
+        for role,fd in fds.items():
+            try:signal.pidfd_send_signal(fd,signal.SIGKILL)
+            except ProcessLookupError:pass
+            except BaseException as error:cleanup_errors.append(role+': '+str(error))
+        cleanup_statuses={}
+        for role,fd in fds.items():
+            try:cleanup_statuses[role]=exited_reaped(fd,3)
+            except BaseException as error:cleanup_errors.append(role+': '+str(error))
+        scope_closed=(set(fds)=={'observer','writer','launcher','namespace_init','detached_orphan'} and set(cleanup_statuses)==set(fds) and not cleanup_errors)
+        result=dict(passed=False,guest_scope_closed=scope_closed,statuses=cleanup_statuses,
+            cleanup_signals_used=True,failure=failure,cleanup_errors=cleanup_errors,
+            production_custody_proved=False,restart_recovery_proved=False)
+        publish('guardian-result.json',result)
+        print(json.dumps(result),flush=True)
+    for fd in fds.values():os.close(fd)

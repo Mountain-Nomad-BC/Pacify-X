@@ -1,0 +1,77 @@
+[
+  {
+    "schema_version": "px.operational-gap-ledger-event/1.0",
+    "sequence": 36353,
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036353",
+    "event_type": "work_checkpoint",
+    "timestamp": "2026-10-29T19:11:00.311846Z",
+    "actor": "codex",
+    "previous_event_sha256": "79547e140c6a6b7513b9118cf5f2b00be294792e36cb7edcc50d71f6d1a65def",
+    "payload": {
+      "active_gap_id": "PX-OS-1067",
+      "evidence": [
+        {
+          "artifact_sha256": "5ed3ee9bf4b12025d3df6519e67b1b58e1918c7ac5a4fc3bed070a2a696d4101",
+          "artifact_size": 18799,
+          "claim": "User continues remaining repairs; diagnose four producer failures and repair descendant-scope custody authorization before renewing any fingerprint.",
+          "reference": "docs/repair/REV1XX_DAY1_FULL_HANDOFF_2026-10-29.md"
+        }
+      ],
+      "learned": "User continues remaining repairs; diagnose four producer failures and repair descendant-scope custody authorization before renewing any fingerprint.",
+      "newly_discovered_gap_ids": [],
+      "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+      "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036351",
+      "unresolved_branch_gap_ids": []
+    },
+    "event_sha256": "ace5cb737bd53f78aa5715d0b2cb5273028362c00594cdcf55046a89c4f22536"
+  },
+  {
+    "schema_version": "px.operational-gap-ledger-event/1.0",
+    "sequence": 36354,
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036354",
+    "event_type": "work_admitted",
+    "timestamp": "2026-10-29T19:11:00.677264Z",
+    "actor": "codex",
+    "previous_event_sha256": "ace5cb737bd53f78aa5715d0b2cb5273028362c00594cdcf55046a89c4f22536",
+    "payload": {
+      "authority": "User resumes full Day1 handoff; existing repair campaign and Codex host authority.",
+      "checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036353",
+      "effect_scopes": [
+        {
+          "effect": "read",
+          "scope": [
+            "C:/Users/Ben/Documents/bootstrap_project/Pacify-X",
+            "C:/Users/Ben/AppData/Local/Temp/Pacify-X-day1-owned"
+          ]
+        },
+        {
+          "effect": "write",
+          "scope": [
+            "C:/Users/Ben/Documents/bootstrap_project/Pacify-X",
+            "C:/Users/Ben/AppData/Local/Temp/Pacify-X-day1-owned"
+          ]
+        },
+        {
+          "effect": "execute",
+          "scope": [
+            "Bounded producer-delegation review and publication custody containment repair, registered owned causal tests and testing-governance gate, test membership and evidence/handoff; preserve inherited source without staging; no network, install, service, deletion, generated refresh, full profile, package or certification"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_sha256": "5ed3ee9bf4b12025d3df6519e67b1b58e1918c7ac5a4fc3bed070a2a696d4101",
+          "artifact_size": 18799,
+          "claim": "User continues remaining repairs; diagnose four producer failures and repair descendant-scope custody authorization before renewing any fingerprint.",
+          "reference": "docs/repair/REV1XX_DAY1_FULL_HANDOFF_2026-10-29.md"
+        }
+      ],
+      "expected_effect": "Prove and repair descendant-scope authorization error, retain strict producer fingerprints, register direct custody coverage and run governed testing-governance; no publication or generated registry refresh.",
+      "expires_utc": "2026-10-29T21:10:58.197936+00:00",
+      "gap_id": "PX-OS-1067",
+      "rollback": "Revert only this disproved source change; preserve inherited work and failed proof; do not change generated projections.",
+      "session_id": "day1-producer-custody-20261029"
+    },
+    "event_sha256": "bb36d6019f44a5af57afea7ef2ad90e7d2df168cc91a647b10bdaf7b794b3b4a"
+  }
+]

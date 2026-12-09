@@ -1,0 +1,63 @@
+{
+  "producer": "scripts/benchmark_local_models.py",
+  "current_sha256": "7cf9fe083645e2c42e9ad585e7f3941c4b3cd6a69272102f92873ca278cad62d",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "owned_ephemeral_reclamation",
+    "sha256": "0e07e82ac8617add11cd9b30a26812b54b2e6cefcb243aaf8b3b7448fe5d3949"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from dataclasses import asdict",
+    "from datetime import datetime, timezone",
+    "from pathlib import Path",
+    "from runtime.hardware_routing import hardware_report",
+    "from runtime.hash_utils import file_sha256",
+    "from runtime.model_profile import load_runtime_profiles",
+    "from typing import Mapping",
+    "import argparse",
+    "import hashlib",
+    "import json",
+    "import math",
+    "import os",
+    "import statistics",
+    "import subprocess",
+    "import sys",
+    "import tempfile",
+    "import time"
+  ],
+  "candidate_calls": [
+    {
+      "line": 53,
+      "expression": "path.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 56,
+      "expression": "temporary.write_text(json.dumps(dict(payload), indent=2, sort_keys=True) + \"\\n\", encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 57,
+      "expression": "os.replace(temporary, path)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 60,
+      "expression": "temporary.unlink(missing_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/scripts__benchmark_local_models",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

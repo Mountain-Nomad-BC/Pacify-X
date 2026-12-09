@@ -1,0 +1,97 @@
+{
+  "schema_version": "px.test-section/1.0",
+  "valid": true,
+  "section": "learning-promotion",
+  "description": "Evidence hashing, confidence, A/B, research, promotion, reuse, and decay gate.",
+  "dependencies": [],
+  "inputs": [
+    ".agentic_engineering_os_px/processing-order/active-revision.json",
+    ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
+    "conftest.py",
+    "policies/learning-promotion.json",
+    "registry/test_profiles.json",
+    "runtime/__init__.py",
+    "runtime/learning_promotion.py",
+    "runtime/shared_contributions.py",
+    "scripts/build_reclamation_learning_promotion.py",
+    "tests/__init__.py",
+    "tests/pytest_guards.py",
+    "tests/test_learning_promotion.py",
+    "tests/test_reclamation_learning_promotion.py"
+  ],
+  "input_sha256": "c2f40350cfb61fe83946ea220fb1c616f119e254745cb4737e3eda24da8a8ce7",
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "tests/test_learning_promotion.py",
+    "tests/test_reclamation_learning_promotion.py"
+  ],
+  "cwd": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X",
+  "cwd_relative": ".",
+  "timeout_seconds": 58.953000000008615,
+  "chunks": [],
+  "max_parallel_chunks": 1,
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "0"
+  },
+  "dependency_analysis": {
+    "kind": "static-local-python-plus-declared-assets",
+    "unresolved_dynamic_imports": {},
+    "runtime_coverage_complete": false
+  },
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 4.781,
+  "stdout": "...........                                                              [100%]\r\n11 passed in 0.45s\r\n",
+  "stderr": "",
+  "process_tree_terminated": true,
+  "execution_started": true,
+  "termination": null,
+  "resource_id": "process-f2a5683e4c1e4e1e8095c89dcd5cf791",
+  "supervision_receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.agentic_engineering_os_px\\resource-lifecycle\\cleanup-receipts\\process-cb804be5d9fb4832bbb786d999e6bd72.json",
+  "supervision_status": "exited",
+  "disk_consumption_limit_bytes": 8589934592,
+  "test_workspace": {
+    "kind": "managed_pytest_basetemp",
+    "path": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-xomln3sx\\pacify-x-pytest-5czcwmn5",
+    "resource_id": "path-7291ff7ad9af4c10a294446f99b1da95",
+    "cleanup_id": "cleanup-b195eabda85c4d3181fc968cfe4cf928",
+    "reclaimed": true,
+    "errors": []
+  },
+  "section_receipt": {
+    "schema_version": "px.test-section-receipt/1.2",
+    "input_sha256": "c2f40350cfb61fe83946ea220fb1c616f119e254745cb4737e3eda24da8a8ce7",
+    "execution_valid": true,
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_seconds": 3.516,
+    "section": "learning-promotion",
+    "dependencies": [],
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "tests/test_learning_promotion.py",
+      "tests/test_reclamation_learning_promotion.py"
+    ],
+    "cwd": ".",
+    "chunks": [],
+    "receipt_sha256": "c6e381c5bb4135f1d34dfa45f9ad2f4b575618bbb8d7cda33557292e14035f9d"
+  },
+  "receipt_path": "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.agentic_engineering_os_px/test-evidence/sections/learning-promotion.json",
+  "receipt_published": true,
+  "secondary_errors": [],
+  "deadline_exceeded_seconds": 0,
+  "deadline_scope": "section resolution, admission, scheduling, execution and observed closure; OS calls and cleanup remain cooperative"
+}
+

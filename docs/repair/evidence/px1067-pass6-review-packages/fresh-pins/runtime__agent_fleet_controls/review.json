@@ -1,0 +1,56 @@
+{
+  "producer": "runtime/agent_fleet_controls.py",
+  "current_sha256": "95cb0d0e9130c6f92254d71d37faa083a1e5e6c2aaae720d0f9be384ea5687fc",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "leased",
+    "reason": "canonical_lease_intent_owner",
+    "sha256": "86f2a11bbd34aba738d2809d7f6915b21175cdb625f05eeabe54fe2dc64269ed"
+  },
+  "imports": [
+    "from .dependency_invalidation import subscribe_dependency_events",
+    "from .file_lock import FileLock",
+    "from .instrumentation_sdk import SDK_VERSION, build_operation_event",
+    "from .operational_event_bus import OperationalEventBus",
+    "from .wal_transaction import JsonArtifact, JsonWal",
+    "from __future__ import annotations",
+    "from copy import deepcopy",
+    "from datetime import datetime, timezone",
+    "from pathlib import Path",
+    "from runtime.hash_utils import json_utf8_hash as _stable",
+    "from typing import Mapping, Sequence",
+    "import hashlib",
+    "import json",
+    "import math",
+    "import re",
+    "import uuid"
+  ],
+  "candidate_calls": [
+    {
+      "line": 52,
+      "expression": "text.replace(\"Z\", \"+00:00\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 853,
+      "expression": "self.root.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 952,
+      "expression": "self.root.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/runtime__agent_fleet_controls",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

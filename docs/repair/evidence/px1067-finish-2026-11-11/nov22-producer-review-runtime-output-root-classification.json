@@ -1,0 +1,24 @@
+{
+ "schema_version": "px.producer-source-review/1.0",
+ "path": "runtime/output_root_classification.py",
+ "source_sha256": "6b8a700005591afa9fb0e6bc6148319c83dd6d1b5ee76038d0795f7648cde4ea",
+ "review_kind": "current_source_full_review",
+ "reviewer": "engineering-agent",
+ "recorded_utc": "2026-11-22T09:53:38Z",
+ "review_scope": "Full current source: every mutation-shaped call site evaluated via AST. The single real Call with a mutating name (line 671) is str.replace(os.sep, '/') on an in-memory string -- not a filesystem effect. All other textual matches are docstrings, comments, or recognizer vocabulary strings. Module performs zero direct filesystem mutations.",
+ "classification_assessment": {
+  "classification": "exempt",
+  "reason": "read_only_classifier"
+ },
+ "validation": {
+  "focused_command": "python -B -m pytest -q tests/test_output_root_classification.py tests/test_output_root_grant_integrity.py",
+  "focused_passed": 81,
+  "focused_failed": 2,
+  "note": "The 2 failures are the known stale published-registry assertions, unrelated to this module's own tests which pass."
+ },
+ "owner_approval": true,
+ "owner_decision_event": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036823",
+ "pin_updated": false,
+ "findings": [],
+ "status": "current_source_review_complete"
+}

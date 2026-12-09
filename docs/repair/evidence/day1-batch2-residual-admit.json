@@ -1,0 +1,42 @@
+{
+  "gap_id": "PX-OS-1067",
+  "session_id": "day1-batch2-residual-20261031",
+  "authority": "Owner directs repair and completion of the remaining items left by producer evidence batch 2 where they are decidable from source evidence, under Codex host authority.",
+  "checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036428",
+  "expires_utc": "2026-11-02T06:06:22Z",
+  "expected_effect": "The structural integrity audit reads the project-management state that actually exists; the batch evidence system records which audit judged each producer instead of which run wrote the row; the batch-1 mkdir/read-only discovery question is answered with per-producer evidence; and the ADR's open questions are answered from evidence or explicitly deferred to the owner. No producer classification changes as a result.",
+  "observations_scope": "Structural audit observations are of the current working tree only. Nothing in this session observes HEAD, because HEAD tracks no control-directory state.",
+  "rollback": "Revert only runtime/structural_integrity.py, the evaluator population stamp, the batch-2 evidence record and its tests. Producer classifications, the reviewed overlay and the registries are not touched.",
+  "effect_scopes": [
+    {
+      "effect": "read",
+      "scope": ["C:/Users/Ben/Documents/bootstrap_project/Pacify-X"]
+    },
+    {
+      "effect": "write",
+      "scope": [
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/runtime",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/tests",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair/evidence",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/adr"
+      ]
+    },
+    {
+      "effect": "execute",
+      "scope": [
+        "Structural-integrity state-path repair, evaluator population stamp repair, batch-1 discovery question investigation, ADR open-question analysis from source evidence, targeted tests, evidence and ledger checkpoint; no producer classification change, no registry republish, no new registered policy, no commit/stage/push, no network, install, service or certification"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "Batch 2 closed with 34 scripts/ producers qualified and 89 unresolved; census 1712 records, 378 producers, 214 classified, 164 unresolved, 298 gate errors.",
+      "reference": "docs/repair/REV1XX_DAY1_PRODUCER_EVIDENCE_BATCH2_HANDOFF_2026-10-30.md"
+    },
+    {
+      "claim": "Thirteen test_structural_integrity.py failures were attributed to runtime/structural_integrity.py reading .agentic_engineering_os_px/project-management/state.json, which is untracked and absent; the live state is at .engineering-bootstrap/project-management/state.json.",
+      "reference": "docs/repair/evidence/day1-batch2-broader-suites.log"
+    }
+  ]
+}

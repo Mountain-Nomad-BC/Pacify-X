@@ -1,0 +1,30 @@
+{
+  "active_gap_id": "PX-OS-1067",
+  "evidence": [
+    {
+      "claim": "THIRD EVIDENCE CORRECTION: my D2 claim that no source reads the legacy project record and that no recorded path references it was false. git grep finds 9 references including a release evidence product manifest, so the legacy record is referenced retained evidence and preservation is the correct default. Both records remain untouched and duplicate detection is unchanged.",
+      "reference": "docs/repair/evidence/day1-governance-evidence.json"
+    },
+    {
+      "claim": "The eight blockers are converted into explicit decision records B1-B8 with evidence, alternatives, consequences, acceptance tests and the exact approval required. None was auto-approved and no guard or gate was altered.",
+      "reference": "docs/repair/REV1XX_DAY1_GOVERNANCE_DECISION_MATRIX_2026-11-01.md"
+    },
+    {
+      "claim": "B8 identified as derived rather than a task: 163 unresolved equals scripts/ 84 plus runtime/ 66 plus .px/skills 13, resolvable only through B6 and B7. No producer was classified.",
+      "reference": "docs/repair/REV1XX_DAY1_GOVERNANCE_DECISION_MATRIX_2026-11-01.md"
+    },
+    {
+      "claim": "All five accepted findings verified intact: path-provenance fix present, 20 effect-surface tests passing, census 377/214/163/1709, custody 298, structural 21, D1 site findings and ledger helper unchanged.",
+      "reference": "docs/repair/REV1XX_DAY1_GOVERNANCE_DECISIONS_HANDOFF_2026-11-01.md"
+    },
+    {
+      "claim": "No ADR accepted, no policy registered, no review written, no classification granted, no registry published, nothing staged or committed. Ledger valid true.",
+      "reference": "docs/repair/REV1XX_DAY1_GOVERNANCE_DECISIONS_HANDOFF_2026-11-01.md"
+    }
+  ],
+  "learned": "Every governance blocker now has a recommendation grounded in reproduced evidence, and the one I could have answered wrongly - whether the legacy record is dormant - turned out to be the opposite of what I had published, because it is referenced by a release manifest. Four decisions (B1 accept, B3 retain, B4 option 2, B6 accept) unblock the structural gate and 84 producers; B8 is arithmetic that follows, not work that can be forced.",
+  "newly_discovered_gap_ids": [],
+  "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+  "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036444",
+  "unresolved_branch_gap_ids": []
+}

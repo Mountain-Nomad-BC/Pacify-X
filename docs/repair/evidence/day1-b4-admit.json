@@ -1,0 +1,24 @@
+{
+  "gap_id": "PX-OS-1067",
+  "session_id": "day1-b4-and-pilot-clarification-20261101",
+  "authority": "Owner instruction to proceed. Scope limited to settling B4 on source evidence and correcting my own B6 pilot assessment; no review mutation, no producer registration, no classification.",
+  "checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036454",
+  "expires_utc": "2026-11-04T06:06:22Z",
+  "expected_effect": "B4 is decided on evidence and recorded; the B6 pilot eligibility is corrected so pipeline_common is excluded as a non-producer; nothing is approved, registered or reclassified.",
+  "rollback": "Delete the two clarification records and the B4 annotation is superseded by a later event. No source or registry change is part of this session.",
+  "effect_scopes": [
+    {"effect": "read", "scope": ["C:/Users/Ben/Documents/bootstrap_project/Pacify-X"]},
+    {"effect": "write", "scope": [
+      "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair/evidence"
+    ]},
+    {"effect": "execute", "scope": [
+      "B4 evidence analysis, B6 pilot correction, focused tests, ledger annotation, checkpoint and close; no review retirement, no producer registration, no classification, no registry publication, no commit/stage/push/merge/reset, no certification"
+    ]}
+  ],
+  "evidence": [
+    {
+      "claim": "Four stale reviews reference 16-line compatibility shims whose recorded lines do not exist; one references a body that now raises a different error.",
+      "reference": "docs/repair/evidence/day1-b4-disposition.json"
+    }
+  ]
+}

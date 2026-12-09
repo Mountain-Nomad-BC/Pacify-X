@@ -1,0 +1,30 @@
+{
+  "active_gap_id": "PX-OS-1067",
+  "evidence": [
+    {
+      "claim": "The four previously-flagged str.replace producers all still appeared as mutating producers under corrected discovery, contradicting the earlier claim that the hardening had already cleared them.",
+      "reference": "docs/repair/evidence/day1-replace-reeval.json"
+    },
+    {
+      "claim": "A real discovery defect was isolated and fixed: datetime.isoformat() returns str for every standard-library type that defines it, but the resolver required a proven-str receiver, so datetime.now().isoformat().replace(...) was recorded as a filesystem mutation by method name alone. The fix is a narrow one-name admission set plus four regression tests.",
+      "reference": "tests/test_effect_surface.py"
+    },
+    {
+      "claim": "Every record removed is a replace or copy string operation or a read-mode open; ten records were gained, all new open and stream.write coverage. No real mutation was lost. The comparison spans the campaign because HEAD's module is 308 lines shorter, so only the class distribution is meaningful.",
+      "reference": "docs/repair/evidence/day1-census-delta.py.txt"
+    },
+    {
+      "claim": "Two of the four remain producers correctly: their replace receivers come from json.load and are genuinely unprovable, so refusal is conservative and correct.",
+      "reference": "docs/repair/evidence/day1-replace-reeval.json"
+    },
+    {
+      "claim": "Census after the fix: 374 producers, 212 resolved, 162 unresolved, 1666 records, 299 gate findings. Effect-surface tests 25 passed, 1 expected gate failure.",
+      "reference": "docs/repair/evidence/day1-replace-annotation.json"
+    }
+  ],
+  "learned": "The re-evaluation was worth doing because it disproved my own previous claim: the str.replace hardening had not cleared these producers at all. The defect was narrow and entirely inside the isoformat chain, and the census movement is a documented false-positive removal rather than a classification, which is the distinction that has mattered every time in this gap.",
+  "newly_discovered_gap_ids": [],
+  "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+  "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036469",
+  "unresolved_branch_gap_ids": []
+}

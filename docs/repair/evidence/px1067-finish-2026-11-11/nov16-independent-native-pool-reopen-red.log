@@ -1,0 +1,103 @@
+{'observation_a': 'loaded', 'physical': {'a': 'loaded', 'b': 'loaded'}, 'reopened_a': 'unloaded', 'reopened_b': 'warm', 'rejection': 'None', 'calls': [('POST', 'http://127.0.0.1:12345/models/load', {'model': 'a'}), ('GET', 'http://127.0.0.1:12345/models', None), ('POST', 'http://127.0.0.1:12345/models/load', {'model': 'b'}), ('GET', 'http://127.0.0.1:12345/models', None)]}
+F{'observation_a': 'unknown', 'physical': {'a': 'loaded', 'b': 'loaded'}, 'reopened_a': 'unloaded', 'reopened_b': 'warm', 'rejection': 'None', 'calls': [('POST', 'http://127.0.0.1:12345/models/load', {'model': 'a'}), ('GET', 'http://127.0.0.1:12345/models', None), ('POST', 'http://127.0.0.1:12345/models/load', {'model': 'b'}), ('GET', 'http://127.0.0.1:12345/models', None)]}
+F.
+================================== FAILURES ===================================
+_ test_native_factory_reopen_requires_existing_exclusive_occupancy_proof[loaded] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-dj23obyj/pytest-temp/test_native_factory_reopen_req0')
+a_observation = 'loaded'
+
+    @pytest.mark.parametrize('a_observation',['loaded','unknown','unloaded'])
+    def test_native_factory_reopen_requires_existing_exclusive_occupancy_proof(tmp_path,a_observation):
+        physical={'a':'unloaded','b':'unloaded'}; observations={}; calls=[]; events=[]
+        profiles={x:_certified_profile(x,residency='exclusive_cold',exclusive_heavy=True) for x in ('a','b')}
+        for profile in profiles.values():profile.validate()
+        plan={'schema_version':'px.local-model-router-pool-plan/1.0','models_max':2,
+              'models':[{'model_id':x,'admission':{'model_sha256':'a'*64}} for x in profiles]}
+        def request(method,url,payload,timeout):
+            calls.append((method,url,payload))
+            if method=='POST':
+                assert url.endswith('/models/load')
+                physical[payload['model']]='loaded'
+                return {}
+            assert method=='GET' and url.endswith('/models')
+            return {'data':[{'id':x,'status':{'value':observations.get(x,state)}} for x,state in physical.items()]}
+        def native_owner():
+            native=LocalModelRuntime(tmp_path,allowed_model_roots=[tmp_path],allowed_runtime_roots=[tmp_path],router_request=request)
+            native._router_plan_for_session=lambda session:plan
+            native._router_origin=lambda session:'http://127.0.0.1:12345'
+            native.status=lambda session:{'resource_id':'fixture-same-physical-router'}
+            native._append=lambda event,payload:events.append((event,payload))
+            return native
+        if a_observation!='unloaded':
+            old=native_owner().open_model_pool('fixture-same-session',profiles)
+            old_lease=old.acquire('a',owner='old-owner',supplied_authority=True)
+            assert old.entry('a').active_leases==(old_lease.lease_id,)
+            observations['a']=a_observation
+        # Genuine factory reopened through a different runtime object over the same router.
+        reopened=native_owner().open_model_pool('fixture-same-session',profiles)
+        if a_observation=='unloaded':
+            assert reopened.ensure_loaded('b',supplied_authority=True).state=='warm'
+            assert physical=={'a':'unloaded','b':'loaded'}
+            return
+        rejected=None
+        try:reopened.ensure_loaded('b',supplied_authority=True)
+        except RuntimeError as error:rejected=error
+        print({'observation_a':a_observation,'physical':physical,'reopened_a':reopened.entry('a').state,'reopened_b':reopened.entry('b').state,'rejection':str(rejected),'calls':calls})
+>       assert rejected is not None,'Native fresh pool factory forgot existing exclusive occupancy and admitted B'
+E       AssertionError: Native fresh pool factory forgot existing exclusive occupancy and admitted B
+E       assert None is not None
+
+test_native_pool_reopen.py:44: AssertionError
+_ test_native_factory_reopen_requires_existing_exclusive_occupancy_proof[unknown] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-dj23obyj/pytest-temp/test_native_factory_reopen_req1')
+a_observation = 'unknown'
+
+    @pytest.mark.parametrize('a_observation',['loaded','unknown','unloaded'])
+    def test_native_factory_reopen_requires_existing_exclusive_occupancy_proof(tmp_path,a_observation):
+        physical={'a':'unloaded','b':'unloaded'}; observations={}; calls=[]; events=[]
+        profiles={x:_certified_profile(x,residency='exclusive_cold',exclusive_heavy=True) for x in ('a','b')}
+        for profile in profiles.values():profile.validate()
+        plan={'schema_version':'px.local-model-router-pool-plan/1.0','models_max':2,
+              'models':[{'model_id':x,'admission':{'model_sha256':'a'*64}} for x in profiles]}
+        def request(method,url,payload,timeout):
+            calls.append((method,url,payload))
+            if method=='POST':
+                assert url.endswith('/models/load')
+                physical[payload['model']]='loaded'
+                return {}
+            assert method=='GET' and url.endswith('/models')
+            return {'data':[{'id':x,'status':{'value':observations.get(x,state)}} for x,state in physical.items()]}
+        def native_owner():
+            native=LocalModelRuntime(tmp_path,allowed_model_roots=[tmp_path],allowed_runtime_roots=[tmp_path],router_request=request)
+            native._router_plan_for_session=lambda session:plan
+            native._router_origin=lambda session:'http://127.0.0.1:12345'
+            native.status=lambda session:{'resource_id':'fixture-same-physical-router'}
+            native._append=lambda event,payload:events.append((event,payload))
+            return native
+        if a_observation!='unloaded':
+            old=native_owner().open_model_pool('fixture-same-session',profiles)
+            old_lease=old.acquire('a',owner='old-owner',supplied_authority=True)
+            assert old.entry('a').active_leases==(old_lease.lease_id,)
+            observations['a']=a_observation
+        # Genuine factory reopened through a different runtime object over the same router.
+        reopened=native_owner().open_model_pool('fixture-same-session',profiles)
+        if a_observation=='unloaded':
+            assert reopened.ensure_loaded('b',supplied_authority=True).state=='warm'
+            assert physical=={'a':'unloaded','b':'loaded'}
+            return
+        rejected=None
+        try:reopened.ensure_loaded('b',supplied_authority=True)
+        except RuntimeError as error:rejected=error
+        print({'observation_a':a_observation,'physical':physical,'reopened_a':reopened.entry('a').state,'reopened_b':reopened.entry('b').state,'rejection':str(rejected),'calls':calls})
+>       assert rejected is not None,'Native fresh pool factory forgot existing exclusive occupancy and admitted B'
+E       AssertionError: Native fresh pool factory forgot existing exclusive occupancy and admitted B
+E       assert None is not None
+
+test_native_pool_reopen.py:44: AssertionError
+=========================== short test summary info ===========================
+FAILED test_native_pool_reopen.py::test_native_factory_reopen_requires_existing_exclusive_occupancy_proof[loaded]
+FAILED test_native_pool_reopen.py::test_native_factory_reopen_requires_existing_exclusive_occupancy_proof[unknown]
+2 failed, 1 passed in 0.44s
+

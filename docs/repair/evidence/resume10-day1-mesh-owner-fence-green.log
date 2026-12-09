@@ -1,0 +1,48 @@
+✔ mesh refresh failure prevents task creation and adapter dispatch (4.0248ms)
+✔ mesh refresh revocation is applied before selecting a worker (7.3239ms)
+✔ mesh refresh acknowledgment precedes all provider dispatch (9.7007ms)
+✔ manual service/model routes exact native worker and is not blocked by another service output reserve (2.41ms)
+✔ automatic model rolls past quota exhaustion within the manually selected service (1.3973ms)
+✔ manual model quota failure preserves exact selection without silently switching (0.9104ms)
+✔ contradictory service and model selections cannot invoke any adapter (0.7312ms)
+✔ malformed service and model filters are blocked before provider invocation (2.5488ms)
+✔ automatic service and model routes an admitted candidate (0.8193ms)
+✔ selected mesh branches reserve only their eligible service models (0.8143ms)
+✔ selected output allowance still cannot exceed the real task token budget (0.4669ms)
+✔ mesh quota failure after visible output cannot switch providers and replay work (0.5605ms)
+✔ branch event context rejects a different branch session and tampered digest (0.4082ms)
+✔ automatic service with a manual model routes only services exposing that exact model (0.722ms)
+✔ single rollover discards a failed provider's late callback (0.8937ms)
+✔ mesh rollover discards a failed provider's late callback (0.462ms)
+✔ completed single turn refuses tools through a provider-retained broker reference (0.6815ms)
+✔ mesh replacement fences unsettled cancelled single owner (new run) (1.0184ms)
+✔ mesh replacement fences unsettled cancelled single owner (explicit run) (1.4632ms)
+✔ mesh replacement fences unsettled cancelled mesh owner (new run) (0.739ms)
+✔ mesh replacement fences unsettled cancelled mesh owner (explicit run) (0.5165ms)
+✔ failed synchronous save cannot publish a task mutation (3.8923ms)
+✔ cancelled task cannot return to implementation or start a run (0.38ms)
+✔ only one live run can own a task (1.0496ms)
+✔ task and run identities cannot be rebound by an update (0.268ms)
+✔ corrupt persisted state is refused rather than silently replaced with empty state (0.1182ms)
+✔ persistence rejection prevents further dispatch-facing reads (0.3845ms)
+✔ stale disposable cannot delete a replacement worker registration (0.8711ms)
+✔ late health response cannot overwrite replacement worker health (0.267ms)
+✔ controller does not dispatch before worker selection is durably acknowledged (13.0343ms)
+✔ cancellation settles usage but cannot publish completion or late deltas (2.2232ms)
+✔ controller rejects a run belonging to another task before dispatch (0.3366ms)
+✔ returned task values cannot mutate persisted ownership or constraints (0.192ms)
+✔ restart cannot redispatch a worker-selected run with unknown previous effects (0.3568ms)
+✔ cancel request has a bound while unsettled adapter remains fenced from replacement (27.7104ms)
+✔ mesh cancellation bounds stalled interrupts and retains active ownership (33.8892ms)
+✔ mesh cancellation records acknowledged interrupt outcome (0.8751ms)
+✔ mesh cancellation records unsupported interrupt outcome (0.452ms)
+✔ mesh cancellation records failed interrupt outcome (0.4978ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 190.3887
+

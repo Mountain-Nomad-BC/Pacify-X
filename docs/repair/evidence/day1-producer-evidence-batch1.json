@@ -1,0 +1,194 @@
+{
+  "schema_version": "px.producer-evidence-batch1/1.0",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036424",
+  "head": "a4bddfdeec0e0d47a95546ebf1aba443e58be96b",
+  "staged_empty": true,
+  "inventory": {
+    "unresolved_producers": 200,
+    "finding_count": 276,
+    "note": "200 producers carry 276 findings: 115 have no_classification only, 76 have both no_classification and stale_fingerprint, 9 are unclassified by discovery. Producer count and finding count are not interchangeable."
+  },
+  "batch": {
+    "family": ".px/skills",
+    "size": 42,
+    "qualified": 29,
+    "unresolved": 13,
+    "destructive_sites_in_family": 0,
+    "network_sites_in_family": 0,
+    "common_responsibility": "Single-purpose command-line analysis scripts that read a repository root and write one report to a destination the caller names.",
+    "policy": "policies/declared-output-target.json (declared_output_target/2)",
+    "qualified_producers": [
+      ".px/skills/analyze-repository-intelligence/scripts/authoritative_repo_mapper.py",
+      ".px/skills/audit-incomplete-implementations/scripts/audit_incomplete.py",
+      ".px/skills/audit-incomplete-implementations/scripts/reconcile_incomplete_findings.py",
+      ".px/skills/audit-source-capabilities/scripts/certify_declared_suite_reconstruction.py",
+      ".px/skills/audit-source-capabilities/scripts/reconcile_classified_assets.py",
+      ".px/skills/audit-source-capabilities/scripts/reconcile_mechanism_records.py",
+      ".px/skills/audit-source-capabilities/scripts/reconcile_skill_identities.py",
+      ".px/skills/audit-source-capabilities/scripts/reconcile_source_inventory.py",
+      ".px/skills/audit-source-capabilities/scripts/reconcile_staged_capabilities.py",
+      ".px/skills/audit-source-capabilities/scripts/validate_planning_card_coverage.py",
+      ".px/skills/data-sort-dry-run-picker/scripts/sort_picker.py",
+      ".px/skills/dynamic-service-discovery/scripts/audit_service_discovery.py",
+      ".px/skills/enforce-source-import-boundaries/scripts/audit_import_boundaries.py",
+      ".px/skills/engineer-verification-lab/scripts/authoritative_mutation_operator.py",
+      ".px/skills/evaluate-retrieval-readiness/scripts/evaluate_retrieval_strategy.py",
+      ".px/skills/govern-operating-kernel/scripts/authoritative_evidence_bundle.py",
+      ".px/skills/govern-operating-kernel/scripts/authoritative_skill_compiler.py",
+      ".px/skills/govern-runtime-protocol-deployment/scripts/authoritative_openapi_tool_importer.py",
+      ".px/skills/inspect-llm-architecture/scripts/inspect_llm_architecture.py",
+      ".px/skills/manage-revocable-certification/scripts/authoritative_certification_aggregator.py",
+      ".px/skills/manage-revocable-certification/scripts/authoritative_manifest_reconciler.py",
+      ".px/skills/operate-memory-retrieval-observability/scripts/authoritative_replay_bundle.py",
+      ".px/skills/orchestrate-security-validation/scripts/aggregate_security_findings.py",
+      ".px/skills/plan-local-model-deployment/scripts/plan_local_model_deployment.py",
+      ".px/skills/secure-agent-supply-chain/scripts/authoritative_ai_bom.py",
+      ".px/skills/secure-agent-supply-chain/scripts/authoritative_provenance_generator.py",
+      ".px/skills/secure-agent-supply-chain/scripts/authoritative_sandbox_profile.py",
+      ".px/skills/secure-agent-supply-chain/scripts/authoritative_sbom_lite.py",
+      ".px/skills/secure-agent-supply-chain/scripts/authoritative_secret_scanner.py"
+    ],
+    "unresolved_producers": [
+      ".px/skills/analyze-repository-intelligence/scripts/authoritative_agents_md_generator.py",
+      ".px/skills/analyze-repository-intelligence/scripts/authoritative_patch_scope_guard.py",
+      ".px/skills/analyze-repository-intelligence/scripts/authoritative_reproduction_scaffold.py",
+      ".px/skills/audit-source-capabilities/scripts/audit_source_capabilities.py",
+      ".px/skills/audit-source-capabilities/scripts/build_declared_suite_reconstruction.py",
+      ".px/skills/govern-operating-kernel/scripts/authoritative_capability_router.py",
+      ".px/skills/govern-operating-kernel/scripts/authoritative_claim_ledger.py",
+      ".px/skills/govern-operating-kernel/scripts/authoritative_durable_state.py",
+      ".px/skills/govern-runtime-protocol-deployment/scripts/authoritative_hardware_probe.py",
+      ".px/skills/operate-memory-retrieval-observability/scripts/authoritative_scoped_memory.py",
+      ".px/skills/operate-memory-retrieval-observability/scripts/authoritative_trace_recorder.py",
+      ".px/skills/repair-corrupted-text/scripts/repair_text.py",
+      ".px/skills/validate-engineering-outcomes/scripts/audit_bootstrap.py"
+    ],
+    "unresolved_reasons": {
+      ".px/skills/analyze-repository-intelligence/scripts/authoritative_agents_md_generator.py": [
+        "no caller-directed durable write found"
+      ],
+      ".px/skills/analyze-repository-intelligence/scripts/authoritative_patch_scope_guard.py": [
+        "no caller-directed durable write found"
+      ],
+      ".px/skills/analyze-repository-intelligence/scripts/authoritative_reproduction_scaffold.py": [
+        "no caller-directed durable write found"
+      ],
+      ".px/skills/audit-source-capabilities/scripts/audit_source_capabilities.py": [
+        "unresolved target(s): line 440 target_origin_not_callable_to_parameter_or_temp"
+      ],
+      ".px/skills/audit-source-capabilities/scripts/build_declared_suite_reconstruction.py": [
+        "unresolved target(s): line 338 target_origin_not_callable_to_parameter_or_temp; line 379 target_origin_not_callable_to_parameter_or_temp; line 138 target_origin_not_callable_to_parameter_or_temp; line 229 target_origin_not_callable_to_parameter_or_temp; line 276 target_origin_not_callable_to_parameter_or_temp; line 276 target_origin_not_callable_to_parameter_or_temp"
+      ],
+      ".px/skills/govern-operating-kernel/scripts/authoritative_capability_router.py": [
+        "no caller-directed durable write found"
+      ],
+      ".px/skills/govern-operating-kernel/scripts/authoritative_claim_ledger.py": [
+        "no caller-directed durable write found"
+      ],
+      ".px/skills/govern-operating-kernel/scripts/authoritative_durable_state.py": [
+        "no caller-directed durable write found"
+      ],
+      ".px/skills/govern-runtime-protocol-deployment/scripts/authoritative_hardware_probe.py": [
+        "no caller-directed durable write found"
+      ],
+      ".px/skills/operate-memory-retrieval-observability/scripts/authoritative_scoped_memory.py": [
+        "no caller-directed durable write found"
+      ],
+      ".px/skills/operate-memory-retrieval-observability/scripts/authoritative_trace_recorder.py": [
+        "no caller-directed durable write found"
+      ],
+      ".px/skills/repair-corrupted-text/scripts/repair_text.py": [
+        "unresolved target(s): line 76 target_origin_not_callable_to_parameter_or_temp"
+      ],
+      ".px/skills/validate-engineering-outcomes/scripts/audit_bootstrap.py": [
+        "no caller-directed durable write found"
+      ]
+    }
+  },
+  "evaluator_corrections": [
+    "CLI destination reached as `Path(args.out)` was not traced: `args` was treated as the destination name rather than `out`. Three defects found and fixed (container binding, origin overwrite, leaf callee matching).",
+    "An option declared with `default=` is NOT caller-directed: omitting the flag writes a path the program chose. Such options now supply no evidence, and a regression test pins the distinction.",
+    "Bare `.copy()` removed from WRITE_CALLS: `list.copy()`/`dict.copy()` are far more common than file copies, and discovery reports the leaf, so a list copy inside a sort algorithm had been credited as a durable write."
+  ],
+  "reconciliation": {
+    "table": "runtime/mutating_producer_custody_reviewed.py",
+    "entries_added": 29,
+    "precedence_added": 13,
+    "census_before": {
+      "discovered": 379,
+      "resolved": 179,
+      "unresolved": 200,
+      "by_reason": {
+        "declared_output_target": 37,
+        "generated_projection_producer": 13,
+        "owned_ephemeral_reclamation": 11,
+        "read_only_probe": 19,
+        "non_runtime_harness": 4,
+        "read_only_classifier": 37,
+        "canonical_control_custody_owner": 10,
+        "canonical_lease_intent_owner": 41,
+        "canonical_control_audit_custody": 1,
+        "independent_recovery_custody": 1,
+        "protected_identity_custody": 1,
+        "canonical_lease_intent_delegate": 4
+      },
+      "gate_errors": 330,
+      "non_producer_errors": [
+        "effect-surface ownership registry is stale"
+      ]
+    },
+    "census_after": {
+      "discovered": 379,
+      "resolved": 208,
+      "unresolved": 171,
+      "by_reason": {
+        "declared_output_target": 66,
+        "generated_projection_producer": 13,
+        "owned_ephemeral_reclamation": 11,
+        "read_only_probe": 19,
+        "non_runtime_harness": 4,
+        "read_only_classifier": 37,
+        "canonical_control_custody_owner": 10,
+        "canonical_lease_intent_owner": 41,
+        "canonical_control_audit_custody": 1,
+        "independent_recovery_custody": 1,
+        "protected_identity_custody": 1,
+        "canonical_lease_intent_delegate": 4
+      },
+      "gate_errors": 301,
+      "non_producer_errors": [
+        "effect-surface ownership registry is stale"
+      ]
+    },
+    "gained": 29,
+    "lost": [],
+    "changed": [],
+    "changes_outside_family": []
+  },
+  "tests": {
+    "command": "python -m pytest -q -p no:cacheprovider tests/test_declared_output_target.py tests/test_custody_reconciliation.py tests/test_effect_surface.py",
+    "result": "38 passed, 1 failed",
+    "failure": "test_every_executable_effect_surface_is_owned_and_bounded fails only on 'effect-surface ownership registry is stale' plus producer findings. Republishing is out of scope for this admission.",
+    "new_tests": [
+      "test_cli_output_qualifies_only_without_a_default_destination"
+    ],
+    "fixed_tests": [
+      "test_custody_reconciliation now consults every batch evidence file, so an entry cannot exist without the audit that produced it"
+    ]
+  },
+  "structural_policy_errors": [],
+  "registry_published": false,
+  "gate": {
+    "total": 301,
+    "non_producer": [
+      "effect-surface ownership registry is stale"
+    ]
+  },
+  "remaining": {
+    "resolved": 208,
+    "unresolved": 171
+  },
+  "architecture_gaps": {
+    "summary": "The remaining 171 unresolved producers are not one problem. They split by responsible subsystem, and each needs its own evidence. No batch was started for them here: a batch is only defensible when every member shares a verifiable owner, and mixing families would have produced speculative classifications."
+  }
+}

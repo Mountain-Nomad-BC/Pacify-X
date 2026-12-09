@@ -1,0 +1,14 @@
+import ast, sys
+sys.path.insert(0,".")
+from pathlib import Path
+from runtime.effect_surface import discover_effect_surfaces
+root=Path(".").resolve()
+for path in ["scripts/bootstrap_operational_gap_ledger.py","scripts/reconcile_live_walk_reports.py","scripts/reconcile_unverified_operational_controls.py"]:
+    tree=ast.parse((root/path).read_text(encoding="utf-8-sig"))
+    for r in discover_effect_surfaces(root):
+        if r["path"]!=path: continue
+        call=next((n for n in ast.walk(tree) if isinstance(n,ast.Call) and n.lineno==r["line"]
+                   and isinstance(n.func,ast.Attribute) and n.func.attr==r["call"].split(".")[-1]),None)
+        recv=ast.unparse(call.func.value) if call else "?"
+        print(f'{path}:{r["line"]} call={r["call"]} receiver={recv!r}')
+        print("   expr:", ast.unparse(call)[:110] if call else "-")

@@ -1,0 +1,75 @@
+{
+  "producer": "runtime/release_artifacts.py",
+  "current_sha256": "75a607e4ffce6badf4f086080a30ca6d5cae9f6f585060ca4d4bca0df9d514b1",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "leased",
+    "reason": "canonical_lease_intent_owner",
+    "sha256": "1923f0a0a01d9463365e638ca3f2b745f6364a7d112f8f4efe308facaefa7112"
+  },
+  "imports": [
+    "from .archive_io import portable_member_name",
+    "from .archive_io import reject_path_links",
+    "from .bounded_walk import FilesystemWalkError, WalkLimits, bounded_walk",
+    "from .input_files import check_deadline, relative_source_path",
+    "from .input_files import contained_file, cooperative_deadline, read_file_image",
+    "from .input_files import cooperative_deadline, check_deadline",
+    "from .input_files import directory_root",
+    "from .input_files import directory_root, cooperative_deadline",
+    "from .input_files import relative_source_path",
+    "from .json_io import decode_json_object",
+    "from .repository_scope import is_external_environment_relative",
+    "from __future__ import annotations",
+    "from concurrent.futures import ThreadPoolExecutor",
+    "from pathlib import Path, PurePosixPath",
+    "from typing import Any, Iterable",
+    "import hashlib",
+    "import json",
+    "import os",
+    "import stat",
+    "import tomllib"
+  ],
+  "candidate_calls": [
+    {
+      "line": 209,
+      "expression": "relative.casefold().replace(\"\\\\\", \"/\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 344,
+      "expression": "path.open(\"rb\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 408,
+      "expression": "path.open(\"rb\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 841,
+      "expression": "output.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 842,
+      "expression": "output.open(\"x+b\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 844,
+      "expression": "stream.write(raw)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/runtime__release_artifacts",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

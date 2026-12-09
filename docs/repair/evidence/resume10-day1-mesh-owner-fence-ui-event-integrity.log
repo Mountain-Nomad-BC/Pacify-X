@@ -1,0 +1,484 @@
+{
+  "schema_version": "px.test-section/1.0",
+  "valid": true,
+  "section": "ui-event-integrity",
+  "description": "Canonical event commit, immutable observer delivery, bounded cumulative buffering and redaction across live/snapshot console transport. Existing controller behavior is preserved.",
+  "dependencies": [],
+  "inputs": [
+    ".agentic_engineering_os_px/processing-order/active-revision.json",
+    ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
+    "extension/src/agentHarness/agentConsoleMessages.js",
+    "extension/src/agentHarness/agentConsoleProjection.js",
+    "extension/src/agentHarness/agentConsoleView.js",
+    "extension/src/agentHarness/contracts.js",
+    "extension/src/agentHarness/eventBus.js",
+    "extension/src/agentHarness/harnessController.js",
+    "extension/src/agentHarness/registerAgentConsole.js",
+    "extension/tests/agent-console-catalog-currentness.test.js",
+    "extension/tests/agent-console-messages.test.js",
+    "extension/tests/agent-console-model-fabric-catalog.test.js",
+    "extension/tests/agent-harness-core.test.js",
+    "extension/tests/event-integrity-audit.test.js",
+    "registry/test_profiles.json"
+  ],
+  "input_sha256": "fa9182da401ecfc8e8bd5a6d46f4f90976bb040e2d7a132bfc2b30b64fdb5c9a",
+  "command": [
+    "node",
+    "--test",
+    "tests/event-integrity-audit.test.js",
+    "tests/agent-harness-core.test.js",
+    "tests/agent-console-messages.test.js",
+    "tests/agent-console-catalog-currentness.test.js",
+    "tests/agent-console-model-fabric-catalog.test.js"
+  ],
+  "cwd": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\extension",
+  "cwd_relative": "extension",
+  "timeout_seconds": 600.0,
+  "chunks": [
+    {
+      "chunk_id": "chunk-01",
+      "input_sha256": "64f0c2ab247c42a4af0a9f30191004ac42648ca28f07125e3c91b87f0208cac8",
+      "member_count": 1,
+      "members": [
+        "tests/event-integrity-audit.test.js"
+      ],
+      "passed": true,
+      "timed_out": false,
+      "duration_seconds": 0.922,
+      "output_evidence": {
+        "stdout_sha256": "5d09c6510b0db4f2617b759dba6a9a05ddc86b1b692035d3f28c115756ccf4ae",
+        "stdout_bytes": 527,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "failure_nodes": []
+      },
+      "receipt_sha256": "d493c060f475d1b5e985a8c9e98c08328888e9ebd2a0fbdf0c77c92347ae941d",
+      "reused": false,
+      "execution_started": true,
+      "process_tree_terminated": true,
+      "receipt_published": true,
+      "execution_valid": true,
+      "exit_code": 0
+    },
+    {
+      "chunk_id": "chunk-02",
+      "input_sha256": "5a85c948b6af202ce9084107582f695b0f16851da72d9d8293b0c618bc51e81f",
+      "member_count": 1,
+      "members": [
+        "tests/agent-harness-core.test.js"
+      ],
+      "passed": true,
+      "timed_out": false,
+      "duration_seconds": 1.0,
+      "output_evidence": {
+        "stdout_sha256": "353e2dbdc0362b3afe3ed9faf61928087b9270e5830e9a4be3214a85887b136a",
+        "stdout_bytes": 924,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "failure_nodes": []
+      },
+      "receipt_sha256": "fa378874581798e005b9167adf544146be2c3262897575fa0b4b9c4d362c18a2",
+      "reused": false,
+      "execution_started": true,
+      "process_tree_terminated": true,
+      "receipt_published": true,
+      "execution_valid": true,
+      "exit_code": 0
+    },
+    {
+      "chunk_id": "chunk-03",
+      "input_sha256": "01f068b22a1b4213a167cad167d30564732385c8d13b34c456a346aaa79df481",
+      "member_count": 1,
+      "members": [
+        "tests/agent-console-messages.test.js"
+      ],
+      "passed": true,
+      "timed_out": false,
+      "duration_seconds": 1.11,
+      "output_evidence": {
+        "stdout_sha256": "e51d90474ee619a7c1e5cfe45d175d359f221c0018f4af33902faa6bb4667094",
+        "stdout_bytes": 538,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "failure_nodes": []
+      },
+      "receipt_sha256": "ecacc49320088b20223ccdb52afa230f7d48523bcdf898e9af8d68ed45619b10",
+      "reused": false,
+      "execution_started": true,
+      "process_tree_terminated": true,
+      "receipt_published": true,
+      "execution_valid": true,
+      "exit_code": 0
+    },
+    {
+      "chunk_id": "chunk-04",
+      "input_sha256": "7bef07e71c978c29fb3a0aa399be2bbb66cb84008a6abd214b35e25c959a8676",
+      "member_count": 1,
+      "members": [
+        "tests/agent-console-catalog-currentness.test.js"
+      ],
+      "passed": true,
+      "timed_out": false,
+      "duration_seconds": 1.234,
+      "output_evidence": {
+        "stdout_sha256": "ab2788d28995b9aae9c98344eca72744739f9b095e4704fa979cc9e5067e3f96",
+        "stdout_bytes": 388,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "failure_nodes": []
+      },
+      "receipt_sha256": "4b9ff2e20385d0bad2b465ac6711e46db15b9578d638d9fc9172992e453977e4",
+      "reused": false,
+      "execution_started": true,
+      "process_tree_terminated": true,
+      "receipt_published": true,
+      "execution_valid": true,
+      "exit_code": 0
+    },
+    {
+      "chunk_id": "chunk-05",
+      "input_sha256": "0e13488986564cda6c0a7fb06e7d8fd75c103aadf0ee4056f35ee8d9dc16f585",
+      "member_count": 1,
+      "members": [
+        "tests/agent-console-model-fabric-catalog.test.js"
+      ],
+      "passed": true,
+      "timed_out": false,
+      "duration_seconds": 1.235,
+      "output_evidence": {
+        "stdout_sha256": "654e5b2d8f350cb9605aeb073c6850d571360ad9dd72279adcd52b44eea8bdae",
+        "stdout_bytes": 829,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "failure_nodes": []
+      },
+      "receipt_sha256": "ba1eab20d4f50dd5d590f9f73eb25fe3948bb8cbb65124245b64d64626654d80",
+      "reused": false,
+      "execution_started": true,
+      "process_tree_terminated": true,
+      "receipt_published": true,
+      "execution_valid": true,
+      "exit_code": 0
+    }
+  ],
+  "max_parallel_chunks": 1,
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "0"
+  },
+  "dependency_analysis": {
+    "kind": "static-local-python-plus-declared-assets",
+    "unresolved_dynamic_imports": {},
+    "runtime_coverage_complete": false
+  },
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 10.188,
+  "chunk_results": [
+    {
+      "schema_version": "px.test-section-chunk-receipt/1.2",
+      "input_sha256": "64f0c2ab247c42a4af0a9f30191004ac42648ca28f07125e3c91b87f0208cac8",
+      "execution_valid": true,
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.922,
+      "section": "ui-event-integrity",
+      "chunk_id": "chunk-01",
+      "members": [
+        "tests/event-integrity-audit.test.js"
+      ],
+      "member_count": 1,
+      "output_evidence": {
+        "stdout_sha256": "5d09c6510b0db4f2617b759dba6a9a05ddc86b1b692035d3f28c115756ccf4ae",
+        "stdout_bytes": 527,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "failure_nodes": []
+      },
+      "receipt_sha256": "d493c060f475d1b5e985a8c9e98c08328888e9ebd2a0fbdf0c77c92347ae941d",
+      "reused": false,
+      "receipt_published": true,
+      "receipt_path": "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.agentic_engineering_os_px/test-evidence/section-chunks/ui-event-integrity/chunk-01.json",
+      "stdout": "\u2714 nested snapshot secrets are redacted without mutating canonical events (4.553ms)\n\u2714 live and snapshot transport both redact nested secrets (2.7522ms)\n\u2714 observer exceptions and rejected promises cannot change committed result (0.685ms)\n\u2714 oversize payloads and cumulative event buffers fit transport with omission proof (22.2198ms)\n\u2714 observer mutation cannot rewrite committed canonical events (0.1984ms)\n\u2139 tests 5\n\u2139 suites 0\n\u2139 pass 5\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 134.5178\n",
+      "stderr": "",
+      "execution_started": true,
+      "process_tree_terminated": true
+    },
+    {
+      "schema_version": "px.test-section-chunk-receipt/1.2",
+      "input_sha256": "5a85c948b6af202ce9084107582f695b0f16851da72d9d8293b0c618bc51e81f",
+      "execution_valid": true,
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 1.0,
+      "section": "ui-event-integrity",
+      "chunk_id": "chunk-02",
+      "members": [
+        "tests/agent-harness-core.test.js"
+      ],
+      "member_count": 1,
+      "output_evidence": {
+        "stdout_sha256": "353e2dbdc0362b3afe3ed9faf61928087b9270e5830e9a4be3214a85887b136a",
+        "stdout_bytes": 924,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "failure_nodes": []
+      },
+      "receipt_sha256": "fa378874581798e005b9167adf544146be2c3262897575fa0b4b9c4d362c18a2",
+      "reused": false,
+      "receipt_published": true,
+      "receipt_path": "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.agentic_engineering_os_px/test-evidence/section-chunks/ui-event-integrity/chunk-02.json",
+      "stdout": "\u2714 worker registry accepts an explicit provider profile and only declared latency classes (2.5048ms)\n\u2714 canonical event bus is bounded and monotonic (3.3704ms)\n\u2714 router never selects a deterministically rejected worker (2.1533ms)\n\u2714 context compiler dedupes and honors budget (1.0581ms)\n\u2714 context compiler rejects a budget smaller than the task instruction (0.2582ms)\n\u2714 context compiler reserves request message, output, and protocol tokens before selecting refs (0.1535ms)\n\u2714 context compiler rejects request reservations beyond the task budget (0.1423ms)\n\u2714 context compiler rejects a non-integer or non-finite request reservation (0.2194ms)\n\u2714 tiny librarian fallback produces visible structured classification (0.6492ms)\n\u2714 completion requires execution evidence and ignores prose (1.5504ms)\n\u2139 tests 10\n\u2139 suites 0\n\u2139 pass 10\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 118.5357\n",
+      "stderr": "",
+      "execution_started": true,
+      "process_tree_terminated": true
+    },
+    {
+      "schema_version": "px.test-section-chunk-receipt/1.2",
+      "input_sha256": "01f068b22a1b4213a167cad167d30564732385c8d13b34c456a346aaa79df481",
+      "execution_valid": true,
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 1.11,
+      "section": "ui-event-integrity",
+      "chunk_id": "chunk-03",
+      "members": [
+        "tests/agent-console-messages.test.js"
+      ],
+      "member_count": 1,
+      "output_evidence": {
+        "stdout_sha256": "e51d90474ee619a7c1e5cfe45d175d359f221c0018f4af33902faa6bb4667094",
+        "stdout_bytes": 538,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "failure_nodes": []
+      },
+      "receipt_sha256": "ecacc49320088b20223ccdb52afa230f7d48523bcdf898e9af8d68ed45619b10",
+      "reused": false,
+      "receipt_published": true,
+      "receipt_path": "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.agentic_engineering_os_px/test-evidence/section-chunks/ui-event-integrity/chunk-03.json",
+      "stdout": "\u2714 agent console protocol rejects unknown fields and unsafe IDs (1.8809ms)\n\u2714 agent console never collects selected text outside its active project (3.373ms)\n\u2714 agent console executePreparedGroup admits only the canonical reference (0.7262ms)\n\u2714 agent console reports unavailable prepared-group execution without downgrade (0.2758ms)\n\u2714 agent console prepared-group execution failure is surfaced, never masked (0.2475ms)\n\u2139 tests 5\n\u2139 suites 0\n\u2139 pass 5\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 99.5327\n",
+      "stderr": "",
+      "execution_started": true,
+      "process_tree_terminated": true
+    },
+    {
+      "schema_version": "px.test-section-chunk-receipt/1.2",
+      "input_sha256": "7bef07e71c978c29fb3a0aa399be2bbb66cb84008a6abd214b35e25c959a8676",
+      "execution_valid": true,
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 1.234,
+      "section": "ui-event-integrity",
+      "chunk_id": "chunk-04",
+      "members": [
+        "tests/agent-console-catalog-currentness.test.js"
+      ],
+      "member_count": 1,
+      "output_evidence": {
+        "stdout_sha256": "ab2788d28995b9aae9c98344eca72744739f9b095e4704fa979cc9e5067e3f96",
+        "stdout_bytes": 388,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "failure_nodes": []
+      },
+      "receipt_sha256": "4b9ff2e20385d0bad2b465ac6711e46db15b9578d638d9fc9172992e453977e4",
+      "reused": false,
+      "receipt_published": true,
+      "receipt_path": "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.agentic_engineering_os_px/test-evidence/section-chunks/ui-event-integrity/chunk-04.json",
+      "stdout": "\u2714 failed current catalog invalidates previously selectable manual and Auto workers (4.5593ms)\n\u2714 missing invoker remains unavailable even when canonical listing succeeds (0.212ms)\n\u2714 older successful response cannot resurrect workers after newer failed refresh (1.6818ms)\n\u2139 tests 3\n\u2139 suites 0\n\u2139 pass 3\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 110.294\n",
+      "stderr": "",
+      "execution_started": true,
+      "process_tree_terminated": true
+    },
+    {
+      "schema_version": "px.test-section-chunk-receipt/1.2",
+      "input_sha256": "0e13488986564cda6c0a7fb06e7d8fd75c103aadf0ee4056f35ee8d9dc16f585",
+      "execution_valid": true,
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 1.235,
+      "section": "ui-event-integrity",
+      "chunk_id": "chunk-05",
+      "members": [
+        "tests/agent-console-model-fabric-catalog.test.js"
+      ],
+      "member_count": 1,
+      "output_evidence": {
+        "stdout_sha256": "654e5b2d8f350cb9605aeb073c6850d571360ad9dd72279adcd52b44eea8bdae",
+        "stdout_bytes": 829,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "failure_nodes": []
+      },
+      "receipt_sha256": "ba1eab20d4f50dd5d590f9f73eb25fe3948bb8cbb65124245b64d64626654d80",
+      "reused": false,
+      "receipt_published": true,
+      "receipt_path": "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.agentic_engineering_os_px/test-evidence/section-chunks/ui-event-integrity/chunk-05.json",
+      "stdout": "\u2714 model catalog is derived from the canonical fabric, including every bridged lane (2.7351ms)\n\u2714 projected bridge identity survives the strict worker contract and reaches the operator (0.3156ms)\n\u2714 a lane with no known mapping is still projected rather than dropped (0.1451ms)\n\u2714 malformed or duplicate fabric rows cannot poison or duplicate the catalog (6.8104ms)\n\u2714 Auto routing selects over the full admitted fabric, not a closed literal (0.6547ms)\n\u2714 the console projection carries catalog provenance for the operator (0.8055ms)\n\u2714 catalog refresh is an admitted host message and stays contract-bounded (0.8305ms)\n\u2714 the console no longer depends on a hardcoded model literal for its catalog (0.2945ms)\n\u2139 tests 8\n\u2139 suites 0\n\u2139 pass 8\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 116.0481\n",
+      "stderr": "",
+      "execution_started": true,
+      "process_tree_terminated": true
+    }
+  ],
+  "section_receipt": {
+    "schema_version": "px.test-section-receipt/1.2",
+    "input_sha256": "fa9182da401ecfc8e8bd5a6d46f4f90976bb040e2d7a132bfc2b30b64fdb5c9a",
+    "execution_valid": true,
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_seconds": 9.422,
+    "section": "ui-event-integrity",
+    "dependencies": [],
+    "command": [
+      "node",
+      "--test",
+      "tests/event-integrity-audit.test.js",
+      "tests/agent-harness-core.test.js",
+      "tests/agent-console-messages.test.js",
+      "tests/agent-console-catalog-currentness.test.js",
+      "tests/agent-console-model-fabric-catalog.test.js"
+    ],
+    "cwd": "extension",
+    "chunks": [
+      {
+        "chunk_id": "chunk-01",
+        "input_sha256": "64f0c2ab247c42a4af0a9f30191004ac42648ca28f07125e3c91b87f0208cac8",
+        "member_count": 1,
+        "members": [
+          "tests/event-integrity-audit.test.js"
+        ],
+        "passed": true,
+        "timed_out": false,
+        "duration_seconds": 0.922,
+        "output_evidence": {
+          "stdout_sha256": "5d09c6510b0db4f2617b759dba6a9a05ddc86b1b692035d3f28c115756ccf4ae",
+          "stdout_bytes": 527,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 0,
+          "failure_nodes": []
+        },
+        "receipt_sha256": "d493c060f475d1b5e985a8c9e98c08328888e9ebd2a0fbdf0c77c92347ae941d",
+        "reused": false,
+        "execution_started": true,
+        "process_tree_terminated": true,
+        "receipt_published": true,
+        "execution_valid": true,
+        "exit_code": 0
+      },
+      {
+        "chunk_id": "chunk-02",
+        "input_sha256": "5a85c948b6af202ce9084107582f695b0f16851da72d9d8293b0c618bc51e81f",
+        "member_count": 1,
+        "members": [
+          "tests/agent-harness-core.test.js"
+        ],
+        "passed": true,
+        "timed_out": false,
+        "duration_seconds": 1.0,
+        "output_evidence": {
+          "stdout_sha256": "353e2dbdc0362b3afe3ed9faf61928087b9270e5830e9a4be3214a85887b136a",
+          "stdout_bytes": 924,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 0,
+          "failure_nodes": []
+        },
+        "receipt_sha256": "fa378874581798e005b9167adf544146be2c3262897575fa0b4b9c4d362c18a2",
+        "reused": false,
+        "execution_started": true,
+        "process_tree_terminated": true,
+        "receipt_published": true,
+        "execution_valid": true,
+        "exit_code": 0
+      },
+      {
+        "chunk_id": "chunk-03",
+        "input_sha256": "01f068b22a1b4213a167cad167d30564732385c8d13b34c456a346aaa79df481",
+        "member_count": 1,
+        "members": [
+          "tests/agent-console-messages.test.js"
+        ],
+        "passed": true,
+        "timed_out": false,
+        "duration_seconds": 1.11,
+        "output_evidence": {
+          "stdout_sha256": "e51d90474ee619a7c1e5cfe45d175d359f221c0018f4af33902faa6bb4667094",
+          "stdout_bytes": 538,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 0,
+          "failure_nodes": []
+        },
+        "receipt_sha256": "ecacc49320088b20223ccdb52afa230f7d48523bcdf898e9af8d68ed45619b10",
+        "reused": false,
+        "execution_started": true,
+        "process_tree_terminated": true,
+        "receipt_published": true,
+        "execution_valid": true,
+        "exit_code": 0
+      },
+      {
+        "chunk_id": "chunk-04",
+        "input_sha256": "7bef07e71c978c29fb3a0aa399be2bbb66cb84008a6abd214b35e25c959a8676",
+        "member_count": 1,
+        "members": [
+          "tests/agent-console-catalog-currentness.test.js"
+        ],
+        "passed": true,
+        "timed_out": false,
+        "duration_seconds": 1.234,
+        "output_evidence": {
+          "stdout_sha256": "ab2788d28995b9aae9c98344eca72744739f9b095e4704fa979cc9e5067e3f96",
+          "stdout_bytes": 388,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 0,
+          "failure_nodes": []
+        },
+        "receipt_sha256": "4b9ff2e20385d0bad2b465ac6711e46db15b9578d638d9fc9172992e453977e4",
+        "reused": false,
+        "execution_started": true,
+        "process_tree_terminated": true,
+        "receipt_published": true,
+        "execution_valid": true,
+        "exit_code": 0
+      },
+      {
+        "chunk_id": "chunk-05",
+        "input_sha256": "0e13488986564cda6c0a7fb06e7d8fd75c103aadf0ee4056f35ee8d9dc16f585",
+        "member_count": 1,
+        "members": [
+          "tests/agent-console-model-fabric-catalog.test.js"
+        ],
+        "passed": true,
+        "timed_out": false,
+        "duration_seconds": 1.235,
+        "output_evidence": {
+          "stdout_sha256": "654e5b2d8f350cb9605aeb073c6850d571360ad9dd72279adcd52b44eea8bdae",
+          "stdout_bytes": 829,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 0,
+          "failure_nodes": []
+        },
+        "receipt_sha256": "ba1eab20d4f50dd5d590f9f73eb25fe3948bb8cbb65124245b64d64626654d80",
+        "reused": false,
+        "execution_started": true,
+        "process_tree_terminated": true,
+        "receipt_published": true,
+        "execution_valid": true,
+        "exit_code": 0
+      }
+    ],
+    "receipt_sha256": "66f1d4782cf8768c4af2d8454a489da44f430b480216f0227cf4898ea917acf3"
+  },
+  "receipt_path": "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.agentic_engineering_os_px/test-evidence/sections/ui-event-integrity.json",
+  "receipt_published": true,
+  "secondary_errors": [],
+  "deadline_exceeded_seconds": 0,
+  "deadline_scope": "section resolution, admission, scheduling, execution and observed closure; OS calls and cleanup remain cooperative"
+}
+

@@ -1,0 +1,832 @@
+................................................F....................... [ 73%]
+........................FF                                               [100%]
+================================== FAILURES ===================================
+____ test_current_stage_command_refuses_uncommissioned_host_before_effects ____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-7jy02m62/pytest-of-Ben/pytest-0/test_current_stage_command_ref0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002ADCE85AD50>
+
+    def test_current_stage_command_refuses_uncommissioned_host_before_effects(tmp_path, monkeypatch):
+        from dataclasses import replace
+        value = replace(fixture(tmp_path, "package"), identity_kind="standalone_current_campaign")
+        monkeypatch.delenv("PX_GREMLIN_RECOVERY_VERIFIER", raising=False)
+        before = {p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
+        def forbidden(*args, **kwargs):
+            pytest.fail("current release reached legacy unsupervised process launch")
+        monkeypatch.setattr("scripts.run_release_stage_owner.subprocess.Popen", forbidden)
+        with pytest.raises(PermissionError, match="commissioned Gremlin host verifier"):
+>           ProductionEffects().command(value, "package-build", ["node", "fixture.js"], timeout_seconds=60)
+
+tests\test_release_stage_owner.py:1119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\run_release_stage_owner.py:590: in command
+    return run_release_command(config, name, argv, timeout_seconds=timeout_seconds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+runtime\release_process_custody.py:55: in run_release_command
+    from .process_supervisor import ProcessSupervisor
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    """Bounded, authority-gated supervision for PACIFY-X-owned process trees.
+    
+    Commands and environment values never enter the durable receipt.  The caller may
+    receive bounded decoded output, while the retained record contains counters only.
+    """
+    
+    from __future__ import annotations
+    
+    from dataclasses import asdict, dataclass
+    from datetime import datetime, timezone
+    import hashlib
+    import json
+    import os
+    from pathlib import Path
+    import select
+    import shutil
+    import signal
+    import subprocess
+    import sys
+    import threading
+    import time
+    from typing import Callable, Mapping, Sequence
+    from uuid import uuid4
+    
+    from .assurance_controls import supervise_action
+    from .execution_context import ExecutionContext
+    from .file_lock import _process_exists, _process_start_fingerprint
+    from .resource_lifecycle import (
+        ResourceManager,
+        ResourceStatus,
+        RunState,
+        VerifiedJobMembership,
+    )
+    
+    
+    class ProcessAdmissionExpired(TimeoutError):
+        """Raised only when this supervisor has not invoked its spawn owner."""
+    
+    
+    MAX_TIMEOUT_SECONDS = 86_400.0
+    MAX_CAPTURE_BYTES = 64 * 1024 * 1024
+    DEFAULT_DISK_CONSUMPTION_LIMIT_BYTES = 8 * 1024 * 1024 * 1024
+    MAX_DISK_CONSUMPTION_LIMIT_BYTES = 1024 * 1024 * 1024 * 1024
+    MIN_DISK_ACCOUNTING_INTERVAL_SECONDS = 1.0
+    
+    
+    def _now() -> str:
+        return (
+            datetime.now(timezone.utc)
+            .isoformat(timespec="milliseconds")
+            .replace("+00:00", "Z")
+        )
+    
+    
+    def _inside(path: Path, root: Path) -> bool:
+        try:
+            path.relative_to(root)
+            return True
+        except ValueError:
+            return False
+    
+    
+    def _path_consumption_bytes(
+        path: Path, seen_files: set[tuple[int, int]] | None = None
+    ) -> int:
+        """Count unique owned file identities without following directory symlinks."""
+    
+        seen_files = seen_files if seen_files is not None else set()
+    
+        def admitted_size(info: os.stat_result) -> int:
+            identity = (info.st_dev, info.st_ino)
+            if info.st_ino and identity in seen_files:
+                return 0
+            if info.st_ino:
+                seen_files.add(identity)
+            return info.st_size
+    
+        try:
+            if path.is_symlink():
+                return 0
+            if path.is_file():
+                return admitted_size(path.stat())
+            if not path.is_dir():
+                return 0
+        except OSError:
+            return 0
+        total = 0
+        pending = [path]
+        while pending:
+            directory = pending.pop()
+            try:
+                with os.scandir(directory) as entries:
+                    for entry in entries:
+                        try:
+                            if entry.is_symlink():
+                                continue
+                            if entry.is_dir(follow_symlinks=False):
+                                pending.append(Path(entry.path))
+                            elif entry.is_file(follow_symlinks=False):
+                                info = entry.stat(follow_symlinks=False)
+                                # Windows DirEntry.stat may omit file IDs even on NTFS;
+                                # os.stat supplies the stable identity for hardlinks.
+                                if not info.st_ino:
+                                    info = os.stat(entry.path, follow_symlinks=False)
+                                total += admitted_size(info)
+                        except OSError:
+                            continue
+            except OSError:
+                continue
+        return total
+    
+    
+    def _disk_consumption_bytes(paths: Sequence[Path]) -> int:
+        """Measure unique declared paths, dropping descendants of another path."""
+    
+        roots: list[Path] = []
+        for candidate in sorted(
+            {path.resolve(strict=False) for path in paths},
+            key=lambda item: (len(item.parts), str(item).casefold()),
+        ):
+            if not any(_inside(candidate, root) for root in roots):
+                roots.append(candidate)
+        seen_files: set[tuple[int, int]] = set()
+        return sum(_path_consumption_bytes(path, seen_files) for path in roots)
+    
+    
+    @dataclass(frozen=True, slots=True)
+    class ProcessBudgets:
+        startup_timeout_seconds: float
+        idle_timeout_seconds: float
+        total_timeout_seconds: float
+        graceful_shutdown_seconds: float
+        force_shutdown_seconds: float
+        stdout_limit_bytes: int
+        stderr_limit_bytes: int
+        disk_consumption_limit_bytes: int = DEFAULT_DISK_CONSUMPTION_LIMIT_BYTES
+        poll_interval_seconds: float = 0.02
+    
+        def __post_init__(self) -> None:
+            self.validate()
+    
+        @classmethod
+        def from_mapping(cls, value: Mapping[str, object]) -> "ProcessBudgets":
+            from .numeric_inputs import bounded_mapping, bounded_integer, finite_number
+    
+            value = bounded_mapping(value, "process budgets", maximum=9)
+            required = {
+                "startup_timeout_seconds",
+                "idle_timeout_seconds",
+                "total_timeout_seconds",
+                "graceful_shutdown_seconds",
+                "force_shutdown_seconds",
+                "stdout_limit_bytes",
+                "stderr_limit_bytes",
+            }
+            optional = {"disk_consumption_limit_bytes", "poll_interval_seconds"}
+            if required - value.keys() or value.keys() - required - optional:
+                raise ValueError("process budget fields do not match the declared contract")
+            normalized = {}
+            for name in sorted(required | optional):
+                if name in {"stdout_limit_bytes", "stderr_limit_bytes"}:
+                    normalized[name] = bounded_integer(
+                        value[name], name, maximum=MAX_CAPTURE_BYTES
+                    )
+                elif name == "disk_consumption_limit_bytes":
+                    normalized[name] = bounded_integer(
+                        value.get(name, DEFAULT_DISK_CONSUMPTION_LIMIT_BYTES),
+                        name,
+                        maximum=MAX_DISK_CONSUMPTION_LIMIT_BYTES,
+                    )
+                else:
+                    number = finite_number(
+                        value.get(name, 0.02), name, minimum=0, maximum=MAX_TIMEOUT_SECONDS
+                    )
+                    if number <= 0:
+                        raise ValueError("process time budget must be positive")
+                    normalized[name] = number
+            return cls(**normalized)
+    
+        def validate(self) -> None:
+            from .numeric_inputs import bounded_integer, finite_number
+    
+            for name in (
+                "startup_timeout_seconds",
+                "idle_timeout_seconds",
+                "total_timeout_seconds",
+                "graceful_shutdown_seconds",
+                "force_shutdown_seconds",
+                "poll_interval_seconds",
+            ):
+                value = finite_number(
+                    getattr(self, name), name, minimum=0, maximum=MAX_TIMEOUT_SECONDS
+                )
+                if value <= 0:
+                    raise ValueError("process time budget must be positive")
+            if self.startup_timeout_seconds > self.total_timeout_seconds:
+                raise ValueError("startup timeout exceeds total timeout")
+            if self.idle_timeout_seconds > self.total_timeout_seconds:
+                raise ValueError("idle timeout exceeds total timeout")
+            bounded_integer(
+                self.stdout_limit_bytes, "stdout byte budget", maximum=MAX_CAPTURE_BYTES
+            )
+            bounded_integer(
+                self.stderr_limit_bytes, "stderr byte budget", maximum=MAX_CAPTURE_BYTES
+            )
+            bounded_integer(
+                self.disk_consumption_limit_bytes,
+                "disk-consumption byte budget",
+                maximum=MAX_DISK_CONSUMPTION_LIMIT_BYTES,
+            )
+    
+    
+    
+    @dataclass(frozen=True, slots=True)
+    class CaptureResult:
+        text: str
+        total_bytes: int
+        retained_bytes: int
+        dropped_bytes: int
+        decode_error_count: int
+        truncated: bool
+    
+    
+    @dataclass(frozen=True, slots=True)
+    class ProcessResult:
+        action_id: str
+        resource_id: str | None
+        status: str
+        exit_code: int | None
+        started_at: str
+        ended_at: str
+        duration_seconds: float
+        stdout: CaptureResult
+        stderr: CaptureResult
+        shutdown_mode: str
+        tree_closed: bool
+        failure_type: str | None
+        audit_record_hash: str
+        receipt_path: str | None
+    
+    
+    class _BoundedCapture:
+        def __init__(self, limit: int, activity: Callable[[], None]) -> None:
+            self.limit = limit
+            self.activity = activity
+            self.buffer = bytearray()
+            self.total = 0
+            self.dropped = 0
+            self._lock = threading.Lock()
+    
+        def feed(self, value: bytes) -> None:
+            if not value:
+                return
+            with self._lock:
+                self.total += len(value)
+                remaining = max(0, self.limit - len(self.buffer))
+                appended = min(len(value), remaining)
+                self.buffer.extend(value[:appended])
+                self.dropped += len(value) - appended
+            self.activity()
+    
+        def result(self) -> CaptureResult:
+            with self._lock:
+                raw = bytes(self.buffer)
+                total = self.total
+                dropped = self.dropped
+            decoded, decode_errors = _decode_utf8_lossy(raw)
+            return CaptureResult(
+                text=decoded,
+                total_bytes=total,
+                retained_bytes=len(raw),
+                dropped_bytes=dropped,
+                decode_error_count=decode_errors,
+                truncated=dropped > 0,
+            )
+    
+    
+    def _decode_utf8_lossy(raw: bytes) -> tuple[str, int]:
+        """Decode exact replacements without repeated malformed-suffix allocation."""
+        try:
+            return raw.decode("utf-8", errors="strict"), 0
+        except UnicodeDecodeError:
+            decoded = raw.decode("utf-8", errors="replace")
+            # Valid EF BF BD encodings account for literal replacement characters.
+            errors = decoded.count("\ufffd") - raw.count(b"\xef\xbf\xbd")
+            return decoded, errors
+    
+    
+    
+    class _OwnerLivenessHandle:
+        """Exact kernel-owned proof that the supervising process remains alive."""
+    
+        def __init__(self, kind: str, handle: object, closer: Callable[[], None]) -> None:
+            self.kind = kind
+            self.handle = handle
+            self._closer = closer
+    
+        def alive(self) -> bool:
+            if self.kind == "windows":
+                kernel32, handle = self.handle  # type: ignore[misc]
+                # WAIT_TIMEOUT means the process handle is not signalled and the
+                # exact process represented by the handle is still running.
+                return int(kernel32.WaitForSingleObject(handle, 0)) == 0x00000102
+            readable, _, _ = select.select([int(self.handle)], [], [], 0)
+            return not readable
+    
+        def close(self) -> None:
+            if self.handle is not None:
+                self._closer()
+                self.handle = None
+    
+    
+    def _open_owner_liveness(pid: int) -> _OwnerLivenessHandle | None:
+        """Acquire a non-replayable OS handle for the supervising process."""
+    
+        if os.name == "nt":
+            import ctypes
+            from ctypes import wintypes
+    
+            kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+            kernel32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+            kernel32.OpenProcess.restype = wintypes.HANDLE
+            kernel32.WaitForSingleObject.argtypes = [wintypes.HANDLE, wintypes.DWORD]
+            kernel32.WaitForSingleObject.restype = wintypes.DWORD
+            kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+            kernel32.CloseHandle.restype = wintypes.BOOL
+            handle = kernel32.OpenProcess(0x00100000, False, pid)  # SYNCHRONIZE
+            if not handle:
+                return None
+            def close():
+                if not kernel32.CloseHandle(handle):
+                    raise ctypes.WinError(ctypes.get_last_error())
+            return _OwnerLivenessHandle(
+                "windows",
+                (kernel32, handle),
+                close,
+            )
+        pidfd_open = getattr(os, "pidfd_open", None)
+        if pidfd_open is None:
+            return None
+        try:
+            descriptor = int(pidfd_open(pid, 0))
+        except OSError:
+            return None
+        return _OwnerLivenessHandle(
+            "pidfd", descriptor, lambda: os.close(descriptor)
+        )
+    
+    
+    def _drain(stream: object, capture: _BoundedCapture, failures=None) -> None:
+        reader = getattr(stream, "read1", None) or getattr(stream, "read")
+        try:
+            while True:
+                chunk = reader(8192)
+                if not chunk:
+                    return
+                capture.feed(bytes(chunk))
+        except BaseException as error:
+            if failures is not None:
+                failures.append(error)
+            elif not isinstance(error, (OSError, ValueError)):
+                raise
+    
+    
+    class _WindowsJob:
+        """Small Job Object wrapper; no-op construction on non-Windows hosts."""
+    
+        def __init__(self, process: subprocess.Popen[object] | None = None, *, custody_owner=None) -> None:
+            if os.name != "nt":
+                raise OSError("Windows Job Objects are unavailable")
+            import ctypes
+            from ctypes import wintypes
+    
+            class IO_COUNTERS(ctypes.Structure):
+                _fields_ = [
+                    ("ReadOperationCount", ctypes.c_ulonglong),
+                    ("WriteOperationCount", ctypes.c_ulonglong),
+                    ("OtherOperationCount", ctypes.c_ulonglong),
+                    ("ReadTransferCount", ctypes.c_ulonglong),
+                    ("WriteTransferCount", ctypes.c_ulonglong),
+                    ("OtherTransferCount", ctypes.c_ulonglong),
+                ]
+    
+            class BASIC_LIMIT(ctypes.Structure):
+                _fields_ = [
+                    ("PerProcessUserTimeLimit", ctypes.c_longlong),
+                    ("PerJobUserTimeLimit", ctypes.c_longlong),
+                    ("LimitFlags", wintypes.DWORD),
+                    ("MinimumWorkingSetSize", ctypes.c_size_t),
+                    ("MaximumWorkingSetSize", ctypes.c_size_t),
+                    ("ActiveProcessLimit", wintypes.DWORD),
+                    ("Affinity", ctypes.c_size_t),
+                    ("PriorityClass", wintypes.DWORD),
+                    ("SchedulingClass", wintypes.DWORD),
+                ]
+    
+            class EXTENDED_LIMIT(ctypes.Structure):
+                _fields_ = [
+                    ("BasicLimitInformation", BASIC_LIMIT),
+                    ("IoInfo", IO_COUNTERS),
+                    ("ProcessMemoryLimit", ctypes.c_size_t),
+                    ("JobMemoryLimit", ctypes.c_size_t),
+                    ("PeakProcessMemoryUsed", ctypes.c_size_t),
+                    ("PeakJobMemoryUsed", ctypes.c_size_t),
+                ]
+    
+            kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+            kernel32.CreateJobObjectW.argtypes = [ctypes.c_void_p, wintypes.LPCWSTR]
+            kernel32.CreateJobObjectW.restype = wintypes.HANDLE
+            kernel32.SetInformationJobObject.argtypes = [wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD]
+            kernel32.SetInformationJobObject.restype = wintypes.BOOL
+            kernel32.AssignProcessToJobObject.argtypes = [wintypes.HANDLE, wintypes.HANDLE]
+            kernel32.AssignProcessToJobObject.restype = wintypes.BOOL
+            kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+            kernel32.CloseHandle.restype = wintypes.BOOL
+            kernel32.TerminateJobObject.argtypes = [wintypes.HANDLE, wintypes.UINT]
+            kernel32.TerminateJobObject.restype = wintypes.BOOL
+            kernel32.QueryInformationJobObject.argtypes = [wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD, ctypes.c_void_p]
+            kernel32.QueryInformationJobObject.restype = wintypes.BOOL
+            kernel32.GetProcessId.argtypes = [wintypes.HANDLE]
+            kernel32.GetProcessId.restype = wintypes.DWORD
+            kernel32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+            kernel32.OpenProcess.restype = wintypes.HANDLE
+            kernel32.GetProcessTimes.argtypes = [
+                wintypes.HANDLE,
+                ctypes.POINTER(wintypes.FILETIME),
+                ctypes.POINTER(wintypes.FILETIME),
+                ctypes.POINTER(wintypes.FILETIME),
+                ctypes.POINTER(wintypes.FILETIME),
+            ]
+            kernel32.GetProcessTimes.restype = wintypes.BOOL
+            kernel32.GetExitCodeProcess.argtypes = [wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD)]
+            kernel32.GetExitCodeProcess.restype = wintypes.BOOL
+            kernel32.IsProcessInJob.argtypes = [
+                wintypes.HANDLE,
+                wintypes.HANDLE,
+                ctypes.POINTER(wintypes.BOOL),
+            ]
+            kernel32.IsProcessInJob.restype = wintypes.BOOL
+            self._ctypes = ctypes
+            self._kernel32 = kernel32
+            self.custody_id = uuid4().hex
+            self.handle = None
+            self._creation_lock = threading.Lock()
+            self._creation_claimed = process is not None
+            if custody_owner is not None:
+                custody_owner(self)
+            handle = kernel32.CreateJobObjectW(None, None)
+            self.handle = handle
+            if not handle:
+                raise OSError("CreateJobObjectW failed")
+            try:
+                limits = EXTENDED_LIMIT()
+                limits.BasicLimitInformation.LimitFlags = 0x00002000
+                if not kernel32.SetInformationJobObject(
+                    handle, 9, ctypes.byref(limits), ctypes.sizeof(limits)
+                ):
+                    raise OSError("SetInformationJobObject failed")
+                if process is not None and not kernel32.AssignProcessToJobObject(handle, int(process._handle)):
+                    raise OSError("AssignProcessToJobObject failed")
+            except BaseException as error:
+                try:
+                    self.close()
+                except BaseException:
+                    try:
+                        error.job_creation_owner = self
+                    except BaseException:
+                        pass
+                raise
+    
+        def attach_suspended_owned_process(self, process) -> None:
+            """Join an unreleased native supervised child to this retained parent Job.
+    
+            Windows must accept and re-prove the nested membership. An unsupported
+            Job hierarchy is an enrollment failure; the caller must never resume it.
+            The child's own Job remains separately owned for child-only cleanup.
+            """
+            if (type(process) is not _WindowsContainedPopen or not self.handle
+                    or not process._px_initial_thread or process._px_resume_attempted
+                    or process.poll() is not None):
+                raise ValueError("parent Job attachment requires an unreleased native child")
+            if not self._kernel32.AssignProcessToJobObject(self.handle, int(process._handle)):
+                raise OSError("suspended child could not join the retained parent Job")
+            self.verify_owned_process(process)
+    
+        def claim_creation(self) -> None:
+            """One Job owns exactly one creation attempt, including failed attempts."""
+            with self._creation_lock:
+                if self._creation_claimed or not self.handle or self.active_processes():
+                    raise ValueError('Windows Job is not available for exclusive creation')
+                self._creation_claimed = True
+    
+        def terminate(self, exit_code: int = 137) -> None:
+            if not self._kernel32.TerminateJobObject(self.handle, exit_code):
+                raise OSError("TerminateJobObject failed")
+    
+        def active_processes(self) -> int:
+            class BASIC_ACCOUNTING(self._ctypes.Structure):
+                _fields_ = [
+                    ("TotalUserTime", self._ctypes.c_longlong),
+                    ("TotalKernelTime", self._ctypes.c_longlong),
+                    ("ThisPeriodTotalUserTime", self._ctypes.c_longlong),
+                    ("ThisPeriodTotalKernelTime", self._ctypes.c_longlong),
+                    ("TotalPageFaultCount", self._ctypes.c_uint32),
+                    ("TotalProcesses", self._ctypes.c_uint32),
+                    ("ActiveProcesses", self._ctypes.c_uint32),
+                    ("TotalTerminatedProcesses", self._ctypes.c_uint32),
+                ]
+    
+            value = BASIC_ACCOUNTING()
+            if not self._kernel32.QueryInformationJobObject(
+                self.handle,
+                1,
+                self._ctypes.byref(value),
+                self._ctypes.sizeof(value),
+                None,
+            ):
+                raise OSError("QueryInformationJobObject failed")
+            return int(value.ActiveProcesses)
+    
+        def verify_process_handle(self, process_handle: int, expected_pid: int) -> str:
+            """Return the start identity only for a live process proven in this Job."""
+            from ctypes import wintypes
+    
+            if not self.handle:
+                raise OSError("retained Windows Job handle is unavailable")
+            actual_pid = int(self._kernel32.GetProcessId(process_handle))
+            if actual_pid != expected_pid:
+                raise ValueError("process handle PID does not match the expected identity")
+            created = wintypes.FILETIME()
+            exited = wintypes.FILETIME()
+            kernel = wintypes.FILETIME()
+            user = wintypes.FILETIME()
+            if not self._kernel32.GetProcessTimes(
+                process_handle,
+                self._ctypes.byref(created),
+                self._ctypes.byref(exited),
+                self._ctypes.byref(kernel),
+                self._ctypes.byref(user),
+            ):
+                raise OSError("GetProcessTimes failed for supervised process")
+            ticks = (int(created.dwHighDateTime) << 32) | int(created.dwLowDateTime)
+            start = hashlib.sha256(f"windows-filetime:{ticks}".encode("ascii")).hexdigest()
+            in_job = wintypes.BOOL()
+            if not self._kernel32.IsProcessInJob(
+                process_handle, self.handle, self._ctypes.byref(in_job)
+            ):
+                raise OSError("IsProcessInJob failed")
+            if not in_job.value:
+                raise ValueError("process is not a member of the retained supervisor Job")
+            exit_code = wintypes.DWORD()
+            if not self._kernel32.GetExitCodeProcess(
+                process_handle, self._ctypes.byref(exit_code)
+            ):
+                raise OSError("GetExitCodeProcess failed")
+            if exit_code.value != 259:
+                raise ValueError("process is no longer active in the supervisor Job")
+            return f"process-start:{start}"
+    
+        def verify_owned_process(self, process: object) -> str:
+            """Verify the exact Popen handle retained by this supervisor's Job."""
+            process_handle = getattr(process, "_handle", None)
+            pid = getattr(process, "pid", None)
+            if (not isinstance(process_handle, int) or isinstance(process_handle, bool)
+                    or process_handle <= 0 or type(pid) is not int or pid <= 0):
+                raise OSError("supervisor-owned Windows process handle is unavailable")
+            return self.verify_process_handle(process_handle, pid)
+    
+        def verify_pid(self, pid: int) -> str:
+            """Open one candidate PID and verify identity/membership through that handle."""
+            if type(pid) is not int or pid <= 0:
+                raise ValueError("candidate PID must be a positive integer")
+            process_handle = self._kernel32.OpenProcess(0x0400, False, pid)
+            if not process_handle:
+                raise OSError("OpenProcess failed for candidate Job member")
+            try:
+                return self.verify_process_handle(int(process_handle), pid)
+            finally:
+                self._kernel32.CloseHandle(process_handle)
+    
+        def wait_closed(self, timeout: float, poll_interval: float) -> bool:
+            deadline = time.monotonic() + timeout
+            while time.monotonic() < deadline:
+                if self.active_processes() == 0:
+                    return True
+                time.sleep(min(0.02, poll_interval, max(0.0, deadline - time.monotonic())))
+            return self.active_processes() == 0
+    
+        def resume_process(self, pid: int) -> None:
+            """Resume every initial thread after the suspended root enters the job."""
+            from ctypes import wintypes
+    
+            class THREADENTRY32(self._ctypes.Structure):
+                _fields_ = [
+                    ("dwSize", wintypes.DWORD),
+                    ("cntUsage", wintypes.DWORD),
+                    ("th32ThreadID", wintypes.DWORD),
+                    ("th32OwnerProcessID", wintypes.DWORD),
+                    ("tpBasePri", wintypes.LONG),
+                    ("tpDeltaPri", wintypes.LONG),
+                    ("dwFlags", wintypes.DWORD),
+                ]
+    
+            invalid_handle = self._ctypes.c_void_p(-1).value
+            self._kernel32.CreateToolhelp32Snapshot.restype = wintypes.HANDLE
+            snapshot = self._kernel32.CreateToolhelp32Snapshot(0x00000004, 0)
+            if not snapshot or snapshot == invalid_handle:
+                raise OSError("CreateToolhelp32Snapshot failed")
+            entry = THREADENTRY32()
+            entry.dwSize = self._ctypes.sizeof(entry)
+            resumed = 0
+            try:
+                more = self._kernel32.Thread32First(snapshot, self._ctypes.byref(entry))
+                while more:
+                    if int(entry.th32OwnerProcessID) == pid:
+                        thread = self._kernel32.OpenThread(
+                            0x0002, False, entry.th32ThreadID
+                        )
+                        if thread:
+                            try:
+                                if self._kernel32.ResumeThread(thread) != 0xFFFFFFFF:
+                                    resumed += 1
+                            finally:
+                                self._kernel32.CloseHandle(thread)
+                    more = self._kernel32.Thread32Next(snapshot, self._ctypes.byref(entry))
+            finally:
+                self._kernel32.CloseHandle(snapshot)
+            if resumed < 1:
+                raise OSError("suspended process thread could not be resumed")
+    
+        def close(self) -> None:
+            if self.handle:
+                if not self._kernel32.CloseHandle(self.handle):
+                    raise OSError('CloseHandle failed for Windows Job')
+                self.handle = None
+    
+    
+    _BASE_POPEN = subprocess.Popen
+    
+    
+>   class _WindowsContainedPopen(_BASE_POPEN):
+E   TypeError: function() argument 'code' must be code, not str
+
+runtime\process_supervisor.py:641: TypeError
+_ test_group_effect_binding_maps_only_native_runtime_execution[write-workspace:group] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-7jy02m62/pytest-of-Ben/pytest-0/test_group_effect_binding_maps0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002ADCED22A50>
+effect = 'write', scope = 'workspace:group'
+
+    @pytest.mark.parametrize("effect,scope", [("write", "workspace:group"), ("execute", "runtime")])
+    def test_group_effect_binding_maps_only_native_runtime_execution(tmp_path, monkeypatch, effect, scope):
+        from runtime import workflow_worker as worker
+        task, grants, _ = _native_effect_task(tmp_path)
+        task.update(schema_version="px.workflow-node-task/1.0", adapter_id="model-group",
+            executor_binding_id="executor:group", effect_grant_ids=["g"])
+        task["authority_record_hashes"].update({"executor:executor:group": "e" * 64,
+            "binding:executor:group": "b" * 64})
+        # Keep the native run/intent/lease fixture current after binding metadata changed.
+        from runtime.studio_models import digest
+        from dataclasses import replace
+        from runtime.execution_context import execution_context_from_dict
+        task["execution_context"] = replace(execution_context_from_dict(task["execution_context"]),
+            authority_reference_sha256=digest(task["authority_record_hashes"])).as_dict()
+        class Authority:
+            def verify_receipt(self, value): return value
+            def resolve_executor(self, value): return {"adapter_id": "model-group"}, "e" * 64
+            def resolve_binding(self, *args, **kwargs): return {"effect_grant_ids": ["g"]}, "b" * 64
+            def resolve_grant(self, *args, **kwargs): return grants[0], "a" * 64
+        class AuthorityStore:
+            @staticmethod
+            def open_existing(_root: Path):
+                return Authority()
+    
+        monkeypatch.setattr(worker, "StudioAuthorityStore", AuthorityStore)
+        # Native intent execution identity must be rebound to the exact changed authority.
+        from runtime.effect_intent import EffectIntentLedger
+        from runtime.scope_lease import ScopeLeaseStore
+        from datetime import datetime, timedelta, timezone
+        binding = task["prepared_effect_intents"][0]
+        binding["execution_id"] = "workflow-effect-" + digest({"run_id": task["run_id"],
+            "node_id": task["node_id"], "workflow_version": "1.0.0",
+            "authority": task["authority_record_hashes"]})[:40]
+        # Use a distinct exact scope so this fixture creates a new native fence.
+        binding["effect"] = effect
+        binding["scopes"] = [scope]
+        grants[0]["effects"] = [effect]
+        grants[0]["scope_roots"] = binding["scopes"]
+        binding["idempotency_key"] = "workflow-node-effect:" + digest({"run_id": task["run_id"],
+            "node_id": task["node_id"], "effect": effect, "scope": scope})
+        binding["lease_id"] = "lease:group"
+        EffectIntentLedger(tmp_path).intend(**{k: binding[k] for k in ("idempotency_key", "execution_id", "effect", "scopes")})
+        ScopeLeaseStore(tmp_path).acquire(lease_id=binding["lease_id"], execution_id=binding["execution_id"],
+            effect=effect, scopes=binding["scopes"], reason="native mapping fixture",
+            expires_utc=(datetime.now(timezone.utc)+timedelta(seconds=60)).isoformat())
+        if effect == "write":
+>           with pytest.raises(PermissionError, match="exact native execute/origin/gateway effect fences"):
+E           AssertionError: Regex pattern did not match.
+E             Expected regex: 'exact native execute/origin/gateway effect fences'
+E             Actual message: 'model-group adapter requires host-consumed approval evidence'
+
+tests\test_workflow_worker.py:294: AssertionError
+_ test_group_effect_binding_maps_only_native_runtime_execution[execute-runtime] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-7jy02m62/pytest-of-Ben/pytest-0/test_group_effect_binding_maps1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002ADCEE31210>
+effect = 'execute', scope = 'runtime'
+
+    @pytest.mark.parametrize("effect,scope", [("write", "workspace:group"), ("execute", "runtime")])
+    def test_group_effect_binding_maps_only_native_runtime_execution(tmp_path, monkeypatch, effect, scope):
+        from runtime import workflow_worker as worker
+        task, grants, _ = _native_effect_task(tmp_path)
+        task.update(schema_version="px.workflow-node-task/1.0", adapter_id="model-group",
+            executor_binding_id="executor:group", effect_grant_ids=["g"])
+        task["authority_record_hashes"].update({"executor:executor:group": "e" * 64,
+            "binding:executor:group": "b" * 64})
+        # Keep the native run/intent/lease fixture current after binding metadata changed.
+        from runtime.studio_models import digest
+        from dataclasses import replace
+        from runtime.execution_context import execution_context_from_dict
+        task["execution_context"] = replace(execution_context_from_dict(task["execution_context"]),
+            authority_reference_sha256=digest(task["authority_record_hashes"])).as_dict()
+        class Authority:
+            def verify_receipt(self, value): return value
+            def resolve_executor(self, value): return {"adapter_id": "model-group"}, "e" * 64
+            def resolve_binding(self, *args, **kwargs): return {"effect_grant_ids": ["g"]}, "b" * 64
+            def resolve_grant(self, *args, **kwargs): return grants[0], "a" * 64
+        class AuthorityStore:
+            @staticmethod
+            def open_existing(_root: Path):
+                return Authority()
+    
+        monkeypatch.setattr(worker, "StudioAuthorityStore", AuthorityStore)
+        # Native intent execution identity must be rebound to the exact changed authority.
+        from runtime.effect_intent import EffectIntentLedger
+        from runtime.scope_lease import ScopeLeaseStore
+        from datetime import datetime, timedelta, timezone
+        binding = task["prepared_effect_intents"][0]
+        binding["execution_id"] = "workflow-effect-" + digest({"run_id": task["run_id"],
+            "node_id": task["node_id"], "workflow_version": "1.0.0",
+            "authority": task["authority_record_hashes"]})[:40]
+        # Use a distinct exact scope so this fixture creates a new native fence.
+        binding["effect"] = effect
+        binding["scopes"] = [scope]
+        grants[0]["effects"] = [effect]
+        grants[0]["scope_roots"] = binding["scopes"]
+        binding["idempotency_key"] = "workflow-node-effect:" + digest({"run_id": task["run_id"],
+            "node_id": task["node_id"], "effect": effect, "scope": scope})
+        binding["lease_id"] = "lease:group"
+        EffectIntentLedger(tmp_path).intend(**{k: binding[k] for k in ("idempotency_key", "execution_id", "effect", "scopes")})
+        ScopeLeaseStore(tmp_path).acquire(lease_id=binding["lease_id"], execution_id=binding["execution_id"],
+            effect=effect, scopes=binding["scopes"], reason="native mapping fixture",
+            expires_utc=(datetime.now(timezone.utc)+timedelta(seconds=60)).isoformat())
+        if effect == "write":
+            with pytest.raises(PermissionError, match="exact native execute/origin/gateway effect fences"):
+                worker._verify_group_workflow_effect_receipt(tmp_path, task, task_plan={}, spec=None, placements={})
+        else:
+            spec = object()
+            monkeypatch.setattr(worker, "_spec_for_group", lambda value: spec)
+            task["task_execution_plan"] = {"plan_sha256": "f" * 64}
+            task["node_config"] = {"placements": {"model": {"device": "cpu"}}}
+            kwargs = dict(task_plan={"plan_sha256": "f" * 64}, spec=spec,
+                placements=task["node_config"]["placements"])
+>           assert worker._verify_group_workflow_effect_receipt(tmp_path, task, **kwargs)[1] == (binding,)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_workflow_worker.py:303: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+runtime\workflow_worker.py:94: in _verify_group_workflow_effect_receipt
+    _group_approval(task)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+task = {'run_id': 'run-a1f8c340c98749e3b121ab0ab498b0c0', 'node_id': 'node:effect', 'attempt': 1, 'workflow_id': 'workflow:effect', ...}
+
+    def _group_approval(task: dict) -> bool:
+        """Accept only approval evidence consumed by the workflow host boundary."""
+        evidence = task.get("approval_execution")
+        if (
+            task.get("approval_required") is not True
+            or type(evidence) is not dict
+            or set(evidence) != {
+                "required", "host_consumed", "approved_by",
+                "approval_sha256", "approval_id_sha256",
+            }
+            or evidence.get("required") is not True
+            or evidence.get("host_consumed") is not True
+            or type(evidence.get("approved_by")) is not str
+            or not evidence["approved_by"].strip()
+            or any(
+                type(evidence.get(name)) is not str
+                or re.fullmatch(r"[0-9a-f]{64}", evidence[name]) is None
+                for name in ("approval_sha256", "approval_id_sha256")
+            )
+        ):
+>           raise PermissionError("model-group adapter requires host-consumed approval evidence")
+E           PermissionError: model-group adapter requires host-consumed approval evidence
+
+runtime\workflow_worker.py:146: PermissionError
+=========================== short test summary info ===========================
+FAILED tests/test_release_stage_owner.py::test_current_stage_command_refuses_uncommissioned_host_before_effects
+FAILED tests/test_workflow_worker.py::test_group_effect_binding_maps_only_native_runtime_execution[write-workspace:group]
+FAILED tests/test_workflow_worker.py::test_group_effect_binding_maps_only_native_runtime_execution[execute-runtime]
+3 failed, 95 passed in 11.54s
+

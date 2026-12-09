@@ -1,0 +1,99 @@
+{
+  "schema_version": "px.px1067.admission-validation/1.0",
+  "session": "2026-11-08-admission-validation",
+  "head": "33edd1ece274cfff6ffee3cfb119bc243294cea8",
+  "staged": false,
+  "ledger_appended": false,
+  "intake_closed": false,
+
+  "ITEM_1_deletion_provenance": {
+    "status": "UNVERIFIED",
+    "tracked_deletions": 271,
+    "all_still_present_in_HEAD": true,
+    "therefore": "fully recoverable; nothing irretrievable has been lost",
+    "buckets": {".audit-handoff": 184, ".px": 44, "docs": 42, "REPAIR_HANDOFF.md": 1},
+    "baseline_search": {
+      "same_lineage_snapshots_found": 1,
+      "snapshot": "docs/repair/evidence/resume8-stop-status.z.txt",
+      "what_it_says": "it lists .audit-handoff/ and REPAIR_HANDOFF.md as UNTRACKED (??)",
+      "problem": "the current state is DELETED (D); the snapshot records a different state, so it cannot establish when or why the deletion occurred",
+      "other_snapshot": "docs/repair/evidence/day1-source-custody/status-main-20261025-114100.txt.txt describes branch codex/repair-reconcile-20261025 at 3df5e53e — a different lineage"
+    },
+    "conclusion": "No preserved snapshot marks these 271 paths as deleted in this checkout. Provenance is UNVERIFIED.",
+    "action_taken": "NONE. No file was restored, discarded, staged or committed, per instruction."
+  },
+
+  "ITEM_2_admission_document_validation": {
+    "status": "VALID — 9 of 9 checks pass against the live ledger",
+    "live": {
+      "active_checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036678",
+      "active_gap": "PX-OS-1067",
+      "superseded_admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036679"
+    },
+    "checks": {
+      "gap id matches live": true,
+      "checkpoint id appears verbatim in document": true,
+      "write effect present": true,
+      "all three custody roots present": true,
+      "authority field present": true,
+      "rollback field present": true,
+      "evidence field present": true,
+      "superseded event id present": true,
+      "outcome is 'superseded'": true
+    },
+    "corroboration": "The superseded admission's write scope was inspected live: it names the repository root and a temporary path, and does NOT name registry, runtime-core or resource-lifecycle. That is precisely why the guard refuses it and why a new admission is required."
+  },
+
+  "ITEM_3_signer_document_validation": {
+    "status": "VALID — document matches the live trust policy",
+    "live_signer": {
+      "identity": "pacify-x-release-2026",
+      "fingerprint": "SHA256:vt2SZDhB9vW3PorjR0jFQvoOAFJ8KzpRl+HHKPWVIv0",
+      "scope": {"project-revision-succession-policy": ["provenance"]},
+      "revoked": 0
+    },
+    "enforcement_recap": {
+      "custody-review/human_approval": "NOT authorized (False)",
+      "project-revision-succession-policy/provenance": "authorized (True)"
+    },
+    "checks": "fingerprint quoted, identity quoted, custody-review/human_approval scope specified, provenance not added, local key explicitly not enrolled, no widening of the existing signer, private-key isolation stated, revocation guidance present, owner decision required"
+  },
+
+  "ITEM_5_independent_work_while_waiting": {
+    "producer_survey": {
+      "method": "static inspection of the seven blocked producers for a guarded publish path",
+      "result": {
+        "guarded_admission_required": [
+          "scripts/build_artifact_reachability.py",
+          "scripts/build_provider_route_index.py",
+          "scripts/build_registry_envelope_inventory.py",
+          "scripts/build_effect_surface_ownership.py",
+          "scripts/build_python_surface_ownership.py",
+          "scripts/build_test_group_index.py"
+        ],
+        "not_guarded": ["scripts/build_python_dependency_ownership.py"]
+      }
+    },
+    "decision_to_defer_the_unguarded_one": {
+      "producer": "scripts/build_python_dependency_ownership.py",
+      "measured": "reports 'Python dependency ownership is stale'",
+      "why_not_run": "line 43 reads registry/python_surface_ownership.json, which is itself stale and admission-blocked. Regenerating now would produce a well-formed file derived from wrong input — the silent refresh this campaign forbids.",
+      "sequencing": "must run AFTER the surface map is regenerated"
+    }
+  },
+
+  "ITEM_4_status": "AWAITING OWNER ACCEPTANCE of the two consolidated transactions",
+
+  "items_6_to_9": {
+    "status": "BLOCKED pending the admission append",
+    "what_will_run_after": [
+      "build_python_surface_ownership.py",
+      "build_effect_surface_ownership.py",
+      "build_test_group_index.py",
+      "build_registry_envelope_inventory.py",
+      "build_artifact_reachability.py",
+      "build_provider_route_index.py",
+      "build_python_dependency_ownership.py (last, after the surface map)"
+    ]
+  }
+}

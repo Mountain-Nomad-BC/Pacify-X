@@ -1,0 +1,20 @@
+{
+  "schema_version": "px.producer-source-review/1.0",
+  "recorded_utc": "2026-11-21T05:10:32.3051661Z",
+  "path": "runtime/docker_model_runtime.py",
+  "reviewer": "engineering-agent",
+  "review_kind": "exact_historical_differential",
+  "historical_revision": "72d0ee70f3773a73f999656fdbff88a10144f42a",
+  "historical_sha256": "9e815aaf194173d9158c9e1b7b073b48a3ceca3d4fb85dc14c5e439ff5f727b9",
+  "source_sha256": "e46db46dda4fb0fbd8d6075577b83552517b6f8635a1bac94f9342e2965fec95",
+  "change_summary": "Reviewed the complete 69-line addition and 22-line removal. Cache verification now requires the exact Docker model manifest id and a reference-bound tag or immutable digest reference; inspect JSON is bounded and duplicate keys are rejected. Prewarm/unload reserve one plan under a reentrant state lock, acquire the resource lease before invoking Docker, and retain the lease when unload cleanup is uncertain. Docker calls use fixed argv with shell disabled.",
+  "classification_assessment": "The current leased classification is consistent with the resource-interlock lease held across prewarm and released only after confirmed unload. supplied_authority remains a caller assertion, not independently authenticated authorization. Stubbed tests do not establish Docker-host containment or production deployment safety.",
+  "validation": {
+    "python": "3.14.10",
+    "command": "python -m pytest tests/test_docker_model_runtime.py -q",
+    "result": "29 passed"
+  },
+  "status": "differential_review_complete_owner_acceptance_pending",
+  "owner_approval": false,
+  "pin_updated": false
+}

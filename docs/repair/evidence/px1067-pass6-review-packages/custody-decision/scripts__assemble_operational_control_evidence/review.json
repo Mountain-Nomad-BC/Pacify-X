@@ -1,0 +1,117 @@
+{
+  "producer": "scripts/assemble_operational_control_evidence.py",
+  "current_sha256": "d651ef9656cd15ab7eeeba35ec90ca7adb0d6636a6ec710ebc2a056207b2bf5e",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "d651ef9656cd15ab7eeeba35ec90ca7adb0d6636a6ec710ebc2a056207b2bf5e"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from datetime import datetime, timezone",
+    "from pathlib import Path",
+    "from typing import Any",
+    "import argparse",
+    "import hashlib",
+    "import json"
+  ],
+  "candidate_calls": [
+    {
+      "line": 63,
+      "expression": "relative.replace(\"\\\\\", \"/\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 196,
+      "expression": "datetime.now(timezone.utc).isoformat().replace(\"+00:00\", \"Z\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 202,
+      "expression": "datetime.now(timezone.utc).isoformat().replace(\"+00:00\", \"Z\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 234,
+      "expression": "output.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 235,
+      "expression": "output.open(\"x\", encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 236,
+      "expression": "json.dump(value, stream, indent=2, ensure_ascii=False)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 237,
+      "expression": "stream.write(\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [
+      "output.parent"
+    ],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance"
+    ],
+    "producer": "scripts/assemble_operational_control_evidence.py",
+    "unresolved_targets": [
+      {
+        "line": 202,
+        "reason": "call_not_resolved"
+      },
+      {
+        "call": "relative.replace",
+        "line": 63,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "relative"
+      },
+      {
+        "line": 196,
+        "reason": "call_not_resolved"
+      }
+    ],
+    "write_calls": [
+      [
+        202,
+        "datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z')"
+      ],
+      [
+        234,
+        "output.parent.mkdir(parents=True, exist_ok=True)"
+      ],
+      [
+        235,
+        "output.open('x', encoding='utf-8', newline='\\n')"
+      ],
+      [
+        63,
+        "relative.replace('\\\\', '/')"
+      ],
+      [
+        196,
+        "datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z')"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__assemble_operational_control_evidence",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

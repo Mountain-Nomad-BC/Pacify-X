@@ -1,0 +1,50 @@
+......F.....................                                             [100%]
+================================== FAILURES ===================================
+_ TestDeltaPersistenceInvariant.test_retained_delta_dependent_head_survives_copy_clean_product _
+
+self = <tests.test_operational_gap_ledger_delta_persistence.TestDeltaPersistenceInvariant object at 0x000001794C0CEF50>
+
+    def test_retained_delta_dependent_head_survives_copy_clean_product(self):
+        """Delta-dependent head and its delta both survive copy_clean_product."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            source = Path(tmpdir) / "source"
+            dest = Path(tmpdir) / "dest"
+            source.mkdir()
+    
+            # Create minimal structure
+            (source / "registry").mkdir()
+            (source / "registry" / "operational_gap_ledger.deltas").mkdir()
+    
+            # Create a delta
+            delta_name = "700a998908a6e3eb724af0b593c0f6ea7ef6a763f9b476a29230f8cf08b183b7.jsonl"
+            delta_path = source / "registry" / "operational_gap_ledger.deltas" / delta_name
+            delta_path.write_text("[{\"type\": \"test_event\"}]\n")
+    
+            # Create a head that references this delta
+            head = {
+                "schema_version": "px.operational-gap-ledger/1.0",
+                "checkpoint_id": "test-checkpoint",
+                "delta_projection": {
+                    "path": f"registry/operational_gap_ledger.deltas/{delta_name}",
+                    "event_count": 1,
+                    "size_bytes": delta_path.stat().st_size,
+                    "sha256": "test-hash"
+                }
+            }
+            head_path = source / "registry" / "operational_gap_ledger.head.json"
+            head_path.write_text(json.dumps(head, indent=2))
+    
+            # Copy the product
+            copy_clean_product(source, dest)
+    
+            # Verify both head and delta exist in destination
+>           assert (dest / "registry" / "operational_gap_ledger.head.json").exists()
+E           AssertionError: assert False
+E            +  where False = exists()
+E            +    where exists = ((WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-cvibkc4s/tmp19i9ocss/dest') / 'registry') / 'operational_gap_ledger.head.json').exists
+
+tests\test_operational_gap_ledger_delta_persistence.py:90: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_operational_gap_ledger_delta_persistence.py::TestDeltaPersistenceInvariant::test_retained_delta_dependent_head_survives_copy_clean_product
+1 failed, 27 passed in 12.08s
+

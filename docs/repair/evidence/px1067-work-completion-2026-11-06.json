@@ -1,0 +1,68 @@
+{
+ "closures": [
+  {
+   "how": "Re-ran the sandbox observation harness against current bytes and promoted the result into the canonical evidence. The producer's only destination is CONFINED_REPOSITORY_ROOT_DESTINATION, which the repository-root grant covers; the missing piece was a current observation, not a pin refresh.",
+   "producer": "scripts/cleanup_python_caches.py",
+   "reason": "authorized_output_root"
+  },
+  {
+   "how": "Same observation refresh.",
+   "producer": "scripts/inventory/rehash_inventory_partitions.py",
+   "reason": "authorized_output_root"
+  }
+ ],
+ "generated_utc": "2026-11-06",
+ "harness_defect_found": {
+  "consequence": "Running the harness appeared to do nothing, because the canonical evidence file was never updated. The output had to be verified and promoted explicitly.",
+  "finding": "The relocated sandbox harness writes its output beside itself in .engineering-bootstrap/repair-tools/scripts/ rather than to docs/repair/evidence/. That is a relocation artifact: the tool moved but its output path did not.",
+  "not_fixed": "The harness is a retained diagnostic under the repair-tooling exclusion. Changing its output path is a tooling change, not a product change, and was left alone."
+ },
+ "head": "33edd1ec",
+ "outcome": "2 closures executed and verified.",
+ "remaining": {
+  "custody_blockers": 51,
+  "fingerprint_blockers": 75,
+  "note": "The two grant producers are closed. The remaining fingerprint blockers are 69 reviewed pins + 6 delegation pins; the 2 grants are no longer among them.",
+  "unresolved": 126
+ },
+ "schema_version": "px.px1067-work-completion/1.0",
+ "test_correction": {
+  "change": "Two tests asserted the grant was stale and the producer unresolved. Both are now false. Replaced with: the producer resolves via a current observation, and a negative test that removing the observation yields no verdict. The negative test is the load-bearing one \u2014 it proves the observation is what carries the resolution.",
+  "file": "tests/test_output_root_grant_integrity.py"
+ },
+ "verification": {
+  "census_after": {
+   "effect_records": 1581,
+   "gate_findings": 323,
+   "gate_valid": false,
+   "mutating_producers": 359,
+   "producers_any_effect": 365,
+   "resolved": 233,
+   "unresolved": 126
+  },
+  "census_before": {
+   "effect_records": 1581,
+   "gate_findings": 323,
+   "gate_valid": false,
+   "mutating_producers": 359,
+   "producers_any_effect": 365,
+   "resolved": 231,
+   "unresolved": 128
+  },
+  "delta_attribution": {
+   "explanation": "Exactly the two intended producers gained a resolution. No producer left the population, none was added, and no classification changed for any other producer.",
+   "gained": [
+    "scripts/cleanup_python_caches.py",
+    "scripts/inventory/rehash_inventory_partitions.py"
+   ],
+   "lost": [],
+   "producers_added": [],
+   "producers_removed": []
+  },
+  "tests": "155 passed, 1 failed (the gate test that must stay red)"
+ },
+ "what_was_not_done": {
+  "canonical_evidence": "The previous canonical file is retained as px-os-1067-sandbox-evidence-2026-11-05-retained.json. The new file was verified case-by-case against current source before promotion.",
+  "pin_refresh": "No pin was edited. The two producers resolve because their observation is now current, not because a hash was changed."
+ }
+}

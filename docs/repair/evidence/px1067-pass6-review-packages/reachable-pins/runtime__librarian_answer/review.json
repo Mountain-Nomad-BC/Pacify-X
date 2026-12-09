@@ -1,0 +1,50 @@
+{
+  "producer": "runtime/librarian_answer.py",
+  "current_sha256": "41288625c260372cda8ed6824ac8b4e20c0dde22cbe58c378d484def6f33a78f",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "read_only_classifier",
+    "sha256": "5f1a025a10065de05625c742ef12a17820ba76afb8681909b138a410c0fcc03e"
+  },
+  "imports": [
+    "from .capability_routing import RankedCandidate, RouteResult, route_task",
+    "from .librarian_semantic_map import load_semantic_map",
+    "from .librarian_semantic_map import resolve_entity",
+    "from .registry import skill_discovery_sources",
+    "from .registry import skill_navigation_index",
+    "from __future__ import annotations",
+    "from dataclasses import dataclass",
+    "from pathlib import Path",
+    "from typing import Iterable",
+    "import hashlib",
+    "import json"
+  ],
+  "candidate_calls": [
+    {
+      "line": 79,
+      "expression": "request.replace(\"-\", \" \")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 87,
+      "expression": "right.replace(\",\", \" \")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "reachable-pins/runtime__librarian_answer",
+  "reviewed_revision": "f7c235d1ea37c8f0db879c0f06661aebfe988a84",
+  "reviewed_sha256": "5f1a025a10065de05625c742ef12a17820ba76afb8681909b138a410c0fcc03e",
+  "reviewed_blob_exact": true,
+  "diff_sha256": "35a2e925070fa979dfac0fa72f26e108bd731716d72f37fe4efea8b56a79301c",
+  "lf_normalized_equal": true,
+  "in_retained_unresolved_set": true
+}

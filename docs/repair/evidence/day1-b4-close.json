@@ -1,0 +1,21 @@
+{
+  "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036456",
+  "evidence": [
+    {
+      "claim": "B4 resolved on evidence: the five stale reviews cannot be carried forward because four reference 16-line compatibility shims whose lines do not exist and one references a body that now raises a different error. Option 2 applies as written; no review was mutated.",
+      "reference": "docs/repair/evidence/day1-b4-resolution.md"
+    },
+    {
+      "claim": "B6 pilot eligibility corrected: pipeline_common is a library with no entrypoint and was excluded as a non-producer; two producers are eligible now, one needs containment, two are blocked by defaulted options, and none is registered because an owner grant is required.",
+      "reference": "docs/repair/evidence/day1-b6-pilot-corrected.md"
+    },
+    {
+      "claim": "No review retired, no producer registered or classified, no registry published. Ledger valid with zero errors.",
+      "reference": "docs/repair/evidence/day1-b4-disposition.json"
+    }
+  ],
+  "gap_id": "PX-OS-1067",
+  "outcome": "completed",
+  "outcome_note": "Scope completed: B4 is decided and recorded, and the B6 pilot assessment is corrected. The gap remains blocked on B6 (one owner grant naming root, retention and authority), B7 (four runtime-state ownership questions), B2 (provider product decision) and B5 (population ADR registration). B4's retirement mutation is held pending one confirmation about whether to edit the legacy registry in place. Ledger schema admits only completed/cancelled/superseded; partial/blocked is recorded here, in the checkpoint and in the evidence records.",
+  "session_id": "day1-b4-and-pilot-clarification-20261101"
+}

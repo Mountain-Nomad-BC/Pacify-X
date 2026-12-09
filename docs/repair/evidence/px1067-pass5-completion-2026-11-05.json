@@ -1,0 +1,77 @@
+{
+ "generated_utc": "2026-11-05",
+ "head": "33edd1ec",
+ "limits": [
+  "No pin refreshed, no registry published, no projection regenerated.",
+  "The gate remains invalid and is reported as invalid.",
+  "No producer gained a resolution; the change removed a false positive."
+ ],
+ "priority_3_predicate_rejected": {
+  "action": "No classification was added. The group needs the durable-state custody decision (D2), not a recognizer change.",
+  "count": 44,
+  "finding": "The 44 predicate-rejected producers are not one defect. Their destinations are dominated by CONFINED_REPOSITORY_ROOT_DESTINATION (24 producers), which means they write below the repository root through a confined helper but the predicate could not prove every destination is caller-supplied. Two producers (bootstrap_operational_gap_ledger.py, reconcile_cohesion_cards.py) also carried str.replace false positives."
+ },
+ "repairs": [
+  {
+   "change": "Added `_assigned_from_str_function` to `_pure_string_replace_resolver`.",
+   "defect": "`claimed = _utc_timestamp(...)` then `claimed.replace(...)` was counted as a filesystem mutation. The inline form `_text(node).replace(...)` was already proven; the assigned form was not.",
+   "effect": "runtime/model_health.py left the producer population",
+   "id": "P5-1",
+   "invariant": "A name bound exactly once in its scope to a call of a module-level function annotated `-> str` is a str, so `replace` on it is a string operation.",
+   "tests": "tests/test_string_provenance_from_comprehensions.py (+5 tests)"
+  }
+ ],
+ "reverted": {
+  "action": "Reverted. An unproven receiver stays a candidate even with a literal read mode, because `config.open('r')` on a parameter of unknown type could be any object whose `open` writes.",
+  "attempt": "A literal read mode (`path.open('rb')`) was briefly treated as a read on any receiver. That contradicted the deliberate contract in tests/test_effect_surface.py::test_read_open_on_an_ambiguous_receiver_stays_unresolved, which requires an unproven receiver to stay a mutation candidate.",
+  "why_recorded": "The attempt would have removed real candidates from the census. It is recorded so a later pass does not repeat it."
+ },
+ "schema_version": "px.px1067-pass5-completion/1.0",
+ "source_sha256": {
+  "runtime/effect_surface.py": "4c27d025c385d5b1724c3b94da5e26621885d22b505c991461ce45e9cc169e77"
+ },
+ "verification": {
+  "census_after": {
+   "effect_records": 1644,
+   "gate_findings": 315,
+   "gate_valid": false,
+   "mutating_producers": 371,
+   "producers_any_effect": 375,
+   "resolved": 240,
+   "unresolved": 131
+  },
+  "census_before": {
+   "effect_records": 1650,
+   "gate_findings": 314,
+   "gate_valid": false,
+   "mutating_producers": 372,
+   "producers_any_effect": 376,
+   "resolved": 241,
+   "unresolved": 131
+  },
+  "delta_attribution": {
+   "explanation": "runtime/model_health.py was a producer only because of a str.replace false positive. It now has zero effects, so it left the population entirely. Its loss of 'resolved' status is not a regression: it is no longer a producer. The extra gate finding is the resulting stale published entry.",
+   "producers_added": [],
+   "producers_removed": [
+    "runtime/model_health.py"
+   ],
+   "resolved_gained": [],
+   "resolved_lost": [
+    "runtime/model_health.py"
+   ]
+  },
+  "gate_by_cause": {
+   "declared effect denominator differs from discovery": 2,
+   "no current source-backed custody classification": 123,
+   "published classification differs from current source authority": 37,
+   "source custody evidence is missing or stale": 107,
+   "stale producer entry": 30,
+   "unclassified mutating producer": 15
+  },
+  "gate_valid": false,
+  "non_producer_findings": [
+   "effect-surface ownership registry is stale"
+  ],
+  "tests": "178 passed, 1 failed (the gate test that must stay red)"
+ }
+}

@@ -1,0 +1,30 @@
+{
+  "active_gap_id": "PX-OS-1067",
+  "evidence": [
+    {
+      "claim": "A1 recorded truthfully: helper-mediated resolution work ran under an already-closed admission (036472 closed by 036474) with no covering admission. No backdated admission or retroactive authorization was fabricated.",
+      "reference": "docs/repair/evidence/day1-a1-annotation.json"
+    },
+    {
+      "claim": "A2-A4 complete: canonical census module with normative definitions and six tests; a real registry defect fixed (discover_mutating_producers returned every producer, admitting process-only files to the custody denominator).",
+      "reference": "tests/test_producer_census.py"
+    },
+    {
+      "claim": "Canonical baseline after the fix: 374 producers with any effect, 370 mutating, 210 resolved, 160 unresolved, 1684 effect records, 301 gate findings, zero duplicate effect ids.",
+      "reference": "docs/repair/evidence/day1-canonical-census.log"
+    },
+    {
+      "claim": "103 of 396 reviewed custody fingerprints match neither the worktree nor HEAD, confirming the prior handover's warning that such entries can never resolve. This is a second evidence-integrity problem, recorded and not yet repaired.",
+      "reference": "docs/repair/evidence/day1-fingerprint-check.json"
+    },
+    {
+      "claim": "Two failing tests and the gate test were confirmed pre-existing by running them with the fix stashed; they assert a green gate and are not regressions caused by the narrowing.",
+      "reference": "docs/repair/evidence/day1-a1a4-tests.log"
+    }
+  ],
+  "learned": "Establishing a canonical census immediately exposed a real registry defect that every previous session had inherited: the function named for mutating producers returned all producers, so process-only files were inside the custody denominator and no census could be compared to another. The pre-existing handover was also worth reading rather than assuming superseded - it correctly predicted the inert-fingerprint problem, which is now measured at 103 entries.",
+  "newly_discovered_gap_ids": [],
+  "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+  "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036476",
+  "unresolved_branch_gap_ids": []
+}

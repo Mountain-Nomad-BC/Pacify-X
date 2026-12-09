@@ -1,0 +1,68 @@
+{
+ "head_module_current_tree": {
+  "raised": "FileNotFoundError",
+  "message": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\Ben\\\\Documents\\\\bootstrap_project\\\\Pacify-X\\\\.agentic_engineering_os_px\\\\project-management\\\\state.json'"
+ },
+ "working_module_current_tree": {
+  "error_count": 21,
+  "audit_items_failed": [
+   "copy_paste_divergence",
+   "dead_skills",
+   "dead_yaml",
+   "discoverable_unexecutable_orchestrations",
+   "documentation_behavior_drift",
+   "duplicated_implementations",
+   "duplicated_orchestrations",
+   "duplicated_skills",
+   "hidden_duplicate_logic",
+   "orphan_registries",
+   "registry_targets_missing",
+   "stale_documentation",
+   "undiscoverable_skills",
+   "unfinished_marker_remnants",
+   "unreachable_orchestrations",
+   "unreferenced_files",
+   "version_drift"
+  ],
+  "categories_failed": [
+   "corrective_release",
+   "documentation",
+   "duplicate_files",
+   "duplicate_logic",
+   "generated_artifacts",
+   "markers",
+   "reachability",
+   "registries"
+  ],
+  "duplicate_file_groups": 210,
+  "duplicate_logic_groups": 31,
+  "errors": [
+   "duplicate_files: unreviewed exact duplicate group: ['.agentic_engineering_os_px/project-record.json', '.engineering-bootstrap/project-record.json']",
+   "duplicate_logic: unreviewed duplicate logic group: ['tests/test_group_remote_wire_recordings.py:51:test_actual_transport_exact_endpoint_headers_and_tls_pin', 'tests/test_remote_service_protocols.py:51:test_actual_transport_exact_endpoint_headers_and_tls_pin']",
+   "duplicate_logic: unreviewed duplicate logic group: ['tests/test_group_remote_wire_recordings.py:19:open', 'tests/test_remote_service_protocols.py:19:open']",
+   "duplicate_logic: unreviewed duplicate logic group: ['runtime/hash_utils.py:8:file_sha256', 'scripts/validate_certification_pipeline.py:187:_sha256']",
+   "duplicate_logic: unreviewed duplicate logic group: ['tests/test_group_remote_wire_recordings.py:16:test_named_service_recording_wire_and_reported_usage', 'tests/test_remote_service_protocols.py:16:test_named_service_recording_wire_and_reported_usage']",
+   "duplicate_logic: unreviewed duplicate logic group: ['tests/support/fixtures.py:75:plan', 'tests/test_audit_regressions_rounds_1_5.py:432:memory_plan']",
+   "reachability: artifact reachability inventory is stale",
+   "markers: incomplete marker audit failed: [{'path': 'C:/Users/Ben/Documents/bootstrap_project/Pacify-X/registry/incomplete_finding_reviews.json', 'error': 'stale_reviews', 'count': 5}] unreviewed=12",
+   "documentation: missing active release document: .agentic_engineering_os_px/project-management/state.json",
+   "documentation: README denominator drift: Runtime modules expected 472",
+   "documentation: README denominator drift: Contracts expected 214",
+   "documentation: README denominator drift: Registry artifacts expected 531",
+   "documentation: README denominator drift: Tool and support scripts expected 232",
+   "generated_artifacts: generated artifacts validation failed closed: FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\Ben\\\\Documents\\\\bootstrap_project\\\\Pacify-X\\\\.agentic_engineering_os_px\\\\project-registry.json'",
+   "registries: provider invocation bypass: registry/provider_route_scan.json:None index_stale run python scripts/build_provider_route_index.py",
+   "corrective_release: REL-010-A: owning path does not exist: .agentic_engineering_os_px/project-management/state.json",
+   "corrective_release: CFG-010-A: owning path does not exist: .agentic_engineering_os_px/profiles",
+   "corrective_release: DOC-010-A: owning path does not exist: .agentic_engineering_os_px/project-management/state.json",
+   "corrective_release: REL-010-E: owning path does not exist: .agentic_engineering_os_px/project-management/state.json",
+   "corrective_release: REL-010-F01: owning path does not exist: .agentic_engineering_os_px/project-registry.json",
+   "corrective_release: REL-011-FULL-REPAIR: owning path does not exist: .agentic_engineering_os_px/project-management/state.json"
+  ]
+ },
+ "working_module_head_tree": {
+  "raised": "FileNotFoundError",
+  "message": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\Ben\\\\AppData\\\\Local\\\\Temp\\\\px-head-tree-yk14uw21\\\\tree\\\\.agentic_engineering_os_px\\\\project-management\\\\state.json'",
+  "note": "HEAD tracks no control-directory state; see the handoff"
+ }
+}

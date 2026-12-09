@@ -1,0 +1,98 @@
+.F                                                                       [100%]
+================================== FAILURES ===================================
+_ CacheQuarantineTests.test_relative_quarantine_uses_selected_project_not_cwd _
+
+root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-7k_7k_my/tmp3rtdkepb/project')
+destination = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-7k_7k_my/tmp3rtdkepb/retained')
+label = 'quarantine_root'
+
+    def confined_path(root: Path, destination: Path, *, label: str = "output") -> Path:
+        """Resolve `destination` and refuse anything not strictly inside `root`."""
+        root = Path(root).resolve()
+        candidate = Path(destination)
+        resolved = (candidate if candidate.is_absolute() else root / candidate).resolve()
+        try:
+>           relative = resolved.relative_to(root)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+runtime\confined_output.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-7k_7k_my/tmp3rtdkepb/retained')
+other = (WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-7k_7k_my/tmp3rtdkepb/project'),)
+
+    def relative_to(self, *other):
+        """Return the relative path to another path identified by the passed
+        arguments.  If the operation is not possible (because this is not
+        a subpath of the other path), raise ValueError.
+        """
+        # For the purpose of this method, drive and root are considered
+        # separate parts, i.e.:
+        #   Path('c:/').relative_to('c:')  gives Path('/')
+        #   Path('c:/').relative_to('/')   raise ValueError
+        if not other:
+            raise TypeError("need at least one argument")
+        parts = self._parts
+        drv = self._drv
+        root = self._root
+        if root:
+            abs_parts = [drv, root] + parts[1:]
+        else:
+            abs_parts = parts
+        to_drv, to_root, to_parts = self._parse_args(other)
+        if to_root:
+            to_abs_parts = [to_drv, to_root] + to_parts[1:]
+        else:
+            to_abs_parts = to_parts
+        n = len(to_abs_parts)
+        cf = self._flavour.casefold_parts
+        if (root or drv) if n == 0 else cf(abs_parts[:n]) != cf(to_abs_parts):
+            formatted = self._format_parsed_parts(to_drv, to_root, to_parts)
+>           raise ValueError("{!r} is not in the subpath of {!r}"
+                    " OR one path is relative and the other is absolute."
+                             .format(str(self), str(formatted)))
+E           ValueError: 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-7k_7k_my\\tmp3rtdkepb\\retained' is not in the subpath of 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-7k_7k_my\\tmp3rtdkepb\\project' OR one path is relative and the other is absolute.
+
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:730: ValueError
+
+The above exception was the direct cause of the following exception:
+
+self = <tests.test_cache_quarantine.CacheQuarantineTests testMethod=test_relative_quarantine_uses_selected_project_not_cwd>
+
+    def test_relative_quarantine_uses_selected_project_not_cwd(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            root = base / "project"
+            source = root / "pkg/__pycache__/module.pyc"
+            source.parent.mkdir(parents=True)
+            source.write_bytes(b"owned")
+            with patch("os.getcwd", return_value=str(base)):
+>               result = MODULE.cleanup(root, apply=True, quarantine_root=Path("retained"))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_cache_quarantine.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\cleanup_python_caches.py:76: in cleanup
+    quarantine_base = confined_path(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-7k_7k_my/tmp3rtdkepb/project')
+destination = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-7k_7k_my/tmp3rtdkepb/retained')
+label = 'quarantine_root'
+
+    def confined_path(root: Path, destination: Path, *, label: str = "output") -> Path:
+        """Resolve `destination` and refuse anything not strictly inside `root`."""
+        root = Path(root).resolve()
+        candidate = Path(destination)
+        resolved = (candidate if candidate.is_absolute() else root / candidate).resolve()
+        try:
+            relative = resolved.relative_to(root)
+        except ValueError as error:
+>           raise ConfinementError(f"{label} must stay inside the repository root: {resolved}") from error
+E           runtime.confined_output.ConfinementError: quarantine_root must stay inside the repository root: C:\Users\Ben\AppData\Local\Temp\Pacify-X-session8-owned\pacifyx-7k_7k_my\tmp3rtdkepb\retained
+
+runtime\confined_output.py:43: ConfinementError
+=========================== short test summary info ===========================
+FAILED tests/test_cache_quarantine.py::CacheQuarantineTests::test_relative_quarantine_uses_selected_project_not_cwd
+1 failed, 1 passed, 13 deselected in 0.20s
+

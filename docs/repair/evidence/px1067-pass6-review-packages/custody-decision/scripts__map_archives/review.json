@@ -1,0 +1,87 @@
+{
+  "producer": "scripts/map_archives.py",
+  "current_sha256": "7e9b8f8f41a633200e990b40bcab969a49c7ab04be50b0a0d6ed06f8e42c2163",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "7e9b8f8f41a633200e990b40bcab969a49c7ab04be50b0a0d6ed06f8e42c2163"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "from zipfile import BadZipFile, ZipFile",
+    "import argparse",
+    "import hashlib",
+    "import json"
+  ],
+  "candidate_calls": [
+    {
+      "line": 25,
+      "expression": "item.filename.replace(\"\\\\\", \"/\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 81,
+      "expression": "args.out.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 82,
+      "expression": "args.out.write_text(json.dumps(catalog, indent=2) + \"\\n\", encoding=\"utf-8\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [
+      "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+    ],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance",
+      "evidence"
+    ],
+    "producer": "scripts/map_archives.py",
+    "unresolved_targets": [
+      {
+        "call": "args.out.write_text",
+        "line": 82,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "args.out"
+      },
+      {
+        "call": "item.filename.replace",
+        "line": 25,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "item.filename"
+      }
+    ],
+    "write_calls": [
+      [
+        81,
+        "args.out.parent.mkdir(parents=True, exist_ok=True)"
+      ],
+      [
+        82,
+        "args.out.write_text(json.dumps(catalog, indent=2) + '\\n', encoding='utf-8')"
+      ],
+      [
+        25,
+        "item.filename.replace('\\\\', '/')"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__map_archives",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

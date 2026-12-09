@@ -1,0 +1,65 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+________ test_native_pool_real_child_cannot_open_competing_coordinator ________
+
+native_pool_fixture = (<function _native_pool_state.<locals>.owner at 0x000002171AC3BE20>, {'a': ModelRuntimeProfile(schema_version='px.mode..., ('GET', 'http://127.0.0.1:12345/models', None)], {'state': 'running', 'resource_id': 'fixture-same-physical-router'})
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-d2itkshv/pytest-of-Ben/pytest-0/test_native_pool_real_child_ca0')
+
+    def test_native_pool_real_child_cannot_open_competing_coordinator(native_pool_fixture,tmp_path):
+        owner,profiles,physical,calls,state=native_pool_fixture
+        first=owner().open_model_pool('session',profiles)
+        first.acquire('a',owner='parent-owner',supplied_authority=True)
+>       result=_native_pool_child(tmp_path,'probe')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.tmp\test_nov16_native_pool_owner.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-d2itkshv/pytest-of-Ben/pytest-0/test_native_pool_real_child_ca0')
+mode = 'probe'
+
+    def _native_pool_child(root,mode):
+        import os,sys
+        from runtime.resource_lifecycle import ResourceManager
+        from runtime.process_supervisor import ProcessSupervisor
+        repository=Path(__file__).resolve().parents[1]
+        script="""import sys,runpy,os
+    from pathlib import Path
+    factory=runpy.run_path(sys.argv[1])['_native_pool_state']
+    owner,profiles,physical,calls,state,opened=factory(Path(sys.argv[2]))
+    if sys.argv[3]=='die':
+     pool=owner().open_model_pool('session',profiles)
+     pool.acquire('a',owner='departing-owner',supplied_authority=True)
+     os._exit(0)
+    try:pool=owner().open_model_pool('session',profiles)
+    except RuntimeError:print('denied')
+    else:raise SystemExit(3)
+    """
+        manager=ResourceManager(root/'owned-child-ledger.json')
+        budget=dict(startup_timeout_seconds=20,idle_timeout_seconds=20,total_timeout_seconds=20,graceful_shutdown_seconds=2,force_shutdown_seconds=5,stdout_limit_bytes=65536,stderr_limit_bytes=65536)
+        action=dict(action_id='native-pool-'+mode,effects=['process'],allowed_effects=['process'],owned_paths=[str(repository),str(root)],target_paths=[str(repository),str(root)],budget=budget,limits=budget,approval=True,policy_override_requested=False)
+        result=ProcessSupervisor(manager).run([sys.executable,'-B','-c',script,str(Path(__file__).resolve()),str(root),mode],cwd=repository,action=action,project_id='native-pool-fixture',run_id='native-pool-'+mode,lane_id='repair-fixture',creator='tests.native-pool',environment=dict(os.environ))
+        assert result.tree_closed
+>       assert result.exit_code==0, (result.exit_code,result.stdout.text,result.stderr.text)
+E       AssertionError: (3, '', '')
+E       assert 3 == 0
+E        +  where 3 = ProcessResult(action_id='native-pool-probe', resource_id='process-9ba8fe47b76642e49f34a19cd273a929', status='exited', ...st-of-Ben\\pytest-0\\test_native_pool_real_child_ca0\\cleanup-receipts\\process-db12159f38fb46adbd065d4b981f024a.json').exit_code
+
+.tmp\test_nov16_native_pool_owner.py:126: AssertionError
+__________ test_native_pool_real_owner_death_preserves_orphan_epoch ___________
+
+native_pool_fixture = (<function _native_pool_state.<locals>.owner at 0x000002171BFB2CA0>, {'a': ModelRuntimeProfile(schema_version='px.mode..._v=None)}, {'a': 'unloaded', 'b': 'unloaded'}, [], {'state': 'running', 'resource_id': 'fixture-same-physical-router'})
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-d2itkshv/pytest-of-Ben/pytest-0/test_native_pool_real_owner_de0')
+
+    def test_native_pool_real_owner_death_preserves_orphan_epoch(native_pool_fixture,tmp_path):
+        owner,profiles,physical,calls,state=native_pool_fixture
+        _native_pool_child(tmp_path,'die')
+>       with pytest.raises(RuntimeError):owner().open_model_pool('session',profiles)
+E       Failed: DID NOT RAISE RuntimeError
+
+.tmp\test_nov16_native_pool_owner.py:141: Failed
+=========================== short test summary info ===========================
+FAILED .tmp/test_nov16_native_pool_owner.py::test_native_pool_real_child_cannot_open_competing_coordinator
+FAILED .tmp/test_nov16_native_pool_owner.py::test_native_pool_real_owner_death_preserves_orphan_epoch
+2 failed, 9 deselected in 1.58s
+

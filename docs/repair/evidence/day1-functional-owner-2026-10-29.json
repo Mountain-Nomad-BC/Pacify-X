@@ -1,0 +1,50 @@
+{
+  "schema_version": "px.day1-functional-owner/1.0",
+  "timestamp_utc": "2026-10-29T16:35:00Z",
+  "status": "RECORDED_TESTS_RED_FOR_DISTINCT_CAUSE",
+  "authority": "User option A. Session day1-functional-owner-20261029; checkpoint ...36327, admission ...36328; read/write/execute guards passed separately.",
+  "decision": {
+    "owner": "runtime/studio_models.py",
+    "classification": "functional_owner_related_semantic_enforcement",
+    "justification_verified": [
+      "runtime/studio_models.py:931 and :964 test config.get('execution_mode') == 'prepared-model-group', which is exactly the schema's own properties.execution_mode.const.",
+      "It is the module that constructs the workflow node and routes prepared-group configs to the native parser at :958.",
+      "git grep -c 'workflow-model-group-node-config' over runtime/, scripts/, tests/ and extension/src/ returns zero references."
+    ],
+    "explicitly_not_claimed": "No module imports, references, or depends on the schema document or its $id. The record says functional ownership only and must not be read as direct consumption.",
+    "related_component": "runtime/workflow_group_config.py performs the deeper semantic validation but is NOT recorded as owner or producer, so the schema has exactly one defensible record.",
+    "semantics_check": "The enforcement classification is a free-form string with no closed vocabulary in runtime/contracts.py; the existing corpus already uses several kinds, so a distinct functional-owner label does not alter or weaken any validation, admission or publication control. validate_contract_corpus still requires an owner file that exists, a version, a packaged flag and an enforcement string."
+  },
+  "verification": {
+    "records_for_schema": 1,
+    "contracts_built": 214,
+    "duplicate_producer_paths": [],
+    "other_contracts_owned_by_studio_models": [],
+    "published_image_changed": false
+  },
+  "test_results": {
+    "command": ".tmp/resume10/run_governance_external.py day1-functional-owner-focused -m pytest tests/test_contract_ownership_registry.py tests/test_guarded_projection_callers.py tests/test_workflow_group_config.py",
+    "result": "38 passed, 2 failed in the three requested files; tests/test_contract_runtime.py 1 failed / 32 passed (read-only corpus validation)",
+    "corpus_validation": "validate_contract_corpus reports valid=false with exactly 18 errors: 17 missing ownership records (the published image is 197 over a 214-schema corpus) plus the count mismatch. Not one error concerns the new rule; publication is what is deferred, by design, to the reconciliation stage.",
+    "passed": [
+      "tests/test_guarded_projection_callers.py - 16/16 (admitted-publication repair intact)",
+      "tests/test_workflow_group_config.py - 17/17",
+      "tests/test_contract_ownership_registry.py - 3/5"
+    ],
+    "failed": [
+      "test_remote_profile_has_actual_runtime_owner_and_packaged_dependencies",
+      "test_generation_contract_ownership_survives_canonical_regeneration"
+    ],
+    "cause": "Neither failure involves the new record. Both are pre-existing drift between the authored rule tables and tests/test_contract_ownership_registry.py, unrelated to workflow-model-group-node-config."
+  },
+  "new_finding_regression_deleted_enforcement": {
+    "severity": "significant",
+    "evidence": "Commit 9e4f7d2b published a 210-record image whose remote-provider-profile record carried enforcement signed_remote_profile_runtime_boundary and whose context-generation-vector record carried producers [context_generation.py, dependency_invalidation.py, librarian_semantic_map.py] and consumers [contracts.py, projection_gate.py, dependency_invalidation.py, librarian_semantic_map.py]. The current authored tables derive signed_remote_profile_configuration_boundary and drop librarian_semantic_map.py from both lists. HEAD's published image is 197 records and never contained the 210-record version.",
+    "interpretation": "The commit titled 'Integrate Rev1xx source and document Day 1 rollout repairs' does not contain the ownership tables its own tests expect. This supports the 16 stale records being real regressions rather than mere staleness.",
+    "action_taken": "None. Correcting these two records is outside this session's authorized scope and would require deciding which provenance is authoritative. Retained as evidence."
+  },
+  "working_tree": [
+    "scripts/build_contract_ownership_registry.py - admitted main() + the functional-ownership rule",
+    "registry/contract_ownership.json - NOT regenerated"
+  ]
+}

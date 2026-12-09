@@ -1,0 +1,6345 @@
+{
+  "schema_version": "px.custody-inventory/1.0",
+  "unresolved_count": 103,
+  "files": {
+    "runtime/agent_fleet_controls.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 3,
+      "sites": [
+        {
+          "line": 853,
+          "call": "self.root.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "self.root.mkdir(...)",
+          "in_function": "register_session"
+        },
+        {
+          "line": 952,
+          "call": "self.root.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "self.root.mkdir(...)",
+          "in_function": "reconstruct_session"
+        },
+        {
+          "line": 52,
+          "call": "text.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "text.replace(...)",
+          "in_function": "_parse_timestamp"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/agent_handoff.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 3,
+      "sites": [
+        {
+          "line": 306,
+          "call": "path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.parent.mkdir(...)",
+          "in_function": "persist_handoff_packet"
+        },
+        {
+          "line": 307,
+          "call": "path.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.open(...)",
+          "in_function": "persist_handoff_packet"
+        },
+        {
+          "line": 309,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "persist_handoff_packet"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/agent_runtime.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 6,
+      "sites": [
+        {
+          "line": 60,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "datetime.now(timezone.utc).isoformat(timespec='milliseconds').replace(...)",
+          "in_function": "_now"
+        },
+        {
+          "line": 551,
+          "call": "prepared_root.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "prepared_root.mkdir(...)",
+          "in_function": "_create_candidate_locked"
+        },
+        {
+          "line": 2215,
+          "call": "task_root.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "task_root.mkdir(...)",
+          "in_function": "_execute_session"
+        },
+        {
+          "line": 565,
+          "call": "write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "prepared / 'instructions.md'.write_text(...)",
+          "in_function": "_create_candidate_locked"
+        },
+        {
+          "line": 585,
+          "call": "revision.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "revision.parent.mkdir(...)",
+          "in_function": "_create_candidate_locked"
+        },
+        {
+          "line": 2732,
+          "call": "parent.deadline_utc.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "parent.deadline_utc.replace(...)",
+          "in_function": "_plan_execution_context"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/airllm_runtime.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 1,
+      "sites": [
+        {
+          "line": 124,
+          "call": "opener.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "opener.open(...)",
+          "in_function": "_http_ready"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/capability_routing.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 1,
+      "sites": [
+        {
+          "line": 319,
+          "call": "item.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "item.replace(...)",
+          "in_function": "normalize_task"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/capability_scheduler.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 1,
+      "sites": [
+        {
+          "line": 241,
+          "call": "task.deadline.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "task.deadline.replace(...)",
+          "in_function": "score"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/cli.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 2,
+      "sites": [
+        {
+          "line": 470,
+          "call": "config_path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "config_path.parent.mkdir(...)",
+          "in_function": "_gremlin_command"
+        },
+        {
+          "line": 1693,
+          "call": "allowed_root.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "allowed_root.mkdir(...)",
+          "in_function": "main"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/cognitive_assurance.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 3,
+      "sites": [
+        {
+          "line": 370,
+          "call": "path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.parent.mkdir(...)",
+          "in_function": "record"
+        },
+        {
+          "line": 371,
+          "call": "path.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.open(...)",
+          "in_function": "record"
+        },
+        {
+          "line": 373,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "record"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/completion_controls.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 2,
+      "sites": [
+        {
+          "line": 521,
+          "call": "datetime.min.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "datetime.min.replace(...)",
+          "in_function": "query_bitemporal_facts"
+        },
+        {
+          "line": 522,
+          "call": "datetime.max.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "datetime.max.replace(...)",
+          "in_function": "query_bitemporal_facts"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/contracts.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 3,
+      "sites": [
+        {
+          "line": 94,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "unquote(raw_part).replace('~1', '/').replace(...)",
+          "in_function": "_resolve_pointer"
+        },
+        {
+          "line": 94,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "unquote(raw_part).replace('~1', '/').replace(...)",
+          "in_function": "_resolve_pointer"
+        },
+        {
+          "line": 1017,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "relative.removeprefix('contracts/').removesuffix('.schema.json').replace(...)",
+          "in_function": "validate_contract_corpus"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/coverage_assurance.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 1,
+      "sites": [
+        {
+          "line": 108,
+          "call": "path.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.replace(...)",
+          "in_function": "_evaluate_coverage_images"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/event_ledger.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 11,
+      "sites": [
+        {
+          "line": 217,
+          "call": "anchors.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "anchors.mkdir(...)",
+          "in_function": "_publish_head"
+        },
+        {
+          "line": 229,
+          "call": "head_path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "head_path.parent.mkdir(...)",
+          "in_function": "_publish_head"
+        },
+        {
+          "line": 253,
+          "call": "ledger.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "ledger.mkdir(...)",
+          "in_function": "append_chained_event"
+        },
+        {
+          "line": 267,
+          "call": "ledger.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "ledger.mkdir(...)",
+          "in_function": "_append_chained_event_locked"
+        },
+        {
+          "line": 306,
+          "call": "ledger.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "ledger.mkdir(...)",
+          "in_function": "recover_event_ledger"
+        },
+        {
+          "line": 322,
+          "call": "pending.rename",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "pending.rename(...)",
+          "in_function": "_finish_head_intent"
+        },
+        {
+          "line": 232,
+          "call": "history.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "history.parent.mkdir(...)",
+          "in_function": "_publish_head"
+        },
+        {
+          "line": 222,
+          "call": "anchor.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "anchor.open(...)",
+          "in_function": "_publish_head"
+        },
+        {
+          "line": 223,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "_publish_head"
+        },
+        {
+          "line": 235,
+          "call": "history.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "history.open(...)",
+          "in_function": "_publish_head"
+        },
+        {
+          "line": 236,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "_publish_head"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/evidence_custody.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 18,
+      "sites": [
+        {
+          "line": 62,
+          "call": "output_dir.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "output_dir.mkdir(...)",
+          "in_function": "build_evidence_custody"
+        },
+        {
+          "line": 63,
+          "call": "work_dir.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "work_dir.mkdir(...)",
+          "in_function": "build_evidence_custody"
+        },
+        {
+          "line": 219,
+          "call": "output_dir.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "output_dir.parent.mkdir(...)",
+          "in_function": "reconstruct_evidence_custody"
+        },
+        {
+          "line": 77,
+          "call": "bundle.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "bundle.open(...)",
+          "in_function": "build_evidence_custody"
+        },
+        {
+          "line": 229,
+          "call": "prepared.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "prepared.mkdir(...)",
+          "in_function": "reconstruct_evidence_custody"
+        },
+        {
+          "line": 274,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "reconstruct_evidence_custody"
+        },
+        {
+          "line": 84,
+          "call": "target.write_bytes",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.write_bytes(...)",
+          "in_function": "build_evidence_custody"
+        },
+        {
+          "line": 224,
+          "call": "bundle.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "bundle.open(...)",
+          "in_function": "reconstruct_evidence_custody"
+        },
+        {
+          "line": 284,
+          "call": "bundle.unlink",
+          "effect": "filesystem_mutation",
+          "destructive": true,
+          "target": "bundle.unlink(...)",
+          "in_function": "reconstruct_evidence_custody"
+        },
+        {
+          "line": 286,
+          "call": "shutil.rmtree",
+          "effect": "filesystem_mutation",
+          "destructive": true,
+          "target": "shutil.rmtree(...)",
+          "in_function": "reconstruct_evidence_custody"
+        },
+        {
+          "line": 226,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "reconstruct_evidence_custody"
+        },
+        {
+          "line": 239,
+          "call": "row.filename.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "row.filename.replace(...)",
+          "in_function": "reconstruct_evidence_custody"
+        },
+        {
+          "line": 270,
+          "call": "target.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.parent.mkdir(...)",
+          "in_function": "reconstruct_evidence_custody"
+        },
+        {
+          "line": 268,
+          "call": "target.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.mkdir(...)",
+          "in_function": "reconstruct_evidence_custody"
+        },
+        {
+          "line": 271,
+          "call": "archive.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "archive.open(...)",
+          "in_function": "reconstruct_evidence_custody"
+        },
+        {
+          "line": 271,
+          "call": "target.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "archive.open(...)",
+          "in_function": "reconstruct_evidence_custody"
+        },
+        {
+          "line": 266,
+          "call": "row.filename.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "row.filename.replace(...)",
+          "in_function": "reconstruct_evidence_custody"
+        },
+        {
+          "line": 273,
+          "call": "destination.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "destination.write(...)",
+          "in_function": "reconstruct_evidence_custody"
+        }
+      ],
+      "existing_contract_membership": [
+        "recoverable_reclamation"
+      ]
+    },
+    "runtime/execution_placement.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 8,
+      "sites": [
+        {
+          "line": 174,
+          "call": "self.directory.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "self.directory.mkdir(...)",
+          "in_function": "_write"
+        },
+        {
+          "line": 178,
+          "call": "prepared.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "prepared.write_text(...)",
+          "in_function": "_write"
+        },
+        {
+          "line": 181,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_write"
+        },
+        {
+          "line": 195,
+          "call": "self.directory.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "self.directory.mkdir(...)",
+          "in_function": "reserve"
+        },
+        {
+          "line": 234,
+          "call": "self.directory.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "self.directory.mkdir(...)",
+          "in_function": "release"
+        },
+        {
+          "line": 626,
+          "call": "target.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.parent.mkdir(...)",
+          "in_function": "publish"
+        },
+        {
+          "line": 628,
+          "call": "prepared.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "prepared.write_text(...)",
+          "in_function": "publish"
+        },
+        {
+          "line": 629,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "publish"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/gremlin/admin.py": {
+      "owner_subsystem": "runtime/gremlin",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 2,
+      "sites": [
+        {
+          "line": 83,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "replace(...)",
+          "in_function": "sign_admin_authorization"
+        },
+        {
+          "line": 121,
+          "call": "self.expires_at_utc.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "self.expires_at_utc.replace(...)",
+          "in_function": "is_expired"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/gremlin/containment.py": {
+      "owner_subsystem": "runtime/gremlin",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 4,
+      "sites": [
+        {
+          "line": 691,
+          "call": "package.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "package.write(...)",
+          "in_function": "_seal_deviation"
+        },
+        {
+          "line": 692,
+          "call": "package.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "package.write(...)",
+          "in_function": "_seal_deviation"
+        },
+        {
+          "line": 693,
+          "call": "package.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "package.write(...)",
+          "in_function": "_seal_deviation"
+        },
+        {
+          "line": 697,
+          "call": "package.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "package.write(...)",
+          "in_function": "_seal_deviation"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/gremlin/recovery_verifier_console.py": {
+      "owner_subsystem": "runtime/gremlin",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 1,
+      "sites": [
+        {
+          "line": 54,
+          "call": "self._output.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "self._output.write(...)",
+          "in_function": "verify"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/isolated_sandbox.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 1,
+      "sites": [
+        {
+          "line": 242,
+          "call": "target.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.open(...)",
+          "in_function": "load_sandbox_policy"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/knowledge_foundry.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 5,
+      "sites": [
+        {
+          "line": 376,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "_slug(_calculation_text(spec.name, max_bytes=256)).replace(...)",
+          "in_function": "compile_calculation"
+        },
+        {
+          "line": 1001,
+          "call": "directory.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "directory.mkdir(...)",
+          "in_function": "materialize_candidate_bundle"
+        },
+        {
+          "line": 1015,
+          "call": "path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.parent.mkdir(...)",
+          "in_function": "materialize_candidate_bundle"
+        },
+        {
+          "line": 1016,
+          "call": "path.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.open(...)",
+          "in_function": "materialize_candidate_bundle"
+        },
+        {
+          "line": 1017,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "materialize_candidate_bundle"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/knowledge_refinery.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 3,
+      "sites": [
+        {
+          "line": 569,
+          "call": "target.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.parent.mkdir(...)",
+          "in_function": "stage_merge_plan"
+        },
+        {
+          "line": 582,
+          "call": "target.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.open(...)",
+          "in_function": "stage_merge_plan"
+        },
+        {
+          "line": 583,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "stage_merge_plan"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/librarian_answer.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 1,
+      "sites": [
+        {
+          "line": 87,
+          "call": "right.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "right.replace(...)",
+          "in_function": "_specific_match_terms"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/llama_cpp_capabilities.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation",
+        "process"
+      ],
+      "site_count": 3,
+      "sites": [
+        {
+          "line": 70,
+          "call": "subprocess.run",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.run(...)",
+          "in_function": "_default_runner"
+        },
+        {
+          "line": 66,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "raw.decode('utf-8', errors='replace').replace('\\r\\n', '\\n').replace(...)",
+          "in_function": "_normalize_probe"
+        },
+        {
+          "line": 66,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "raw.decode('utf-8', errors='replace').replace('\\r\\n', '\\n').replace(...)",
+          "in_function": "_normalize_probe"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/member_execution.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 1,
+      "sites": [
+        {
+          "line": 148,
+          "call": "execution_context.deadline_utc.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "execution_context.deadline_utc.replace(...)",
+          "in_function": "member_executor"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/memory_broker.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 1,
+      "sites": [
+        {
+          "line": 28,
+          "call": "value.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "value.replace(...)",
+          "in_function": "_aware_utc"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/memory_intelligence.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 5,
+      "sites": [
+        {
+          "line": 101,
+          "call": "path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.parent.mkdir(...)",
+          "in_function": "_write_new"
+        },
+        {
+          "line": 102,
+          "call": "path.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.open(...)",
+          "in_function": "_write_new"
+        },
+        {
+          "line": 103,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "_write_new"
+        },
+        {
+          "line": 1095,
+          "call": "completed.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "completed.parent.mkdir(...)",
+          "in_function": "flush"
+        },
+        {
+          "line": 1096,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "flush"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/memory_vault.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 12,
+      "sites": [
+        {
+          "line": 105,
+          "call": "path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.parent.mkdir(...)",
+          "in_function": "_write_new"
+        },
+        {
+          "line": 111,
+          "call": "path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.parent.mkdir(...)",
+          "in_function": "_write_replace"
+        },
+        {
+          "line": 117,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_write_replace"
+        },
+        {
+          "line": 106,
+          "call": "path.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.open(...)",
+          "in_function": "_write_new"
+        },
+        {
+          "line": 107,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "_write_new"
+        },
+        {
+          "line": 113,
+          "call": "temporary.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "temporary.open(...)",
+          "in_function": "_write_replace"
+        },
+        {
+          "line": 114,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "_write_replace"
+        },
+        {
+          "line": 536,
+          "call": "anchors.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "anchors.mkdir(...)",
+          "in_function": "_append_lifecycle"
+        },
+        {
+          "line": 546,
+          "call": "head_path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "head_path.parent.mkdir(...)",
+          "in_function": "_append_lifecycle"
+        },
+        {
+          "line": 549,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_append_lifecycle"
+        },
+        {
+          "line": 742,
+          "call": "directory.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "directory.mkdir(...)",
+          "in_function": "_build_index_locked"
+        },
+        {
+          "line": 681,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "replace(...)",
+          "in_function": "retrieval_records"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/model_protocol_translate.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 2,
+      "sites": [
+        {
+          "line": 178,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "text.replace('\\r\\n', '\\n').replace(...)",
+          "in_function": "iter_sse_frames"
+        },
+        {
+          "line": 178,
+          "call": "text.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "text.replace('\\r\\n', '\\n').replace(...)",
+          "in_function": "iter_sse_frames"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/nsai_knowledge.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 1,
+      "sites": [
+        {
+          "line": 112,
+          "call": "value.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "value.replace(...)",
+          "in_function": "_safe_source_path"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/operational_event_bus.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 3,
+      "sites": [
+        {
+          "line": 108,
+          "call": "self.root.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "self.root.mkdir(...)",
+          "in_function": "_read_publication"
+        },
+        {
+          "line": 228,
+          "call": "self.root.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "self.root.mkdir(...)",
+          "in_function": "_publish_with_projection"
+        },
+        {
+          "line": 330,
+          "call": "self.root.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "self.root.mkdir(...)",
+          "in_function": "publish_batch"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/operational_gap_ledger.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 29,
+      "sites": [
+        {
+          "line": 186,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "datetime.now(timezone.utc).isoformat().replace(...)",
+          "in_function": "_now"
+        },
+        {
+          "line": 779,
+          "call": "lock.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "lock.parent.mkdir(...)",
+          "in_function": "read_events"
+        },
+        {
+          "line": 2271,
+          "call": "target.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.parent.mkdir(...)",
+          "in_function": "_write_snapshot_unlocked"
+        },
+        {
+          "line": 2437,
+          "call": "copy",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "cached[1].copy(...)",
+          "in_function": "_ledger_fingerprint_after_append"
+        },
+        {
+          "line": 3360,
+          "call": "directory.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "directory.mkdir(...)",
+          "in_function": "_write_recovery_receipt"
+        },
+        {
+          "line": 3436,
+          "call": "path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.parent.mkdir(...)",
+          "in_function": "_append_bytes_unlocked"
+        },
+        {
+          "line": 3445,
+          "call": "os.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.open(...)",
+          "in_function": "_append_bytes_unlocked"
+        },
+        {
+          "line": 3809,
+          "call": "lock.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "lock.parent.mkdir(...)",
+          "in_function": "append_events"
+        },
+        {
+          "line": 4021,
+          "call": "lock.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "lock.parent.mkdir(...)",
+          "in_function": "append_transition_admission_backfill"
+        },
+        {
+          "line": 4101,
+          "call": "lock.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "lock.parent.mkdir(...)",
+          "in_function": "write_snapshot"
+        },
+        {
+          "line": 4143,
+          "call": "directory.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "directory.mkdir(...)",
+          "in_function": "migrate_ledger_segments"
+        },
+        {
+          "line": 211,
+          "call": "path.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.open(...)",
+          "in_function": "_read_bounded_regular"
+        },
+        {
+          "line": 2234,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_write_bytes_atomically"
+        },
+        {
+          "line": 2242,
+          "call": "prepared.unlink",
+          "effect": "filesystem_mutation",
+          "destructive": true,
+          "target": "prepared.unlink(...)",
+          "in_function": "_write_bytes_atomically"
+        },
+        {
+          "line": 2390,
+          "call": "copy",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "cached[1].copy(...)",
+          "in_function": "_ledger_fingerprint"
+        },
+        {
+          "line": 2439,
+          "call": "digest.copy",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "digest.copy(...)",
+          "in_function": "_ledger_fingerprint_after_append"
+        },
+        {
+          "line": 2625,
+          "call": "path.unlink",
+          "effect": "filesystem_mutation",
+          "destructive": true,
+          "target": "path.unlink(...)",
+          "in_function": "reclaim_delta_checkpoints"
+        },
+        {
+          "line": 2794,
+          "call": "path.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.open(...)",
+          "in_function": "_last_event_unlocked"
+        },
+        {
+          "line": 3425,
+          "call": "path.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.open(...)",
+          "in_function": "_recover_torn_tail_unlocked"
+        },
+        {
+          "line": 3426,
+          "call": "handle.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "handle.write(...)",
+          "in_function": "_recover_torn_tail_unlocked"
+        },
+        {
+          "line": 3470,
+          "call": "os.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.open(...)",
+          "in_function": "_append_bytes_unlocked"
+        },
+        {
+          "line": 2230,
+          "call": "prepared.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "prepared.open(...)",
+          "in_function": "_write_bytes_atomically"
+        },
+        {
+          "line": 2231,
+          "call": "handle.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "handle.write(...)",
+          "in_function": "_write_bytes_atomically"
+        },
+        {
+          "line": 2236,
+          "call": "os.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.open(...)",
+          "in_function": "_write_bytes_atomically"
+        },
+        {
+          "line": 2393,
+          "call": "path.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.open(...)",
+          "in_function": "_ledger_fingerprint"
+        },
+        {
+          "line": 2396,
+          "call": "digest.copy",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "digest.copy(...)",
+          "in_function": "_ledger_fingerprint"
+        },
+        {
+          "line": 3462,
+          "call": "os.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.write(...)",
+          "in_function": "_append_bytes_unlocked"
+        },
+        {
+          "line": 3410,
+          "call": "path.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.open(...)",
+          "in_function": "_recover_torn_tail_unlocked"
+        },
+        {
+          "line": 3941,
+          "call": "segment_path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "segment_path.parent.mkdir(...)",
+          "in_function": "append_events"
+        }
+      ],
+      "existing_contract_membership": [
+        "recoverable_reclamation"
+      ]
+    },
+    "runtime/personal_record_store.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 3,
+      "sites": [
+        {
+          "line": 126,
+          "call": "parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "parent.mkdir(...)",
+          "in_function": "_publish"
+        },
+        {
+          "line": 135,
+          "call": "target.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.parent.mkdir(...)",
+          "in_function": "_publish"
+        },
+        {
+          "line": 137,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_publish"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/plan_registry.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 44,
+      "sites": [
+        {
+          "line": 81,
+          "call": "target.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.parent.mkdir(...)",
+          "in_function": "_write_digest_bound"
+        },
+        {
+          "line": 349,
+          "call": "directory.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "directory.mkdir(...)",
+          "in_function": "admit_current_requirement_trace"
+        },
+        {
+          "line": 514,
+          "call": "target.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.parent.mkdir(...)",
+          "in_function": "admit_card_manifest"
+        },
+        {
+          "line": 574,
+          "call": "path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.parent.mkdir(...)",
+          "in_function": "admit_architecture_decision"
+        },
+        {
+          "line": 1474,
+          "call": "target.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.parent.mkdir(...)",
+          "in_function": "_foundation_owned_write"
+        },
+        {
+          "line": 1609,
+          "call": "lock.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "lock.parent.mkdir(...)",
+          "in_function": "register_foundation_readiness"
+        },
+        {
+          "line": 247,
+          "call": "target.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.parent.mkdir(...)",
+          "in_function": "admit_current_corpus"
+        },
+        {
+          "line": 769,
+          "call": "mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "project / 'policies'.mkdir(...)",
+          "in_function": "_foundation_invariant_probe"
+        },
+        {
+          "line": 770,
+          "call": "write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "project / 'policies/rev1xx-validation.json'.write_text(...)",
+          "in_function": "_foundation_invariant_probe"
+        },
+        {
+          "line": 772,
+          "call": "processing.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "processing.mkdir(...)",
+          "in_function": "_foundation_invariant_probe"
+        },
+        {
+          "line": 773,
+          "call": "write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "processing / 'repair-campaign.json'.write_text(...)",
+          "in_function": "_foundation_invariant_probe"
+        },
+        {
+          "line": 775,
+          "call": "source.write_bytes",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "source.write_bytes(...)",
+          "in_function": "_foundation_invariant_probe"
+        },
+        {
+          "line": 783,
+          "call": "changed.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "changed.write_text(...)",
+          "in_function": "_foundation_invariant_probe"
+        },
+        {
+          "line": 818,
+          "call": "current.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "current.write_text(...)",
+          "in_function": "_foundation_invariant_probe"
+        },
+        {
+          "line": 820,
+          "call": "legacy.write_bytes",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "legacy.write_bytes(...)",
+          "in_function": "_foundation_invariant_probe"
+        },
+        {
+          "line": 1487,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_foundation_owned_write"
+        },
+        {
+          "line": 1757,
+          "call": "archive.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "archive.parent.mkdir(...)",
+          "in_function": "begin_plan_campaign"
+        },
+        {
+          "line": 1768,
+          "call": "prepared.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "prepared.write_text(...)",
+          "in_function": "begin_plan_campaign"
+        },
+        {
+          "line": 1769,
+          "call": "prepared.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "prepared.replace(...)",
+          "in_function": "begin_plan_campaign"
+        },
+        {
+          "line": 1778,
+          "call": "target.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.parent.mkdir(...)",
+          "in_function": "begin_plan_campaign"
+        },
+        {
+          "line": 1780,
+          "call": "prepared.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "prepared.write_text(...)",
+          "in_function": "begin_plan_campaign"
+        },
+        {
+          "line": 1781,
+          "call": "prepared.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "prepared.replace(...)",
+          "in_function": "begin_plan_campaign"
+        },
+        {
+          "line": 248,
+          "call": "target.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.open(...)",
+          "in_function": "admit_current_corpus"
+        },
+        {
+          "line": 249,
+          "call": "output.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "output.write(...)",
+          "in_function": "admit_current_corpus"
+        },
+        {
+          "line": 372,
+          "call": "target.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.open(...)",
+          "in_function": "admit_current_requirement_trace"
+        },
+        {
+          "line": 373,
+          "call": "output.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "output.write(...)",
+          "in_function": "admit_current_requirement_trace"
+        },
+        {
+          "line": 516,
+          "call": "target.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.open(...)",
+          "in_function": "admit_card_manifest"
+        },
+        {
+          "line": 517,
+          "call": "handle.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "handle.write(...)",
+          "in_function": "admit_card_manifest"
+        },
+        {
+          "line": 579,
+          "call": "path.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.open(...)",
+          "in_function": "admit_architecture_decision"
+        },
+        {
+          "line": 580,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "admit_architecture_decision"
+        },
+        {
+          "line": 653,
+          "call": "history.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "history.parent.mkdir(...)",
+          "in_function": "write_admitted_card_ledger"
+        },
+        {
+          "line": 809,
+          "call": "current.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "current.write_text(...)",
+          "in_function": "_foundation_invariant_probe"
+        },
+        {
+          "line": 1087,
+          "call": "target.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.open(...)",
+          "in_function": "_evidence_paths"
+        },
+        {
+          "line": 1126,
+          "call": "status_path.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "status_path.open(...)",
+          "in_function": "apply_status"
+        },
+        {
+          "line": 1139,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "overlay['timestamp'].replace(...)",
+          "in_function": "apply_status"
+        },
+        {
+          "line": 1366,
+          "call": "target.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.open(...)",
+          "in_function": "readiness_report"
+        },
+        {
+          "line": 1482,
+          "call": "temporary.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "temporary.open(...)",
+          "in_function": "_foundation_owned_write"
+        },
+        {
+          "line": 1483,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "_foundation_owned_write"
+        },
+        {
+          "line": 358,
+          "call": "target.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.open(...)",
+          "in_function": "admit_current_requirement_trace"
+        },
+        {
+          "line": 359,
+          "call": "output.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "output.write(...)",
+          "in_function": "admit_current_requirement_trace"
+        },
+        {
+          "line": 1762,
+          "call": "archive.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "archive.open(...)",
+          "in_function": "begin_plan_campaign"
+        },
+        {
+          "line": 1763,
+          "call": "handle.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "handle.write(...)",
+          "in_function": "begin_plan_campaign"
+        },
+        {
+          "line": 657,
+          "call": "history.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "history.open(...)",
+          "in_function": "write_admitted_card_ledger"
+        },
+        {
+          "line": 658,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "write_admitted_card_ledger"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/process_supervisor.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation",
+        "process"
+      ],
+      "site_count": 8,
+      "sites": [
+        {
+          "line": 49,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "datetime.now(timezone.utc).isoformat(timespec='milliseconds').replace(...)",
+          "in_function": "_now"
+        },
+        {
+          "line": 992,
+          "call": "path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.parent.mkdir(...)",
+          "in_function": "_receipt"
+        },
+        {
+          "line": 1044,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_receipt"
+        },
+        {
+          "line": 1037,
+          "call": "temporary.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "temporary.open(...)",
+          "in_function": "_receipt"
+        },
+        {
+          "line": 1039,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "_receipt"
+        },
+        {
+          "line": 1366,
+          "call": "execution_context.deadline_utc.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "execution_context.deadline_utc.replace(...)",
+          "in_function": "_run_with_custody"
+        },
+        {
+          "line": 1767,
+          "call": "subprocess.run",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.run(...)",
+          "in_function": "reconcile_persisted"
+        },
+        {
+          "line": 1156,
+          "call": "subprocess.run",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.run(...)",
+          "in_function": "_shutdown"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/project_control_plane.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 30,
+      "sites": [
+        {
+          "line": 59,
+          "call": "os.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.open(...)",
+          "in_function": "_fsync_directory"
+        },
+        {
+          "line": 92,
+          "call": "transaction.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "transaction.mkdir(...)",
+          "in_function": "_write_journal_record"
+        },
+        {
+          "line": 273,
+          "call": "destination.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "destination.parent.mkdir(...)",
+          "in_function": "import_transfer"
+        },
+        {
+          "line": 274,
+          "call": "shutil.copy2",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "shutil.copy2(...)",
+          "in_function": "import_transfer"
+        },
+        {
+          "line": 424,
+          "call": "transactions.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "transactions.mkdir(...)",
+          "in_function": "quarantine_candidates"
+        },
+        {
+          "line": 435,
+          "call": "quarantine.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "quarantine.mkdir(...)",
+          "in_function": "quarantine_candidates"
+        },
+        {
+          "line": 564,
+          "call": "target.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.parent.mkdir(...)",
+          "in_function": "promote_capability"
+        },
+        {
+          "line": 571,
+          "call": "shutil.copy2",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "shutil.copy2(...)",
+          "in_function": "promote_capability"
+        },
+        {
+          "line": 763,
+          "call": "destination.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "destination.parent.mkdir(...)",
+          "in_function": "guarded_change"
+        },
+        {
+          "line": 764,
+          "call": "shutil.copy2",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "shutil.copy2(...)",
+          "in_function": "guarded_change"
+        },
+        {
+          "line": 896,
+          "call": "transactions.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "transactions.mkdir(...)",
+          "in_function": "recover_incident"
+        },
+        {
+          "line": 908,
+          "call": "destination.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "destination.parent.mkdir(...)",
+          "in_function": "recover_incident"
+        },
+        {
+          "line": 50,
+          "call": "path.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.open(...)",
+          "in_function": "_fsync_file"
+        },
+        {
+          "line": 102,
+          "call": "path.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.open(...)",
+          "in_function": "_write_journal_record"
+        },
+        {
+          "line": 104,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "_write_journal_record"
+        },
+        {
+          "line": 914,
+          "call": "shutil.copy2",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "shutil.copy2(...)",
+          "in_function": "recover_incident"
+        },
+        {
+          "line": 933,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "recover_incident"
+        },
+        {
+          "line": 967,
+          "call": "quarantine.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "quarantine.mkdir(...)",
+          "in_function": "recover_incident"
+        },
+        {
+          "line": 969,
+          "call": "quarantined_previous.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "quarantined_previous.parent.mkdir(...)",
+          "in_function": "recover_incident"
+        },
+        {
+          "line": 970,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "recover_incident"
+        },
+        {
+          "line": 451,
+          "call": "target.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.parent.mkdir(...)",
+          "in_function": "quarantine_candidates"
+        },
+        {
+          "line": 452,
+          "call": "shutil.move",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "shutil.move(...)",
+          "in_function": "quarantine_candidates"
+        },
+        {
+          "line": 873,
+          "call": "destination.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "destination.parent.mkdir(...)",
+          "in_function": "recover_incident"
+        },
+        {
+          "line": 874,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "recover_incident"
+        },
+        {
+          "line": 930,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "recover_incident"
+        },
+        {
+          "line": 950,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "recover_incident"
+        },
+        {
+          "line": 954,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "recover_incident"
+        },
+        {
+          "line": 468,
+          "call": "source.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "source.parent.mkdir(...)",
+          "in_function": "quarantine_candidates"
+        },
+        {
+          "line": 469,
+          "call": "shutil.move",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "shutil.move(...)",
+          "in_function": "quarantine_candidates"
+        },
+        {
+          "line": 952,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "recover_incident"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/project_intelligence.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation",
+        "process"
+      ],
+      "site_count": 25,
+      "sites": [
+        {
+          "line": 295,
+          "call": "path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.parent.mkdir(...)",
+          "in_function": "_write_json"
+        },
+        {
+          "line": 296,
+          "call": "path.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.write_text(...)",
+          "in_function": "_write_json"
+        },
+        {
+          "line": 305,
+          "call": "path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.parent.mkdir(...)",
+          "in_function": "_write_jsonl"
+        },
+        {
+          "line": 1253,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "re.split('[<>=!~\\\\[\\\\s;]', raw.strip(), 1)[0].strip().casefold().replace(...)",
+          "in_function": "_dependency_name"
+        },
+        {
+          "line": 3010,
+          "call": "control.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "control.mkdir(...)",
+          "in_function": "_build_project_map_direct"
+        },
+        {
+          "line": 306,
+          "call": "path.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.open(...)",
+          "in_function": "_write_jsonl"
+        },
+        {
+          "line": 401,
+          "call": "subprocess.run",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.run(...)",
+          "in_function": "_git_visible_paths"
+        },
+        {
+          "line": 530,
+          "call": "path.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.open(...)",
+          "in_function": "_read_text"
+        },
+        {
+          "line": 3187,
+          "call": "stage_root.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stage_root.mkdir(...)",
+          "in_function": "_build_project_map_direct"
+        },
+        {
+          "line": 3218,
+          "call": "write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stage_root / 'map-summary.md'.write_text(...)",
+          "in_function": "_build_project_map_direct"
+        },
+        {
+          "line": 3263,
+          "call": "output.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "output.parent.mkdir(...)",
+          "in_function": "_build_project_map_direct"
+        },
+        {
+          "line": 3264,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_build_project_map_direct"
+        },
+        {
+          "line": 308,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "_write_jsonl"
+        },
+        {
+          "line": 317,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "_write_jsonl"
+        },
+        {
+          "line": 3022,
+          "call": "lock.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "lock.open(...)",
+          "in_function": "_build_project_map_direct"
+        },
+        {
+          "line": 3024,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "_build_project_map_direct"
+        },
+        {
+          "line": 3257,
+          "call": "history.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "history.mkdir(...)",
+          "in_function": "_build_project_map_direct"
+        },
+        {
+          "line": 3262,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_build_project_map_direct"
+        },
+        {
+          "line": 3284,
+          "call": "failure.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "failure.parent.mkdir(...)",
+          "in_function": "_build_project_map_direct"
+        },
+        {
+          "line": 3291,
+          "call": "history.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "history.mkdir(...)",
+          "in_function": "_build_project_map_direct"
+        },
+        {
+          "line": 3286,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_build_project_map_direct"
+        },
+        {
+          "line": 3294,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_build_project_map_direct"
+        },
+        {
+          "line": 413,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "value.decode('utf-8', errors='surrogateescape').replace(...)",
+          "in_function": "_git_visible_paths"
+        },
+        {
+          "line": 1171,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "match.group(1).replace('Http', '').replace(...)",
+          "in_function": "_scan_regex_language"
+        },
+        {
+          "line": 1171,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "match.group(1).replace('Http', '').replace(...)",
+          "in_function": "_scan_regex_language"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/project_revision_succession.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation",
+        "process"
+      ],
+      "site_count": 7,
+      "sites": [
+        {
+          "line": 786,
+          "call": "self.lock_path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "self.lock_path.parent.mkdir(...)",
+          "in_function": "recover"
+        },
+        {
+          "line": 858,
+          "call": "self.lock_path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "self.lock_path.parent.mkdir(...)",
+          "in_function": "append_authorized"
+        },
+        {
+          "line": 935,
+          "call": "self.lock_path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "self.lock_path.parent.mkdir(...)",
+          "in_function": "activate_revision"
+        },
+        {
+          "line": 66,
+          "call": "value.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "value.replace(...)",
+          "in_function": "_timestamp"
+        },
+        {
+          "line": 257,
+          "call": "allowed.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "allowed.write_text(...)",
+          "in_function": "verify_owner_authorization"
+        },
+        {
+          "line": 258,
+          "call": "sig.write_bytes",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "sig.write_bytes(...)",
+          "in_function": "verify_owner_authorization"
+        },
+        {
+          "line": 259,
+          "call": "subprocess.run",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.run(...)",
+          "in_function": "verify_owner_authorization"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/provider_certification.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 5,
+      "sites": [
+        {
+          "line": 92,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "replace(...)",
+          "in_function": "run_provider_isolation_suite"
+        },
+        {
+          "line": 186,
+          "call": "evidence_root.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "evidence_root.mkdir(...)",
+          "in_function": "run_provider_isolation_suite"
+        },
+        {
+          "line": 189,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "replace(...)",
+          "in_function": "run_provider_isolation_suite"
+        },
+        {
+          "line": 190,
+          "call": "path.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.open(...)",
+          "in_function": "run_provider_isolation_suite"
+        },
+        {
+          "line": 192,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "run_provider_isolation_suite"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/provider_gateway.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 7,
+      "sites": [
+        {
+          "line": 945,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "datetime.now(timezone.utc).isoformat(timespec='milliseconds').replace(...)",
+          "in_function": "_now"
+        },
+        {
+          "line": 511,
+          "call": "self._opener.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "self._opener.open(...)",
+          "in_function": "invoke"
+        },
+        {
+          "line": 620,
+          "call": "self._opener.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "self._opener.open(...)",
+          "in_function": "invoke"
+        },
+        {
+          "line": 697,
+          "call": "self._opener.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "self._opener.open(...)",
+          "in_function": "invoke"
+        },
+        {
+          "line": 830,
+          "call": "self._opener.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "self._opener.open(...)",
+          "in_function": "stream"
+        },
+        {
+          "line": 881,
+          "call": "self._opener.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "self._opener.open(...)",
+          "in_function": "count_tokens"
+        },
+        {
+          "line": 1839,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "replace(...)",
+          "in_function": "invoke"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/recovery.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 1,
+      "sites": [
+        {
+          "line": 197,
+          "call": "path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.parent.mkdir(...)",
+          "in_function": "persist_state"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/release_artifacts.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 6,
+      "sites": [
+        {
+          "line": 209,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "relative.casefold().replace(...)",
+          "in_function": "_is_release_walk_excluded"
+        },
+        {
+          "line": 344,
+          "call": "path.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.open(...)",
+          "in_function": "acquire"
+        },
+        {
+          "line": 841,
+          "call": "output.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "output.parent.mkdir(...)",
+          "in_function": "materialize_release_source"
+        },
+        {
+          "line": 842,
+          "call": "output.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "output.open(...)",
+          "in_function": "materialize_release_source"
+        },
+        {
+          "line": 408,
+          "call": "path.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.open(...)",
+          "in_function": "digest_one"
+        },
+        {
+          "line": 844,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "materialize_release_source"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/release_campaign.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 17,
+      "sites": [
+        {
+          "line": 61,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "datetime.now(timezone.utc).isoformat().replace(...)",
+          "in_function": "_now"
+        },
+        {
+          "line": 88,
+          "call": "path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.parent.mkdir(...)",
+          "in_function": "_write"
+        },
+        {
+          "line": 97,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_write"
+        },
+        {
+          "line": 488,
+          "call": "archive_path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "archive_path.parent.mkdir(...)",
+          "in_function": "supersede_invalid_release_identity"
+        },
+        {
+          "line": 810,
+          "call": "archive_path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "archive_path.parent.mkdir(...)",
+          "in_function": "supersede_failed_release_campaign"
+        },
+        {
+          "line": 885,
+          "call": "archive_path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "archive_path.parent.mkdir(...)",
+          "in_function": "supersede_consumed_cleared_release_campaign"
+        },
+        {
+          "line": 977,
+          "call": "archive_path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "archive_path.parent.mkdir(...)",
+          "in_function": "supersede_invalid_active_release_campaign"
+        },
+        {
+          "line": 92,
+          "call": "temporary.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "temporary.open(...)",
+          "in_function": "_write"
+        },
+        {
+          "line": 94,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "_write"
+        },
+        {
+          "line": 489,
+          "call": "archive_path.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "archive_path.open(...)",
+          "in_function": "supersede_invalid_release_identity"
+        },
+        {
+          "line": 491,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "supersede_invalid_release_identity"
+        },
+        {
+          "line": 811,
+          "call": "archive_path.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "archive_path.open(...)",
+          "in_function": "supersede_failed_release_campaign"
+        },
+        {
+          "line": 813,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "supersede_failed_release_campaign"
+        },
+        {
+          "line": 886,
+          "call": "archive_path.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "archive_path.open(...)",
+          "in_function": "supersede_consumed_cleared_release_campaign"
+        },
+        {
+          "line": 888,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "supersede_consumed_cleared_release_campaign"
+        },
+        {
+          "line": 978,
+          "call": "archive_path.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "archive_path.open(...)",
+          "in_function": "supersede_invalid_active_release_campaign"
+        },
+        {
+          "line": 980,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "supersede_invalid_active_release_campaign"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/release_certification.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation",
+        "process"
+      ],
+      "site_count": 16,
+      "sites": [
+        {
+          "line": 81,
+          "call": "path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.parent.mkdir(...)",
+          "in_function": "_dump"
+        },
+        {
+          "line": 82,
+          "call": "path.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.write_text(...)",
+          "in_function": "_dump"
+        },
+        {
+          "line": 504,
+          "call": "path.write_bytes",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.write_bytes(...)",
+          "in_function": "_sanitize_junit_metadata"
+        },
+        {
+          "line": 606,
+          "call": "prepared.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "prepared.write_text(...)",
+          "in_function": "_compact_coverage_contexts"
+        },
+        {
+          "line": 609,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_compact_coverage_contexts"
+        },
+        {
+          "line": 622,
+          "call": "subprocess.run",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.run(...)",
+          "in_function": "_release_environment_gate"
+        },
+        {
+          "line": 884,
+          "call": "environment_quarantine.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "environment_quarantine.mkdir(...)",
+          "in_function": "run_release_gates"
+        },
+        {
+          "line": 890,
+          "call": "release_state.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "release_state.mkdir(...)",
+          "in_function": "run_release_gates"
+        },
+        {
+          "line": 964,
+          "call": "test_log.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "test_log.parent.mkdir(...)",
+          "in_function": "run_release_gates"
+        },
+        {
+          "line": 966,
+          "call": "test_log.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "test_log.write_text(...)",
+          "in_function": "run_release_gates"
+        },
+        {
+          "line": 1299,
+          "call": "release_quarantine.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "release_quarantine.mkdir(...)",
+          "in_function": "finalize_release"
+        },
+        {
+          "line": 1320,
+          "call": "subprocess.run",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.run(...)",
+          "in_function": "finalize_release"
+        },
+        {
+          "line": 1363,
+          "call": "evidence_dir.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "evidence_dir.mkdir(...)",
+          "in_function": "finalize_release"
+        },
+        {
+          "line": 721,
+          "call": "target.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.parent.mkdir(...)",
+          "in_function": "_commit_release_evidence"
+        },
+        {
+          "line": 723,
+          "call": "target.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.open(...)",
+          "in_function": "_commit_release_evidence"
+        },
+        {
+          "line": 725,
+          "call": "writer.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "writer.write(...)",
+          "in_function": "_commit_release_evidence"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/release_preflight.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation",
+        "process"
+      ],
+      "site_count": 7,
+      "sites": [
+        {
+          "line": 69,
+          "call": "path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.parent.mkdir(...)",
+          "in_function": "_atomic_json"
+        },
+        {
+          "line": 71,
+          "call": "prepared.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "prepared.write_text(...)",
+          "in_function": "_atomic_json"
+        },
+        {
+          "line": 281,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "bounded_text(target, 'feedback target', maximum=4096, strip=False).replace(...)",
+          "in_function": "_preflight_feedback_targets"
+        },
+        {
+          "line": 1087,
+          "call": "subprocess.run",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.run(...)",
+          "in_function": "_node_version"
+        },
+        {
+          "line": 1272,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "datetime.now(timezone.utc).isoformat().replace(...)",
+          "in_function": "record_coverage_gap"
+        },
+        {
+          "line": 1377,
+          "call": "allowed.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "allowed.mkdir(...)",
+          "in_function": "run_preflight"
+        },
+        {
+          "line": 82,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_atomic_json"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/release_repository_context.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 2,
+      "sites": [
+        {
+          "line": 56,
+          "call": "archive.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "archive.open(...)",
+          "in_function": "verify_source_anchor"
+        },
+        {
+          "line": 69,
+          "call": "bundle.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "bundle.open(...)",
+          "in_function": "verify_source_anchor"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/remote_provider_profiles.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 1,
+      "sites": [
+        {
+          "line": 55,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "config['expires_utc'].replace(...)",
+          "in_function": "load_profiles"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/remote_service_protocols.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 1,
+      "sites": [
+        {
+          "line": 34,
+          "call": "endpoint.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "endpoint.replace(...)",
+          "in_function": "service_endpoint"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/retrieval_generation.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 4,
+      "sites": [
+        {
+          "line": 36,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "datetime.now(timezone.utc).isoformat().replace(...)",
+          "in_function": "_now"
+        },
+        {
+          "line": 58,
+          "call": "path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.parent.mkdir(...)",
+          "in_function": "_atomic_json"
+        },
+        {
+          "line": 60,
+          "call": "prepared.write_bytes",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "prepared.write_bytes(...)",
+          "in_function": "_atomic_json"
+        },
+        {
+          "line": 61,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_atomic_json"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/secure_publish.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 10,
+      "sites": [
+        {
+          "line": 92,
+          "call": "os.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.open(...)",
+          "in_function": "_posix_parent"
+        },
+        {
+          "line": 141,
+          "call": "os.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.open(...)",
+          "in_function": "atomic_write_stream"
+        },
+        {
+          "line": 100,
+          "call": "os.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.open(...)",
+          "in_function": "_posix_parent"
+        },
+        {
+          "line": 117,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "atomic_write_bytes"
+        },
+        {
+          "line": 239,
+          "call": "os.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.open(...)",
+          "in_function": "read_physical_bytes"
+        },
+        {
+          "line": 166,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "atomic_write_stream"
+        },
+        {
+          "line": 69,
+          "call": "current.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "current.mkdir(...)",
+          "in_function": "_windows_parent"
+        },
+        {
+          "line": 97,
+          "call": "os.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.mkdir(...)",
+          "in_function": "_posix_parent"
+        },
+        {
+          "line": 175,
+          "call": "os.unlink",
+          "effect": "filesystem_mutation",
+          "destructive": true,
+          "target": "os.unlink(...)",
+          "in_function": "atomic_write_stream"
+        },
+        {
+          "line": 155,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "atomic_write_stream"
+        }
+      ],
+      "existing_contract_membership": [
+        "recoverable_reclamation"
+      ]
+    },
+    "runtime/semantic_authored_sources.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 1,
+      "sites": [
+        {
+          "line": 631,
+          "call": "owner.extract",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "owner.extract(...)",
+          "in_function": "extract_owned"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/semantic_entity.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 7,
+      "sites": [
+        {
+          "line": 573,
+          "call": "target.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.parent.mkdir(...)",
+          "in_function": "publish_registry"
+        },
+        {
+          "line": 337,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "replace(...)",
+          "in_function": "transition"
+        },
+        {
+          "line": 341,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "replace(...)",
+          "in_function": "transition"
+        },
+        {
+          "line": 348,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "replace(...)",
+          "in_function": "transition"
+        },
+        {
+          "line": 153,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "value.replace('-', '_').replace('.', '_').replace(...)",
+          "in_function": "normalize_qualifier"
+        },
+        {
+          "line": 153,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "value.replace('-', '_').replace('.', '_').replace(...)",
+          "in_function": "normalize_qualifier"
+        },
+        {
+          "line": 153,
+          "call": "value.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "value.replace('-', '_').replace('.', '_').replace(...)",
+          "in_function": "normalize_qualifier"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/semantic_prefreeze_census.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 2,
+      "sites": [
+        {
+          "line": 81,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "entity.source_path.replace('/', ' ').replace(...)",
+          "in_function": "classify_subject"
+        },
+        {
+          "line": 81,
+          "call": "entity.source_path.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "entity.source_path.replace('/', ' ').replace(...)",
+          "in_function": "classify_subject"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/semantic_surfaces.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 4,
+      "sites": [
+        {
+          "line": 503,
+          "call": "path.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.open(...)",
+          "in_function": "collect_corpus_snapshot"
+        },
+        {
+          "line": 599,
+          "call": "path.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.open(...)",
+          "in_function": "collect_corpus_snapshot"
+        },
+        {
+          "line": 538,
+          "call": "path.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.open(...)",
+          "in_function": "collect_corpus_snapshot"
+        },
+        {
+          "line": 651,
+          "call": "entry.path.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "entry.path.open(...)",
+          "in_function": "collect_corpus_snapshot"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/session_context_guard.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 1,
+      "sites": [
+        {
+          "line": 87,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "replace(...)",
+          "in_function": "advance"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/skill_studio.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 28,
+      "sites": [
+        {
+          "line": 84,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "datetime.now(timezone.utc).isoformat(timespec='milliseconds').replace(...)",
+          "in_function": "_now"
+        },
+        {
+          "line": 156,
+          "call": "os.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.open(...)",
+          "in_function": "_read_bounded_regular_file"
+        },
+        {
+          "line": 447,
+          "call": "target.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.mkdir(...)",
+          "in_function": "_copy_verified"
+        },
+        {
+          "line": 470,
+          "call": "os.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.open(...)",
+          "in_function": "_fsync_directory"
+        },
+        {
+          "line": 480,
+          "call": "prepared.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "prepared.parent.mkdir(...)",
+          "in_function": "_atomic_bytes"
+        },
+        {
+          "line": 482,
+          "call": "os.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.open(...)",
+          "in_function": "_atomic_bytes"
+        },
+        {
+          "line": 455,
+          "call": "destination.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "destination.parent.mkdir(...)",
+          "in_function": "_copy_verified"
+        },
+        {
+          "line": 494,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_atomic_bytes"
+        },
+        {
+          "line": 761,
+          "call": "prepared_root.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "prepared_root.mkdir(...)",
+          "in_function": "_stage_draft_locked"
+        },
+        {
+          "line": 1379,
+          "call": "journal_root.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "journal_root.mkdir(...)",
+          "in_function": "_commit_projection_transaction"
+        },
+        {
+          "line": 1382,
+          "call": "transaction.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "transaction.mkdir(...)",
+          "in_function": "_commit_projection_transaction"
+        },
+        {
+          "line": 1596,
+          "call": "journal_root.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "journal_root.mkdir(...)",
+          "in_function": "_prepare_lifecycle_transaction"
+        },
+        {
+          "line": 1600,
+          "call": "preparing.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "preparing.mkdir(...)",
+          "in_function": "_prepare_lifecycle_transaction"
+        },
+        {
+          "line": 486,
+          "call": "os.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.write(...)",
+          "in_function": "_atomic_bytes"
+        },
+        {
+          "line": 498,
+          "call": "prepared.unlink",
+          "effect": "filesystem_mutation",
+          "destructive": true,
+          "target": "prepared.unlink(...)",
+          "in_function": "_atomic_bytes"
+        },
+        {
+          "line": 776,
+          "call": "destination.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "destination.parent.mkdir(...)",
+          "in_function": "_stage_draft_locked"
+        },
+        {
+          "line": 1394,
+          "call": "write_bytes",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "transaction / after_name.write_bytes(...)",
+          "in_function": "_commit_projection_transaction"
+        },
+        {
+          "line": 1785,
+          "call": "target.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.parent.mkdir(...)",
+          "in_function": "_roll_lifecycle_transaction_forward"
+        },
+        {
+          "line": 1787,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_roll_lifecycle_transaction_forward"
+        },
+        {
+          "line": 596,
+          "call": "destination.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "destination.parent.mkdir(...)",
+          "in_function": "preserve_originals"
+        },
+        {
+          "line": 1393,
+          "call": "write_bytes",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "transaction / before_name.write_bytes(...)",
+          "in_function": "_commit_projection_transaction"
+        },
+        {
+          "line": 1511,
+          "call": "target.unlink",
+          "effect": "filesystem_mutation",
+          "destructive": true,
+          "target": "target.unlink(...)",
+          "in_function": "_restore_projection_transaction"
+        },
+        {
+          "line": 1774,
+          "call": "displaced.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "displaced.parent.mkdir(...)",
+          "in_function": "_roll_lifecycle_transaction_forward"
+        },
+        {
+          "line": 1775,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_roll_lifecycle_transaction_forward"
+        },
+        {
+          "line": 1821,
+          "call": "artifact_target.unlink",
+          "effect": "filesystem_mutation",
+          "destructive": true,
+          "target": "artifact_target.unlink(...)",
+          "in_function": "_roll_lifecycle_transaction_forward"
+        },
+        {
+          "line": 1950,
+          "call": "backup.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "backup.parent.mkdir(...)",
+          "in_function": "promote"
+        },
+        {
+          "line": 1958,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "_now().replace(...)",
+          "in_function": "promote"
+        },
+        {
+          "line": 2086,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "_now().replace(...)",
+          "in_function": "rollback"
+        }
+      ],
+      "existing_contract_membership": [
+        "recoverable_reclamation"
+      ]
+    },
+    "runtime/source_boundary.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 2,
+      "sites": [
+        {
+          "line": 844,
+          "call": "target.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.parent.mkdir(...)",
+          "in_function": "write_boundary"
+        },
+        {
+          "line": 508,
+          "call": "relative.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "relative.replace(...)",
+          "in_function": "agent_experience_directories"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/source_freeze.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 5,
+      "sites": [
+        {
+          "line": 179,
+          "call": "archive_path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "archive_path.parent.mkdir(...)",
+          "in_function": "freeze_source"
+        },
+        {
+          "line": 242,
+          "call": "target.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.parent.mkdir(...)",
+          "in_function": "freeze_source"
+        },
+        {
+          "line": 344,
+          "call": "target.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.parent.mkdir(...)",
+          "in_function": "restore_from_freeze"
+        },
+        {
+          "line": 345,
+          "call": "target.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.open(...)",
+          "in_function": "restore_from_freeze"
+        },
+        {
+          "line": 346,
+          "call": "output.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "output.write(...)",
+          "in_function": "restore_from_freeze"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/studio_api.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 3,
+      "sites": [
+        {
+          "line": 1509,
+          "call": "sys.stderr.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "sys.stderr.write(...)",
+          "in_function": "main"
+        },
+        {
+          "line": 1527,
+          "call": "sys.stderr.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "sys.stderr.write(...)",
+          "in_function": "main"
+        },
+        {
+          "line": 584,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "_text(node['failure_policy']).strip().lower().replace(...)",
+          "in_function": "_workflow"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/studio_models.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 12,
+      "sites": [
+        {
+          "line": 101,
+          "call": "path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.parent.mkdir(...)",
+          "in_function": "write_json_atomic"
+        },
+        {
+          "line": 103,
+          "call": "prepared.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "prepared.write_text(...)",
+          "in_function": "write_json_atomic"
+        },
+        {
+          "line": 108,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "write_json_atomic"
+        },
+        {
+          "line": 481,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "datetime.now(timezone.utc).isoformat(timespec='milliseconds').replace(...)",
+          "in_function": "studio_identity_absence"
+        },
+        {
+          "line": 563,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "datetime.now(timezone.utc).isoformat(timespec='milliseconds').replace(...)",
+          "in_function": "allocate_studio_version"
+        },
+        {
+          "line": 1224,
+          "call": "revisions.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "revisions.mkdir(...)",
+          "in_function": "write_versioned_record"
+        },
+        {
+          "line": 1229,
+          "call": "prepared.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "prepared.write_text(...)",
+          "in_function": "write_versioned_record"
+        },
+        {
+          "line": 1242,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "write_versioned_record"
+        },
+        {
+          "line": 1244,
+          "call": "prepared.unlink",
+          "effect": "filesystem_mutation",
+          "destructive": true,
+          "target": "prepared.unlink(...)",
+          "in_function": "write_versioned_record"
+        },
+        {
+          "line": 1235,
+          "call": "target.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.parent.mkdir(...)",
+          "in_function": "write_versioned_record"
+        },
+        {
+          "line": 745,
+          "call": "self.expires_utc.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "self.expires_utc.replace(...)",
+          "in_function": "__post_init__"
+        },
+        {
+          "line": 1247,
+          "call": "target.parent.rmdir",
+          "effect": "filesystem_mutation",
+          "destructive": true,
+          "target": "target.parent.rmdir(...)",
+          "in_function": "write_versioned_record"
+        }
+      ],
+      "existing_contract_membership": [
+        "recoverable_reclamation"
+      ]
+    },
+    "runtime/studio_worker_launch.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 2,
+      "sites": [
+        {
+          "line": 22,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "datetime.now(timezone.utc).isoformat(timespec='milliseconds').replace(...)",
+          "in_function": "_now"
+        },
+        {
+          "line": 277,
+          "call": "request_root.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "request_root.mkdir(...)",
+          "in_function": "launch_studio_worker"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/test_profiles.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 25,
+      "sites": [
+        {
+          "line": 221,
+          "call": "path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.parent.mkdir(...)",
+          "in_function": "initialize_project_repair_campaign"
+        },
+        {
+          "line": 242,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "initialize_project_repair_campaign"
+        },
+        {
+          "line": 312,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "reopen_invalid_repair_campaign"
+        },
+        {
+          "line": 371,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "reopen_pre_freeze_repair_campaign"
+        },
+        {
+          "line": 416,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "begin_repair_phase"
+        },
+        {
+          "line": 466,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "resolve_repair_findings"
+        },
+        {
+          "line": 521,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "register_repair_findings"
+        },
+        {
+          "line": 601,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "close_repair_intake"
+        },
+        {
+          "line": 726,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "freeze_repair_campaign"
+        },
+        {
+          "line": 234,
+          "call": "temporary.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "temporary.open(...)",
+          "in_function": "initialize_project_repair_campaign"
+        },
+        {
+          "line": 236,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "initialize_project_repair_campaign"
+        },
+        {
+          "line": 307,
+          "call": "temporary.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "temporary.open(...)",
+          "in_function": "reopen_invalid_repair_campaign"
+        },
+        {
+          "line": 309,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "reopen_invalid_repair_campaign"
+        },
+        {
+          "line": 366,
+          "call": "temporary.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "temporary.open(...)",
+          "in_function": "reopen_pre_freeze_repair_campaign"
+        },
+        {
+          "line": 368,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "reopen_pre_freeze_repair_campaign"
+        },
+        {
+          "line": 411,
+          "call": "temporary.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "temporary.open(...)",
+          "in_function": "begin_repair_phase"
+        },
+        {
+          "line": 413,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "begin_repair_phase"
+        },
+        {
+          "line": 461,
+          "call": "temporary.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "temporary.open(...)",
+          "in_function": "resolve_repair_findings"
+        },
+        {
+          "line": 463,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "resolve_repair_findings"
+        },
+        {
+          "line": 516,
+          "call": "temporary.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "temporary.open(...)",
+          "in_function": "register_repair_findings"
+        },
+        {
+          "line": 518,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "register_repair_findings"
+        },
+        {
+          "line": 596,
+          "call": "temporary.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "temporary.open(...)",
+          "in_function": "close_repair_intake"
+        },
+        {
+          "line": 598,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "close_repair_intake"
+        },
+        {
+          "line": 721,
+          "call": "temporary.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "temporary.open(...)",
+          "in_function": "freeze_repair_campaign"
+        },
+        {
+          "line": 723,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "freeze_repair_campaign"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/test_runner.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation",
+        "process"
+      ],
+      "site_count": 3,
+      "sites": [
+        {
+          "line": 61,
+          "call": "subprocess.run",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.run(...)",
+          "in_function": "_terminate_tree"
+        },
+        {
+          "line": 218,
+          "call": "process_temp_path.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "process_temp_path.mkdir(...)",
+          "in_function": "run_test_command"
+        },
+        {
+          "line": 221,
+          "call": "pytest_path.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "pytest_path.mkdir(...)",
+          "in_function": "run_test_command"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/tie_experience.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 5,
+      "sites": [
+        {
+          "line": 232,
+          "call": "staging_root.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "staging_root.mkdir(...)",
+          "in_function": "_publish_migration_receipt"
+        },
+        {
+          "line": 245,
+          "call": "target.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.parent.mkdir(...)",
+          "in_function": "_publish_migration_receipt"
+        },
+        {
+          "line": 248,
+          "call": "os.link",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.link(...)",
+          "in_function": "_publish_migration_receipt"
+        },
+        {
+          "line": 236,
+          "call": "prepared.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "prepared.open(...)",
+          "in_function": "_publish_migration_receipt"
+        },
+        {
+          "line": 237,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "_publish_migration_receipt"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/tool_intake.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 3,
+      "sites": [
+        {
+          "line": 380,
+          "call": "target_root.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target_root.mkdir(...)",
+          "in_function": "record_tool_intake"
+        },
+        {
+          "line": 217,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "relative.replace('/', '-').replace(...)",
+          "in_function": "_inventory"
+        },
+        {
+          "line": 217,
+          "call": "relative.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "relative.replace('/', '-').replace(...)",
+          "in_function": "_inventory"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/transcript_analysis.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 11,
+      "sites": [
+        {
+          "line": 261,
+          "call": "target.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.parent.mkdir(...)",
+          "in_function": "ingest_transcripts"
+        },
+        {
+          "line": 263,
+          "call": "stage.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stage.mkdir(...)",
+          "in_function": "ingest_transcripts"
+        },
+        {
+          "line": 410,
+          "call": "target.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.write_text(...)",
+          "in_function": "write_canonical_records"
+        },
+        {
+          "line": 415,
+          "call": "manifest_path.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "manifest_path.write_text(...)",
+          "in_function": "write_canonical_records"
+        },
+        {
+          "line": 265,
+          "call": "mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stage / 'sources'.mkdir(...)",
+          "in_function": "ingest_transcripts"
+        },
+        {
+          "line": 266,
+          "call": "mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stage / 'data'.mkdir(...)",
+          "in_function": "ingest_transcripts"
+        },
+        {
+          "line": 282,
+          "call": "write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stage / 'run.json'.write_text(...)",
+          "in_function": "ingest_transcripts"
+        },
+        {
+          "line": 287,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "ingest_transcripts"
+        },
+        {
+          "line": 575,
+          "call": "output.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "output.parent.mkdir(...)",
+          "in_function": "export_selected_summary"
+        },
+        {
+          "line": 576,
+          "call": "output.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "output.write_text(...)",
+          "in_function": "export_selected_summary"
+        },
+        {
+          "line": 291,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "ingest_transcripts"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/trusted_evidence.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation",
+        "process"
+      ],
+      "site_count": 7,
+      "sites": [
+        {
+          "line": 242,
+          "call": "signature_path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "signature_path.parent.mkdir(...)",
+          "in_function": "sign_evidence_record"
+        },
+        {
+          "line": 245,
+          "call": "payload.write_bytes",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "payload.write_bytes(...)",
+          "in_function": "sign_evidence_record"
+        },
+        {
+          "line": 246,
+          "call": "subprocess.run",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.run(...)",
+          "in_function": "sign_evidence_record"
+        },
+        {
+          "line": 263,
+          "call": "signature_path.write_bytes",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "signature_path.write_bytes(...)",
+          "in_function": "sign_evidence_record"
+        },
+        {
+          "line": 298,
+          "call": "captured_signature.write_bytes",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "captured_signature.write_bytes(...)",
+          "in_function": "_verify_signature"
+        },
+        {
+          "line": 299,
+          "call": "allowed.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "allowed.write_text(...)",
+          "in_function": "_verify_signature"
+        },
+        {
+          "line": 303,
+          "call": "subprocess.run",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.run(...)",
+          "in_function": "_verify_signature"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/usage_memory.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 8,
+      "sites": [
+        {
+          "line": 151,
+          "call": "workspace_root.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "workspace_root.mkdir(...)",
+          "in_function": "_publish_stats"
+        },
+        {
+          "line": 118,
+          "call": "memory.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "memory.mkdir(...)",
+          "in_function": "_mutate_memory"
+        },
+        {
+          "line": 169,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_publish_stats"
+        },
+        {
+          "line": 159,
+          "call": "prepared.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "prepared.open(...)",
+          "in_function": "_publish_stats"
+        },
+        {
+          "line": 160,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "_publish_stats"
+        },
+        {
+          "line": 448,
+          "call": "log_path.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "log_path.open(...)",
+          "in_function": "append"
+        },
+        {
+          "line": 449,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "append"
+        },
+        {
+          "line": 467,
+          "call": "log.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "log.open(...)",
+          "in_function": "reconcile"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/verification_inputs.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 1,
+      "sites": [
+        {
+          "line": 92,
+          "call": "value.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "value.replace(...)",
+          "in_function": "_pattern"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/vscode_model_bridge.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 6,
+      "sites": [
+        {
+          "line": 236,
+          "call": "state.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "state.mkdir(...)",
+          "in_function": "_gateway"
+        },
+        {
+          "line": 393,
+          "call": "state_root.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "state_root.mkdir(...)",
+          "in_function": "set_sandbox_mode"
+        },
+        {
+          "line": 411,
+          "call": "sys.stdout.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "sys.stdout.write(...)",
+          "in_function": "stream_chat"
+        },
+        {
+          "line": 408,
+          "call": "sys.stdout.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "sys.stdout.write(...)",
+          "in_function": "emit"
+        },
+        {
+          "line": 445,
+          "call": "sys.stdout.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "sys.stdout.write(...)",
+          "in_function": "<module>"
+        },
+        {
+          "line": 283,
+          "call": "execution_context.deadline_utc.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "execution_context.deadline_utc.replace(...)",
+          "in_function": "_request"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/workflow_studio.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation",
+        "process"
+      ],
+      "site_count": 7,
+      "sites": [
+        {
+          "line": 244,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "datetime.now(timezone.utc).isoformat(timespec='milliseconds').replace(...)",
+          "in_function": "_now"
+        },
+        {
+          "line": 627,
+          "call": "prepared_root.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "prepared_root.mkdir(...)",
+          "in_function": "_save_revision_locked"
+        },
+        {
+          "line": 1374,
+          "call": "task_root.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "task_root.mkdir(...)",
+          "in_function": "_run_node_attempt_inner"
+        },
+        {
+          "line": 116,
+          "call": "subprocess.run",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.run(...)",
+          "in_function": "_python_startup_margin"
+        },
+        {
+          "line": 684,
+          "call": "revision.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "revision.parent.mkdir(...)",
+          "in_function": "_save_revision_locked"
+        },
+        {
+          "line": 1052,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "expires.isoformat(timespec='milliseconds').replace(...)",
+          "in_function": "issue_approval"
+        },
+        {
+          "line": 1635,
+          "call": "result.stderr.text.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "result.stderr.text.replace(...)",
+          "in_function": "_run_node_attempt_inner"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/workspace_manager.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 37,
+      "sites": [
+        {
+          "line": 179,
+          "call": "path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.parent.mkdir(...)",
+          "in_function": "_write_new"
+        },
+        {
+          "line": 203,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_snapshot_and_replace"
+        },
+        {
+          "line": 220,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_replace_text_control"
+        },
+        {
+          "line": 591,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_bind_project_management"
+        },
+        {
+          "line": 759,
+          "call": "paths.root.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "paths.root.mkdir(...)",
+          "in_function": "initialize_workspace"
+        },
+        {
+          "line": 3100,
+          "call": "transaction.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "transaction.mkdir(...)",
+          "in_function": "rebuild_workspace_projections"
+        },
+        {
+          "line": 3101,
+          "call": "prepared.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "prepared.mkdir(...)",
+          "in_function": "rebuild_workspace_projections"
+        },
+        {
+          "line": 3102,
+          "call": "rollback.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "rollback.mkdir(...)",
+          "in_function": "rebuild_workspace_projections"
+        },
+        {
+          "line": 3108,
+          "call": "prepared_sessions.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "prepared_sessions.mkdir(...)",
+          "in_function": "rebuild_workspace_projections"
+        },
+        {
+          "line": 180,
+          "call": "path.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.open(...)",
+          "in_function": "_write_new"
+        },
+        {
+          "line": 181,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "_write_new"
+        },
+        {
+          "line": 193,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.relative_to(paths.tracking).as_posix().replace(...)",
+          "in_function": "_snapshot_and_replace"
+        },
+        {
+          "line": 208,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.relative_to(paths.tracking).as_posix().replace(...)",
+          "in_function": "_replace_text_control"
+        },
+        {
+          "line": 558,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_refresh_dashboard"
+        },
+        {
+          "line": 616,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_bind_project_management"
+        },
+        {
+          "line": 627,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_replace_seal"
+        },
+        {
+          "line": 629,
+          "call": "prepared.unlink",
+          "effect": "filesystem_mutation",
+          "destructive": true,
+          "target": "prepared.unlink(...)",
+          "in_function": "_replace_seal"
+        },
+        {
+          "line": 773,
+          "call": "directory.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "directory.mkdir(...)",
+          "in_function": "initialize_workspace"
+        },
+        {
+          "line": 897,
+          "call": "state_root.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "state_root.mkdir(...)",
+          "in_function": "_discover_projects_direct"
+        },
+        {
+          "line": 899,
+          "call": "memory.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "memory.mkdir(...)",
+          "in_function": "_discover_projects_direct"
+        },
+        {
+          "line": 1051,
+          "call": "project.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "project.mkdir(...)",
+          "in_function": "create_project"
+        },
+        {
+          "line": 3168,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "rebuild_workspace_projections"
+        },
+        {
+          "line": 3174,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "rebuild_workspace_projections"
+        },
+        {
+          "line": 623,
+          "call": "prepared.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "prepared.open(...)",
+          "in_function": "_replace_seal"
+        },
+        {
+          "line": 624,
+          "call": "handle.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "handle.write(...)",
+          "in_function": "_replace_seal"
+        },
+        {
+          "line": 1693,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "replace(...)",
+          "in_function": "ingest_memory"
+        },
+        {
+          "line": 2265,
+          "call": "destination.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "destination.parent.mkdir(...)",
+          "in_function": "reconcile_memory"
+        },
+        {
+          "line": 2266,
+          "call": "shutil.move",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "shutil.move(...)",
+          "in_function": "reconcile_memory"
+        },
+        {
+          "line": 3155,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.relative_to(paths.tracking).as_posix().replace(...)",
+          "in_function": "rebuild_workspace_projections"
+        },
+        {
+          "line": 3186,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "rebuild_workspace_projections"
+        },
+        {
+          "line": 586,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "_now().replace(...)",
+          "in_function": "_bind_project_management"
+        },
+        {
+          "line": 2388,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "replace(...)",
+          "in_function": "_materialize_workflow_payload"
+        },
+        {
+          "line": 3197,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "rebuild_workspace_projections"
+        },
+        {
+          "line": 197,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "_now().replace(...)",
+          "in_function": "_snapshot_and_replace"
+        },
+        {
+          "line": 212,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "_now().replace(...)",
+          "in_function": "_replace_text_control"
+        },
+        {
+          "line": 551,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "_now().replace(...)",
+          "in_function": "_refresh_dashboard"
+        },
+        {
+          "line": 601,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "_now().replace(...)",
+          "in_function": "_bind_project_management"
+        }
+      ],
+      "existing_contract_membership": [
+        "recoverable_reclamation"
+      ]
+    },
+    "runtime/world_state.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 2,
+      "sites": [
+        {
+          "line": 264,
+          "call": "prepared.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "prepared.write_text(...)",
+          "in_function": "write_world_state"
+        },
+        {
+          "line": 267,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "write_world_state"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "runtime/yaml_subject_files.py": {
+      "owner_subsystem": "runtime",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 4,
+      "sites": [
+        {
+          "line": 55,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "str(value).strip().lower().replace(...)",
+          "in_function": "_normalized_id"
+        },
+        {
+          "line": 252,
+          "call": "path.write_bytes",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.write_bytes(...)",
+          "in_function": "_write_idempotent"
+        },
+        {
+          "line": 326,
+          "call": "manifest_dir.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "manifest_dir.mkdir(...)",
+          "in_function": "ensure_yaml_subject_files"
+        },
+        {
+          "line": 271,
+          "call": "subject_root.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "subject_root.mkdir(...)",
+          "in_function": "ensure_yaml_subject_files"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "scripts/archive_project_map_history.py": {
+      "owner_subsystem": "scripts",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 9,
+      "sites": [
+        {
+          "line": 342,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_write_archive"
+        },
+        {
+          "line": 318,
+          "call": "temporary.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "temporary.open(...)",
+          "in_function": "_write_archive"
+        },
+        {
+          "line": 164,
+          "call": "path.unlink",
+          "effect": "filesystem_mutation",
+          "destructive": true,
+          "target": "path.unlink(...)",
+          "in_function": "reclaim_archived_inventory"
+        },
+        {
+          "line": 172,
+          "call": "path.rmdir",
+          "effect": "filesystem_mutation",
+          "destructive": true,
+          "target": "path.rmdir(...)",
+          "in_function": "reclaim_archived_inventory"
+        },
+        {
+          "line": 380,
+          "call": "archive.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "archive.open(...)",
+          "in_function": "_verify_archive"
+        },
+        {
+          "line": 455,
+          "call": "archive_root.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "archive_root.mkdir(...)",
+          "in_function": "apply"
+        },
+        {
+          "line": 495,
+          "call": "retained_lock.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "retained_lock.parent.mkdir(...)",
+          "in_function": "apply"
+        },
+        {
+          "line": 498,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "apply"
+        },
+        {
+          "line": 386,
+          "call": "archive.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "archive.open(...)",
+          "in_function": "_verify_archive"
+        }
+      ],
+      "existing_contract_membership": [
+        "recoverable_reclamation"
+      ]
+    },
+    "scripts/benchmark_local_models.py": {
+      "owner_subsystem": "scripts",
+      "effects": [
+        "filesystem_mutation",
+        "process"
+      ],
+      "site_count": 6,
+      "sites": [
+        {
+          "line": 53,
+          "call": "path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.parent.mkdir(...)",
+          "in_function": "_write_json_atomic"
+        },
+        {
+          "line": 56,
+          "call": "temporary.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "temporary.write_text(...)",
+          "in_function": "_write_json_atomic"
+        },
+        {
+          "line": 57,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_write_json_atomic"
+        },
+        {
+          "line": 72,
+          "call": "subprocess.run",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.run(...)",
+          "in_function": "_bench_supports_threads_batch"
+        },
+        {
+          "line": 84,
+          "call": "subprocess.Popen",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.Popen(...)",
+          "in_function": "_run_bounded"
+        },
+        {
+          "line": 60,
+          "call": "temporary.unlink",
+          "effect": "filesystem_mutation",
+          "destructive": true,
+          "target": "temporary.unlink(...)",
+          "in_function": "_write_json_atomic"
+        }
+      ],
+      "existing_contract_membership": [
+        "recoverable_reclamation"
+      ]
+    },
+    "scripts/bootstrap_usage_memory.py": {
+      "owner_subsystem": "scripts",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 3,
+      "sites": [
+        {
+          "line": 77,
+          "call": "normalized.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "normalized.replace(...)",
+          "in_function": "registry_subjects"
+        },
+        {
+          "line": 99,
+          "call": "base.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "base.mkdir(...)",
+          "in_function": "bootstrap"
+        },
+        {
+          "line": 103,
+          "call": "mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "base / subject_id.mkdir(...)",
+          "in_function": "bootstrap"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "scripts/build_artifact_reachability.py": {
+      "owner_subsystem": "scripts",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 1,
+      "sites": [
+        {
+          "line": 21,
+          "call": "publish_guarded_registry_projection",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "publish_guarded_registry_projection(...)",
+          "in_function": "main"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "scripts/build_cognitive_index.py": {
+      "owner_subsystem": "scripts",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 1,
+      "sites": [
+        {
+          "line": 62,
+          "call": "publish_guarded_registry_projection",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "publish_guarded_registry_projection(...)",
+          "in_function": "main"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "scripts/build_historical_external_references.py": {
+      "owner_subsystem": "scripts",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 1,
+      "sites": [
+        {
+          "line": 31,
+          "call": "publish_guarded_registry_projection",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "publish_guarded_registry_projection(...)",
+          "in_function": "main"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "scripts/build_provider_route_index.py": {
+      "owner_subsystem": "scripts",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 1,
+      "sites": [
+        {
+          "line": 22,
+          "call": "publish_guarded_registry_projection",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "publish_guarded_registry_projection(...)",
+          "in_function": "main"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "scripts/build_python_surface_ownership.py": {
+      "owner_subsystem": "scripts",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 1,
+      "sites": [
+        {
+          "line": 34,
+          "call": "publish_guarded_registry_projection",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "publish_guarded_registry_projection(...)",
+          "in_function": "main"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "scripts/build_registry_envelope_inventory.py": {
+      "owner_subsystem": "scripts",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 1,
+      "sites": [
+        {
+          "line": 459,
+          "call": "publish_guarded_registry_projection",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "publish_guarded_registry_projection(...)",
+          "in_function": "main"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "scripts/build_release_successor_configs.py": {
+      "owner_subsystem": "scripts",
+      "effects": [
+        "filesystem_mutation",
+        "process"
+      ],
+      "site_count": 6,
+      "sites": [
+        {
+          "line": 82,
+          "call": "subprocess.run",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.run(...)",
+          "in_function": "_git"
+        },
+        {
+          "line": 123,
+          "call": "path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.parent.mkdir(...)",
+          "in_function": "_write_new"
+        },
+        {
+          "line": 124,
+          "call": "path.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.write_text(...)",
+          "in_function": "_write_new"
+        },
+        {
+          "line": 640,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.path.relpath(root, automation_output.parent).replace(...)",
+          "in_function": "build"
+        },
+        {
+          "line": 670,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.path.relpath(root, stage_output.parent).replace(...)",
+          "in_function": "build"
+        },
+        {
+          "line": 703,
+          "call": "stage_output.unlink",
+          "effect": "filesystem_mutation",
+          "destructive": true,
+          "target": "stage_output.unlink(...)",
+          "in_function": "build"
+        }
+      ],
+      "existing_contract_membership": [
+        "recoverable_reclamation"
+      ]
+    },
+    "scripts/build_test_group_index.py": {
+      "owner_subsystem": "scripts",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 1,
+      "sites": [
+        {
+          "line": 25,
+          "call": "publish_guarded_registry_projection",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "publish_guarded_registry_projection(...)",
+          "in_function": "main"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "scripts/certify_local_model_profiles.py": {
+      "owner_subsystem": "scripts",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 4,
+      "sites": [
+        {
+          "line": 47,
+          "call": "path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.parent.mkdir(...)",
+          "in_function": "_write_json_atomic"
+        },
+        {
+          "line": 50,
+          "call": "temporary.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "temporary.write_text(...)",
+          "in_function": "_write_json_atomic"
+        },
+        {
+          "line": 51,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_write_json_atomic"
+        },
+        {
+          "line": 54,
+          "call": "temporary.unlink",
+          "effect": "filesystem_mutation",
+          "destructive": true,
+          "target": "temporary.unlink(...)",
+          "in_function": "_write_json_atomic"
+        }
+      ],
+      "existing_contract_membership": [
+        "recoverable_reclamation"
+      ]
+    },
+    "scripts/clean_source_export.py": {
+      "owner_subsystem": "scripts",
+      "effects": [
+        "filesystem_mutation",
+        "process"
+      ],
+      "site_count": 18,
+      "sites": [
+        {
+          "line": 387,
+          "call": "path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.parent.mkdir(...)",
+          "in_function": "_write_json"
+        },
+        {
+          "line": 388,
+          "call": "path.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.write_text(...)",
+          "in_function": "_write_json"
+        },
+        {
+          "line": 611,
+          "call": "subprocess.run",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.run(...)",
+          "in_function": "_run_candidate_command"
+        },
+        {
+          "line": 778,
+          "call": "write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stage / 'AUDIT_REPLAY_CONTRACT.json'.write_text(...)",
+          "in_function": "_materialize_candidate"
+        },
+        {
+          "line": 792,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "datetime.fromtimestamp(max((path.stat().st_mtime for path in included_files(root, output)), default=0), tz=timezone.utc).isoformat().replace(...)",
+          "in_function": "_materialize_candidate"
+        },
+        {
+          "line": 821,
+          "call": "write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stage / 'AUDIT_EXPORT_MANIFEST.json'.write_text(...)",
+          "in_function": "_materialize_candidate"
+        },
+        {
+          "line": 873,
+          "call": "output.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "output.parent.mkdir(...)",
+          "in_function": "create_clean_export"
+        },
+        {
+          "line": 488,
+          "call": "target.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.parent.mkdir(...)",
+          "in_function": "_rebuild_candidate_projections_unlocked"
+        },
+        {
+          "line": 489,
+          "call": "target.write_bytes",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.write_bytes(...)",
+          "in_function": "_rebuild_candidate_projections_unlocked"
+        },
+        {
+          "line": 737,
+          "call": "target.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.parent.mkdir(...)",
+          "in_function": "_materialize_candidate"
+        },
+        {
+          "line": 747,
+          "call": "target.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.parent.mkdir(...)",
+          "in_function": "_materialize_candidate"
+        },
+        {
+          "line": 760,
+          "call": "write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stage / 'AUDIT_ARTIFACTS/SHA256SUMS.txt'.write_text(...)",
+          "in_function": "_materialize_candidate"
+        },
+        {
+          "line": 768,
+          "call": "write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stage / 'AUDIT_BUNDLE_README.md'.write_text(...)",
+          "in_function": "_materialize_candidate"
+        },
+        {
+          "line": 974,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "create_clean_export"
+        },
+        {
+          "line": 996,
+          "call": "receipt_prepared.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "receipt_prepared.write_text(...)",
+          "in_function": "create_clean_export"
+        },
+        {
+          "line": 1001,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "create_clean_export"
+        },
+        {
+          "line": 664,
+          "call": "subprocess.run",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.run(...)",
+          "in_function": "query"
+        },
+        {
+          "line": 952,
+          "call": "archive.extractall",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "archive.extractall(...)",
+          "in_function": "create_clean_export"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "scripts/close_out_gap_dispositions.py": {
+      "owner_subsystem": "scripts",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 1,
+      "sites": [
+        {
+          "line": 174,
+          "call": "path.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.write_text(...)",
+          "in_function": "main"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "scripts/inventory_repair_reconciliation.py": {
+      "owner_subsystem": "scripts",
+      "effects": [
+        "filesystem_mutation",
+        "process"
+      ],
+      "site_count": 5,
+      "sites": [
+        {
+          "line": 20,
+          "call": "subprocess.check_output",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.check_output(...)",
+          "in_function": "git"
+        },
+        {
+          "line": 96,
+          "call": "options.output.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "options.output.open(...)",
+          "in_function": "main"
+        },
+        {
+          "line": 98,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "main"
+        },
+        {
+          "line": 67,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "raw.decode('utf-8-sig').replace(...)",
+          "in_function": "inventory"
+        },
+        {
+          "line": 70,
+          "call": "right.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "right.replace(...)",
+          "in_function": "inventory"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "scripts/pre_candidate_hygiene.py": {
+      "owner_subsystem": "scripts",
+      "effects": [
+        "filesystem_mutation",
+        "process"
+      ],
+      "site_count": 10,
+      "sites": [
+        {
+          "line": 123,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "datetime.now(timezone.utc).isoformat().replace(...)",
+          "in_function": "_now"
+        },
+        {
+          "line": 132,
+          "call": "path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.parent.mkdir(...)",
+          "in_function": "_atomic_json"
+        },
+        {
+          "line": 139,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_atomic_json"
+        },
+        {
+          "line": 690,
+          "call": "subprocess.run",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.run(...)",
+          "in_function": "_git"
+        },
+        {
+          "line": 134,
+          "call": "temporary.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "temporary.open(...)",
+          "in_function": "_atomic_json"
+        },
+        {
+          "line": 136,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "_atomic_json"
+        },
+        {
+          "line": 554,
+          "call": "quarantine_root.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "quarantine_root.mkdir(...)",
+          "in_function": "quarantine"
+        },
+        {
+          "line": 620,
+          "call": "destination.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "destination.parent.mkdir(...)",
+          "in_function": "quarantine"
+        },
+        {
+          "line": 621,
+          "call": "shutil.move",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "shutil.move(...)",
+          "in_function": "quarantine"
+        },
+        {
+          "line": 1066,
+          "call": "write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "root / REPORT_MD.write_text(...)",
+          "in_function": "main"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "scripts/probe_native_job_containment.py": {
+      "owner_subsystem": "scripts",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 5,
+      "sites": [
+        {
+          "line": 26,
+          "call": "owned.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "owned.mkdir(...)",
+          "in_function": "run_probe"
+        },
+        {
+          "line": 32,
+          "call": "child.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "child.write_text(...)",
+          "in_function": "run_probe"
+        },
+        {
+          "line": 35,
+          "call": "workload.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "workload.write_text(...)",
+          "in_function": "run_probe"
+        },
+        {
+          "line": 148,
+          "call": "destination.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "destination.open(...)",
+          "in_function": "run_probe"
+        },
+        {
+          "line": 150,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "run_probe"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "scripts/record_custody_correction.py": {
+      "owner_subsystem": "scripts",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 2,
+      "sites": [
+        {
+          "line": 156,
+          "call": "target.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "target.write_text(...)",
+          "in_function": "main"
+        },
+        {
+          "line": 145,
+          "call": "path.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.write_text(...)",
+          "in_function": "main"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "scripts/record_gap_0008_provenance.py": {
+      "owner_subsystem": "scripts",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 1,
+      "sites": [
+        {
+          "line": 111,
+          "call": "path.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.write_text(...)",
+          "in_function": "main"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "scripts/record_gap_completion_evidence.py": {
+      "owner_subsystem": "scripts",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 1,
+      "sites": [
+        {
+          "line": 201,
+          "call": "path.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.write_text(...)",
+          "in_function": "main"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "scripts/record_gap_completion_evidence_2.py": {
+      "owner_subsystem": "scripts",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 1,
+      "sites": [
+        {
+          "line": 113,
+          "call": "path.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.write_text(...)",
+          "in_function": "main"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "scripts/record_gap_dispositions.py": {
+      "owner_subsystem": "scripts",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 1,
+      "sites": [
+        {
+          "line": 200,
+          "call": "path.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.write_text(...)",
+          "in_function": "main"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "scripts/regenerate_projections.py": {
+      "owner_subsystem": "scripts",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 1,
+      "sites": [
+        {
+          "line": 177,
+          "call": "workspace_parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "workspace_parent.mkdir(...)",
+          "in_function": "run"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "scripts/rollout/compare_trees.py": {
+      "owner_subsystem": "scripts/rollout",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 2,
+      "sites": [
+        {
+          "line": 79,
+          "call": "args.output.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "args.output.parent.mkdir(...)",
+          "in_function": "main"
+        },
+        {
+          "line": 80,
+          "call": "args.output.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "args.output.write_text(...)",
+          "in_function": "main"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "scripts/rollout/integration_plan.py": {
+      "owner_subsystem": "scripts/rollout",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 2,
+      "sites": [
+        {
+          "line": 91,
+          "call": "owned.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "owned.mkdir(...)",
+          "in_function": "apply_plan"
+        },
+        {
+          "line": 132,
+          "call": "args.output.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "args.output.open(...)",
+          "in_function": "main"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "scripts/run_installed_operational_owner.py": {
+      "owner_subsystem": "scripts",
+      "effects": [
+        "filesystem_mutation",
+        "process"
+      ],
+      "site_count": 13,
+      "sites": [
+        {
+          "line": 73,
+          "call": "path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.parent.mkdir(...)",
+          "in_function": "_write_json"
+        },
+        {
+          "line": 83,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_write_json"
+        },
+        {
+          "line": 252,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "advance"
+        },
+        {
+          "line": 255,
+          "call": "paths.log.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "paths.log.parent.mkdir(...)",
+          "in_function": "start"
+        },
+        {
+          "line": 256,
+          "call": "paths.log.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "paths.log.open(...)",
+          "in_function": "start"
+        },
+        {
+          "line": 770,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "datetime.now(timezone.utc).isoformat().replace(...)",
+          "in_function": "execute"
+        },
+        {
+          "line": 78,
+          "call": "prepared.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "prepared.open(...)",
+          "in_function": "_write_json"
+        },
+        {
+          "line": 80,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "_write_json"
+        },
+        {
+          "line": 86,
+          "call": "prepared.unlink",
+          "effect": "filesystem_mutation",
+          "destructive": true,
+          "target": "prepared.unlink(...)",
+          "in_function": "_write_json"
+        },
+        {
+          "line": 247,
+          "call": "prepared.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "prepared.open(...)",
+          "in_function": "advance"
+        },
+        {
+          "line": 249,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "advance"
+        },
+        {
+          "line": 258,
+          "call": "subprocess.Popen",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.Popen(...)",
+          "in_function": "start"
+        },
+        {
+          "line": 191,
+          "call": "subprocess.run",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.run(...)",
+          "in_function": "wait"
+        }
+      ],
+      "existing_contract_membership": [
+        "recoverable_reclamation"
+      ]
+    },
+    "scripts/run_release_candidate.py": {
+      "owner_subsystem": "scripts",
+      "effects": [
+        "filesystem_mutation",
+        "process"
+      ],
+      "site_count": 12,
+      "sites": [
+        {
+          "line": 52,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "datetime.now(timezone.utc).isoformat().replace(...)",
+          "in_function": "_now"
+        },
+        {
+          "line": 63,
+          "call": "subprocess.run",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.run(...)",
+          "in_function": "_git_tag_target"
+        },
+        {
+          "line": 102,
+          "call": "subprocess.run",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.run(...)",
+          "in_function": "_validate_empty_git_index"
+        },
+        {
+          "line": 118,
+          "call": "subprocess.run",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.run(...)",
+          "in_function": "_git_output"
+        },
+        {
+          "line": 172,
+          "call": "path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.parent.mkdir(...)",
+          "in_function": "_atomic_json"
+        },
+        {
+          "line": 181,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_atomic_json"
+        },
+        {
+          "line": 176,
+          "call": "temporary.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "temporary.open(...)",
+          "in_function": "_atomic_json"
+        },
+        {
+          "line": 178,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "_atomic_json"
+        },
+        {
+          "line": 1066,
+          "call": "self.config.log_root.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "self.config.log_root.mkdir(...)",
+          "in_function": "run"
+        },
+        {
+          "line": 738,
+          "call": "text.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "text.replace(...)",
+          "in_function": "_iso_utc"
+        },
+        {
+          "line": 1081,
+          "call": "log.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "log.open(...)",
+          "in_function": "run"
+        },
+        {
+          "line": 1412,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "expires.isoformat().replace(...)",
+          "in_function": "admit"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "scripts/run_release_stage_owner.py": {
+      "owner_subsystem": "scripts",
+      "effects": [
+        "filesystem_mutation",
+        "network",
+        "process"
+      ],
+      "site_count": 21,
+      "sites": [
+        {
+          "line": 50,
+          "call": "replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "datetime.now(timezone.utc).isoformat().replace(...)",
+          "in_function": "_now"
+        },
+        {
+          "line": 94,
+          "call": "path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.parent.mkdir(...)",
+          "in_function": "atomic_json"
+        },
+        {
+          "line": 103,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "atomic_json"
+        },
+        {
+          "line": 98,
+          "call": "prepared.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "prepared.open(...)",
+          "in_function": "atomic_json"
+        },
+        {
+          "line": 100,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "atomic_json"
+        },
+        {
+          "line": 543,
+          "call": "path.parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.parent.mkdir(...)",
+          "in_function": "probe_output"
+        },
+        {
+          "line": 590,
+          "call": "config.log_dir.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "config.log_dir.mkdir(...)",
+          "in_function": "command"
+        },
+        {
+          "line": 651,
+          "call": "subprocess.run",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.run(...)",
+          "in_function": "git"
+        },
+        {
+          "line": 668,
+          "call": "subprocess.run",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.run(...)",
+          "in_function": "git_add_paths"
+        },
+        {
+          "line": 680,
+          "call": "subprocess.run",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.run(...)",
+          "in_function": "git_add_paths"
+        },
+        {
+          "line": 703,
+          "call": "subprocess.run",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.run(...)",
+          "in_function": "git_add_paths"
+        },
+        {
+          "line": 592,
+          "call": "log.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "log.open(...)",
+          "in_function": "command"
+        },
+        {
+          "line": 593,
+          "call": "subprocess.Popen",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.Popen(...)",
+          "in_function": "command"
+        },
+        {
+          "line": 712,
+          "call": "subprocess.run",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.run(...)",
+          "in_function": "git_add_paths"
+        },
+        {
+          "line": 970,
+          "call": "subprocess.run",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.run(...)",
+          "in_function": "list_installed_extensions"
+        },
+        {
+          "line": 548,
+          "call": "probe.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "probe.open(...)",
+          "in_function": "probe_output"
+        },
+        {
+          "line": 549,
+          "call": "stream.write",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "stream.write(...)",
+          "in_function": "probe_output"
+        },
+        {
+          "line": 554,
+          "call": "probe.unlink",
+          "effect": "filesystem_mutation",
+          "destructive": true,
+          "target": "probe.unlink(...)",
+          "in_function": "probe_output"
+        },
+        {
+          "line": 1134,
+          "call": "socket.gethostname",
+          "effect": "network",
+          "destructive": false,
+          "target": "socket.gethostname(...)",
+          "in_function": "execute"
+        },
+        {
+          "line": 609,
+          "call": "subprocess.run",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.run(...)",
+          "in_function": "command"
+        },
+        {
+          "line": 629,
+          "call": "subprocess.run",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.run(...)",
+          "in_function": "command"
+        }
+      ],
+      "existing_contract_membership": [
+        "recoverable_reclamation"
+      ]
+    },
+    "scripts/split_gap_0010.py": {
+      "owner_subsystem": "scripts",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 1,
+      "sites": [
+        {
+          "line": 127,
+          "call": "path.write_text",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.write_text(...)",
+          "in_function": "main"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "scripts/validate_certification_pipeline.py": {
+      "owner_subsystem": "scripts",
+      "effects": [
+        "filesystem_mutation",
+        "process"
+      ],
+      "site_count": 2,
+      "sites": [
+        {
+          "line": 196,
+          "call": "subprocess.run",
+          "effect": "process",
+          "destructive": false,
+          "target": "subprocess.run(...)",
+          "in_function": "_git"
+        },
+        {
+          "line": 189,
+          "call": "path.open",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "path.open(...)",
+          "in_function": "_sha256"
+        }
+      ],
+      "existing_contract_membership": []
+    },
+    "scripts/verify_release_publication.py": {
+      "owner_subsystem": "scripts",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "site_count": 7,
+      "sites": [
+        {
+          "line": 74,
+          "call": "parent.mkdir",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "parent.mkdir(...)",
+          "in_function": "_restore_release_tree"
+        },
+        {
+          "line": 79,
+          "call": "shutil.copytree",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "shutil.copytree(...)",
+          "in_function": "_restore_release_tree"
+        },
+        {
+          "line": 85,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_restore_release_tree"
+        },
+        {
+          "line": 83,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_restore_release_tree"
+        },
+        {
+          "line": 87,
+          "call": "shutil.rmtree",
+          "effect": "filesystem_mutation",
+          "destructive": true,
+          "target": "shutil.rmtree(...)",
+          "in_function": "_restore_release_tree"
+        },
+        {
+          "line": 94,
+          "call": "shutil.rmtree",
+          "effect": "filesystem_mutation",
+          "destructive": true,
+          "target": "shutil.rmtree(...)",
+          "in_function": "_restore_release_tree"
+        },
+        {
+          "line": 90,
+          "call": "os.replace",
+          "effect": "filesystem_mutation",
+          "destructive": false,
+          "target": "os.replace(...)",
+          "in_function": "_restore_release_tree"
+        }
+      ],
+      "existing_contract_membership": [
+        "recoverable_reclamation"
+      ]
+    }
+  }
+}

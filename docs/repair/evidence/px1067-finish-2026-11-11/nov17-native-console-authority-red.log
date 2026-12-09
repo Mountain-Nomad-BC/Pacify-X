@@ -1,0 +1,29 @@
+✖ registered production host defers project writes then publishes native task authority (6.8925ms)
+✔ native durable restart advances epoch and fences a real stale writer without changing bytes (38.794ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 175.7618
+
+✖ failing tests:
+
+test at tests\task-store-generation-custody.test.js:22:1
+✖ registered production host defers project writes then publishes native task authority (6.8925ms)
+  AssertionError [ERR_ASSERTION]: actual console task must be visible at the native bridge authority path
+      at TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\task-store-generation-custody.test.js:28:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.start (node:internal/test_runner/test:1177:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+

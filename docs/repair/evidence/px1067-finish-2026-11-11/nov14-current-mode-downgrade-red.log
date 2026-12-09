@@ -1,0 +1,166 @@
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+_ test_authoritative_current_campaign_cannot_downgrade_to_legacy_mode[raw_start] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-863t6ars/pytest-of-Ben/pytest-0/test_authoritative_current_cam0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002333E76F010>
+entry = 'raw_start'
+
+    @pytest.mark.parametrize('entry',['raw_start','receipt','config','execute'])
+    def test_authoritative_current_campaign_cannot_downgrade_to_legacy_mode(tmp_path,monkeypatch,entry):
+        from types import SimpleNamespace
+        from scripts import run_installed_operational_owner as owner
+        config=_config(tmp_path)
+        _write(tmp_path/'policies/rev1xx-validation.json',{'schema_version':'px.validation-basis/1.0',
+            'basis':'current_implementation','authority':'OWNER-FRESH-VALIDATION-001','campaign_id':'fixture-current-policy'})
+        def forbidden(*args,**kwargs):pytest.fail('a current campaign cannot enter legacy launch or claim')
+        monkeypatch.setattr('subprocess.Popen',forbidden)
+        monkeypatch.setattr(owner.ProductionEffects,'claim',forbidden)
+        with pytest.raises((OwnerBlocked,ValueError),match='current|mode'):
+>           if entry=='raw_start':owner.ProductionEffects().start(config,'windows',config.windows)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_run_installed_operational_owner.py:578: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\run_installed_operational_owner.py:267: in start
+    process = subprocess.Popen(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = (['node', 'extension/scripts/run-installed-vsix-smoke.js', '--engine-root', 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pac...-X-finish-20261111\\pacifyx-863t6ars\\pytest-of-Ben\\pytest-0\\test_authoritative_current_cam0\\candidate.vsix', ...],)
+kwargs = {'cwd': WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-863t6ars/pytest-of-Ben/pytest-0/...n\\pytest-0\\test_authoritative_current_cam0\\windows.log' mode='x' encoding='utf-8'>, 'stderr': -2, 'text': True, ...}
+
+>   def forbidden(*args,**kwargs):pytest.fail('a current campaign cannot enter legacy launch or claim')
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: a current campaign cannot enter legacy launch or claim
+
+tests\test_run_installed_operational_owner.py:574: Failed
+_ test_authoritative_current_campaign_cannot_downgrade_to_legacy_mode[receipt] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-863t6ars/pytest-of-Ben/pytest-0/test_authoritative_current_cam1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002333E76DB90>
+entry = 'receipt'
+
+    @pytest.mark.parametrize('entry',['raw_start','receipt','config','execute'])
+    def test_authoritative_current_campaign_cannot_downgrade_to_legacy_mode(tmp_path,monkeypatch,entry):
+        from types import SimpleNamespace
+        from scripts import run_installed_operational_owner as owner
+        config=_config(tmp_path)
+        _write(tmp_path/'policies/rev1xx-validation.json',{'schema_version':'px.validation-basis/1.0',
+            'basis':'current_implementation','authority':'OWNER-FRESH-VALIDATION-001','campaign_id':'fixture-current-policy'})
+        def forbidden(*args,**kwargs):pytest.fail('a current campaign cannot enter legacy launch or claim')
+        monkeypatch.setattr('subprocess.Popen',forbidden)
+        monkeypatch.setattr(owner.ProductionEffects,'claim',forbidden)
+        with pytest.raises((OwnerBlocked,ValueError),match='current|mode'):
+            if entry=='raw_start':owner.ProductionEffects().start(config,'windows',config.windows)
+            elif entry=='execute':owner.execute(config)
+            elif entry=='receipt':
+>               release,identity=owner._identity(config)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_run_installed_operational_owner.py:581: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\run_installed_operational_owner.py:292: in _identity
+    release = _object(
+scripts\run_installed_operational_owner.py:54: in _object
+    value = json.loads(path.read_text(encoding="utf-8"))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-863t6ars/pytest-of-Ben/pytest-0/test_aut...essing-order/current-campaigns/0261befd6b7bcd1c805495d916946c6f5e7e5c327e6fe27dc764bf08de4a1537/release-identity.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-863t6ars\\pytest-of-Ben\\pytest-0\\test_authoritative_current_cam1\\.agentic_engineering_os_px\\processing-order\\current-campaigns\\0261befd6b7bcd1c805495d916946c6f5e7e5c327e6fe27dc764bf08de4a1537\\release-identity.json'
+
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1044: FileNotFoundError
+_ test_authoritative_current_campaign_cannot_downgrade_to_legacy_mode[config] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-863t6ars/pytest-of-Ben/pytest-0/test_authoritative_current_cam2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002333E8BBDD0>
+entry = 'config'
+
+    @pytest.mark.parametrize('entry',['raw_start','receipt','config','execute'])
+    def test_authoritative_current_campaign_cannot_downgrade_to_legacy_mode(tmp_path,monkeypatch,entry):
+        from types import SimpleNamespace
+        from scripts import run_installed_operational_owner as owner
+        config=_config(tmp_path)
+        _write(tmp_path/'policies/rev1xx-validation.json',{'schema_version':'px.validation-basis/1.0',
+            'basis':'current_implementation','authority':'OWNER-FRESH-VALIDATION-001','campaign_id':'fixture-current-policy'})
+        def forbidden(*args,**kwargs):pytest.fail('a current campaign cannot enter legacy launch or claim')
+        monkeypatch.setattr('subprocess.Popen',forbidden)
+        monkeypatch.setattr(owner.ProductionEffects,'claim',forbidden)
+>       with pytest.raises((OwnerBlocked,ValueError),match='current|mode'):
+E       Failed: DID NOT RAISE any of (OwnerBlocked, ValueError)
+
+tests\test_run_installed_operational_owner.py:577: Failed
+_ test_authoritative_current_campaign_cannot_downgrade_to_legacy_mode[execute] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-863t6ars/pytest-of-Ben/pytest-0/test_authoritative_current_cam3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002333E852190>
+entry = 'execute'
+
+    @pytest.mark.parametrize('entry',['raw_start','receipt','config','execute'])
+    def test_authoritative_current_campaign_cannot_downgrade_to_legacy_mode(tmp_path,monkeypatch,entry):
+        from types import SimpleNamespace
+        from scripts import run_installed_operational_owner as owner
+        config=_config(tmp_path)
+        _write(tmp_path/'policies/rev1xx-validation.json',{'schema_version':'px.validation-basis/1.0',
+            'basis':'current_implementation','authority':'OWNER-FRESH-VALIDATION-001','campaign_id':'fixture-current-policy'})
+        def forbidden(*args,**kwargs):pytest.fail('a current campaign cannot enter legacy launch or claim')
+        monkeypatch.setattr('subprocess.Popen',forbidden)
+        monkeypatch.setattr(owner.ProductionEffects,'claim',forbidden)
+        with pytest.raises((OwnerBlocked,ValueError),match='current|mode'):
+            if entry=='raw_start':owner.ProductionEffects().start(config,'windows',config.windows)
+>           elif entry=='execute':owner.execute(config)
+                                  ^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_run_installed_operational_owner.py:579: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\run_installed_operational_owner.py:710: in execute
+    release, identity = _identity(config)
+                        ^^^^^^^^^^^^^^^^^
+scripts\run_installed_operational_owner.py:292: in _identity
+    release = _object(
+scripts\run_installed_operational_owner.py:54: in _object
+    value = json.loads(path.read_text(encoding="utf-8"))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-863t6ars/pytest-of-Ben/pytest-0/test_aut...essing-order/current-campaigns/0261befd6b7bcd1c805495d916946c6f5e7e5c327e6fe27dc764bf08de4a1537/release-identity.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-863t6ars\\pytest-of-Ben\\pytest-0\\test_authoritative_current_cam3\\.agentic_engineering_os_px\\processing-order\\current-campaigns\\0261befd6b7bcd1c805495d916946c6f5e7e5c327e6fe27dc764bf08de4a1537\\release-identity.json'
+
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1044: FileNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/test_run_installed_operational_owner.py::test_authoritative_current_campaign_cannot_downgrade_to_legacy_mode[raw_start]
+FAILED tests/test_run_installed_operational_owner.py::test_authoritative_current_campaign_cannot_downgrade_to_legacy_mode[receipt]
+FAILED tests/test_run_installed_operational_owner.py::test_authoritative_current_campaign_cannot_downgrade_to_legacy_mode[config]
+FAILED tests/test_run_installed_operational_owner.py::test_authoritative_current_campaign_cannot_downgrade_to_legacy_mode[execute]
+4 failed, 23 deselected in 0.48s
+

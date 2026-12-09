@@ -1,0 +1,83 @@
+{
+  "producer": "scripts/phase0_inventory.py",
+  "current_sha256": "1cd0bc6de65800d9ba027a0888c478e5441be983c46d5ffe3a530ec9e17e3476",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "1cd0bc6de65800d9ba027a0888c478e5441be983c46d5ffe3a530ec9e17e3476"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "import json",
+    "import re"
+  ],
+  "candidate_calls": [
+    {
+      "line": 45,
+      "expression": "relative[:-3].replace(\"/\", \".\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 109,
+      "expression": "out.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 110,
+      "expression": "out.write_text(json.dumps(result, indent=2, sort_keys=True) + \"\\n\", encoding=\"utf-8\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [
+      "CONFINED_REPOSITORY_ROOT_DESTINATION"
+    ],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance",
+      "evidence"
+    ],
+    "producer": "scripts/phase0_inventory.py",
+    "unresolved_targets": [
+      {
+        "call": "out.write_text",
+        "line": 110,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "out"
+      },
+      {
+        "line": 45,
+        "reason": "call_not_resolved"
+      }
+    ],
+    "write_calls": [
+      [
+        109,
+        "out.parent.mkdir(parents=True, exist_ok=True)"
+      ],
+      [
+        110,
+        "out.write_text(json.dumps(result, indent=2, sort_keys=True) + '\\n', encoding='utf-8')"
+      ],
+      [
+        45,
+        "relative[:-3].replace('/', '.')"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__phase0_inventory",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

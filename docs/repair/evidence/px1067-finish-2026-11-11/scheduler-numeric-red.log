@@ -1,0 +1,240 @@
+.                                                                [100%]
+================================== FAILURES ===================================
+_ CapabilitySchedulerTests.test_invalid_resource_claims_never_become_dispatch_plans (resource='cpu_cores', location='capacity') _
+
+self = <tests.test_capability_scheduler.CapabilitySchedulerTests testMethod=test_invalid_resource_claims_never_become_dispatch_plans>
+
+    def test_invalid_resource_claims_never_become_dispatch_plans(self) -> None:
+        for resource, value in (("cpu_cores", float("inf")),
+                                ("ram_gb", float("nan")),
+                                ("disk_gb", 10 ** 400),
+                                ("gpu_count", 0.5)):
+            for location in ("capacity", "task"):
+                with self.subTest(resource=resource, location=location):
+                    payload = {"resources": {"cpu_cores": 2, "gpu_count": 1},
+                               "workload": {"tasks": [task("invalid")]}}
+                    destination = (payload["resources"] if location == "capacity"
+                                   else payload["workload"]["tasks"][0]["resources"])
+                    destination[resource] = value
+                    result = simulate_schedule(payload)
+>                   self.assertFalse(result["valid"], result)
+E                   AssertionError: True is not false : {'valid': True, 'observe_only': True, 'completed': ['invalid'], 'failed': [], 'events': [{'event': 'would_dispatch', 'task_id': 'invalid', 'score': 0.27, 'factors': {'priority': 0.5, 'deadline_pressure': 0.0, 'dependency_unblock': 0.0, 'aging': 0.0, 'success_rate': 0.5, 'quality': 0.5, 'cost_efficiency': 0.5}, 'resources': {'cpu_cores': 1.0, 'ram_gb': 0.0, 'gpu_count': 0, 'vram_gb': 0.0, 'disk_gb': 0.0, 'network': 'none'}, 'idempotency_key': None}, {'event': 'simulated_completion', 'task_id': 'invalid', 'evidence': {'simulation': True, 'acceptance_preserved': True, 'executor_not_invoked': True}}], 'stalled': False, 'decision_hash': 'cb6478820fcda923ad1d39c6ff07e78f938db4f12eb257995a99b714f5c88c2a', 'execution_authority': 'none; dispatch events are plans only'}
+
+tests\test_capability_scheduler.py:154: AssertionError
+_ CapabilitySchedulerTests.test_invalid_resource_claims_never_become_dispatch_plans (resource='cpu_cores', location='task') _
+
+self = <tests.test_capability_scheduler.CapabilitySchedulerTests testMethod=test_invalid_resource_claims_never_become_dispatch_plans>
+
+    def test_invalid_resource_claims_never_become_dispatch_plans(self) -> None:
+        for resource, value in (("cpu_cores", float("inf")),
+                                ("ram_gb", float("nan")),
+                                ("disk_gb", 10 ** 400),
+                                ("gpu_count", 0.5)):
+            for location in ("capacity", "task"):
+                with self.subTest(resource=resource, location=location):
+                    payload = {"resources": {"cpu_cores": 2, "gpu_count": 1},
+                               "workload": {"tasks": [task("invalid")]}}
+                    destination = (payload["resources"] if location == "capacity"
+                                   else payload["workload"]["tasks"][0]["resources"])
+                    destination[resource] = value
+                    result = simulate_schedule(payload)
+                    self.assertFalse(result["valid"], result)
+>                   self.assertTrue(result["errors"])
+                                    ^^^^^^^^^^^^^^^^
+E                   KeyError: 'errors'
+
+tests\test_capability_scheduler.py:155: KeyError
+_ CapabilitySchedulerTests.test_invalid_resource_claims_never_become_dispatch_plans (resource='ram_gb', location='capacity') _
+
+self = <tests.test_capability_scheduler.CapabilitySchedulerTests testMethod=test_invalid_resource_claims_never_become_dispatch_plans>
+
+    def test_invalid_resource_claims_never_become_dispatch_plans(self) -> None:
+        for resource, value in (("cpu_cores", float("inf")),
+                                ("ram_gb", float("nan")),
+                                ("disk_gb", 10 ** 400),
+                                ("gpu_count", 0.5)):
+            for location in ("capacity", "task"):
+                with self.subTest(resource=resource, location=location):
+                    payload = {"resources": {"cpu_cores": 2, "gpu_count": 1},
+                               "workload": {"tasks": [task("invalid")]}}
+                    destination = (payload["resources"] if location == "capacity"
+                                   else payload["workload"]["tasks"][0]["resources"])
+                    destination[resource] = value
+                    result = simulate_schedule(payload)
+                    self.assertFalse(result["valid"], result)
+>                   self.assertTrue(result["errors"])
+                                    ^^^^^^^^^^^^^^^^
+E                   KeyError: 'errors'
+
+tests\test_capability_scheduler.py:155: KeyError
+_ CapabilitySchedulerTests.test_invalid_resource_claims_never_become_dispatch_plans (resource='ram_gb', location='task') _
+
+self = <tests.test_capability_scheduler.CapabilitySchedulerTests testMethod=test_invalid_resource_claims_never_become_dispatch_plans>
+
+    def test_invalid_resource_claims_never_become_dispatch_plans(self) -> None:
+        for resource, value in (("cpu_cores", float("inf")),
+                                ("ram_gb", float("nan")),
+                                ("disk_gb", 10 ** 400),
+                                ("gpu_count", 0.5)):
+            for location in ("capacity", "task"):
+                with self.subTest(resource=resource, location=location):
+                    payload = {"resources": {"cpu_cores": 2, "gpu_count": 1},
+                               "workload": {"tasks": [task("invalid")]}}
+                    destination = (payload["resources"] if location == "capacity"
+                                   else payload["workload"]["tasks"][0]["resources"])
+                    destination[resource] = value
+                    result = simulate_schedule(payload)
+                    self.assertFalse(result["valid"], result)
+>                   self.assertTrue(result["errors"])
+                                    ^^^^^^^^^^^^^^^^
+E                   KeyError: 'errors'
+
+tests\test_capability_scheduler.py:155: KeyError
+_ CapabilitySchedulerTests.test_invalid_resource_claims_never_become_dispatch_plans (resource='disk_gb', location='capacity') _
+
+self = <tests.test_capability_scheduler.CapabilitySchedulerTests testMethod=test_invalid_resource_claims_never_become_dispatch_plans>
+
+    def test_invalid_resource_claims_never_become_dispatch_plans(self) -> None:
+        for resource, value in (("cpu_cores", float("inf")),
+                                ("ram_gb", float("nan")),
+                                ("disk_gb", 10 ** 400),
+                                ("gpu_count", 0.5)):
+            for location in ("capacity", "task"):
+                with self.subTest(resource=resource, location=location):
+                    payload = {"resources": {"cpu_cores": 2, "gpu_count": 1},
+                               "workload": {"tasks": [task("invalid")]}}
+                    destination = (payload["resources"] if location == "capacity"
+                                   else payload["workload"]["tasks"][0]["resources"])
+                    destination[resource] = value
+>                   result = simulate_schedule(payload)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_capability_scheduler.py:153: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+runtime\capability_scheduler.py:347: in simulate_schedule
+    Resources.from_mapping(payload.get("resources", {})),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cls = <class 'runtime.capability_scheduler.Resources'>
+value = {'cpu_cores': 2, 'gpu_count': 1, 'disk_gb': 100000000000000000...0000000000000000000}
+
+    @classmethod
+    def from_mapping(cls, value: Mapping[str, Any] | None) -> "Resources":
+        value = value or {}
+        fields = cls.__dataclass_fields__
+        numeric_fields = ("cpu_cores", "ram_gb", "gpu_count", "vram_gb", "disk_gb")
+        result: dict[str, Any] = {}
+        for name, field in fields.items():
+            val = value.get(name, field.default)
+            if name in numeric_fields:
+                if isinstance(val, bool):
+                    raise ValueError(f"{name} must be a non-negative number, not bool")
+                try:
+>                   num = float(val)
+                          ^^^^^^^^^^
+E                   OverflowError: int too large to convert to float
+
+runtime\capability_scheduler.py:57: OverflowError
+_ CapabilitySchedulerTests.test_invalid_resource_claims_never_become_dispatch_plans (resource='disk_gb', location='task') _
+
+self = <tests.test_capability_scheduler.CapabilitySchedulerTests testMethod=test_invalid_resource_claims_never_become_dispatch_plans>
+
+    def test_invalid_resource_claims_never_become_dispatch_plans(self) -> None:
+        for resource, value in (("cpu_cores", float("inf")),
+                                ("ram_gb", float("nan")),
+                                ("disk_gb", 10 ** 400),
+                                ("gpu_count", 0.5)):
+            for location in ("capacity", "task"):
+                with self.subTest(resource=resource, location=location):
+                    payload = {"resources": {"cpu_cores": 2, "gpu_count": 1},
+                               "workload": {"tasks": [task("invalid")]}}
+                    destination = (payload["resources"] if location == "capacity"
+                                   else payload["workload"]["tasks"][0]["resources"])
+                    destination[resource] = value
+>                   result = simulate_schedule(payload)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_capability_scheduler.py:153: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+runtime\capability_scheduler.py:354: in simulate_schedule
+    scheduler.add(Task.from_mapping(value))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+runtime\capability_scheduler.py:120: in from_mapping
+    values["resources"] = Resources.from_mapping(value.get("resources"))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cls = <class 'runtime.capability_scheduler.Resources'>
+value = {'cpu_cores': 1, 'disk_gb': 100000000000000000...0000000000000000000}
+
+    @classmethod
+    def from_mapping(cls, value: Mapping[str, Any] | None) -> "Resources":
+        value = value or {}
+        fields = cls.__dataclass_fields__
+        numeric_fields = ("cpu_cores", "ram_gb", "gpu_count", "vram_gb", "disk_gb")
+        result: dict[str, Any] = {}
+        for name, field in fields.items():
+            val = value.get(name, field.default)
+            if name in numeric_fields:
+                if isinstance(val, bool):
+                    raise ValueError(f"{name} must be a non-negative number, not bool")
+                try:
+>                   num = float(val)
+                          ^^^^^^^^^^
+E                   OverflowError: int too large to convert to float
+
+runtime\capability_scheduler.py:57: OverflowError
+_ CapabilitySchedulerTests.test_invalid_resource_claims_never_become_dispatch_plans (resource='gpu_count', location='capacity') _
+
+self = <tests.test_capability_scheduler.CapabilitySchedulerTests testMethod=test_invalid_resource_claims_never_become_dispatch_plans>
+
+    def test_invalid_resource_claims_never_become_dispatch_plans(self) -> None:
+        for resource, value in (("cpu_cores", float("inf")),
+                                ("ram_gb", float("nan")),
+                                ("disk_gb", 10 ** 400),
+                                ("gpu_count", 0.5)):
+            for location in ("capacity", "task"):
+                with self.subTest(resource=resource, location=location):
+                    payload = {"resources": {"cpu_cores": 2, "gpu_count": 1},
+                               "workload": {"tasks": [task("invalid")]}}
+                    destination = (payload["resources"] if location == "capacity"
+                                   else payload["workload"]["tasks"][0]["resources"])
+                    destination[resource] = value
+                    result = simulate_schedule(payload)
+>                   self.assertFalse(result["valid"], result)
+E                   AssertionError: True is not false : {'valid': True, 'observe_only': True, 'completed': ['invalid'], 'failed': [], 'events': [{'event': 'would_dispatch', 'task_id': 'invalid', 'score': 0.27, 'factors': {'priority': 0.5, 'deadline_pressure': 0.0, 'dependency_unblock': 0.0, 'aging': 0.0, 'success_rate': 0.5, 'quality': 0.5, 'cost_efficiency': 0.5}, 'resources': {'cpu_cores': 1.0, 'ram_gb': 0.0, 'gpu_count': 0, 'vram_gb': 0.0, 'disk_gb': 0.0, 'network': 'none'}, 'idempotency_key': None}, {'event': 'simulated_completion', 'task_id': 'invalid', 'evidence': {'simulation': True, 'acceptance_preserved': True, 'executor_not_invoked': True}}], 'stalled': False, 'decision_hash': 'cb6478820fcda923ad1d39c6ff07e78f938db4f12eb257995a99b714f5c88c2a', 'execution_authority': 'none; dispatch events are plans only'}
+
+tests\test_capability_scheduler.py:154: AssertionError
+_ CapabilitySchedulerTests.test_invalid_resource_claims_never_become_dispatch_plans (resource='gpu_count', location='task') _
+
+self = <tests.test_capability_scheduler.CapabilitySchedulerTests testMethod=test_invalid_resource_claims_never_become_dispatch_plans>
+
+    def test_invalid_resource_claims_never_become_dispatch_plans(self) -> None:
+        for resource, value in (("cpu_cores", float("inf")),
+                                ("ram_gb", float("nan")),
+                                ("disk_gb", 10 ** 400),
+                                ("gpu_count", 0.5)):
+            for location in ("capacity", "task"):
+                with self.subTest(resource=resource, location=location):
+                    payload = {"resources": {"cpu_cores": 2, "gpu_count": 1},
+                               "workload": {"tasks": [task("invalid")]}}
+                    destination = (payload["resources"] if location == "capacity"
+                                   else payload["workload"]["tasks"][0]["resources"])
+                    destination[resource] = value
+                    result = simulate_schedule(payload)
+>                   self.assertFalse(result["valid"], result)
+E                   AssertionError: True is not false : {'valid': True, 'observe_only': True, 'completed': ['invalid'], 'failed': [], 'events': [{'event': 'would_dispatch', 'task_id': 'invalid', 'score': 0.27, 'factors': {'priority': 0.5, 'deadline_pressure': 0.0, 'dependency_unblock': 0.0, 'aging': 0.0, 'success_rate': 0.5, 'quality': 0.5, 'cost_efficiency': 0.5}, 'resources': {'cpu_cores': 1.0, 'ram_gb': 0.0, 'gpu_count': 0, 'vram_gb': 0.0, 'disk_gb': 0.0, 'network': 'none'}, 'idempotency_key': None}, {'event': 'simulated_completion', 'task_id': 'invalid', 'evidence': {'simulation': True, 'acceptance_preserved': True, 'executor_not_invoked': True}}], 'stalled': False, 'decision_hash': 'cb6478820fcda923ad1d39c6ff07e78f938db4f12eb257995a99b714f5c88c2a', 'execution_authority': 'none; dispatch events are plans only'}
+
+tests\test_capability_scheduler.py:154: AssertionError
+=========================== short test summary info ===========================
+SUBFAILED(resource='cpu_cores', location='capacity') tests/test_capability_scheduler.py::CapabilitySchedulerTests::test_invalid_resource_claims_never_become_dispatch_plans
+SUBFAILED(resource='cpu_cores', location='task') tests/test_capability_scheduler.py::CapabilitySchedulerTests::test_invalid_resource_claims_never_become_dispatch_plans
+SUBFAILED(resource='ram_gb', location='capacity') tests/test_capability_scheduler.py::CapabilitySchedulerTests::test_invalid_resource_claims_never_become_dispatch_plans
+SUBFAILED(resource='ram_gb', location='task') tests/test_capability_scheduler.py::CapabilitySchedulerTests::test_invalid_resource_claims_never_become_dispatch_plans
+SUBFAILED(resource='disk_gb', location='capacity') tests/test_capability_scheduler.py::CapabilitySchedulerTests::test_invalid_resource_claims_never_become_dispatch_plans
+SUBFAILED(resource='disk_gb', location='task') tests/test_capability_scheduler.py::CapabilitySchedulerTests::test_invalid_resource_claims_never_become_dispatch_plans
+SUBFAILED(resource='gpu_count', location='capacity') tests/test_capability_scheduler.py::CapabilitySchedulerTests::test_invalid_resource_claims_never_become_dispatch_plans
+SUBFAILED(resource='gpu_count', location='task') tests/test_capability_scheduler.py::CapabilitySchedulerTests::test_invalid_resource_claims_never_become_dispatch_plans
+8 failed, 1 passed in 0.20s
+

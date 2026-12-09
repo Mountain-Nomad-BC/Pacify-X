@@ -1,0 +1,77 @@
+[
+  {
+    "schema_version": "px.operational-gap-ledger-event/1.0",
+    "sequence": 36369,
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036369",
+    "event_type": "work_checkpoint",
+    "timestamp": "2026-10-30T01:05:47.321617Z",
+    "actor": "codex",
+    "previous_event_sha256": "2e0947788ba530f118007838b6821a65ef34f7481400068da24a419e6ef5e7e1",
+    "payload": {
+      "active_gap_id": "PX-OS-1067",
+      "evidence": [
+        {
+          "artifact_sha256": "cb4e3a503b71fb07d2207195968c7641c6eb67ca5bd655aa5edb16be1f4c1823",
+          "artifact_size": 37501,
+          "claim": "User continues project repairs; trace reviewed producer fingerprint provenance without changing review approvals or generated registries.",
+          "reference": "docs/repair/REV1XX_DAY1_FULL_HANDOFF_2026-10-29.md"
+        }
+      ],
+      "learned": "User continues project repairs; trace reviewed producer fingerprint provenance without changing review approvals or generated registries.",
+      "newly_discovered_gap_ids": [],
+      "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+      "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036367",
+      "unresolved_branch_gap_ids": []
+    },
+    "event_sha256": "a079b0fa2dcc08c5fc59f9c2907b2bf7bca5f1be379b197269d88cd38fa25951"
+  },
+  {
+    "schema_version": "px.operational-gap-ledger-event/1.0",
+    "sequence": 36370,
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036370",
+    "event_type": "work_admitted",
+    "timestamp": "2026-10-30T01:05:47.837775Z",
+    "actor": "codex",
+    "previous_event_sha256": "a079b0fa2dcc08c5fc59f9c2907b2bf7bca5f1be379b197269d88cd38fa25951",
+    "payload": {
+      "authority": "User resumes full Day1 handoff; existing repair campaign and Codex host authority.",
+      "checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036369",
+      "effect_scopes": [
+        {
+          "effect": "read",
+          "scope": [
+            "C:/Users/Ben/Documents/bootstrap_project/Pacify-X",
+            "C:/Users/Ben/AppData/Local/Temp/Pacify-X-day1-owned"
+          ]
+        },
+        {
+          "effect": "write",
+          "scope": [
+            "C:/Users/Ben/Documents/bootstrap_project/Pacify-X",
+            "C:/Users/Ben/AppData/Local/Temp/Pacify-X-day1-owned"
+          ]
+        },
+        {
+          "effect": "execute",
+          "scope": [
+            "Bounded read-only Git provenance investigation of reviewed custody fingerprints; retain evidence and handoff; no product changes, generated refresh, network, install, service, deletion, staging or certification"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_sha256": "cb4e3a503b71fb07d2207195968c7641c6eb67ca5bd655aa5edb16be1f4c1823",
+          "artifact_size": 37501,
+          "claim": "User continues project repairs; trace reviewed producer fingerprint provenance without changing review approvals or generated registries.",
+          "reference": "docs/repair/REV1XX_DAY1_FULL_HANDOFF_2026-10-29.md"
+        }
+      ],
+      "expected_effect": "Compare reviewed digests with current raw and normalized bytes and reachable historical Git blobs; retain exact per-file provenance, uncertainty and continuation instructions.",
+      "expires_utc": "2026-10-30T03:05:44.936811+00:00",
+      "gap_id": "PX-OS-1067",
+      "rollback": "Revert only this disproved source change; preserve inherited work and failed proof; do not change generated projections.",
+      "session_id": "day1-custody-provenance-20261029"
+    },
+    "event_sha256": "054cf69e3835f57f710749bfef5704d582d0f68e21a2fbb52b1d29bbd873066b"
+  }
+]

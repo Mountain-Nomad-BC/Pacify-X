@@ -1,0 +1,69 @@
+{
+ "closures": [
+  {
+   "producer": "scripts/probe_native_job_containment.py",
+   "reason": "authorized_output_root",
+   "run": "74 files created inside the sandbox, 0 escaping paths"
+  }
+ ],
+ "generated_utc": "2026-11-06",
+ "head": "33edd1ec",
+ "limits": [
+  "No pin was edited.",
+  "No approval was created.",
+  "The observation is evidence for one run per mode, not a universal confinement proof."
+ ],
+ "outcome": "1 more closure; the observation route is now exhausted for the current skeleton.",
+ "regression_introduced_and_reverted": {
+  "action": "Reverted. Those trees are deliberately not copied. A producer that needs them cannot be observed by this harness without a per-producer skeleton, which is fixture work rather than closure work.",
+  "attempt": "Widened the sandbox skeleton to copy `.px/` and `extension/` so `admit_capability_mining_skills.py` could reach its write path.",
+  "consequence": "`sanitize_tree.py` then walked the whole shipped skill tree and timed out at 120 s, breaking an existing case."
+ },
+ "route_status": {
+  "conclusion": "The observation route has closed 9 producers. The remaining 18 are idempotent and cannot be observed writing without an inconsistent fixture; the other 7 need input trees the harness deliberately does not copy. Further progress on this route is fixture engineering, not closure engineering.",
+  "ineligible_mixed_effects": 4,
+  "pending_but_idempotent": 18,
+  "pending_needing_fixture": 7,
+  "resolved": 9,
+  "total_candidates": 38
+ },
+ "schema_version": "px.px1067-observation-route/3.0",
+ "survey_result": {
+  "explanation": "Of the 20 pending producers, only two write anything in a full sandbox copy. The other 18 are idempotent \u2014 they reconcile a tree that is already consistent, so they exit 0 and write nothing. That is correct behaviour, not a failure, but it means they cannot be observed writing without a deliberately inconsistent fixture.",
+  "producers_surveyed": 20,
+  "wrote_nothing": 18,
+  "wrote_output": 2,
+  "wrote_output_list": [
+   "scripts/migration/admit_capability_mining_skills.py",
+   "scripts/probe_native_job_containment.py"
+  ]
+ },
+ "verification": {
+  "census_after": {
+   "effect_records": 1581,
+   "gate_findings": 323,
+   "gate_valid": false,
+   "mutating_producers": 359,
+   "producers_any_effect": 365,
+   "resolved": 239,
+   "unresolved": 120
+  },
+  "census_before": {
+   "effect_records": 1581,
+   "gate_findings": 323,
+   "gate_valid": false,
+   "mutating_producers": 359,
+   "producers_any_effect": 365,
+   "resolved": 238,
+   "unresolved": 121
+  },
+  "delta_attribution": {
+   "explanation": "Exactly the one intended producer. Nothing lost, nothing added.",
+   "gained": [
+    "scripts/probe_native_job_containment.py"
+   ],
+   "lost": []
+  },
+  "tests": "131 passed, 1 failed (the gate test that must stay red)"
+ }
+}

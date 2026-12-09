@@ -1,0 +1,98 @@
+{
+  "producer": "scripts/build_claims.py",
+  "current_sha256": "468f8e278f7f0de67090a51e8573d525df313afa138ed29f49881341dc3671b5",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "468f8e278f7f0de67090a51e8573d525df313afa138ed29f49881341dc3671b5"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "from runtime.build_claims import CLAIMS_PATH, expected_build_claims, update_readme_claims, validate_build_claims",
+    "import argparse",
+    "import json",
+    "import os",
+    "import sys"
+  ],
+  "candidate_calls": [
+    {
+      "line": 34,
+      "expression": "target.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 36,
+      "expression": "temporary.open(\"x\", encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 37,
+      "expression": "json.dump(claims, stream, indent=2)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 38,
+      "expression": "stream.write(\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 41,
+      "expression": "os.replace(temporary, target)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [
+      "CONFINED_REPOSITORY_ROOT_DESTINATION"
+    ],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance",
+      "evidence"
+    ],
+    "producer": "scripts/build_claims.py",
+    "unresolved_targets": [
+      {
+        "call": "os.replace",
+        "line": 41,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "os"
+      },
+      {
+        "call": "temporary.open",
+        "line": 36,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "temporary"
+      }
+    ],
+    "write_calls": [
+      [
+        34,
+        "target.parent.mkdir(parents=True, exist_ok=True)"
+      ],
+      [
+        41,
+        "os.replace(temporary, target)"
+      ],
+      [
+        36,
+        "temporary.open('x', encoding='utf-8', newline='\\n')"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__build_claims",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

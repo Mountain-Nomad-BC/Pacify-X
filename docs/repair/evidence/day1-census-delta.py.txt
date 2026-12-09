@@ -1,0 +1,65 @@
+"""Which producers disappeared when the isoformat fix landed, and did any lose a real effect?
+
+The census fell by 4 producers and 28 records. A decrease is only acceptable if every lost record
+was a string transformation. This lists them, with the call and the source line, so the claim can be
+checked rather than asserted.
+
+Run:  .venv-repair\\Scripts\\python.exe docs/repair/evidence/day1-census-delta.py.txt
+"""
+from __future__ import annotations
+
+import collections
+import importlib.util
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd().resolve()
+sys.path.insert(0, str(ROOT))
+
+from runtime import effect_surface as working  # noqa: E402
+
+
+def head_module():
+    import runtime
+
+    name = "runtime._delta_head"
+    source = subprocess.run(
+        ["git", "show", "HEAD:runtime/effect_surface.py"],
+        cwd=ROOT, capture_output=True, check=True).stdout.decode("utf-8")
+    module = importlib.util.module_from_spec(
+        importlib.util.spec_from_loader(name, loader=None))
+    module.__package__ = "runtime"
+    sys.modules[name] = module
+    try:
+        exec(compile(source, "<HEAD>", "exec"), module.__dict__)
+        return module
+    finally:
+        sys.modules.pop(name, None)
+
+
+def main() -> int:
+    head = head_module()
+    head_records = {(r["path"], r["line"], r["call"]) for r in head.discover_effect_surfaces(ROOT)}
+    work_records = {(r["path"], r["line"], r["call"])
+                    for r in working.discover_effect_surfaces(ROOT)}
+
+    lost = sorted(head_records - work_records)
+    gained = sorted(work_records - head_records)
+
+    print(f"records HEAD={len(head_records)} WORK={len(work_records)}")
+    print(f"lost={len(lost)} gained={len(gained)}")
+    print()
+    print("LOST calls by name:", dict(collections.Counter(call for _p, _l, call in lost)))
+    print("GAINED calls by name:", dict(collections.Counter(call for _p, _l, call in gained)))
+    print()
+    lost_producers = sorted({path for path, _line, _call in lost}
+                            - {path for path, _line, _call in gained})
+    print("producers lost entirely:", len(lost_producers))
+    for path in lost_producers:
+        print("  ", path)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,41 @@
+{
+  "schema_version": "px.repair-progress/1.0",
+  "reviewed_original_sources": 110,
+  "remaining_original_sources": 18,
+  "proposal": {
+    "path": "docs/repair/evidence/px1067-finish-2026-11-11/owner-acceptance-batch-1-revision2.json",
+    "sha256": "b4349c8dadaa6db253e7c6ec1d61321e9bbf3d947cc3db7615e990befc7686d5",
+    "state": "unsigned_stale_do_not_apply",
+    "mismatches": [
+      {
+        "path": "scripts/build_contract_ownership_registry.py",
+        "proposal_sha256": "1997de2a898cccecd9f34892efaa3a8628688a35dfe45da293300bc4ecb1df03",
+        "current_sha256": "9afd53d60c51b0db2076fd620f4335051d51c530221f6a77ba92f68e4546ccb1"
+      }
+    ]
+  },
+  "publication_owner_unchanged": true,
+  "human_approval_created": false,
+  "pins_updated": false,
+  "supplemental_repairs": [
+    {
+      "path": "runtime/release_distribution.py",
+      "source_sha256": "1ac17249d6815a756f89ca8b8c8d33f973742141f24d6b4c4401b4eb93a2bc6e",
+      "review_scope": "bounded differential repair; not full fresh source acceptance or part of original 128",
+      "finding": "Glob-prefix ancestry admitted unselected regular files into the bounded walk byte charge.",
+      "repair": "Exclude proven unselected regular files while preserving directories, links/reparse rejection, selected membership and all limits.",
+      "tests": "projection-byte-budget-red: 1 failed 1 passed; projection-byte-budget-green: 53 passed 1 deselected; execution-placement: 48 passed; studio-memory-graph: 12 chunks passed before subsequent containment/source changes"
+    }
+  ],
+  "preimage_limit": "test_regenerate_projections_admission.py.before.txt and test_projection_process_custody.py.before.txt were captured after new regression additions and before production repair; they are not preimages of all test edits.",
+  "preserved_backup": {
+    "restored_missing_exact_images": 44,
+    "receipt": "preserved-backup-repair.json",
+    "provenance": "retained recovery inventory and historical HEAD Git blob independently matched before exclusive creation; original deletion intent unknown",
+    "other_inherited_deletions_untouched": true
+  },
+  "deployed": false,
+  "certified": false,
+  "release_profile_run": false,
+  "live_package_or_install_run": false
+}

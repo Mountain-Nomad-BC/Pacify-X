@@ -1,0 +1,25 @@
+{
+  "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036463",
+  "evidence": [
+    {
+      "claim": "All 84 unresolved scripts/ producers classified from actual source: zero compatible with the reports/ grant, seven conditionally compatible, thirty-three different-root, forty-four unresolved across three causes. The grant remains pending and unactivated; nothing was registered.",
+      "reference": "docs/repair/evidence/day1-destination-audit.json"
+    },
+    {
+      "claim": "Delegated-write coverage gap quantified: nine producers publish exclusively through publish_guarded_registry_projection and can never be covered by an output-root contract.",
+      "reference": "docs/repair/evidence/day1-b6-destination-matrix.md"
+    },
+    {
+      "claim": "build_partition_campaign_report.py audited although outside the 84: its --output is optional with no default and establishes no reports/ destination; behaviour and defaults unchanged.",
+      "reference": "docs/repair/evidence/day1-b6-destination-matrix.md"
+    },
+    {
+      "claim": "No grant activated, no producer registered, no source, default, guard, policy or registry change was made.",
+      "reference": "docs/repair/evidence/day1-audit-annotation.json"
+    }
+  ],
+  "gap_id": "PX-OS-1067",
+  "outcome": "completed",
+  "outcome_note": "Scope completed: every one of the 84 producers carries a destination classification supported by source evidence, and the reports/ grant is reported as having zero eligible candidates rather than being forced. The gap remains blocked on B6 (no producer adopts reports/, and nine need a delegated-publication disposition), B7 (runtime-state ownership), B2, B5, and the held B4 retirement mutation. Ledger schema admits only completed/cancelled/superseded; partial/blocked is recorded here and in the checkpoint.",
+  "session_id": "day1-destination-audit-20261101"
+}

@@ -1,0 +1,160 @@
+{
+  "producer": "scripts/inventory/build_archive_inventory.py",
+  "current_sha256": "4ee7035c4d3f10d6ffb01c57e7e12b56af9d8640c6c82b82220325f4542de1fd",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "4ee7035c4d3f10d6ffb01c57e7e12b56af9d8640c6c82b82220325f4542de1fd"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from dataclasses import asdict, dataclass",
+    "from pathlib import Path",
+    "from typing import Iterable, Sequence",
+    "from zipfile import BadZipFile, LargeZipFile, ZipFile",
+    "import argparse",
+    "import hashlib",
+    "import json",
+    "import re",
+    "import stat"
+  ],
+  "candidate_calls": [
+    {
+      "line": 78,
+      "expression": "_CONTROL_CHARACTERS.sub(\"_\", redacted).replace(\"\\\\\", \"/\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 88,
+      "expression": "part.replace(\":\", \"_\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 93,
+      "expression": "sanitize_relative_path(value).replace(\"/\", \"_\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 97,
+      "expression": "value.replace(\"\\\\\", \"/\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 102,
+      "expression": "value.replace(\"\\\\\", \"/\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 124,
+      "expression": "path.open(\"rb\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 333,
+      "expression": "maps_dir.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 343,
+      "expression": "(maps_dir / f\"archive-{map_id}.json\").write_text(\n            json.dumps(payload, indent=2, sort_keys=True) + \"\\n\", encoding=\"utf-8\"\n        )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 423,
+      "expression": "args.output.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 424,
+      "expression": "args.output.write_text(\n        json.dumps(report, indent=2, sort_keys=True) + \"\\n\", encoding=\"utf-8\"\n    )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [
+      "CONFINED_REPOSITORY_ROOT_DESTINATION",
+      "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+    ],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance"
+    ],
+    "producer": "scripts/inventory/build_archive_inventory.py",
+    "unresolved_targets": [
+      {
+        "line": 78,
+        "reason": "call_not_resolved"
+      },
+      {
+        "line": 93,
+        "reason": "call_not_resolved"
+      },
+      {
+        "line": 343,
+        "reason": "call_not_resolved"
+      },
+      {
+        "call": "part.replace",
+        "line": 88,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "part"
+      }
+    ],
+    "write_calls": [
+      [
+        78,
+        "_CONTROL_CHARACTERS.sub('_', redacted).replace('\\\\', '/')"
+      ],
+      [
+        93,
+        "sanitize_relative_path(value).replace('/', '_')"
+      ],
+      [
+        97,
+        "value.replace('\\\\', '/')"
+      ],
+      [
+        333,
+        "maps_dir.mkdir(parents=True, exist_ok=True)"
+      ],
+      [
+        423,
+        "args.output.parent.mkdir(parents=True, exist_ok=True)"
+      ],
+      [
+        424,
+        "args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + '\\n', encoding='utf-"
+      ],
+      [
+        124,
+        "path.open('rb')"
+      ],
+      [
+        343,
+        "(maps_dir / f'archive-{map_id}.json').write_text(json.dumps(payload, indent=2, sort_keys=T"
+      ],
+      [
+        88,
+        "part.replace(':', '_')"
+      ],
+      [
+        102,
+        "value.replace('\\\\', '/')"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__inventory__build_archive_inventory",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

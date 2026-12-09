@@ -1,0 +1,92 @@
+{
+  "schema_version": "px.day1-contract-corpus-diagnosis/1.0",
+  "timestamp_utc": "2026-10-29T14:40:00Z",
+  "status": "RED_NOT_A_PASS",
+  "subject": "testing-governance item 3 — test_contract_corpus_is_exposed_as_an_auditable_boundary",
+  "observed": {
+    "corpus_schema_count": 214,
+    "published_ownership_records": 197,
+    "declared_contract_count": 197,
+    "unowned_paths": 17,
+    "builder_error": "ValueError: contract has no ownership rule: contracts/workflow-model-group-node-config.schema.json",
+    "prior_diagnosis_log": "docs/repair/evidence/resume10-day1-governance-remaining-diagnosis.log"
+  },
+  "findings": [
+    {
+      "id": "stale-projection",
+      "claim": "Sixteen of the seventeen unowned paths already have authored ownership rules in scripts/build_contract_ownership_registry.py (ROOT_OWNERS, SEMANTIC_DIR_OWNERS, OPERATIONS_DIR_OWNERS/PRODUCERS/TESTS). The published registry/contract_ownership.json simply predates those rules.",
+      "paths": [
+        "contracts/models/execution-generation-vector.schema.json",
+        "contracts/models/generation-bound-verdict.schema.json",
+        "contracts/models/governed-exception.schema.json",
+        "contracts/models/member-execution-input.schema.json",
+        "contracts/models/model-branch-artifact.schema.json",
+        "contracts/models/model-execution-group.schema.json",
+        "contracts/models/model-group-preparation.schema.json",
+        "contracts/models/model-router-preset-format.schema.json",
+        "contracts/models/model-router-preset.schema.json",
+        "contracts/models/work-disposition.schema.json",
+        "contracts/operations/remote-provider-profile.schema.json",
+        "contracts/remote_model_attachment.schema.json",
+        "contracts/semantic/compact-address-record.schema.json",
+        "contracts/semantic/locator-record.schema.json",
+        "contracts/semantic/relation-record.schema.json",
+        "contracts/semantic/source-census-binding.schema.json"
+      ],
+      "verdict": "The builder cannot be run to prove this because it fails closed on the seventeenth path. Proven by static inspection of the rule tables only; no projection was regenerated."
+    },
+    {
+      "id": "orphaned-contract",
+      "claim": "contracts/workflow-model-group-node-config.schema.json declares a valid $id and a coherent title/description for a prepared-model-group node config, but has no runtime consumer, no producer, no schema $ref from any other contract, and no ownership rule. Its documented semantics are already enforced natively by runtime/workflow_group_config.py.",
+      "checks": {
+        "references_in_runtime_scripts_builders_registry": 0,
+        "references_in_tests": 0,
+        "schema_ref_from_other_contracts": 0,
+        "has_id": true,
+        "schema_sha256": "a437644949ff2eb00eb24dfeb05a935fac716139a7eede1658eb9b9b830857a5",
+        "schema_bytes": 4627,
+        "preserved_copy": "docs/repair/evidence/day1-contract-corpus-orphan-schema.txt"
+      },
+      "native_peer": "runtime/workflow_group_config.py:validate_prepared_group_node_config",
+      "prior_finding": "docs/repair/HANDOFF_RESUME16_2026-10-27.md section 2.2 already reported it as newly added, referenced by nothing, and deliberately left unowned rather than inventing an owner."
+    }
+  ],
+  "disposition_attempted": "Do not invent an owner. Delete the orphaned schema under this admitted session and reconcile the published ownership image to the builder; the remaining sixteen then have authored rules. Deleting it does not weaken runtime enforcement, which lives in runtime/workflow_group_config.py.",
+  "outcome": "PARTIAL_AND_REVERTED",
+  "what_happened": [
+    "The orphaned schema was deleted after its exact bytes were preserved at docs/repair/evidence/day1-contract-corpus-orphan-schema.txt (sha256 a437644949ff2eb00eb24dfeb05a935fac716139a7eede1658eb9b9b830857a5).",
+    "Reconciling beyond that was blocked: scripts/build_contract_ownership_registry.py has no admitted-publication main(); tests/test_guarded_projection_callers.py requires one for it, so no admitted path exists to publish registry/contract_ownership.json. A draft main() was written and reverted.",
+    "That file is in the inherited dirty tree and its authored rule tables have drifted from tests/test_contract_ownership_registry.py (remote-provider-profile enforcement value, generation-vector producers and consumers). Repairing one assertion cascaded into unrelated contract records, so those source and test edits were reverted with git checkout.",
+    "All source and test edits are reverted. Only the orphan deletion, its preserved bytes and this evidence remain as working-tree changes."
+  ],
+  "real_work_identified": [
+    "Give scripts/build_contract_ownership_registry.py an admitted main() consistent with the other guarded builders (it alone exits with the typed GuardedProjectionError instead of parser SystemExit).",
+    "Reconcile the declared producer/consumer/enforcement tables with tests/test_contract_ownership_registry.py and with actual runtime readers, then publish the registry through the admitted boundary."
+  ],
+  "state_after_revert": {
+    "corpus_schema_count": 213,
+    "published_owned": 197,
+    "unowned_remaining": 16,
+    "builder_result": "scripts/build_contract_ownership_registry.build() now completes and returns 213 records (it previously raised on the orphan path), but the published image is unchanged because no admitted publication path exists",
+    "unowned_paths": [
+      "contracts/models/execution-generation-vector.schema.json",
+      "contracts/models/generation-bound-verdict.schema.json",
+      "contracts/models/governed-exception.schema.json",
+      "contracts/models/member-execution-input.schema.json",
+      "contracts/models/model-branch-artifact.schema.json",
+      "contracts/models/model-execution-group.schema.json",
+      "contracts/models/model-group-preparation.schema.json",
+      "contracts/models/model-router-preset-format.schema.json",
+      "contracts/models/model-router-preset.schema.json",
+      "contracts/models/work-disposition.schema.json",
+      "contracts/operations/remote-provider-profile.schema.json",
+      "contracts/remote_model_attachment.schema.json",
+      "contracts/semantic/compact-address-record.schema.json",
+      "contracts/semantic/locator-record.schema.json",
+      "contracts/semantic/relation-record.schema.json",
+      "contracts/semantic/source-census-binding.schema.json"
+    ]
+  },
+  "open_decision_for_the_user": "Deleting a shipped, correctly-authored contract schema is more consequential than the repair implied: contracts/ is packaged, the schema is published, and the campaign is not at a reconciliation stage. Options are (1) reinstate it and instead record a deliberate ownership decision, (2) keep the removal and complete the admitted-publication path so the corpus and registry agree, or (3) treat it as a follow-up card.",
+  "not_claimed": "No projection refresh, no validation pass, no certification. The contract-corpus finding remains open; only a governed testing-governance run could close it."
+}

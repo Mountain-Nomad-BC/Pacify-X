@@ -1,0 +1,21 @@
+{
+  "schema_version": "px.producer-source-review/1.0",
+  "recorded_utc": "2026-11-21T06:20:21.402Z",
+  "path": "runtime/release_process_custody.py",
+  "reviewer": "engineering-agent",
+  "review_kind": "complete_source_fresh_review",
+  "historical_revision": null,
+  "historical_sha256": null,
+  "historical_comparison": "unavailable; pinned Git blob is unreachable",
+  "source_sha256": "846db92576b15361fd519aaf9400f3b229c07bd2756b6b95b7fc9651bc22a8da",
+  "change_summary": "Reviewed the complete current 18,570-byte release-custody source. Current release commands require a commissioned host, exact admission scopes and closed argv roles; source identity and authority are rechecked around native process execution. Successful completion requires bounded output and verified process-tree closure. Post-launch ambiguity remains fenced rather than converted to success.",
+  "classification_assessment": "The producer retains gated release-command effects and is not ordinary unguarded mutation. One focused test executed only the disposable validate command under fixture authorities and native process containment. No package-build, installation, or release publication was performed; this does not establish production release acceptance.",
+  "validation": {
+    "python": "3.14.10",
+    "command": "python -m pytest tests/test_release_stage_owner.py tests/test_release_candidate_driver.py -k 'release_admission or current_release_command or native_release_setup_failure or native_release_role or current_driver_admission' -q",
+    "result": "15 passed, 82 deselected in 14.62s"
+  },
+  "status": "fresh_source_review_complete_owner_acceptance_pending",
+  "owner_approval": false,
+  "pin_updated": false
+}

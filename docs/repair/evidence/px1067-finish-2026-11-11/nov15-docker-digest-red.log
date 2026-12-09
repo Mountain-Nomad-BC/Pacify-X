@@ -1,0 +1,352 @@
+FFFFFFFFFF.                                                              [100%]
+================================== FAILURES ===================================
+_ test_inspect_requires_one_exact_manifest_identity_and_reference[annotation-only] _
+
+mutation = 'annotation-only'
+
+    @pytest.mark.parametrize("mutation", ["annotation-only", "legacy-descriptor", "conflicting-field",
+                                        "missing-tags", "wrong-reference", "duplicate-tags",
+                                        "invalid-created", "invalid-config", "multiple-models"])
+    def test_inspect_requires_one_exact_manifest_identity_and_reference(mutation):
+        payload = {"id": DIGEST, "tags": ["ai/m"], "created": 0, "config": {"format": "gguf"}}
+        if mutation == "annotation-only":
+            payload["id"] = "sha256:" + "b" * 64
+            payload["config"]["unrelated_digest"] = DIGEST
+        elif mutation == "legacy-descriptor":
+            payload = {"Descriptor": {"digest": DIGEST}}
+        elif mutation == "conflicting-field":
+            payload["Descriptor"] = {"digest": "sha256:" + "b" * 64}
+        elif mutation == "missing-tags":
+            payload.pop("tags")
+        elif mutation == "wrong-reference":
+            payload["tags"] = ["ai/different"]
+        elif mutation == "duplicate-tags":
+            payload["tags"] = ["ai/m", "ai/m"]
+        elif mutation == "invalid-created":
+            payload["created"] = True
+        elif mutation == "invalid-config":
+            payload["config"] = []
+        else:
+            payload = [payload, payload]
+        runner = lambda argv, timeout: CommandResult(0, json.dumps(payload).encode(), b"")
+        interlock = ModelResourceInterlock(max_ram_commit_bytes=100, max_vram_commit_bytes=100)
+        runtime = DockerModelRuntime(ROOT, interlock=interlock, policy=_enabled_policy(), command_runner=runner)
+        plan = runtime.plan(model_id="m", model_ref="ai/m", oci_digest=DIGEST)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_docker_model_runtime.py:102: Failed
+_ test_inspect_requires_one_exact_manifest_identity_and_reference[legacy-descriptor] _
+
+mutation = 'legacy-descriptor'
+
+    @pytest.mark.parametrize("mutation", ["annotation-only", "legacy-descriptor", "conflicting-field",
+                                        "missing-tags", "wrong-reference", "duplicate-tags",
+                                        "invalid-created", "invalid-config", "multiple-models"])
+    def test_inspect_requires_one_exact_manifest_identity_and_reference(mutation):
+        payload = {"id": DIGEST, "tags": ["ai/m"], "created": 0, "config": {"format": "gguf"}}
+        if mutation == "annotation-only":
+            payload["id"] = "sha256:" + "b" * 64
+            payload["config"]["unrelated_digest"] = DIGEST
+        elif mutation == "legacy-descriptor":
+            payload = {"Descriptor": {"digest": DIGEST}}
+        elif mutation == "conflicting-field":
+            payload["Descriptor"] = {"digest": "sha256:" + "b" * 64}
+        elif mutation == "missing-tags":
+            payload.pop("tags")
+        elif mutation == "wrong-reference":
+            payload["tags"] = ["ai/different"]
+        elif mutation == "duplicate-tags":
+            payload["tags"] = ["ai/m", "ai/m"]
+        elif mutation == "invalid-created":
+            payload["created"] = True
+        elif mutation == "invalid-config":
+            payload["config"] = []
+        else:
+            payload = [payload, payload]
+        runner = lambda argv, timeout: CommandResult(0, json.dumps(payload).encode(), b"")
+        interlock = ModelResourceInterlock(max_ram_commit_bytes=100, max_vram_commit_bytes=100)
+        runtime = DockerModelRuntime(ROOT, interlock=interlock, policy=_enabled_policy(), command_runner=runner)
+        plan = runtime.plan(model_id="m", model_ref="ai/m", oci_digest=DIGEST)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_docker_model_runtime.py:102: Failed
+_ test_inspect_requires_one_exact_manifest_identity_and_reference[conflicting-field] _
+
+mutation = 'conflicting-field'
+
+    @pytest.mark.parametrize("mutation", ["annotation-only", "legacy-descriptor", "conflicting-field",
+                                        "missing-tags", "wrong-reference", "duplicate-tags",
+                                        "invalid-created", "invalid-config", "multiple-models"])
+    def test_inspect_requires_one_exact_manifest_identity_and_reference(mutation):
+        payload = {"id": DIGEST, "tags": ["ai/m"], "created": 0, "config": {"format": "gguf"}}
+        if mutation == "annotation-only":
+            payload["id"] = "sha256:" + "b" * 64
+            payload["config"]["unrelated_digest"] = DIGEST
+        elif mutation == "legacy-descriptor":
+            payload = {"Descriptor": {"digest": DIGEST}}
+        elif mutation == "conflicting-field":
+            payload["Descriptor"] = {"digest": "sha256:" + "b" * 64}
+        elif mutation == "missing-tags":
+            payload.pop("tags")
+        elif mutation == "wrong-reference":
+            payload["tags"] = ["ai/different"]
+        elif mutation == "duplicate-tags":
+            payload["tags"] = ["ai/m", "ai/m"]
+        elif mutation == "invalid-created":
+            payload["created"] = True
+        elif mutation == "invalid-config":
+            payload["config"] = []
+        else:
+            payload = [payload, payload]
+        runner = lambda argv, timeout: CommandResult(0, json.dumps(payload).encode(), b"")
+        interlock = ModelResourceInterlock(max_ram_commit_bytes=100, max_vram_commit_bytes=100)
+        runtime = DockerModelRuntime(ROOT, interlock=interlock, policy=_enabled_policy(), command_runner=runner)
+        plan = runtime.plan(model_id="m", model_ref="ai/m", oci_digest=DIGEST)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_docker_model_runtime.py:102: Failed
+_ test_inspect_requires_one_exact_manifest_identity_and_reference[missing-tags] _
+
+mutation = 'missing-tags'
+
+    @pytest.mark.parametrize("mutation", ["annotation-only", "legacy-descriptor", "conflicting-field",
+                                        "missing-tags", "wrong-reference", "duplicate-tags",
+                                        "invalid-created", "invalid-config", "multiple-models"])
+    def test_inspect_requires_one_exact_manifest_identity_and_reference(mutation):
+        payload = {"id": DIGEST, "tags": ["ai/m"], "created": 0, "config": {"format": "gguf"}}
+        if mutation == "annotation-only":
+            payload["id"] = "sha256:" + "b" * 64
+            payload["config"]["unrelated_digest"] = DIGEST
+        elif mutation == "legacy-descriptor":
+            payload = {"Descriptor": {"digest": DIGEST}}
+        elif mutation == "conflicting-field":
+            payload["Descriptor"] = {"digest": "sha256:" + "b" * 64}
+        elif mutation == "missing-tags":
+            payload.pop("tags")
+        elif mutation == "wrong-reference":
+            payload["tags"] = ["ai/different"]
+        elif mutation == "duplicate-tags":
+            payload["tags"] = ["ai/m", "ai/m"]
+        elif mutation == "invalid-created":
+            payload["created"] = True
+        elif mutation == "invalid-config":
+            payload["config"] = []
+        else:
+            payload = [payload, payload]
+        runner = lambda argv, timeout: CommandResult(0, json.dumps(payload).encode(), b"")
+        interlock = ModelResourceInterlock(max_ram_commit_bytes=100, max_vram_commit_bytes=100)
+        runtime = DockerModelRuntime(ROOT, interlock=interlock, policy=_enabled_policy(), command_runner=runner)
+        plan = runtime.plan(model_id="m", model_ref="ai/m", oci_digest=DIGEST)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_docker_model_runtime.py:102: Failed
+_ test_inspect_requires_one_exact_manifest_identity_and_reference[wrong-reference] _
+
+mutation = 'wrong-reference'
+
+    @pytest.mark.parametrize("mutation", ["annotation-only", "legacy-descriptor", "conflicting-field",
+                                        "missing-tags", "wrong-reference", "duplicate-tags",
+                                        "invalid-created", "invalid-config", "multiple-models"])
+    def test_inspect_requires_one_exact_manifest_identity_and_reference(mutation):
+        payload = {"id": DIGEST, "tags": ["ai/m"], "created": 0, "config": {"format": "gguf"}}
+        if mutation == "annotation-only":
+            payload["id"] = "sha256:" + "b" * 64
+            payload["config"]["unrelated_digest"] = DIGEST
+        elif mutation == "legacy-descriptor":
+            payload = {"Descriptor": {"digest": DIGEST}}
+        elif mutation == "conflicting-field":
+            payload["Descriptor"] = {"digest": "sha256:" + "b" * 64}
+        elif mutation == "missing-tags":
+            payload.pop("tags")
+        elif mutation == "wrong-reference":
+            payload["tags"] = ["ai/different"]
+        elif mutation == "duplicate-tags":
+            payload["tags"] = ["ai/m", "ai/m"]
+        elif mutation == "invalid-created":
+            payload["created"] = True
+        elif mutation == "invalid-config":
+            payload["config"] = []
+        else:
+            payload = [payload, payload]
+        runner = lambda argv, timeout: CommandResult(0, json.dumps(payload).encode(), b"")
+        interlock = ModelResourceInterlock(max_ram_commit_bytes=100, max_vram_commit_bytes=100)
+        runtime = DockerModelRuntime(ROOT, interlock=interlock, policy=_enabled_policy(), command_runner=runner)
+        plan = runtime.plan(model_id="m", model_ref="ai/m", oci_digest=DIGEST)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_docker_model_runtime.py:102: Failed
+_ test_inspect_requires_one_exact_manifest_identity_and_reference[duplicate-tags] _
+
+mutation = 'duplicate-tags'
+
+    @pytest.mark.parametrize("mutation", ["annotation-only", "legacy-descriptor", "conflicting-field",
+                                        "missing-tags", "wrong-reference", "duplicate-tags",
+                                        "invalid-created", "invalid-config", "multiple-models"])
+    def test_inspect_requires_one_exact_manifest_identity_and_reference(mutation):
+        payload = {"id": DIGEST, "tags": ["ai/m"], "created": 0, "config": {"format": "gguf"}}
+        if mutation == "annotation-only":
+            payload["id"] = "sha256:" + "b" * 64
+            payload["config"]["unrelated_digest"] = DIGEST
+        elif mutation == "legacy-descriptor":
+            payload = {"Descriptor": {"digest": DIGEST}}
+        elif mutation == "conflicting-field":
+            payload["Descriptor"] = {"digest": "sha256:" + "b" * 64}
+        elif mutation == "missing-tags":
+            payload.pop("tags")
+        elif mutation == "wrong-reference":
+            payload["tags"] = ["ai/different"]
+        elif mutation == "duplicate-tags":
+            payload["tags"] = ["ai/m", "ai/m"]
+        elif mutation == "invalid-created":
+            payload["created"] = True
+        elif mutation == "invalid-config":
+            payload["config"] = []
+        else:
+            payload = [payload, payload]
+        runner = lambda argv, timeout: CommandResult(0, json.dumps(payload).encode(), b"")
+        interlock = ModelResourceInterlock(max_ram_commit_bytes=100, max_vram_commit_bytes=100)
+        runtime = DockerModelRuntime(ROOT, interlock=interlock, policy=_enabled_policy(), command_runner=runner)
+        plan = runtime.plan(model_id="m", model_ref="ai/m", oci_digest=DIGEST)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_docker_model_runtime.py:102: Failed
+_ test_inspect_requires_one_exact_manifest_identity_and_reference[invalid-created] _
+
+mutation = 'invalid-created'
+
+    @pytest.mark.parametrize("mutation", ["annotation-only", "legacy-descriptor", "conflicting-field",
+                                        "missing-tags", "wrong-reference", "duplicate-tags",
+                                        "invalid-created", "invalid-config", "multiple-models"])
+    def test_inspect_requires_one_exact_manifest_identity_and_reference(mutation):
+        payload = {"id": DIGEST, "tags": ["ai/m"], "created": 0, "config": {"format": "gguf"}}
+        if mutation == "annotation-only":
+            payload["id"] = "sha256:" + "b" * 64
+            payload["config"]["unrelated_digest"] = DIGEST
+        elif mutation == "legacy-descriptor":
+            payload = {"Descriptor": {"digest": DIGEST}}
+        elif mutation == "conflicting-field":
+            payload["Descriptor"] = {"digest": "sha256:" + "b" * 64}
+        elif mutation == "missing-tags":
+            payload.pop("tags")
+        elif mutation == "wrong-reference":
+            payload["tags"] = ["ai/different"]
+        elif mutation == "duplicate-tags":
+            payload["tags"] = ["ai/m", "ai/m"]
+        elif mutation == "invalid-created":
+            payload["created"] = True
+        elif mutation == "invalid-config":
+            payload["config"] = []
+        else:
+            payload = [payload, payload]
+        runner = lambda argv, timeout: CommandResult(0, json.dumps(payload).encode(), b"")
+        interlock = ModelResourceInterlock(max_ram_commit_bytes=100, max_vram_commit_bytes=100)
+        runtime = DockerModelRuntime(ROOT, interlock=interlock, policy=_enabled_policy(), command_runner=runner)
+        plan = runtime.plan(model_id="m", model_ref="ai/m", oci_digest=DIGEST)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_docker_model_runtime.py:102: Failed
+_ test_inspect_requires_one_exact_manifest_identity_and_reference[invalid-config] _
+
+mutation = 'invalid-config'
+
+    @pytest.mark.parametrize("mutation", ["annotation-only", "legacy-descriptor", "conflicting-field",
+                                        "missing-tags", "wrong-reference", "duplicate-tags",
+                                        "invalid-created", "invalid-config", "multiple-models"])
+    def test_inspect_requires_one_exact_manifest_identity_and_reference(mutation):
+        payload = {"id": DIGEST, "tags": ["ai/m"], "created": 0, "config": {"format": "gguf"}}
+        if mutation == "annotation-only":
+            payload["id"] = "sha256:" + "b" * 64
+            payload["config"]["unrelated_digest"] = DIGEST
+        elif mutation == "legacy-descriptor":
+            payload = {"Descriptor": {"digest": DIGEST}}
+        elif mutation == "conflicting-field":
+            payload["Descriptor"] = {"digest": "sha256:" + "b" * 64}
+        elif mutation == "missing-tags":
+            payload.pop("tags")
+        elif mutation == "wrong-reference":
+            payload["tags"] = ["ai/different"]
+        elif mutation == "duplicate-tags":
+            payload["tags"] = ["ai/m", "ai/m"]
+        elif mutation == "invalid-created":
+            payload["created"] = True
+        elif mutation == "invalid-config":
+            payload["config"] = []
+        else:
+            payload = [payload, payload]
+        runner = lambda argv, timeout: CommandResult(0, json.dumps(payload).encode(), b"")
+        interlock = ModelResourceInterlock(max_ram_commit_bytes=100, max_vram_commit_bytes=100)
+        runtime = DockerModelRuntime(ROOT, interlock=interlock, policy=_enabled_policy(), command_runner=runner)
+        plan = runtime.plan(model_id="m", model_ref="ai/m", oci_digest=DIGEST)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_docker_model_runtime.py:102: Failed
+_ test_inspect_requires_one_exact_manifest_identity_and_reference[multiple-models] _
+
+mutation = 'multiple-models'
+
+    @pytest.mark.parametrize("mutation", ["annotation-only", "legacy-descriptor", "conflicting-field",
+                                        "missing-tags", "wrong-reference", "duplicate-tags",
+                                        "invalid-created", "invalid-config", "multiple-models"])
+    def test_inspect_requires_one_exact_manifest_identity_and_reference(mutation):
+        payload = {"id": DIGEST, "tags": ["ai/m"], "created": 0, "config": {"format": "gguf"}}
+        if mutation == "annotation-only":
+            payload["id"] = "sha256:" + "b" * 64
+            payload["config"]["unrelated_digest"] = DIGEST
+        elif mutation == "legacy-descriptor":
+            payload = {"Descriptor": {"digest": DIGEST}}
+        elif mutation == "conflicting-field":
+            payload["Descriptor"] = {"digest": "sha256:" + "b" * 64}
+        elif mutation == "missing-tags":
+            payload.pop("tags")
+        elif mutation == "wrong-reference":
+            payload["tags"] = ["ai/different"]
+        elif mutation == "duplicate-tags":
+            payload["tags"] = ["ai/m", "ai/m"]
+        elif mutation == "invalid-created":
+            payload["created"] = True
+        elif mutation == "invalid-config":
+            payload["config"] = []
+        else:
+            payload = [payload, payload]
+        runner = lambda argv, timeout: CommandResult(0, json.dumps(payload).encode(), b"")
+        interlock = ModelResourceInterlock(max_ram_commit_bytes=100, max_vram_commit_bytes=100)
+        runtime = DockerModelRuntime(ROOT, interlock=interlock, policy=_enabled_policy(), command_runner=runner)
+        plan = runtime.plan(model_id="m", model_ref="ai/m", oci_digest=DIGEST)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_docker_model_runtime.py:102: Failed
+________ test_inspect_duplicate_identity_keys_are_not_last_writer_wins ________
+
+    def test_inspect_duplicate_identity_keys_are_not_last_writer_wins():
+        raw = ('{"id":"sha256:' + 'b' * 64 + '","id":"' + DIGEST
+               + '","tags":["ai/m"],"created":0,"config":{}}').encode()
+        runtime = DockerModelRuntime(ROOT, interlock=ModelResourceInterlock(max_ram_commit_bytes=1,
+                                    max_vram_commit_bytes=1), policy=_enabled_policy(),
+                                    command_runner=lambda argv, timeout: CommandResult(0, raw, b""))
+        plan = runtime.plan(model_id="m", model_ref="ai/m", oci_digest=DIGEST)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_docker_model_runtime.py:114: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_docker_model_runtime.py::test_inspect_requires_one_exact_manifest_identity_and_reference[annotation-only]
+FAILED tests/test_docker_model_runtime.py::test_inspect_requires_one_exact_manifest_identity_and_reference[legacy-descriptor]
+FAILED tests/test_docker_model_runtime.py::test_inspect_requires_one_exact_manifest_identity_and_reference[conflicting-field]
+FAILED tests/test_docker_model_runtime.py::test_inspect_requires_one_exact_manifest_identity_and_reference[missing-tags]
+FAILED tests/test_docker_model_runtime.py::test_inspect_requires_one_exact_manifest_identity_and_reference[wrong-reference]
+FAILED tests/test_docker_model_runtime.py::test_inspect_requires_one_exact_manifest_identity_and_reference[duplicate-tags]
+FAILED tests/test_docker_model_runtime.py::test_inspect_requires_one_exact_manifest_identity_and_reference[invalid-created]
+FAILED tests/test_docker_model_runtime.py::test_inspect_requires_one_exact_manifest_identity_and_reference[invalid-config]
+FAILED tests/test_docker_model_runtime.py::test_inspect_requires_one_exact_manifest_identity_and_reference[multiple-models]
+FAILED tests/test_docker_model_runtime.py::test_inspect_duplicate_identity_keys_are_not_last_writer_wins
+10 failed, 1 passed, 16 deselected in 0.33s
+

@@ -1,0 +1,86 @@
+{
+  "recorded_utc": "2026-11-17T07:33:53.549911+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036760",
+  "predecessor_checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036762",
+  "runs": {
+    "before-launcher-release": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-wsl-controlled-death-before-launcher-release.json",
+      "sha256": "5bbb07fba0e3f707b273d3251057aa3e384f044d717a03b784a7e75af65d5a01",
+      "source_sha256": "63c7623f846def9dea7f3fe314b3befec6c4bf0bf8f817b730ce8d2b344765cf",
+      "event_ledger_sha256": "23d93ac97d0488853ef0c819c1d8386e5c1c1c62d9f6f3cc751578ef5c40d04c",
+      "retained_exit_info": {
+        "launcher": {
+          "mask": 12,
+          "raw_wait_status": 9,
+          "exit_code": -9
+        }
+      },
+      "scope_closed": true
+    },
+    "before-init-release": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-wsl-controlled-death-before-init-release.json",
+      "sha256": "5f721ad4cdfddee1fb21332b547f91811bdee7d05e0fa7a102ab2cffb06fa9bc",
+      "source_sha256": "63c7623f846def9dea7f3fe314b3befec6c4bf0bf8f817b730ce8d2b344765cf",
+      "event_ledger_sha256": "73d3ca3900d2536eebb725cd4ca1ae2a14f29f75e964af840faed15b7222a794",
+      "retained_exit_info": {
+        "launcher": {
+          "mask": 12,
+          "raw_wait_status": 9,
+          "exit_code": -9
+        },
+        "namespace_init": {
+          "mask": 12,
+          "raw_wait_status": 9,
+          "exit_code": -9
+        }
+      },
+      "scope_closed": true
+    },
+    "before-descendant-release": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-wsl-controlled-death-before-descendant-release.json",
+      "sha256": "c1cf3daeb728725f8d0b0d03dd1be4cc19e1d4aedf8572b8077285420e8250c7",
+      "source_sha256": "63c7623f846def9dea7f3fe314b3befec6c4bf0bf8f817b730ce8d2b344765cf",
+      "event_ledger_sha256": "77e3b1a8504172a36cf98d57fc9e888633614f16f97bf8b6e242083f595606b6",
+      "retained_exit_info": {
+        "launcher": {
+          "mask": 12,
+          "raw_wait_status": 9,
+          "exit_code": -9
+        },
+        "namespace_init": {
+          "mask": 12,
+          "raw_wait_status": 9,
+          "exit_code": -9
+        },
+        "middle": {
+          "mask": 12,
+          "raw_wait_status": 9,
+          "exit_code": -9
+        },
+        "detached_orphan": {
+          "mask": 12,
+          "raw_wait_status": 9,
+          "exit_code": -9
+        }
+      },
+      "scope_closed": true
+    }
+  },
+  "independent_review": {
+    "reviewer": "/root/review_deployment_path",
+    "result": "Named branches precede release gates and tasksets complete for fixed topology; actual all SIGKILL and reaped. No exhaustive-race or production approval.",
+    "refinement": "Future runner acceptance narrowed to allow liveness-refusal125 only for namespace init at before-init-release. Existing runs all actual-9; guest source unchanged and already stricter."
+  },
+  "root_owned_jobs_closed": true,
+  "next_action": "Build separately owned Windows wrapper disconnect and guest observer fixture, preserving independent pidfds and bounded closure before any production integration.",
+  "limitations": [
+    "Three controlled gates only",
+    "No Windows disconnection, restart reconciliation or broker confinement",
+    "No arbitrary workload or production custody"
+  ],
+  "unresolved": 112,
+  "intake_open": true,
+  "owner_packet_unsigned_unapplied": true,
+  "deployed": false,
+  "certified": false
+}

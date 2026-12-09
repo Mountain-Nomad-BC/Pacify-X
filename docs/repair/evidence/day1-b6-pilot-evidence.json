@@ -1,0 +1,1068 @@
+{
+ "producers": [
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [
+    {
+     "line": 73,
+     "target": "out.parent"
+    }
+   ],
+   "every_write_guarded": false,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": false,
+   "origins": [
+    "caller_parameter:argparse_output:--output"
+   ],
+   "path": "scripts/benchmark_airllm_modes.py",
+   "source_sha256": "82650ef3de4cab4b0fe63b763bd1cd36272ee9d8401bb6b530d5e739f65bf15e",
+   "writes": [
+    {
+     "call": "out.write_bytes",
+     "containment_before_write": [],
+     "line": 73,
+     "origin": "caller_parameter:argparse_output:--output",
+     "target": "out"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [
+    {
+     "line": 70,
+     "target": "a.output.parent"
+    }
+   ],
+   "every_write_guarded": false,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": false,
+   "origins": [
+    "caller_parameter:argparse_output:--output"
+   ],
+   "path": "scripts/benchmark_retrieval_pipeline.py",
+   "source_sha256": "db08b909cea30b03102c024d8a53107179ebf9d5ff61ef8f81276b48039f5c76",
+   "writes": [
+    {
+     "call": "a.output.write_bytes",
+     "containment_before_write": [],
+     "line": 70,
+     "origin": "caller_parameter:argparse_output:--output",
+     "target": "a.output"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [],
+   "every_write_guarded": true,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": false,
+   "origins": [
+    "caller_parameter:argparse_output:--out"
+   ],
+   "path": "scripts/build_admission_queue.py",
+   "source_sha256": "150566655c9d5db0f1c877dfa4f34d4f66da60af4fb74c54382f135fbe2da718",
+   "writes": [
+    {
+     "call": "args.out.write_text",
+     "containment_before_write": [
+      "64:relative_to"
+     ],
+     "line": 73,
+     "origin": "caller_parameter:argparse_output:--out",
+     "target": "args.out"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [],
+   "every_write_guarded": true,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": true,
+   "origins": [
+    "caller_parameter:root"
+   ],
+   "path": "scripts/build_declared_suite_template_projections.py",
+   "source_sha256": "09dcd2b99fb0f0e680a45bb2d9d88096d3684e9fee4055fc3f951604b18b0a0c",
+   "writes": [
+    {
+     "call": "target.write_bytes",
+     "containment_before_write": [
+      "15:resolve",
+      "26:relative_to"
+     ],
+     "line": 28,
+     "origin": "caller_parameter:root",
+     "target": "target"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [
+    {
+     "line": 32,
+     "target": "target.parent"
+    }
+   ],
+   "every_write_guarded": true,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": true,
+   "origins": [
+    "caller_parameter:root"
+   ],
+   "path": "scripts/build_domain_tool_projections.py",
+   "source_sha256": "faf69573ff6402c27d7ed3cf4c32388a4a30636c8e542e3f4fa5256788bbd864",
+   "writes": [
+    {
+     "call": "target.write_bytes",
+     "containment_before_write": [
+      "23:resolve",
+      "30:relative_to"
+     ],
+     "line": 33,
+     "origin": "caller_parameter:root",
+     "target": "target"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [
+    {
+     "line": 149,
+     "target": "path.parent"
+    }
+   ],
+   "every_write_guarded": true,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": true,
+   "origins": [
+    "caller_parameter:root"
+   ],
+   "path": "scripts/build_external_candidate_registry.py",
+   "source_sha256": "7ecfcd85848efee74da01829dd9e20720b9902ebd4bbd07bf0973634f297413b",
+   "writes": [
+    {
+     "call": "catalog_path.write_text",
+     "containment_before_write": [
+      "12:resolve",
+      "101:resolve",
+      "140:relative_to"
+     ],
+     "line": 142,
+     "origin": "caller_parameter:root",
+     "target": "catalog_path"
+    },
+    {
+     "call": "ledger_path.write_text",
+     "containment_before_write": [
+      "12:resolve",
+      "101:resolve",
+      "140:relative_to",
+      "147:relative_to"
+     ],
+     "line": 178,
+     "origin": "caller_parameter:root",
+     "target": "ledger_path"
+    },
+    {
+     "call": "catalog_path.write_text",
+     "containment_before_write": [
+      "12:resolve",
+      "101:resolve",
+      "140:relative_to",
+      "147:relative_to"
+     ],
+     "line": 201,
+     "origin": "caller_parameter:root",
+     "target": "catalog_path"
+    },
+    {
+     "call": "path.write_text",
+     "containment_before_write": [
+      "12:resolve",
+      "101:resolve",
+      "140:relative_to",
+      "147:relative_to"
+     ],
+     "line": 150,
+     "origin": "caller_parameter:root",
+     "target": "path"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [
+    {
+     "line": 258,
+     "target": "output.parent"
+    }
+   ],
+   "every_write_guarded": true,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": true,
+   "origins": [
+    "caller_parameter:argparse_output:--output"
+   ],
+   "path": "scripts/build_installed_host_control_evidence.py",
+   "source_sha256": "97de099ed10f435581bbccf1cdbefc9a5d84cff698cc9c83753160e308a2f558",
+   "writes": [
+    {
+     "call": "output.open",
+     "containment_before_write": [
+      "75:resolve",
+      "76:resolve",
+      "77:resolve",
+      "228:relative_to"
+     ],
+     "line": 259,
+     "origin": "caller_parameter:argparse_output:--output",
+     "target": "output"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [
+    {
+     "line": 169,
+     "target": "output.parent"
+    }
+   ],
+   "every_write_guarded": true,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": true,
+   "origins": [
+    "caller_parameter:argparse_output:--output"
+   ],
+   "path": "scripts/build_installed_probe_control_evidence.py",
+   "source_sha256": "aa73cb9a65e712af69199a40a5f5c9cce3c462d52df3f5905c049a853a00c4aa",
+   "writes": [
+    {
+     "call": "output.open",
+     "containment_before_write": [
+      "82:resolve",
+      "83:resolve",
+      "152:relative_to",
+      "164:resolve"
+     ],
+     "line": 170,
+     "origin": "caller_parameter:argparse_output:--output",
+     "target": "output"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [
+    {
+     "line": 79,
+     "target": "path.parent"
+    }
+   ],
+   "every_write_guarded": true,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": true,
+   "origins": [
+    "caller_parameter:path"
+   ],
+   "path": "scripts/build_release_artifacts.py",
+   "source_sha256": "b603f28e9075170cbf65b859f613fab602fa419cb6c3b7f78761e78c0bde92df",
+   "writes": [
+    {
+     "call": "temporary.write_text",
+     "containment_before_write": [
+      "33:resolve"
+     ],
+     "line": 81,
+     "origin": "caller_parameter:path",
+     "target": "temporary"
+    },
+    {
+     "call": "temporary.replace",
+     "containment_before_write": [
+      "33:resolve"
+     ],
+     "line": 82,
+     "origin": "caller_parameter:path",
+     "target": "temporary"
+    },
+    {
+     "call": "path.open",
+     "containment_before_write": [
+      "33:resolve"
+     ],
+     "line": 72,
+     "origin": "caller_parameter:path",
+     "target": "path"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [],
+   "every_write_guarded": false,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": false,
+   "origins": [
+    "caller_parameter:argparse_output:--out"
+   ],
+   "path": "scripts/build_specialty_map.py",
+   "source_sha256": "053391feffef029360403fc52e8f616bca2fcc009bd6d7f84c23dc8214c3b0e6",
+   "writes": [
+    {
+     "call": "args.out.write_text",
+     "containment_before_write": [],
+     "line": 62,
+     "origin": "caller_parameter:argparse_output:--out",
+     "target": "args.out"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [
+    {
+     "line": 137,
+     "target": "args.out"
+    }
+   ],
+   "every_write_guarded": true,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": true,
+   "origins": [
+    "caller_parameter:argparse_output:--out"
+   ],
+   "path": "scripts/catalog_corpus.py",
+   "source_sha256": "37dc5d9d6647f8bb739c9fd820d60a48dcb6fb7aa95834e8785c6d659104cc53",
+   "writes": [
+    {
+     "call": "write_text",
+     "containment_before_write": [
+      "151:relative_to"
+     ],
+     "line": 193,
+     "origin": "caller_parameter:argparse_output:--out",
+     "target": "args.out / 'catalog_summary.json'"
+    },
+    {
+     "call": "open",
+     "containment_before_write": [
+      "151:relative_to"
+     ],
+     "line": 167,
+     "origin": "caller_parameter:argparse_output:--out",
+     "target": "args.out / 'file_catalog.jsonl'"
+    },
+    {
+     "call": "open",
+     "containment_before_write": [
+      "151:relative_to"
+     ],
+     "line": 170,
+     "origin": "caller_parameter:argparse_output:--out",
+     "target": "args.out / 'file_catalog.csv'"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [
+    {
+     "line": 25,
+     "target": "args.output.parent"
+    }
+   ],
+   "every_write_guarded": true,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": true,
+   "origins": [
+    "caller_parameter:argparse_output:--output"
+   ],
+   "path": "scripts/certify_capability_queries.py",
+   "source_sha256": "de1088840f2b8aa3799949e858fbc22bb56927c9e0a60e380398c7de1dfba469",
+   "writes": [
+    {
+     "call": "args.output.write_text",
+     "containment_before_write": [
+      "10:resolve"
+     ],
+     "line": 26,
+     "origin": "caller_parameter:argparse_output:--output",
+     "target": "args.output"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [
+    {
+     "line": 51,
+     "target": "args.output.parent"
+    }
+   ],
+   "every_write_guarded": true,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": false,
+   "origins": [
+    "caller_parameter:argparse_output:--output"
+   ],
+   "path": "scripts/classify/build_review_clusters.py",
+   "source_sha256": "6c559c5ad604c644559631f28c1ede9dcab01e4825b35cf079528822065c7de3",
+   "writes": [
+    {
+     "call": "args.output.write_text",
+     "containment_before_write": [
+      "12:resolve"
+     ],
+     "line": 52,
+     "origin": "caller_parameter:argparse_output:--output",
+     "target": "args.output"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [],
+   "every_write_guarded": true,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": false,
+   "origins": [
+    "caller_parameter:argparse_output:--output"
+   ],
+   "path": "scripts/classify/classify_assets.py",
+   "source_sha256": "7779c3546ae9a351981267fbb72707d55e3486fefe5401e186a33d6bc3239d7a",
+   "writes": [
+    {
+     "call": "write_text",
+     "containment_before_write": [
+      "10:resolve"
+     ],
+     "line": 119,
+     "origin": "caller_parameter:argparse_output:--output",
+     "target": "args.output.with_name('asset_classification_summary.json')"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [
+    {
+     "line": 84,
+     "target": "args.output.parent"
+    }
+   ],
+   "every_write_guarded": true,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": true,
+   "origins": [
+    "caller_parameter:argparse_output:--output"
+   ],
+   "path": "scripts/deduplicate/cluster_near_duplicates.py",
+   "source_sha256": "558694adf6c191702f6f3dff59f56c30ab4f46879207adbf2dd65ad1d8bf1b4f",
+   "writes": [
+    {
+     "call": "args.output.write_text",
+     "containment_before_write": [
+      "11:resolve"
+     ],
+     "line": 85,
+     "origin": "caller_parameter:argparse_output:--output",
+     "target": "args.output"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [
+    {
+     "line": 46,
+     "target": "args.output.parent"
+    }
+   ],
+   "every_write_guarded": true,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": false,
+   "origins": [
+    "caller_parameter:argparse_output:--output"
+   ],
+   "path": "scripts/deduplicate/hash_exact_duplicates.py",
+   "source_sha256": "7909085fee9daf6201256cf8a4247028920e0d1dadba5796f25c1781f3d6a2e5",
+   "writes": [
+    {
+     "call": "args.output.write_text",
+     "containment_before_write": [
+      "11:resolve"
+     ],
+     "line": 47,
+     "origin": "caller_parameter:argparse_output:--output",
+     "target": "args.output"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [
+    {
+     "line": 74,
+     "target": "args.output.parent"
+    }
+   ],
+   "every_write_guarded": false,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": true,
+   "origins": [
+    "caller_parameter:argparse_output:--output"
+   ],
+   "path": "scripts/inventory/build_partition_campaign_report.py",
+   "source_sha256": "543d134ede5fd70756a1f51f671ba123d0f643ead8f1169f71fd5c01f9a6378c",
+   "writes": [
+    {
+     "call": "args.output.write_text",
+     "containment_before_write": [],
+     "line": 75,
+     "origin": "caller_parameter:argparse_output:--output",
+     "target": "args.output"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [
+    {
+     "line": 169,
+     "target": "args.output.parent"
+    }
+   ],
+   "every_write_guarded": false,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": false,
+   "origins": [
+    "caller_parameter:argparse_output:--output",
+    "caller_parameter:path"
+   ],
+   "path": "scripts/inventory/diff_source_set.py",
+   "source_sha256": "18c7ba5729345e0b74302b0acb1dd3092fcab8be8585c45e448ad35812714fb1",
+   "writes": [
+    {
+     "call": "args.output.write_text",
+     "containment_before_write": [
+      "55:resolve",
+      "58:relative_to",
+      "61:resolve",
+      "102:resolve"
+     ],
+     "line": 170,
+     "origin": "caller_parameter:argparse_output:--output",
+     "target": "args.output"
+    },
+    {
+     "call": "path.open",
+     "containment_before_write": [],
+     "line": 37,
+     "origin": "caller_parameter:path",
+     "target": "path"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [
+    {
+     "line": 63,
+     "target": "args.output.parent"
+    }
+   ],
+   "every_write_guarded": false,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": false,
+   "origins": [
+    "caller_parameter:argparse_output:--output",
+    "caller_parameter:path"
+   ],
+   "path": "scripts/inventory/freeze_tree.py",
+   "source_sha256": "2cdd46ebe6c65a5f916fd4e86577456cdea44d9b327735857955f2e103bbd921",
+   "writes": [
+    {
+     "call": "args.output.write_text",
+     "containment_before_write": [
+      "28:relative_to",
+      "51:resolve"
+     ],
+     "line": 64,
+     "origin": "caller_parameter:argparse_output:--output",
+     "target": "args.output"
+    },
+    {
+     "call": "path.open",
+     "containment_before_write": [],
+     "line": 14,
+     "origin": "caller_parameter:path",
+     "target": "path"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [
+    {
+     "line": 38,
+     "target": "output.parent"
+    },
+    {
+     "line": 78,
+     "target": "summary_path.parent"
+    }
+   ],
+   "every_write_guarded": true,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": false,
+   "origins": [
+    "caller_parameter:output",
+    "caller_parameter:path",
+    "caller_parameter:summary_path"
+   ],
+   "path": "scripts/inventory/merge_inventory_partitions.py",
+   "source_sha256": "5a4d1f077bf1c507a9d2097838520facb51f65a15debea088b8e5213c01632af",
+   "writes": [
+    {
+     "call": "summary_path.write_text",
+     "containment_before_write": [
+      "13:resolve"
+     ],
+     "line": 79,
+     "origin": "caller_parameter:summary_path",
+     "target": "summary_path"
+    },
+    {
+     "call": "path.open",
+     "containment_before_write": [
+      "13:resolve"
+     ],
+     "line": 18,
+     "origin": "caller_parameter:path",
+     "target": "path"
+    },
+    {
+     "call": "output.open",
+     "containment_before_write": [
+      "13:resolve"
+     ],
+     "line": 49,
+     "origin": "caller_parameter:output",
+     "target": "output"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [],
+   "every_write_guarded": true,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": true,
+   "origins": [
+    "caller_parameter:argparse_output:--output"
+   ],
+   "path": "scripts/package_release_evidence.py",
+   "source_sha256": "3daea63b86fc3b40281eb3b963eca0ff708ac20d4b3e73f87c4d55bd43323207",
+   "writes": [
+    {
+     "call": "path.write_text",
+     "containment_before_write": [
+      "15:resolve",
+      "17:resolve",
+      "18:is_relative_to",
+      "39:resolve"
+     ],
+     "line": 93,
+     "origin": "caller_parameter:argparse_output:--output",
+     "target": "path"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [
+    {
+     "line": 68,
+     "target": "path.parent"
+    }
+   ],
+   "every_write_guarded": false,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": false,
+   "origins": [
+    "caller_parameter:path"
+   ],
+   "path": "scripts/pipeline_common.py",
+   "source_sha256": "f18392f09841ffa9ece34c892e63f8724035d839c52ad6af65c03b8970d1159b",
+   "writes": [
+    {
+     "call": "path.open",
+     "containment_before_write": [],
+     "line": 44,
+     "origin": "caller_parameter:path",
+     "target": "path"
+    },
+    {
+     "call": "path.open",
+     "containment_before_write": [],
+     "line": 55,
+     "origin": "caller_parameter:path",
+     "target": "path"
+    },
+    {
+     "call": "path.open",
+     "containment_before_write": [],
+     "line": 71,
+     "origin": "caller_parameter:path",
+     "target": "path"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [
+    {
+     "line": 138,
+     "target": "manifest.parent"
+    }
+   ],
+   "every_write_guarded": true,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": false,
+   "origins": [
+    "caller_parameter:manifest"
+   ],
+   "path": "scripts/quarantine_paths.py",
+   "source_sha256": "8ba532f28786e98191d92814eab1cb5fdb4ea7dfb3df368e166a4aed47bd6d31",
+   "writes": [
+    {
+     "call": "manifest.write_text",
+     "containment_before_write": [
+      "13:resolve",
+      "22:relative_to",
+      "32:relative_to",
+      "46:resolve"
+     ],
+     "line": 139,
+     "origin": "caller_parameter:manifest",
+     "target": "manifest"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [],
+   "every_write_guarded": true,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": true,
+   "origins": [
+    "caller_parameter:root"
+   ],
+   "path": "scripts/reconcile_commissioned_skill_registry.py",
+   "source_sha256": "13ffbac570230ca0adee3ab24e436e6d47b2852d4d5ad6257176758736746f68",
+   "writes": [
+    {
+     "call": "target.write_text",
+     "containment_before_write": [
+      "10:resolve",
+      "16:resolve"
+     ],
+     "line": 35,
+     "origin": "caller_parameter:root",
+     "target": "target"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [],
+   "every_write_guarded": true,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": true,
+   "origins": [
+    "caller_parameter:root"
+   ],
+   "path": "scripts/reconcile_declared_owner_hashes.py",
+   "source_sha256": "42df19d4ccce6339757ca041c5adb8c6e4225259f239268d7d38e727852d8f7a",
+   "writes": [
+    {
+     "call": "target.write_text",
+     "containment_before_write": [
+      "12:resolve"
+     ],
+     "line": 40,
+     "origin": "caller_parameter:root",
+     "target": "target"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [],
+   "every_write_guarded": false,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": true,
+   "origins": [
+    "caller_parameter:root"
+   ],
+   "path": "scripts/reconcile_project_stream_registry.py",
+   "source_sha256": "00ea1850474654334e9b44c12420aa15deb91e0e56cc46d816e65f3a46d06d2a",
+   "writes": [
+    {
+     "call": "orchestration_path.write_text",
+     "containment_before_write": [],
+     "line": 82,
+     "origin": "caller_parameter:root",
+     "target": "orchestration_path"
+    },
+    {
+     "call": "handler_path.write_text",
+     "containment_before_write": [],
+     "line": 85,
+     "origin": "caller_parameter:root",
+     "target": "handler_path"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [
+    {
+     "line": 79,
+     "target": "args.output.parent"
+    }
+   ],
+   "every_write_guarded": true,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": false,
+   "origins": [
+    "caller_parameter:argparse_output:--output"
+   ],
+   "path": "scripts/rollout/compare_trees.py",
+   "source_sha256": "18a17842e667ee092e0a8795d66e7c8e4550da2f09829c76062abee6e497bd03",
+   "writes": [
+    {
+     "call": "args.output.write_text",
+     "containment_before_write": [
+      "11:resolve",
+      "30:relative_to",
+      "33:relative_to",
+      "37:relative_to"
+     ],
+     "line": 80,
+     "origin": "caller_parameter:argparse_output:--output",
+     "target": "args.output"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [
+    {
+     "line": 91,
+     "target": "owned"
+    }
+   ],
+   "every_write_guarded": true,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": false,
+   "origins": [
+    "caller_parameter:argparse_output:--output"
+   ],
+   "path": "scripts/rollout/integration_plan.py",
+   "source_sha256": "4d38e05afdd6673af5b829ba7880c12156b1bb579e5102ba5eafde74f8841ab5",
+   "writes": [
+    {
+     "call": "args.output.open",
+     "containment_before_write": [
+      "13:resolve",
+      "63:reject_path_links",
+      "64:resolve",
+      "67:reject_path_links"
+     ],
+     "line": 132,
+     "origin": "caller_parameter:argparse_output:--output",
+     "target": "args.output"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [],
+   "every_write_guarded": true,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": false,
+   "origins": [
+    "caller_parameter:command"
+   ],
+   "path": "scripts/run_release_candidate_dry.py",
+   "source_sha256": "e4bbe3a2c14d245847c9e0944a526b451e7ad796bd705e0d1f48d1345e66be92",
+   "writes": [
+    {
+     "call": "module.replace",
+     "containment_before_write": [
+      "19:resolve"
+     ],
+     "line": 49,
+     "origin": "caller_parameter:command",
+     "target": "module"
+    },
+    {
+     "call": "module.replace",
+     "containment_before_write": [
+      "19:resolve"
+     ],
+     "line": 50,
+     "origin": "caller_parameter:command",
+     "target": "module"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [
+    {
+     "line": 109,
+     "target": "output.parent"
+    }
+   ],
+   "every_write_guarded": true,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": true,
+   "origins": [
+    "caller_parameter:output"
+   ],
+   "path": "scripts/run_release_fault_campaign.py",
+   "source_sha256": "26d042b0a1c51f8404323993115ed2f0bc4ed3afb3701852fed8378c9744218d",
+   "writes": [
+    {
+     "call": "output.write_text",
+     "containment_before_write": [
+      "36:resolve",
+      "37:relative_to",
+      "53:resolve",
+      "58:resolve"
+     ],
+     "line": 110,
+     "origin": "caller_parameter:output",
+     "target": "output"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [],
+   "every_write_guarded": true,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": true,
+   "origins": [
+    "caller_parameter:root"
+   ],
+   "path": "scripts/sanitize_host_bound_cleanup_evidence.py",
+   "source_sha256": "4935de8930a9c980ed79fe36e248cfafdb7b3583cf8eb29e5c16063797ccf2bf",
+   "writes": [
+    {
+     "call": "path.write_text",
+     "containment_before_write": [
+      "11:resolve",
+      "26:resolve",
+      "27:resolve",
+      "28:resolve"
+     ],
+     "line": 56,
+     "origin": "caller_parameter:root",
+     "target": "path"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [],
+   "every_write_guarded": true,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": false,
+   "origins": [
+    "caller_parameter:path"
+   ],
+   "path": "scripts/validate_certification_pipeline.py",
+   "source_sha256": "8edef242dd263346c2d0d5c5d17fa3289bde3062461e3dae52271e8734c3e19c",
+   "writes": [
+    {
+     "call": "path.open",
+     "containment_before_write": [
+      "22:resolve"
+     ],
+     "line": 189,
+     "origin": "caller_parameter:path",
+     "target": "path"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [
+    {
+     "line": 41,
+     "target": "path.parent"
+    }
+   ],
+   "every_write_guarded": true,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": false,
+   "origins": [
+    "caller_parameter:path"
+   ],
+   "path": "scripts/verify_evidence_custody.py",
+   "source_sha256": "a76dcb0574c1b5e30bbc090fec715f7820e4dee7bf0317e2d0837ac28094b40d",
+   "writes": [
+    {
+     "call": "path.write_text",
+     "containment_before_write": [
+      "17:resolve"
+     ],
+     "line": 42,
+     "origin": "caller_parameter:path",
+     "target": "path"
+    }
+   ]
+  },
+  {
+   "destructive_sites": [],
+   "directory_preconditions": [
+    {
+     "line": 97,
+     "target": "evidence_root"
+    },
+    {
+     "line": 99,
+     "target": "run_dir"
+    }
+   ],
+   "every_write_guarded": true,
+   "every_write_has_caller_origin": true,
+   "has_defaulted_option": false,
+   "origins": [
+    "caller_parameter:path"
+   ],
+   "path": "scripts/verify_repair_operations.py",
+   "source_sha256": "b05474ea1349b47dbe0a9b68cf4240fd1cfdb8bb8ea201286e469f1d861e113e",
+   "writes": [
+    {
+     "call": "path.open",
+     "containment_before_write": [
+      "22:resolve"
+     ],
+     "line": 36,
+     "origin": "caller_parameter:path",
+     "target": "path"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "answer": "Six cannot be repaired by an engineer; one could and was. The six are authority constraints, not engineering debt. Repairing them by editing pins would delete the check that detects drift, which is the failure this campaign has already hit four times.",
+ "blockers": [
+  {
+   "id": 1,
+   "item": "6 stale delegation pins",
+   "mechanism": "default_classification compares pinned bytes; mismatch returns None",
+   "verdict": "owner act",
+   "why_not_repairable": "The pin exists to detect that bytes changed. Re-pinning without review converts detected drift into undetected drift."
+  },
+  {
+   "id": 2,
+   "item": "3 newly-stale pins",
+   "mechanism": "same",
+   "verdict": "owner act",
+   "why_not_repairable": "same"
+  },
+  {
+   "id": 3,
+   "item": "cleanup_python_caches.py stale grant",
+   "mechanism": "output_roots.register refuses a non-matching hash",
+   "verdict": "owner act",
+   "why_not_repairable": "The refusal is by construction; bypassing it requires editing the registry directly, which is the forbidden mechanical re-pin."
+  },
+  {
+   "id": 4,
+   "item": "registry publication",
+   "mechanism": "publish_registry raises while any producer is unclassified",
+   "verdict": "hard gate",
+   "why_not_repairable": "135 producers are unresolved. Publication is downstream of blockers 1-3 and 6, not independent of them."
+  },
+  {
+   "id": 5,
+   "item": "test-group index regeneration",
+   "mechanism": "publish_guarded_registry_projection requires an admission event",
+   "verdict": "hard gate",
+   "why_not_repairable": "Minting an admission is a governance act. The index is stale on parser identity only; its content digest is valid, so the staleness is cosmetic until the reconciliation stage."
+  },
+  {
+   "id": 6,
+   "item": "103 inert fingerprints",
+   "mechanism": "no mechanism; requires external artifacts",
+   "verdict": "owner act",
+   "why_not_repairable": "The artifacts do not exist in this repository."
+  },
+  {
+   "id": 7,
+   "item": "graph route acceptance",
+   "mechanism": "routing proof exists; registration is a review decision",
+   "verdict": "owner act",
+   "why_not_repairable": "Acceptance is the review itself."
+  }
+ ],
+ "generated_utc": "2026-11-05",
+ "question": "Repair the seven blockers so none remain.",
+ "remaining": "Six owner acts. A tree with zero blockers would require either a reviewer or a decision, and neither can be manufactured by the engineer being reviewed.",
+ "repair_performed": {
+  "change": "reviewed reason corrected from read_only_classifier to declared_output_target",
+  "current_sha256": "eade364b6572b0076abe8263cfc39f74f90c1cc667c4077f8699f500b6fa79f9",
+  "justification": "The module calls shutil.copytree at line 101, so read_only_classifier is factually false. The call is present in HEAD, so the misclassification predates this campaign. copy_clean_product(source, destination) writes only to a caller-supplied destination and owns no durable state, which is the definition of declared_output_target.",
+  "pin_unchanged": true,
+  "pinned_sha256": "072247d48f089ccbabb25fbce620550d72b0c61ce4bdb9bd077bdac9c0a194b6",
+  "producer": "runtime/release_boundary.py",
+  "still_unresolved": true,
+  "why_this_is_not_a_pin_refresh": "Correcting an inaccurate reason is a factual correction. The pin still does not match, so the producer remains unresolved and no approval was granted."
+ },
+ "schema_version": "px.px1067-blocker-plan/1.0",
+ "verification": {
+  "census_unchanged": {
+   "effect_records": 1652,
+   "gate_findings": 318,
+   "gate_valid": false,
+   "mutating_producers": 373,
+   "producers_any_effect": 377,
+   "resolved": 238,
+   "unresolved": 135
+  },
+  "gate_findings": 318,
+  "gate_valid": false,
+  "new_tests": "tests/test_release_boundary_classification.py (5 tests)",
+  "tests": "106 passed"
+ }
+}

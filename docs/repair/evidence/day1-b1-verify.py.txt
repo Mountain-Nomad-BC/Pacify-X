@@ -1,0 +1,133 @@
+"""Verify each delegated-publication candidate individually.
+
+The contract requires four things of a caller, and this checks all four rather than assuming the
+group is homogeneous:
+
+  1. it imports the canonical publication function from `runtime.guarded_registry_projection`;
+  2. it calls it;
+  3. it has NO direct filesystem mutation of its own;
+  4. the publication owner module exists and defines the function it claims to delegate to.
+
+A caller failing 3 is a mixed producer, not a delegation, and must not be classified here.
+
+Run:  .venv-repair\\Scripts\\python.exe docs/repair/evidence/day1-b1-verify.py.txt
+"""
+from __future__ import annotations
+
+import ast
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd().resolve()
+sys.path.insert(0, str(ROOT))
+EVIDENCE = ROOT / "docs/repair/evidence"
+
+from runtime.effect_surface import discover_effect_surfaces  # noqa: E402
+
+OWNER = "runtime/guarded_registry_projection.py"
+FUNCTION = "publish_guarded_registry_projection"
+
+CANDIDATES = (
+    "scripts/build_artifact_reachability.py",
+    "scripts/build_cognitive_index.py",
+    "scripts/build_historical_external_references.py",
+    "scripts/build_provider_route_index.py",
+    "scripts/build_python_surface_ownership.py",
+    "scripts/build_registry_envelope_inventory.py",
+    "scripts/build_test_group_index.py",
+)
+
+
+def imports_publication(tree: ast.AST) -> bool:
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom) and node.module == "runtime.guarded_registry_projection":
+            if any(alias.name == FUNCTION for alias in node.names):
+                return True
+        if isinstance(node, ast.Import):
+            if any(alias.name == "runtime.guarded_registry_projection" for alias in node.names):
+                return True
+    return False
+
+
+def calls_publication(tree: ast.AST) -> list[int]:
+    lines = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call):
+            target = node.func
+            name = target.attr if isinstance(target, ast.Attribute) else getattr(target, "id", "")
+            if name == FUNCTION:
+                lines.append(node.lineno)
+    return sorted(lines)
+
+
+def main() -> int:
+    effects: dict[str, set[str]] = {}
+    for record in discover_effect_surfaces(ROOT):
+        effects.setdefault(record["path"], set()).add(str(record["effect"]))
+
+    owner = ROOT / OWNER
+    owner_has_function = owner.is_file() and FUNCTION in owner.read_text(encoding="utf-8")
+    owner_sha = hashlib.sha256(owner.read_bytes()).hexdigest() if owner.is_file() else None
+
+    rows = []
+    for path in CANDIDATES:
+        target = ROOT / path
+        source = target.read_text(encoding="utf-8-sig") if target.is_file() else ""
+        tree = ast.parse(source) if source else None
+        # A delegation's own effect record IS the publication call. Anything else is a
+        # direct mutation the caller owns, which disqualifies it from this classification.
+        call_lines = set(calls_publication(tree)) if tree else set()
+        direct_sites = [
+            record for record in discover_effect_surfaces(ROOT)
+            if record["path"] == path
+            and int(record["line"]) not in call_lines
+            and str(record["effect"]) in {"filesystem_mutation", "process", "network"}
+        ]
+        rows.append({
+            "path": path,
+            "source_sha256": hashlib.sha256(target.read_bytes()).hexdigest()
+                             if target.is_file() else None,
+            "imports_publication": imports_publication(tree) if tree else False,
+            "publication_call_lines": sorted(call_lines),
+            "direct_effects": [f'{r["line"]}:{r["call"]}:{r["effect"]}' for r in direct_sites],
+            "direct_filesystem_mutation": any(
+                str(r["effect"]) == "filesystem_mutation" for r in direct_sites),
+        })
+
+    qualifying = [
+        row for row in rows
+        if row["imports_publication"] and row["publication_call_lines"]
+        and not row["direct_filesystem_mutation"]
+    ]
+    report = {
+        "owner": OWNER,
+        "owner_defines_function": owner_has_function,
+        "owner_sha256": owner_sha,
+        "candidates": len(rows),
+        "qualifying": len(qualifying),
+        "qualifying_paths": [row["path"] for row in qualifying],
+        "rejected": [
+            {"path": row["path"],
+             "reason": ("has direct filesystem mutation"
+                        if row["direct_filesystem_mutation"]
+                        else "does not import/call the publication owner")}
+            for row in rows if row not in qualifying
+        ],
+        "rows": rows,
+    }
+    (EVIDENCE / "day1-b1-verification.json").write_text(
+        json.dumps(report, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+
+    print("owner defines function:", owner_has_function)
+    for row in rows:
+        print(f'{row["path"]:54s} imports={row["imports_publication"]!s:5s} '
+              f'calls={row["publication_call_lines"]} own_fs={row["direct_filesystem_mutation"]}')
+    print()
+    print(f'qualifying {len(qualifying)} of {len(rows)}')
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

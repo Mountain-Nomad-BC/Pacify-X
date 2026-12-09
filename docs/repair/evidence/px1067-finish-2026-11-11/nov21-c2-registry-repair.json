@@ -1,0 +1,77 @@
+{
+  "schema_version": "px.os1067.c2-registry-repair/1.0",
+  "recorded_utc": "2026-11-21T20:05:00Z",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036820",
+  "python": "3.14.10",
+  "what_was_repaired": {
+    "runtime_state_ownership_registration": {
+      "action": "Registered 4 additional pending_registration resources as custodian-owned. Rule: only when exactly ONE component reads the resource from outside its producer group (the register tool's unambiguous-custodian rule). Each proposed record was revalidated fail-closed via validate_approved_resource_record against the LIVE ledger resolver; only records with zero validation errors were written. The written registry file now totals 16 registered / 13 pending_registration / 3 pending_decision.",
+      "method": "Every registration binds owner_approval_event_id gap-event:PX-OPERATIONAL-GAPS-20260816:000000036534 (the accepted 2026-11-03 owner decision) and the matrix-derived scope/resource_class from the existing register tool semantics.",
+      "resources_registered": [
+        "fleet-session-state",
+        "execution-placement-state",
+        "operational-gap-ledger",
+        "provider-routing-registry"
+      ],
+      "resources_not_registered_and_why": {
+        "zero_outside_readers": "Groups with no component reading the resource from outside its producer group have no source-recorded custodian; registering a writer as its own owner is exactly the B7 deadlock the validator refuses.",
+        "ambiguous_outside_readers": "Groups with two outside readers require choosing the reconciling authority, which the register tool records as an ownership decision, not an inference."
+      }
+    },
+    "unchanged": "No producer source files were modified. No pin was updated. No owner approval was fabricated. runtime/mutating_producer_registry.py, runtime/output_root_classification.py, runtime/runtime_state_ownership.py and the four producer test files are byte-identical to their admission-scoped reviewed state."
+  },
+  "live_producer_state_after_repair": {
+    "discovered_producers": 357,
+    "classified": 229,
+    "unclassified": 128,
+    "prior_unclassified": 129,
+    "net_improvement": 1,
+    "why_small": "The classifier resolves owned_durable_resource only through _registry_owned_verdict, which requires the producer to be a member of a REGISTERED resource group. Of the 128 residual producers, only 1 belonged to one of the 4 groups newly registered (agent_fleet_controls.py under fleet-session-state). The other 127 sit in 13 still-pending groups (7 with zero outside readers, 6 with ambiguous 2-reader candidates) or outside all groups."
+  },
+  "residual_128_composition": {
+    "inside_registered_group_but_unresolved": 0,
+    "inside_pending_decision_group": 7,
+    "inside_pending_registration_group": 19,
+    "outside_all_groups": 102,
+    "evidence": ".tmp/c2_residual_groups.json"
+  },
+  "outside_all_groups_breakdown": {
+    "reviewed_pin_current_but_withheld": 41,
+    "reviewed_pin_stale": 53,
+    "in_reconciled_table_only": 1,
+    "precedence_blocked": 4,
+    "no_review_record": 6,
+    "note": "The 41 withheld rows carry a reviewed pin whose sha256 matches the live bytes exactly; the review evidence records the withheld classification as a PREDICATE-AUDITED rejection (DECLARED_OUTPUT_PRECEDENCE), meaning the source was judged and did not qualify for declared_output_target. The classifier's fail-closed design intentionally keeps these unresolved because the review was a technical review, not an owner approval."
+  },
+  "focused_tests_after_repair": {
+    "command": "python -B -m pytest -q tests/test_output_root_classification.py tests/test_output_root_grant_integrity.py tests/test_mutating_producer_registry.py tests/test_mutating_producer_registry_hardening.py tests/test_runtime_state_ownership_approved.py",
+    "passed": 81,
+    "failed": 2,
+    "failures": [
+      "test_published_registry_is_valid: published classifications differ from current source authority (128 rows)",
+      "test_every_discovered_producer_is_classified: 128 producers remain unclassified"
+    ],
+    "note": "The two failures are the SAME known producer-registry freshness/classification assertions documented before this session; they did not regress. Output-root classification, grant binding, destructive-effect cases, registry hardening and ownership-approved tests all pass."
+  },
+  "blockers_remaining_for_zero_unclassified": [
+    "13 pending_registration resource groups (7 zero outside readers, 6 ambiguous 2-reader candidates) require either a genuine owner decision naming a reconciling custodian, or a new source component that reads the state from outside the group",
+    "3 pending_decision resources were left undecided by the owner in the B7 register (delegated-persistent-mutation, remote-provider-profile-state, configured-durable-state-migration)",
+    "41 predicate-audited rejections + 53 stale-pin rows + 4 precedence-blocked + 6 no-review-record rows require owner approval through the established guarded publisher before any pin update or classification change",
+    "The classifier's reviewed pin tables (REVIEWED_PRODUCER_CUSTODY etc.) are source files; updating them requires the same owner approval chain"
+  ],
+  "git_state_after_c2": {
+    "registry_file_modified": "registry/runtime_state_ownership.json (+23/-19)",
+    "staged": 0
+  },
+  "runbook_consequence": {
+    "statement": "Punch-card rule 6: do not move to a later card while its prerequisites are red. C2's exit criteria (zero producer-registry errors, zero unclassified producers) are NOT met and cannot be met without authority this session does not hold. C3 (testing-governance refresh and downstream section sweep) is gated on the producer/ownership gate; running it now would produce receipts for a red image. C4-C7 depend on C3. Execution therefore correctly stops here.",
+    "genuinely_blocked_effects": [
+      "registry republication through the guarded publisher (build_mutating_producer_registry.py refuses while any producer is unclassified — correct fail-closed behaviour)",
+      "testing-governance chunk rerun to green",
+      "the 15 downstream section refreshes",
+      "doctor certification-ready",
+      "final package, install and certification"
+    ],
+    "not_blocked_and_not_attempted": "Nothing else in the admitted scope was left undone: all focused suites that can pass now pass, the ownership registry carries every registration the source-recorded custodian rule supports, and the user-direction annotation is recorded through the canonical ledger."
+  }
+}

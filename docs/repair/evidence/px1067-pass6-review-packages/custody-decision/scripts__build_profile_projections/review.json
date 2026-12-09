@@ -1,0 +1,71 @@
+{
+  "producer": "scripts/build_profile_projections.py",
+  "current_sha256": "902bdff2301bf67927eafacd5a3f7cccc6a105bb3fb88c9d4e485f556a98c1dd",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "902bdff2301bf67927eafacd5a3f7cccc6a105bb3fb88c9d4e485f556a98c1dd"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "import argparse",
+    "import hashlib",
+    "import json"
+  ],
+  "candidate_calls": [
+    {
+      "line": 30,
+      "expression": "target.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 31,
+      "expression": "target.write_bytes(expected)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [
+      "CONFINED_REPOSITORY_ROOT_DESTINATION"
+    ],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance",
+      "evidence"
+    ],
+    "producer": "scripts/build_profile_projections.py",
+    "unresolved_targets": [
+      {
+        "call": "target.write_bytes",
+        "line": 31,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "target"
+      }
+    ],
+    "write_calls": [
+      [
+        30,
+        "target.parent.mkdir(parents=True, exist_ok=True)"
+      ],
+      [
+        31,
+        "target.write_bytes(expected)"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__build_profile_projections",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

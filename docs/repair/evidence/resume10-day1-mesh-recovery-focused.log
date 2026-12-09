@@ -1,0 +1,59 @@
+✔ mesh refresh failure prevents task creation and adapter dispatch (4.6837ms)
+✔ mesh refresh revocation is applied before selecting a worker (7.7414ms)
+✔ mesh refresh acknowledgment precedes all provider dispatch (10.4582ms)
+✔ manual service/model routes exact native worker and is not blocked by another service output reserve (2.4012ms)
+✔ automatic model rolls past quota exhaustion within the manually selected service (1.3581ms)
+✔ manual model quota failure preserves exact selection without silently switching (0.7969ms)
+✔ contradictory service and model selections cannot invoke any adapter (0.7152ms)
+✔ malformed service and model filters are blocked before provider invocation (2.7704ms)
+✔ automatic service and model routes an admitted candidate (0.8406ms)
+✔ selected mesh branches reserve only their eligible service models (0.8709ms)
+✔ selected output allowance still cannot exceed the real task token budget (0.439ms)
+✔ mesh quota failure after visible output cannot switch providers and replay work (0.58ms)
+✔ branch event context rejects a different branch session and tampered digest (0.5369ms)
+✔ automatic service with a manual model routes only services exposing that exact model (0.7697ms)
+✔ single rollover discards a failed provider's late callback (1.6397ms)
+✔ mesh rollover discards a failed provider's late callback (0.6117ms)
+✔ completed single turn refuses tools through a provider-retained broker reference (0.7496ms)
+✔ mesh replacement fences unsettled cancelled single owner (new run) (1.0594ms)
+✔ mesh replacement fences unsettled cancelled single owner (explicit run) (1.442ms)
+✔ mesh replacement fences unsettled cancelled mesh owner (new run) (0.6958ms)
+✖ mesh replacement fences unsettled cancelled mesh owner (explicit run) (0.6705ms)
+✔ failed synchronous save cannot publish a task mutation (3.4687ms)
+✔ cancelled task cannot return to implementation or start a run (0.3321ms)
+✔ only one live run can own a task (1.5888ms)
+✔ task and run identities cannot be rebound by an update (0.2927ms)
+✔ corrupt persisted state is refused rather than silently replaced with empty state (0.1152ms)
+✔ persistence rejection prevents further dispatch-facing reads (0.3186ms)
+✔ stale disposable cannot delete a replacement worker registration (1.0502ms)
+✔ late health response cannot overwrite replacement worker health (0.2598ms)
+✔ controller does not dispatch before worker selection is durably acknowledged (12.7534ms)
+✔ cancellation settles usage but cannot publish completion or late deltas (3.2421ms)
+✔ controller rejects a run belonging to another task before dispatch (0.4474ms)
+✔ returned task values cannot mutate persisted ownership or constraints (0.2092ms)
+✔ restart cannot redispatch a worker-selected run with unknown previous effects (0.3718ms)
+✔ cancel request has a bound while unsettled adapter remains fenced from replacement (29.3347ms)
+✔ mesh cancellation bounds stalled interrupts and retains active ownership (32.9489ms)
+✔ mesh cancellation records acknowledged interrupt outcome (0.471ms)
+✔ mesh cancellation records unsupported interrupt outcome (0.3327ms)
+✔ mesh cancellation records failed interrupt outcome (0.2646ms)
+✔ native durable restart advances epoch and fences a real stale writer without changing bytes (39.2138ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 39
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 193.4559
+
+✖ failing tests:
+
+test at extension\tests\agent-service-model-selection.test.js:151:3
+✖ mesh replacement fences unsettled cancelled mesh owner (explicit run) (0.6705ms)
+  Error: task-recovery-required
+      at TaskStore.createRun (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\src\agentHarness\taskStore.js:65:50)
+      at TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\agent-service-model-selection.test.js:173:83)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+

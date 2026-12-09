@@ -1,0 +1,55 @@
+{
+  "commit": "a4bddfdeec0e0d47a95546ebf1aba443e58be96b",
+  "events": [
+    {
+      "schema_version": "px.operational-gap-ledger-event/1.0",
+      "sequence": 36317,
+      "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036317",
+      "event_type": "work_checkpoint",
+      "timestamp": "2026-10-29T13:49:27.586910Z",
+      "actor": "codex",
+      "previous_event_sha256": "66e4e9232fb682dc575e2ebbef377f45aaff93510c4cd231df2d73bbb47cd5c7",
+      "payload": {
+        "active_gap_id": "PX-OS-1067",
+        "evidence": [
+          {
+            "artifact_sha256": "9537605ab41b1616790b6bccc84e26ae97ab44e09a5dfdcb1f32536567143d15",
+            "artifact_size": 17098,
+            "claim": "One mesh adapter-wait repair complete in a4bddfdeec0e0d47a95546ebf1aba443e58be96b: valid causal red3fail1pass; focused32pass, isolated staged controller18pass; governed ui-event-integrity31,agent-task-lifecycle43,billing-settlement22,agent-tool-authority67,billing-accounting36 all pass. Nine raw staged logs hash-verified, all runs closed. Inherited controller/attribute edits retained. Mesh refresh/restart recovery and campaign acceptance remain open; no projections or release actions.",
+            "reference": "docs/repair/REV1XX_DAY1_GOVERNANCE_REPAIR_HANDOFF_2026-10-29.md"
+          }
+        ],
+        "learned": "One mesh adapter-wait repair complete in a4bddfdeec0e0d47a95546ebf1aba443e58be96b: valid causal red3fail1pass; focused32pass, isolated staged controller18pass; governed ui-event-integrity31,agent-task-lifecycle43,billing-settlement22,agent-tool-authority67,billing-accounting36 all pass. Nine raw staged logs hash-verified, all runs closed. Inherited controller/attribute edits retained. Mesh refresh/restart recovery and campaign acceptance remain open; no projections or release actions.",
+        "newly_discovered_gap_ids": [],
+        "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+        "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036315",
+        "unresolved_branch_gap_ids": []
+      },
+      "event_sha256": "11c225b46bae18dd0a7fed387c35e848e9bd8f8e8e3498ad938ad36653f775a1"
+    },
+    {
+      "schema_version": "px.operational-gap-ledger-event/1.0",
+      "sequence": 36318,
+      "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036318",
+      "event_type": "work_session_closed",
+      "timestamp": "2026-10-29T13:49:29.325250Z",
+      "actor": "codex",
+      "previous_event_sha256": "11c225b46bae18dd0a7fed387c35e848e9bd8f8e8e3498ad938ad36653f775a1",
+      "payload": {
+        "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036316",
+        "evidence": [
+          {
+            "artifact_sha256": "9537605ab41b1616790b6bccc84e26ae97ab44e09a5dfdcb1f32536567143d15",
+            "artifact_size": 17098,
+            "claim": "One mesh adapter-wait repair complete in a4bddfdeec0e0d47a95546ebf1aba443e58be96b: valid causal red3fail1pass; focused32pass, isolated staged controller18pass; governed ui-event-integrity31,agent-task-lifecycle43,billing-settlement22,agent-tool-authority67,billing-accounting36 all pass. Nine raw staged logs hash-verified, all runs closed. Inherited controller/attribute edits retained. Mesh refresh/restart recovery and campaign acceptance remain open; no projections or release actions.",
+            "reference": "docs/repair/REV1XX_DAY1_GOVERNANCE_REPAIR_HANDOFF_2026-10-29.md"
+          }
+        ],
+        "gap_id": "PX-OS-1067",
+        "outcome": "completed",
+        "session_id": "day1-mesh-cancel-20261029"
+      },
+      "event_sha256": "5f38bec4cd08c531ae3260d8cc23eef736c860a6fb2f9ba37307cbc268a37528"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+✔ mesh refresh failure prevents task creation and adapter dispatch (3.6924ms)
+✔ mesh refresh revocation is applied before selecting a worker (7.6372ms)
+✔ mesh refresh acknowledgment precedes all provider dispatch (10.5959ms)
+✔ manual service/model routes exact native worker and is not blocked by another service output reserve (2.56ms)
+✔ automatic model rolls past quota exhaustion within the manually selected service (1.5557ms)
+✔ manual model quota failure preserves exact selection without silently switching (1.0199ms)
+✔ contradictory service and model selections cannot invoke any adapter (0.6829ms)
+✔ malformed service and model filters are blocked before provider invocation (3.5191ms)
+✔ automatic service and model routes an admitted candidate (1.0309ms)
+✔ selected mesh branches reserve only their eligible service models (0.9692ms)
+✔ selected output allowance still cannot exceed the real task token budget (0.5617ms)
+✔ mesh quota failure after visible output cannot switch providers and replay work (0.7451ms)
+✔ branch event context rejects a different branch session and tampered digest (0.528ms)
+✔ automatic service with a manual model routes only services exposing that exact model (0.8368ms)
+✔ single rollover discards a failed provider's late callback (1.09ms)
+✔ mesh rollover discards a failed provider's late callback (0.6258ms)
+✔ completed single turn refuses tools through a provider-retained broker reference (0.8745ms)
+✔ mesh replacement fences unsettled cancelled single owner (new run) (1.9443ms)
+✔ mesh replacement fences unsettled cancelled single owner (explicit run) (0.7038ms)
+✔ mesh replacement fences unsettled cancelled mesh owner (new run) (0.8144ms)
+✔ mesh replacement fences unsettled cancelled mesh owner (explicit run) (0.6147ms)
+✔ mesh dispatch marker is acknowledged before invocation and cleared only after branch return (4.2986ms)
+✔ mesh dispatch acknowledgement failure prevents all provider calls (1.1084ms)
+✔ run dispatch kind cannot be rebound from single (0.3748ms)
+✔ run dispatch kind cannot be rebound from mesh (0.2424ms)
+✔ mesh with acknowledged pre-dispatch image requires explicit resume after restart (1.1958ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 191.7041
+

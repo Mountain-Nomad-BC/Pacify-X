@@ -1,0 +1,94 @@
+"""Evidence for the eight governance blockers, reproduced rather than restated.
+
+Every figure here is produced from the tree at the moment the decision matrix was written, so a
+reader can re-run it. Nothing is written outside the evidence directory.
+
+Run:  .venv-repair\\Scripts\\python.exe docs/repair/evidence/day1-governance-evidence.py.txt
+"""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd().resolve()
+sys.path.insert(0, str(ROOT))
+EVIDENCE = ROOT / "docs/repair/evidence"
+
+from runtime.effect_surface import discover_effect_surfaces, validate_effect_surfaces
+from runtime.mutating_producer_registry import build_registry, default_classification
+
+
+def adr_status() -> dict:
+    rows = {}
+    for path in sorted((ROOT / "docs/adr").glob("ADR-*.md")):
+        first = next(
+            (line for line in path.read_text(encoding="utf-8").splitlines()
+             if line.strip().startswith("Status:")), "")
+        rows[path.name] = first.replace("Status:", "").strip()[:90]
+    return rows
+
+
+def ledger_index() -> dict:
+    document = json.loads((ROOT / "policies/policy_index.json").read_text(encoding="utf-8"))
+    return {"policy_count": len(document.get("policies", [])),
+            "ids": [row.get("id") for row in document.get("policies", [])]}
+
+
+def project_records() -> dict:
+    canonical = ROOT / ".agentic_engineering_os_px/project-record.json"
+    legacy = ROOT / ".engineering-bootstrap/project-record.json"
+    return {
+        "canonical_exists": canonical.is_file(),
+        "legacy_exists": legacy.is_file(),
+        "byte_identical": (canonical.read_bytes() == legacy.read_bytes()
+                           if canonical.is_file() and legacy.is_file() else None),
+        "canonical_tracked": bool(subprocess.run(
+            ["git", "ls-files", str(canonical.relative_to(ROOT))],
+            cwd=ROOT, capture_output=True).stdout.strip()),
+        "legacy_tracked": bool(subprocess.run(
+            ["git", "ls-files", str(legacy.relative_to(ROOT))],
+            cwd=ROOT, capture_output=True).stdout.strip()),
+        "legacy_referenced_by_source": subprocess.run(
+            ["git", "grep", "-l", ".engineering-bootstrap/project-record.json"],
+            cwd=ROOT, capture_output=True).stdout.decode().strip() or None,
+    }
+
+
+def census() -> dict:
+    built = build_registry(ROOT)
+    gate = validate_effect_surfaces(ROOT)
+    producers = dict(built["producers"])
+    producers.update({path: {} for path in built["unclassified"]})
+    by_family: dict[str, int] = {}
+    for path in built["unclassified"]:
+        family = path.split("/", 1)[0]
+        by_family[family] = by_family.get(family, 0) + 1
+    return {
+        "producers": len(producers),
+        "resolved": len(built["producers"]),
+        "unresolved": len(built["unclassified"]),
+        "unresolved_by_family": dict(sorted(by_family.items())),
+        "records": len(discover_effect_surfaces(ROOT)),
+        "gate_errors": len(gate["errors"]),
+    }
+
+
+def main() -> int:
+    document = {
+        "adr_status": adr_status(),
+        "policy_index": ledger_index(),
+        "project_records": project_records(),
+        "census": census(),
+        "head": subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT,
+                               capture_output=True, text=True).stdout.strip(),
+    }
+    (EVIDENCE / "day1-governance-evidence.json").write_text(
+        json.dumps(document, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    print(json.dumps(document, indent=1, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

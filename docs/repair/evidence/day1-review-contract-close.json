@@ -1,0 +1,33 @@
+{
+  "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036434",
+  "evidence": [
+    {
+      "claim": "Second evidence correction recorded: the non-existent producer path and the unsupported HEAD census are withdrawn in an append-only annotation and in the source handoff. Structural integrity remains NOT clean.",
+      "reference": "docs/repair/REV1XX_DAY1_REVIEW_CONTRACT_INVESTIGATION_HANDOFF_2026-10-31.md"
+    },
+    {
+      "claim": "Discovery verified, not rewritten: 379 producers before and after; the removed records were str.replace false positives on provably-str receivers; Path.replace remains discoverable; unknown receivers remain conservative; no defect demonstrated.",
+      "reference": "docs/repair/evidence/day1-census-recount.py.txt"
+    },
+    {
+      "claim": "12 findings and 5 stale reviews each received an evidence-backed disposition with no review written, nothing deleted or renewed, and no protocol contract asserted.",
+      "reference": "docs/repair/evidence/day1-twelve-findings.json"
+    },
+    {
+      "claim": "Duplicate project records: canonical-writer/legacy-reader contracts documented from engineering_os_paths; the legacy record's own status is not established by any contract, so both files were left untouched and decision D2 remains open.",
+      "reference": "docs/adr/ADR-REV1XX-PREVERDICT-POPULATION-001.md"
+    },
+    {
+      "claim": "Pre-verdict population contract designed as a proposed ADR; not registered, not implemented, no classification semantics changed.",
+      "reference": "docs/adr/ADR-REV1XX-PREVERDICT-POPULATION-001.md"
+    },
+    {
+      "claim": "Validation: 51 passed, 1 failed (expected effect-surface gate). No source changed this session; no new failure introduced.",
+      "reference": "docs/repair/evidence/day1-review-contract-tests.log"
+    }
+  ],
+  "gap_id": "PX-OS-1067",
+  "outcome": "completed",
+  "outcome_note": "The session's scope was completed: corrections recorded, discovery verified, all reviews investigated, duplicate-record ownership exhausted against existing contracts, population contract designed. The gap is NOT closed and remains blocked on owner decisions D1 (finding classifications), D2 (legacy project-record status), D3 (stale review retirement plus the missing review-fingerprint contract), D4 (population ADR registration) and D5 (169 unresolved producers). Ledger schema admits only completed/cancelled/superseded; partial/blocked is recorded here and in the handoff.",
+  "session_id": "day1-review-contract-20261031"
+}

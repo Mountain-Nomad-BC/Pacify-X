@@ -1,0 +1,188 @@
+{
+  "chain_verified": true,
+  "event_count": 511,
+  "head_sha256": "49d420193bcb185ee9542936e29cb9d58c26b7a84e5c41b24099a4a31faee343",
+  "ledger_sha256": "cf6731a4d1d10923f539fd09a0650c6d7b315ddc331b25d35903313c126f34ac",
+  "event_410_sha256": "d3aa04439b52c7336cddaf837bb5f09d105010b55a18c3e2c51ed44aca79cfe1",
+  "matching_events": [
+    {
+      "event_id": "gap-event:px-rev1xx-2026-10-01:000000000306",
+      "event_type": "work_session_closed",
+      "event_sha256": "5519b57c2533e4d133184c2293e12d1082a67b65650017af4f6ee417e3c44034",
+      "payload": {
+        "admission_event_id": "gap-event:px-rev1xx-2026-10-01:000000000305",
+        "evidence": [
+          {
+            "artifact_sha256": "ef96d923e17725aaa2159484815b75b7f12f7a965e52eaf3051caaa2f58f974e",
+            "artifact_size": 5246,
+            "claim": "Project-map bridge canonical identity repair, with identity-domain separation asserted and real-owner reachability proven",
+            "reference": ".engineering-bootstrap/test-evidence/rev1xx-w1-project-map-bridge-identity/receipt.json"
+          },
+          {
+            "artifact_sha256": "37f51a59405bc5bb7f2a0c182e7c1b9e272222b508ac0a8637e349ca1ca877f0",
+            "artifact_size": 360404,
+            "claim": "Governed runtime-domain-contracts valid, exit 0, 266.484113 seconds, 14/14 chunks, no budget change",
+            "reference": ".engineering-bootstrap/test-evidence/rev1xx-w1-project-map-bridge-identity/domain-section.json"
+          }
+        ],
+        "gap_id": "PX-GAP-0011",
+        "outcome": "completed",
+        "reason": "Repaired a real SEM-001 consumer defect. runtime/semantic_project_map_bridge.py derived its evidence source_id from stable_id('atlas', project_id, hit_id, revision) and carried a raw filesystem path as the locator, with no canonical entity identity anywhere, so every downstream consumer had only a path-shaped and revision-shaped value to treat as identity. The bridge now resolves each hit through the caller-supplied canonical owner via SemanticMap.resolve_reference and attaches canonical_entity_id, an explicit resolved/ambiguous/unresolved/not_attempted status and the full candidate set. The versioned evidence identity is deliberately unchanged and still binds the revision: canonical identity is attached alongside it as a separate domain rather than replacing it, which a dedicated test asserts byte-for-byte. Verified against the real load_semantic_map instance, not only a stub. 291 focused tests pass and the governed runtime-domain-contracts section is valid, exit 0, 266.484113 seconds, 14/14 chunks, under unchanged budgets. SEM-001 remains unaccepted: semantic_revision, semantic_provenance, semantic_query_receipts, dependency_invalidation, the three registry indexes, .engineering-bootstrap/project-map and the rename dry-run invariance gate are still open.",
+        "session_id": "rev1xx-w1-project-map-bridge-identity"
+      }
+    },
+    {
+      "event_id": "gap-event:px-rev1xx-2026-10-01:000000000307",
+      "event_type": "card_annotated",
+      "event_sha256": "104d2977dbda2b917f94700ee0b49cb65f293dce68d3e81e090d9e6cb9727edc",
+      "payload": {
+        "evidence": [
+          {
+            "artifact_sha256": "ef96d923e17725aaa2159484815b75b7f12f7a965e52eaf3051caaa2f58f974e",
+            "artifact_size": 5246,
+            "claim": "Current verified W1 position before the owner-directed naming migration begins",
+            "reference": ".engineering-bootstrap/test-evidence/rev1xx-w1-project-map-bridge-identity/receipt.json"
+          }
+        ],
+        "gap_id": "PX-GAP-0011",
+        "note": "Owner instruction 2026-10-04: rename engineering_bootstrap to .agentic_engineering_os_px and make it the standard naming everywhere from now on, and do not build until the owner signs off. Measured blast radius: 441 code/config references across roughly 30 runtime modules, 3546 files under the control directory, and 63 hash-verified receipt references that embed the literal .engineering-bootstrap/test-evidence path. A blind rename would therefore destroy evidence custody, which the authoritative plan forbids. The plan already sequences this as W2 MIG-001..005 and requires a governed migration with compatibility and preservation of immutable old evidence rather than a rename-first approach, so the first increment is the canonical name owner plus dual-read compatibility, not a bulk find-and-replace. Build/package/install/certification remain OWNER_HOLD by explicit owner instruction.",
+        "patch": {
+          "next_action": "Owner-directed engineering-OS naming migration. First increment: create the single canonical name owner runtime/engineering_os_paths.py declaring .agentic_engineering_os_px canonical and .engineering-bootstrap legacy-accepted-for-read, with bounded dual-read resolution, canonical precedence, control-relative classification and legacy-name enumeration for migration. Then migrate live code/config references to the canonical name in bounded slices while preserving immutable historical evidence readable under the legacy name. No builds, packages, installs or certification; no Git operations."
+        }
+      }
+    },
+    {
+      "event_id": "gap-event:px-rev1xx-2026-10-01:000000000308",
+      "event_type": "work_checkpoint",
+      "event_sha256": "affbdd6d3ffc847c45e8cae1e185777a2064215708fa8c096b09fadec3e9f82a",
+      "payload": {
+        "active_gap_id": "PX-GAP-0011",
+        "evidence": [
+          {
+            "artifact_sha256": "ef96d923e17725aaa2159484815b75b7f12f7a965e52eaf3051caaa2f58f974e",
+            "artifact_size": 5246,
+            "claim": "Current verified W1 position before the owner-directed naming migration begins",
+            "reference": ".engineering-bootstrap/test-evidence/rev1xx-w1-project-map-bridge-identity/receipt.json"
+          }
+        ],
+        "learned": "Owner directed that .agentic_engineering_os_px become the standard engineering-OS naming everywhere and that no build run until owner sign-off. Measured blast radius: 441 code/config references across roughly 30 runtime modules, 3546 files under the control directory, and 63 hash-verified receipt references embedding the literal .engineering-bootstrap/test-evidence path. A blind rename would break those recorded references and destroy evidence custody. The authoritative plan already sequences this as W2 MIG-001..005 and requires a governed migration with compatibility plus preservation of immutable old evidence. Therefore the first increment is the canonical name owner with dual-read compatibility, not a bulk find-and-replace.",
+        "newly_discovered_gap_ids": [],
+        "next_action": "Owner-directed engineering-OS naming migration. First increment: create the single canonical name owner runtime/engineering_os_paths.py declaring .agentic_engineering_os_px canonical and .engineering-bootstrap legacy-accepted-for-read, with bounded dual-read resolution, canonical precedence, control-relative classification and legacy-name enumeration for migration. Then migrate live code/config references to the canonical name in bounded slices while preserving immutable historical evidence readable under the legacy name. No builds, packages, installs or certification; no Git operations.",
+        "previous_checkpoint_event_id": "gap-event:px-rev1xx-2026-10-01:000000000304",
+        "unresolved_branch_gap_ids": [
+          "PX-GAP-0005",
+          "PX-GAP-0006",
+          "PX-GAP-0008",
+          "PX-GAP-0009",
+          "PX-GAP-0013"
+        ]
+      }
+    },
+    {
+      "event_id": "gap-event:px-rev1xx-2026-10-01:000000000309",
+      "event_type": "work_admitted",
+      "event_sha256": "1648dcf104c97b2ad15d9244e426f9e48dba52ca7ad8ea181d6bad38f5e794cd",
+      "payload": {
+        "authority": "Owner explicitly directed that .agentic_engineering_os_px become the standard engineering-OS naming everywhere and that no build, package, install or certification run until the owner signs off; Git remains owner-deferred; immutable historical evidence and its recorded references must remain readable and hash-verifiable; legal and organizational conclusions remain HUMAN_REVIEW",
+        "checkpoint_event_id": "gap-event:px-rev1xx-2026-10-01:000000000308",
+        "effect_scopes": [
+          {
+            "effect": "read",
+            "scope": [
+              "runtime",
+              "tests",
+              "contracts",
+              "registry",
+              "docs",
+              "scripts",
+              ".engineering-bootstrap/test-evidence",
+              ".agentic_engineering_os_px",
+              "../NEXT_STEPS_PLAN"
+            ]
+          },
+          {
+            "effect": "write",
+            "scope": [
+              "runtime/engineering_os_paths.py",
+              "tests/test_engineering_os_paths.py",
+              "registry/test_profiles.json",
+              ".engineering-bootstrap/test-evidence/rev1xx-w2-engineering-os-naming",
+              ".engineering-bootstrap/tmp",
+              "../NEXT_STEPS_PLAN",
+              "registry/operational_gap_ledger.jsonl"
+            ]
+          },
+          {
+            "effect": "execute",
+            "scope": [
+              "focused pytest for engineering OS path and semantic consumer owners",
+              "existing causal inventory producers scripts/build_provider_route_index.py and scripts/build_effect_surface_ownership.py",
+              "runtime.cli test-section run runtime-domain-contracts",
+              "normal consumer reachability checks"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "artifact_sha256": "ef96d923e17725aaa2159484815b75b7f12f7a965e52eaf3051caaa2f58f974e",
+            "artifact_size": 5246,
+            "claim": "Current verified W1 position before the owner-directed naming migration begins",
+            "reference": ".engineering-bootstrap/test-evidence/rev1xx-w1-project-map-bridge-identity/receipt.json"
+          }
+        ],
+        "expected_effect": "Establish the single canonical engineering-OS control directory name owner with bounded dual-read compatibility, prove the legacy spelling still resolves preserved evidence and that canonical wins over legacy when both exist, and make no bulk rename, no move and no deletion",
+        "expires_utc": "2026-10-04T16:15:00.000000+00:00",
+        "gap_id": "PX-GAP-0011",
+        "rollback": "New module and its tests only; no existing file is moved, renamed, rewritten or deleted, so rollback is deleting the two new files. Scoped pre-change manifest records the untouched legacy tree.",
+        "session_id": "rev1xx-w2-engineering-os-naming-owner"
+      }
+    }
+  ],
+  "historical_directory_files": [
+    {
+      "name": "domain-section.exit.txt",
+      "size": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "name": "domain-section.json",
+      "size": 360404,
+      "sha256": "37f51a59405bc5bb7f2a0c182e7c1b9e272222b508ac0a8637e349ca1ca877f0"
+    },
+    {
+      "name": "focused-current.txt",
+      "size": 880,
+      "sha256": "d6b1d9dde6489ea912c03de7c16f7c110004dbe9423856783bac1c070ea7d27e"
+    },
+    {
+      "name": "gate.pid.txt",
+      "size": 7,
+      "sha256": "e35173b4a37e9ea5d3b1c5524438a8aea43c86e19afa06393edde1a5685aa65c"
+    },
+    {
+      "name": "pre-change.json",
+      "size": 168,
+      "sha256": "db973de0f6b8193089c986afafd6645fdc3b26fc23bb36dc1c9df94d96e4453c"
+    },
+    {
+      "name": "pre-change.zip",
+      "size": 1320,
+      "sha256": "4e2bf9f81f95e2049cf0a842cf97cf221dcc763ba5ab4a4eb785f866445c747d"
+    },
+    {
+      "name": "producer-effect.txt",
+      "size": 80,
+      "sha256": "92aa66c3fadefcf5f1def24b95679c07f96825f0aca035d857e847d5f4e742cf"
+    },
+    {
+      "name": "producer-route.txt",
+      "size": 98,
+      "sha256": "1b66f4946f1d67ec3280389a8ecfffecd74bee18cf92443bcb857735bfeaf4b9"
+    },
+    {
+      "name": "receipt.json",
+      "size": 5246,
+      "sha256": "ef96d923e17725aaa2159484815b75b7f12f7a965e52eaf3051caaa2f58f974e"
+    }
+  ]
+}

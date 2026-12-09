@@ -1,0 +1,53 @@
+{
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036760",
+  "checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036763",
+  "memberships": {
+    "observer": {
+      "parent_resource_id": "process-bd6c09babfaf45de95be8045ffdaea7a",
+      "job_object_id": "c05b7f46b48a44009261971ffb6b7d28",
+      "member_pid": 4280,
+      "member_process_start_identity": "process-start:ae39693615bbe2c869f028a89ed68eaacbb9176bd8e67633849202ebab26bf9c",
+      "verified_at_utc": "2026-11-17T07:42:02.757012+00:00"
+    },
+    "writer": {
+      "parent_resource_id": "process-4c70d072dbeb45d88e511f04f904ddad",
+      "job_object_id": "3fc83971be694a749cd50ab163036cbf",
+      "member_pid": 10736,
+      "member_process_start_identity": "process-start:b82b1c10206b930407a3efe981940f3a3a5c6a4ecaaa8deed915f0a30902d897",
+      "verified_at_utc": "2026-11-17T07:42:02.758012+00:00"
+    }
+  },
+  "orchestration_failure": "RuntimeError: Missing fixture handshake: observer-ready.json {}",
+  "failures": {},
+  "threads_joined": true,
+  "results": {
+    "writer": {
+      "exit_code": 1,
+      "status": "exited",
+      "tree_closed": true,
+      "shutdown_mode": "natural",
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-4d24c5cc83184a55b57b280182cabdc0.json",
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 11, in <module>\n    row=identity()\n  File \"<string>\", line 9, in identity\n    assert os.readlink('/proc/1/ns/pid')==namespaces['pid'], 'proc mount is not this PID view'\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied: '/proc/1/ns/pid'\n"
+    },
+    "observer": {
+      "exit_code": 1,
+      "status": "exited",
+      "tree_closed": true,
+      "shutdown_mode": "natural",
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-3e241f0bf4744bac8abab3990e5c2df9.json",
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 95, in <module>\n    if time.monotonic()>deadline: raise TimeoutError('writer identity missing')\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: writer identity missing\n"
+    }
+  },
+  "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-e4452koy",
+  "source_sha256": {
+    "writer": "db348ec4d8242ed4a0eccdbf4aded09178af27794b127c8d2c493b671616682b",
+    "observer": "73f7688fd49abe6777bc9b452b7d86831c17b2aa7760baacd88e79a7f96b2fb2"
+  },
+  "production_custody_proved": false,
+  "stdin_eof_proved": false,
+  "guest_observation": {},
+  "guest_fixture_scope_closed": false,
+  "wrapper_cancellation_guest_exit_observed": false
+}

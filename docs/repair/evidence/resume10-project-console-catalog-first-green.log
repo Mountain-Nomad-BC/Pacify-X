@@ -1,0 +1,63 @@
+✔ failed current catalog invalidates previously selectable manual and Auto workers (59.2114ms)
+✔ missing invoker remains unavailable even when canonical listing succeeds (2.9727ms)
+✔ older successful response cannot resurrect workers after newer failed refresh (21.2317ms)
+✔ model catalog is derived from the canonical fabric, including every bridged lane (37.3475ms)
+✔ projected bridge identity survives the strict worker contract and reaches the operator (4.381ms)
+✔ a lane with no known mapping is still projected rather than dropped (2.0112ms)
+✔ malformed or duplicate fabric rows cannot poison or duplicate the catalog (84.3194ms)
+✔ Auto routing selects over the full admitted fabric, not a closed literal (8.4866ms)
+✔ the console projection carries catalog provenance for the operator (9.7793ms)
+✔ catalog refresh is an admitted host message and stays contract-bounded (11.0216ms)
+✔ the console no longer depends on a hardcoded model literal for its catalog (3.9904ms)
+✔ registered console forwards only the canonical reference to its actual host callback (86.6947ms)
+✔ registered console preserves a native execution rejection and emits no completion (8.9833ms)
+✔ registered console refuses an inspection response that invents authority (9.7061ms)
+✖ actual registered host resolves native provider/model digest before strict receipt verification (141.9765ms)
+✖ absent, invalidated or declared-unavailable profiles never dispatch stale template identities (23.1225ms)
+✖ failed catalog refresh disables workers instead of replaying previous routing metadata (20.5514ms)
+✔ normal projection retains explicit remote service/model/config identity unavailable (41.28ms)
+✔ remote identity cannot masquerade as local artifact or admit itself (10.3309ms)
+✔ exact openai service remains visible unavailable (2.0803ms)
+✔ exact mistral service remains visible unavailable (1.6172ms)
+✔ exact claude service remains visible unavailable (2.1301ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 19
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1937.7403
+
+✖ failing tests:
+
+test at extension\tests\gateway-catalog-binding.test.js:21:1
+✖ actual registered host resolves native provider/model digest before strict receipt verification (141.9765ms)
+  Error: execution-context-deadline-expired
+      at PxProviderGatewayAdapter.invokeProvider (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\src\agentHarness\pxProviderInvoker.js:45:64)
+      at PxProviderGatewayAdapter.runTurn (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\src\agentHarness\adapters\pxProviderGateway.js:65:31)
+      at HarnessController.sendTurn (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\src\agentHarness\harnessController.js:61:36)
+      at async TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\gateway-catalog-binding.test.js:24:16)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at extension\tests\gateway-catalog-binding.test.js:32:1
+✖ absent, invalidated or declared-unavailable profiles never dispatch stale template identities (23.1225ms)
+  Error: execution-context-deadline-expired
+      at PxProviderGatewayAdapter.invokeProvider (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\src\agentHarness\pxProviderInvoker.js:45:64)
+      at PxProviderGatewayAdapter.runTurn (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\src\agentHarness\adapters\pxProviderGateway.js:65:31)
+      at HarnessController.sendTurn (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\src\agentHarness\harnessController.js:61:36)
+      at async TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\gateway-catalog-binding.test.js:35:3)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at extension\tests\gateway-catalog-binding.test.js:42:1
+✖ failed catalog refresh disables workers instead of replaying previous routing metadata (20.5514ms)
+  Error: execution-context-deadline-expired
+      at PxProviderGatewayAdapter.invokeProvider (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\src\agentHarness\pxProviderInvoker.js:45:64)
+      at PxProviderGatewayAdapter.runTurn (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\src\agentHarness\adapters\pxProviderGateway.js:65:31)
+      at HarnessController.sendTurn (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\src\agentHarness\harnessController.js:61:36)
+      at async TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\gateway-catalog-binding.test.js:45:3)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+

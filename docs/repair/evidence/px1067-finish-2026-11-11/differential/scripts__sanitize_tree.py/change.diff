@@ -1,0 +1,218 @@
+--- reviewed
+
++++ current
+
+@@ -8,10 +8,12 @@
+
+ import os
+ from pathlib import Path
+ import re
+ import shutil
+ import tempfile
++
++from runtime.confined_output import ConfinementError, confined_path, publish_json
+ 
+ 
+ TERMS = ("r" + "ie", "re" + "my", "rh" + "eem")
+ REPLACEMENTS = (
+     "intelligent_integrations_and_engines",
+@@ -27,10 +29,13 @@
+
+     rf"(?i)({LEGACY_TERMS[0]}|{LEGACY_TERMS[1]}(?!_system_with_deterministic_rails))"
+ )
+ LEGACY_MAPPING = dict(zip(LEGACY_TERMS, REPLACEMENTS[:2]))
+ SKIP_DIRECTORIES = {".git", "__pycache__", ".pytest_cache"}
+ MAX_SAFE_COMPONENT = 240
++# The repository this producer lives in. Every write below is re-checked against it, so a
++# caller-chosen root can never move a write outside the tree that owns these files.
++REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+ 
+ 
+ class SanitizationPreflightError(RuntimeError):
+     def __init__(self, errors: list[str]) -> None:
+         super().__init__(
+@@ -90,10 +95,32 @@
+
+ 
+ 
+ def _text_requires_change(path: Path) -> bool:
+     with path.open("r", encoding="utf-8", newline="") as handle:
+         return any(sanitize(line) != line for line in handle)
++
++
++def _confined_rewrite_source(path: Path) -> Path:
++    """Re-check the source of an in-tree rewrite against the repository before writing.
++
++    `root` is caller-chosen but the walk starts at `resolved`, so every path that reaches here
++    is already a descendant of that resolved root; this adds the repository boundary itself, so
++    a caller root outside the repository can never be rewritten by this producer.
++    """
++    return confined_path(REPOSITORY_ROOT, path, label="rewrite source")
++
++
++def _confined_rewrite_target(path: Path, temporary_name: str) -> Path:
++    """The prepared temporary that is about to replace `path`.
++
++    `tempfile` returns a bare file name in its `dir`; resolved against the source's own parent
++    it is that file, and it is checked against the repository before the rename can touch it.
++    """
++    candidate = confined_path(REPOSITORY_ROOT, path.parent / temporary_name, label="rewrite temporary")
++    if candidate.parent != path.parent:
++        raise ConfinementError("rewrite temporary must sit beside its source")
++    return candidate
+ 
+ 
+ def _rewrite_text(path: Path, failed_temporary_quarantine: Path) -> None:
+     temporary_name: str | None = None
+     try:
+@@ -108,26 +135,30 @@
+
+         ) as destination:
+             temporary_name = destination.name
+             with path.open("r", encoding="utf-8", newline="") as source:
+                 for line in source:
+                     destination.write(sanitize(line))
+-        temporary = Path(temporary_name)
++        temporary = _confined_rewrite_target(path, temporary_name)
+         shutil.copystat(path, temporary)
+         os.replace(temporary, path)
+         temporary_name = None
+     finally:
+         if temporary_name:
+-            temporary = Path(temporary_name)
++            temporary = _confined_rewrite_target(path, temporary_name)
+             if temporary.exists():
+-                failed_temporary_quarantine.mkdir(parents=True, exist_ok=True)
+-                target = failed_temporary_quarantine / temporary.name
++                quarantine = confined_path(
++                    REPOSITORY_ROOT, failed_temporary_quarantine, label="failure quarantine"
++                )
++                quarantine.mkdir(parents=True, exist_ok=True)
++                target = confined_path(quarantine, temporary.name, label="failure quarantine entry")
+                 if target.exists():
+-                    target = (
+-                        failed_temporary_quarantine
+-                        / f"{temporary.stem}-{hashlib.sha256(temporary.read_bytes()).hexdigest()[:12]}{temporary.suffix}"
++                    target = confined_path(
++                        quarantine,
++                        f"{temporary.stem}-{hashlib.sha256(temporary.read_bytes()).hexdigest()[:12]}{temporary.suffix}",
++                        label="failure quarantine entry",
+                     )
+-                shutil.move(str(temporary), str(target))
++                os.replace(temporary, target)
+ 
+ 
+ def _binary_has_private_term(path: Path) -> bool:
+     overlap = b""
+     with path.open("rb") as handle:
+@@ -153,10 +184,21 @@
+
+     preserved: list[dict[str, object]] = []
+     preservation = preservation_root.resolve() if preservation_root else None
+     if apply:
+         if preservation is None:
+             raise ValueError("apply requires a recoverable preservation root")
++        # PX-OS-1067: the preservation root is a destination this producer writes, so it must
++        # be confined to the repository. Combined with the existing rule below that it must not
++        # nest inside the sanitized tree, this makes every preserved copy land in a location
++        # the repository owns rather than an arbitrary caller directory.
++        repository_root = Path(__file__).resolve().parents[1]
++        try:
++            preservation.relative_to(repository_root)
++        except ValueError as error:
++            raise ValueError(
++                "apply requires a preservation root inside the repository"
++            ) from error
+         preservation_is_nested = True
+         try:
+             preservation.relative_to(resolved)
+         except ValueError:
+             preservation_is_nested = False
+@@ -164,10 +206,11 @@
+
+             raise ValueError(
+                 "preservation root must be outside the active sanitization tree"
+             )
+         if preservation.exists() and any(preservation.iterdir()):
+             raise ValueError("preservation root must not contain an earlier run")
++        preservation = confined_path(REPOSITORY_ROOT, preservation, label="preservation root")
+         preservation.mkdir(parents=True, exist_ok=True)
+     content_changes: list[str] = []
+     path_changes: list[dict[str, str]] = []
+     binary_hits: list[str] = []
+     errors: list[str] = []
+@@ -205,29 +248,37 @@
+
+             elif node.is_dir():
+                 affected.update(path for path in node.rglob("*") if path.is_file())
+         for path in sorted(affected, key=lambda item: item.as_posix().casefold()):
+             relative = path.relative_to(resolved)
+             target = preservation / relative
++            # Re-checked at write time: the walk can visit a name that is now a link to
++            # somewhere else, and the preservation copy must never follow it out of the root.
++            target = confined_path(REPOSITORY_ROOT, target, label="preservation target")
+             target.parent.mkdir(parents=True, exist_ok=True)
+             shutil.copy2(path, target)
+             preserved.append(
+                 {
+                     "path": relative.as_posix(),
+-                    "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
++                    "sha256": hashlib.sha256(
++                        confined_path(REPOSITORY_ROOT, path, label="preservation source").read_bytes()
++                    ).hexdigest(),
+                     "bytes": path.stat().st_size,
+                 }
+             )
++        from runtime.confined_output import publish_json as _publish_json
++
+         receipt = {
+             "schema_version": "1.0",
+             "operation": "pre_sanitization_preservation_copy",
+             "source_root": ".",
+             "recovery": "Restore a recorded quarantined file to its original relative path only after approved review.",
+             "records": preserved,
+         }
+-        (preservation / "preservation-receipt.json").write_text(
+-            json.dumps(receipt, indent=2) + "\n", encoding="utf-8"
+-        )
++        # `preservation` is already confined to the repository above; publishing the receipt
++        # atomically means a crash cannot leave a half-written recovery record beside files
++        # that were already copied out of the tree.
++        _publish_json(preservation, preservation / "preservation-receipt.json", receipt)
+     for path in paths:
+         relative_parts = path.relative_to(resolved).parts
+         if any(
+             part in SKIP_DIRECTORIES or part in excluded_names
+             for part in relative_parts
+@@ -249,11 +300,12 @@
+
+                             sanitize(path.relative_to(resolved).as_posix())
+                         )
+                         if apply:
+                             assert preservation is not None
+                             _rewrite_text(
+-                                path, preservation / "_failed-sanitizer-temporary"
++                                _confined_rewrite_source(path),
++                                preservation / "_failed-sanitizer-temporary",
+                             )
+             except (OSError, UnicodeDecodeError) as error:
+                 errors.append(
+                     sanitize(
+                         f"{path.relative_to(resolved).as_posix()}: {type(error).__name__}: {error}"
+@@ -305,12 +357,13 @@
+
+         apply=args.apply,
+         excluded_names=frozenset(args.exclude_name),
+         preservation_root=args.preservation_root,
+     )
+     if args.output:
+-        args.output.parent.mkdir(parents=True, exist_ok=True)
+-        args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
++        # Confined, atomic publication inside the repository root. The sanitization result is
++        # a report, never a mutation: the apply gate above is unchanged.
++        publish_json(REPOSITORY_ROOT, args.output, result)
+     print(
+         json.dumps(
+             {
+                 key: result[key]
+                 for key in (

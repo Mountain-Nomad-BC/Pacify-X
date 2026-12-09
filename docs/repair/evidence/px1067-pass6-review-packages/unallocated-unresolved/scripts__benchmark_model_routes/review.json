@@ -1,0 +1,92 @@
+{
+ "approval_created": false,
+ "candidate_calls": [
+  {
+   "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects",
+   "expression": "path.open(\"rb\")",
+   "line": 31
+  },
+  {
+   "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects",
+   "expression": "path.parent.mkdir(parents=True, exist_ok=True)",
+   "line": 102
+  },
+  {
+   "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects",
+   "expression": "stream.write(text)",
+   "line": 106
+  },
+  {
+   "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects",
+   "expression": "os.replace(name, path)",
+   "line": 109
+  },
+  {
+   "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects",
+   "expression": "os.unlink(name)",
+   "line": 112
+  }
+ ],
+ "current_custody_case": true,
+ "current_sha256": "ab6144f70e6737a66555d8df0463536811ceb8089f743bce65a1985e5d72dfce",
+ "decision_required": "Unresolved in pass-5 census but absent from the seven blocker population lists; reconcile classification before claiming exhaustive owner coverage.",
+ "effects": [
+  {
+   "call": "path.parent.mkdir",
+   "effect": "filesystem_mutation",
+   "line": 102
+  },
+  {
+   "call": "path.open",
+   "effect": "filesystem_mutation",
+   "line": 31
+  },
+  {
+   "call": "os.replace",
+   "effect": "filesystem_mutation",
+   "line": 109
+  },
+  {
+   "call": "stream.write",
+   "effect": "filesystem_mutation",
+   "line": 106
+  },
+  {
+   "call": "os.unlink",
+   "effect": "filesystem_mutation",
+   "line": 112
+  }
+ ],
+ "existing_predicate_evidence": null,
+ "historical_authority": {
+  "classification": "exempt",
+  "reason": "owned_ephemeral_reclamation",
+  "sha256": "768bacf8e896f8447f02ad59975f8178a1064fb7854742611d636d01fc4976e2"
+ },
+ "imports": [
+  "from __future__ import annotations",
+  "from pathlib import Path",
+  "from runtime.archive_io import reject_path_links",
+  "from runtime.json_io import bounded_json_text, load_json_object",
+  "from runtime.model_routing_observability import RouteOutcome, benchmark_route_outcomes, content_sha256",
+  "import argparse",
+  "import hashlib",
+  "import json",
+  "import os",
+  "import sys",
+  "import tempfile"
+ ],
+ "in_retained_unresolved_set": true,
+ "package": "unallocated-unresolved/scripts__benchmark_model_routes",
+ "producer": "scripts/benchmark_model_routes.py",
+ "rebuilt_reason": "Source changed after the package was built (archive-auditor and benchmark collision-guard repairs). Rebuilt against current bytes; no approval implied.",
+ "rebuilt_utc": "2026-11-05",
+ "required_review": [
+  "Read complete source and called mutation helpers; do not equate imports with delegation.",
+  "Account for every durable/temp/reclamation effect and negative/error path.",
+  "Establish destination authority independently of the writer.",
+  "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+ ],
+ "review_status": "NOT_REVIEWED",
+ "superseded_sha256": "768bacf8e896f8447f02ad59975f8178a1064fb7854742611d636d01fc4976e2"
+}

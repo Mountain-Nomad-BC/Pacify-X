@@ -1,0 +1,107 @@
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+__ test_inventory_preflights_all_partitions_before_rewriting[malformed_json] __
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-b9o0_h5h/pytest-of-Ben/pytest-0/test_inventory_preflights_all_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000016467FBF750>
+invalid = 'malformed_json'
+
+    @pytest.mark.parametrize("invalid", ["malformed_json", "nonobject", "invalid_markdown"])
+    def test_inventory_preflights_all_partitions_before_rewriting(tmp_path, monkeypatch, invalid):
+        root = tmp_path / "project"
+        summary = _inventory_fixture(root, monkeypatch)
+        before = summary.read_bytes()
+        later = root / "parts/z"
+        later.mkdir()
+        (later / "inventory.jsonl").write_bytes(b'{}\n')
+        second_summary = later / "file_inventory_summary.json"
+        second_summary.write_text("{" if invalid == "malformed_json" else "[]" if invalid == "nonobject" else '{}')
+        second_before = second_summary.read_bytes()
+        if invalid == "invalid_markdown":
+            (later / "file_inventory_summary.md").write_bytes(b"\xff")
+        with pytest.raises(ValueError):
+            inventory.rehash(root / "parts")
+>       assert summary.read_bytes() == before
+E       assert b'{\n  "inven...e442356"\n}\n' == b'{"inventory...revious"}\r\n'
+E         
+E         At index 1 diff: b'\n' != b'"'
+E         Use -v to get more diff
+
+tests\test_utility_secure_publication.py:60: AssertionError
+____ test_inventory_preflights_all_partitions_before_rewriting[nonobject] _____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-b9o0_h5h/pytest-of-Ben/pytest-0/test_inventory_preflights_all_1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000016467FC66D0>
+invalid = 'nonobject'
+
+    @pytest.mark.parametrize("invalid", ["malformed_json", "nonobject", "invalid_markdown"])
+    def test_inventory_preflights_all_partitions_before_rewriting(tmp_path, monkeypatch, invalid):
+        root = tmp_path / "project"
+        summary = _inventory_fixture(root, monkeypatch)
+        before = summary.read_bytes()
+        later = root / "parts/z"
+        later.mkdir()
+        (later / "inventory.jsonl").write_bytes(b'{}\n')
+        second_summary = later / "file_inventory_summary.json"
+        second_summary.write_text("{" if invalid == "malformed_json" else "[]" if invalid == "nonobject" else '{}')
+        second_before = second_summary.read_bytes()
+        if invalid == "invalid_markdown":
+            (later / "file_inventory_summary.md").write_bytes(b"\xff")
+        with pytest.raises(ValueError):
+>           inventory.rehash(root / "parts")
+
+tests\test_utility_secure_publication.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+parts_root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-b9o0_h5h/pytest-of-Ben/pytest-0/test_inventory_preflights_all_1/project/parts')
+
+    def rehash(parts_root: Path) -> dict[str, object]:
+        parts_root = _confined(parts_root, "parts_root")
+        updated: list[dict[str, object]] = []
+        for inventory in sorted(
+            parts_root.rglob("inventory.jsonl"), key=lambda path: path.as_posix()
+        ):
+            summary = inventory.with_name("file_inventory_summary.json")
+            if not summary.is_file():
+                continue
+            digest = hashlib.sha256(inventory.read_bytes()).hexdigest()
+            payload = json.loads(summary.read_text(encoding="utf-8"))
+>           payload["inventory_sha256"] = digest
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: list indices must be integers or slices, not str
+
+scripts\inventory\rehash_inventory_partitions.py:59: TypeError
+_ test_inventory_preflights_all_partitions_before_rewriting[invalid_markdown] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-b9o0_h5h/pytest-of-Ben/pytest-0/test_inventory_preflights_all_2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000016467F51310>
+invalid = 'invalid_markdown'
+
+    @pytest.mark.parametrize("invalid", ["malformed_json", "nonobject", "invalid_markdown"])
+    def test_inventory_preflights_all_partitions_before_rewriting(tmp_path, monkeypatch, invalid):
+        root = tmp_path / "project"
+        summary = _inventory_fixture(root, monkeypatch)
+        before = summary.read_bytes()
+        later = root / "parts/z"
+        later.mkdir()
+        (later / "inventory.jsonl").write_bytes(b'{}\n')
+        second_summary = later / "file_inventory_summary.json"
+        second_summary.write_text("{" if invalid == "malformed_json" else "[]" if invalid == "nonobject" else '{}')
+        second_before = second_summary.read_bytes()
+        if invalid == "invalid_markdown":
+            (later / "file_inventory_summary.md").write_bytes(b"\xff")
+        with pytest.raises(ValueError):
+            inventory.rehash(root / "parts")
+>       assert summary.read_bytes() == before
+E       assert b'{\n  "inven...e442356"\n}\n' == b'{"inventory...revious"}\r\n'
+E         
+E         At index 1 diff: b'\n' != b'"'
+E         Use -v to get more diff
+
+tests\test_utility_secure_publication.py:60: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_utility_secure_publication.py::test_inventory_preflights_all_partitions_before_rewriting[malformed_json]
+FAILED tests/test_utility_secure_publication.py::test_inventory_preflights_all_partitions_before_rewriting[nonobject]
+FAILED tests/test_utility_secure_publication.py::test_inventory_preflights_all_partitions_before_rewriting[invalid_markdown]
+3 failed, 16 deselected in 0.36s
+

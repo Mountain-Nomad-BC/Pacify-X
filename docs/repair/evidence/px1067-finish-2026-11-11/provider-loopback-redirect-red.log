@@ -1,0 +1,497 @@
+FFFFFFFFFFFF........                                                     [100%]
+================================== FAILURES ===================================
+_______ test_local_adapter_transport_never_follows_redirect[301-ollama] _______
+
+kind = 'ollama', status = 301
+
+    @pytest.mark.parametrize("kind", ["ollama", "cold", "llama", "streaming"])
+    @pytest.mark.parametrize("status", [301, 302, 303, 307, 308])
+    def test_local_adapter_transport_never_follows_redirect(kind, status):
+        from email.message import Message
+        from io import BytesIO
+        from urllib.error import HTTPError
+        from urllib.request import HTTPHandler, Request
+        from urllib.response import addinfourl
+        from runtime.provider_gateway import ColdRuntimeHttpAdapter, LlamaCppHttpAdapter, LlamaCppStreamingHttpAdapter
+    
+        origin = "http://127.0.0.1:11434"
+        factories = {
+            "ollama": lambda: OllamaHttpAdapter(origin),
+            "cold": lambda: ColdRuntimeHttpAdapter("airllm-http", origin, endpoint_path="/v1/chat/completions", session_id="session", model_identity="model", runtime_receipt_sha256="a" * 64),
+            "llama": lambda: LlamaCppHttpAdapter(origin, session_id="local-model-session-test", model_sha256="a" * 64),
+            "streaming": lambda: LlamaCppStreamingHttpAdapter(origin, adapter_id="llama-cpp-stream", session_id="local-model-session-test", model_sha256="a" * 64),
+        }
+        observed = []
+    
+        class Transport(HTTPHandler):
+            handler_order = 100
+    
+            def http_open(self, request):
+                observed.append(request.full_url)
+                headers = Message()
+                headers["Location"] = "http://outside.invalid/private-model-input"
+                response = addinfourl(BytesIO(b"{}"), headers, request.full_url, status if len(observed) == 1 else 200)
+                response.msg = "fixture"
+                return response
+    
+        adapter = factories[kind]()
+        adapter._opener.add_handler(Transport())
+>       with pytest.raises(HTTPError):
+E       Failed: DID NOT RAISE HTTPError
+
+tests\test_provider_gateway.py:64: Failed
+________ test_local_adapter_transport_never_follows_redirect[301-cold] ________
+
+kind = 'cold', status = 301
+
+    @pytest.mark.parametrize("kind", ["ollama", "cold", "llama", "streaming"])
+    @pytest.mark.parametrize("status", [301, 302, 303, 307, 308])
+    def test_local_adapter_transport_never_follows_redirect(kind, status):
+        from email.message import Message
+        from io import BytesIO
+        from urllib.error import HTTPError
+        from urllib.request import HTTPHandler, Request
+        from urllib.response import addinfourl
+        from runtime.provider_gateway import ColdRuntimeHttpAdapter, LlamaCppHttpAdapter, LlamaCppStreamingHttpAdapter
+    
+        origin = "http://127.0.0.1:11434"
+        factories = {
+            "ollama": lambda: OllamaHttpAdapter(origin),
+            "cold": lambda: ColdRuntimeHttpAdapter("airllm-http", origin, endpoint_path="/v1/chat/completions", session_id="session", model_identity="model", runtime_receipt_sha256="a" * 64),
+            "llama": lambda: LlamaCppHttpAdapter(origin, session_id="local-model-session-test", model_sha256="a" * 64),
+            "streaming": lambda: LlamaCppStreamingHttpAdapter(origin, adapter_id="llama-cpp-stream", session_id="local-model-session-test", model_sha256="a" * 64),
+        }
+        observed = []
+    
+        class Transport(HTTPHandler):
+            handler_order = 100
+    
+            def http_open(self, request):
+                observed.append(request.full_url)
+                headers = Message()
+                headers["Location"] = "http://outside.invalid/private-model-input"
+                response = addinfourl(BytesIO(b"{}"), headers, request.full_url, status if len(observed) == 1 else 200)
+                response.msg = "fixture"
+                return response
+    
+        adapter = factories[kind]()
+        adapter._opener.add_handler(Transport())
+>       with pytest.raises(HTTPError):
+E       Failed: DID NOT RAISE HTTPError
+
+tests\test_provider_gateway.py:64: Failed
+_______ test_local_adapter_transport_never_follows_redirect[301-llama] ________
+
+kind = 'llama', status = 301
+
+    @pytest.mark.parametrize("kind", ["ollama", "cold", "llama", "streaming"])
+    @pytest.mark.parametrize("status", [301, 302, 303, 307, 308])
+    def test_local_adapter_transport_never_follows_redirect(kind, status):
+        from email.message import Message
+        from io import BytesIO
+        from urllib.error import HTTPError
+        from urllib.request import HTTPHandler, Request
+        from urllib.response import addinfourl
+        from runtime.provider_gateway import ColdRuntimeHttpAdapter, LlamaCppHttpAdapter, LlamaCppStreamingHttpAdapter
+    
+        origin = "http://127.0.0.1:11434"
+        factories = {
+            "ollama": lambda: OllamaHttpAdapter(origin),
+            "cold": lambda: ColdRuntimeHttpAdapter("airllm-http", origin, endpoint_path="/v1/chat/completions", session_id="session", model_identity="model", runtime_receipt_sha256="a" * 64),
+            "llama": lambda: LlamaCppHttpAdapter(origin, session_id="local-model-session-test", model_sha256="a" * 64),
+            "streaming": lambda: LlamaCppStreamingHttpAdapter(origin, adapter_id="llama-cpp-stream", session_id="local-model-session-test", model_sha256="a" * 64),
+        }
+        observed = []
+    
+        class Transport(HTTPHandler):
+            handler_order = 100
+    
+            def http_open(self, request):
+                observed.append(request.full_url)
+                headers = Message()
+                headers["Location"] = "http://outside.invalid/private-model-input"
+                response = addinfourl(BytesIO(b"{}"), headers, request.full_url, status if len(observed) == 1 else 200)
+                response.msg = "fixture"
+                return response
+    
+        adapter = factories[kind]()
+        adapter._opener.add_handler(Transport())
+>       with pytest.raises(HTTPError):
+E       Failed: DID NOT RAISE HTTPError
+
+tests\test_provider_gateway.py:64: Failed
+_____ test_local_adapter_transport_never_follows_redirect[301-streaming] ______
+
+kind = 'streaming', status = 301
+
+    @pytest.mark.parametrize("kind", ["ollama", "cold", "llama", "streaming"])
+    @pytest.mark.parametrize("status", [301, 302, 303, 307, 308])
+    def test_local_adapter_transport_never_follows_redirect(kind, status):
+        from email.message import Message
+        from io import BytesIO
+        from urllib.error import HTTPError
+        from urllib.request import HTTPHandler, Request
+        from urllib.response import addinfourl
+        from runtime.provider_gateway import ColdRuntimeHttpAdapter, LlamaCppHttpAdapter, LlamaCppStreamingHttpAdapter
+    
+        origin = "http://127.0.0.1:11434"
+        factories = {
+            "ollama": lambda: OllamaHttpAdapter(origin),
+            "cold": lambda: ColdRuntimeHttpAdapter("airllm-http", origin, endpoint_path="/v1/chat/completions", session_id="session", model_identity="model", runtime_receipt_sha256="a" * 64),
+            "llama": lambda: LlamaCppHttpAdapter(origin, session_id="local-model-session-test", model_sha256="a" * 64),
+            "streaming": lambda: LlamaCppStreamingHttpAdapter(origin, adapter_id="llama-cpp-stream", session_id="local-model-session-test", model_sha256="a" * 64),
+        }
+        observed = []
+    
+        class Transport(HTTPHandler):
+            handler_order = 100
+    
+            def http_open(self, request):
+                observed.append(request.full_url)
+                headers = Message()
+                headers["Location"] = "http://outside.invalid/private-model-input"
+                response = addinfourl(BytesIO(b"{}"), headers, request.full_url, status if len(observed) == 1 else 200)
+                response.msg = "fixture"
+                return response
+    
+        adapter = factories[kind]()
+        adapter._opener.add_handler(Transport())
+>       with pytest.raises(HTTPError):
+E       Failed: DID NOT RAISE HTTPError
+
+tests\test_provider_gateway.py:64: Failed
+_______ test_local_adapter_transport_never_follows_redirect[302-ollama] _______
+
+kind = 'ollama', status = 302
+
+    @pytest.mark.parametrize("kind", ["ollama", "cold", "llama", "streaming"])
+    @pytest.mark.parametrize("status", [301, 302, 303, 307, 308])
+    def test_local_adapter_transport_never_follows_redirect(kind, status):
+        from email.message import Message
+        from io import BytesIO
+        from urllib.error import HTTPError
+        from urllib.request import HTTPHandler, Request
+        from urllib.response import addinfourl
+        from runtime.provider_gateway import ColdRuntimeHttpAdapter, LlamaCppHttpAdapter, LlamaCppStreamingHttpAdapter
+    
+        origin = "http://127.0.0.1:11434"
+        factories = {
+            "ollama": lambda: OllamaHttpAdapter(origin),
+            "cold": lambda: ColdRuntimeHttpAdapter("airllm-http", origin, endpoint_path="/v1/chat/completions", session_id="session", model_identity="model", runtime_receipt_sha256="a" * 64),
+            "llama": lambda: LlamaCppHttpAdapter(origin, session_id="local-model-session-test", model_sha256="a" * 64),
+            "streaming": lambda: LlamaCppStreamingHttpAdapter(origin, adapter_id="llama-cpp-stream", session_id="local-model-session-test", model_sha256="a" * 64),
+        }
+        observed = []
+    
+        class Transport(HTTPHandler):
+            handler_order = 100
+    
+            def http_open(self, request):
+                observed.append(request.full_url)
+                headers = Message()
+                headers["Location"] = "http://outside.invalid/private-model-input"
+                response = addinfourl(BytesIO(b"{}"), headers, request.full_url, status if len(observed) == 1 else 200)
+                response.msg = "fixture"
+                return response
+    
+        adapter = factories[kind]()
+        adapter._opener.add_handler(Transport())
+>       with pytest.raises(HTTPError):
+E       Failed: DID NOT RAISE HTTPError
+
+tests\test_provider_gateway.py:64: Failed
+________ test_local_adapter_transport_never_follows_redirect[302-cold] ________
+
+kind = 'cold', status = 302
+
+    @pytest.mark.parametrize("kind", ["ollama", "cold", "llama", "streaming"])
+    @pytest.mark.parametrize("status", [301, 302, 303, 307, 308])
+    def test_local_adapter_transport_never_follows_redirect(kind, status):
+        from email.message import Message
+        from io import BytesIO
+        from urllib.error import HTTPError
+        from urllib.request import HTTPHandler, Request
+        from urllib.response import addinfourl
+        from runtime.provider_gateway import ColdRuntimeHttpAdapter, LlamaCppHttpAdapter, LlamaCppStreamingHttpAdapter
+    
+        origin = "http://127.0.0.1:11434"
+        factories = {
+            "ollama": lambda: OllamaHttpAdapter(origin),
+            "cold": lambda: ColdRuntimeHttpAdapter("airllm-http", origin, endpoint_path="/v1/chat/completions", session_id="session", model_identity="model", runtime_receipt_sha256="a" * 64),
+            "llama": lambda: LlamaCppHttpAdapter(origin, session_id="local-model-session-test", model_sha256="a" * 64),
+            "streaming": lambda: LlamaCppStreamingHttpAdapter(origin, adapter_id="llama-cpp-stream", session_id="local-model-session-test", model_sha256="a" * 64),
+        }
+        observed = []
+    
+        class Transport(HTTPHandler):
+            handler_order = 100
+    
+            def http_open(self, request):
+                observed.append(request.full_url)
+                headers = Message()
+                headers["Location"] = "http://outside.invalid/private-model-input"
+                response = addinfourl(BytesIO(b"{}"), headers, request.full_url, status if len(observed) == 1 else 200)
+                response.msg = "fixture"
+                return response
+    
+        adapter = factories[kind]()
+        adapter._opener.add_handler(Transport())
+>       with pytest.raises(HTTPError):
+E       Failed: DID NOT RAISE HTTPError
+
+tests\test_provider_gateway.py:64: Failed
+_______ test_local_adapter_transport_never_follows_redirect[302-llama] ________
+
+kind = 'llama', status = 302
+
+    @pytest.mark.parametrize("kind", ["ollama", "cold", "llama", "streaming"])
+    @pytest.mark.parametrize("status", [301, 302, 303, 307, 308])
+    def test_local_adapter_transport_never_follows_redirect(kind, status):
+        from email.message import Message
+        from io import BytesIO
+        from urllib.error import HTTPError
+        from urllib.request import HTTPHandler, Request
+        from urllib.response import addinfourl
+        from runtime.provider_gateway import ColdRuntimeHttpAdapter, LlamaCppHttpAdapter, LlamaCppStreamingHttpAdapter
+    
+        origin = "http://127.0.0.1:11434"
+        factories = {
+            "ollama": lambda: OllamaHttpAdapter(origin),
+            "cold": lambda: ColdRuntimeHttpAdapter("airllm-http", origin, endpoint_path="/v1/chat/completions", session_id="session", model_identity="model", runtime_receipt_sha256="a" * 64),
+            "llama": lambda: LlamaCppHttpAdapter(origin, session_id="local-model-session-test", model_sha256="a" * 64),
+            "streaming": lambda: LlamaCppStreamingHttpAdapter(origin, adapter_id="llama-cpp-stream", session_id="local-model-session-test", model_sha256="a" * 64),
+        }
+        observed = []
+    
+        class Transport(HTTPHandler):
+            handler_order = 100
+    
+            def http_open(self, request):
+                observed.append(request.full_url)
+                headers = Message()
+                headers["Location"] = "http://outside.invalid/private-model-input"
+                response = addinfourl(BytesIO(b"{}"), headers, request.full_url, status if len(observed) == 1 else 200)
+                response.msg = "fixture"
+                return response
+    
+        adapter = factories[kind]()
+        adapter._opener.add_handler(Transport())
+>       with pytest.raises(HTTPError):
+E       Failed: DID NOT RAISE HTTPError
+
+tests\test_provider_gateway.py:64: Failed
+_____ test_local_adapter_transport_never_follows_redirect[302-streaming] ______
+
+kind = 'streaming', status = 302
+
+    @pytest.mark.parametrize("kind", ["ollama", "cold", "llama", "streaming"])
+    @pytest.mark.parametrize("status", [301, 302, 303, 307, 308])
+    def test_local_adapter_transport_never_follows_redirect(kind, status):
+        from email.message import Message
+        from io import BytesIO
+        from urllib.error import HTTPError
+        from urllib.request import HTTPHandler, Request
+        from urllib.response import addinfourl
+        from runtime.provider_gateway import ColdRuntimeHttpAdapter, LlamaCppHttpAdapter, LlamaCppStreamingHttpAdapter
+    
+        origin = "http://127.0.0.1:11434"
+        factories = {
+            "ollama": lambda: OllamaHttpAdapter(origin),
+            "cold": lambda: ColdRuntimeHttpAdapter("airllm-http", origin, endpoint_path="/v1/chat/completions", session_id="session", model_identity="model", runtime_receipt_sha256="a" * 64),
+            "llama": lambda: LlamaCppHttpAdapter(origin, session_id="local-model-session-test", model_sha256="a" * 64),
+            "streaming": lambda: LlamaCppStreamingHttpAdapter(origin, adapter_id="llama-cpp-stream", session_id="local-model-session-test", model_sha256="a" * 64),
+        }
+        observed = []
+    
+        class Transport(HTTPHandler):
+            handler_order = 100
+    
+            def http_open(self, request):
+                observed.append(request.full_url)
+                headers = Message()
+                headers["Location"] = "http://outside.invalid/private-model-input"
+                response = addinfourl(BytesIO(b"{}"), headers, request.full_url, status if len(observed) == 1 else 200)
+                response.msg = "fixture"
+                return response
+    
+        adapter = factories[kind]()
+        adapter._opener.add_handler(Transport())
+>       with pytest.raises(HTTPError):
+E       Failed: DID NOT RAISE HTTPError
+
+tests\test_provider_gateway.py:64: Failed
+_______ test_local_adapter_transport_never_follows_redirect[303-ollama] _______
+
+kind = 'ollama', status = 303
+
+    @pytest.mark.parametrize("kind", ["ollama", "cold", "llama", "streaming"])
+    @pytest.mark.parametrize("status", [301, 302, 303, 307, 308])
+    def test_local_adapter_transport_never_follows_redirect(kind, status):
+        from email.message import Message
+        from io import BytesIO
+        from urllib.error import HTTPError
+        from urllib.request import HTTPHandler, Request
+        from urllib.response import addinfourl
+        from runtime.provider_gateway import ColdRuntimeHttpAdapter, LlamaCppHttpAdapter, LlamaCppStreamingHttpAdapter
+    
+        origin = "http://127.0.0.1:11434"
+        factories = {
+            "ollama": lambda: OllamaHttpAdapter(origin),
+            "cold": lambda: ColdRuntimeHttpAdapter("airllm-http", origin, endpoint_path="/v1/chat/completions", session_id="session", model_identity="model", runtime_receipt_sha256="a" * 64),
+            "llama": lambda: LlamaCppHttpAdapter(origin, session_id="local-model-session-test", model_sha256="a" * 64),
+            "streaming": lambda: LlamaCppStreamingHttpAdapter(origin, adapter_id="llama-cpp-stream", session_id="local-model-session-test", model_sha256="a" * 64),
+        }
+        observed = []
+    
+        class Transport(HTTPHandler):
+            handler_order = 100
+    
+            def http_open(self, request):
+                observed.append(request.full_url)
+                headers = Message()
+                headers["Location"] = "http://outside.invalid/private-model-input"
+                response = addinfourl(BytesIO(b"{}"), headers, request.full_url, status if len(observed) == 1 else 200)
+                response.msg = "fixture"
+                return response
+    
+        adapter = factories[kind]()
+        adapter._opener.add_handler(Transport())
+>       with pytest.raises(HTTPError):
+E       Failed: DID NOT RAISE HTTPError
+
+tests\test_provider_gateway.py:64: Failed
+________ test_local_adapter_transport_never_follows_redirect[303-cold] ________
+
+kind = 'cold', status = 303
+
+    @pytest.mark.parametrize("kind", ["ollama", "cold", "llama", "streaming"])
+    @pytest.mark.parametrize("status", [301, 302, 303, 307, 308])
+    def test_local_adapter_transport_never_follows_redirect(kind, status):
+        from email.message import Message
+        from io import BytesIO
+        from urllib.error import HTTPError
+        from urllib.request import HTTPHandler, Request
+        from urllib.response import addinfourl
+        from runtime.provider_gateway import ColdRuntimeHttpAdapter, LlamaCppHttpAdapter, LlamaCppStreamingHttpAdapter
+    
+        origin = "http://127.0.0.1:11434"
+        factories = {
+            "ollama": lambda: OllamaHttpAdapter(origin),
+            "cold": lambda: ColdRuntimeHttpAdapter("airllm-http", origin, endpoint_path="/v1/chat/completions", session_id="session", model_identity="model", runtime_receipt_sha256="a" * 64),
+            "llama": lambda: LlamaCppHttpAdapter(origin, session_id="local-model-session-test", model_sha256="a" * 64),
+            "streaming": lambda: LlamaCppStreamingHttpAdapter(origin, adapter_id="llama-cpp-stream", session_id="local-model-session-test", model_sha256="a" * 64),
+        }
+        observed = []
+    
+        class Transport(HTTPHandler):
+            handler_order = 100
+    
+            def http_open(self, request):
+                observed.append(request.full_url)
+                headers = Message()
+                headers["Location"] = "http://outside.invalid/private-model-input"
+                response = addinfourl(BytesIO(b"{}"), headers, request.full_url, status if len(observed) == 1 else 200)
+                response.msg = "fixture"
+                return response
+    
+        adapter = factories[kind]()
+        adapter._opener.add_handler(Transport())
+>       with pytest.raises(HTTPError):
+E       Failed: DID NOT RAISE HTTPError
+
+tests\test_provider_gateway.py:64: Failed
+_______ test_local_adapter_transport_never_follows_redirect[303-llama] ________
+
+kind = 'llama', status = 303
+
+    @pytest.mark.parametrize("kind", ["ollama", "cold", "llama", "streaming"])
+    @pytest.mark.parametrize("status", [301, 302, 303, 307, 308])
+    def test_local_adapter_transport_never_follows_redirect(kind, status):
+        from email.message import Message
+        from io import BytesIO
+        from urllib.error import HTTPError
+        from urllib.request import HTTPHandler, Request
+        from urllib.response import addinfourl
+        from runtime.provider_gateway import ColdRuntimeHttpAdapter, LlamaCppHttpAdapter, LlamaCppStreamingHttpAdapter
+    
+        origin = "http://127.0.0.1:11434"
+        factories = {
+            "ollama": lambda: OllamaHttpAdapter(origin),
+            "cold": lambda: ColdRuntimeHttpAdapter("airllm-http", origin, endpoint_path="/v1/chat/completions", session_id="session", model_identity="model", runtime_receipt_sha256="a" * 64),
+            "llama": lambda: LlamaCppHttpAdapter(origin, session_id="local-model-session-test", model_sha256="a" * 64),
+            "streaming": lambda: LlamaCppStreamingHttpAdapter(origin, adapter_id="llama-cpp-stream", session_id="local-model-session-test", model_sha256="a" * 64),
+        }
+        observed = []
+    
+        class Transport(HTTPHandler):
+            handler_order = 100
+    
+            def http_open(self, request):
+                observed.append(request.full_url)
+                headers = Message()
+                headers["Location"] = "http://outside.invalid/private-model-input"
+                response = addinfourl(BytesIO(b"{}"), headers, request.full_url, status if len(observed) == 1 else 200)
+                response.msg = "fixture"
+                return response
+    
+        adapter = factories[kind]()
+        adapter._opener.add_handler(Transport())
+>       with pytest.raises(HTTPError):
+E       Failed: DID NOT RAISE HTTPError
+
+tests\test_provider_gateway.py:64: Failed
+_____ test_local_adapter_transport_never_follows_redirect[303-streaming] ______
+
+kind = 'streaming', status = 303
+
+    @pytest.mark.parametrize("kind", ["ollama", "cold", "llama", "streaming"])
+    @pytest.mark.parametrize("status", [301, 302, 303, 307, 308])
+    def test_local_adapter_transport_never_follows_redirect(kind, status):
+        from email.message import Message
+        from io import BytesIO
+        from urllib.error import HTTPError
+        from urllib.request import HTTPHandler, Request
+        from urllib.response import addinfourl
+        from runtime.provider_gateway import ColdRuntimeHttpAdapter, LlamaCppHttpAdapter, LlamaCppStreamingHttpAdapter
+    
+        origin = "http://127.0.0.1:11434"
+        factories = {
+            "ollama": lambda: OllamaHttpAdapter(origin),
+            "cold": lambda: ColdRuntimeHttpAdapter("airllm-http", origin, endpoint_path="/v1/chat/completions", session_id="session", model_identity="model", runtime_receipt_sha256="a" * 64),
+            "llama": lambda: LlamaCppHttpAdapter(origin, session_id="local-model-session-test", model_sha256="a" * 64),
+            "streaming": lambda: LlamaCppStreamingHttpAdapter(origin, adapter_id="llama-cpp-stream", session_id="local-model-session-test", model_sha256="a" * 64),
+        }
+        observed = []
+    
+        class Transport(HTTPHandler):
+            handler_order = 100
+    
+            def http_open(self, request):
+                observed.append(request.full_url)
+                headers = Message()
+                headers["Location"] = "http://outside.invalid/private-model-input"
+                response = addinfourl(BytesIO(b"{}"), headers, request.full_url, status if len(observed) == 1 else 200)
+                response.msg = "fixture"
+                return response
+    
+        adapter = factories[kind]()
+        adapter._opener.add_handler(Transport())
+>       with pytest.raises(HTTPError):
+E       Failed: DID NOT RAISE HTTPError
+
+tests\test_provider_gateway.py:64: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_provider_gateway.py::test_local_adapter_transport_never_follows_redirect[301-ollama]
+FAILED tests/test_provider_gateway.py::test_local_adapter_transport_never_follows_redirect[301-cold]
+FAILED tests/test_provider_gateway.py::test_local_adapter_transport_never_follows_redirect[301-llama]
+FAILED tests/test_provider_gateway.py::test_local_adapter_transport_never_follows_redirect[301-streaming]
+FAILED tests/test_provider_gateway.py::test_local_adapter_transport_never_follows_redirect[302-ollama]
+FAILED tests/test_provider_gateway.py::test_local_adapter_transport_never_follows_redirect[302-cold]
+FAILED tests/test_provider_gateway.py::test_local_adapter_transport_never_follows_redirect[302-llama]
+FAILED tests/test_provider_gateway.py::test_local_adapter_transport_never_follows_redirect[302-streaming]
+FAILED tests/test_provider_gateway.py::test_local_adapter_transport_never_follows_redirect[303-ollama]
+FAILED tests/test_provider_gateway.py::test_local_adapter_transport_never_follows_redirect[303-cold]
+FAILED tests/test_provider_gateway.py::test_local_adapter_transport_never_follows_redirect[303-llama]
+FAILED tests/test_provider_gateway.py::test_local_adapter_transport_never_follows_redirect[303-streaming]
+12 failed, 8 passed, 13 deselected in 0.34s
+

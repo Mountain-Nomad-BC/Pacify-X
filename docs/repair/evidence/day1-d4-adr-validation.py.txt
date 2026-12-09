@@ -1,0 +1,17 @@
+import sys, json
+sys.path.insert(0,".")
+from pathlib import Path
+from runtime.mutating_producer_custody_reviewed import (
+    DECLARED_OUTPUT_AUDIT_SOURCE, DECLARED_OUTPUT_PRECEDENCE, DECLARED_OUTPUT_TARGET_RECONCILED)
+from runtime.mutating_producer_registry import discover_mutating_producers
+root=Path(".").resolve()
+live=sorted(p for p in discover_mutating_producers(root) if p.startswith("scripts/"))
+audit=json.loads((root/"docs/repair/evidence/day1-batch2-scripts-predicate.json").read_text(encoding="utf-8"))
+own=[p for p in live if DECLARED_OUTPUT_AUDIT_SOURCE.get(p)=="day1-batch2-scripts-predicate.json"]
+other={p:DECLARED_OUTPUT_AUDIT_SOURCE.get(p) for p in live if p in DECLARED_OUTPUT_AUDIT_SOURCE and p not in own}
+print("live scripts/ producers:", len(live))
+print("attributed to batch 2 by overlay:", len(own))
+print("attributed to earlier audits   :", len(other), sorted(set(other.values())))
+print("attributed to no audit         :", len([p for p in live if p not in DECLARED_OUTPUT_AUDIT_SOURCE]))
+print("=> a pre-verdict snapshot is REQUIRED and CANNOT be derived from the overlay:",
+      len(own) == len(live) - len(other))

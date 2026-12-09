@@ -1,0 +1,26 @@
+{
+  "gap_id": "PX-OS-1067",
+  "note": "EVIDENCE CORRECTION (second). Corrects two false statements I introduced in docs/repair/REV1XX_DAY1_STRUCTURAL_EVIDENCE_CORRECTION_HANDOFF_2026-10-31.md, section 7 and section 6, and in my session summary. The cited ledger events are not edited; this note supersedes them on these two statements only.",
+  "reopen_reason": "Two unsupported statements in the correction handoff: a producer path that does not exist, and a HEAD census figure that contradicts its own evidence file.",
+  "evidence": [
+    {
+      "claim": "CORRECTION A (wrong producer path). I named 'px/py_cert/scripts/split_operational_aggregate_cards.py' as the producer lost to HEAD-vs-working discovery. That path does not exist and is not tracked. The real lost producer is 'scripts/split_operational_aggregate_cards.py'.",
+      "reference": "docs/repair/evidence/day1-census-recount.py.txt"
+    },
+    {
+      "claim": "CORRECTION B (wrong HEAD census). I reported 'HEAD discovery: 380 producers, 228 unresolved' in the section 7 table. Re-reading docs/repair/evidence/day1-batch2-census-baseline.json gives HEAD = 379 producers, 176 unresolved, 204 classified; working = 379 producers, 169 unresolved. A fresh recount of HEAD discovery reproduces 379, not 380. The 228 figure appears nowhere in the evidence.",
+      "reference": "docs/repair/evidence/day1-batch2-census-baseline.json"
+    },
+    {
+      "claim": "Both statements were reported without re-reading the evidence files I had just generated, in a document whose stated purpose was correcting unsupported claims. They are withdrawn. The remaining census findings in that handoff (the lost producer's identity, the +2 records, the -7 unresolved, every other attribution) are unaffected and verified.",
+      "reference": "docs/repair/evidence/REV1XX_DAY1_REVIEW_CONTRACT_INVESTIGATION_HANDOFF_2026-10-31.md"
+    }
+  ],
+  "patch": {
+    "completion_evidence": [
+      "CORRECTED (second evidence correction): two false statements were withdrawn from the structural-evidence correction handoff - the non-existent path px/py_cert/scripts/split_operational_aggregate_cards.py (real: scripts/split_operational_aggregate_cards.py) and the unsupported HEAD census 380/228 (real: 379 producers, 176 unresolved, 204 classified).",
+      "Structural integrity remains NOT clean.",
+      "Session verdict: partial, blocked on owner decisions."
+    ]
+  }
+}

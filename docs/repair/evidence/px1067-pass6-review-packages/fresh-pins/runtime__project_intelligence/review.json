@@ -1,0 +1,186 @@
+{
+  "producer": "runtime/project_intelligence.py",
+  "current_sha256": "2cef7ff5d870f4863572821915864c9c357c4a1b5560460a1b83aef1bc3ab3b1",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "read_only_classifier",
+    "sha256": "d7e3856f73234006b5c247a57f745ff5919a16c03ade9ae09a090f2e9471c43f"
+  },
+  "imports": [
+    "from .bounded_walk import FilesystemWalkError, WalkLimits, bounded_walk",
+    "from .work_admission import RuntimeWorkPlane",
+    "from __future__ import annotations",
+    "from ast import AST",
+    "from collections import Counter, defaultdict",
+    "from datetime import datetime, timezone",
+    "from pathlib import Path",
+    "from runtime.hash_utils import file_sha256 as _sha_file",
+    "from typing import Any, Iterable, Mapping, Sequence",
+    "from urllib.parse import urlparse",
+    "import ast",
+    "import fnmatch",
+    "import hashlib",
+    "import json",
+    "import math",
+    "import os",
+    "import re",
+    "import subprocess",
+    "import tomllib",
+    "import uuid",
+    "import yaml"
+  ],
+  "candidate_calls": [
+    {
+      "line": 295,
+      "expression": "path.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 296,
+      "expression": "path.write_text(\n        json.dumps(value, indent=2, ensure_ascii=False, sort_keys=True, default=str)\n        + \"\\n\",\n        encoding=\"utf-8\",\n        newline=\"\\n\",\n    )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 305,
+      "expression": "path.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 306,
+      "expression": "path.open(\"w\", encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 308,
+      "expression": "stream.write(\n                json.dumps(\n                    record,\n                    ensure_ascii=False,\n                    sort_keys=True,\n                    separators=(\",\", \":\"),\n                    default=str,\n                )\n            )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 317,
+      "expression": "stream.write(\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 376,
+      "expression": "str(raw).strip().replace(\"\\\\\", \"/\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 384,
+      "expression": "relative.replace(\"\\\\\", \"/\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 413,
+      "expression": "value.decode(\"utf-8\", errors=\"surrogateescape\").replace(\"\\\\\", \"/\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 530,
+      "expression": "path.open(\"rb\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1171,
+      "expression": "match.group(1).replace(\"Http\", \"\").replace(\"Mapping\", \"\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1171,
+      "expression": "match.group(1).replace(\"Http\", \"\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1253,
+      "expression": "re.split(r\"[<>=!~\\[\\s;]\", raw.strip(), 1)[0]\n        .strip()\n        .casefold()\n        .replace(\"_\", \"-\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 2660,
+      "expression": "str(value).casefold().replace(\"_\", \"-\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 3010,
+      "expression": "control.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 3022,
+      "expression": "lock.open(\"x\", encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 3023,
+      "expression": "json.dump(lock_record, stream, indent=2)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 3024,
+      "expression": "stream.write(\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 3187,
+      "expression": "stage_root.mkdir(parents=True, exist_ok=False)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 3218,
+      "expression": "(stage_root / \"map-summary.md\").write_text(\n            _summary_markdown(manifest, risks, runtime), encoding=\"utf-8\", newline=\"\\n\"\n        )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 3257,
+      "expression": "history.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 3262,
+      "expression": "os.replace(output, archived)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 3263,
+      "expression": "output.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 3264,
+      "expression": "os.replace(stage_root, output)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 3284,
+      "expression": "failure.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 3286,
+      "expression": "os.replace(stage_root, failure)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 3291,
+      "expression": "history.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 3294,
+      "expression": "os.replace(lock, destination)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/runtime__project_intelligence",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

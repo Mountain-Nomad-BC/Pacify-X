@@ -1,0 +1,55 @@
+{
+ "by_disposition": {
+  "BLOCKED_ORIGINAL_SOURCE_UNAVAILABLE": 80,
+  "REVIEW_REQUIRED_LINE_ENDING_ONLY": 4,
+  "REVIEW_REQUIRED_SOURCE_DELTA": 19
+ },
+ "engineering_action_available": false,
+ "generated_utc": "2026-11-05",
+ "line_ending_only_finding": "All four REVIEW_REQUIRED_LINE_ENDING_ONLY rows were verified independently: the exact reviewed git blob is recoverable, its LF-normalized content is byte-identical to the current file, and the AST is identical. The only difference is CRLF vs LF. These are mechanically provable, but the disposition explicitly requires an authorized normalization policy and an independent reviewer. No such policy exists in policies/, so this remains an owner decision rather than an engineering gap.",
+ "line_ending_only_verified": [
+  {
+   "bytes_differ_only_by_crlf": true,
+   "current_sha256": "1651e6b532ce785ea3982dc9648b675162fca2700902a90beb34c107ed1d61d3",
+   "lf_normalized_equal": true,
+   "path": "runtime/capability_routing.py",
+   "reviewed_blob_sha1": "0e8d522005debe933dcd58f7668a33a98f19eb2d",
+   "reviewed_sha256": "f32d12baa354be924e275f6d4c0ab8c49be4ecc45cf0fcd51a02be7ee43a8514"
+  },
+  {
+   "bytes_differ_only_by_crlf": true,
+   "current_sha256": "eda4ce8844d3a78cc033444af81347600c008dd00de4365d42686c758019128e",
+   "lf_normalized_equal": true,
+   "path": "runtime/coverage_assurance.py",
+   "reviewed_blob_sha1": "4001c6904c7b5d3fec9ef1c5b9e3f4ca7f82f5b2",
+   "reviewed_sha256": "0ea9d2af2b818beade6d1f4018d304fdd41bcefb1dada9941e095523163c9dee"
+  },
+  {
+   "bytes_differ_only_by_crlf": true,
+   "current_sha256": "41288625c260372cda8ed6824ac8b4e20c0dde22cbe58c378d484def6f33a78f",
+   "lf_normalized_equal": true,
+   "path": "runtime/librarian_answer.py",
+   "reviewed_blob_sha1": "02ad129b220f09e2d37b9f1a49ebb5b5c1a0c986",
+   "reviewed_sha256": "5f1a025a10065de05625c742ef12a17820ba76afb8681909b138a410c0fcc03e"
+  },
+  {
+   "bytes_differ_only_by_crlf": true,
+   "current_sha256": "32a0e1c1569e5678dc9a4e33082b15bdea0b13b4271c901eab6acc7be145e2b3",
+   "lf_normalized_equal": true,
+   "path": "runtime/model_branch_contracts.py",
+   "reviewed_blob_sha1": "970895f8dc5cef33cd5c9dc3faf9a18f964363a6",
+   "reviewed_sha256": "613c5cbff9cc6a4e4b7cb55017732a092385772dc359e64560f88c8552c21460"
+  }
+ ],
+ "not_recoverable": {
+  "count": 99,
+  "requirement": "external original review artifacts or accountable independent re-review"
+ },
+ "recoverable_now": {
+  "count": 4,
+  "requirement": "an authorized line-ending normalization policy plus independent review"
+ },
+ "schema_version": "px.px1067-inert-disposition/1.0",
+ "total_rows": 103,
+ "why": "Refreshing a stored hash to match current bytes is exactly the mechanical re-pin the campaign forbids. The four line-ending rows are provable, but proving them is not the same as authorizing the normalization exception."
+}

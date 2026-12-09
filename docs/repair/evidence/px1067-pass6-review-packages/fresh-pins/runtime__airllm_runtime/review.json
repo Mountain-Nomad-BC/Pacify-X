@@ -1,0 +1,45 @@
+{
+  "producer": "runtime/airllm_runtime.py",
+  "current_sha256": "04e478f982a487c557882aea203005683675915d268edbf7483478a01f4ec387",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "read_only_probe",
+    "sha256": "5e79bdda1d44cb65e5f3796af734bc7802fe5dadef060ffb185264dff4a68512"
+  },
+  "imports": [
+    "from .archive_io import reject_path_links",
+    "from .model_resource_interlock import ExternalRuntimePolicy, ModelResourceInterlock, ModelResourceLease, ModelResourceNeed, load_external_runtime_policy",
+    "from .resource_lifecycle import ResourceManager",
+    "from __future__ import annotations",
+    "from dataclasses import asdict, dataclass",
+    "from pathlib import Path",
+    "from runtime.hash_utils import file_sha256 as _file_sha",
+    "from typing import Callable, Iterable, Mapping, Sequence",
+    "from urllib.request import ProxyHandler, Request, build_opener",
+    "from uuid import uuid4",
+    "import hashlib",
+    "import json",
+    "import os",
+    "import threading",
+    "import time"
+  ],
+  "candidate_calls": [
+    {
+      "line": 124,
+      "expression": "opener.open(Request(origin + \"/health\", method=\"GET\"), timeout=timeout)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/runtime__airllm_runtime",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

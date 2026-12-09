@@ -1,0 +1,22 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+___ CacheQuarantineTests.test_windows_cache_directory_casing_is_recognized ____
+
+self = <tests.test_cache_quarantine.CacheQuarantineTests testMethod=test_windows_cache_directory_casing_is_recognized>
+
+    @unittest.skipUnless(sys.platform == "win32", "Windows cache name casing")
+    def test_windows_cache_directory_casing_is_recognized(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "pkg/__PYCACHE__/metadata.json"
+            source.parent.mkdir(parents=True)
+            source.write_bytes(b"cache metadata")
+            result = MODULE.cleanup(root, apply=True)
+>           self.assertEqual(result["cache_directory_count"], 1)
+E           AssertionError: 0 != 1
+
+tests\test_cache_quarantine.py:28: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cache_quarantine.py::CacheQuarantineTests::test_windows_cache_directory_casing_is_recognized
+1 failed, 15 deselected in 0.19s
+

@@ -1,0 +1,22 @@
+{
+  "recorded_utc": "2026-11-20T18:00:22.267356+00:00",
+  "read_only": true,
+  "head": "dbc6066281f43f2ad67ec3daaec1ee0b37ae398b",
+  "branch": "work/px-os-1067-b7-runtime-state",
+  "modified_tracked_paths": [
+    "contracts/execution-context.schema.json",
+    "extension/src/agentHarness/executionContext.js",
+    "extension/src/agentHarness/harnessController.js",
+    "registry/test_profiles.json",
+    "runtime/execution_context.py",
+    "runtime/vscode_model_bridge.py"
+  ],
+  "staged_paths": [],
+  "untracked_status_entries": 1222,
+  "qualification": "Fresh read-only git status on Windows PowerShell 5.1 with porcelain v1; one line per status row, directory aggregation possible for untracked entries. No staging, commits, discards or cleanups performed.",
+  "settlement_match": {
+    "six_modified_match_settlement": true,
+    "head_matches_prior_observation": true
+  },
+  "tooling_note": "Porcelain-v1 emits one row per tracked/untracked path on Windows here; the handoff tool environment that reported 1,222 rows is the same population. Counts below are recorded verbatim per invocation."
+}

@@ -1,0 +1,42 @@
+{
+  "producer": "scripts/extract_structured_text.py",
+  "current_sha256": "dac4c658e197ee77c9532325197afc42eeb321254fc090f6194143e9c0045314",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "dac4c658e197ee77c9532325197afc42eeb321254fc090f6194143e9c0045314"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "from pipeline_common import read_jsonl, write_jsonl",
+    "import argparse",
+    "import sys"
+  ],
+  "candidate_calls": [],
+  "existing_predicate_evidence": {
+    "destinations": [],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance",
+      "evidence"
+    ],
+    "producer": "scripts/extract_structured_text.py",
+    "unresolved_targets": [],
+    "write_calls": []
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__extract_structured_text",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

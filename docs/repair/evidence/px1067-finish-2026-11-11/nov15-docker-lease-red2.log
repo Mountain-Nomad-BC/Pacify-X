@@ -1,0 +1,167 @@
+FFFFFFF                                                                  [100%]
+================================== FAILURES ===================================
+_____ test_invalid_prewarm_timeout_has_no_command_or_resource_effect[-1] ______
+
+timeout = -1
+
+    @pytest.mark.parametrize("timeout", [-1, 0, True, float("nan"), float("inf"), "1"])
+    def test_invalid_prewarm_timeout_has_no_command_or_resource_effect(timeout):
+        runner = Runner()
+        interlock = ModelResourceInterlock(max_ram_commit_bytes=100, max_vram_commit_bytes=100)
+        runtime = DockerModelRuntime(ROOT, interlock=interlock, policy=_enabled_policy(), command_runner=runner)
+        plan = runtime.plan(model_id="m", model_ref="ai/m", oci_digest=DIGEST)
+        with pytest.raises(ValueError, match="timeout"):
+            runtime.prewarm(plan, ModelResourceNeed("docker_model_runner", 1, 0, False, False),
+                            supplied_authority=True, timeout_seconds=timeout)
+>       assert interlock.snapshot()["leases"] == []
+E       AssertionError: assert [{'lease_id':...tes': 1, ...}] == []
+E         
+E         Left contains one more item: {'lease_id': 'model-resource-lease-7d6d698483c34192ba404d81808a9c18', 'owner': 'docker:m', 'runtime_id': 'docker_model_runner', 'ram_bytes': 1, ...}
+E         Use -v to get more diff
+
+tests\test_docker_model_runtime.py:82: AssertionError
+______ test_invalid_prewarm_timeout_has_no_command_or_resource_effect[0] ______
+
+timeout = 0
+
+    @pytest.mark.parametrize("timeout", [-1, 0, True, float("nan"), float("inf"), "1"])
+    def test_invalid_prewarm_timeout_has_no_command_or_resource_effect(timeout):
+        runner = Runner()
+        interlock = ModelResourceInterlock(max_ram_commit_bytes=100, max_vram_commit_bytes=100)
+        runtime = DockerModelRuntime(ROOT, interlock=interlock, policy=_enabled_policy(), command_runner=runner)
+        plan = runtime.plan(model_id="m", model_ref="ai/m", oci_digest=DIGEST)
+        with pytest.raises(ValueError, match="timeout"):
+            runtime.prewarm(plan, ModelResourceNeed("docker_model_runner", 1, 0, False, False),
+                            supplied_authority=True, timeout_seconds=timeout)
+>       assert interlock.snapshot()["leases"] == []
+E       AssertionError: assert [{'lease_id':...tes': 1, ...}] == []
+E         
+E         Left contains one more item: {'lease_id': 'model-resource-lease-eaf4ea9001bc4701ba24773c9da67d0a', 'owner': 'docker:m', 'runtime_id': 'docker_model_runner', 'ram_bytes': 1, ...}
+E         Use -v to get more diff
+
+tests\test_docker_model_runtime.py:82: AssertionError
+____ test_invalid_prewarm_timeout_has_no_command_or_resource_effect[True] _____
+
+timeout = True
+
+    @pytest.mark.parametrize("timeout", [-1, 0, True, float("nan"), float("inf"), "1"])
+    def test_invalid_prewarm_timeout_has_no_command_or_resource_effect(timeout):
+        runner = Runner()
+        interlock = ModelResourceInterlock(max_ram_commit_bytes=100, max_vram_commit_bytes=100)
+        runtime = DockerModelRuntime(ROOT, interlock=interlock, policy=_enabled_policy(), command_runner=runner)
+        plan = runtime.plan(model_id="m", model_ref="ai/m", oci_digest=DIGEST)
+        with pytest.raises(ValueError, match="timeout"):
+            runtime.prewarm(plan, ModelResourceNeed("docker_model_runner", 1, 0, False, False),
+                            supplied_authority=True, timeout_seconds=timeout)
+>       assert interlock.snapshot()["leases"] == []
+E       AssertionError: assert [{'lease_id':...tes': 1, ...}] == []
+E         
+E         Left contains one more item: {'lease_id': 'model-resource-lease-1b41d71b9ea749d69b81ed22268f16c3', 'owner': 'docker:m', 'runtime_id': 'docker_model_runner', 'ram_bytes': 1, ...}
+E         Use -v to get more diff
+
+tests\test_docker_model_runtime.py:82: AssertionError
+_____ test_invalid_prewarm_timeout_has_no_command_or_resource_effect[nan] _____
+
+timeout = nan
+
+    @pytest.mark.parametrize("timeout", [-1, 0, True, float("nan"), float("inf"), "1"])
+    def test_invalid_prewarm_timeout_has_no_command_or_resource_effect(timeout):
+        runner = Runner()
+        interlock = ModelResourceInterlock(max_ram_commit_bytes=100, max_vram_commit_bytes=100)
+        runtime = DockerModelRuntime(ROOT, interlock=interlock, policy=_enabled_policy(), command_runner=runner)
+        plan = runtime.plan(model_id="m", model_ref="ai/m", oci_digest=DIGEST)
+        with pytest.raises(ValueError, match="timeout"):
+            runtime.prewarm(plan, ModelResourceNeed("docker_model_runner", 1, 0, False, False),
+                            supplied_authority=True, timeout_seconds=timeout)
+>       assert interlock.snapshot()["leases"] == []
+E       AssertionError: assert [{'lease_id':...tes': 1, ...}] == []
+E         
+E         Left contains one more item: {'lease_id': 'model-resource-lease-2bd21fb486a6408b88e781a21d5cf44d', 'owner': 'docker:m', 'runtime_id': 'docker_model_runner', 'ram_bytes': 1, ...}
+E         Use -v to get more diff
+
+tests\test_docker_model_runtime.py:82: AssertionError
+_____ test_invalid_prewarm_timeout_has_no_command_or_resource_effect[inf] _____
+
+timeout = inf
+
+    @pytest.mark.parametrize("timeout", [-1, 0, True, float("nan"), float("inf"), "1"])
+    def test_invalid_prewarm_timeout_has_no_command_or_resource_effect(timeout):
+        runner = Runner()
+        interlock = ModelResourceInterlock(max_ram_commit_bytes=100, max_vram_commit_bytes=100)
+        runtime = DockerModelRuntime(ROOT, interlock=interlock, policy=_enabled_policy(), command_runner=runner)
+        plan = runtime.plan(model_id="m", model_ref="ai/m", oci_digest=DIGEST)
+        with pytest.raises(ValueError, match="timeout"):
+            runtime.prewarm(plan, ModelResourceNeed("docker_model_runner", 1, 0, False, False),
+                            supplied_authority=True, timeout_seconds=timeout)
+>       assert interlock.snapshot()["leases"] == []
+E       AssertionError: assert [{'lease_id':...tes': 1, ...}] == []
+E         
+E         Left contains one more item: {'lease_id': 'model-resource-lease-d547c519a8da4458b21fc4e3f1f88b43', 'owner': 'docker:m', 'runtime_id': 'docker_model_runner', 'ram_bytes': 1, ...}
+E         Use -v to get more diff
+
+tests\test_docker_model_runtime.py:82: AssertionError
+______ test_invalid_prewarm_timeout_has_no_command_or_resource_effect[1] ______
+
+timeout = '1'
+
+    @pytest.mark.parametrize("timeout", [-1, 0, True, float("nan"), float("inf"), "1"])
+    def test_invalid_prewarm_timeout_has_no_command_or_resource_effect(timeout):
+        runner = Runner()
+        interlock = ModelResourceInterlock(max_ram_commit_bytes=100, max_vram_commit_bytes=100)
+        runtime = DockerModelRuntime(ROOT, interlock=interlock, policy=_enabled_policy(), command_runner=runner)
+        plan = runtime.plan(model_id="m", model_ref="ai/m", oci_digest=DIGEST)
+        with pytest.raises(ValueError, match="timeout"):
+            runtime.prewarm(plan, ModelResourceNeed("docker_model_runner", 1, 0, False, False),
+                            supplied_authority=True, timeout_seconds=timeout)
+>       assert interlock.snapshot()["leases"] == []
+E       AssertionError: assert [{'lease_id':...tes': 1, ...}] == []
+E         
+E         Left contains one more item: {'lease_id': 'model-resource-lease-95b701b2e5d34ed5bb4e5d3b5500e291', 'owner': 'docker:m', 'runtime_id': 'docker_model_runner', 'ram_bytes': 1, ...}
+E         Use -v to get more diff
+
+tests\test_docker_model_runtime.py:82: AssertionError
+__________ test_identical_prewarm_reserves_one_plan_before_cache_io ___________
+
+    def test_identical_prewarm_reserves_one_plan_before_cache_io():
+        import threading
+        from concurrent.futures import ThreadPoolExecutor
+    
+        entered, release = threading.Event(), threading.Event()
+        ordinary = Runner()
+        calls = 0
+        gate = threading.Lock()
+    
+        def runner(argv, timeout):
+            nonlocal calls
+            if argv[2] == "inspect":
+                with gate:
+                    calls += 1
+                    first = calls == 1
+                if first:
+                    entered.set()
+                    assert release.wait(5), "test did not release first cache inspection"
+            return ordinary(argv, timeout)
+    
+        interlock = ModelResourceInterlock(max_ram_commit_bytes=100, max_vram_commit_bytes=100)
+        runtime = DockerModelRuntime(ROOT, interlock=interlock, policy=_enabled_policy(), command_runner=runner)
+        plan = runtime.plan(model_id="m", model_ref="ai/m", oci_digest=DIGEST)
+        need = ModelResourceNeed("docker_model_runner", 1, 0, False, False)
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            first = pool.submit(runtime.prewarm, plan, need, supplied_authority=True)
+            try:
+                assert entered.wait(5)
+                second = pool.submit(runtime.prewarm, plan, need, supplied_authority=True)
+>               with pytest.raises(ValueError, match="holding|progress|pending"):
+E               Failed: DID NOT RAISE ValueError
+
+tests\test_docker_model_runtime.py:116: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_docker_model_runtime.py::test_invalid_prewarm_timeout_has_no_command_or_resource_effect[-1]
+FAILED tests/test_docker_model_runtime.py::test_invalid_prewarm_timeout_has_no_command_or_resource_effect[0]
+FAILED tests/test_docker_model_runtime.py::test_invalid_prewarm_timeout_has_no_command_or_resource_effect[True]
+FAILED tests/test_docker_model_runtime.py::test_invalid_prewarm_timeout_has_no_command_or_resource_effect[nan]
+FAILED tests/test_docker_model_runtime.py::test_invalid_prewarm_timeout_has_no_command_or_resource_effect[inf]
+FAILED tests/test_docker_model_runtime.py::test_invalid_prewarm_timeout_has_no_command_or_resource_effect[1]
+FAILED tests/test_docker_model_runtime.py::test_identical_prewarm_reserves_one_plan_before_cache_io
+7 failed, 5 deselected in 0.32s
+

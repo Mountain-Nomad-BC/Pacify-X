@@ -1,0 +1,335 @@
+FFFFFFFFF.FFFF                                                           [100%]
+================================== FAILURES ===================================
+__ test_scanner_caller_flags_cannot_impersonate_native_isolation[False-True] __
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-t6dz5z36/pytest-of-Ben/pytest-0/test_scanner_caller_flags_cann0')
+allowed = False, enforced = True
+
+    @pytest.mark.parametrize('allowed,enforced', [
+        (False, True), (False, 'yes'), (False, 1),
+        (0, False), (1, False), ('false', False), ([], False), ({}, False),
+        (True, True), (False, False),
+    ])
+    def test_scanner_caller_flags_cannot_impersonate_native_isolation(tmp_path, allowed, enforced):
+        scanner = tmp_path / 'inert-scanner.exe'
+        scanner.write_bytes(b'Never executed; counting runner only')
+        calls = []
+        def runner(argv, **kwargs):
+            calls.append(argv)
+            return subprocess.CompletedProcess(argv, 0, 'fixture-scanner 1.0' if argv[-1] == '--version' else '{}', '')
+>       with pytest.raises(PermissionError):
+E       Failed: DID NOT RAISE PermissionError
+
+tests\test_tool_intake.py:172: Failed
+__ test_scanner_caller_flags_cannot_impersonate_native_isolation[False-yes] ___
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-t6dz5z36/pytest-of-Ben/pytest-0/test_scanner_caller_flags_cann1')
+allowed = False, enforced = 'yes'
+
+    @pytest.mark.parametrize('allowed,enforced', [
+        (False, True), (False, 'yes'), (False, 1),
+        (0, False), (1, False), ('false', False), ([], False), ({}, False),
+        (True, True), (False, False),
+    ])
+    def test_scanner_caller_flags_cannot_impersonate_native_isolation(tmp_path, allowed, enforced):
+        scanner = tmp_path / 'inert-scanner.exe'
+        scanner.write_bytes(b'Never executed; counting runner only')
+        calls = []
+        def runner(argv, **kwargs):
+            calls.append(argv)
+            return subprocess.CompletedProcess(argv, 0, 'fixture-scanner 1.0' if argv[-1] == '--version' else '{}', '')
+>       with pytest.raises(PermissionError):
+E       Failed: DID NOT RAISE PermissionError
+
+tests\test_tool_intake.py:172: Failed
+___ test_scanner_caller_flags_cannot_impersonate_native_isolation[False-1] ____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-t6dz5z36/pytest-of-Ben/pytest-0/test_scanner_caller_flags_cann2')
+allowed = False, enforced = 1
+
+    @pytest.mark.parametrize('allowed,enforced', [
+        (False, True), (False, 'yes'), (False, 1),
+        (0, False), (1, False), ('false', False), ([], False), ({}, False),
+        (True, True), (False, False),
+    ])
+    def test_scanner_caller_flags_cannot_impersonate_native_isolation(tmp_path, allowed, enforced):
+        scanner = tmp_path / 'inert-scanner.exe'
+        scanner.write_bytes(b'Never executed; counting runner only')
+        calls = []
+        def runner(argv, **kwargs):
+            calls.append(argv)
+            return subprocess.CompletedProcess(argv, 0, 'fixture-scanner 1.0' if argv[-1] == '--version' else '{}', '')
+>       with pytest.raises(PermissionError):
+E       Failed: DID NOT RAISE PermissionError
+
+tests\test_tool_intake.py:172: Failed
+___ test_scanner_caller_flags_cannot_impersonate_native_isolation[0-False] ____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-t6dz5z36/pytest-of-Ben/pytest-0/test_scanner_caller_flags_cann3')
+allowed = 0, enforced = False
+
+    @pytest.mark.parametrize('allowed,enforced', [
+        (False, True), (False, 'yes'), (False, 1),
+        (0, False), (1, False), ('false', False), ([], False), ({}, False),
+        (True, True), (False, False),
+    ])
+    def test_scanner_caller_flags_cannot_impersonate_native_isolation(tmp_path, allowed, enforced):
+        scanner = tmp_path / 'inert-scanner.exe'
+        scanner.write_bytes(b'Never executed; counting runner only')
+        calls = []
+        def runner(argv, **kwargs):
+            calls.append(argv)
+            return subprocess.CompletedProcess(argv, 0, 'fixture-scanner 1.0' if argv[-1] == '--version' else '{}', '')
+>       with pytest.raises(PermissionError):
+E       Failed: DID NOT RAISE PermissionError
+
+tests\test_tool_intake.py:172: Failed
+___ test_scanner_caller_flags_cannot_impersonate_native_isolation[1-False] ____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-t6dz5z36/pytest-of-Ben/pytest-0/test_scanner_caller_flags_cann4')
+allowed = 1, enforced = False
+
+    @pytest.mark.parametrize('allowed,enforced', [
+        (False, True), (False, 'yes'), (False, 1),
+        (0, False), (1, False), ('false', False), ([], False), ({}, False),
+        (True, True), (False, False),
+    ])
+    def test_scanner_caller_flags_cannot_impersonate_native_isolation(tmp_path, allowed, enforced):
+        scanner = tmp_path / 'inert-scanner.exe'
+        scanner.write_bytes(b'Never executed; counting runner only')
+        calls = []
+        def runner(argv, **kwargs):
+            calls.append(argv)
+            return subprocess.CompletedProcess(argv, 0, 'fixture-scanner 1.0' if argv[-1] == '--version' else '{}', '')
+>       with pytest.raises(PermissionError):
+E       Failed: DID NOT RAISE PermissionError
+
+tests\test_tool_intake.py:172: Failed
+_ test_scanner_caller_flags_cannot_impersonate_native_isolation[false-False] __
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-t6dz5z36/pytest-of-Ben/pytest-0/test_scanner_caller_flags_cann5')
+allowed = 'false', enforced = False
+
+    @pytest.mark.parametrize('allowed,enforced', [
+        (False, True), (False, 'yes'), (False, 1),
+        (0, False), (1, False), ('false', False), ([], False), ({}, False),
+        (True, True), (False, False),
+    ])
+    def test_scanner_caller_flags_cannot_impersonate_native_isolation(tmp_path, allowed, enforced):
+        scanner = tmp_path / 'inert-scanner.exe'
+        scanner.write_bytes(b'Never executed; counting runner only')
+        calls = []
+        def runner(argv, **kwargs):
+            calls.append(argv)
+            return subprocess.CompletedProcess(argv, 0, 'fixture-scanner 1.0' if argv[-1] == '--version' else '{}', '')
+>       with pytest.raises(PermissionError):
+E       Failed: DID NOT RAISE PermissionError
+
+tests\test_tool_intake.py:172: Failed
+_ test_scanner_caller_flags_cannot_impersonate_native_isolation[allowed6-False] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-t6dz5z36/pytest-of-Ben/pytest-0/test_scanner_caller_flags_cann6')
+allowed = [], enforced = False
+
+    @pytest.mark.parametrize('allowed,enforced', [
+        (False, True), (False, 'yes'), (False, 1),
+        (0, False), (1, False), ('false', False), ([], False), ({}, False),
+        (True, True), (False, False),
+    ])
+    def test_scanner_caller_flags_cannot_impersonate_native_isolation(tmp_path, allowed, enforced):
+        scanner = tmp_path / 'inert-scanner.exe'
+        scanner.write_bytes(b'Never executed; counting runner only')
+        calls = []
+        def runner(argv, **kwargs):
+            calls.append(argv)
+            return subprocess.CompletedProcess(argv, 0, 'fixture-scanner 1.0' if argv[-1] == '--version' else '{}', '')
+>       with pytest.raises(PermissionError):
+E       Failed: DID NOT RAISE PermissionError
+
+tests\test_tool_intake.py:172: Failed
+_ test_scanner_caller_flags_cannot_impersonate_native_isolation[allowed7-False] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-t6dz5z36/pytest-of-Ben/pytest-0/test_scanner_caller_flags_cann7')
+allowed = {}, enforced = False
+
+    @pytest.mark.parametrize('allowed,enforced', [
+        (False, True), (False, 'yes'), (False, 1),
+        (0, False), (1, False), ('false', False), ([], False), ({}, False),
+        (True, True), (False, False),
+    ])
+    def test_scanner_caller_flags_cannot_impersonate_native_isolation(tmp_path, allowed, enforced):
+        scanner = tmp_path / 'inert-scanner.exe'
+        scanner.write_bytes(b'Never executed; counting runner only')
+        calls = []
+        def runner(argv, **kwargs):
+            calls.append(argv)
+            return subprocess.CompletedProcess(argv, 0, 'fixture-scanner 1.0' if argv[-1] == '--version' else '{}', '')
+>       with pytest.raises(PermissionError):
+E       Failed: DID NOT RAISE PermissionError
+
+tests\test_tool_intake.py:172: Failed
+__ test_scanner_caller_flags_cannot_impersonate_native_isolation[True-True] ___
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-t6dz5z36/pytest-of-Ben/pytest-0/test_scanner_caller_flags_cann8')
+allowed = True, enforced = True
+
+    @pytest.mark.parametrize('allowed,enforced', [
+        (False, True), (False, 'yes'), (False, 1),
+        (0, False), (1, False), ('false', False), ([], False), ({}, False),
+        (True, True), (False, False),
+    ])
+    def test_scanner_caller_flags_cannot_impersonate_native_isolation(tmp_path, allowed, enforced):
+        scanner = tmp_path / 'inert-scanner.exe'
+        scanner.write_bytes(b'Never executed; counting runner only')
+        calls = []
+        def runner(argv, **kwargs):
+            calls.append(argv)
+            return subprocess.CompletedProcess(argv, 0, 'fixture-scanner 1.0' if argv[-1] == '--version' else '{}', '')
+>       with pytest.raises(PermissionError):
+E       Failed: DID NOT RAISE PermissionError
+
+tests\test_tool_intake.py:172: Failed
+_ test_scanner_public_entry_checks_network_contract_before_inventory[0-False] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-t6dz5z36/pytest-of-Ben/pytest-0/test_scanner_public_entry_chec0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000020EBA8EE7D0>
+allowed = 0, enforced = False
+
+    @pytest.mark.parametrize('allowed,enforced', [(0, False), (False, True), (False, False), (True, True)])
+    def test_scanner_public_entry_checks_network_contract_before_inventory(tmp_path, monkeypatch, allowed, enforced):
+        calls = []
+        def inventory(_):
+            calls.append('inventory')
+            raise AssertionError('Unaccepted scanner policy reached inventory')
+        monkeypatch.setattr('runtime.tool_intake._inventory', inventory)
+        with pytest.raises(PermissionError):
+>           scan_project_tooling(tmp_path, ROOT, execute_scanners=True, scanner_approval=True,
+                scanner_network_allowed=allowed, scanner_network_isolation_enforced=enforced)
+
+tests\test_tool_intake.py:187: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+runtime\tool_intake.py:278: in scan_project_tooling
+    components = _inventory(project)
+                 ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+_ = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-t6dz5z36/pytest-of-Ben/pytest-0/test_scanner_public_entry_chec0')
+
+    def inventory(_):
+        calls.append('inventory')
+>       raise AssertionError('Unaccepted scanner policy reached inventory')
+E       AssertionError: Unaccepted scanner policy reached inventory
+
+tests\test_tool_intake.py:184: AssertionError
+_ test_scanner_public_entry_checks_network_contract_before_inventory[False-True] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-t6dz5z36/pytest-of-Ben/pytest-0/test_scanner_public_entry_chec1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000020EBA92F7D0>
+allowed = False, enforced = True
+
+    @pytest.mark.parametrize('allowed,enforced', [(0, False), (False, True), (False, False), (True, True)])
+    def test_scanner_public_entry_checks_network_contract_before_inventory(tmp_path, monkeypatch, allowed, enforced):
+        calls = []
+        def inventory(_):
+            calls.append('inventory')
+            raise AssertionError('Unaccepted scanner policy reached inventory')
+        monkeypatch.setattr('runtime.tool_intake._inventory', inventory)
+        with pytest.raises(PermissionError):
+>           scan_project_tooling(tmp_path, ROOT, execute_scanners=True, scanner_approval=True,
+                scanner_network_allowed=allowed, scanner_network_isolation_enforced=enforced)
+
+tests\test_tool_intake.py:187: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+runtime\tool_intake.py:278: in scan_project_tooling
+    components = _inventory(project)
+                 ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+_ = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-t6dz5z36/pytest-of-Ben/pytest-0/test_scanner_public_entry_chec1')
+
+    def inventory(_):
+        calls.append('inventory')
+>       raise AssertionError('Unaccepted scanner policy reached inventory')
+E       AssertionError: Unaccepted scanner policy reached inventory
+
+tests\test_tool_intake.py:184: AssertionError
+_ test_scanner_public_entry_checks_network_contract_before_inventory[False-False] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-t6dz5z36/pytest-of-Ben/pytest-0/test_scanner_public_entry_chec2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000020EBA927C90>
+allowed = False, enforced = False
+
+    @pytest.mark.parametrize('allowed,enforced', [(0, False), (False, True), (False, False), (True, True)])
+    def test_scanner_public_entry_checks_network_contract_before_inventory(tmp_path, monkeypatch, allowed, enforced):
+        calls = []
+        def inventory(_):
+            calls.append('inventory')
+            raise AssertionError('Unaccepted scanner policy reached inventory')
+        monkeypatch.setattr('runtime.tool_intake._inventory', inventory)
+        with pytest.raises(PermissionError):
+>           scan_project_tooling(tmp_path, ROOT, execute_scanners=True, scanner_approval=True,
+                scanner_network_allowed=allowed, scanner_network_isolation_enforced=enforced)
+
+tests\test_tool_intake.py:187: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+runtime\tool_intake.py:278: in scan_project_tooling
+    components = _inventory(project)
+                 ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+_ = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-t6dz5z36/pytest-of-Ben/pytest-0/test_scanner_public_entry_chec2')
+
+    def inventory(_):
+        calls.append('inventory')
+>       raise AssertionError('Unaccepted scanner policy reached inventory')
+E       AssertionError: Unaccepted scanner policy reached inventory
+
+tests\test_tool_intake.py:184: AssertionError
+_ test_scanner_public_entry_checks_network_contract_before_inventory[True-True] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-t6dz5z36/pytest-of-Ben/pytest-0/test_scanner_public_entry_chec3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000020EBA921450>
+allowed = True, enforced = True
+
+    @pytest.mark.parametrize('allowed,enforced', [(0, False), (False, True), (False, False), (True, True)])
+    def test_scanner_public_entry_checks_network_contract_before_inventory(tmp_path, monkeypatch, allowed, enforced):
+        calls = []
+        def inventory(_):
+            calls.append('inventory')
+            raise AssertionError('Unaccepted scanner policy reached inventory')
+        monkeypatch.setattr('runtime.tool_intake._inventory', inventory)
+        with pytest.raises(PermissionError):
+>           scan_project_tooling(tmp_path, ROOT, execute_scanners=True, scanner_approval=True,
+                scanner_network_allowed=allowed, scanner_network_isolation_enforced=enforced)
+
+tests\test_tool_intake.py:187: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+runtime\tool_intake.py:278: in scan_project_tooling
+    components = _inventory(project)
+                 ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+_ = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-t6dz5z36/pytest-of-Ben/pytest-0/test_scanner_public_entry_chec3')
+
+    def inventory(_):
+        calls.append('inventory')
+>       raise AssertionError('Unaccepted scanner policy reached inventory')
+E       AssertionError: Unaccepted scanner policy reached inventory
+
+tests\test_tool_intake.py:184: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_tool_intake.py::test_scanner_caller_flags_cannot_impersonate_native_isolation[False-True]
+FAILED tests/test_tool_intake.py::test_scanner_caller_flags_cannot_impersonate_native_isolation[False-yes]
+FAILED tests/test_tool_intake.py::test_scanner_caller_flags_cannot_impersonate_native_isolation[False-1]
+FAILED tests/test_tool_intake.py::test_scanner_caller_flags_cannot_impersonate_native_isolation[0-False]
+FAILED tests/test_tool_intake.py::test_scanner_caller_flags_cannot_impersonate_native_isolation[1-False]
+FAILED tests/test_tool_intake.py::test_scanner_caller_flags_cannot_impersonate_native_isolation[false-False]
+FAILED tests/test_tool_intake.py::test_scanner_caller_flags_cannot_impersonate_native_isolation[allowed6-False]
+FAILED tests/test_tool_intake.py::test_scanner_caller_flags_cannot_impersonate_native_isolation[allowed7-False]
+FAILED tests/test_tool_intake.py::test_scanner_caller_flags_cannot_impersonate_native_isolation[True-True]
+FAILED tests/test_tool_intake.py::test_scanner_public_entry_checks_network_contract_before_inventory[0-False]
+FAILED tests/test_tool_intake.py::test_scanner_public_entry_checks_network_contract_before_inventory[False-True]
+FAILED tests/test_tool_intake.py::test_scanner_public_entry_checks_network_contract_before_inventory[False-False]
+FAILED tests/test_tool_intake.py::test_scanner_public_entry_checks_network_contract_before_inventory[True-True]
+13 failed, 1 passed, 8 deselected in 0.43s
+

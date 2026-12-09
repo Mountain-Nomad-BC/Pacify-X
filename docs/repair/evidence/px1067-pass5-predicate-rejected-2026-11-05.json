@@ -1,0 +1,1770 @@
+{
+ "producers": [
+  {
+   "destinations": [
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD",
+    "target.parent"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance"
+   ],
+   "producer": "runtime/gremlin/deviation.py",
+   "unresolved_targets": [
+    {
+     "line": 86,
+     "reason": "call_not_resolved"
+    },
+    {
+     "call": "hashes_path.write_text",
+     "line": 120,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "hashes_path"
+    }
+   ],
+   "write_calls": [
+    [
+     86,
+     "self.manifest.created_at_utc[:10].replace('-', '/')"
+    ],
+    [
+     95,
+     "target.parent.mkdir(parents=True, exist_ok=True)"
+    ],
+    [
+     98,
+     "target.write_text(raw, encoding='utf-8', newline='\\n')"
+    ],
+    [
+     120,
+     "hashes_path.write_text(json.dumps({'files': hashes, 'seal_sha256': seal_digest}, indent=2,"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "config.log_dir"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance",
+    "evidence"
+   ],
+   "producer": "runtime/release_process_custody.py",
+   "unresolved_targets": [
+    {
+     "call": "log.open",
+     "line": 127,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "log"
+    }
+   ],
+   "write_calls": [
+    [
+     126,
+     "config.log_dir.mkdir(parents=True, exist_ok=True)"
+    ],
+    [
+     127,
+     "log.open('x', encoding='utf-8')"
+    ]
+   ]
+  },
+  {
+   "destinations": [],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance",
+    "evidence"
+   ],
+   "producer": "runtime/semantic_code_service.py",
+   "unresolved_targets": [
+    {
+     "call": "self.sessions.open",
+     "line": 28,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "self.sessions"
+    }
+   ],
+   "write_calls": [
+    [
+     28,
+     "self.sessions.open(root, read_only=not self.allow_writes)"
+    ]
+   ]
+  },
+  {
+   "destinations": [],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance",
+    "evidence"
+   ],
+   "producer": "runtime/semantic_lsp_transport.py",
+   "unresolved_targets": [],
+   "write_calls": []
+  },
+  {
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance",
+    "evidence"
+   ],
+   "producer": "scripts/admit_semantic_ownership.py",
+   "unresolved_targets": [
+    {
+     "call": "REGISTRY.write_text",
+     "line": 38,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "REGISTRY"
+    }
+   ],
+   "write_calls": [
+    [
+     38,
+     "REGISTRY.write_text(json.dumps(registry, indent=2, ensure_ascii=False) + '\\n', encoding='u"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "output.parent"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance"
+   ],
+   "producer": "scripts/assemble_operational_control_evidence.py",
+   "unresolved_targets": [
+    {
+     "line": 202,
+     "reason": "call_not_resolved"
+    },
+    {
+     "call": "relative.replace",
+     "line": 63,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "relative"
+    },
+    {
+     "line": 196,
+     "reason": "call_not_resolved"
+    }
+   ],
+   "write_calls": [
+    [
+     202,
+     "datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z')"
+    ],
+    [
+     234,
+     "output.parent.mkdir(parents=True, exist_ok=True)"
+    ],
+    [
+     235,
+     "output.open('x', encoding='utf-8', newline='\\n')"
+    ],
+    [
+     63,
+     "relative.replace('\\\\', '/')"
+    ],
+    [
+     196,
+     "datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z')"
+    ]
+   ]
+  },
+  {
+   "destinations": [],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance"
+   ],
+   "producer": "scripts/audit_validations_tree.py",
+   "unresolved_targets": [
+    {
+     "line": 101,
+     "reason": "call_not_resolved"
+    },
+    {
+     "call": "path.open",
+     "line": 72,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    }
+   ],
+   "write_calls": [
+    [
+     64,
+     "manifest.open('x', encoding='utf-8', newline='')"
+    ],
+    [
+     101,
+     "summary_path.open('x', encoding='utf-8')"
+    ],
+    [
+     72,
+     "path.open('rb')"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION",
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD",
+    "output.parent"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance"
+   ],
+   "producer": "scripts/benchmark_operational_gap_ledger.py",
+   "unresolved_targets": [
+    {
+     "call": "shutil.copy2",
+     "line": 89,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "shutil"
+    },
+    {
+     "call": "ledger_path.open",
+     "line": 178,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "ledger_path"
+    }
+   ],
+   "write_calls": [
+    [
+     83,
+     "target.mkdir(parents=True)"
+    ],
+    [
+     89,
+     "shutil.copy2(source / 'registry' / name, target / name)"
+    ],
+    [
+     265,
+     "output.parent.mkdir(parents=True, exist_ok=True)"
+    ],
+    [
+     266,
+     "output.write_text(encoded, encoding='utf-8')"
+    ],
+    [
+     178,
+     "ledger_path.open('r+b')"
+    ]
+   ]
+  },
+  {
+   "destinations": [],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance",
+    "evidence"
+   ],
+   "producer": "scripts/bootstrap_operational_gap_ledger.py",
+   "unresolved_targets": [
+    {
+     "call": "surface_id.replace",
+     "line": 94,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "surface_id"
+    }
+   ],
+   "write_calls": [
+    [
+     94,
+     "surface_id.replace('-', ' ')"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance",
+    "evidence"
+   ],
+   "producer": "scripts/build_claims.py",
+   "unresolved_targets": [
+    {
+     "call": "os.replace",
+     "line": 41,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "temporary.open",
+     "line": 36,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "temporary"
+    }
+   ],
+   "write_calls": [
+    [
+     34,
+     "target.parent.mkdir(parents=True, exist_ok=True)"
+    ],
+    [
+     41,
+     "os.replace(temporary, target)"
+    ],
+    [
+     36,
+     "temporary.open('x', encoding='utf-8', newline='\\n')"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance",
+    "evidence"
+   ],
+   "producer": "scripts/build_completion_status.py",
+   "unresolved_targets": [
+    {
+     "call": "temporary.write_text",
+     "line": 391,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "temporary"
+    },
+    {
+     "call": "os.replace",
+     "line": 394,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "temporary.write_text",
+     "line": 418,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "temporary"
+    },
+    {
+     "call": "os.replace",
+     "line": 421,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    }
+   ],
+   "write_calls": [
+    [
+     391,
+     "temporary.write_text(json.dumps(value, indent=2) + '\\n', encoding='utf-8', newline='\\n')"
+    ],
+    [
+     394,
+     "os.replace(temporary, target)"
+    ],
+    [
+     416,
+     "target.parent.mkdir(parents=True, exist_ok=True)"
+    ],
+    [
+     418,
+     "temporary.write_text(json.dumps(value, indent=2) + '\\n', encoding='utf-8', newline='\\n')"
+    ],
+    [
+     421,
+     "os.replace(temporary, target)"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance"
+   ],
+   "producer": "scripts/build_cybersecurity_provider_registry.py",
+   "unresolved_targets": [
+    {
+     "call": "domain.replace",
+     "line": 419,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "domain"
+    }
+   ],
+   "write_calls": [
+    [
+     298,
+     "path.parent.mkdir(parents=True, exist_ok=True)"
+    ],
+    [
+     299,
+     "path.write_bytes(content)"
+    ],
+    [
+     582,
+     "ledger_path.write_text(_render(ledger), encoding='utf-8', newline='\\n')"
+    ],
+    [
+     596,
+     "catalog_path.write_text(catalog_text.rstrip() + '\\n' + block, encoding='utf-8', newline='\\"
+    ],
+    [
+     616,
+     "bindings_path.write_text(_render(bindings), encoding='utf-8', newline='\\n')"
+    ],
+    [
+     637,
+     "orchestrations_path.write_text(_render(orchestrations), encoding='utf-8', newline='\\n')"
+    ],
+    [
+     419,
+     "domain.replace('-', ' ')"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD",
+    "claims_output.parent",
+    "coverage_output.parent",
+    "output.parent"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance"
+   ],
+   "producer": "scripts/build_operation_health_snapshot.py",
+   "unresolved_targets": [
+    {
+     "call": "claims_output.write_text",
+     "line": 267,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "claims_output"
+    },
+    {
+     "call": "coverage_output.write_text",
+     "line": 289,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "coverage_output"
+    },
+    {
+     "line": 72,
+     "reason": "call_not_resolved"
+    }
+   ],
+   "write_calls": [
+    [
+     249,
+     "output.parent.mkdir(parents=True, exist_ok=True)"
+    ],
+    [
+     250,
+     "output.write_text(json.dumps(payload, indent=2) + '\\n', encoding='utf-8', newline='\\n')"
+    ],
+    [
+     266,
+     "claims_output.parent.mkdir(parents=True, exist_ok=True)"
+    ],
+    [
+     267,
+     "claims_output.write_text(json.dumps({'claims': [_extension_health_claim(installed_payload)"
+    ],
+    [
+     288,
+     "coverage_output.parent.mkdir(parents=True, exist_ok=True)"
+    ],
+    [
+     289,
+     "coverage_output.write_text(json.dumps(coverage, indent=2) + '\\n', encoding='utf-8', newlin"
+    ],
+    [
+     72,
+     "candidate.strip().replace('Z', '+00:00')"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance",
+    "evidence"
+   ],
+   "producer": "scripts/build_operational_control_proof_matrix.py",
+   "unresolved_targets": [
+    {
+     "call": "target.write_bytes",
+     "line": 207,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "target"
+    }
+   ],
+   "write_calls": [
+    [
+     207,
+     "target.write_bytes(encoded)"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance",
+    "evidence"
+   ],
+   "producer": "scripts/build_profile_projections.py",
+   "unresolved_targets": [
+    {
+     "call": "target.write_bytes",
+     "line": 31,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "target"
+    }
+   ],
+   "write_calls": [
+    [
+     30,
+     "target.parent.mkdir(parents=True, exist_ok=True)"
+    ],
+    [
+     31,
+     "target.write_bytes(expected)"
+    ]
+   ]
+  },
+  {
+   "destinations": [],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance",
+    "evidence"
+   ],
+   "producer": "scripts/build_pxos102_automation_config.py",
+   "unresolved_targets": [
+    {
+     "call": "out.open",
+     "line": 176,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "out"
+    }
+   ],
+   "write_calls": [
+    [
+     176,
+     "out.open('x', encoding='utf-8', newline='\\n')"
+    ]
+   ]
+  },
+  {
+   "destinations": [],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance",
+    "evidence"
+   ],
+   "producer": "scripts/build_pxos103_automation_config.py",
+   "unresolved_targets": [
+    {
+     "call": "out.open",
+     "line": 176,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "out"
+    }
+   ],
+   "write_calls": [
+    [
+     176,
+     "out.open('x', encoding='utf-8', newline='\\n')"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance"
+   ],
+   "producer": "scripts/build_python_dependency_ownership.py",
+   "unresolved_targets": [
+    {
+     "call": "path.write_text",
+     "line": 193,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    }
+   ],
+   "write_calls": [
+    [
+     193,
+     "path.write_text(rendered, encoding='utf-8', newline='\\n')"
+    ],
+    [
+     102,
+     "path.open('rb')"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance",
+    "evidence"
+   ],
+   "producer": "scripts/build_typed_operational_surface_inventory.py",
+   "unresolved_targets": [
+    {
+     "call": "target.write_bytes",
+     "line": 389,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "target"
+    },
+    {
+     "call": "surface_id.replace",
+     "line": 349,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "surface_id"
+    }
+   ],
+   "write_calls": [
+    [
+     389,
+     "target.write_bytes(encoded)"
+    ],
+    [
+     349,
+     "surface_id.replace('-', ' ')"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance",
+    "evidence"
+   ],
+   "producer": "scripts/declare_plan_corpus_count_owners.py",
+   "unresolved_targets": [
+    {
+     "call": "INVENTORY.write_text",
+     "line": 128,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "INVENTORY"
+    }
+   ],
+   "write_calls": [
+    [
+     128,
+     "INVENTORY.write_text(json.dumps(inventory, indent=2, sort_keys=True) + '\\n', encoding='utf"
+    ]
+   ]
+  },
+  {
+   "destinations": [],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance",
+    "evidence"
+   ],
+   "producer": "scripts/extract_structured_text.py",
+   "unresolved_targets": [],
+   "write_calls": []
+  },
+  {
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance",
+    "evidence"
+   ],
+   "producer": "scripts/fix_boundary_rule_matching.py",
+   "unresolved_targets": [
+    {
+     "call": "TARGET.write_text",
+     "line": 59,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "TARGET"
+    },
+    {
+     "call": "text.replace",
+     "line": 52,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "text"
+    },
+    {
+     "call": "text.replace",
+     "line": 57,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "text"
+    }
+   ],
+   "write_calls": [
+    [
+     59,
+     "TARGET.write_text(text, encoding='utf-8')"
+    ],
+    [
+     52,
+     "text.replace(old, f'BoundaryRule(\"{name}\", VENDORED')"
+    ],
+    [
+     57,
+     "text.replace(old, f'BoundaryRule(\"{name}\", RUNTIME_STATE')"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION",
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance"
+   ],
+   "producer": "scripts/inventory/build_archive_inventory.py",
+   "unresolved_targets": [
+    {
+     "line": 78,
+     "reason": "call_not_resolved"
+    },
+    {
+     "line": 93,
+     "reason": "call_not_resolved"
+    },
+    {
+     "line": 343,
+     "reason": "call_not_resolved"
+    },
+    {
+     "call": "part.replace",
+     "line": 88,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "part"
+    }
+   ],
+   "write_calls": [
+    [
+     78,
+     "_CONTROL_CHARACTERS.sub('_', redacted).replace('\\\\', '/')"
+    ],
+    [
+     93,
+     "sanitize_relative_path(value).replace('/', '_')"
+    ],
+    [
+     97,
+     "value.replace('\\\\', '/')"
+    ],
+    [
+     333,
+     "maps_dir.mkdir(parents=True, exist_ok=True)"
+    ],
+    [
+     423,
+     "args.output.parent.mkdir(parents=True, exist_ok=True)"
+    ],
+    [
+     424,
+     "args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + '\\n', encoding='utf-"
+    ],
+    [
+     124,
+     "path.open('rb')"
+    ],
+    [
+     343,
+     "(maps_dir / f'archive-{map_id}.json').write_text(json.dumps(payload, indent=2, sort_keys=T"
+    ],
+    [
+     88,
+     "part.replace(':', '_')"
+    ],
+    [
+     102,
+     "value.replace('\\\\', '/')"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance",
+    "evidence"
+   ],
+   "producer": "scripts/map_archives.py",
+   "unresolved_targets": [
+    {
+     "call": "args.out.write_text",
+     "line": 82,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "args.out"
+    },
+    {
+     "call": "item.filename.replace",
+     "line": 25,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "item.filename"
+    }
+   ],
+   "write_calls": [
+    [
+     81,
+     "args.out.parent.mkdir(parents=True, exist_ok=True)"
+    ],
+    [
+     82,
+     "args.out.write_text(json.dumps(catalog, indent=2) + '\\n', encoding='utf-8')"
+    ],
+    [
+     25,
+     "item.filename.replace('\\\\', '/')"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION",
+    "target.parent"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance"
+   ],
+   "producer": "scripts/migrate_px_skills.py",
+   "unresolved_targets": [
+    {
+     "call": "prepared_transaction.replace",
+     "line": 127,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "prepared_transaction"
+    },
+    {
+     "call": "shutil.copytree",
+     "line": 179,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "shutil"
+    },
+    {
+     "line": 199,
+     "reason": "call_not_resolved"
+    },
+    {
+     "call": "before.replace",
+     "line": 442,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "before"
+    },
+    {
+     "call": "prepared.write_text",
+     "line": 579,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "prepared"
+    },
+    {
+     "call": "prepared.replace",
+     "line": 580,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "prepared"
+    },
+    {
+     "line": 111,
+     "reason": "call_not_resolved"
+    },
+    {
+     "call": "prepared_skills.replace",
+     "line": 387,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "prepared_skills"
+    },
+    {
+     "call": "path.write_text",
+     "line": 531,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    },
+    {
+     "call": "prepared.write_bytes",
+     "line": 87,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "prepared"
+    },
+    {
+     "call": "prepared.replace",
+     "line": 88,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "prepared"
+    },
+    {
+     "call": "text.replace",
+     "line": 531,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "text"
+    },
+    {
+     "line": 210,
+     "reason": "call_not_resolved"
+    }
+   ],
+   "write_calls": [
+    [
+     36,
+     "path.parent.mkdir(parents=True, exist_ok=True)"
+    ],
+    [
+     38,
+     "prepared.write_text(json.dumps(payload, indent=2, sort_keys=True) + '\\n', encoding='utf-8'"
+    ],
+    [
+     41,
+     "prepared.replace(path)"
+    ],
+    [
+     101,
+     "prepared_transaction.mkdir(parents=True)"
+    ],
+    [
+     127,
+     "prepared_transaction.replace(transaction)"
+    ],
+    [
+     179,
+     "shutil.copytree(source, target, ignore=shutil.ignore_patterns('__pycache__', '*.pyc', '.py"
+    ],
+    [
+     199,
+     "(target / 'skill.yaml').write_text(json.dumps(capability, indent=2, sort_keys=True) + '\\n'"
+    ],
+    [
+     442,
+     "before.replace('body = \".agents/skills/', 'body = \".px/skills/')"
+    ],
+    [
+     446,
+     "path.write_text(after, encoding='utf-8')"
+    ],
+    [
+     579,
+     "prepared.write_text(rendered, encoding='utf-8', newline='\\n')"
+    ],
+    [
+     580,
+     "prepared.replace(project)"
+    ],
+    [
+     111,
+     "(prepared_transaction / image).write_bytes(after)"
+    ],
+    [
+     355,
+     "prepared_skills.mkdir(parents=True, exist_ok=False)"
+    ],
+    [
+     375,
+     "source.replace(relocated)"
+    ],
+    [
+     383,
+     "source.mkdir(parents=True, exist_ok=False)"
+    ],
+    [
+     387,
+     "prepared_skills.replace(skills)"
+    ],
+    [
+     531,
+     "path.write_text(text.replace('.agents/skills', '.px/skills'), encoding='utf-8')"
+    ],
+    [
+     85,
+     "target.parent.mkdir(parents=True, exist_ok=True)"
+    ],
+    [
+     87,
+     "prepared.write_bytes(after)"
+    ],
+    [
+     88,
+     "prepared.replace(target)"
+    ],
+    [
+     531,
+     "text.replace('.agents/skills', '.px/skills')"
+    ],
+    [
+     210,
+     "f'{domain}/{relative}'.replace('_', '-')"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance",
+    "evidence"
+   ],
+   "producer": "scripts/migrate_resource_ledger.py",
+   "unresolved_targets": [],
+   "write_calls": [
+    [
+     98,
+     "storage_root.mkdir(exist_ok=True)"
+    ],
+    [
+     99,
+     "generation.mkdir(exist_ok=False)"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance",
+    "evidence"
+   ],
+   "producer": "scripts/migrate_resource_storage_v3.py",
+   "unresolved_targets": [],
+   "write_calls": [
+    [
+     103,
+     "generation.mkdir(exist_ok=False)"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance"
+   ],
+   "producer": "scripts/migration/admit_capability_mining_skills.py",
+   "unresolved_targets": [
+    {
+     "call": "path.write_text",
+     "line": 412,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    },
+    {
+     "line": 497,
+     "reason": "call_not_resolved"
+    }
+   ],
+   "write_calls": [
+    [
+     387,
+     "path.parent.mkdir(parents=True, exist_ok=True)"
+    ],
+    [
+     388,
+     "path.write_text(json.dumps(value, indent=2) + '\\n', encoding='utf-8', newline='\\n')"
+    ],
+    [
+     412,
+     "path.write_text(text.rstrip() + '\\n', encoding='utf-8', newline='\\n')"
+    ],
+    [
+     497,
+     "(ROOT / 'orchestration' / 'workflows').mkdir(parents=True, exist_ok=True)"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD",
+    "destination / 'exact-duplicates.json'",
+    "destination / 'skill-candidates.json'",
+    "destination / 'summary.json'"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance",
+    "evidence"
+   ],
+   "producer": "scripts/migration/extract_behavior_contracts.py",
+   "unresolved_targets": [
+    {
+     "line": 307,
+     "reason": "call_not_resolved"
+    },
+    {
+     "line": 310,
+     "reason": "call_not_resolved"
+    },
+    {
+     "line": 317,
+     "reason": "call_not_resolved"
+    }
+   ],
+   "write_calls": [
+    [
+     264,
+     "destination.mkdir(parents=True, exist_ok=False)"
+    ],
+    [
+     307,
+     "(destination / 'summary.json').write_text(json.dumps(summary, indent=2, ensure_ascii=False"
+    ],
+    [
+     310,
+     "(destination / 'skill-candidates.json').write_text(json.dumps({'count': len(skills), 'skil"
+    ],
+    [
+     317,
+     "(destination / 'exact-duplicates.json').write_text(json.dumps({'groups': [paths for paths "
+    ],
+    [
+     265,
+     "(destination / 'behavior-index.jsonl').open('x', encoding='utf-8', newline='\\n')"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance",
+    "evidence"
+   ],
+   "producer": "scripts/migration/sync_skill_packaging.py",
+   "unresolved_targets": [
+    {
+     "call": "prepared.write_text",
+     "line": 142,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "prepared"
+    },
+    {
+     "call": "prepared.replace",
+     "line": 143,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "prepared"
+    }
+   ],
+   "write_calls": [
+    [
+     142,
+     "prepared.write_text(rendered, encoding='utf-8', newline='\\n')"
+    ],
+    [
+     143,
+     "prepared.replace(PYPROJECT)"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance",
+    "evidence"
+   ],
+   "producer": "scripts/normalize_contract_ids.py",
+   "unresolved_targets": [
+    {
+     "call": "path.write_text",
+     "line": 21,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    },
+    {
+     "line": 14,
+     "reason": "call_not_resolved"
+    }
+   ],
+   "write_calls": [
+    [
+     21,
+     "path.write_text(json.dumps(normalized, indent=2, ensure_ascii=False) + '\\n', encoding='utf"
+    ],
+    [
+     14,
+     "relative.removeprefix('contracts/').removesuffix('.schema.json').replace('/', ':')"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance",
+    "evidence"
+   ],
+   "producer": "scripts/phase0_inventory.py",
+   "unresolved_targets": [
+    {
+     "call": "out.write_text",
+     "line": 110,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "out"
+    },
+    {
+     "line": 45,
+     "reason": "call_not_resolved"
+    }
+   ],
+   "write_calls": [
+    [
+     109,
+     "out.parent.mkdir(parents=True, exist_ok=True)"
+    ],
+    [
+     110,
+     "out.write_text(json.dumps(result, indent=2, sort_keys=True) + '\\n', encoding='utf-8')"
+    ],
+    [
+     45,
+     "relative[:-3].replace('/', '.')"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD",
+    "target.parent"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance",
+    "evidence"
+   ],
+   "producer": "scripts/prove_envelope_count_invariant.py",
+   "unresolved_targets": [
+    {
+     "call": "shutil.copytree",
+     "line": 60,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "shutil"
+    },
+    {
+     "call": "path.write_text",
+     "line": 115,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    },
+    {
+     "call": "target.write_bytes",
+     "line": 72,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "target"
+    }
+   ],
+   "write_calls": [
+    [
+     60,
+     "shutil.copytree(ROOT / 'registry', root / 'registry')"
+    ],
+    [
+     70,
+     "target.parent.mkdir(parents=True, exist_ok=True)"
+    ],
+    [
+     115,
+     "path.write_text(json.dumps(payload, indent=2) + '\\n', encoding='utf-8')"
+    ],
+    [
+     72,
+     "target.write_bytes((ROOT / relative).read_bytes())"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "failing_conditions": [
+    "target_provenance",
+    "evidence"
+   ],
+   "producer": "scripts/px_install.py",
+   "unresolved_targets": [
+    {
+     "call": "target.write_text",
+     "line": 415,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "target"
+    }
+   ],
+   "write_calls": [
+    [
+     413,
+     "COMMISSIONING_DIR.mkdir(parents=True, exist_ok=True)"
+    ],
+    [
+     415,
+     "target.write_text(json.dumps(plan, indent=2, ensure_ascii=False) + '\\n', encoding='utf-8')"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance",
+    "evidence"
+   ],
+   "producer": "scripts/reconcile_active_capability_hashes.py",
+   "unresolved_targets": [
+    {
+     "call": "prepared.write_bytes",
+     "line": 38,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "prepared"
+    },
+    {
+     "call": "os.replace",
+     "line": 39,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    }
+   ],
+   "write_calls": [
+    [
+     38,
+     "prepared.write_bytes(payload)"
+    ],
+    [
+     39,
+     "os.replace(prepared, path)"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance"
+   ],
+   "producer": "scripts/reconcile_capability_map.py",
+   "unresolved_targets": [
+    {
+     "call": "os.replace",
+     "line": 76,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    }
+   ],
+   "write_calls": [
+    [
+     75,
+     "prepared.write_bytes(encoded)"
+    ],
+    [
+     76,
+     "os.replace(prepared, path)"
+    ],
+    [
+     178,
+     "contracts_dir.mkdir(parents=True, exist_ok=True)"
+    ]
+   ]
+  },
+  {
+   "destinations": [],
+   "effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "failing_conditions": [
+    "target_provenance",
+    "evidence"
+   ],
+   "producer": "scripts/reconcile_cohesion_cards.py",
+   "unresolved_targets": [
+    {
+     "call": "card_started.replace",
+     "line": 1171,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "card_started"
+    },
+    {
+     "call": "claimed.replace",
+     "line": 1004,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "claimed"
+    },
+    {
+     "call": "finished.replace",
+     "line": 1005,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "finished"
+    },
+    {
+     "call": "started.replace",
+     "line": 1142,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "started"
+    },
+    {
+     "call": "finished.replace",
+     "line": 1143,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "finished"
+    },
+    {
+     "call": "card_finished.replace",
+     "line": 1185,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "card_finished"
+    }
+   ],
+   "write_calls": [
+    [
+     1171,
+     "card_started.replace('Z', '+00:00')"
+    ],
+    [
+     1004,
+     "claimed.replace('Z', '+00:00')"
+    ],
+    [
+     1005,
+     "finished.replace('Z', '+00:00')"
+    ],
+    [
+     1142,
+     "started.replace('Z', '+00:00')"
+    ],
+    [
+     1143,
+     "finished.replace('Z', '+00:00')"
+    ],
+    [
+     1185,
+     "card_finished.replace('Z', '+00:00')"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance",
+    "evidence"
+   ],
+   "producer": "scripts/reconcile_declared_tool_hashes.py",
+   "unresolved_targets": [
+    {
+     "line": 69,
+     "reason": "call_not_resolved"
+    }
+   ],
+   "write_calls": [
+    [
+     69,
+     "(ROOT / relative).write_bytes(payload)"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance",
+    "evidence"
+   ],
+   "producer": "scripts/reconcile_nested_skill_source_hashes.py",
+   "unresolved_targets": [
+    {
+     "call": "prepared.write_bytes",
+     "line": 145,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "prepared"
+    },
+    {
+     "call": "os.replace",
+     "line": 146,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    }
+   ],
+   "write_calls": [
+    [
+     145,
+     "prepared.write_bytes(payload)"
+    ],
+    [
+     146,
+     "os.replace(prepared, path)"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance",
+    "evidence"
+   ],
+   "producer": "scripts/reconcile_punch_card_evidence.py",
+   "unresolved_targets": [
+    {
+     "call": "path.write_text",
+     "line": 82,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    }
+   ],
+   "write_calls": [
+    [
+     82,
+     "path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + '\\n', encoding='utf-8',"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance",
+    "evidence"
+   ],
+   "producer": "scripts/reconcile_reference_candidate_admission.py",
+   "unresolved_targets": [
+    {
+     "call": "path.write_text",
+     "line": 108,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    }
+   ],
+   "write_calls": [
+    [
+     108,
+     "path.write_text(json.dumps(value, indent=2) + '\\n', encoding='utf-8')"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance"
+   ],
+   "producer": "scripts/reconcile_skill_contract_links.py",
+   "unresolved_targets": [
+    {
+     "call": "os.replace",
+     "line": 55,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    }
+   ],
+   "write_calls": [
+    [
+     54,
+     "prepared.write_text(encoded, encoding='utf-8', newline='\\n')"
+    ],
+    [
+     55,
+     "os.replace(prepared, path)"
+    ],
+    [
+     45,
+     "path.open('rb')"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION",
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance"
+   ],
+   "producer": "scripts/reconcile_skill_lifecycle_states.py",
+   "unresolved_targets": [
+    {
+     "call": "catalog_path.write_text",
+     "line": 88,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "catalog_path"
+    }
+   ],
+   "write_calls": [
+    [
+     15,
+     "path.write_text(json.dumps(value, indent=2) + '\\n', encoding='utf-8', newline='\\n')"
+    ],
+    [
+     88,
+     "catalog_path.write_text(''.join(rendered), encoding='utf-8', newline='\\n')"
+    ]
+   ]
+  },
+  {
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "failing_conditions": [
+    "target_provenance",
+    "evidence"
+   ],
+   "producer": "scripts/record_recovery_round.py",
+   "unresolved_targets": [
+    {
+     "line": 25,
+     "reason": "call_not_resolved"
+    },
+    {
+     "call": "REGISTER.write_text",
+     "line": 195,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "REGISTER"
+    }
+   ],
+   "write_calls": [
+    [
+     25,
+     "datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z')"
+    ],
+    [
+     195,
+     "REGISTER.write_text(json.dumps(register, indent=2, ensure_ascii=False) + '\\n', encoding='u"
+    ]
+   ]
+  }
+ ]
+}

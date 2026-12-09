@@ -1,0 +1,89 @@
+{
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036760",
+  "exit_code": 0,
+  "windows_wrapper_tree_closed": true,
+  "process_receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-bcabbcf357f543efaf741cc529ef96bf.json",
+  "stdout": "{\"kind\": \"scope\", \"uid\": 1001, \"gid\": 1001, \"boot\": \"4cd4993b-4a01-4c89-a40a-1dffad5bfd1a\", \"global_changes\": false, \"arbitrary_payload\": false, \"network_effects\": false, \"production_custody_proved\": false}\n{\"kind\": \"creation-intent\", \"role\": \"private-user-mount-pid-namespaces\", \"max_fixture_children\": 1}\n{\"kind\": \"private-maps-installed\", \"uid_map\": \"0       1001          1\", \"gid_map\": \"0       1001          1\", \"host_uid\": 1001, \"host_gid\": 1001}\n{\"kind\": \"creation-intent\", \"role\": \"trusted-namespace-init\", \"mapped_uid\": 1001, \"mapped_gid\": 1001}\n{\"kind\": \"kernel-enrolled\", \"role\": \"trusted-namespace-init\", \"pid\": 537, \"pidfd_acquired_before_release\": true, \"kernel_namespaces\": {\"user\": \"user:[4026532227]\", \"mnt\": \"mnt:[4026532228]\", \"pid\": \"pid:[4026532229]\"}, \"start_ticks\": \"484\"}\n{\"kind\": \"fixture-complete\", \"passed\": true, \"exact_init_pidfd_exit\": true, \"init_reaped\": true, \"identity_maps_self_only\": true, \"private_proc_mounted\": true, \"records\": [{\"kind\": \"private-proc-mounted\", \"namespace_pid\": 1, \"pid_namespace\": \"pid:[4026532229]\", \"uid\": 0, \"gid\": 0, \"parent_pidfd_live\": true, \"original_namespace\": {\"user\": \"user:[4026531837]\", \"mnt\": \"mnt:[4026532219]\", \"pid\": \"pid:[4026532221]\", \"pid_for_children\": \"pid:[4026532221]\"}, \"private_namespaces\": {\"user\": \"user:[4026532227]\", \"mnt\": \"mnt:[4026532228]\", \"pid\": \"pid:[4026532229]\"}, \"children_spawned\": 0}], \"production_custody_proved\": false, \"broker_isolation_proved\": false, \"controller_death_races_proved\": false, \"restart_reconciliation_proved\": false}\n",
+  "stderr": "",
+  "source_sha256": "6e4fe630b1faefaa7d0bcfc2fb9b87ccab828751cf7b7ede3976012a36142fed",
+  "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-e73rv4ym",
+  "production_custody_proved": false,
+  "guest_events": [
+    {
+      "kind": "scope",
+      "uid": 1001,
+      "gid": 1001,
+      "boot": "4cd4993b-4a01-4c89-a40a-1dffad5bfd1a",
+      "global_changes": false,
+      "arbitrary_payload": false,
+      "network_effects": false,
+      "production_custody_proved": false
+    },
+    {
+      "kind": "creation-intent",
+      "role": "private-user-mount-pid-namespaces",
+      "max_fixture_children": 1
+    },
+    {
+      "kind": "private-maps-installed",
+      "uid_map": "0       1001          1",
+      "gid_map": "0       1001          1",
+      "host_uid": 1001,
+      "host_gid": 1001
+    },
+    {
+      "kind": "creation-intent",
+      "role": "trusted-namespace-init",
+      "mapped_uid": 1001,
+      "mapped_gid": 1001
+    },
+    {
+      "kind": "kernel-enrolled",
+      "role": "trusted-namespace-init",
+      "pid": 537,
+      "pidfd_acquired_before_release": true,
+      "kernel_namespaces": {
+        "user": "user:[4026532227]",
+        "mnt": "mnt:[4026532228]",
+        "pid": "pid:[4026532229]"
+      },
+      "start_ticks": "484"
+    },
+    {
+      "kind": "fixture-complete",
+      "passed": true,
+      "exact_init_pidfd_exit": true,
+      "init_reaped": true,
+      "identity_maps_self_only": true,
+      "private_proc_mounted": true,
+      "records": [
+        {
+          "kind": "private-proc-mounted",
+          "namespace_pid": 1,
+          "pid_namespace": "pid:[4026532229]",
+          "uid": 0,
+          "gid": 0,
+          "parent_pidfd_live": true,
+          "original_namespace": {
+            "user": "user:[4026531837]",
+            "mnt": "mnt:[4026532219]",
+            "pid": "pid:[4026532221]",
+            "pid_for_children": "pid:[4026532221]"
+          },
+          "private_namespaces": {
+            "user": "user:[4026532227]",
+            "mnt": "mnt:[4026532228]",
+            "pid": "pid:[4026532229]"
+          },
+          "children_spawned": 0
+        }
+      ],
+      "production_custody_proved": false,
+      "broker_isolation_proved": false,
+      "controller_death_races_proved": false,
+      "restart_reconciliation_proved": false
+    }
+  ],
+  "fixture_passed": true,
+  "guest_event_ledger_sha256": "77f50bf80541d712f19e7ebf50c8eb5d73ee985bea5ad4694fe2f7a2a116b2f0"
+}

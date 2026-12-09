@@ -1,0 +1,31 @@
+{
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036760",
+  "exit_code": 0,
+  "windows_wrapper_tree_closed": true,
+  "process_receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-e98a1dceb4a541b4b4b7344477fd5496.json",
+  "stdout": "{\"passed\": true, \"observed_pidfd_exit\": {\"launcher\": true, \"namespace_init\": true}, \"launcher_reaped\": true, \"init_reaped\": true, \"source\": \"fixed-linux-controller-death-fixture\", \"host_disconnect_proved\": false, \"creation_races_proved\": false, \"restart_reconciliation_proved\": false, \"broker_isolation_proved\": false, \"production_custody_proved\": false}\n",
+  "stderr": "",
+  "source_sha256": "18811826c2366ac0831a39690298cac763c86b5da09375ed347f24a535eaaf00",
+  "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-m9m038sy",
+  "production_custody_proved": false,
+  "guest_events": [
+    {
+      "passed": true,
+      "observed_pidfd_exit": {
+        "launcher": true,
+        "namespace_init": true
+      },
+      "launcher_reaped": true,
+      "init_reaped": true,
+      "source": "fixed-linux-controller-death-fixture",
+      "host_disconnect_proved": false,
+      "creation_races_proved": false,
+      "restart_reconciliation_proved": false,
+      "broker_isolation_proved": false,
+      "production_custody_proved": false
+    }
+  ],
+  "fixture_passed": true,
+  "guest_event_ledger_sha256": "d0bb875b5548932d5c3715132eecdd6147f5d3bf25e95d0639bbc33bef98c196",
+  "guest_fixture_scope_closed": true
+}

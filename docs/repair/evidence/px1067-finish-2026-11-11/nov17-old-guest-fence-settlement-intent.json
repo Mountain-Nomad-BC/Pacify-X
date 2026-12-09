@@ -1,0 +1,95 @@
+{
+  "created_utc": "2026-11-17T13:19:08.803138+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036770",
+  "runs": {
+    "nov17-wsl-wrapper-namespace-cancellation-prototype": {
+      "original_report": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-wsl-wrapper-namespace-cancellation-prototype.json",
+      "original_report_sha256": "b5eea80f276fc0940092b0a66a2e045944bdaf6614a3ff5b470e9613c6c6ce28",
+      "original_boot": "926124a6-aa8a-4212-a1b7-ffd2cfcda933",
+      "original_kernel_ledger": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-9pblkhzh\\kernel-events.jsonl",
+      "original_kernel_ledger_sha256": "a32569eeafbf257518fd1629ac86086f7937d8892f6642cab8ad4d73f94610b9",
+      "runner_source": ".tmp/px1067-nov17-wsl-wrapper-namespace-cancellation-prototype.py",
+      "runner_source_sha256": "e05851062998efe35960af1f80d7ecb1f5efe6fb4372558997204e437dd93275",
+      "windows_receipts": {
+        "writer": {
+          "reference": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-cb8b24c5ddad4820893cb934a46af7dd.json",
+          "sha256": "af519d3b0c391141cc7c6af06153651bb81fc91fe2b1f187252da443447df9e3",
+          "started_at": "2026-11-17T07:38:14.707Z",
+          "tree_closed": true
+        },
+        "observer": {
+          "reference": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-56b5f9a8c2c841109bc07e993ee7d518.json",
+          "sha256": "437ffbc3b8bfd8156bb5c54fe1624a237c5e8ee5a394c2758b4322e0a7898c70",
+          "started_at": "2026-11-17T07:38:14.708Z",
+          "tree_closed": true
+        }
+      },
+      "original_experiment_passed": false,
+      "settlement": "FAILED; evidence retained; eventual physical lifetime resolved by later same-registration kernel instance replacement"
+    },
+    "nov17-wsl-independent-guardian-prototype": {
+      "original_report": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-wsl-independent-guardian-prototype.json",
+      "original_report_sha256": "7c3509108f61f6bb868bfb791eb93d100ccc94e82fdc83f8db7f35f1b61f5396",
+      "original_boot": "59141b0b-016a-4446-8b45-00cb0fbbd63c",
+      "original_kernel_ledger": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-v_c3eid6\\kernel-events.jsonl",
+      "original_kernel_ledger_sha256": "bca895d1d5fd94948c66e11d97d47e295d1f71244290d8f03a90e793a1bc1b6b",
+      "runner_source": ".tmp/px1067-nov17-wsl-independent-guardian-prototype.py",
+      "runner_source_sha256": "1dcaff6b20d0e95adb005e0eafc7abd594cab585559bfc7dcfe4f4dff751e58f",
+      "windows_receipts": {
+        "observer": {
+          "reference": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-2cbb1837abe64b02bd476ed7d811e3b8.json",
+          "sha256": "a7bb52cd2e71d45632f5377a082b92f380b74c6a0a97056de9f1ecc5215b2ac7",
+          "started_at": "2026-11-17T07:46:47.654Z",
+          "tree_closed": true
+        },
+        "writer": {
+          "reference": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-c65a47bef1954b73a2e2a01c3284b358.json",
+          "sha256": "ba14c94581d9a7a639260c79e4cc22d22df0ae138eb73a4fca58644563df2f67",
+          "started_at": "2026-11-17T07:46:47.653Z",
+          "tree_closed": true
+        },
+        "guardian": {
+          "reference": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-14d6e018088c4652a80d1c03643d4a06.json",
+          "sha256": "f82af4ad01f05ff07e0bed0c20a52a5c00735a23e28e4c7012b76000206452ce",
+          "started_at": "2026-11-17T07:46:47.654Z",
+          "tree_closed": true
+        }
+      },
+      "original_experiment_passed": false,
+      "settlement": "FAILED; evidence retained; eventual physical lifetime resolved by later same-registration kernel instance replacement"
+    },
+    "nov17-wsl-independent-guardian-prototype2": {
+      "original_report": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-wsl-independent-guardian-prototype2.json",
+      "original_report_sha256": "e21f705a95652a4f5aaa398fbce6687d96b2b94cc2759801f6a4b02399638cda",
+      "original_boot": "59141b0b-016a-4446-8b45-00cb0fbbd63c",
+      "original_kernel_ledger": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-ksmncqre\\kernel-events.jsonl",
+      "original_kernel_ledger_sha256": "12f5abc73172b3786c3f8b3c8cb00d559e5c75dcbc2c27a73acbc6d299797620",
+      "runner_source": ".tmp/px1067-nov17-wsl-independent-guardian-prototype2.py",
+      "runner_source_sha256": "c0d35527a6b58b5135ef24c72f26dc1b46f752fe541c7e0d814729cd7eee953e",
+      "windows_receipts": {
+        "writer": {
+          "reference": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-f71346f28bdc4b6895d0106584383d13.json",
+          "sha256": "d3b2f35ceaeeaf140234ff53c60632fef7f65aebd96ad953b3c99986cbecbad2",
+          "started_at": "2026-11-17T07:48:09.042Z",
+          "tree_closed": true
+        },
+        "observer": {
+          "reference": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-be5e1273d824473aa3f4fe91fde4539b.json",
+          "sha256": "213fb2e5b998294ae1e7afa4ad0c74996fe7684c47f9ce1531252762872c2c50",
+          "started_at": "2026-11-17T07:48:09.041Z",
+          "tree_closed": true
+        },
+        "guardian": {
+          "reference": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-2426afa0afc641d6bd57d6cd71bf3425.json",
+          "sha256": "5307144ddcea8f19dd8d8690814755e8d96470e44d4fe7d310bb9854403e3896",
+          "started_at": "2026-11-17T07:48:09.042Z",
+          "tree_closed": true
+        }
+      },
+      "original_experiment_passed": false,
+      "settlement": "FAILED; evidence retained; eventual physical lifetime resolved by later same-registration kernel instance replacement"
+    }
+  },
+  "reviewer": "/root/review_deployment_path",
+  "later_boot": "3c5bd442-086b-49c3-b83f-8c55e2be1502"
+}

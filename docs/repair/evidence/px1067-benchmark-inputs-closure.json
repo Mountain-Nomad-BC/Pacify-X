@@ -1,0 +1,25 @@
+{
+  "schema_version": "px.operational-gap-ledger-event/1.0",
+  "sequence": 36652,
+  "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036652",
+  "event_type": "work_session_closed",
+  "timestamp": "2026-11-06T10:41:54.844288Z",
+  "actor": "codex-host",
+  "previous_event_sha256": "53604a31bc6bd6eefee8bab4252d8b9121309f15b8c88b77cd451ef9e6abcf0c",
+  "payload": {
+    "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036651",
+    "evidence": [
+      {
+        "artifact_sha256": "2934c4672982e12c2ef4e75e0ff1a5672357221881f79dd3107b66b957dfb94b",
+        "artifact_size": 430,
+        "claim": "Owned focused proof passed; successor punchlist records alias repair.",
+        "reference": "docs/repair/evidence/px1067-benchmark-inputs-focused-final.json"
+      }
+    ],
+    "gap_id": "PX-OS-1067",
+    "outcome": "completed",
+    "reason": "Input/policy alias repair completed with 20 focused passing tests and recorded in successor Nov6 punchlist. Closing retained session before a distinct policy-image repair.",
+    "session_id": "px-os-1067-benchmark-inputs-20261105"
+  },
+  "event_sha256": "cc3f5f0a52a158684b2c070550ccc34ae7e7e5c463216a34c020a8eccd67f9f7"
+}

@@ -1,0 +1,32 @@
+{
+  "gap_id": "PX-OS-1067",
+  "note": "EVIDENCE CORRECTION. Corrects the session handoff docs/repair/REV1XX_DAY1_PRODUCER_EVIDENCE_BATCH2_HANDOFF_2026-10-30.md, its checkpoint gap-event:PX-OPERATIONAL-GAPS-20260816:000000036428 and closure gap-event:PX-OPERATIONAL-GAPS-20260816:000000036429. Those events are not edited; this note supersedes their structural-integrity claim only. Every other claim in them stands.",
+  "reopen_reason": "Unsupported assertion: 'Structural policy errors 0 / tests failing: 1' - structural integrity was reported as clean when it is not, and the figure was carried from an unverified baseline rather than measured.",
+  "evidence": [
+    {
+      "claim": "UNSUPPORTED CLAIM CORRECTED: the batch-2 handoff table, checkpoint 36428 evidence item 1 and closure 36429 stated 'structural policy errors: 0' and 'structural policy []'. That value was copied from the batch-1 handoff's baseline column. It was never measured in either session: test_structural_integrity.py was not run by batch 1, by the batch-2 WIP session, or before it was run in this correction. It is false.",
+      "reference": "docs/repair/evidence/structural-audit-postmod-current-tree.json"
+    },
+    {
+      "claim": "MEASURED AT HEAD (observed 2026-10-31 by importing HEAD's runtime/structural_integrity.py against the current tree, unmodified): the audit raises FileNotFoundError on .agentic_engineering_os_px/project-management/state.json and reports nothing. There is no valid HEAD observation of structural integrity on this tree, so 'clean at HEAD' cannot be asserted either. Command and output: docs/repair/evidence/day1-structural-baseline-probe.json key head_module_current_tree.",
+      "reference": "docs/repair/evidence/day1-structural-baseline-probe.json"
+    },
+    {
+      "claim": "MEASURED WITH THE UNCOMMITTED EDIT IN THE WORKING TREE, not at HEAD: 21 errors, 17 of 21 required audit items failing, 8 of 15 categories failing (duplicate_files, duplicate_logic, reachability, markers, documentation, generated_artifacts, registries, corrective_release), 210 exact duplicate-file groups, 31 duplicate-logic groups. Structural integrity is NOT clean. Do not report it as clean.",
+      "reference": "docs/repair/evidence/structural-audit-postmod-current-tree.json"
+    },
+    {
+      "claim": "The test count in the same handoff ('44 passed ... 1 failed expected') covered only the custody, declared-output-target, publication-guard and effect-surface files. test_structural_integrity.py was reported separately as 13 failed and attributed to the missing state path; that attribution was correct for 8 of them but the other 5 were left unattributed and the file was never green.",
+      "reference": "docs/repair/evidence/day1-batch2-residual-structural.log"
+    }
+  ],
+  "patch": {
+    "completion_evidence": [
+      "CORRECTED: structural integrity is NOT clean and must not be reported as clean. This annotation supersedes checkpoint gap-event:PX-OPERATIONAL-GAPS-20260816:000000036428 and closure gap-event:PX-OPERATIONAL-GAPS-20260816:000000036429 on their structural-integrity claim only.",
+      "AT HEAD (HEAD module imported against this tree): the audit raises FileNotFoundError on .agentic_engineering_os_px/project-management/state.json; no valid HEAD observation exists.",
+      "WORKING TREE (uncommitted runtime/structural_integrity.py edit): 21 errors, 17 of 21 required audit items failing, 8 of 15 categories failing.",
+      "Evidence: docs/repair/evidence/structural-audit-postmod-current-tree.json, docs/repair/evidence/day1-structural-baseline-probe.json, docs/repair/evidence/day1-structural-digest-attribution.json.",
+      "Session verdict: partial, blocked on owner decisions."
+    ]
+  }
+}

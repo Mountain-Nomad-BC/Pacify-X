@@ -1,0 +1,33 @@
+{
+  "producer": "scripts/record_gap_completion_evidence.py",
+  "current_sha256": "1f272fbef7d0ad76ae2aed82099d8b7e9e9837df0f1243f62312019965c14808",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "df7bc9f40789c858bc196bd232895b090b6e2e533cf538b9187cda75ae7a172a"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "import json"
+  ],
+  "candidate_calls": [
+    {
+      "line": 201,
+      "expression": "path.write_text(\n            json.dumps(record, indent=2, ensure_ascii=False) + \"\\n\", encoding=\"utf-8\"\n        )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/scripts__record_gap_completion_evidence",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

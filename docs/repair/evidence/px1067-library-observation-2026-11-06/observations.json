@@ -1,0 +1,379 @@
+{
+  "status": "method_implemented_and_operating_cases_validated_not_authority_acceptance",
+  "cases": [
+    {
+      "schema_version": "px.current-source-observation/1.0",
+      "producer": "runtime/secure_publish.py",
+      "arguments": [],
+      "escaping_paths": [],
+      "mode": "secure-success",
+      "exit_code": 0,
+      "observed_source_sha256": "e9de12bcad2806f7d848d2da378be77634ea77e3da1171685bb8d9929af6e78c",
+      "created": [],
+      "modified": [
+        "reports/result.bin"
+      ],
+      "removed": [],
+      "audited_effects": [
+        {
+          "event": "os.mkdir",
+          "path": "."
+        },
+        {
+          "event": "os.mkdir",
+          "path": "reports"
+        },
+        {
+          "event": "open",
+          "path": "reports/.result.bin.73925b7f51c247efb19604e7fb199aed.prepared"
+        },
+        {
+          "event": "os.rename",
+          "path": "reports/.result.bin.73925b7f51c247efb19604e7fb199aed.prepared"
+        },
+        {
+          "event": "os.rename",
+          "path": "reports/result.bin"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "."
+        },
+        {
+          "event": "os.mkdir",
+          "path": "reports"
+        },
+        {
+          "event": "open",
+          "path": "reports/.result.bin.9007c53a076e498e909b03fbc74f8aa0.prepared"
+        },
+        {
+          "event": "os.rename",
+          "path": "reports/.result.bin.9007c53a076e498e909b03fbc74f8aa0.prepared"
+        },
+        {
+          "event": "os.rename",
+          "path": "reports/result.bin"
+        }
+      ],
+      "blocked_effects": [],
+      "preexisting_ancestor_mkdir_attempts": [
+        {
+          "event": "os.mkdir",
+          "path": "C:\\Users"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "C:\\Users\\Ben"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "C:\\Users\\Ben\\AppData"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "C:\\Users\\Ben\\AppData\\Local"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "C:\\Users\\Ben\\AppData\\Local\\Temp"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-gx1t724y"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "C:\\Users"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "C:\\Users\\Ben"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "C:\\Users\\Ben\\AppData"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "C:\\Users\\Ben\\AppData\\Local"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "C:\\Users\\Ben\\AppData\\Local\\Temp"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-gx1t724y"
+        }
+      ],
+      "observed_confined": true,
+      "fixture_assertions_passed": true,
+      "assertions": [
+        "bytes publication and physical read",
+        "stream publication"
+      ],
+      "invocation": "direct library calls; no CLI/main added",
+      "project": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-gx1t724y\\observed-project",
+      "method": "Owned interpreter, byte-verified disposable source copy, Python audit-hook filesystem observations plus before/after SHA256 snapshots and fixture assertions. Retained workspace; no cleanup deletion.",
+      "limits": "One invocation and fixture per mode. Python audit events are not an OS sandbox or proof for arbitrary inputs/native code. This record is not independent review, ownership approval, a grant or authority to refresh one."
+    },
+    {
+      "schema_version": "px.current-source-observation/1.0",
+      "producer": "runtime/secure_publish.py",
+      "arguments": [],
+      "escaping_paths": [],
+      "mode": "secure-failure",
+      "exit_code": 0,
+      "observed_source_sha256": "e9de12bcad2806f7d848d2da378be77634ea77e3da1171685bb8d9929af6e78c",
+      "created": [],
+      "modified": [],
+      "removed": [],
+      "audited_effects": [
+        {
+          "event": "os.mkdir",
+          "path": "."
+        },
+        {
+          "event": "os.mkdir",
+          "path": "reports"
+        },
+        {
+          "event": "open",
+          "path": "reports/.result.bin.ca8f663633b545a090023955c0963175.prepared"
+        },
+        {
+          "event": "os.remove",
+          "path": "reports/.result.bin.ca8f663633b545a090023955c0963175.prepared"
+        }
+      ],
+      "blocked_effects": [],
+      "preexisting_ancestor_mkdir_attempts": [
+        {
+          "event": "os.mkdir",
+          "path": "C:\\Users"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "C:\\Users\\Ben"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "C:\\Users\\Ben\\AppData"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "C:\\Users\\Ben\\AppData\\Local"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "C:\\Users\\Ben\\AppData\\Local\\Temp"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-2q6clpvy"
+        }
+      ],
+      "observed_confined": true,
+      "fixture_assertions_passed": true,
+      "assertions": [
+        "failed writer preserves destination and reclaims only owned staging"
+      ],
+      "invocation": "direct library calls; no CLI/main added",
+      "project": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-2q6clpvy\\observed-project",
+      "method": "Owned interpreter, byte-verified disposable source copy, Python audit-hook filesystem observations plus before/after SHA256 snapshots and fixture assertions. Retained workspace; no cleanup deletion.",
+      "limits": "One invocation and fixture per mode. Python audit events are not an OS sandbox or proof for arbitrary inputs/native code. This record is not independent review, ownership approval, a grant or authority to refresh one."
+    },
+    {
+      "schema_version": "px.current-source-observation/1.0",
+      "producer": "runtime/confined_output.py",
+      "arguments": [],
+      "escaping_paths": [],
+      "mode": "confined-success",
+      "exit_code": 0,
+      "observed_source_sha256": "1a3fdd560aee8dfb98bdfcf6de51c1b2a9e61fbac325fdac3dc7bac2a332d63c",
+      "created": [
+        "quarantine/moved.bin",
+        "reports/result.json"
+      ],
+      "modified": [],
+      "removed": [
+        "move-source.bin"
+      ],
+      "audited_effects": [
+        {
+          "event": "os.mkdir",
+          "path": "."
+        },
+        {
+          "event": "os.mkdir",
+          "path": "reports"
+        },
+        {
+          "event": "open",
+          "path": "reports/.result.json.fc063591ff8948d990a44a3eff8f0da6.prepared"
+        },
+        {
+          "event": "os.rename",
+          "path": "reports/.result.json.fc063591ff8948d990a44a3eff8f0da6.prepared"
+        },
+        {
+          "event": "os.rename",
+          "path": "reports/result.json"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "quarantine"
+        },
+        {
+          "event": "os.rename",
+          "path": "move-source.bin"
+        },
+        {
+          "event": "os.rename",
+          "path": "quarantine/moved.bin"
+        }
+      ],
+      "blocked_effects": [],
+      "preexisting_ancestor_mkdir_attempts": [
+        {
+          "event": "os.mkdir",
+          "path": "C:\\Users"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "C:\\Users\\Ben"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "C:\\Users\\Ben\\AppData"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "C:\\Users\\Ben\\AppData\\Local"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "C:\\Users\\Ben\\AppData\\Local\\Temp"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-ruwlar8q"
+        }
+      ],
+      "observed_confined": true,
+      "fixture_assertions_passed": true,
+      "assertions": [
+        "relative JSON publication",
+        "confined move"
+      ],
+      "invocation": "direct library calls; no CLI/main added",
+      "project": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-ruwlar8q\\observed-project",
+      "method": "Owned interpreter, byte-verified disposable source copy, Python audit-hook filesystem observations plus before/after SHA256 snapshots and fixture assertions. Retained workspace; no cleanup deletion.",
+      "limits": "One invocation and fixture per mode. Python audit events are not an OS sandbox or proof for arbitrary inputs/native code. This record is not independent review, ownership approval, a grant or authority to refresh one."
+    },
+    {
+      "schema_version": "px.current-source-observation/1.0",
+      "producer": "runtime/confined_output.py",
+      "arguments": [],
+      "escaping_paths": [],
+      "mode": "confined-refusal",
+      "exit_code": 0,
+      "observed_source_sha256": "1a3fdd560aee8dfb98bdfcf6de51c1b2a9e61fbac325fdac3dc7bac2a332d63c",
+      "created": [],
+      "modified": [],
+      "removed": [],
+      "audited_effects": [],
+      "blocked_effects": [],
+      "preexisting_ancestor_mkdir_attempts": [],
+      "observed_confined": true,
+      "fixture_assertions_passed": true,
+      "assertions": [
+        "traversal, absolute escape, root destination, escaping move endpoints refused before write"
+      ],
+      "invocation": "direct library calls; no CLI/main added",
+      "project": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-u7f9tcvr\\observed-project",
+      "method": "Owned interpreter, byte-verified disposable source copy, Python audit-hook filesystem observations plus before/after SHA256 snapshots and fixture assertions. Retained workspace; no cleanup deletion.",
+      "limits": "One invocation and fixture per mode. Python audit events are not an OS sandbox or proof for arbitrary inputs/native code. This record is not independent review, ownership approval, a grant or authority to refresh one."
+    }
+  ],
+  "proofs": {
+    "secure-success": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-library-observation\\cleanup-receipts\\process-5dad1967868846a683b5d9b2d57bbc27.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-gx1t724y",
+      "log_sha256": "e4be6224cf11136eb5ba0a038f49b53e37abd5b060986163f7a744e2acc83666"
+    },
+    "secure-failure": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-library-observation\\cleanup-receipts\\process-a767108513b8489798f52bc1f6467003.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-2q6clpvy",
+      "log_sha256": "48aec4c992b4ba188b6cb127baf12897931982423c94ef071bcc1a97a0ca5760"
+    },
+    "confined-success": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-library-observation\\cleanup-receipts\\process-9868ffcc61264a4da907078793e8ccab.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-ruwlar8q",
+      "log_sha256": "df3e6e9a31be77e8ab0f4da4bf65e035ccfc9162a9da7b3c0b746ebd12443817"
+    },
+    "confined-refusal": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-library-observation\\cleanup-receipts\\process-a9bf3a99ae57495699b4e1a3e0bfc349.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-u7f9tcvr",
+      "log_sha256": "d131c07ca0d5874be9bbc56935fe52891968a938ebd52798822bef26ca86d4ae"
+    },
+    "observer-negative": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-library-observation\\cleanup-receipts\\process-1aa5fedb04d34f6fb390046d2f9d5539.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-q2lcowds",
+      "log_sha256": "806db379e2384c9eca5c747e7cc63ba4e28370dbb0a33d2eacf1fc169f19cd2e"
+    },
+    "focused-library-tests": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-library-observation\\cleanup-receipts\\process-30f37cee523247b3adb10e17371c7db7.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-_s8atx9h",
+      "log_sha256": "efcc9f4a46cfbc91fb503589fa611cf32e3b2287759df70cd1b385bec6e7fc9c"
+    }
+  },
+  "focused_passed": 52,
+  "negative_control": "outside write refused before creation; expected failing process retained",
+  "observer_source_sha256": "8b25605bef13d3befe10ca1893de5ceaab4e3a027fc7aabc2dff1ce6bc08b247",
+  "canonical_sandbox_evidence_changed": false,
+  "grant_or_pin_changes": 0,
+  "producer_resolution_claimed": false,
+  "limits": [
+    "Python audit-hook observation on Windows is not OS isolation or universal proof; native calls may not generate audit events.",
+    "Existing physical ancestor mkdir attempts are recorded separately; no external directory creation is permitted.",
+    "secure_publish is a publication primitive, not a root enforcer: these cases observe selected caller destinations, not arbitrary invocation authority.",
+    "Earlier first three cases predate the additive negative-control branch; their full live product manifests are identical to the fourth.",
+    "No canonical evidence activation or owner/reviewer acceptance; no custody assignment."
+  ]
+}

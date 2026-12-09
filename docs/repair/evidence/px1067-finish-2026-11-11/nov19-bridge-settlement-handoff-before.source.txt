@@ -1,0 +1,449 @@
+# PX-OS-1067 current handoff — updated 2026-11-19
+
+This section is the authoritative resume point. Everything under **Historical snapshots** is dated history, including older “LATEST” banners and the original November 9 instructions. Their counts, pending actions, Git state and completion claims are superseded here.
+
+## Current verified state
+
+- **Private deployment is incomplete; no current certification claim.** The active revision campaign is **repair**, intake is **open**, and **112 findings remain unresolved**.
+- Active campaign: `.agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/repair-campaign.json`. The root `.agentic_engineering_os_px/processing-order/repair-campaign.json` instead reports `installed_operational`, closed intake and zero unresolved; it is **not the active revision campaign** and must not be used as current release proof.
+- Active checkpoint: **gap-event:PX-OPERATIONAL-GAPS-20260816:000000036781**. Current work admission: **gap-event:PX-OPERATIONAL-GAPS-20260816:000000036785**. Exact scopes are in `docs/repair/evidence/px1067-finish-session-2026-11-11.json`; guard each effect before work and renew if expired. Do not reuse older admission IDs from history.
+- Admission expiry: **2026-11-21T01:58:25.326987+00:00** (UTC); exact scopes superseded without expansion, preserving the active bounded governed owner and its original run identity. Guard each effect and renew after expiry.
+- Observed Git HEAD: `dbc6066281f43f2ad67ec3daaec1ee0b37ae398b`; branch `work/px-os-1067-b7-runtime-state`. At approximately20:50 UTC on November19, read-only Git observation found six modified tracked paths, zero staged paths and1,222 untracked status entries. The initial zero-tracked-change observation is historical. No commits, staging or discards were performed.
+- **The worktree is not clean:** The20:50 UTC Git observation showed **1,222 untracked status entries** (directory entries may aggregate files), including this handoff, `extension/src/agentHarness/projectTaskStore.js` and `projectBudgetLedger.js`. The six tracked modifications are the bridge/context/schema/harness/test-policy repairs. The initial1,220 count is historical; gate success does not establish commit coverage. Preserve all inherited untracked repair/evidence files; do not run destructive Git cleanup.
+- **November 19 bridge repair: 47 focused checks passed; independent narrow production review approved.** Six repair-section gates passed: UI integrity, task lifecycle, billing settlement, gateway integration, billing accounting and secure persistence. The initial native runtime gate passed before test-only fixture corrections; its final rerun is pending. Runtime-domain-contracts reached its unchanged 900-second bound; its tree closed, and a continuation will reuse nine current passing chunks. Governance has settled red under its existing6,300-second bound; its process tree closed and exact failed nodes remain in its retained receipt. Final nine-section currentness is not yet claimed. The shared test-policy edit also invalidates other section receipts, which were not broadly refreshed during repair. November 18 budget review/94 passes remain historical evidence; the earlier harness/policy image and seven-receipt currentness claim are superseded.
+- Repair runs use registered native process custody. Completed focused/native-gate trees closed; the original sequential batch has ended; the final runtime continuation and native fixture rerun are active/pending in that order. Do not reuse the earlier zero-active-resource snapshot as a current whole-batch closure claim. Retained evidence/workspaces remain preserved.
+
+## Completed and retained
+
+- Canonical native-host dispatch-selection diagnostic completed: the actual fabric host/task/budget/invoker/MCP bridge produced a current same-owner context, and actual Python request/recheck accepted a different profile/model under a controlled model-readiness stub. **Zero actual provider/network calls**; synthetic receipt used only for fixture teardown, both native trees closed. This measures the remaining CPU selection-binding gap; it is not successful native admission or an authorization-bypass claim. See `nov19-native-selection-profile-diagnostic.json`. Production selection repair has not started.
+- November 19 native bridge repair and regression registration completed as described below; source snapshots and exact focused/gate evidence are retained in `nov19-native-bridge-progress.json`. Final independent narrow review subsequently completed successfully by `/root/review_mesh_freeze`; required remaining gate settlement is pending.
+- Actual Agent Console tasks/runs use the lazy native durable owner; registration remains project-write-free. Project root, owner UUID, native directory identity and generation checks fence new effects after root changes or copied/replaced directories.
+- Native budget storage is tied to that task owner. Verified native spend and outstanding reservations survive restart; known native tasks may resume within their ceilings. **Legacy, missing or unattributed history stays quarantined for paid use**. Task creation precedes known-zero enrollment; a crash between stores fails closed. Native task and budget saves are ordered, not one combined atomic transaction.
+- Completion filtering now lets current-run failed assessments veto passes of the same type. This is **not authenticated evidence ingestion**.
+- Three old guest custody fences were settled **FAILED and retained**, using later verified kernel replacement. Zero of those old fences remain active. This does not establish timely cleanup, arbitrary-workload confinement or production restart/recovery proof.
+- Local host commissioning and signer enrollment were completed earlier. Approved names remain `pacify-x-local-nanny` and independent recovery identity `pacify-x-owner`. Historical signer-enrollment/name questions are obsolete; local commissioning does not grant memory, sandbox or assessment-producer authority.
+- Historical receipt recovery and archive/custody work were retained in their existing evidence. Earlier “missing receipt” and unresolved provenance banners are history, not current instructions to repeat the work.
+
+## Next concrete repair and remaining blockers
+
+1. **Python bridge physical-owner repair implemented and independently reviewed; gate settlement pending.** Native JS contexts now bind task-owner UUID, native task ID and producer-captured task revision; generic contexts omit these fields and retain prior digest serialization. Python checks physical root/dev/inode, exact owner, unique task/run relationships, generations and live status, then rechecks before count/stream dispatch. **47 focused checks passed** using an actual native JS producer with controlled model-readiness stubs and zero provider/network calls. Original-owner acceptance, copy/replacement rejection, bad/missing binding, stale task generation and pre-dispatch mutation cases passed. Initial native runtime gate passed; final rerun is required after test-only fixture lifetime/contained-rename checks. Independent `/root/review_mesh_freeze` approved the final production source after the earlier reviewer identified the now-repaired producer task-revision window. Python/JS enforce paired native fields; schema validation alone does not. Worker/profile authorization and durable mesh-branch ownership remain unresolved. No authentication, pinned-handle, ancestor-race elimination, same-inode rollback or cross-filesystem portability claim.
+2. **Trusted completion evidence.** Reuse a real fixed governed-section measurement owner before terminal run publication; host-configured scope, native task/run binding, immutable bounded signed references, explicit producer roles, native verification and restart/revocation checks are still needed. No production `sign_evidence_record` caller or assessment-producer grant is commissioned. Shape checks and public hashes are not authenticity.
+3. **Production operational custody and sandboxing.** Existing native namespace/guardian fixtures are bounded proofs only. Actual Windows/WSL workload lifecycle, broker/network/filesystem enforcement, teardown deadlines, restart/recovery and installed operational acceptance remain incomplete. Disabled AirLLM/Docker paths are not accepted production capabilities.
+4. **Memory principal binding and typed planning.** `PxBridge.memory`/dashboard browsing is not caller authority. Reuse the exact active lease/actor/vault owner; explicitly bind controller owner, agent, session and memory rights. Machine identity and task directory ownership do not grant those permissions. Distinct members require distinct admitted bindings. PX-AUD-100 typed-planner production activation remains separate.
+5. **Owner acceptance, registrations and campaign closure.** Engineering reviews are not owner custody signatures. Revision 4 is the retained unsigned/unapplied draft; revisions 2/3 are superseded. Its source/delegation references and earlier 128-source pins must not be assumed current after subsequent repairs. No owner packet was signed/applied and no private owner key was read. Intake closure requires an explicit user decision; “resume” is not that decision.
+
+## Release discipline and authorization
+
+Deployment scope stays **private**; marketplace publication is not a required finish step. Existing local owner setup and independent review-agent authorization persist. No new approval is needed for ordinary reversible repairs within the admitted scopes. Never sign owner approvals on the owner's behalf or read private owner keys.
+
+With intake open or a nonzero unresolved denominator, remain in diagnosis, repairs, focused causal tests, changed-section gates and disposable operational reproductions. After actual repair closure, follow the repository's ordered release path: repair freeze; one revision/generated-projection reconciliation; current section receipts; one owned full profile; one validation; one package; one install; installed-system operational proof; one certification. Use the canonical processing-order oracle against the active revision. Do not refresh pins/registries, stage/commit/push, package, install or certify merely to make repair-time gates green.
+
+## Resume evidence
+
+- `docs/repair/evidence/px1067-finish-2026-11-11/nov19-native-selection-profile-diagnostic.json`: actual native canonical-host selection diagnostic, retained fixed JS/Python source copies and owned process proof; no real provider/network effects.
+- In-flight settlement procedure: the original sequential batch/governance owner has ended. The active final wrapper is `.tmp/px1067-nov19-bridge-final-gates.py` to finish runtime-domain-contracts using current passing chunks, then rerun native-runtime-integration after fixture-only changes. Run the one-shot `.tmp/px1067-nov19-bridge-settlement.py` only after both end; it requires nine current receipts, matching reviewed production source hashes, closed run proofs and six inactive repair ledgers. Do not rerun it after its exclusive evidence file is created.
+- `docs/repair/evidence/px1067-finish-2026-11-11/nov19-native-bridge-progress.json`: current bridge source snapshots, 47 focused passes, native runtime gate, review status and remaining gate list.
+- `docs/repair/evidence/px1067-finish-2026-11-11/nov19-handoff-reconciliation.json`: this metadata reconciliation and saved prior handoff.
+- `docs/repair/evidence/px1067-finish-2026-11-11/nov19-handoff-git-clarification.json`: untracked-worktree qualification and critical untracked repair modules.
+- `docs/repair/evidence/px1067-finish-2026-11-11/nov18-native-budget-review.json`: reviewed source hashes, 94 focused passes, final governed receipts, limits and independent reviews.
+- `docs/repair/evidence/px1067-finish-2026-11-11/nov18-native-bridge-copied-state-diagnostic.json`: confirmed CPU bridge gap; no real provider dispatch.
+- `docs/repair/evidence/px1067-finish-2026-11-11/nov18-node-python-directory-parity.json`: measured native directory dev/inode equality on this NTFS fixture only.
+- `docs/repair/evidence/px1067-finish-2026-11-11/nov17-old-guest-fence-settlement.json`: narrow failed/retained old-custody settlements.
+- Registered card map: `nov15-registered-card-source-map.json` in that evidence directory. Do not use colliding architecture/reference card titles to close registered findings.
+
+
+
+
+
+<!-- PX1067-CURRENT-STATUS-END -->
+
+---
+
+## Historical snapshots — superseded operational status
+
+The following text is preserved for provenance. Old “LATEST,” “remaining,” “pending,” counts, authority questions, Git hashes and release instructions describe their original dates. Use the current section above and its evidence for ongoing work.
+
+> **LATEST Nov18 native budget continuity:** Actual production console now persists project/task-owner/directory-bound native usage, preserving spend and reservations across restart. Creation precedes zero-history enrollment; missing history, copied/replaced directory owners, stale writers and failed persistence refuse new paid effects. **94 focused tests passed; 6/7 affected gates green/current**; managed trees closed; independent narrow review approved. Quarantined legacy paid tasks remain blocked; no real billing, completion-evidence or installed proof claimed. Stale generated bundle retained until repair freeze. See `nov18-native-budget-review.json`, checkpoint **000000036775**, admission **000000036774**. **112 unresolved / intake open / owner packet unsigned / private deployment incomplete.**
+
+> **LATEST Nov17 native console foundation:** Actual production task state now lazily uses the canonical physical native owner, with project/root/generation fencing and native-first legacy migration. **98 focused tests passed; 6/7 affected gates green/current**; all managed trees closed. Recovered paid tasks intentionally blocked until native budget continuity is commissioned. Independent narrow review approved. Stale generated bundle failures retained without speculative rebuild. See `nov17-native-console-review.json`, checkpoint **000000036772**, admission **000000036770**. **112 unresolved / intake open / owner packet unsigned / private deployment incomplete.**
+
+> **LATEST Nov17 old custody fences resolved:** Read-only native Windows host/token and Ubuntu-registration metadata (child-key last-write Oct18, before all affected runs) binds later verified kernel replacement to the same fixed local instance. Independent review approved **three FAILED, retained, eventual physical-lifetime settlements**. Original experiments/reports unchanged; no signals, forced WSL restart or deletion; no timely cleanup or production recovery claim. **Zero old guest fences remain active.** See `nov17-old-guest-fence-settlement.json`, checkpoint **000000036771**, admission **000000036770**. **112 unresolved / intake open / owner packet unsigned / production integration and private deployment incomplete.**
+
+> **LATEST Nov17 completion repair:** Reproduced false completion from distinct-ID pass/fail assessments in the same run; failed type now vetoes its passing records. Foreign-run failures, informational rows and declared alternative types remain correctly scoped. **Agent-task-lifecycle4/4 green**, native trees closed; independent review pending. Trusted native receipt ingestion remains incomplete. See `nov17-completion-contradiction-review.json`, checkpoint **000000036768**, renewed admission **000000036767**. **112 unresolved / intake open / owner packet unsigned / three earlier guest custody fences / private deployment incomplete.**
+
+> **LATEST Nov17 independent guardian proof:** Three-Job fixed fixture passed: independent guardian retained five verified pidfds; cancelled observer SIGHUP followed by detached launcher/init/orphan SIGKILL/reaping without guardian signals, then separate writer cancellation/reaping. Provisional-handle safety repaired and real owned-child negative test passed; independent narrow review approved. All native Jobs closed; **three earlier guest physical-closure fences remain unresolved**. Boot IDs differ but host/Ubuntu-instance continuity is not yet sufficient for settlement. See `nov17-independent-guardian-progress.json`, checkpoint **000000036765**. **112 unresolved / intake open / owner packet unsigned / production custody and private deployment incomplete.**
+
+> **LATEST Nov17 Windows/WSL cancellation proof:** Identity-hardened fixed fixture passed: cancelled owned Windows writer Job, independent guest observer verified writer SIGHUP/reaping, then launcher/init/detached-orphan cleanup with retained SIGKILL exit proof. Independent narrow review approved. All host process trees closed; **one earlier ambiguous guest-custody workspace remains actively fenced** after lost handles/PID-namespace mismatch; no numeric PID recovery claim. Precreation failures retained/settled. See `nov17-wsl-cancellation-progress.json`, checkpoint **000000036764**. **112 unresolved / intake open / owner packet unsigned / production custody and private deployment incomplete.**
+
+> **LATEST Nov17 startup-boundary proof:** Three fixed controller-death cases passed before launcher, init and descendant release. Independent review confirms complete enrolled tasksets for each bounded topology; every observed exit SIGKILL and every task reaped. Future runner distinguishes init pre-release refusal125 from SIGKILL. No exhaustive-race, Windows disconnect, recovery, broker isolation or production custody claim. See `nov17-linux-controlled-boundary-progress.json`, checkpoint **000000036763**. **112 unresolved / intake open / owner packet unsigned / private deployment incomplete.**
+
+> **LATEST Nov17 detached-orphan proof:** Fixed namespace fixture enrolled detached orphan before release; refined kernel `PIDFD_GET_INFO` confirms SIGKILL (mask12/raw9/exit-9), excluding alarm timeout. All owned fixture trees closed; source and durable ledgers retained. Independent narrow review approved. No production custody, broker isolation, Windows disconnect, startup-race or recovery claim. See `nov17-linux-detached-orphan-progress.json`, checkpoint **000000036762**. **112 unresolved / intake open / owner packet unsigned / private deployment incomplete.**
+
+> **LATEST Nov16 native Linux prototype progress:** Two new fixed fixtures passed without host administrator/global configuration changes: self-only UID/GID1001 maps, private user/mount/PID namespaces and read-only proc; outside observer acquired launcher/init pidfds before release, killed only launcher after READY, independently observed and reaped both SIGKILL exits. Durable creation ledgers/source copies retained, native wrappers closed; independent narrow review supports fixture claims only. Original proc remains visible; no workload, broker/network/root isolation, Windows disconnect, creation-race or restart proof. See `nov16-linux-namespace-prototype-progress.json`, checkpoint **000000036761**, admission **000000036760**. **7/9 affected gates green/current at settlement;112 unresolved / intake open / owner packet unsigned / private deployment incomplete.**
+
+> **LATEST Nov16 current gate settlement:** **7/9 affected sections green with current inputs** after native pool/control repair. Hardware116, model-group95, secure persistence44; event8/8, host4/4, release10/10, memory12/12. Runtime-domain14/16 has7 stale provider-index failures; testing governance4/7 retains membership/effect/delegation failures. All owned jobs closed; interrupted custody directories retained inactive without deletion. Ubuntu self-only metadata reports Landlock ABI7; no guest policy installed or production closure claimed. Independent remaining native custody/timeout/completion/memory contracts logged. All128 technical source hashes and revision4 packet images current, packet unsigned. See `nov16-native-pool-nine-section-settlement.json`, checkpoint **000000036758**. **112 unresolved / intake open / private deployment incomplete.**
+
+> **LATEST Nov16 native pool lifetime settlement:** Exclusive native resource ownership, durable unclosed-epoch fencing, actual router reconciliation and explicit teardown authority repaired. **52 final focused tests and116 hardware-routing tests passed**, owned trees closed; independent narrow review approved. Canonical control model-group95 passed; runtime-domain14/16 before later pool source change. All128 technical source hashes current. Production Windows/WSL operational custody and real sandbox enforcement remain unfinished; namespace fixture is not production closure. See `nov16-native-pool-lifetime-review.json`, checkpoint **000000036757**. **112 unresolved / intake open / exact owner packet unsigned / private deployment incomplete.**
+
+> **LATEST Nov16 canonical control follow-on:** PX-AUD-095 remaining state-domain inconsistency, actual failed-child sibling continuation and corrupted signed child custody reproduced and repaired. **128 focused tests passed**, native tree closed; independent narrow source review approved. All128 technical review source hashes current. See `nov16-canonical-control-review.json`, checkpoint **000000036756**. Model-group gate running; remaining affected gates pending after this source change. Prior seven green gates belong to preceding source image. **112 unresolved / intake open / exact owner packet unsigned / private deployment incomplete.**
+
+> **LATEST Nov16 gate settlement:** **Seven affected sections green**; testing governance **4/7 chunks**, blocked by stale test-group membership, effect ownership and exact delegation. All eight receipt inputs current at settlement. Isolated source archive valid in **15.14s** with unchanged120s bound and integrity checks; earlier timeout retained. Runtime-domain launch refused expired admission before effects; exact scopes renewed **000000036754**. See `nov16-eight-section-settlement.json`, checkpoint **000000036755**. Next: remaining095 canonical state contract, native pool/custody and live integration. **112 unresolved / intake open / exact owner packet unsigned / private deployment incomplete.**
+
+> **LATEST Nov16 control/scanner and custody settlement:** PX-AUD-095 stable child states and047 unverified isolation assertions repaired; **83 focused tests passed**, independent narrow review, native tree closed. **Full-tree custody completed** after three matching snapshots; four byte-preserving renames, parent workspace settings restored exactly. Three source export checks pass; archive capture deadline diagnosis continues. All128 technical source hashes current. See `nov16-control-scanner-custody-settlement.json`, checkpoint **000000036752**. Changed-section gates pending. **112 unresolved / intake open / exact owner packet unsigned / private deployment incomplete.**
+
+> **LATEST Nov16 local host commissioned:** Real Windows Credential Manager identity `pacify-x-local-nanny`, independent recovery identity `pacify-x-owner`, host-only Studio signing key and signed host configuration created and independently resolved by canonical native loader. **Signature verified; native process tree closed.** No fixture key storage, recovery approval, sandbox activation, install or certification. See `nov16-live-host-commissioning-report.json`; checkpoint **000000036749**. **Private deployment remains incomplete;112 findings/intake open.**
+
+> **LATEST Nov16 independent review and repair:** Native omitted-inventory unload acknowledgment, commissioning original aliases, sequential operational timeout, and12 builder/stage/Python alias cases repaired. **172 final focused tests passed**, native trees closed. Independent component reviews preserved; earlier mesh caller claim corrected to **UI/runtime reachability NOT VERIFIED**. Owner approved names `pacify-x-local-nanny` / `pacify-x-owner`; exact delegation packet remains unsigned. Required changed-section gates and live host setup next. Archive scan interrupted/closed; ZIP untouched. All128 technical source hashes current. See `nov16-independent-repair-settlement.json`, checkpoint **000000036746**. **112 unresolved / intake open / native operational custody and live wiring unfinished / not deployed or certified.**
+
+> **LATEST Nov15 query/recovery/mesh settlement:** Registered100 resealed plan provenance repaired (**53 focused**);051 separate rollback availability (**64 focused**);023/037/038 mesh failed/partial completion, whole-mesh support and full-text hash (**72 focused +26 selection/recovery neighbors**). **Seven changed-section gates green**, runtime-domain **14/16**, seven failures all the existing stale provider-route index. All current inputs checked and Nov15 owned process trees closed;128 original technical-review source hashes current. Latest aggregate `nov15-resume-progress7.json`, reviews `nov15-query-plan-review.json`, `nov15-freeze-rollback-review.json`, `nov15-mesh-review.json`. Checkpoint **000000036739**. **112 unresolved / intake open / owner packet and authority names pending / native operational custody unfinished / not deployed or certified.**
+
+> **LATEST Nov15 pool settlement:** Registered096?099 six failures reproduced and repaired: unknown/missing observations preserve exclusive occupancy; pre-effect publication rollback; final draining cleanup survives release-event failure; rejected/unreturned leases cannot orphan indexes. **79 focused tests and expanded hardware-routing gate passed**, owned tree closed. Includes1024 lease cleanup,32 concurrent overflow attempts and uncertain-unload recovery. Pool remains in-process with delegated native lifecycle authority; no durable restart/installed model acceptance claimed. Latest aggregate `nov15-resume-progress6.json`, review `nov15-model-pool-review.json`. Cards096?099 and101?105 component repairs now have causal evidence, independent/host criteria still open. **112 unresolved / intake open / owner acceptance pending / not deployed or certified.**
+
+> **LATEST Nov15 Docker identity settlement:** Registered105 arbitrary nested-digest acceptance repaired against upstream native Model.id/raw-manifest SHA256 semantics. Ten schema/identity failures plus contradictory digest-reference failure reproduced; strict duplicate-rejecting JSON, exact id/tag or immutable-reference binding. **58 focused and final expanded hardware-routing gate passed**, owned tree closed. Positive fixtures updated from synthetic Descriptor.digest to upstream typed fields; actual installed Docker/ModelRunner version/model remains NOT VERIFIED, lane disabled. No source pin/classification renewal or owner acceptance. Latest aggregate `nov15-resume-progress5.json`, `nov15-docker-digest-review.json`, `nov15-docker-source-review2.json`. Registered101?105 component repairs now have causal evidence; cards remain open pending full criteria. **112 unresolved / intake open / not deployed or certified.**
+
+> **LATEST Nov15 AirLLM settlement:** Registered103/104 six causal failures repaired: runtime-issued exact plans and closed argv reject resealed forgeries; verified manifest claims/original paths; native creation outcomes release only proven-safe failures, retain explicit unresolved lease fence and refuse retry/ordinary stop on ambiguity. **45 focused tests and expanded hardware-routing gate passed**, owned tree closed. Catalogue/fence remains process-local; no durable restart recovery claim. Live AirLLM/Docker stay disabled; fixture workers only. Original128 technical-review hashes current; separate complete Docker source review records incorrect read-only classification and remaining105 digest/native custody findings. Latest aggregate `nov15-resume-progress4.json`, reviews `nov15-airllm-custody-review.json` and `nov15-docker-source-review.json`. **112 unresolved/open intake; owner acceptance pending; not deployed or certified.**
+
+> **LATEST Nov15 registered-card repair:** PX-AUD-101/102 timeout leak and concurrent same-plan lease loss reproduced (7 corrected causal failures) and repaired. **28 focused tests; expanded hardware-routing gate green**, owned tree closed. Invalid timeout/need refused before effects; per-plan prewarm/unload reservation; failed cleanup retains exact lease for explicit retry. Docker remains disabled; no native Docker command executed. Cards remain open pending independent/host acceptance. PX-AUD-105 recursive digest defect remains, with official schema research retained. Other section receipts require post-freeze currentness after authored test-profile metadata change. Latest aggregate `nov15-resume-progress3.json`; review `nov15-docker-lease-review.json`. **112 unresolved / intake open / not deployed or certified.**
+
+> **LATEST Nov15 path settlement:** Installed-owner original-path alias failures reproduced using real Windows directory symlinks (existing and missing final receipt); original paths/root checked before resolution. **44 owner/builder tests and final release lifecycle10/10 green**, owned tree closed. No pinned-handle race claim. Prior publication fix and namespace orphan fixture retained. 128 technical-review hashes current; no approval. All105 exact campaign-linked repair cards located and hash-indexed in `nov15-registered-card-source-map.json`; architecture reference uses conflicting meanings for30 same IDs and must not drive closure. Latest aggregate `nov15-resume-progress2.json`. **112 unresolved / intake open / not deployed or certified.**
+
+> **LATEST Nov15 resume:** Ubuntu unprivileged user/PID namespace capability confirmed. Bounded detached setsid orphan reproduction passed with independent pidfd exit observations for init and orphan; Windows wrappers closed. No root, UID/GID maps or guest filesystem writes. This is a kernel fixture, **not production Linux custody**. Installed-owner receipt publication race and two serialization preflight failures reproduced and repaired: **30 focused tests; release-lifecycle 10/10 green**, run tree closed. All 128 technical-review source hashes current; no owner approval. Admission **000000036730**. See `nov15-resume-progress.json`, `nov15-wsl-namespace-closure.json`, `nov15-operational-publication-review.json`. **112 unresolved / intake open; not deployed or certified.** Prior receipt recovery remains valid.
+
+> **LATEST recovery and repair settlement:** The missing historical receipt is **recovered and restored unchanged** from the older Music checkout, independently matched to VS Code history, bound by native historical event306 and a verified 511-event chain whose event410 matches this workspace?s pre-existing anchor. Receipt SHA-256 `ef96d923e17725aaa2159484815b75b7f12f7a965e52eaf3051caaa2f58f974e`; four original historical files restored at their recorded legacy location, all nine archived for custody. **15 preservation tests passed.** This historical result supplies no current release acceptance. Commissioning safety: **26 focused tests passed; host containment 4/4 green** before later profile metadata change. Builder source now participates in its existing governed input fingerprint; testing governance remains **5/7**, only effect ownership/exact delegation red. WSL Ubuntu has cgroup v2 and cgroup.kill, but UID1001 cannot write the hierarchy; no native Linux custody claimed. Temporary runner now preserves child reports beside separate process proofs. All 128 original technical-review hashes current. See `nov15-progress.json`, `nov15-historical-receipt-restoration-audit.json` and `nov14-progress.json`. Admission **000000036724**. Native operational custody, host/sandbox commissioning, owner decisions/ownership and 112 findings/open intake remain. **No deployment, source pin renewal, generated registry refresh or certification.** Older missing-receipt statements below are superseded.
+
+> **Latest commissioning repair:** Three key/config preservation failures and four invalid-recovery-identity cases reproduced and repaired. **26 focused tests passed; host containment 4/4 green**, all run trees closed. Existing Studio material is never silently initialized/migrated; fresh commissioning serialized; host configuration exclusively published and fsynced; invalid identities refused before effects. Live preflight shows no Studio project identity, legacy key, host configuration or sandbox policy. Parent receipt search completed within recorded filters: 36,099 directories / 181,206 entries, no match/errors. See `nov14-commissioning-preservation-review.json` and `nov14-parent-receipt-breadth-search.json`. No live commissioning, installation, owner signature, pin renewal or certification yet.
+
+> **Latest version/WSL continuation:** Fresh authored source version **0.9.1** now agrees across Python metadata, runtime VERSION, extension, both lockfile entries and README current line. 81 issued-inventory entries checked; no 0.9.1 VSIX issued. **136 focused identity/configuration tests passed**, owned tree closed; no package built. WSL metadata query confirms **Ubuntu** is registered, native trees closed; no Linux workload launched or closure capability asserted. Evidence: `nov14-fresh-source-version.json`, `nov14-wsl-list-metadata.json`. Admission now `000000036720`. Native installed operational custody/WSL closure, host commissioning, owner acceptance/ownership, authentic missing receipt, 112 findings/open intake remain. Latest release gate remains 10/10 for the unchanged release-control source; full post-freeze currentness remains mandatory. Private deployment is incomplete.
+
+> **Latest Nov14 host/layout settlement:** VS Code **1.145.0 x64** verified by owned native CLI diagnostic; versioned installation layout supported by builder, stage argv and native custody checks. **80 focused tests passed; final release lifecycle 10/10 green**, all run trees closed. Three top-level backup archives have no missing historical receipt target; parent filesystem search was bounded and incomplete. Full review: `nov14-vscode-layout-review.json`; host proof: `nov14-code-version-layout.json`; archive listing: `nov14-backup-receipt-listings.json`. Native installed operational custody including WSL closure, commissioning, fresh version, owner decisions/ownership, genuine receipt and 112 findings/open intake remain. **No live deployment or certification.**
+
+> **Latest Nov14 settlement:** Current configuration integration passed 178 focused tests; governed release lifecycle **10/10 green**, testing governance **5/7** (effect ownership and exact delegation bindings remain red). All current batch run trees closed. All original 128 technical-review hashes match existing current files; this is not owner acceptance. Current spec/2 configuration generation, deferred hash slots, signed stage receipt handoff, native policy mode binding and real sequential timeout handling are complete. **Native current installed operational process/effect custody remains unfinished**, including WSL descendant closure; execution refuses before claim/output. Host commissioning, a fresh source version, owner approvals/ownership registrations, authentic missing historical receipt and campaign closure remain. No live deployment, source pin renewal, generated registry refresh or certification. Full evidence: `nov14-current-configuration-review.json` and `nov14-progress.json`.
+
+> **Nov14 configuration continuation:** Current spec/2 builder now emits a native planned configuration pair from independently verified frozen source; no prebuilt hash/Git requirement. Deferred smoke hash slots, signed realization receipt handoff, authoritative mode selection and real sequential budget (27630 seconds; bounded sections limit 43200) are implemented. Four downgrade paths reproduced and repaired. 178 focused tests passed; source-identity tests added to governed release lifecycle (now ten chunks). Current operational native custody/effect ownership remains unimplemented and refuses before claim/output, including attempts to use legacy flags. Final governed gates are pending for this source image. Full review: `nov14-current-configuration-review.json`; latest state: `nov14-progress.json`. No live deployment or certification.
+
+> **Latest Nov14 result:** Installed operational CLI accepts authenticated completed stage observations through `--stage-owner-config`; manual/observed identity mixing is rejected. 78 focused tests and fresh release lifecycle 9/9 green, all run trees closed. Current config builder/readiness and smoke argv hash-slot integration remain unfinished. Revision4 owner acceptance remains pending; 112 unresolved/open intake and missing authentic historical receipt remain. No live package/install/certification. Complete evidence and next work: `docs/repair/evidence/px1067-finish-2026-11-11/nov14-progress.json`.
+
+> **Later Nov14 routing repair:** Installed operational owner now selects current repair state. Active-revision phase changes update campaign, validation binding and active pointer through the native WAL; prior raw campaign writes invalidated that pointer. Focused checks 89 + 16 passed; fresh governed release lifecycle 9/9 and revision lifecycle 3/3 green. All run trees closed. See `nov14-progress.json` and `nov14-technical-delta-review.json`. Current config generation/planned-artifact handoff, live host commissioning, owner acceptance/ownership, missing receipt and campaign closure remain unfinished. Revision4 is unsigned and unapplied. Private deployment remains incomplete.
+
+> **Nov14 gate settlement:** Release lifecycle 9/9 and host containment 4/4 green; testing governance 5/7, still blocked by effect ownership and exact publication delegation bindings. All process trees closed. Technical deltas logged in `nov14-technical-delta-review.json`. Owner packet revision3 is stale due to the ledger helper change; use unsigned `owner-acceptance-batch-1-revision4.json` only. No owner acceptance, pin renewal or intake closure asserted.
+
+> **2026-11-14 continuation:** Private deployment remains in repair; not installed or certified. Current package/install realization owners now exist and have a disposable roundtrip (real fixture package, simulated installation). Real Windows Job observation, enforcement, enrollment and closure pass. Native source integrity correctly rejected a fixture log outside the registered runtime-output namespace; fixture corrected without weakening the guard. Single-effect install companion admissions now require a live same-owner parent. Projection enforcement now registers the verified native Job. Focused results: 243 release/governance tests, 34 projection checks, 11 projection checks including mismatched-Job refusal; release-lifecycle gate 9/9 green. All completed run trees closed.
+>
+> Evidence: `docs/repair/evidence/px1067-finish-2026-11-11/nov14-progress.json`. Current config builder/readiness and downstream observed-artifact propagation remain unfinished. Nov14 technical review hashes still need review refresh. Owner revision3 remains unsigned; 112 findings/open intake and the missing authentic historical receipt remain unresolved. No source pins/generated projections, live package/install, broad profile/validation, Git publication or certification performed. Older statements below that realization owners are unimplemented are superseded by this entry.
+
+> **Later 2026-11-13 continuation:** Still private-deployment repair; no live package, installation or certification. Fixture authority keys are now confined by the owned runner to registered external test workspaces (73 focused tests passed); old host keys were inspected by metadata only and preserved. Package audit now rejects portable aliases, oversized expansion and unsupported compression before CRC work (three causal failures reproduced, 146 focused tests passed). Current identity verification now accepts its genuine planned-artifact receipt while independently checking retained/live source and rejecting tampering (96 focused tests passed).
+>
+> Fresh governed results: release lifecycle 9/9 chunks green after the final identity postcondition repair; testing governance 5/7 chunks green, blocked by effect ownership and exact delegation bindings; runtime domain 12/15 chunks green, blocked by stale registry/producer checks and the authentic missing historical receipt. All run process trees closed. Detailed proofs: `nov13-governed-gate-summary.json`, `fixture-key-containment-review.json`, `bounded-package-audit-review.json`, `planned-identity-postcondition-review.json` in the existing evidence directory. The live campaign still has 112 unresolved findings and open intake. Owner packet revision3 remains unsigned; a backup-path question for the missing historical receipt is pending. Actual package/install realization remains unimplemented. No source pin or generated registry refresh occurred.
+
+> **2026-11-13 continuation:** Private deployment is still in repair; not installed or certified. All original 128 stale-pin files now have technical review notes, plus eight unpinned producers and the release process-custody owner. Review completion does not imply owner acceptance or clean findings. Current evidence: `docs/repair/evidence/px1067-finish-2026-11-11/technical-review-batch.json`, `additional-eight-producer-reviews.json`, `additional-release-custody-review.json`, and `vsix-package-repair-review.json`.
+>
+> New verified repairs: CLI JSON input dispatch and workspace resealing (79 tests + 12 subtests); resumed host receipt currentness and native ledger recovery (87 tests); physical release-admission scope matching (71 tests); immutable VSIX packaging races/duplicates/incomplete issued inventory (74 tests, disposable artifacts only). Dashboard gate passed 21 chunks after explicitly binding working Python 3.11; release lifecycle passed 9 chunks before the final packaging repair. Remaining affected gates are being collected.
+>
+> **Owner decision pending:** `owner-acceptance-batch-1-revision3.json` in the evidence directory, SHA-256 `cbd13a63a91b587812fc2f717ed4ba80fc5cf08fa2ef5b39e430f887d3792560`, is unsigned and unapplied. Revision2 is stale and must not be used. This packet covers only publication-owner acceptance and ten exact delegation bindings. Other source approvals, ownership registrations, missing historical receipt, current campaign findings, intake closure, and actual package/install realization remain independent blockers. No pins, generated registries, live package/install/certification, staging, commit, push or public publication occurred in this continuation.
+
+# PX-OS-1067 — handoff and completion report, 2026-11-09
+
+**Entry point for the next session.** Supersedes `PX_OS_1067_HANDOFF_2026-11-08.md`.
+
+**Head:** `33edd1ece274cfff6ffee3cfb119bc243294cea8` · **Branch:** `work/px-os-1067-b7-runtime-state`
+**Staged:** nothing · **Committed:** nothing · **Intake:** open · **Certified:** no
+
+---
+
+## 0. Read this first
+
+This session executed **Option A** under explicit owner authorization: append operational work
+admissions, regenerate the seven registries, and fix defects. It did **not** perform the 128-pin
+source review or the ownership registrations — that is the remaining work, and it is inventoried in
+§6.
+
+**What actually changed in the repository:** registry regeneration, four source fixes, five test
+refactors, and one duplicate test file removed. Nothing was staged or committed.
+
+---
+
+## 1. Measured state
+
+| Metric | At session start | Now |
+|---|---:|---:|
+| Resolved producers | 238 | **236** |
+| **Unresolved producers** | 121 | **122** |
+| Pinned producers | 392 | 392 |
+| Release-audit failures | **8** | **~2** (last clean measurement: 4, with 2 attributable to stale registries) |
+| Duplicate-logic groups | 8 | **0** |
+| Unmapped Python surfaces | 278 | **0** |
+| Structural unreviewed groups | 2 | **0** |
+
+**The unresolved count went UP by one, and that is correct.** `scripts/report_custody_drift.py`
+(created this session) is a new mutating producer and therefore needs review before it can be
+classified. Two other producers dropped out of `resolved` because their pins were invalidated by my
+source edits. This is the fail-closed mechanism working, not a regression.
+
+---
+
+## 2. What was completed this session
+
+### 2.1 Governance plumbing (owner-authorized, executed by agent)
+
+| Action | Result |
+|---|---|
+| Closed superseded admission `…036679` | `work_session_closed`, outcome `superseded` |
+| Opened admission `…036681` with the three exact custody roots | `work_admitted`, guard accepted |
+| Regenerated all seven registries | See §2.2 |
+| Closed the admission after publication | No standing grant left open |
+
+Re-opened and closed the admission three times as regeneration order was corrected. Each cycle is
+in the ledger with `actor: engineering-agent`.
+
+### 2.2 Registries regenerated (all through canonical producers)
+
+| Registry | Result |
+|---|---|
+| `python_surface_ownership.json` | 1,443 files, **0 errors** |
+| `python_dependency_ownership.json` | 102 modules |
+| `effect_surface_ownership.json` | 1,586 records |
+| `artifact_reachability.json` | valid |
+| `provider_route_scan.json` | 645 files, 0 violations |
+| `test_group_index.json` | 1,429 verified |
+| `registry_envelope_inventory.json` | 96 records |
+
+**True dependency order** (discovered from import edges, not assumed):
+
+```
+python_surface_ownership → dependency_ownership → effect_surface_ownership
+  → artifact_reachability → provider_route_index → test_group_index
+  → registry_envelope_inventory   (last: it enumerates the others)
+```
+
+### 2.3 Defects fixed
+
+| Defect | Fix |
+|---|---|
+| **Custody enforcement bypass** | `_registry_owned_verdict` never called `validate_approved_resource_record`. A record stripped to `{resource_id, accountable_owner}` — no approval event at all — still returned `exempt`. Now fails closed. 3 regression tests. |
+| **Missing repair-tooling role** | `.engineering-bootstrap/{repair-tools,census-attribution}` Python had no role, so the surface producer refused. Added `repair-tooling` role (a classification, not an exclusion). |
+| **23 scratch files causing 23 structural errors** | Gitignored copies of runtime modules. Removed. |
+| **`source_freeze.json` never generated** | Envelope inventory declared an owner for a nonexistent file. Created a real source freeze (13,917 files, tree `002430c7…`). |
+| **Project-management state missing** | Generated `state.json` from `project_management_files()`. |
+| **`_sha256` triplicated** | Three copies of `file_sha256`. Now delegate to `runtime/hash_utils`. |
+| **`_proven` duplicated in 4 test files** | Extracted to `tests/support/effect_surface.py`. |
+| **`_history_snapshot` triplicated** | Extracted to `tests/support/archive.py`. |
+| **Duplicate test file** | `tests/test_source_archive_member_safety_crlf.py` was byte-identical to the LF version (D4 case). Removed. |
+| **Stray process without timeout** | `subprocess.run` in `report_custody_drift.py` had no timeout. Added 60 s. |
+
+### 2.4 Test results
+
+| Suite | Result |
+|---|---|
+| `test_runtime_state_ownership*` | **34 passed** |
+| `test_release_artifacts` + `test_release_source_identity` | **99 passed** |
+| `test_committed_wal_archive` + `test_project_map_history_archive` | **42 passed** |
+| `test_effect_surface_handlers` + `test_effect_surface_scope` | **59 passed** |
+| `test_source_archive_static_shape` | **28 passed** |
+
+---
+
+## 3. Mistakes made this session, and their correction
+
+Recorded because the next session will otherwise repeat them.
+
+| Mistake | Correction |
+|---|---|
+| **Overwrote `PROJECT_MANAGEMENT.md`** (244 lines destroyed) plus 3 other tracked docs by running a generator without checking its output targets | Reverted with `git checkout`; kept only the generated `state.json`. **Always inspect what a generator writes before running it.** |
+| Closed the admission before the dependent registries were regenerated | Reopened twice. **Close the admission only after the whole batch.** |
+| Ran the release audit in the foreground repeatedly, hitting the 120 s limit | Must use `Start-Process` with `-RedirectStandardOutput` and poll the file. |
+| Left a tracked file staged | `tests/test_group_remote_wire_recordings.py` showed as `D ` in the index. The baseline receipt recorded **zero** staged files, so it was staged during this session by a registry producer. Unstaged with `git restore --staged`; the file remains deleted in the working tree and unreferenced. **Check `git diff --cached` before ending any session.** |
+| Left a work admission open | One `engineering-agent` admission remained open at session end. Closed. **Verify `my open admissions: 0` before ending any session.** |
+| Misread `census()` returning a dict and treating it as a list | Check the return shape before indexing. |
+| Reported "248 effect records silently excluded" as a possible finding | Retracted: all 248 carry `filesystem_mutation`; `stream_discovery` is diagnostic only. |
+| Added boundary rules for `repair-tools`/`census-attribution` | Reverted: contradicted `REPAIR_TOOLING_PATHS` and a test asserting the exclusion is not a directory prefix. |
+
+---
+
+## 4. Where the gate actually stands
+
+**Unresolved: 122.** Composition, measured live:
+
+| Cause | Count | What closes it |
+|---|---:|---|
+| `reviewed_stale` — pin exists, bytes drifted | 69 | source review + re-pin |
+| `delegation_owner_stale` | 6 | one owner-level acceptance |
+| `predicate_rejected` — pin matches but withheld | 39 | ownership decision |
+| `no_pin` — no review record | 8 | source review |
+
+**Gate findings: 325** (324 `mutating-producer` + 1 registry-stale). The gate is red because these
+122 producers are unclassified. It cannot be made green without reviewing them.
+
+**The 128 stale pins and the 122 unresolved are different populations.** Measured crosswalk:
+
+| | Count |
+|---|---:|
+| Stale pins | 128 |
+| Overlap with unresolved | 69 |
+| Stale pins that are **not** producers | **59** |
+| Unresolved without a stale pin | **53** |
+
+The 59 are files that carry a pin but declare **no effects** — `stream_discovery` is
+`unresolved_stream_receiver` / `unresolved_open_receiver` / `unresolved_open_mode`. A stale pin on a
+non-producer is inert. **Reviewing all 128 pins closes 69 producers, not 128.**
+
+---
+
+## 5. What genuinely remains — the full list
+
+### 5.1 Owner actions — 2
+
+| # | Action | Document | Blocks |
+|---|---|---|---|
+| 1 | **Enroll an Ed25519 signing key** | `PX_OS_1067_OWNER_SIGNER_ENROLLMENT_2026-11-08.md` | All 75 review-dependent producers. The trust policy has one signer scoped only to `provenance`; it cannot emit `human_approval`. |
+| 2 | **Sign the review manifest** | Produced in §5.2 | Re-pinning. A review record without an owner signature is not authority under D1. |
+
+**Item 1 is a key operation you must perform.** Generate the key, paste the public key into
+`policy-evidence-trust.json`, run the verification command. ~10 minutes.
+
+### 5.2 Agent work remaining — the 75 reviews
+
+This is the bulk. Under Option A you authorized me to perform the technical review.
+
+| Track | Count | Work |
+|---|---:|---|
+| **A — reachable history** | 39 | Diff reviewed vs current. 5 are line-ending-only (D4). |
+| **B — unreachable history** | 89 | Full fresh review of current source under **D3**. Record "historical comparison unavailable". |
+| **C — delegations** | 6 | Review `guarded_registry_projection.py` once; update six `owner_sha256` values. |
+
+**Overlap caution:** tracks A+B (128) and the 122 unresolved overlap on 69. Track C's 6 are inside
+the 69. **Do not sum them.**
+
+Priority order (largest substantive changes first, per the drift worklist):
+
+```
+runtime/operational_event_bus.py    165 lines
+runtime/file_lock.py                161 lines
+runtime/event_ledger.py             125 lines
+scripts/inventory/rehash_inventory_partitions.py  89 lines
+runtime/capability_scheduler.py      83 lines
+scripts/sanitize_tree.py             70 lines
+scripts/cleanup_python_caches.py     58 lines
+scripts/inventory/merge_inventory_partitions.py  58 lines
+```
+
+Tool: `scripts/report_custody_drift.py --json <path>` produces the full manifest.
+
+### 5.3 Ownership registrations — the D2 population (46 producers)
+
+| Group | Count | Status |
+|---|---:|---|
+| `pending_registration` | 17 groups → 28 memberships, **23 distinct producers** | Both `accountable_owner` and `owner_approval_event_id` are `null` in all 17 |
+| `pending_decision` | 3 groups | `configured-durable-state-migration`, `remote-provider-profile-state`, `delegated-persistent-mutation` |
+| `no_pin` with no custody contract | 7 | Includes `secure_publish.py`, `confined_output.py` |
+
+**The 12 already-registered groups need attention.** All cite
+`gap-event:PX-OPERATIONAL-GAPS-20260816:000000036534`, whose type is `card_annotated` by
+`codex-host`. The payload carries a real owner-decision note, but the **event type does not grant
+custody**. `validate_approval_event` now detects this when a resolver is supplied — it is opt-in, so
+nothing was retroactively invalidated. **Decide once how the 12 are re-attested.**
+
+### 5.4 Artifacts
+
+| Item | Status |
+|---|---|
+| Test-group index | **Done** — regenerated, 1,429 verified |
+| 4 line-ending fingerprints | **Partially done** — one duplicate removed; 4 remain needing a D4 normalization policy |
+| 99 inert fingerprints | Blocked on external artifacts or fresh review |
+| Dependency-graph route | Routing proof exists; needs owner acceptance (D6) |
+
+### 5.5 The 271 tracked deletions — **provenance still unverified**
+
+All 271 exported to `.tmp/recovery-workspace-2026-11-08/` with a hashed `MANIFEST.json`. The working
+tree was not modified.
+
+| Category | Count |
+|---|---:|
+| `.audit-handoff/` records | 184 |
+| `.px/preserved-skills` bytecode | 44 |
+| `docs/` documentation | 42 |
+| `REPAIR_HANDOFF.md` | 1 |
+
+**Zero Python source.** This retires the earlier concern about `px-os-1067-publish-registry.py` — it
+is an audit-handoff record, not product tooling.
+
+Deletions predate every session by 13+ days (`.px` and `docs` mtime = 2026-10-27). Reflog is clean.
+No preserved status snapshot marks these paths as deleted, so **provenance remains unverified**.
+Recommendation: recover into a commit whose message records that provenance is unknown.
+
+### 5.6 Certification sequence — not started
+
+`freeze → reconciliation → profile validation → validation → packaging → installation → certification`
+
+Blocked on §5.2 and §5.3 completing. Requires explicit owner authorization to close intake.
+
+### 5.7 Release rollout — not started
+
+Git integration (inventory, merge plan, approval), then VSIX build, clean-VS-Code install test, then
+explicit marketplace approval.
+
+---
+
+## 6. The critical path
+
+```
+YOU: enroll signer (10 min)
+  └─► 75 source reviews (agent, Option A)
+        └─► YOU: sign review manifest
+              └─► re-pin 69 producers → unresolved 122 → 46
+                    └─► 17 ownership registrations + 3 decisions
+                          └─► unresolved → 0, gate valid
+                                └─► YOU: close intake
+                                      └─► certification → Git → VSIX
+```
+
+**Only two items require your hands:** the signing key, and the manifest signature. Everything else
+is agent work under the authorization already given.
+
+---
+
+## 7. Commands that work on this host
+
+```powershell
+$repo = 'C:\Users\Ben\Documents\bootstrap_project\Pacify-X'
+$py   = 'C:\Users\Ben\AppData\Local\Programs\Python\Python311\python.exe'
+Set-Location $repo
+```
+
+**Never run the audit or census in the foreground — both exceed the 120 s tool limit.** Use:
+
+```powershell
+Start-Process -FilePath $py -ArgumentList '-B','.tmp\aud_run.py' `
+  -RedirectStandardOutput '.tmp\aud.out' -RedirectStandardError '.tmp\aud.err' -WindowStyle Hidden
+# then poll .tmp\aud.out in a separate call
+```
+
+Census: `.tmp\p0_crosswalk.py` (121→122 attribution, per-producer cause).
+Drift: `scripts\report_custody_drift.py --json <path>`.
+Ledger state: read `registry/operational_gap_ledger.jsonl` directly — **the published snapshot is a
+bounded projection and is not authoritative.**
+
+---
+
+## 8. Non-negotiable discipline
+
+- Do not re-pin a hash without a review that actually happened.
+- Do not widen a recognizer or a boundary rule to move a count.
+- Do not raise a limit or edit a test to make a red gate green.
+- Do not stage, commit, push, reset or clean the inherited dirty tree.
+- Do not close intake without explicit owner authorization.
+- **Inspect what a generator writes before running it** — this session destroyed 244 lines of
+  `PROJECT_MANAGEMENT.md` by not doing so.
+- Do not treat a regenerated registry as progress toward zero unresolved producers. It is not.
+
+---
+
+## 9. Bottom line
+
+**The registry layer is essentially finished** — 8 audit failures down to ~2, all seven registries
+regenerated through canonical producers, duplicate-logic eliminated, 278 unmapped surfaces cleared.
+
+**The producer layer is untouched at 122** because it requires 75 real source reviews, which is the
+work Option A authorizes and which has not yet started.
+
+Two things need you: a signing key, and a manifest signature. Neither takes more than minutes. The
+rest is review labour that can proceed continuously once the key exists.

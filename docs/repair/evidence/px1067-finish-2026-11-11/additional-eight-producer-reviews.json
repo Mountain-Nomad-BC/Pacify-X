@@ -1,0 +1,64 @@
+{
+  "schema_version": "px.additional-producer-review/1.0",
+  "owner_approval": false,
+  "pins_updated": false,
+  "reviews": [
+    {
+      "path": "runtime/confined_output.py",
+      "source_sha256": "e29379ea12beeff8b72cae0a2d3922e1fbf1b2737625d75d9e47ed83568f68b0",
+      "review_kind": "complete_source",
+      "historical_comparison": "unavailable",
+      "rationale": "Complete source reviewed. Strict descendant output paths, original-component link rejection, finite bounded JSON before staging, shared physical publisher; rename-only confined moves reject existing target and descendant recursion. Caller remains responsible for admission, ownership and retention. Selected root is resolved before original root alias validation; move check/rename still has target race and no independent two-snapshot reclaim proof; not safe reclamation authority by itself."
+    },
+    {
+      "path": "runtime/secure_publish.py",
+      "source_sha256": "e9de12bcad2806f7d848d2da378be77634ea77e3da1171685bb8d9929af6e78c",
+      "review_kind": "complete_source",
+      "historical_comparison": "unavailable",
+      "rationale": "Complete source reviewed. Portable local destinations, physical pinned ancestors (Windows no-delete-share handles/POSIX dirfd nofollow), exclusive random staging, fsync, regular single-link target checks, bounded retry, retained cleanup uncertainty metadata, bounded stable physical reads with before/after fstat. Not a multi-file transaction or admission owner. Crash retention and target races remain caller reconciliation responsibilities; injected writer can have external effects; success publication is not generation CAS."
+    },
+    {
+      "path": "runtime/model_protocol_translate.py",
+      "source_sha256": "de7c1c2456a13fbfa7ba60d180241d7f4f84a8607549fd5878650419da049e6d",
+      "review_kind": "complete_source",
+      "historical_comparison": "unavailable",
+      "rationale": "Complete source reviewed. Pure wire and canonical transformation; bounded strict JSON/SSE incremental UTF-8, one-stream IDs and monotonic events, exact tool-call assembly and bounded arguments, usage and terminal normalization for four protocols. Unsupported structured/tool facade mappings reject rather than guess. No socket/process/filesystem mutation. Canonical dataclass validation is a prerequisite; appending caller-provided huge chunks allocates before parser ceiling; several malformed nested shapes raise type errors; explicit incomplete/cancelled statuses require native conservative settlement. Classification should reflect pure transformation rather than durable output ownership."
+    },
+    {
+      "path": "runtime/gremlin/recovery_verifier_console.py",
+      "source_sha256": "f8d4f2b17c7aa922dfae249073c8d4e8b3bd3b47de0c1c7ff985c619c2f6f3bb",
+      "review_kind": "complete_source",
+      "historical_comparison": "unavailable",
+      "rationale": "Complete source reviewed. Exact challenge digest, strong-factor allowlist and explicit approval-ID retyping; default failure and constant-time comparisons. Performs console IO, not credential authentication; trusts already validated approval principal/factor. Blocking readline is unbounded and injected streams trusted; canonical recovery owner must supply expiry/replay/revocation and host ceremony authority. No recovery approval exercised. Added an explicit non-approving adapter instance for module:attribute host binding. Initialization performs no IO and verify still requires exact human retyping. Loader rejects unbound classes. No live recovery approval or host commissioning performed.",
+      "prior_review_source_sha256": "1cc1ee659d1d9f330c3d2b0d1a0b8657082a933f8022e4215c95991e0112ddf4"
+    },
+    {
+      "path": "scripts/inventory_repair_reconciliation.py",
+      "source_sha256": "9f7ed5062800e8f69cf102fb14f413c9ca908d595bea6c2da39ccd0498d32be8",
+      "review_kind": "complete_source",
+      "historical_comparison": "unavailable",
+      "rationale": "Complete source reviewed. Git source denominator and explicit untracked state, per-file bounded preflight, exact and normalized comparisons remain review findings, exclusive output creation, no copying or source projection refresh. Findings: Git capture is raw and bounded only by timeout, no native process custody/output cap; file content and root/ancestor alias reads can race; output caller path is unconfined; partial exclusive report remains after serialization failure. Not automatic reconciliation authority."
+    },
+    {
+      "path": "scripts/repair_operational_gap_ledger_delta.py",
+      "source_sha256": "62d4e35743b9a2a144d5311b8723bfa4b6f7429e3ade133ea447e3e79f889e08",
+      "review_kind": "complete_source",
+      "historical_comparison": "unavailable",
+      "rationale": "Complete source reviewed. Validates head object/count, confines project-relative delta to canonical directory, reconstructs expected event count and exact SHA before shared atomic publication; mismatched existing delta retained. Findings: legacy reads/count and aggregate allocation lack explicit upper ceilings; reconstruction starts at event one rather than selected suffix and honestly fails hash mismatch; no canonical ledger lock, head generation equality, or no-replace target publication. Never invoke on live ledger without exact custody and preservation preflight."
+    },
+    {
+      "path": "scripts/report_custody_drift.py",
+      "source_sha256": "333ccaef9abd3830bf65fe4d9d72eda1f7e37f262ac9b81c88deb074b9e1bf79",
+      "review_kind": "complete_source",
+      "historical_comparison": "unavailable",
+      "rationale": "Complete source reviewed. Read-only source comparison against reachable exact Git blob hashes; exact line-ending comparison and absent history remain explicit, delegations separately measured, no pins renewed. Findings: subprocess output and aggregate revision count unbounded despite 60-second timeout; native process custody absent; arbitrary output report path direct write; diff-line set comparison is diagnostic not semantic review. No live report invocation performed in this continuation."
+    },
+    {
+      "path": "scripts/resolve_operational_gap_ledger_orphan.py",
+      "source_sha256": "11bbd519e8bb11ef1353997a6511a89583390e88760b77bc7bdb273b29d409ef",
+      "review_kind": "complete_source",
+      "historical_comparison": "unavailable",
+      "rationale": "Complete original source and repaired delta reviewed. Original hand-built event-list snapshot and selected-field head were incompatible with canonical reader. Causal native-reader fixture failed before repair. Replaced manual publications with canonical locked write_snapshot event-chain validation and sealing; fixed doubled-registry delta path with confinement. 87 focused tests passed. Legacy head reads/schema input checks remain uneven; canonical recovery can repair torn tails, so live use requires explicit custody/retention. No live ledger recovery performed."
+    }
+  ]
+}

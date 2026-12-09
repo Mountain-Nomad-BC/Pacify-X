@@ -1,0 +1,164 @@
+"""Reconcile the two conflicting PX-OS-1067 censuses from canonical discovery.
+
+Reported: 379/210/169 (architecture handoff) vs 378/214/164 (resolution brief).
+
+The two figures cannot both be right. This recomputes the census from the canonical
+implementations and records identity-level evidence for every producer that differs, so the
+baseline is established rather than chosen. No files are modified.
+
+Run:  .venv-repair\\Scripts\\python.exe docs/repair/evidence/day1-census-reconcile.py.txt
+"""
+from __future__ import annotations
+
+import collections
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd().resolve()
+sys.path.insert(0, str(ROOT))
+EVIDENCE = ROOT / "docs/repair/evidence"
+
+from runtime.effect_surface import discover_effect_surfaces, validate_effect_surfaces
+from runtime.mutating_producer_registry import build_registry, default_classification
+from runtime.mutating_producer_registry import discover_mutating_producers
+
+
+def head_discovery() -> list[dict]:
+    """HEAD's discovery module, imported inside the runtime package, against this tree."""
+    import runtime
+
+    name = "runtime._census_head_effect_surface"
+    source = subprocess.run(
+        ["git", "show", "HEAD:runtime/effect_surface.py"],
+        cwd=ROOT, capture_output=True, check=True).stdout.decode("utf-8")
+    module = importlib_make(name)
+    try:
+        exec(compile(source, "<HEAD:runtime/effect_surface.py>", "exec"), module.__dict__)
+        return module.discover_effect_surfaces(ROOT)
+    finally:
+        sys.modules.pop(name, None)
+
+
+def importlib_make(name: str):
+    import importlib.util
+    import runtime  # noqa: F401
+
+    spec = importlib.util.spec_from_loader(name, loader=None)
+    module = importlib.util.module_from_spec(spec)
+    module.__package__ = "runtime"
+    sys.modules[name] = module
+    return module
+
+
+def census(records: list[dict], label: str) -> dict:
+    by_file: dict[str, set[str]] = {}
+    for record in records:
+        by_file.setdefault(str(record["path"]).replace("\\", "/"), set()).add(
+            str(record["effect"]))
+    producers = {path: tuple(sorted(effects)) for path, effects in by_file.items()}
+    resolved, unresolved = {}, []
+    for path, effects in producers.items():
+        verdict = default_classification(ROOT, path, effects)
+        if verdict is None:
+            unresolved.append(path)
+        else:
+            resolved[path] = verdict["reason"]
+    return {
+        "label": label,
+        "records": len(records),
+        "producers": len(producers),
+        "resolved": len(resolved),
+        "unresolved": len(unresolved),
+        "failing": sorted(unresolved),
+        "resolved_map": resolved,
+        "by_file": producers,
+    }
+
+
+def main() -> int:
+    working = census(discover_effect_surfaces(ROOT), "working discovery (canonical now)")
+    head = census(head_discovery(), "HEAD discovery module")
+
+    built = build_registry(ROOT)
+    gate = validate_effect_surfaces(ROOT)
+
+    # Identity-level reconciliation: who is resolved under one census and not the other.
+    w_only_resolved = sorted(set(working["resolved_map"]) - set(head["resolved_map"]))
+    h_only_resolved = sorted(set(head["resolved_map"]) - set(working["resolved_map"]))
+    only_working = sorted(set(working["by_file"]) - set(head["by_file"]))
+    only_head = sorted(set(head["by_file"]) - set(working["by_file"]))
+
+    def fingerprint(path: str) -> str | None:
+        target = ROOT / path
+        return hashlib.sha256(target.read_bytes()).hexdigest() if target.is_file() else None
+
+    report = {
+        "authoritative": {
+            "discovery": "working tree runtime/effect_surface.py",
+            "classification": "runtime/mutating_producer_registry.default_classification",
+            "producers": working["producers"],
+            "resolved": working["resolved"],
+            "unresolved": working["unresolved"],
+            "records": working["records"],
+            "gate_errors": len(gate["errors"]),
+        },
+        "build_registry": {
+            "classified": len(built["producers"]),
+            "unclassified": len(built["unclassified"]),
+            "note": "build_registry classifies the same population; a difference from "
+                    "`census` would indicate overlay-vs-classifier divergence.",
+        },
+        "head_discovery_census": {
+            "producers": head["producers"],
+            "resolved": head["resolved"],
+            "unresolved": head["unresolved"],
+            "records": head["records"],
+        },
+        "differences": {
+            "resolved_only_in_working": [
+                {"path": p, "reason": working["resolved_map"][p],
+                 "working_effects": working["by_file"][p],
+                 "head_effects": head["by_file"].get(p),
+                 "source_sha256": fingerprint(p)} for p in w_only_resolved],
+            "resolved_only_in_head": [
+                {"path": p, "reason": head["resolved_map"][p],
+                 "head_effects": head["by_file"][p],
+                 "working_effects": working["by_file"].get(p),
+                 "source_sha256": fingerprint(p)} for p in h_only_resolved],
+            "producers_only_in_working": only_working,
+            "producers_only_in_head": only_head,
+        },
+        "working_unresolved_paths": working["failing"],
+        "gate_by_cause": dict(collections.Counter(
+            "registry_stale" if e == "effect-surface ownership registry is stale"
+            else ("no_classification" if "no current source-backed custody" in e
+                  else ("stale_fingerprint" if "missing or stale" in e
+                        else ("stale_producer_entry" if "stale producer entry" in e
+                              else ("unclassified_by_discovery" if "unclassified mutating" in e
+                                    else ("classification_differs" if "classification differs" in e
+                                          else "other")))))
+            for e in gate["errors"])),
+    }
+    (EVIDENCE / "day1-census-reconciliation.json").write_text(
+        json.dumps(report, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+
+    print(json.dumps(report["authoritative"], indent=1))
+    print(json.dumps(report["build_registry"], indent=1))
+    print(json.dumps(report["head_discovery_census"], indent=1))
+    d = report["differences"]
+    print("resolved only in working:", len(d["resolved_only_in_working"]))
+    for row in d["resolved_only_in_working"]:
+        print("  ", row["path"], row["reason"], row["working_effects"],
+              "| HEAD:", row["head_effects"])
+    print("resolved only in HEAD:", len(d["resolved_only_in_head"]), d["resolved_only_in_head"][:5])
+    print("producers only in working:", only_working)
+    print("producers only in head:", only_head)
+    print("gate by cause:", report["gate_by_cause"])
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

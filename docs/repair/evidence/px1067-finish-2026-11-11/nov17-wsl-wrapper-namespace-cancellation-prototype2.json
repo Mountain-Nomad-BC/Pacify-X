@@ -1,0 +1,89 @@
+{
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036760",
+  "checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036763",
+  "memberships": {
+    "writer": {
+      "parent_resource_id": "process-100dccf8e608420b91420504218c395c",
+      "job_object_id": "b3596bca5394497883de8292a6a0ef6a",
+      "member_pid": 12444,
+      "member_process_start_identity": "process-start:fcf132bf7f0dc9b78a8e48341a8e45346818f4757f303aa99955eaa099ceaf50",
+      "verified_at_utc": "2026-11-17T07:40:53.838948+00:00"
+    },
+    "observer": {
+      "parent_resource_id": "process-7b2674253d5347a49cde58892be786cd",
+      "job_object_id": "d5bbd971dcca4b13a5c8dc5aca9dfc96",
+      "member_pid": 9136,
+      "member_process_start_identity": "process-start:3714801c94c9736ab85737b78e484a9c7dbf758b32c9cfdf9ed958b021c36c2d",
+      "verified_at_utc": "2026-11-17T07:40:53.838948+00:00"
+    }
+  },
+  "orchestration_failure": null,
+  "failures": {},
+  "threads_joined": true,
+  "results": {
+    "writer": {
+      "exit_code": 3221225786,
+      "status": "cancelled",
+      "tree_closed": true,
+      "shutdown_mode": "graceful",
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-47c630a26d3e4026bd49f6a7391c0d48.json",
+      "stdout": "",
+      "stderr": ""
+    },
+    "observer": {
+      "exit_code": 0,
+      "status": "exited",
+      "tree_closed": true,
+      "shutdown_mode": "natural",
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-f5f82dd22534492ea6526e356b94ef14.json",
+      "stdout": "{\"passed\": true, \"observed_pidfd_exit\": {\"launcher\": true, \"namespace_init\": true, \"detached_orphan\": true}, \"launcher_reaped\": true, \"init_reaped\": true, \"orphan_reaped\": true, \"orphan_reaper\": \"namespace-init-kernel-exit\", \"orphan_pidfd_reaped_value\": -1, \"orphan_exit_info\": {\"mask\": 12, \"raw_wait_status\": 9, \"exit_code\": -9}, \"source\": \"fixed-linux-detached-orphan-controller-death-fixture\", \"host_disconnect_proved\": false, \"creation_races_proved\": false, \"restart_reconciliation_proved\": false, \"broker_isolation_proved\": false, \"production_custody_proved\": false, \"writer_identity\": {\"pid\": 440, \"start_ticks\": \"23289\", \"boot\": \"926124a6-aa8a-4212-a1b7-ffd2cfcda933\"}, \"writer_exit_info\": {\"mask\": 12, \"raw_wait_status\": 1, \"exit_code\": -1}, \"writer_reaped\": true, \"observer_pid_namespace\": \"pid:[4026532223]\", \"guest_scope_closed\": true}\n",
+      "stderr": ""
+    }
+  },
+  "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-4r4zisnr",
+  "source_sha256": {
+    "writer": "5dd1db049b7279af75b33db4c1ddbfccca2c0e2dc4626b3d66463da7f01dbc4e",
+    "observer": "17b8af1a8217e06c6675c46f5b09c1f82ae736ab49db1c39f64b4096a47ccb33"
+  },
+  "production_custody_proved": false,
+  "stdin_eof_proved": false,
+  "guest_observation": {
+    "passed": true,
+    "observed_pidfd_exit": {
+      "launcher": true,
+      "namespace_init": true,
+      "detached_orphan": true
+    },
+    "launcher_reaped": true,
+    "init_reaped": true,
+    "orphan_reaped": true,
+    "orphan_reaper": "namespace-init-kernel-exit",
+    "orphan_pidfd_reaped_value": -1,
+    "orphan_exit_info": {
+      "mask": 12,
+      "raw_wait_status": 9,
+      "exit_code": -9
+    },
+    "source": "fixed-linux-detached-orphan-controller-death-fixture",
+    "host_disconnect_proved": false,
+    "creation_races_proved": false,
+    "restart_reconciliation_proved": false,
+    "broker_isolation_proved": false,
+    "production_custody_proved": false,
+    "writer_identity": {
+      "pid": 440,
+      "start_ticks": "23289",
+      "boot": "926124a6-aa8a-4212-a1b7-ffd2cfcda933"
+    },
+    "writer_exit_info": {
+      "mask": 12,
+      "raw_wait_status": 1,
+      "exit_code": -1
+    },
+    "writer_reaped": true,
+    "observer_pid_namespace": "pid:[4026532223]",
+    "guest_scope_closed": true
+  },
+  "guest_fixture_scope_closed": true,
+  "wrapper_cancellation_guest_exit_observed": true
+}

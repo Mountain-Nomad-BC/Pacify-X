@@ -1,0 +1,107 @@
+{
+  "schema_version": "px.custody-reconciliation-execution/1.0",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036412",
+  "head": "a4bddfdeec0e0d47a95546ebf1aba443e58be96b",
+  "staged_empty": true,
+  "populations": {
+    "A": 88,
+    "B": 151,
+    "union": 223,
+    "disjoint": false
+  },
+  "population_note": "A=88, B=151, union=223. The previously reported 239 double-counted 16 producers present in both populations; per-population verdicts (13/75 and 25/126) reproduce.",
+  "census": {
+    "before": {
+      "discovered": 379,
+      "resolved": 275,
+      "unresolved": 104,
+      "by_reason": {
+        "declared_output_target": 133,
+        "generated_projection_producer": 13,
+        "owned_ephemeral_reclamation": 11,
+        "read_only_probe": 19,
+        "non_runtime_harness": 4,
+        "read_only_classifier": 37,
+        "canonical_control_custody_owner": 10,
+        "canonical_lease_intent_owner": 41,
+        "canonical_control_audit_custody": 1,
+        "independent_recovery_custody": 1,
+        "protected_identity_custody": 1,
+        "canonical_lease_intent_delegate": 4
+      },
+      "gate_errors": 222,
+      "non_producer_errors": [
+        "effect-surface ownership registry is stale"
+      ]
+    },
+    "after": {
+      "discovered": 379,
+      "resolved": 179,
+      "unresolved": 200,
+      "by_reason": {
+        "declared_output_target": 37,
+        "generated_projection_producer": 13,
+        "owned_ephemeral_reclamation": 11,
+        "read_only_probe": 19,
+        "non_runtime_harness": 4,
+        "read_only_classifier": 37,
+        "canonical_control_custody_owner": 10,
+        "canonical_lease_intent_owner": 41,
+        "canonical_control_audit_custody": 1,
+        "independent_recovery_custody": 1,
+        "protected_identity_custody": 1,
+        "canonical_lease_intent_delegate": 4
+      },
+      "gate_errors": 330,
+      "non_producer_errors": [
+        "effect-surface ownership registry is stale"
+      ]
+    },
+    "gained": 13,
+    "demoted": 109,
+    "changed_classification": {}
+  },
+  "reconciliation": {
+    "qualified": 37,
+    "qualified_now_resolved": 37,
+    "qualified_not_resolved": [],
+    "demoted_were_stale_labels": 109,
+    "note": "All 37 qualified producers resolve. The 109 demotions are generated-table declared_output_target labels that the predicate rejected; they were left resolved only because the stale label had been accepted without review."
+  },
+  "files_changed": {
+    "runtime/mutating_producer_custody_reviewed.py": {
+      "role": "reviewed-table reconciliation",
+      "sha256": "576ac7faa2063f20c9f824bce08fa3cd2a370c8ca7926d3bdf15de92c352c95f"
+    },
+    "runtime/mutating_producer_registry.py": {
+      "role": "precedence wiring for reconciled entries",
+      "sha256": "b7e8b2cace1afeb47bdb863240c4dfe4a55ee7daee150251697c56ba800ea693"
+    },
+    "runtime/declared_output_target.py": {
+      "role": "span-accurate site binding",
+      "sha256": "7be398d47d2fa1bfb6bb4f61a8c9f424305836f11e3f86fbd5eeb69dc00a625b"
+    },
+    "tests/test_custody_reconciliation.py": {
+      "role": "new reconciliation invariants",
+      "sha256": "a8c1f961ff47286e61cc00f4108fcffd3a0444c09910ad4069dc1b7c9152a986"
+    },
+    "tests/test_declared_output_target.py": {
+      "role": "corrected multi-line/create-only cases",
+      "sha256": "fef1d5770bb177790d085c55392c3340d94e8f248b83a6c5f696c286e77a7648"
+    }
+  },
+  "tests": {
+    "command": "python -m pytest -q -p no:cacheprovider tests/test_declared_output_target.py tests/test_custody_reconciliation.py",
+    "result": "22 passed",
+    "gate_command": "python -m pytest tests/test_effect_surface.py::test_every_executable_effect_surface_is_owned_and_bounded",
+    "gate_result": "fails as expected: 'effect-surface ownership registry is stale' plus 329 producer-custody errors. Republication is outside this admission."
+  },
+  "structural_policy_errors": [],
+  "guards_weakened": false,
+  "registry_published": false,
+  "fingerprints_renewed": false,
+  "remaining_blockers": [
+    "329 producer-custody gate errors: 200 unresolved producers plus the stale effect-surface registry, which needs its own admission to republish.",
+    "109 producers previously carried by stale labels now require real evidence or an architectural decision; they are unproven, not merely unlabelled."
+  ]
+}

@@ -1,0 +1,696 @@
+{
+  "user_direction": {
+    "recorded_date": "2026-11-21",
+    "approval": "The user explicitly approved proceeding through necessary project decisions and repairs, full validation/certification, and private local installation; do not ask for this general approval again.",
+    "scope": "Private local completion only. Marketplace publication, remote deployment, Git commit/push, and unrelated destructive cleanup remain out of scope.",
+    "evidence_boundary": "This user direction is not a ledger event, cryptographic signature, technical review, per-resource ownership fact, or test receipt. Record it through the canonical workflow and never fabricate those artifacts.",
+    "execution_runbook": "docs/repair/evidence/px1067-finish-2026-11-11/nov21-completion-instructions-and-punchcard.md",
+    "handoff_updated": true
+  },
+  "active_admission": {
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036820",
+    "expires_utc": "2026-11-21T23:25:16Z",
+    "session_id": "px1067-completion-20261121-39858a07b8d8",
+    "status_at_latest_observation": "active",
+    "checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036819",
+    "write_roots": [
+      "runtime/output_root_classification.py",
+      "runtime/mutating_producer_registry.py",
+      "runtime/runtime_state_ownership.py",
+      "tests/test_output_root_classification.py",
+      "tests/test_output_root_grant_integrity.py",
+      "tests/test_mutating_producer_registry.py",
+      "tests/test_mutating_producer_registry_hardening.py",
+      "tests/test_runtime_state_ownership_approved.py",
+      "tests/test_effect_surface.py",
+      "extension/src",
+      "extension/media",
+      "extension/tests",
+      "extension/package.json",
+      "extension/scripts/package-vsix.js",
+      "extension/dist",
+      "extension/SHA256SUMS.txt",
+      "registry",
+      ".agentic_engineering_os_px/runtime-core",
+      ".agentic_engineering_os_px/resource-lifecycle",
+      ".agentic_engineering_os_px/test-evidence",
+      "docs/repair/PX_OS_1067_HANDOFF_2026-11-09.md",
+      "docs/repair/evidence/px1067-finish-2026-11-11",
+      ".tmp"
+    ],
+    "effect_scope_guard": {
+      "read": "pass",
+      "write": "pass",
+      "execute": "pass"
+    },
+    "prohibited_effects": [
+      "owner-signature",
+      "intake-closure",
+      "publication",
+      "network",
+      "install",
+      "service",
+      "destructive"
+    ]
+  },
+  "campaign_status": {
+    "intake": "open",
+    "phase": "repair",
+    "private_deployment_complete": false,
+    "unresolved_findings": 112
+  },
+  "entry_gate_results": {
+    "observed_utc": "2026-11-21T18:37:05.000Z",
+    "python": "3.14.10",
+    "startup": {
+      "passed": true,
+      "command": "python -B -m runtime.cli startup --project ."
+    },
+    "repair_stage": {
+      "passed": true,
+      "command": "python -B -m runtime.cli processing-order check --project . --stage repair",
+      "intake_open": true,
+      "unresolved_findings": 112
+    },
+    "framework_validate": {
+      "passed": true,
+      "valid": true,
+      "command": "Python 3.14: python -m runtime.cli --root . validate",
+      "active_count": 144,
+      "errors": [],
+      "operational_blockers": [
+        "16 unresolved critical/high operational findings",
+        "30 stale or failed required section/group receipts",
+        "final exact-artifact certification has not been admitted"
+      ]
+    },
+    "latest_follow_up": {
+      "observed_utc": "2026-11-21T18:34:43.840Z",
+      "effect_surface_ownership_registry": {
+        "command": "Python 3.14: python scripts/build_effect_surface_ownership.py --admission-event-id gap-event:PX-OPERATIONAL-GAPS-20260816:000000036820",
+        "record_count": 1586,
+        "guarded_publication": true,
+        "focused_gate_after_refresh": "red due to mutating-producer registry, not effect-surface projection staleness"
+      },
+      "output_root_and_registry_tests": {
+        "command": "Python 3.14: pytest tests/test_output_root_classification.py tests/test_output_root_grant_integrity.py tests/test_mutating_producer_registry.py tests/test_mutating_producer_registry_hardening.py tests/test_runtime_state_ownership_approved.py",
+        "passed": 81,
+        "failed": 2,
+        "failure_boundary": "The two failures are producer-registry freshness/classification assertions; output-root classification, grant binding, and destructive-effect cases pass."
+      },
+      "producer_registry_error_breakdown": {
+        "total_errors": 326,
+        "no_current_source_backed_classification": 119,
+        "missing_or_stale_source_custody_fingerprint": 110,
+        "stale_producer_rows": 46,
+        "published_classification_differs_from_current_authority": 33,
+        "unclassified_effect_surfaces": {
+          "total": 17,
+          "filesystem_mutation": 14,
+          "filesystem_mutation_and_process": 3
+        },
+        "effect_denominator_mismatch": {
+          "producer": "runtime/mutating_producer_registry.py",
+          "published": "filesystem_mutation",
+          "discovered": "filesystem_mutation, process",
+          "source_sha256_is_stale": true
+        },
+        "builder_unclassified_count": 129,
+        "remediation_boundary": "Do not repin, remove stale entries, or publish classification changes without the required owner decision and approval."
+      },
+      "certification_doctor": {
+        "command": "Python 3.14: python -m runtime.cli --root . doctor --require certification-ready",
+        "exit_code": 2,
+        "valid": true,
+        "operable": false,
+        "ready": false,
+        "certification_ready": false,
+        "coverage_blockers": 17,
+        "integrity_errors": 23,
+        "stale_section_gates": 20,
+        "stale_or_missing_release_gates": 3,
+        "other_blockers": [
+          "acceptance evidence/health receipts are missing or unreadable",
+          "environment map and coordination handoff are unreadable",
+          "no current extension-host health claim is supplied"
+        ]
+      },
+      "processing_order_repair": {
+        "command": "Python 3.14: python -m runtime.cli --root . processing-order check --stage repair",
+        "valid": true,
+        "intake_open": true,
+        "unresolved_findings": 112,
+        "blocked_downstream_stages": [
+          "operational_verification",
+          "revision_reconciliation",
+          "full_profile",
+          "validate",
+          "package",
+          "install",
+          "installed_operational_test",
+          "certify"
+        ]
+      }
+    },
+    "consumer_project_check": {
+      "applicable": false,
+      "passed": false,
+      "command": "python -B -m runtime.cli project-check --project .",
+      "reason": "The framework repository root has no .agentic_engineering_os_px consumer-project scaffold; the read-only check made no changes."
+    }
+  },
+  "checkpoint_after_update": null,
+  "checkpoint_before_update": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036819",
+  "checkpoint_note": "Checkpoint 036819 precedes admission 036820. The new admission excludes operational-gap ledger writes; no post-update checkpoint has been appended.",
+  "current_sections": {
+    "billing-budget": {
+      "chunks": "3/3",
+      "current": true,
+      "passed": true,
+      "receipt_sha256": "eaf78c6dbb12ea8a5300e28e08670c88c7e3729622341bb057145d6eb5809177"
+    },
+    "native-runtime-integration": {
+      "chunks": "4/4",
+      "current": true,
+      "passed": true,
+      "receipt_sha256": "a9a7d5440bc08791cf3c988ea24663d548f61a9b5469e0cb936162c783c16b23"
+    },
+    "runtime-domain-contracts": {
+      "chunks": "16/16",
+      "current": true,
+      "passed": true,
+      "receipt_sha256": "cd42d44cdffe7b298f2b35ea0a835e64f3b7529a1362ae13239fc43086cb3005",
+      "recovery_note": "The first rerun exposed a single stale provider-route hash and exhausted the section deadline before chunks 13-16. The exact source mismatch was repaired through the guarded owner; a subsequent run reused the first 12 passing chunks and completed the remaining four."
+    },
+    "testing-governance": {
+      "chunks": "6/7",
+      "current": false,
+      "failure_nodes": [
+        "tests/test_effect_surface.py::test_every_executable_effect_surface_is_owned_and_bounded"
+      ],
+      "fresh": false,
+      "stale_after_effect_registry_refresh": true,
+      "passed": false,
+      "receipt_sha256": "b30f33e01d34e7b5a79adac645e634f3f141dd048dc3048959d265161ec46b06"
+    }
+  },
+  "current_source_review_follow_up": {
+    "focused_tests_passed": 66,
+    "owner_approval": false,
+    "pin_updated": false,
+    "record": "docs/repair/evidence/px1067-finish-2026-11-11/nov21-producer-review-runtime-mutating-producer-registry-r2.json",
+    "registry_tests": "Latest run: 3 passed, 2 failed; current-source classification drift and 129 unclassified producers. No owner approvals or pins were updated.",
+    "remaining_review_findings": [
+      "owner-registry-read-boundary",
+      "source-expression-analysis-is-syntactic",
+      "published-registry-remains-red"
+    ],
+    "source_sha256": "a06fcd8d3dd794371bc1d310a1bcc3134ae52f2e171e47bd8eef37143b225a5a"
+  },
+  "git_observation": {
+    "branch": "work/px-os-1067-b7-runtime-state",
+    "head": "dbc6066281f43f2ad67ec3daaec1ee0b37ae398b",
+    "modified_tracked_entries": 31,
+    "note": "Read-only observation after implementation and candidate packaging; 31 modified tracked entries, 1229 untracked entries, zero staged paths. Inherited work was preserved.",
+    "observed_utc": "2026-11-21T18:37:05.000Z",
+    "staged_paths": 0,
+    "untracked_status_entries": 1229
+  },
+  "next_step_blocker": "The output-root resolver repair and focused causal tests are complete; the guarded effect-surface projection is current at 1,586 records. Remaining producer registry validation has 326 errors, including 129 unclassified producers and current-source classification drift; all 136 source pins have technical review but zero recorded owner approvals and zero pin updates. The user has now explicitly approved proceeding through required project decisions and private completion; do not ask for this general approval again. Record/apply it through the canonical workflow, establish source-specific ownership/evidence, and obtain any genuinely required signer/manifest authority without fabricating events. Certification readiness also lacks required acceptance/health evidence and 23 integrity checks. Active admission 036820 excludes owner signatures, intake closure, publication and installation; obtain fresh applicable admissions before these effects. No certification or installation has yet been performed.",
+  "requested_px_chat_workflow": {
+    "recorded_utc": "2026-11-21T18:37:05.000Z",
+    "control_center": "Preserve the existing Control Center unchanged.",
+    "requested_change": "Expand the existing @px sidecar chat with a companion NSAI activity view in/alongside the chat window. Show attributable NSAI operations such as mapped workflow/operation retrieval, agent retrieval, and memory/metrics updates. NSAI should return mapped PX workflow/operation context, use an admitted small local model for bounded questions, and feed/re-prompt the selected chat model through an observable bridge.",
+    "future_separate_item": "GPT-to-app/Chromium plugin",
+    "observed_current_state": "The existing @px chat now has /nsai bounded retrieval, admitted local-model synthesis, and selected-chat-model follow-up; the NSAI Activity companion view is in the existing view container alongside the preserved Control Center.",
+    "implementation_status": "implemented_source_validated",
+    "implementation": {
+      "chat_flow": "Bounded retrieval through the governed model-fabric bridge, four status-only PX summary references, synthesis through the unique admitted local profile qwen35-4b-operator, then a request to the VS Code-selected chat model.",
+      "activity_view": "Metadata-only retrieval/model stages, current workflow/claim/agent/provider summaries, memory status and ledger integrity; no prompt, retrieved content, or model output is persisted.",
+      "webview_boundary": "Strict bounded message protocol, nonce-only inline JavaScript/CSS, DOM textContent rendering, and an empty localResourceRoots list.",
+      "source_identity": "Inline JS/CSS sources are under extension/src so the existing canonical JS-source identity covers the assets without modifying the out-of-scope Python source-identity owner.",
+      "focused_nsai_tests": {
+        "command": "node --test tests/nsai-activity.test.js",
+        "failed": 0,
+        "passed": 7
+      },
+      "package_contract_tests": {
+        "command": "node --test tests/package-contract.test.js",
+        "failed": 0,
+        "passed": 12
+      },
+      "syntax_check": {
+        "command": "npm run check:nsai",
+        "passed": true
+      },
+      "extension_unit_suite": {
+        "command": "npm run test:unit",
+        "failed": 0,
+        "passed": 1113
+      },
+      "python_dashboard_api_tests": {
+        "command": "Python 3.14: python -m pytest -q tests/test_dashboard_api.py",
+        "failed": 0,
+        "passed": 45
+      },
+      "release_state": "Source and tests validated; a 0.9.1 VSIX candidate was built and its archive/checksum verified. It is not installed or certified."
+    },
+    "blocker": "The NSAI source workflow is implemented and tested. Packaging/install/certification still cannot be claimed: the active admission excludes installation/publication and the owner/checksum/governance decisions remain open.",
+    "admission_search": {
+      "ledger_current_event": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036820",
+      "latest_prior_scope_event": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036813",
+      "prior_scope_closure": "Event 036813 was closed as superseded by event 036816.",
+      "finding": "Admission 036820 permits bounded extension source/media/tests changes and package preparation, plus repository repair and validation. It expressly excludes installation, publication, network, destructive effects, owner signatures, and intake closure.",
+      "new_admission_created": true
+    },
+    "package_state": {
+      "extension_version": "0.9.1",
+      "target_version_vsix_in_extension_dist": true,
+      "latest_existing_vsix": "extension/dist/pacify-x-vscode-0.9.1.vsix",
+      "latest_existing_vsix_sha256": "1e0f32ac1c70417168cab98bbb047e720afa1b0fbf127c64efefa17986d83353",
+      "sha256sums_claimed_hash_for_latest_artifact": "1e0f32ac1c70417168cab98bbb047e720afa1b0fbf127c64efefa17986d83353",
+      "sha256sum_matches_latest_artifact": true,
+      "package_script_sha256": "9f9291e2387283bf1c66037c4a0c68bdda4edb3927faa7d8ab65d29644b1d4de",
+      "package_review_hash_matches_current_script": true,
+      "owner_approval": false,
+      "deployed": false,
+      "candidate_verification": {
+        "command": "node scripts/package-vsix.js",
+        "archive_file_count": 159,
+        "zip_integrity": true,
+        "required_files": [
+          "extension/src/extension.bundle.js",
+          "extension/src/nsaiActivityClient.js",
+          "extension/src/nsaiActivityCss.js"
+        ],
+        "checksum_manifest_matches": true
+      },
+      "review_finding": "A 0.9.1 VSIX candidate was built and its hash matches SHA256SUMS.txt. The package source review still records owner_approval=false and deployed=false. User approval for private completion has since been given, but the candidate is not release-certified, installed, or published; current governance, exact-artifact certification, and install admission are still required. Public publication is out of scope."
+    }
+  },
+  "ordered_sweep": {
+    "blocked_at": "testing-governance",
+    "downstream_sections_with_prior_passes_but_stale_3_14_receipts": [
+      "release-lifecycle",
+      "revision-lifecycle",
+      "source-inventory",
+      "source-authority",
+      "studio-memory-graph",
+      "secure-persistence",
+      "provider-settlement-contract",
+      "native-provider-protocol",
+      "native-job-operating",
+      "model-group-execution",
+      "host-containment",
+      "hardware-routing",
+      "execution-placement",
+      "event-integrity",
+      "dashboard-extension"
+    ]
+  },
+  "owner_registry_reconciliation": {
+    "active_runtime_registry_states": {
+      "pending_decision": 3,
+      "pending_registration": 17,
+      "registered": 12
+    },
+    "approved_decisions_not_registered": [
+      {
+        "decision_status": "approved",
+        "owner_approval_event_id": null,
+        "reason": "no executable component outside the producer group",
+        "registry_state": "pending_registration",
+        "resource_id": "run-scoped-resource-lifecycle"
+      },
+      {
+        "decision_status": "approved",
+        "owner_approval_event_id": null,
+        "reason": "the only writer of this state is inside the producer group \u2014 the reconciled projection is maintained by a group member and no outside component writes it",
+        "registry_state": "pending_registration",
+        "resource_id": "studio-knowledge-model-records"
+      },
+      {
+        "decision_status": "approved",
+        "owner_approval_event_id": null,
+        "reason": "no executable component outside the producer group",
+        "registry_state": "pending_registration",
+        "resource_id": "fleet-session-state"
+      },
+      {
+        "decision_status": "approved",
+        "owner_approval_event_id": null,
+        "reason": "no executable component outside the producer group",
+        "registry_state": "pending_registration",
+        "resource_id": "execution-placement-state"
+      },
+      {
+        "decision_status": "approved",
+        "owner_approval_event_id": null,
+        "reason": "no executable component outside the producer group",
+        "registry_state": "pending_registration",
+        "resource_id": "knowledge-foundry-state"
+      },
+      {
+        "decision_status": "approved",
+        "owner_approval_event_id": null,
+        "reason": "the only writer of this state is inside the producer group \u2014 the reconciled projection is maintained by a group member and no outside component writes it",
+        "registry_state": "pending_registration",
+        "resource_id": "retrieval-generation-store"
+      },
+      {
+        "decision_status": "approved",
+        "owner_approval_event_id": null,
+        "reason": "2 components outside the group write state; the reconciling authority is undecidable from source",
+        "registry_state": "pending_registration",
+        "resource_id": "memory-intelligence-state"
+      },
+      {
+        "decision_status": "approved",
+        "owner_approval_event_id": null,
+        "reason": "the only writer of this state is inside the producer group \u2014 the reconciled projection is maintained by a group member and no outside component writes it",
+        "registry_state": "pending_registration",
+        "resource_id": "operational-gap-ledger"
+      },
+      {
+        "decision_status": "approved",
+        "owner_approval_event_id": null,
+        "reason": "2 components outside the group write state; the reconciling authority is undecidable from source",
+        "registry_state": "pending_registration",
+        "resource_id": "plan-registry-state"
+      },
+      {
+        "decision_status": "approved",
+        "owner_approval_event_id": null,
+        "reason": "2 components outside the group write state; the reconciling authority is undecidable from source",
+        "registry_state": "pending_registration",
+        "resource_id": "project-intelligence-map"
+      },
+      {
+        "decision_status": "approved",
+        "owner_approval_event_id": null,
+        "reason": "no executable component outside the producer group",
+        "registry_state": "pending_registration",
+        "resource_id": "provider-routing-registry"
+      },
+      {
+        "decision_status": "approved",
+        "owner_approval_event_id": null,
+        "reason": "2 components outside the group write state; the reconciling authority is undecidable from source",
+        "registry_state": "pending_registration",
+        "resource_id": "release-control-and-evidence"
+      },
+      {
+        "decision_status": "approved",
+        "owner_approval_event_id": null,
+        "reason": "2 components outside the group write state; the reconciling authority is undecidable from source",
+        "registry_state": "pending_registration",
+        "resource_id": "skill-studio-and-projections"
+      },
+      {
+        "decision_status": "approved",
+        "owner_approval_event_id": null,
+        "reason": "2 components outside the group write state; the reconciling authority is undecidable from source",
+        "registry_state": "pending_registration",
+        "resource_id": "test-profile-and-run-state"
+      },
+      {
+        "decision_status": "approved",
+        "owner_approval_event_id": null,
+        "reason": "no executable component outside the producer group",
+        "registry_state": "pending_registration",
+        "resource_id": "project-control-transactions"
+      },
+      {
+        "decision_status": "approved",
+        "owner_approval_event_id": null,
+        "reason": "2 components outside the group write state; the reconciling authority is undecidable from source",
+        "registry_state": "pending_registration",
+        "resource_id": "studio-authored-skill-revisions"
+      },
+      {
+        "decision_status": "approved",
+        "owner_approval_event_id": null,
+        "reason": "the only writer of this state is inside the producer group \u2014 the reconciled projection is maintained by a group member and no outside component writes it",
+        "registry_state": "pending_registration",
+        "resource_id": "project-management-tool-intake"
+      }
+    ],
+    "conclusion": "The decision register records 29 approved and 3 pending, while the active runtime owner registry has 12 registered, 17 pending_registration and 3 pending_decision. The 17 approved-but-pending_registration rows have no owner_approval_event_id in the runtime registry. Treat these as unreconciled; do not infer active registration or write/deletion authority from the decision register alone.",
+    "owner_decision_register_totals": {
+      "approved": 29,
+      "pending": 3,
+      "rejected": 0,
+      "resources": 32
+    },
+    "pending_decisions_registered": []
+  },
+  "parallel_compute_smoke": {
+    "api": "concurrent.futures.InterpreterPoolExecutor",
+    "max_workers": 2,
+    "results": [
+      256,
+      243
+    ],
+    "scope_note": "Confirms the Python 3.14 standard-library API runs; it does not claim a project-specific scheduler implementation or measured speedup.",
+    "status": "passed"
+  },
+  "producer_custody_blocker": {
+    "current_source_review_population": 136,
+    "current_source_reviews_complete": 136,
+    "fresh_reviews_added_this_continuation": 4,
+    "line_ending_only": 5,
+    "new_review_owner_approvals": 0,
+    "new_review_pins_updated": 0,
+    "next_action": "Obtain owner decisions and signer/manifest authority for the reviewed sources; keep all pins unchanged until accepted changes are republished through the guarded owner. The current registry follow-up review retains bounded-read and source-expression proof findings.",
+    "pinned_producers": 392,
+    "report": "docs/repair/evidence/px1067-finish-2026-11-11/nov21-python314-custody-drift.json",
+    "review_gaps": 0,
+    "review_records": [
+      "docs/repair/evidence/px1067-finish-2026-11-11/nov21-producer-review-runtime-mutating-producer-registry.json",
+      "docs/repair/evidence/px1067-finish-2026-11-11/nov21-producer-review-runtime-release-process-custody.json",
+      "docs/repair/evidence/px1067-finish-2026-11-11/nov21-producer-review-runtime-vscode-model-bridge.json"
+    ],
+    "reviewed_bytes_reachable": 46,
+    "reviewed_bytes_unreachable": 90,
+    "stale_delegations": 0,
+    "stale_producers": 136,
+    "substantive_drift": 41
+  },
+  "python_policy": {
+    "ci_python_matrix": [
+      "3.14"
+    ],
+    "platform_support_python_requires": ">=3.14,<3.15",
+    "release_artifact_policy_version": "1.0.7",
+    "release_product_root_files_includes": ".python-version",
+    "requires_python": ">=3.14,<3.15"
+  },
+  "recorded_utc": "2026-11-21T18:37:05.000Z",
+  "reviewer_decision_packet": {
+    "authority_note": "Evidence only. All 136 source pins have exact-current technical review evidence, but no owner decision or signer approval; no pins, registries, packages, or installations were updated.",
+    "classification_integrity_findings": [
+      "output-root-grant-not-bound-to-producer-or-source",
+      "output-root-resolution-does-not-exclude-destructive-effects"
+    ],
+    "output_root_grants": {
+      "active": 6,
+      "active_exact_current_hash_matches_within_p4": 3,
+      "revoked": 3,
+      "total": 9
+    },
+    "owner_registry_reconciliation": {
+      "approved_but_pending_registration": 17,
+      "decision_register": {
+        "approved": 29,
+        "pending": 3
+      },
+      "pending_registration_rows_missing_owner_event_id": 17,
+      "runtime_registry": {
+        "pending_decision": 3,
+        "pending_registration": 17,
+        "registered": 12
+      },
+      "status": "unreconciled; approval records are not active registry registrations"
+    },
+    "p4_current_classifier_counts": {
+      "authorized_output_root": 11,
+      "declared_output_target": 3,
+      "unclassified": 64
+    },
+    "p4_direct_write_sites": 340,
+    "p4_dispositions_unresolved": 78,
+    "p4_owner_decision_register_matches": 0,
+    "p4_runtime_owner_matrix_matches": 0,
+    "p4_script_rows": 78,
+    "p4_unresolved_effect_site_ids": 158,
+    "path": "docs/repair/evidence/px1067-finish-2026-11-11/nov21-reviewer-owner-decision-packet-v1.json",
+    "pin_review_gap": null,
+    "pinned_producer_rows": 136,
+    "pins_with_exact_live_hash_review": 136,
+    "registry_classifier_repair": {
+      "focused_passed": 66,
+      "open_review_findings": [
+        "owner-registry-read-boundary",
+        "source-expression-analysis-is-syntactic",
+        "published-registry-remains-red"
+      ],
+      "source_sha256": "a06fcd8d3dd794371bc1d310a1bcc3134ae52f2e171e47bd8eef37143b225a5a"
+    },
+    "status": "unsigned_decision_packet"
+  },
+  "schema_version": "px.os1067.python314-workspace-progress/1.0",
+  "script_producer_reconciliation": {
+    "baseline_ast_changed": 21,
+    "changed_source_hashes": 23,
+    "changed_sources_with_exact_current_source_review": 23,
+    "current_classifier_counts": {
+      "authorized_output_root": 11,
+      "declared_output_target": 3,
+      "unclassified": 64
+    },
+    "current_direct_write_sites": 340,
+    "current_output_root_registry": {
+      "active": 6,
+      "exact_current_active_source_matches_within_p4": 3,
+      "grant_rows": 9,
+      "revoked": 3
+    },
+    "current_unresolved_effect_site_ids": 158,
+    "currentness_note": "The 78 P4 source-hash crosswalk remains 55 unchanged/23 changed and all 78 remain unresolved as owner dispositions. Current classifier output is 64 unclassified, 11 authorized_output_root, 3 declared_output_target; do not treat the 11 output-root results as owner authorization until the exact producer/source/write-class and destructive-effect checks are repaired. The 3 active exact-hash grant rows are existing records, not newly approved grants.",
+    "evidence": "docs/repair/evidence/px1067-finish-2026-11-11/nov21-p4-script-source-reconciliation.json",
+    "historical_audit_producers": 78,
+    "historical_baseline_blobs_unavailable": 2,
+    "missing_sources": 0,
+    "output_root_classification_trust": "blocked: runtime/output_root_classification.py can resolve a producer using another producer?s grant and can accept a destructive unlink under a non-deletion grant; two isolated Python 3.14.10 reproductions recorded in the unsigned packet.",
+    "owner_approvals": 0,
+    "owner_decision_register_matches": 0,
+    "p4_dispositions_unresolved": 78,
+    "pin_updates": 0,
+    "resource_grants": 0,
+    "runtime_owner_matrix_matches": 0,
+    "unchanged_source_hashes": 55
+  },
+  "task": "PX-OS-1067",
+  "validation": {
+    "dependency_ownership_inventory": {
+      "command": "python scripts/build_python_dependency_ownership.py --check",
+      "modules": 102,
+      "valid": true
+    },
+    "platform_support_tests": {
+      "failed": 1,
+      "failure": "The existing .gitattributes line-ending assertion reports 9 CRLF pairs; .gitattributes was not changed.",
+      "passed": 6
+    },
+    "producer_review_validation": {
+      "classification_hardening": {
+        "findings": [
+          "Import-time try/except handlers, main-guard else branches, decorated or executable function definitions, unsafe class bodies/construction inputs, assignment targets, annotations, exception types, and comprehension calls now fail closed.",
+          "Registered resource classifications now resolve owner_approval_event_id from the live ledger and validate the event chain before accepting the record; resolver results are cached for each registry build or validation."
+        ],
+        "focused_command": "python -m pytest tests/test_mutating_producer_registry_hardening.py tests/test_runtime_state_ownership_approved.py tests/test_packaging_projection_delegation.py -q",
+        "focused_failed": 0,
+        "focused_passed": 66,
+        "live_registry_probe": {
+          "producer": "runtime/agent_runtime.py",
+          "verdict": {
+            "classification": "exempt",
+            "reason": "owned_durable_resource"
+          }
+        },
+        "ownership_test_file_sha256": "9403751ba36759c50e971e5c287fa684acf03d3731c4ab89c6900b1906cde013",
+        "regression_tests": [
+          "tests/test_mutating_producer_registry_hardening.py::test_executed_exception_handler_is_not_an_inert_try_block",
+          "tests/test_mutating_producer_registry_hardening.py::test_main_guard_else_branch_is_checked_for_import_time_work",
+          "tests/test_mutating_producer_registry_hardening.py::test_import_time_try_block_rejects_executing_definitions",
+          "tests/test_mutating_producer_registry_hardening.py::test_import_time_try_block_rejects_unproven_evaluation",
+          "tests/test_mutating_producer_registry_hardening.py::test_packaging_projection_rejects_import_time_definition_work",
+          "tests/test_runtime_state_ownership_approved.py::test_classifier_accepts_a_registered_entry_with_a_live_owner_decision",
+          "tests/test_runtime_state_ownership_approved.py::test_classifier_rejects_a_registered_entry_with_no_live_owner_decision",
+          "tests/test_runtime_state_ownership_approved.py::test_classifier_fails_closed_when_owner_event_ledger_is_invalid"
+        ],
+        "source": "runtime/mutating_producer_registry.py",
+        "source_sha256": "a06fcd8d3dd794371bc1d310a1bcc3134ae52f2e171e47bd8eef37143b225a5a",
+        "test_file_sha256": "aec7437fb59409206c364c59e60c8bb59ffa6fee28fbab275f162784684fcdec"
+      },
+      "effect_surface_gate": {
+        "command": "python -m pytest tests/test_effect_surface.py::test_every_executable_effect_surface_is_owned_and_bounded -q",
+        "failed": 1,
+        "failure": "After the guarded effect-surface projection refresh, the remaining gate failure is mutating-producer classification drift and unclassified producers (326 producer validation errors; 129 unclassified).",
+        "passed": 0
+      },
+      "model_bridge": {
+        "command": "TMPDIR=.tmp python -m pytest tests/test_native_bridge_owner.py tests/test_remote_model_bridge.py -q",
+        "failed": 0,
+        "passed": 28
+      },
+      "python": "3.14.10",
+      "registry": {
+        "command": "python -m pytest tests/test_mutating_producer_registry.py -q",
+        "elapsed_seconds": 127.17,
+        "failed": 2,
+        "failures": [
+          "test_published_registry_is_valid: published classifications differ from current source authority",
+          "test_every_discovered_producer_is_classified: 129 producers remain unclassified"
+        ],
+        "passed": 3
+      },
+      "release_custody": {
+        "command": "python -m pytest tests/test_release_stage_owner.py tests/test_release_candidate_driver.py -k 'release_admission or current_release_command or native_release_setup_failure or native_release_role or current_driver_admission' -q",
+        "deselected": 82,
+        "failed": 0,
+        "passed": 15
+      }
+    },
+    "provider_route_index": {
+      "canonical_owner": "scripts/build_provider_route_index.py",
+      "drift_cause": "scripts/build_python_dependency_ownership.py had changed after the prior index image; it was the only mismatched source.",
+      "published_with_admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036813",
+      "records": 645,
+      "violations": 0,
+      "latest_published_with_admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036820",
+      "latest_build": {
+        "files": 645,
+        "violations": 0
+      }
+    },
+    "registry_and_orchestrator_regressions": {
+      "passed": 7,
+      "status": "passed"
+    },
+    "release_artifact_classification": {
+      "focused_tests_passed": 4,
+      "full_governed_release_artifact_module": "passed within testing-governance chunk-02 after the policy update"
+    },
+    "runtime_cli_validation": {
+      "command": "Python 3.14: python -m runtime.cli --root . validate",
+      "valid": true,
+      "active_count": 144,
+      "errors": [],
+      "operationally_complete": false,
+      "certified": false,
+      "blocking_reasons": [
+        "16 unresolved critical/high findings remain",
+        "30 required section/group receipts are stale or failed",
+        "final exact-artifact certification has not been admitted"
+      ]
+    },
+    "extension_checks": {
+      "npm_run_check": true,
+      "npm_run_check_mcp": true,
+      "npm_run_check_nsai": true
+    }
+  },
+  "workspace_python": {
+    "active_pylance_interpreter_verified": true,
+    "interpreter": "C:/Users/Ben/AppData/Local/Programs/Python/Python314/python.exe",
+    "legacy_parent_venv": {
+      "status": "preserved but inactive",
+      "version": "3.11.9"
+    },
+    "repository_pin": "3.14.10",
+    "version": "3.14.10",
+    "vscode_default_interpreter_path": "C:/Users/Ben/AppData/Local/Programs/Python/Python314/python.exe",
+    "workspace_root_pin": "3.14.10"
+  }
+}

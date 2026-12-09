@@ -1,0 +1,20 @@
+import sys,json,hashlib,subprocess
+from pathlib import Path
+root=Path(sys.argv[1]);workspace=Path(sys.argv[2]);sys.path.insert(0,str(root))
+from runtime.tool_intake import execute_scanner
+scanner=workspace/'inert-scanner.exe';scanner.write_bytes(b'Inert fixture, never executed')
+project=workspace/'project';project.mkdir()
+rows=[]
+for label,allowed,enforced in [('forged-true',False,True),('truthy-string',False,'yes'),('truthy-integer',False,1),('nonbool-zero',0,False),('nonbool-one',1,False),('nonbool-string','false',False),('nonbool-list',[],False),('nonbool-map',{},False),('explicit-deny-unavailable',False,False),('explicit-allow-control',True,False)]:
+ calls=[]
+ def runner(argv,**kwargs):
+  calls.append({'argv':argv,'network_hint':kwargs['env'].get('ENGINEERING_BOOTSTRAP_NETWORK')})
+  return subprocess.CompletedProcess(argv,0,stdout='fixture-scanner 1.0' if argv[-1]=='--version' else '{}',stderr='')
+ error=None;result=None
+ try:result=execute_scanner([str(scanner),'--scan'],project=project,approved_executable=scanner,corpus_digest='a'*64,network_allowed=allowed,network_isolation_enforced=enforced,runner=runner)
+ except Exception as exc:error=type(exc).__name__+': '+str(exc)
+ expected_refusal=label!='explicit-allow-control'
+ satisfied=(error is not None and not calls) if expected_refusal else (error is None and len(calls)==2 and result['status']=='pass')
+ rows.append({'case':label,'network_allowed':allowed,'network_isolation_enforced':enforced,'runner_calls':calls,'error':error,'result':result,'expected_refusal_before_any_runner':expected_refusal,'invariant_satisfied':satisfied})
+report={'kind':'independent_causal_review','card':'PX-AUD-047','source_sha256':hashlib.sha256((root/'runtime/tool_intake.py').read_bytes()).hexdigest(),'real_scanner_executed':False,'network_executed':False,'cases':rows,'failed_invariants':[r['case'] for r in rows if not r['invariant_satisfied']]}
+(workspace/'report.json').write_text(json.dumps(report,indent=2),encoding='utf-8');print(json.dumps(report,indent=2));assert not report['failed_invariants'],str(report['failed_invariants'])

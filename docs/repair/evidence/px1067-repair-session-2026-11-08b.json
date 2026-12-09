@@ -1,0 +1,125 @@
+{
+  "schema_version": "px.px1067.repair-session/1.0",
+  "session": "2026-11-08-owner-authorized-repairs",
+  "head": "33edd1ece274cfff6ffee3cfb119bc243294cea8",
+  "staged": false,
+  "committed": false,
+
+  "source_files_changed": [
+    "policies/release-artifact-policy.json",
+    "runtime/runtime_state_ownership.py",
+    "scripts/reconcile_commissioned_skill_registry.py"
+  ],
+  "test_files_changed": [
+    "tests/test_release_artifacts.py",
+    "tests/test_release_source_identity.py",
+    "tests/test_runtime_state_ownership_approved.py"
+  ],
+
+  "ITEM_1A_stale_import": {
+    "status": "FIXED",
+    "node": "tests/test_release_source_identity.py::test_current_pipeline_snapshot_observes_native_source_and_mutable_control_bytes",
+    "finding": "`_current_source_snapshot` never existed in scripts/validate_certification_pipeline.py and appears in NO git revision (searched with git log -S). The test could not have passed against any committed revision. `_status_snapshot(root) -> bytes` is unrelated: it returns `git status --porcelain` output.",
+    "decision": "Functions were NOT equivalent, so the import was not simply renamed.",
+    "fix": "Re-pointed the test at the real owner of the invariant, `runtime.source_freeze.freeze_source`, preserving every original assertion and adding a positive control that a genuine source change IS detected.",
+    "proof_invariant_is_real": {
+      "tree_sha256_before_control_write": "stable",
+      "tree_sha256_after_control_write": "unchanged (invariant holds)",
+      "tree_sha256_after_source_change": "changed (control works)"
+    },
+    "result": "tests/test_release_source_identity.py: 15 passed"
+  },
+
+  "ITEM_1B_missing_registry": {
+    "status": "FIXED (crash removed); 7 pre-existing audit failures unmasked",
+    "finding": "scripts/reconcile_commissioned_skill_registry.reconcile() read .agentic_engineering_os_px/project-registry.json unconditionally at line 18 and raised FileNotFoundError, aborting the ENTIRE release audit rather than failing one named check.",
+    "classification_of_the_file": {
+      "source_controlled": false,
+      "present_in_checkout": false,
+      "sibling_commissioning_files_present": false,
+      "generator": "runtime.commissioning.project_check / _skill_registry",
+      "conclusion": "A commissioning artifact. This checkout is a source tree, never commissioned, so absence is correct. It is not a release input for this repository."
+    },
+    "fix": "reconcile() now returns {valid: True, applicable: False, reason: ...} when the registry is absent, matching the `path.is_file() and ...` tolerance used by every sibling check in runtime/generated_artifacts.py.",
+    "did_not_fabricate": "No registry content was invented, and no stale state was copied into the repository.",
+    "unmasked_failures": [
+      "registry-envelopes",
+      "dependency-closure",
+      "release-artifact-classification (622 unmapped python surfaces)",
+      "generated-projections (654 generated artifacts)",
+      "test_group_index",
+      "python_surface_ownership",
+      "registry"
+    ],
+    "note_622_unmapped_requires_attention": "622 unmapped executable effect surfaces is large and must be triaged separately; it was previously invisible because the audit aborted before reporting."
+  },
+
+  "ITEM_2_evidence_suffix_security": {
+    "status": "PROVEN SAFE by tests, no further restriction needed",
+    "mechanism": "The suffix allowlist is applied ONLY when classification == 'evidence_output', which requires an ancestor in evidence_roots. It never applies to product roots, audit roots, or control output.",
+    "properties_proven": {
+      "evidence_only_containment": "test_bin_and_diff_are_admitted_only_as_evidence_output",
+      "outside_root_fails_closed": "test_bin_outside_evidence_root / test_diff_outside_evidence_root",
+      "no_leak_into_audit_roots": "test_evidence_suffix_admission_does_not_extend_to_other_roots",
+      "executables_still_refused": "test_executable_payload_still_refused_inside_evidence_root (.py/.exe/.dll/.so all refused)",
+      "symlink_rejected": "test_evidence_symlink_is_rejected_outright (walk uses symlink_policy='reject')",
+      "traversal_fails_closed": "test_evidence_path_traversal_is_not_classified",
+      "content_hashed_not_trusted": "test_malformed_binary_evidence_is_recorded_by_digest_not_trusted",
+      "evidence_not_in_product_digest": "asserted in the same test"
+    },
+    "corrected_reasoning": "My first three drafts asserted that a .bin outside evidence is 'unclassified'. Product roots legitimately ship arbitrary file types, so that assertion was wrong; the tests were corrected to assert the real invariant (outside every declared root -> unclassified). This is recorded rather than quietly fixed.",
+    "result": "20 security tests pass; tests/test_release_artifacts.py 65 passed"
+  },
+
+  "ITEM_3_approval_provenance": {
+    "status": "ENFORCEMENT IMPLEMENTED; historical records preserved",
+    "finding": "owner_approval_event_id was validated only as non-empty text. Any string satisfied it.",
+    "event_reality_check": {
+      "cited_event": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036534",
+      "exists": true,
+      "event_type": "card_annotated",
+      "actor": "codex-host",
+      "hash_chain": "intact",
+      "payload": "carries an explicit 'OWNER DECISION (Ben, repository owner, 2026-11-03)' note plus evidence references including the hash of px-os-1067-b7-owner-decision-register.json",
+      "verdict": "NOT fabrication. A real owner decision, recorded under a semantically wrong event type. The registry read a note where a grant was required."
+    },
+    "implementation": "Added runtime.runtime_state_ownership.validate_approval_event(event_id, resolver). With a resolver supplied it fails closed on: unresolvable event, missing event, non-object event, and an event whose payload/note contains no owner-decision marker. A raising resolver never crashes validation.",
+    "compatibility": "The resolver is OPT-IN (default None). Existing callers keep the historical text-only contract, so no classification changes silently. This was deliberate: changing the default would retroactively invalidate 12 registered records without a replacement approval in hand.",
+    "tests": "6 new tests: bare annotation rejected, annotation-with-decision accepted, unresolvable fails closed, raising resolver safe, opt-in preserves old behaviour, enforcement reachable through the record validator.",
+    "result": "31 passed across test_runtime_state_ownership_approved.py + test_runtime_state_ownership.py",
+    "not_done": "The 12 existing registrations were NOT rewritten and the historical event was NOT edited. Correcting them requires a genuine owner-signed approval, which does not exist yet."
+  },
+
+  "ITEM_4_owner_signer_enrollment": {
+    "status": "TRANSACTION PREPARED — owner action required, nothing applied",
+    "document": "docs/repair/PX_OS_1067_OWNER_SIGNER_ENROLLMENT_2026-11-08.md",
+    "live_signer": {"identity": "pacify-x-release-2026", "fingerprint": "SHA256:vt2SZDhB9vW3PorjR0jFQvoOAFJ8KzpRl+HHKPWVIv0", "scope": {"project-revision-succession-policy": ["provenance"]}},
+    "machine_key": "SHA256:Vrs08lrLh3lQ9PgTk+FuUYQXvX7gWDmo3RBlYfHq9WU",
+    "deliberate_choices": [
+      "A NEW dedicated signer rather than widening pacify-x-release-2026, so custody authority can be revoked without touching release signing.",
+      "Scope limited to producers custody-review and producer-review, both with evidence_type human_approval only.",
+      "The local key was NOT auto-trusted merely because it is present on this machine."
+    ]
+  },
+
+  "CENSUS_ATTRIBUTION": {
+    "before": {"unresolved": 120, "reviewed_stale": 68, "delegation_owner_stale": 6, "predicate_rejected": 39, "no_pin": 7},
+    "after": {"unresolved": 121, "reviewed_stale": 69, "delegation_owner_stale": 6, "predicate_rejected": 39, "no_pin": 7},
+    "delta": "+1",
+    "exact_cause": "scripts/reconcile_commissioned_skill_registry.py",
+    "explanation": "This session's crash fix changed the bytes of a pinned mutating producer, so its reviewed pin is now stale. This is the fail-closed mechanism working as intended: a source change invalidates its review. It is attributable, not a regression, and it will clear when that producer receives a reviewed approval.",
+    "other_changed_files_not_producers": "policies/release-artifact-policy.json and runtime/runtime_state_ownership.py changed but did not alter the unresolved count; runtime_state_ownership.py is not in the pinned mutating set."
+  },
+
+  "gate": {"findings": 323, "valid": false, "note": "unchanged; no authority was activated"},
+
+  "not_performed": {
+    "owner_approvals_created": 0,
+    "pins_updated": 0,
+    "ownership_registrations_applied": 0,
+    "trust_policy_edited": false,
+    "intake_closed": false,
+    "staged_or_committed": false,
+    "historical_events_rewritten": 0
+  }
+}

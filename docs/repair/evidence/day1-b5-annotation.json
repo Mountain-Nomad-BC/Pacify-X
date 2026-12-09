@@ -1,0 +1,25 @@
+{
+  "gap_id": "PX-OS-1067",
+  "note": "B5 RECORDED (ADR-only acceptance). ADR-REV1XX-PREVERDICT-POPULATION-001 status changed from proposed to accepted as an architecture decision record only, following the FRESH-VALIDATION-001 precedent. It is NOT registered in policies/policy_index.json and is NOT gate-enforced. A circular audit population remains an evidence-integrity concern that must be reported explicitly. No mechanism implemented, no policy-index entry, no automatic gate failure.",
+  "evidence": [
+    {
+      "claim": "The precedent is unambiguous: ADR-REV1XX-FRESH-VALIDATION-001 is accepted as a docs/adr markdown file and is absent from policies/policy_index.json, which indexes runtime policies only.",
+      "reference": "policies/policy_index.json"
+    },
+    {
+      "claim": "The ADR premise remains proven and unaddressed: all 123 live scripts/ producers were attributed to batch 2 by the overlay and none to an earlier audit, so population cannot be derived from accepted verdicts.",
+      "reference": "docs/repair/evidence/day1-d4-adr-validation.py.txt"
+    },
+    {
+      "claim": "ADR-only means invalid population evidence must still be reported, not represented as valid; no implementation is authorised by this acceptance.",
+      "reference": "docs/adr/ADR-REV1XX-PREVERDICT-POPULATION-001.md"
+    }
+  ],
+  "patch": {
+    "completion_evidence": [
+      "B5 RECORDED: the pre-verdict population ADR is accepted as an ADR only, matching the existing accepted precedent, with no policy-index entry and no gate enforcement.",
+      "A circular audit population remains an evidence-integrity concern to be reported explicitly rather than a gate failure.",
+      "No implementation of the snapshot mechanism was made under this acceptance."
+    ]
+  }
+}

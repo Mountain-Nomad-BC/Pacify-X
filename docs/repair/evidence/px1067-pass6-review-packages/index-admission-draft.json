@@ -1,0 +1,30 @@
+{
+  "status": "DRAFT_NOT_ADMITTED_NOT_EXECUTED",
+  "decision_required": "D6 owner/stage authorization after explicit intake closure and repair freeze.",
+  "exact_write_scopes": [
+    "registry",
+    ".agentic_engineering_os_px/runtime-core",
+    ".agentic_engineering_os_px/resource-lifecycle"
+  ],
+  "why": "Guarded publisher requires all three exact roots; a repository-root scope is insufficient.",
+  "command_template": [
+    ".venv-repair/Scripts/python.exe",
+    "scripts/build_test_group_index.py",
+    "--admission-event-id",
+    "<future-current-admission-id>"
+  ],
+  "prerequisites": [
+    "Explicit intake closure and campaign-authorized reconciliation stage.",
+    "Fresh predecessor-bound checkpoint and exact single-effect admission; independently guard every effect.",
+    "Capture actual source/test dependency denominator, parser identity and AST budget before publication.",
+    "Use owned process/workspace supervision; verify receipt, lease/intent settlement and process closure."
+  ],
+  "rollback": "Before activation retain existing projection image and source identity; use governed publication for any rollback. Do not delete evidence or bypass stage checks.",
+  "input_sha256": {
+    "scripts/build_test_group_index.py": "3358a43e48c956f6af7570c153533969353265ed8bfb36abc71d247b2708afc4",
+    "runtime/test_profiles.py": "cd176e68f18ad436fc70eb814e2956dc17c8598ccb1a28df7dbcc0b1b92ef62e",
+    "runtime/verification_inputs.py": "baaad2c39a9aa914c24b084e45503659bda79228b7a7c53334fdcc83dd8ba929",
+    "runtime/guarded_registry_projection.py": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+    "registry/test_group_index.json": "e6760877347155fddeb93f1bf35fa5c803730cee134f98a19ce5ad7761b9d415"
+  }
+}

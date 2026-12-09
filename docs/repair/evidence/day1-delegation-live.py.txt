@@ -1,0 +1,13 @@
+import sys
+sys.path.insert(0,".")
+from pathlib import Path
+from runtime.effect_surface import discover_effect_surfaces
+src = Path("docs/repair/evidence/day1-delegation-fixtures.py.txt").read_text(encoding="utf-8")
+# Reconfirm the nine live ledger-delegating scripts are still not producers.
+import subprocess
+nine = subprocess.run(["git","grep","-l","append_events\\|append_chained_event","--","scripts/*.py"],capture_output=True,text=True).stdout.split()
+producers = {r["path"] for r in discover_effect_surfaces(Path(".").resolve())}
+print("scripts/ files referencing the ledger owner:", len(nine))
+for p in sorted(nine):
+    name = p.rsplit(":",1)[-1]
+    print(f"  {'PRODUCER' if name in producers else 'not a producer':15s} {name}")

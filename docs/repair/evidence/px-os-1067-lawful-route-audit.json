@@ -1,0 +1,3842 @@
+{
+ "census": "docs/repair/evidence/px-os-1067-census-2026-11-04j.json",
+ "gap_id": "PX-OS-1067",
+ "method": "The repository's own predicate is evaluated over the canonical filesystem mutation rows for each unresolved producer. 'qualified' means every durable destination was established as caller-selected, which is the population an output-root grant can lawfully cover. Every other verdict needs an owner decision, not another engineering pass.",
+ "predicate": "declared_output_target/2",
+ "rows": [
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/agent_fleet_controls.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "text.replace",
+     "line": 52,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "text"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/airllm_runtime.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "opener.open",
+     "line": 124,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "opener"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/capability_routing.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "item.replace",
+     "line": 319,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "item"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/cli.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": []
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/completion_controls.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "datetime.min.replace",
+     "line": 521,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "datetime.min"
+    },
+    {
+     "call": "datetime.max.replace",
+     "line": 522,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "datetime.max"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": false,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 1,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/confined_output.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found",
+    "destructive site(s) present; governed only by reclamation/lifecycle registration"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "_shutil.move",
+     "line": 65,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "_shutil"
+    },
+    {
+     "call": "os.replace",
+     "line": 83,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "temporary.open",
+     "line": 79,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "temporary"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/contracts.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "replace",
+     "line": 94,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "unquote(raw_part).replace('~1', '/')"
+    },
+    {
+     "call": "replace",
+     "line": 94,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "unquote(raw_part).replace('~1', '/')"
+    },
+    {
+     "call": "replace",
+     "line": 1017,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "relative.removeprefix('contracts/').removesuffix('.schema.json')"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/coverage_assurance.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "path.replace",
+     "line": 108,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/declared_output_target.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "replace",
+     "line": 459,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "value.lstrip('-')"
+    },
+    {
+     "call": "replace",
+     "line": 406,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "options[-1].lstrip('-')"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": false,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 2,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:output_dir",
+    "caller_parameter:work_dir"
+   ],
+   "path": "runtime/evidence_custody.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 274 target_origin_not_callable_to_parameter_or_temp; line 224 target_origin_not_callable_to_parameter_or_temp; line 239 target_origin_not_callable_to_parameter_or_temp; line 271 target_origin_not_callable_to_parameter_or_temp; line 271 target_origin_not_callable_to_parameter_or_temp; line 266 target_origin_not_callable_to_parameter_or_temp",
+    "destructive site(s) present; governed only by reclamation/lifecycle registration"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "os.replace",
+     "line": 274,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "bundle.open",
+     "line": 224,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "bundle"
+    },
+    {
+     "call": "row.filename.replace",
+     "line": 239,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "row.filename"
+    },
+    {
+     "call": "archive.open",
+     "line": 271,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "archive"
+    },
+    {
+     "call": "target.open",
+     "line": 271,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "target"
+    },
+    {
+     "call": "row.filename.replace",
+     "line": 266,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "row.filename"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/execution_placement.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "prepared.write_text",
+     "line": 178,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "prepared"
+    },
+    {
+     "call": "os.replace",
+     "line": 181,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "prepared.write_text",
+     "line": 628,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "prepared"
+    },
+    {
+     "call": "os.replace",
+     "line": 629,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:authorization"
+   ],
+   "path": "runtime/gremlin/admin.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 121 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "self.expires_at_utc.replace",
+     "line": 121,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "self.expires_at_utc"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/gremlin/containment.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "package.write",
+     "line": 691,
+     "reason": "write_receiver_not_proven",
+     "target": "package"
+    },
+    {
+     "call": "package.write",
+     "line": 692,
+     "reason": "write_receiver_not_proven",
+     "target": "package"
+    },
+    {
+     "call": "package.write",
+     "line": 693,
+     "reason": "write_receiver_not_proven",
+     "target": "package"
+    },
+    {
+     "call": "package.write",
+     "line": 697,
+     "reason": "write_receiver_not_proven",
+     "target": "package"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:relative"
+   ],
+   "path": "runtime/gremlin/deviation.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 86 target_origin_not_callable_to_parameter_or_temp; line 108 write_receiver_not_proven; line 120 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "replace",
+     "line": 86,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "self.manifest.created_at_utc[:10]"
+    },
+    {
+     "call": "self.write",
+     "line": 108,
+     "reason": "write_receiver_not_proven",
+     "target": "self"
+    },
+    {
+     "call": "hashes_path.write_text",
+     "line": 120,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "hashes_path"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/gremlin/recovery_verifier_console.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "self._output.write",
+     "line": 54,
+     "reason": "write_receiver_not_proven",
+     "target": "self._output"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/isolated_sandbox.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "target.open",
+     "line": 242,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "target"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:spec"
+   ],
+   "path": "runtime/knowledge_foundry.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 1016 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "path.open",
+     "line": 1016,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/librarian_answer.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "right.replace",
+     "line": 87,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "right"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/llama_cpp_capabilities.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": []
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/member_execution.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "execution_context.deadline_utc.replace",
+     "line": 148,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "execution_context.deadline_utc"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:path"
+   ],
+   "path": "runtime/memory_intelligence.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 1096 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "os.replace",
+     "line": 1096,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/model_protocol_translate.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "replace",
+     "line": 178,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "text.replace('\\r\\n', '\\n')"
+    },
+    {
+     "call": "text.replace",
+     "line": 178,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "text"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": false,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 2,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:path"
+   ],
+   "path": "runtime/operational_gap_ledger.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 3445 target_origin_not_callable_to_parameter_or_temp; line 2234 target_origin_not_callable_to_parameter_or_temp; line 2794 target_origin_not_callable_to_parameter_or_temp; line 3425 target_origin_not_callable_to_parameter_or_temp; line 3470 target_origin_not_callable_to_parameter_or_temp; line 2230 target_origin_not_callable_to_parameter_or_temp; line 2236 target_origin_not_callable_to_parameter_or_temp; line 2393 target_origin_not_callable_to_parameter_or_temp; line 3410 target_origin_not_callable_to_parameter_or_temp",
+    "destructive site(s) present; governed only by reclamation/lifecycle registration"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "os.open",
+     "line": 3445,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "os.replace",
+     "line": 2234,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "path.open",
+     "line": 2794,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    },
+    {
+     "call": "path.open",
+     "line": 3425,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    },
+    {
+     "call": "os.open",
+     "line": 3470,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "prepared.open",
+     "line": 2230,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "prepared"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/personal_record_store.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "os.replace",
+     "line": 137,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:repository_root",
+    "caller_parameter:root",
+    "caller_parameter:status_path"
+   ],
+   "path": "runtime/plan_registry.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 770 target_origin_not_callable_to_parameter_or_temp; line 773 target_origin_not_callable_to_parameter_or_temp; line 775 target_origin_not_callable_to_parameter_or_temp; line 783 target_origin_not_callable_to_parameter_or_temp; line 818 target_origin_not_callable_to_parameter_or_temp; line 820 target_origin_not_callable_to_parameter_or_temp; line 1487 target_origin_not_callable_to_parameter_or_temp; line 1768 target_origin_not_callable_to_parameter_or_temp; line 1769 target_origin_not_callable_to_parameter_or_temp; line 1780 target_origin_not_callable_to_parameter_or_temp; line 1781 target_origin_not_callable_to_parameter_or_temp; line 248 target_origin_not_callable_to_parameter_or_temp; line 372 target_origin_not_callable_to_parameter_or_temp; line 516 target_origin_not_callable_to_parameter_or_temp; line 809 target_origin_not_callable_to_parameter_or_temp; line 1087 target_origin_not_callable_to_parameter_or_temp; line 1139 target_origin_not_callable_to_parameter_or_temp; line 1482 target_origin_not_callable_to_parameter_or_temp; line 358 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "write_text",
+     "line": 770,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "project / 'policies/rev1xx-validation.json'"
+    },
+    {
+     "call": "write_text",
+     "line": 773,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "processing / 'repair-campaign.json'"
+    },
+    {
+     "call": "source.write_bytes",
+     "line": 775,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "source"
+    },
+    {
+     "call": "changed.write_text",
+     "line": 783,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "changed"
+    },
+    {
+     "call": "current.write_text",
+     "line": 818,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "current"
+    },
+    {
+     "call": "legacy.write_bytes",
+     "line": 820,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "legacy"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:execution_context"
+   ],
+   "path": "runtime/process_supervisor.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 1044 target_origin_not_callable_to_parameter_or_temp; line 1037 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "os.replace",
+     "line": 1044,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "temporary.open",
+     "line": 1037,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "temporary"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:path"
+   ],
+   "path": "runtime/project_control_plane.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 59 target_origin_not_callable_to_parameter_or_temp; line 274 target_origin_not_callable_to_parameter_or_temp; line 571 target_origin_not_callable_to_parameter_or_temp; line 764 target_origin_not_callable_to_parameter_or_temp; line 102 target_origin_not_callable_to_parameter_or_temp; line 914 target_origin_not_callable_to_parameter_or_temp; line 933 target_origin_not_callable_to_parameter_or_temp; line 970 target_origin_not_callable_to_parameter_or_temp; line 452 target_origin_not_callable_to_parameter_or_temp; line 874 target_origin_not_callable_to_parameter_or_temp; line 930 target_origin_not_callable_to_parameter_or_temp; line 950 target_origin_not_callable_to_parameter_or_temp; line 954 target_origin_not_callable_to_parameter_or_temp; line 469 target_origin_not_callable_to_parameter_or_temp; line 952 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "os.open",
+     "line": 59,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "shutil.copy2",
+     "line": 274,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "shutil"
+    },
+    {
+     "call": "shutil.copy2",
+     "line": 571,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "shutil"
+    },
+    {
+     "call": "shutil.copy2",
+     "line": 764,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "shutil"
+    },
+    {
+     "call": "path.open",
+     "line": 102,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    },
+    {
+     "call": "shutil.copy2",
+     "line": 914,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "shutil"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:path"
+   ],
+   "path": "runtime/project_intelligence.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 3218 target_origin_not_callable_to_parameter_or_temp; line 3264 target_origin_not_callable_to_parameter_or_temp; line 3022 target_origin_not_callable_to_parameter_or_temp; line 3262 target_origin_not_callable_to_parameter_or_temp; line 3286 target_origin_not_callable_to_parameter_or_temp; line 3294 target_origin_not_callable_to_parameter_or_temp; line 1171 target_origin_not_callable_to_parameter_or_temp; line 1171 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "write_text",
+     "line": 3218,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "stage_root / 'map-summary.md'"
+    },
+    {
+     "call": "os.replace",
+     "line": 3264,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "lock.open",
+     "line": 3022,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "lock"
+    },
+    {
+     "call": "os.replace",
+     "line": 3262,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "os.replace",
+     "line": 3286,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "os.replace",
+     "line": 3294,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:request"
+   ],
+   "path": "runtime/provider_gateway.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 511 target_origin_not_callable_to_parameter_or_temp; line 620 target_origin_not_callable_to_parameter_or_temp; line 697 target_origin_not_callable_to_parameter_or_temp; line 830 target_origin_not_callable_to_parameter_or_temp; line 881 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "self._opener.open",
+     "line": 511,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "self._opener"
+    },
+    {
+     "call": "self._opener.open",
+     "line": 620,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "self._opener"
+    },
+    {
+     "call": "self._opener.open",
+     "line": 697,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "self._opener"
+    },
+    {
+     "call": "self._opener.open",
+     "line": 830,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "self._opener"
+    },
+    {
+     "call": "self._opener.open",
+     "line": 881,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "self._opener"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/recovery.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": []
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:relative"
+   ],
+   "path": "runtime/release_artifacts.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 842 target_origin_not_callable_to_parameter_or_temp; line 408 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "output.open",
+     "line": 842,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "output"
+    },
+    {
+     "call": "path.open",
+     "line": 408,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:path"
+   ],
+   "path": "runtime/release_campaign.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 97 target_origin_not_callable_to_parameter_or_temp; line 489 target_origin_not_callable_to_parameter_or_temp; line 811 target_origin_not_callable_to_parameter_or_temp; line 886 target_origin_not_callable_to_parameter_or_temp; line 978 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "os.replace",
+     "line": 97,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "archive_path.open",
+     "line": 489,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "archive_path"
+    },
+    {
+     "call": "archive_path.open",
+     "line": 811,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "archive_path"
+    },
+    {
+     "call": "archive_path.open",
+     "line": 886,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "archive_path"
+    },
+    {
+     "call": "archive_path.open",
+     "line": 978,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "archive_path"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:coverage_path",
+    "caller_parameter:evidence_dir",
+    "caller_parameter:path"
+   ],
+   "path": "runtime/release_certification.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 609 target_origin_not_callable_to_parameter_or_temp; line 723 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "os.replace",
+     "line": 609,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "target.open",
+     "line": 723,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "target"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:path"
+   ],
+   "path": "runtime/release_preflight.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 281 target_origin_not_callable_to_parameter_or_temp; line 82 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "replace",
+     "line": 281,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "bounded_text(target, 'feedback target', maximum=4096, strip=False)"
+    },
+    {
+     "call": "os.replace",
+     "line": 82,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/release_process_custody.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "log.open",
+     "line": 127,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "log"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/release_repository_context.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "bundle.open",
+     "line": 69,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "bundle"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/remote_provider_profiles.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "replace",
+     "line": 55,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "config['expires_utc']"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/remote_service_protocols.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "endpoint.replace",
+     "line": 34,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "endpoint"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:path"
+   ],
+   "path": "runtime/retrieval_generation.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 61 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "os.replace",
+     "line": 61,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": false,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 1,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/secure_publish.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found",
+    "destructive site(s) present; governed only by reclamation/lifecycle registration"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "os.open",
+     "line": 92,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "os.open",
+     "line": 141,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "os.open",
+     "line": 100,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "stream.write",
+     "line": 117,
+     "reason": "write_receiver_not_proven",
+     "target": "stream"
+    },
+    {
+     "call": "os.open",
+     "line": 239,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "os.replace",
+     "line": 166,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/semantic_authored_sources.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "owner.extract",
+     "line": 631,
+     "reason": "write_receiver_not_proven",
+     "target": "owner"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/semantic_code_service.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "self.sessions.open",
+     "line": 28,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "self.sessions"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/semantic_lsp_transport.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "stream.write",
+     "line": 145,
+     "reason": "write_receiver_not_proven",
+     "target": "stream"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": true
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": false,
+   "origins": [
+    "caller_parameter:entity"
+   ],
+   "path": "runtime/semantic_prefreeze_census.py",
+   "predicate_verdict": "qualified",
+   "reasons": [],
+   "unresolved_targets": []
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/semantic_surfaces.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "path.open",
+     "line": 503,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    },
+    {
+     "call": "path.open",
+     "line": 599,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    },
+    {
+     "call": "path.open",
+     "line": 538,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    },
+    {
+     "call": "entry.path.open",
+     "line": 651,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "entry.path"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": false,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 3,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/skill_studio.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found",
+    "destructive site(s) present; governed only by reclamation/lifecycle registration"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "os.open",
+     "line": 156,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "os.open",
+     "line": 470,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "os.open",
+     "line": 482,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "os.replace",
+     "line": 494,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "write_bytes",
+     "line": 1394,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "transaction / after_name"
+    },
+    {
+     "call": "os.replace",
+     "line": 1787,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/studio_api.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "replace",
+     "line": 584,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "_text(node['failure_policy']).strip().lower()"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/studio_worker_launch.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": []
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/test_profiles.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "os.replace",
+     "line": 242,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "os.replace",
+     "line": 312,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "os.replace",
+     "line": 371,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "os.replace",
+     "line": 416,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "os.replace",
+     "line": 466,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "os.replace",
+     "line": 521,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/test_runner.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": []
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/tool_intake.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "replace",
+     "line": 217,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "relative.replace('/', '-')"
+    },
+    {
+     "call": "relative.replace",
+     "line": 217,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "relative"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:output",
+    "caller_parameter:run_dir"
+   ],
+   "path": "runtime/transcript_analysis.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 410 target_origin_not_callable_to_parameter_or_temp; line 282 target_origin_not_callable_to_parameter_or_temp; line 287 target_origin_not_callable_to_parameter_or_temp; line 270 target_origin_not_callable_to_parameter_or_temp; line 291 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "target.write_text",
+     "line": 410,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "target"
+    },
+    {
+     "call": "write_text",
+     "line": 282,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "stage / 'run.json'"
+    },
+    {
+     "call": "os.replace",
+     "line": 287,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "shutil.copyfile",
+     "line": 270,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "shutil"
+    },
+    {
+     "call": "os.replace",
+     "line": 291,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "runtime",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "runtime/verification_inputs.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "value.replace",
+     "line": 92,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "value"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/admit_semantic_ownership.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "REGISTRY.write_text",
+     "line": 38,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "REGISTRY"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/archive_committed_wal.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": []
+  },
+  {
+   "conditions": {
+    "destructive_effects": false,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 2,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/archive_project_map_history.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found",
+    "destructive site(s) present; governed only by reclamation/lifecycle registration"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "os.replace",
+     "line": 342,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "temporary.open",
+     "line": 318,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "temporary"
+    },
+    {
+     "call": "archive.open",
+     "line": 380,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "archive"
+    },
+    {
+     "call": "os.replace",
+     "line": 498,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "archive.open",
+     "line": 386,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "archive"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:argparse_output:--output"
+   ],
+   "path": "scripts/assemble_operational_control_evidence.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 63 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "relative.replace",
+     "line": 63,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "relative"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/audit_source_archive.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "tarfile.open",
+     "line": 149,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "tarfile"
+    },
+    {
+     "call": "tarfile.open",
+     "line": 75,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "tarfile"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:argparse_output:--report"
+   ],
+   "path": "scripts/audit_validations_tree.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 72 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "path.open",
+     "line": 72,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": false,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 1,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:path"
+   ],
+   "path": "scripts/benchmark_local_models.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 57 target_origin_not_callable_to_parameter_or_temp",
+    "destructive site(s) present; governed only by reclamation/lifecycle registration"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "os.replace",
+     "line": 57,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": false,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 1,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:path"
+   ],
+   "path": "scripts/benchmark_model_routes.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 109 target_origin_not_callable_to_parameter_or_temp",
+    "destructive site(s) present; governed only by reclamation/lifecycle registration"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "os.replace",
+     "line": 109,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:argparse_output:--output"
+   ],
+   "path": "scripts/benchmark_operational_gap_ledger.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 89 target_origin_not_callable_to_parameter_or_temp; line 178 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "shutil.copy2",
+     "line": 89,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "shutil"
+    },
+    {
+     "call": "ledger_path.open",
+     "line": 178,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "ledger_path"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/bootstrap_operational_gap_ledger.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "surface_id.replace",
+     "line": 94,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "surface_id"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/bootstrap_usage_memory.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "normalized.replace",
+     "line": 77,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "normalized"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/build_claims.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "os.replace",
+     "line": 41,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "temporary.open",
+     "line": 36,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "temporary"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/build_cognitive_index.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "publish_guarded_registry_projection",
+     "line": 62,
+     "reason": "write_receiver_not_proven",
+     "target": "publish_guarded_registry_projection"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/build_completion_status.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "temporary.write_text",
+     "line": 391,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "temporary"
+    },
+    {
+     "call": "os.replace",
+     "line": 394,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "temporary.write_text",
+     "line": 418,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "temporary"
+    },
+    {
+     "call": "os.replace",
+     "line": 421,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:path",
+    "caller_parameter:root"
+   ],
+   "path": "scripts/build_cybersecurity_provider_registry.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 419 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "domain.replace",
+     "line": 419,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "domain"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:argparse_output:--output"
+   ],
+   "path": "scripts/build_operation_health_snapshot.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 267 target_origin_not_callable_to_parameter_or_temp; line 289 target_origin_not_callable_to_parameter_or_temp; line 72 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "claims_output.write_text",
+     "line": 267,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "claims_output"
+    },
+    {
+     "call": "coverage_output.write_text",
+     "line": 289,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "coverage_output"
+    },
+    {
+     "call": "replace",
+     "line": 72,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "candidate.strip()"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/build_operational_control_proof_matrix.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "target.write_bytes",
+     "line": 207,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "target"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/build_profile_projections.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "target.write_bytes",
+     "line": 31,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "target"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/build_pxos102_automation_config.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "out.open",
+     "line": 176,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "out"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/build_pxos103_automation_config.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "out.open",
+     "line": 176,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "out"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:root"
+   ],
+   "path": "scripts/build_python_dependency_ownership.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 193 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "path.write_text",
+     "line": 193,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/build_reclamation_learning_promotion.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "output.write_text",
+     "line": 225,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "output"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": false,
+    "evidence": true,
+    "target_provenance": true
+   },
+   "destructive_sites": 1,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:automation_output",
+    "caller_parameter:path",
+    "caller_parameter:stage_output"
+   ],
+   "path": "scripts/build_release_successor_configs.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "destructive site(s) present; governed only by reclamation/lifecycle registration"
+   ],
+   "unresolved_targets": []
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/build_typed_operational_surface_inventory.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "target.write_bytes",
+     "line": 389,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "target"
+    },
+    {
+     "call": "surface_id.replace",
+     "line": 349,
+     "reason": "write_receiver_not_proven",
+     "target": "surface_id"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": false,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 1,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:path"
+   ],
+   "path": "scripts/certify_local_model_profiles.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 51 target_origin_not_callable_to_parameter_or_temp",
+    "destructive site(s) present; governed only by reclamation/lifecycle registration"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "os.replace",
+     "line": 51,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:path",
+    "caller_parameter:stage"
+   ],
+   "path": "scripts/clean_source_export.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 489 target_origin_not_callable_to_parameter_or_temp; line 738 target_origin_not_callable_to_parameter_or_temp; line 748 target_origin_not_callable_to_parameter_or_temp; line 974 target_origin_not_callable_to_parameter_or_temp; line 996 target_origin_not_callable_to_parameter_or_temp; line 1001 target_origin_not_callable_to_parameter_or_temp; line 952 write_receiver_not_proven"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "target.write_bytes",
+     "line": 489,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "target"
+    },
+    {
+     "call": "shutil.copyfile",
+     "line": 738,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "shutil"
+    },
+    {
+     "call": "shutil.copyfile",
+     "line": 748,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "shutil"
+    },
+    {
+     "call": "os.replace",
+     "line": 974,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "receipt_prepared.write_text",
+     "line": 996,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "receipt_prepared"
+    },
+    {
+     "call": "os.replace",
+     "line": 1001,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/close_out_gap_dispositions.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "path.write_text",
+     "line": 174,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/declare_plan_corpus_count_owners.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "INVENTORY.write_text",
+     "line": 128,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "INVENTORY"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/extract_structured_text.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "extract",
+     "line": 49,
+     "reason": "write_receiver_not_proven",
+     "target": "extract"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/fix_boundary_rule_matching.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "TARGET.write_text",
+     "line": 59,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "TARGET"
+    },
+    {
+     "call": "text.replace",
+     "line": 52,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "text"
+    },
+    {
+     "call": "text.replace",
+     "line": 57,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "text"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/generated_dependency_graph.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "target.write_text",
+     "line": 29,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "target"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:argparse_output:--output",
+    "caller_parameter:maps_dir",
+    "caller_parameter:path",
+    "caller_parameter:value"
+   ],
+   "path": "scripts/inventory/build_archive_inventory.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 88 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "part.replace",
+     "line": 88,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "part"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:argparse_output:--output"
+   ],
+   "path": "scripts/inventory/build_file_inventory.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 236 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "path.open",
+     "line": 236,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:argparse_output:--output"
+   ],
+   "path": "scripts/inventory_repair_reconciliation.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 70 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "right.replace",
+     "line": 70,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "right"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:argparse_output:--out"
+   ],
+   "path": "scripts/map_archives.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 25 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "item.filename.replace",
+     "line": 25,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "item.filename"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:path",
+    "caller_parameter:root"
+   ],
+   "path": "scripts/migrate_px_skills.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 127 target_origin_not_callable_to_parameter_or_temp; line 179 target_origin_not_callable_to_parameter_or_temp; line 199 target_origin_not_callable_to_parameter_or_temp; line 442 target_origin_not_callable_to_parameter_or_temp; line 579 target_origin_not_callable_to_parameter_or_temp; line 580 target_origin_not_callable_to_parameter_or_temp; line 111 target_origin_not_callable_to_parameter_or_temp; line 387 target_origin_not_callable_to_parameter_or_temp; line 531 target_origin_not_callable_to_parameter_or_temp; line 87 target_origin_not_callable_to_parameter_or_temp; line 88 target_origin_not_callable_to_parameter_or_temp; line 531 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "prepared_transaction.replace",
+     "line": 127,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "prepared_transaction"
+    },
+    {
+     "call": "shutil.copytree",
+     "line": 179,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "shutil"
+    },
+    {
+     "call": "write_text",
+     "line": 199,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "target / 'skill.yaml'"
+    },
+    {
+     "call": "before.replace",
+     "line": 442,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "before"
+    },
+    {
+     "call": "prepared.write_text",
+     "line": 579,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "prepared"
+    },
+    {
+     "call": "prepared.replace",
+     "line": 580,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "prepared"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/migrate_resource_ledger.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": []
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/migrate_resource_storage_v3.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": []
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:path"
+   ],
+   "path": "scripts/migration/admit_capability_mining_skills.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 412 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "path.write_text",
+     "line": 412,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:path"
+   ],
+   "path": "scripts/migration/build_external_requirement_disposition.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 222 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "open",
+     "line": 222,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "destination / 'source-12-disposition.json'"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/migration/extract_behavior_contracts.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "write_text",
+     "line": 307,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "destination / 'summary.json'"
+    },
+    {
+     "call": "write_text",
+     "line": 310,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "destination / 'skill-candidates.json'"
+    },
+    {
+     "call": "write_text",
+     "line": 317,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "destination / 'exact-duplicates.json'"
+    },
+    {
+     "call": "open",
+     "line": 265,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "destination / 'behavior-index.jsonl'"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:path"
+   ],
+   "path": "scripts/migration/plan_behavior_skill_admission.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 356 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "open",
+     "line": 356,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "output / 'admission-plan.json'"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/migration/sync_skill_packaging.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "prepared.write_text",
+     "line": 142,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "prepared"
+    },
+    {
+     "call": "prepared.replace",
+     "line": 143,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "prepared"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:root"
+   ],
+   "path": "scripts/normalize_contract_ids.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 21 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "path.write_text",
+     "line": 21,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:relative"
+   ],
+   "path": "scripts/phase0_inventory.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 110 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "out.write_text",
+     "line": 110,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "out"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:path"
+   ],
+   "path": "scripts/pre_candidate_hygiene.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 139 target_origin_not_callable_to_parameter_or_temp; line 621 target_origin_not_callable_to_parameter_or_temp; line 1066 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "os.replace",
+     "line": 139,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "shutil.move",
+     "line": 621,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "shutil"
+    },
+    {
+     "call": "write_text",
+     "line": 1066,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "root / REPORT_MD"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/probe_native_job_containment.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "child.write_text",
+     "line": 32,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "child"
+    },
+    {
+     "call": "workload.write_text",
+     "line": 35,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "workload"
+    },
+    {
+     "call": "destination.open",
+     "line": 148,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "destination"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/prove_envelope_count_invariant.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "shutil.copytree",
+     "line": 60,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "shutil"
+    },
+    {
+     "call": "path.write_text",
+     "line": 115,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    },
+    {
+     "call": "target.write_bytes",
+     "line": 72,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "target"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/px_install.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "target.write_text",
+     "line": 415,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "target"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/reconcile_active_capability_hashes.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "prepared.write_bytes",
+     "line": 38,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "prepared"
+    },
+    {
+     "call": "os.replace",
+     "line": 39,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:path"
+   ],
+   "path": "scripts/reconcile_capability_map.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 76 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "os.replace",
+     "line": 76,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/reconcile_cohesion_cards.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "card_started.replace",
+     "line": 1171,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "card_started"
+    },
+    {
+     "call": "claimed.replace",
+     "line": 1004,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "claimed"
+    },
+    {
+     "call": "finished.replace",
+     "line": 1005,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "finished"
+    },
+    {
+     "call": "started.replace",
+     "line": 1142,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "started"
+    },
+    {
+     "call": "finished.replace",
+     "line": 1143,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "finished"
+    },
+    {
+     "call": "card_finished.replace",
+     "line": 1185,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "card_finished"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/reconcile_declared_tool_hashes.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "write_bytes",
+     "line": 69,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "ROOT / relative"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/reconcile_nested_skill_source_hashes.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "prepared.write_bytes",
+     "line": 145,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "prepared"
+    },
+    {
+     "call": "os.replace",
+     "line": 146,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/reconcile_punch_card_evidence.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "path.write_text",
+     "line": 82,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/reconcile_reference_candidate_admission.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "path.write_text",
+     "line": 108,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:path"
+   ],
+   "path": "scripts/reconcile_skill_contract_links.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 55 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "os.replace",
+     "line": 55,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:path"
+   ],
+   "path": "scripts/reconcile_skill_lifecycle_states.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 88 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "catalog_path.write_text",
+     "line": 88,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "catalog_path"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/record_custody_correction.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "target.write_text",
+     "line": 156,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "target"
+    },
+    {
+     "call": "path.write_text",
+     "line": 145,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/record_gap_0008_provenance.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "path.write_text",
+     "line": 111,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/record_gap_completion_evidence.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "path.write_text",
+     "line": 201,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/record_gap_completion_evidence_2.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "path.write_text",
+     "line": 113,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/record_gap_dispositions.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "path.write_text",
+     "line": 200,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/record_recovery_round.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "REGISTER.write_text",
+     "line": 195,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "REGISTER"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/regenerate_projections.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": []
+  },
+  {
+   "conditions": {
+    "destructive_effects": false,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 1,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/repair_operational_gap_ledger_delta.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found",
+    "destructive site(s) present; governed only by reclamation/lifecycle registration"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "delta_path_str.replace",
+     "line": 65,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "delta_path_str"
+    },
+    {
+     "call": "jsonl_path.open",
+     "line": 91,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "jsonl_path"
+    },
+    {
+     "call": "temp_path.write_bytes",
+     "line": 135,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "temp_path"
+    },
+    {
+     "call": "temp_path.replace",
+     "line": 138,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "temp_path"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/resolve_operational_gap_ledger_orphan.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "snapshot_path.write_text",
+     "line": 88,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "snapshot_path"
+    },
+    {
+     "call": "head_path.write_text",
+     "line": 111,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "head_path"
+    },
+    {
+     "call": "delta_path_str.replace",
+     "line": 55,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "delta_path_str"
+    },
+    {
+     "call": "jsonl_path.open",
+     "line": 66,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "jsonl_path"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": false,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 1,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:path",
+    "caller_parameter:paths"
+   ],
+   "path": "scripts/run_installed_operational_owner.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 83 target_origin_not_callable_to_parameter_or_temp; line 252 target_origin_not_callable_to_parameter_or_temp; line 247 target_origin_not_callable_to_parameter_or_temp",
+    "destructive site(s) present; governed only by reclamation/lifecycle registration"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "os.replace",
+     "line": 83,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "os.replace",
+     "line": 252,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "prepared.open",
+     "line": 247,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "prepared"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:path",
+    "caller_parameter:step",
+    "caller_parameter:value"
+   ],
+   "path": "scripts/run_release_candidate.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 181 target_origin_not_callable_to_parameter_or_temp"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "os.replace",
+     "line": 181,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": false,
+    "evidence": true,
+    "target_provenance": false
+   },
+   "destructive_sites": 1,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [
+    "caller_parameter:path"
+   ],
+   "path": "scripts/run_release_stage_owner.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "unresolved target(s): line 103 target_origin_not_callable_to_parameter_or_temp; line 592 target_origin_not_callable_to_parameter_or_temp",
+    "destructive site(s) present; governed only by reclamation/lifecycle registration"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "os.replace",
+     "line": 103,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "log.open",
+     "line": 592,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "log"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": true,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 0,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/split_gap_0010.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "path.write_text",
+     "line": 127,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "path"
+    }
+   ]
+  },
+  {
+   "conditions": {
+    "destructive_effects": false,
+    "evidence": false,
+    "target_provenance": false
+   },
+   "destructive_sites": 2,
+   "family": "scripts",
+   "needs_owner_decision": true,
+   "origins": [],
+   "path": "scripts/verify_release_publication.py",
+   "predicate_verdict": "unresolved",
+   "reasons": [
+    "no caller-directed durable write found",
+    "destructive site(s) present; governed only by reclamation/lifecycle registration"
+   ],
+   "unresolved_targets": [
+    {
+     "call": "shutil.copytree",
+     "line": 79,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "shutil"
+    },
+    {
+     "call": "os.replace",
+     "line": 85,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "os.replace",
+     "line": 83,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    },
+    {
+     "call": "os.replace",
+     "line": 90,
+     "reason": "target_origin_not_callable_to_parameter_or_temp",
+     "target": "os"
+    }
+   ]
+  }
+ ],
+ "schema_version": "px.lawful-route-audit/1.0",
+ "totals": {
+  "runtime": {
+   "caller_directed": 1,
+   "owner_decision": 52
+  },
+  "scripts": {
+   "caller_directed": 0,
+   "owner_decision": 72
+  }
+ }
+}

@@ -1,0 +1,63 @@
+{
+  "recorded_at": "2026-11-15T05:18:00.699152+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036724",
+  "historical_receipt": {
+    "restored": true,
+    "unchanged_bytes": true,
+    "sha256": "ef96d923e17725aaa2159484815b75b7f12f7a965e52eaf3051caaa2f58f974e",
+    "native_ledger_events_verified": 511,
+    "preexisting_anchor_sequence": 410,
+    "focused_tests_passed": 15,
+    "audit": "nov15-historical-receipt-restoration-audit.json"
+  },
+  "commissioning_repair": {
+    "focused_passed": 26,
+    "host_gate_passed_chunks": 4,
+    "review": "nov14-commissioning-preservation-review.json",
+    "live_commissioned": false
+  },
+  "builder_coverage": {
+    "passed_chunks": 5,
+    "total_chunks": 7,
+    "unchanged_ownership_and_delegation_failures": true,
+    "review": "nov14-builder-source-coverage-review.json"
+  },
+  "wsl": {
+    "python": "3.14.4",
+    "uid": 1001,
+    "cgroup_v2": true,
+    "writable_to_default_user": false,
+    "custody_proved": false,
+    "report": "nov15-wsl-cgroup-metadata.json"
+  },
+  "runner_fix": {
+    "child_report_preserved": true,
+    "separate_process_proof": true,
+    "first_smoke_failed_shell_quoting": true,
+    "corrected_file_based_smoke_passed": true,
+    "process": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-525eef6c5bc64e30b69061ae5508554c.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-w09e9qx0"
+    }
+  },
+  "technical_review_currentness": {
+    "rows": 128,
+    "changed": 0,
+    "missing": 0,
+    "owner_approval": false
+  },
+  "owner_approval_asserted": false,
+  "source_pins_updated": false,
+  "generated_registries_refreshed": false,
+  "deployed": false,
+  "certified": false,
+  "remaining": [
+    "Native current installed operational custody/effect admissions, including independently closed WSL descendants. Ubuntu cgroup v2 exists; UID 1001 lacks hierarchy write authority. Explicit owned privileged helper/delegation needed. Current production graph still refuses before claim/output.",
+    "Commissioned machine host and sandbox policy; owner-supplied authority-name decision pending.",
+    "Owner packet revision4 acceptance and independent source/ownership registrations.",
+    "112 campaign findings and explicit intake closure.",
+    "Ordered freeze, one reconciliation, current section gates, one full profile, one validation, one package, private install, installed operational proof and certification."
+  ]
+}

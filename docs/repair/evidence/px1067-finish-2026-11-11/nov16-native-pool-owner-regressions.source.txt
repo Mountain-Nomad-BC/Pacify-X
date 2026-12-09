@@ -1,0 +1,142 @@
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+import pytest
+from types import SimpleNamespace
+from runtime.local_model_runtime import LocalModelRuntime
+from tests.test_model_pool import _certified_profile
+
+def _native_pool_state(tmp_path):
+    physical={"a":"unloaded","b":"unloaded"};calls=[];opened=[]
+    profiles={x:_certified_profile(x,residency="exclusive_cold",exclusive_heavy=True) for x in physical}
+    plan={"schema_version":"px.local-model-router-pool-plan/1.0","models_max":2,"models":[{"model_id":x,"admission":{"model_sha256":"a"*64}} for x in physical]}
+    state={"state":"running","resource_id":"fixture-same-physical-router"}
+    class Manager:
+        _processes={state["resource_id"]:object()}
+        def terminate_owned_process(self, resource):
+            calls.append(("terminate",resource));state["state"]="stopped"
+            return SimpleNamespace(resources_reclaimed=1,errors=[],cleanup_id="fixture-native-stop")
+    def request(method,url,payload,timeout):
+        calls.append((method,url,payload))
+        if method=="POST":
+            physical[payload["model"]]="unloaded" if url.endswith("/models/unload") else "loaded"
+            return {}
+        return {"data":[{"id":x,"status":{"value":v}} for x,v in physical.items()]}
+    def owner():
+        native=LocalModelRuntime(tmp_path,allowed_model_roots=[tmp_path],allowed_runtime_roots=[tmp_path],router_request=request,manager=Manager())
+        native._router_plan_for_session=lambda session:plan
+        native._router_origin=lambda session:"http://127.0.0.1:12345"
+        native.status=lambda session:dict(state)
+        actual_open=native.open_model_pool
+        def tracked_open(*args,**kwargs):
+            pool=actual_open(*args,**kwargs);opened.append(pool);return pool
+        native.open_model_pool=tracked_open
+        return native
+    return owner,profiles,physical,calls,state,opened
+
+@pytest.fixture
+def native_pool_fixture(tmp_path):
+    values=_native_pool_state(tmp_path)
+    yield values[:5]
+    opened=values[5]
+    for pool in reversed(opened):
+        if not hasattr(pool,"close"):continue
+        try:
+            for lease in tuple(pool._leases.values()):pool.release(lease)
+            pool.close()
+        except Exception:
+            if hasattr(pool,"abandon"):pool.abandon()
+
+@pytest.mark.parametrize("observed",["loaded","unknown","unloaded"])
+def test_native_pool_reconciles_initial_inventory(native_pool_fixture,observed):
+    owner,profiles,physical,calls,state=native_pool_fixture
+    physical["a"]=observed
+    pool=owner().open_model_pool("session",profiles)
+    if observed=="unloaded":
+        pool.ensure_loaded("b",supplied_authority=True)
+        assert physical["b"]=="loaded"
+    else:
+        with pytest.raises(RuntimeError):pool.ensure_loaded("b",supplied_authority=True)
+        assert physical["b"]=="unloaded"
+
+
+def test_native_pool_second_runtime_cannot_forget_live_lease(native_pool_fixture):
+    owner,profiles,physical,calls,state=native_pool_fixture
+    first=owner().open_model_pool("session",profiles)
+    first.acquire("a",owner="first",supplied_authority=True)
+    with pytest.raises(RuntimeError):owner().open_model_pool("session",profiles)
+    assert physical["b"]=="unloaded"
+
+@pytest.mark.parametrize("operation",["load","unload","stop"])
+def test_native_direct_mutation_cannot_bypass_active_pool(native_pool_fixture,operation):
+    owner,profiles,physical,calls,state=native_pool_fixture
+    native=owner();pool=native.open_model_pool("session",profiles)
+    pool.acquire("a",owner="first",supplied_authority=True)
+    before=list(calls)
+    with pytest.raises(RuntimeError):
+        if operation=="stop":native.stop("session",supplied_authority=True)
+        elif operation=="load":native.load_router_model("session","b",supplied_authority=True)
+        else:native.unload_router_model("session","a",supplied_authority=True)
+    assert calls==before
+
+
+def test_native_pool_close_preserves_leases_then_invalidates_old_wrapper(native_pool_fixture):
+    owner,profiles,physical,calls,state=native_pool_fixture
+    native=owner();pool=native.open_model_pool("session",profiles)
+    lease=pool.acquire("a",owner="first",supplied_authority=True)
+    with pytest.raises(RuntimeError):pool.close()
+    assert pool.entry("a").active_leases==(lease.lease_id,)
+    pool.release(lease);pool.close()
+    assert physical=={"a":"unloaded","b":"unloaded"}
+    with pytest.raises(RuntimeError):pool.acquire("b",owner="stale",supplied_authority=True)
+    successor=owner().open_model_pool("session",profiles)
+    successor.acquire("b",owner="successor",supplied_authority=True)
+
+
+def test_native_pool_unclosed_epoch_is_not_adopted_as_empty_leases(native_pool_fixture):
+    owner,profiles,physical,calls,state=native_pool_fixture
+    native=owner()
+    native._append("pool_owner_opened",{"session_id":"session","resource_id":state["resource_id"],"epoch_id":"lost-owner"})
+    with pytest.raises(RuntimeError):owner().open_model_pool("session",profiles)
+    assert not calls
+
+
+def _native_pool_child(root,mode):
+    import os,sys
+    from runtime.resource_lifecycle import ResourceManager
+    from runtime.process_supervisor import ProcessSupervisor
+    repository=Path(__file__).resolve().parents[1]
+    script="""import sys,runpy,os
+from pathlib import Path
+factory=runpy.run_path(sys.argv[1])['_native_pool_state']
+owner,profiles,physical,calls,state,opened=factory(Path(sys.argv[2]))
+if sys.argv[3]=='die':
+ pool=owner().open_model_pool('session',profiles)
+ pool.acquire('a',owner='departing-owner',supplied_authority=True)
+ os._exit(0)
+try:pool=owner().open_model_pool('session',profiles)
+except RuntimeError:print('denied')
+else:raise SystemExit(3)
+"""
+    manager=ResourceManager(root/'owned-child-ledger.json')
+    budget=dict(startup_timeout_seconds=20,idle_timeout_seconds=20,total_timeout_seconds=20,graceful_shutdown_seconds=2,force_shutdown_seconds=5,stdout_limit_bytes=65536,stderr_limit_bytes=65536)
+    action=dict(action_id='native-pool-'+mode,effects=['process'],allowed_effects=['process'],owned_paths=[str(repository),str(root)],target_paths=[str(repository),str(root)],budget=budget,limits=budget,approval=True,policy_override_requested=False)
+    result=ProcessSupervisor(manager).run([sys.executable,'-B','-c',script,str(Path(__file__).resolve()),str(root),mode],cwd=repository,action=action,project_id='native-pool-fixture',run_id='native-pool-'+mode,lane_id='repair-fixture',creator='tests.native-pool',environment=dict(os.environ))
+    assert result.tree_closed
+    assert result.exit_code==0, (result.exit_code,result.stdout.text,result.stderr.text)
+    return result
+
+
+def test_native_pool_real_child_cannot_open_competing_coordinator(native_pool_fixture,tmp_path):
+    owner,profiles,physical,calls,state=native_pool_fixture
+    first=owner().open_model_pool('session',profiles)
+    first.acquire('a',owner='parent-owner',supplied_authority=True)
+    result=_native_pool_child(tmp_path,'probe')
+    assert 'denied' in result.stdout.text
+
+
+def test_native_pool_real_owner_death_preserves_orphan_epoch(native_pool_fixture,tmp_path):
+    owner,profiles,physical,calls,state=native_pool_fixture
+    _native_pool_child(tmp_path,'die')
+    with pytest.raises(RuntimeError):owner().open_model_pool('session',profiles)
+    assert not calls

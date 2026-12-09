@@ -1,0 +1,121 @@
+{
+  "schema_version": "px.px1067.execution-findings/1.0",
+  "session": "2026-11-08 execution",
+  "head": "33edd1ece274cfff6ffee3cfb119bc243294cea8",
+  "branch": "work/px-os-1067-b7-runtime-state",
+  "staged": false,
+  "pinned_baseline_reproduced": {
+    "effect_records": 1581,
+    "producer_paths": 365,
+    "mutating": 359,
+    "resolved": 239,
+    "unresolved": 120,
+    "gate_findings": 323,
+    "gate_valid": false,
+    "matches_supplied_snapshot": true,
+    "note": "Measured live this session via runtime.producer_census.census() and runtime.effect_surface.validate_effect_surfaces(). No drift from the 2026-11-06 retained snapshot."
+  },
+  "P0_crosswalk": {
+    "artifact": "docs/repair/evidence/px1067-p0-crosswalk-2026-11-08.json",
+    "method": "Mirrors the live resolver decision order in runtime/mutating_producer_registry.default_classification, reporting the first stage that fails for each unresolved producer. Read-only; no source or registry changed.",
+    "result": {
+      "reviewed_stale": 68,
+      "delegation_owner_stale": 6,
+      "predicate_rejected": 39,
+      "no_pin": 7,
+      "total": 120
+    },
+    "anomaly_resolved": "The workfile flagged a mismatch between the old review index (15+50+6+46+3) and the reported root causes (69+6+45). The live crosswalk replaces both: there are 68 stale reviewed pins (not 69), 6 delegation owner pins, 39 predicate-rejected producers, and 7 with no pin at all. The 45 'custody cases' are 39+7, not a single group. The 7 no-pin producers were previously unaccounted for.",
+    "corrected_counts": {
+      "stale_reviewed_pins": 68,
+      "stale_delegation_pins": 6,
+      "custody_cases": 46,
+      "of_which_predicate_rejected": 39,
+      "of_which_no_pin": 7
+    }
+  },
+  "G01_reviewer_authority": {
+    "question": "Does an existing enforceable reviewer mechanism already exist?",
+    "answer": "YES. runtime/trusted_evidence.py is a complete, enforced, signature-verified evidence system. No parallel system should be built.",
+    "mechanism": {
+      "signature": "ssh-ed25519 via ssh-keygen -Y sign / -Y verify, namespace-scoped",
+      "record_fields": ["schema_version", "evidence_id", "evidence_type", "producer", "project_id", "subject_id", "created_at", "result", "signature", "content_sha256"],
+      "signature_fields": ["algorithm", "namespace", "identity", "publisher", "key_fingerprint"],
+      "enforcement_path": "runtime/trusted_evidence.TrustedEvidenceResolver.resolve() -> _verify_signature() -> _trusted_signers() + _producer_authorized()",
+      "rejects": ["evidence_signer_untrusted", "evidence_signer_metadata_mismatch", "evidence_signer_producer_unapproved", "evidence_signature_missing", "evidence_signature_invalid", "evidence_scope_mismatch", "evidence_type_mismatch", "evidence_stale", "evidence_artifact_hash_mismatch", "evidence_integrity_failure"],
+      "stale_reuse_prevented": "created_at age checked against max_age_seconds; revoked fingerprints rejected",
+      "history_preserved": "content_sha256 covers the full record; artifacts pinned by sha256"
+    },
+    "trust_policy": {
+      "path": ".agentic_engineering_os_px/project-revision-authority/rev1xx-day1-20261029/policy-evidence-trust.json",
+      "active_signers": 1,
+      "identity": "pacify-x-release-2026",
+      "publisher": "Mountain-Nomad-BC",
+      "fingerprint": "SHA256:vt2SZDhB9vW3PorjR0jFQvoOAFJ8KzpRl+HHKPWVIv0",
+      "authorized_evidence_producers": {"project-revision-succession-policy": ["provenance"]},
+      "revoked": 0
+    },
+    "blocking_fact": {
+      "measured": "_producer_authorized(signer, {'producer':'custody-review','evidence_type':'human_approval'}) == False",
+      "reason": "The single active signer is scoped to producer 'project-revision-succession-policy' and evidence type 'provenance'. It is NOT authorized to emit human_approval / custody-review evidence.",
+      "private_key_present_in_repo": false,
+      "private_key_note": "Correctly absent. Signing requires the holder of the Ed25519 private key, which is an external actor by construction."
+    },
+    "conclusion": "An enforceable reviewer mechanism exists and is live. It cannot be used for PX-OS-1067 custody review until the trust policy names a signer authorized for that producer/evidence-type, and that signer actually signs. Both requirements are outside this agent's authority: the first is a policy edit to an authority file, the second requires possession of a private key.",
+    "what_was_NOT_done": [
+      "No trust policy was edited.",
+      "No evidence record was created or signed.",
+      "No producer was added to evidence_producers.",
+      "No reviewer identity was designated or assumed."
+    ]
+  },
+  "G02_custody_foundation": {
+    "question": "Do the 29 approved ownership decisions authorize registration?",
+    "answer": "They authorize the accountable owner; they do not satisfy the enforced registration contract. Registration is blocked on two null fields per resource.",
+    "enforcement_is_live": {
+      "module": "runtime/mutating_producer_registry._registry_owned_verdict",
+      "call_site": "runtime/mutating_producer_registry.default_classification, line 713",
+      "order": "Consulted after reviewed local authorities decline, before output-root grants. It can add resolutions but never override an existing classification.",
+      "governed_registry": "registry/runtime_state_ownership.json",
+      "verdict": {"classification": "exempt", "reason": "owned_durable_resource"},
+      "safety_predicates": [
+        "document.state must equal 'approved_custodian_registrations'",
+        "entry.registration_state must equal 'registered'",
+        "producer must be a member of group_members",
+        "accountable_owner must NOT be a member of the group it owns"
+      ],
+      "note": "This is NOT a cosmetic ledger: the classifier reads it and returns a real verdict."
+    },
+    "live_registry_state": {
+      "total_resources": 32,
+      "registered": 12,
+      "pending_registration": 17,
+      "pending_decision": 3,
+      "producers_covered_by_registered_entries_among_the_120": 0
+    },
+    "blocking_fact": {
+      "validator": "runtime/runtime_state_ownership.validate_approved_resource_record",
+      "uniform_result_for_all_17_pending": [
+        "an approved record must name an accountable owner",
+        "an approved record must cite the approval event"
+      ],
+      "field_values": {"accountable_owner": null, "owner_approval_event_id": null},
+      "measured": "17 of 17 pending_registration records fail with exactly these two errors. No other validation error occurs, so no other defect stands in the way.",
+      "why_the_29_approvals_do_not_fix_it": "The decision register (docs/repair/evidence/px-os-1067-b7-owner-decision-register.json) records decisions in docs/repair/evidence/, which is NOT the governed registry path. The classifier reads only registry/runtime_state_ownership.json. Approval is decision evidence; registration is a separate governed act, exactly as the workfile warns."
+    },
+    "actionable_gap": {
+      "producers_one_transition_away": 29,
+      "description": "Populating accountable_owner and owner_approval_event_id for the 17 pending groups, then setting registration_state to 'registered', would make _registry_owned_verdict resolve 29 of the 120. That is a governance write to a governed registry plus an approval event that must be genuine.",
+      "not_performed_because": "The owner_approval_event_id must cite a real approval event for a real named owner. Inventing either is precisely the fabrication the directive forbids. The accountable owner for each group is also not mine to choose."
+    }
+  },
+  "no_changes_to_authority": {
+    "pins_changed": 0,
+    "grants_changed": 0,
+    "trust_policy_changed": false,
+    "ownership_registry_changed": false,
+    "evidence_signed": 0,
+    "intake_closed": false,
+    "staged_or_committed": false
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "settled_at": "2026-11-15T05:05:57.085208+00:00",
+  "source": "registry/test_profiles.json",
+  "source_sha256": "397b9cca635c60250960a7e10a218cc9540a9ab1fe06f3197dca4eac1559717b",
+  "technical_review": "Added exactly scripts/build_release_successor_configs.py to testing-governance source_patterns, beside its already registered test module. Commands, chunk counts, timeouts and denominators unchanged. Native resolver confirms both source and tests participate in the receipt fingerprint.",
+  "passed_chunks": 5,
+  "total_chunks": 7,
+  "failure_nodes": [
+    "tests/test_effect_surface.py::test_every_executable_effect_surface_is_owned_and_bounded",
+    "tests/test_mutating_producer_registry_hardening.py::test_reviewed_publication_delegation_requires_exact_caller_and_owner[parameters-redacted]"
+  ],
+  "process": {
+    "exit_code": 1,
+    "tree_closed": true,
+    "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-9750d6b22de14ccf83b336a74b777392.json",
+    "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-9vabxu2l"
+  },
+  "source_pins_updated": false,
+  "owner_approval": false,
+  "deployed": false,
+  "certified": false
+}

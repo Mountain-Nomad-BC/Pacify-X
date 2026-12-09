@@ -1,0 +1,18 @@
+import ast
+from pathlib import Path
+sites=[("runtime/semantic_powershell_source.py",35),("runtime/usage_memory.py",63),
+("runtime/yaml_subject_files.py",251),("scripts/inventory_repair_reconciliation.py",73),
+("tests/test_file_lock_thread_custody.py",43),("tests/test_gemini_protocol.py",69),
+("tests/test_gremlin_composition.py",145),("tests/test_workflow_worker.py",141)]
+for f,ln in sites:
+    tree=ast.parse(Path(f).read_text(encoding="utf-8"))
+    cls=[n for n in ast.walk(tree) if isinstance(n,ast.ClassDef) and n.lineno<=ln<=getattr(n,"end_lineno",n.lineno)]
+    if not cls: print(f"{f}:{ln} -> NOT a class body"); continue
+    c=cls[-1]
+    bases=[ast.unparse(b) for b in c.bases]
+    body_kinds=[type(s).__name__ for s in c.body]
+    raised=sum(1 for n in ast.walk(tree) if isinstance(n,ast.Raise) and c.name in ast.unparse(n))
+    used=sum(1 for n in ast.walk(tree) if isinstance(n,ast.Name) and n.id==c.name)
+    handled=sum(1 for n in ast.walk(tree) if isinstance(n,ast.ExceptHandler) and n.type and c.name in ast.unparse(n.type))
+    print(f"{f}:{ln}")
+    print(f"    class {c.name}({', '.join(bases)})  body={body_kinds}  raises={raised}  refs={used}  except-handlers={handled}")

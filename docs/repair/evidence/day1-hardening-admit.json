@@ -1,0 +1,41 @@
+{
+  "gap_id": "PX-OS-1067",
+  "session_id": "day1-contract-hardening-20261101",
+  "authority": "Owner directs contract hardening: review-authority provenance separation, D1 inventory reconciliation, output-root revocation semantics, population ADR status, runtime-state ownership design, delegated-write discovery testing, and ledger command reliability.",
+  "checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036441",
+  "expires_utc": "2026-11-03T06:06:22Z",
+  "expected_effect": "Contract gaps are either closed with valid governance or precisely documented as requiring an owner decision; the one demonstrated discovery defect is fixed with regression tests; no gate is weakened.",
+  "rollback": "Revert the effect_surface bound-open receiver fix and its five tests. No classification, registry or project-record change is part of this session.",
+  "effect_scopes": [
+    {
+      "effect": "read",
+      "scope": ["C:/Users/Ben/Documents/bootstrap_project/Pacify-X"]
+    },
+    {
+      "effect": "write",
+      "scope": [
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/runtime/effect_surface.py",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/tests/test_effect_surface.py",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair/evidence",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/adr"
+      ]
+    },
+    {
+      "effect": "execute",
+      "scope": [
+        "Demonstrated discovery-defect repair with regression tests, contract validation, delegated-write synthetic fixtures, ledger tooling, focused and broader tests, ledger checkpoint; no producer classification, no registry republish, no review written, no project-record change, no ADR acceptance, no structural gate weakening, no commit/stage/push/merge/reset, no certification"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "A bound open with an explicit read mode on a path-bound local (ledger.open from root / LEDGER) was reported as an unresolved receiver, counting a pure read as a mutation. Fixed with single-assignment path provenance; producers 378 to 377, unresolved 164 to 163, records 1712 to 1709, no classification granted.",
+      "reference": "docs/repair/evidence/day1-open-mode-probe.py.txt"
+    },
+    {
+      "claim": "Synthetic delegation fixtures show mixed direct-and-delegated writes ARE discovered; the earlier claim that they would be invisible was wrong.",
+      "reference": "docs/repair/evidence/day1-delegation-fixtures.py.txt"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+import subprocess, importlib.util, sys
+from pathlib import Path
+root=Path(".").resolve(); sys.path.insert(0,".")
+import runtime
+m=importlib.util.module_from_spec(importlib.util.spec_from_loader("runtime._hd",loader=None)); m.__package__="runtime"
+sys.modules["runtime._hd"]=m
+try: exec(compile(subprocess.run(["git","show","HEAD:runtime/effect_surface.py"],capture_output=True,check=True).stdout.decode(),"H","exec"),m.__dict__)
+finally: sys.modules.pop("runtime._hd",None)
+lost=[".px/skills/secure-agent-supply-chain/scripts/authoritative_deterministic_archive.py","runtime/assurance_controls.py","runtime/cancellation_scope.py","runtime/cognitive_core/formula_engine.py","runtime/cognitive_core/knowledge.py","runtime/cognitive_core/navigator.py","runtime/cognitive_core/temporal.py","runtime/data_inventory.py","runtime/data_subject_records.py","runtime/engineering_os_paths.py","runtime/gremlin/authorization.py","runtime/model_branch_contracts.py","runtime/primitive_lint.py","runtime/project_impact.py","runtime/project_map_retrieval.py","runtime/registry.py","runtime/scheduler.py","runtime/semantic_code_paths.py","runtime/semantic_lsp_manager.py","scripts/split_operational_aggregate_cards.py"]
+H={}
+for r in m.discover_effect_surfaces(root):
+    if r["path"] in lost: H.setdefault(r["path"],[]).append((r["line"],r["call"]))
+for p in lost:
+    sites=H.get(p,[])
+    lines=(root/p).read_text(encoding="utf-8").splitlines()
+    calls=sorted({c for _,c in sites})
+    kind="ok"
+    print(f"{p}")
+    for ln,c in sites[:3]:
+        src=lines[ln-1].strip()[:80] if ln<=len(lines) else "<oob>"
+        print(f"    {ln:5d} {c:24s} | {src}")
+    print(f"    ALL CALLS: {calls}")

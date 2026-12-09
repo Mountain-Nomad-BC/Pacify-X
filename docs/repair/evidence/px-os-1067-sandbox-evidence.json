@@ -229,6 +229,23 @@
    "stderr_tail": []
   },
   {
+   "arguments": [
+    "quarantine",
+    "--manifest",
+    ".tmp/obs-manifest.json",
+    "--run-id",
+    "pxobs-hyg-20261207"
+   ],
+   "created": [],
+   "escaping_paths": [],
+   "exit_code": 0,
+   "modified": [],
+   "observed_confined": true,
+   "observed_source_sha256": "6753c54d02ea27847bb6c118669c2acc2b8031f3a6f8605a0ba054924b8ef4b2",
+   "producer": "scripts/pre_candidate_hygiene.py",
+   "stderr_tail": []
+  },
+  {
    "arguments": [],
    "created": [
     ".tmp/owned-host-probes/cleanup-receipts/process-e375702b3c9448febea0a6d0fa9fc338.json",
@@ -365,6 +382,22 @@
   },
   {
    "arguments": [
+    "--config",
+    "cfg/stage-owner.json",
+    "--step",
+    "package"
+   ],
+   "created": [],
+   "escaping_paths": [],
+   "exit_code": 1,
+   "modified": [],
+   "observed_confined": true,
+   "observed_source_sha256": "ced7bf67d950ab51977126fcdce337cf60881e0785bf688827b3d94e0a79af8a",
+   "producer": "scripts/run_release_stage_owner.py",
+   "stderr_tail": []
+  },
+  {
+   "arguments": [
     "--root",
     ".",
     "--output",
@@ -386,8 +419,8 @@
  "method": "Each producer ran against a temporary copy of runtime/ and scripts/ with its working directory set to that copy. Writes were observed by comparing before/after snapshots of the sandbox. This measures one run per mode; it is evidence about observed behaviour, not a proof for every input.",
  "schema_version": "px.sandbox-write-evidence/1.0",
  "summary": {
-  "cases": 18,
-  "observed_confined": 12,
+  "cases": 20,
+  "observed_confined": 14,
   "skipped": 0
  }
 }

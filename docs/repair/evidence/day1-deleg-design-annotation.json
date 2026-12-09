@@ -1,0 +1,37 @@
+{
+  "gap_id": "PX-OS-1067",
+  "note": "DELEGATION AND MIXED-DESTINATION DESIGN COMPLETE. Four instructed premises were corrected by source verification: seven (not nine) producers delegate to the guarded projection; the 'three remaining no-write cases' are str.replace false positives; seventeen (not twenty-six) destinations are genuinely untraced because sixteen resolve to plain function parameters; the six mixed-destination producers are confirmed. Design records produced for delegated_publication, mixed_destination_effects and helper-mediated provenance; none implemented or registered.",
+  "evidence": [
+    {
+      "claim": "Seven producers call publish_guarded_registry_projection and perform no direct filesystem write: build_artifact_reachability, build_cognitive_index, build_historical_external_references, build_provider_route_index, build_python_surface_ownership, build_registry_envelope_inventory, build_test_group_index. extract_structured_text is an ordinary archive-extraction output effect and reconcile_cohesion_cards records str.replace false positives, so neither is a delegation.",
+      "reference": "docs/repair/REV1XX_DAY1_DELEGATION_CONTRACT_DESIGN_HANDOFF_2026-11-01.md"
+    },
+    {
+      "claim": "delegated_publication requires no new machinery: REVIEWED_DELEGATED_PUBLICATION already holds 10 entries binding a caller to runtime/guarded_registry_projection by source fingerprint and owner hash. Only the vocabulary and an explicit no-filesystem-effect assertion are missing.",
+      "reference": "runtime/mutating_producer_registry.py"
+    },
+    {
+      "claim": "Of the 26 supposed helper-mediated producers, 16 destinations resolve to plain function parameters (7 direct, 9 derived) that the earlier audit missed because it only consulted module-level assignments. Seventeen producers have genuinely untraced destinations. A general interprocedural resolver is not justified yet; fixture-based resolution is the cheaper deterministic step.",
+      "reference": "docs/repair/evidence/day1-helper-or-param.json"
+    },
+    {
+      "claim": "The three 'remaining no-write cases' are not no-write: bootstrap_operational_gap_ledger, reconcile_live_walk_reports and reconcile_unverified_operational_controls all record str.replace false positives and need re-evaluation under corrected discovery, not a new contract.",
+      "reference": "docs/repair/evidence/day1-destination-audit.json"
+    },
+    {
+      "claim": "The six mixed-destination producers are confirmed and each requires independent per-write-class authorization; partial authority must resolve the whole producer as unresolved rather than downgrading it.",
+      "reference": "docs/repair/evidence/day1-destination-audit.json"
+    },
+    {
+      "claim": "The reports/ grant remains dormant with zero registered producers. No producer adopts the root and none can without changing its destination, which is forbidden; retirement of the definition is recommended.",
+      "reference": "docs/repair/REV1XX_DAY1_DELEGATION_CONTRACT_DESIGN_HANDOFF_2026-11-01.md"
+    }
+  ],
+  "patch": {
+    "completion_evidence": [
+      "Delegation design complete: 7 verified delegating producers, 2 reclassified as non-publication, 3 no-write cases reclassified as str.replace false positives, 6 mixed-destination producers confirmed, 17 genuinely untraced after finding 16 function-parameter destinations.",
+      "delegated_publication reuses the existing REVIEWED_DELEGATED_PUBLICATION mechanism; mixed_destination_effects is genuinely new. Neither implemented or registered.",
+      "Census preserved at 378 producers / 214 resolved / 164 unresolved; nothing reclassified."
+    ]
+  }
+}

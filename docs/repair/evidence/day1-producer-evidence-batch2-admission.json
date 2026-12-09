@@ -1,0 +1,36 @@
+{
+  "schema_version": "px.producer-evidence-batch2-admission/1.0",
+  "gap_id": "PX-OS-1067",
+  "session_id": "day1-producer-evidence-batch2-20261030",
+  "head": "a4bddfdeec0e0d47a95546ebf1aba443e58be96b",
+  "authority": "Owner directs execution of producer evidence batch 2: the scripts/ generator family.",
+  "scope": {
+    "family": "scripts/",
+    "unresolved_producers_at_admission": 92,
+    "note": "The batch-1 handoff estimated ~31. Authoritative discovery and the live census both report 92 unresolved producers whose path begins with scripts/. The estimate was wrong; the census is reproduced rather than assumed."
+  },
+  "permitted": [
+    "reproduce the producer census from live discovery",
+    "inventory every unresolved scripts/ producer: entrypoint, CLI contract, mutation sites, destination provenance, containment, existing contract",
+    "evaluate the existing declared_output_target/2 predicate per producer",
+    "fix demonstrable discovery/evaluator defects within the existing policy contract and this admission's scope",
+    "apply defensible classifications through the existing reviewed-table mechanism with source-pinned fingerprints",
+    "add producers to DECLARED_OUTPUT_PRECEDENCE where a stale generated label would otherwise re-promote them",
+    "focused regression tests",
+    "architecture decision record for a missing output-root contract (documentation only)",
+    "record admission, checkpoints and session close in the operational gap ledger"
+  ],
+  "forbidden": [
+    "regenerating or republishing registry/effect_surface_ownership.json",
+    "regenerating or republishing registry/mutating_producers.json",
+    "manually editing fingerprints or forcing registry acceptance",
+    "classifying a producer whose mutation surface is not fully accounted for",
+    "classifying a producer solely because it resides under scripts/",
+    "creating a new registered policy",
+    "modifying runtime/ self-owned state classifications",
+    "adding a generic exemption for internal runtime writes",
+    "inventing lease, authorization, retention or reclamation contracts",
+    "changing canonical ownership rules or weakening any guard",
+    "certification, stage, commit, merge, push, reset, or cleaning unrelated work"
+  ]
+}

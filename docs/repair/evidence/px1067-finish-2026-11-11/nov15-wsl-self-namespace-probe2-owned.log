@@ -1,0 +1,44 @@
+{
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036728",
+  "exit_code": 0,
+  "windows_wrapper_tree_closed": true,
+  "process_receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-cf3c241cd2974295822720748b5a27f1.json",
+  "stdout": "{\"before\": {\"user\": {\"link\": \"user:[4026531837]\"}, \"pid\": {\"link\": \"pid:[4026532227]\"}, \"pid_for_children\": {\"link\": \"pid:[4026532227]\"}}, \"uid_before\": 1001, \"children_spawned\": false, \"id_maps_written\": false, \"linux_custody_proved\": false, \"result\": 0, \"errno\": 0, \"error\": null, \"after\": {\"user\": {\"link\": \"user:[4026532221]\"}, \"pid\": {\"link\": \"pid:[4026532227]\"}, \"pid_for_children\": {\"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/proc/self/ns/pid_for_children'\"}}, \"uid_after\": 65534}\n",
+  "stderr": "",
+  "linux_custody_proved": false,
+  "installation_performed": false,
+  "guest_metadata": {
+    "before": {
+      "user": {
+        "link": "user:[4026531837]"
+      },
+      "pid": {
+        "link": "pid:[4026532227]"
+      },
+      "pid_for_children": {
+        "link": "pid:[4026532227]"
+      }
+    },
+    "uid_before": 1001,
+    "children_spawned": false,
+    "id_maps_written": false,
+    "linux_custody_proved": false,
+    "result": 0,
+    "errno": 0,
+    "error": null,
+    "after": {
+      "user": {
+        "link": "user:[4026532221]"
+      },
+      "pid": {
+        "link": "pid:[4026532227]"
+      },
+      "pid_for_children": {
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/proc/self/ns/pid_for_children'"
+      }
+    },
+    "uid_after": 65534
+  }
+}
+

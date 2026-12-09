@@ -1,0 +1,22 @@
+[
+  {
+    "scenario": "active",
+    "phase": "seed",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\extension\\src\\agentHarness\\contracts.js:219\r\n  if (!result.success) throw new Error(`${label}-invalid:${result.error.issues.slice(0, 6).map(i => `${i.path.join('.')}:${i.code}`).join(',')}`);\r\n                       ^\r\n\r\nError: worker-descriptor-invalid:bridge.lane:invalid_type\r\n    at parse (C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\extension\\src\\agentHarness\\contracts.js:219:30)\r\n    at WorkerRegistry.register (C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\extension\\src\\agentHarness\\workerRegistry.js:9:20)\r\n    at Object.<anonymous> (C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\resume10\\mesh_cold_phase.js:18:10)\r\n    at Module._compile (node:internal/modules/cjs/loader:1854:14)\r\n    at Object..js (node:internal/modules/cjs/loader:1985:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1577:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1379:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v24.16.0\r\n",
+    "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\resume10\\owned\\cleanup-receipts\\process-c25939aa41fd447c83c65f92e058bd92.json",
+    "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-day1-owned\\pacifyx-rkab15iz\\pacifyx-tepxjvxp",
+    "tree_closed": true
+  },
+  {
+    "scenario": "cancelled",
+    "phase": "seed",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\extension\\src\\agentHarness\\contracts.js:219\r\n  if (!result.success) throw new Error(`${label}-invalid:${result.error.issues.slice(0, 6).map(i => `${i.path.join('.')}:${i.code}`).join(',')}`);\r\n                       ^\r\n\r\nError: worker-descriptor-invalid:bridge.lane:invalid_type\r\n    at parse (C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\extension\\src\\agentHarness\\contracts.js:219:30)\r\n    at WorkerRegistry.register (C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\extension\\src\\agentHarness\\workerRegistry.js:9:20)\r\n    at Object.<anonymous> (C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\resume10\\mesh_cold_phase.js:18:10)\r\n    at Module._compile (node:internal/modules/cjs/loader:1854:14)\r\n    at Object..js (node:internal/modules/cjs/loader:1985:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1577:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1379:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v24.16.0\r\n",
+    "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\resume10\\owned\\cleanup-receipts\\process-2cbaa3de529c4f21972486938816fcec.json",
+    "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-day1-owned\\pacifyx-rkab15iz\\pacifyx-r7r14hwc",
+    "tree_closed": true
+  }
+]

@@ -1,0 +1,60 @@
+{
+ "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036674",
+ "canonical_evidence_unchanged": true,
+ "cases": [
+  {
+   "assertions": [
+    "bytes publication and physical read",
+    "stream publication"
+   ],
+   "current_source_sha256": "e9de12bcad2806f7d848d2da378be77634ea77e3da1171685bb8d9929af6e78c",
+   "escaping_paths": [],
+   "exit_code": 0,
+   "matches_current": true,
+   "observed_source_sha256": "e9de12bcad2806f7d848d2da378be77634ea77e3da1171685bb8d9929af6e78c",
+   "producer": "runtime/secure_publish.py"
+  },
+  {
+   "assertions": [
+    "relative JSON publication",
+    "confined move"
+   ],
+   "current_source_sha256": "e29379ea12beeff8b72cae0a2d3922e1fbf1b2737625d75d9e47ed83568f68b0",
+   "escaping_paths": [],
+   "exit_code": 0,
+   "matches_current": true,
+   "observed_source_sha256": "e29379ea12beeff8b72cae0a2d3922e1fbf1b2737625d75d9e47ed83568f68b0",
+   "producer": "runtime/confined_output.py"
+  }
+ ],
+ "generated_utc": "2026-11-06",
+ "head": "33edd1ec",
+ "process_closure": {
+  "confined": {
+   "exit_code": 0,
+   "log_sha256": "1ea5629a945b6cbc298fb32b5f4913e6ff324a68a056aaa7071b400850214ebf",
+   "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-library-observation\\cleanup-receipts\\process-9e56b912a93b4589b511fb551931f21f.json",
+   "resource_inactive": true,
+   "tree_closed": true,
+   "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-rok29rw2"
+  },
+  "secure": {
+   "exit_code": 0,
+   "log_sha256": "233a1635083460bd5745ac9e06c2dc30e1887b51b2aa890028783d89c401d902",
+   "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-library-observation\\cleanup-receipts\\process-1d7639f1f8eb41b19a7de2f755a5f094.json",
+   "resource_inactive": true,
+   "tree_closed": true,
+   "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-8pujt_xk"
+  }
+ },
+ "reason": "The pass-9 library observation was stale for runtime/confined_output.py: the file changed after it was observed (the campaign's own link-rejection and root-parameter repair). Re-ran both cases against current bytes.",
+ "schema_version": "px.px1067-library-observation-refresh/1.0",
+ "what_this_does_not_prove": [
+  "It is not an OS sandbox; Python audit events do not cover native code or arbitrary inputs.",
+  "It is not independent review.",
+  "It is not an ownership approval, a grant, or authority to refresh a pin.",
+  "It does not assign durable-state custody."
+ ],
+ "what_this_proves": "For the exact current bytes, one invocation per mode produced no escaping path and satisfied its fixture assertions. Both are publication primitives: the caller chooses the destination, and the component confines it.",
+ "why_canonical_unchanged": "Promoting these cases into px-os-1067-sandbox-evidence.json would change the canonical observation record. That is a review decision, not an engineering one."
+}

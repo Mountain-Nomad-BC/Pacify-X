@@ -1,0 +1,27 @@
+{
+  "status": "resolved_via_existing_output_root_contract",
+  "producer": "scripts/phase0_inventory.py",
+  "mode": "phase0-inventory",
+  "before": null,
+  "after": {
+    "classification": "exempt",
+    "reason": "authorized_output_root"
+  },
+  "positive_fixture": true,
+  "observation_removal_negative": true,
+  "producer_source_sha256": "1cd0bc6de65800d9ba027a0888c478e5441be983c46d5ffe3a530ec9e17e3476",
+  "observed_write_events": 6,
+  "prior_canonical": "docs/repair/evidence/px1067-observation-route-phase0-inventory-prior-canonical.json",
+  "prior_canonical_sha256": "0aa7001f28479a80863afa3503e582c86e287e5a46a5cd3eaf3cfd56a29cafe7",
+  "current_canonical_sha256": "c238ac413364a49baa0692e07a84419dd569ad08c86a63d9e7266f38b4cf8da3",
+  "observation_proof": {
+    "exit_code": 0,
+    "tree_closed": true,
+    "resource_inactive": true,
+    "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-observation-route\\cleanup-receipts\\process-cfe866f376d348aea425e773af598df4.json",
+    "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-h_3ghq7o",
+    "log_sha256": "89e0d6956b977c659b9ef270e8ab0dc845172ff0cbe3c4d1357a95f99fc855fe"
+  },
+  "pin_grant_or_product_source_changes": 0,
+  "limits": "One invocation and fixture per mode. Python audit events are not an OS sandbox or proof for arbitrary inputs/native code. This record is not independent review, ownership approval, a grant or authority to refresh one."
+}

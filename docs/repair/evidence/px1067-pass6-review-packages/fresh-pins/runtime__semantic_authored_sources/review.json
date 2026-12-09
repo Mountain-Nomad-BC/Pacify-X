@@ -1,0 +1,32 @@
+{
+  "producer": "runtime/semantic_authored_sources.py",
+  "current_sha256": "aa9b8dad7d0faafd9f8e381c71a04cc6693014d65fe187f6f4bbc9ce7c3c994b",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "read_only_classifier",
+    "sha256": "22635200cb2a55f0b9d934b26534b1e231ea4baa4609b399da721358e5e0a58c"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from dataclasses import dataclass",
+    "from runtime.semantic_taxonomy import SurfaceEntity, tokenize",
+    "from typing import Callable, Iterable",
+    "import configparser",
+    "import hashlib",
+    "import json",
+    "import re"
+  ],
+  "candidate_calls": [],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/runtime__semantic_authored_sources",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

@@ -1,0 +1,75 @@
+[
+  {
+    "schema_version": "px.operational-gap-ledger-event/1.0",
+    "sequence": 36287,
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036287",
+    "event_type": "work_checkpoint",
+    "timestamp": "2026-10-28T22:21:30.407592Z",
+    "actor": "codex",
+    "previous_event_sha256": "6b1ecd8f3e6144a8f4a85c86001b1a69b533cbdae37b9681886514bd315772f0",
+    "payload": {
+      "active_gap_id": "PX-OS-1067",
+      "evidence": [
+        {
+          "artifact_sha256": "047b4a503af87d251dda405b085b37e7fcd2a31c31cc132154d02a081acc5af5",
+          "artifact_size": 18484,
+          "claim": "User resumed repairs; inherited native approval diff and console catalog defects identified.",
+          "reference": "docs/repair/HANDOFF_PROJECT_REPAIR_2026-10-28.md"
+        }
+      ],
+      "learned": "User resumed repair work. Inherited native approval changes passed both sections and await review/commit. Console canonical catalog handlers are absent; diagnose and repair without loosening native profile authority.",
+      "newly_discovered_gap_ids": [],
+      "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+      "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036285",
+      "unresolved_branch_gap_ids": []
+    },
+    "event_sha256": "fc5bd48cc22191a81fe9e2117aef163b930fee94707274300a0708f562d63ef6"
+  },
+  {
+    "schema_version": "px.operational-gap-ledger-event/1.0",
+    "sequence": 36288,
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036288",
+    "event_type": "work_admitted",
+    "timestamp": "2026-10-28T22:21:35.045960Z",
+    "actor": "codex",
+    "previous_event_sha256": "fc5bd48cc22191a81fe9e2117aef163b930fee94707274300a0708f562d63ef6",
+    "payload": {
+      "authority": "User explicitly resumed authorized repairs; Codex host authority; AGENTS.md reversible scoped source work.",
+      "checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036287",
+      "effect_scopes": [
+        {
+          "effect": "read",
+          "scope": [
+            "C:/Users/Ben/Documents/bootstrap_project/Pacify-X"
+          ]
+        },
+        {
+          "effect": "write",
+          "scope": [
+            "C:/Users/Ben/Documents/bootstrap_project/Pacify-X"
+          ]
+        },
+        {
+          "effect": "execute",
+          "scope": [
+            "Bounded native approval review and commit; console catalog, routing and host control source repairs, causal tests, changed-section gates and local commits; no network, install, service, projection refresh, full profile or certification"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_sha256": "047b4a503af87d251dda405b085b37e7fcd2a31c31cc132154d02a081acc5af5",
+          "artifact_size": 18484,
+          "claim": "User resumed repairs; inherited native approval diff and console catalog defects identified.",
+          "reference": "docs/repair/HANDOFF_PROJECT_REPAIR_2026-10-28.md"
+        }
+      ],
+      "expected_effect": "Commit reviewed inherited native repair; repair console catalog and host dispatch with causal evidence and changed-section gates.",
+      "expires_utc": "2026-10-29T04:21:05.028208+00:00",
+      "gap_id": "PX-OS-1067",
+      "rollback": "Retain inherited snapshots and red receipts; revert only newly authored changes if needed; no destructive cleanup.",
+      "session_id": "project-console-catalog-resume-20261028"
+    },
+    "event_sha256": "6f87843c5b4cddfa12c89c47db52a762fa8e855076dff56cf26ac14b33a42f15"
+  }
+]

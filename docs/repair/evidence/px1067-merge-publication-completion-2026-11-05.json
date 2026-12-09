@@ -1,0 +1,24 @@
+{
+  "repair": "Failed duplicate-ID or malformed-input merges preserve the previous output and summary. Stream through the existing secure publisher, close input iterators on failure, and publish the summary atomically per file. Two failures reproduced; 64 focused corpus, publication and utility tests pass. Output and summary are not a multi-file transaction.",
+  "proofs": {
+    "preservation-reproduced": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-merge-preservation\\cleanup-receipts\\process-13d95c095b154568b55638b17d4fc699.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-77wi41w7",
+      "log_sha256": "ecdde75e311f790a3a6a59335ce52a8662ea5f084332bada82637c0d0d2bb110"
+    },
+    "preservation-repaired": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-merge-preservation\\cleanup-receipts\\process-5f47ed579b6c4ceb97f5a2f6f769e8a2.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-rsu2z3g7",
+      "log_sha256": "aa468a246a87af70e4a79bcd045ea15cbb4b6ad7e5e9106368071844a251fb06"
+    }
+  },
+  "source_sha256": "2f3f7d0fd0ee079b293bbb399112f2f31be7e73a4f92ea33c5276407040ed841",
+  "new_native_gate_run": false,
+  "authoritative_corpus_changed": false
+}

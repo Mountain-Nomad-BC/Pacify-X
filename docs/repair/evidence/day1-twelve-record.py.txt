@@ -1,0 +1,19 @@
+import json, hashlib, sys
+sys.path.insert(0,".")
+from pathlib import Path
+import importlib.util
+p=Path(".px/skills/audit-incomplete-implementations/scripts/audit_incomplete.py")
+spec=importlib.util.spec_from_file_location("aip",p); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+r=m.audit(Path(".").resolve(), review_registry=Path("registry/incomplete_finding_reviews.json"))
+reg=json.load(open("registry/incomplete_finding_reviews.json"))
+ids={x["id"] for x in reg["records"]}
+out=[]
+for f in r["findings"]:
+    if f["id"] in ids: continue
+    fp=Path(f["path"])
+    out.append({"id":f["id"],"path":f["path"],"line":f["line"],"rule":f["rule"],
+                "sha256":hashlib.sha256(fp.read_bytes()).hexdigest() if fp.is_file() else None,
+                "reasons":f.get("reasons") or f.get("reason") or f.get("message")})
+print(json.dumps(out, indent=1)[:4000])
+Path("docs/repair/evidence/day1-twelve-findings.json").write_text(json.dumps(out,indent=1,sort_keys=True),encoding="utf-8")
+print("keys of a finding:", sorted(r["findings"][0]))

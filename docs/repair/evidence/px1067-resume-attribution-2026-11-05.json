@@ -1,0 +1,280 @@
+{
+ "censuses": {
+  "after_option_a": {
+   "effect_records": 1685,
+   "gate_findings": 317,
+   "gate_valid": false,
+   "mutating_producers": 374,
+   "producers_any_effect": 378,
+   "resolved": 241,
+   "unresolved": 133
+  },
+  "resume_before_option_a": {
+   "effect_records": 1726,
+   "gate_findings": 341,
+   "gate_valid": false,
+   "mutating_producers": 396,
+   "producers_any_effect": 401,
+   "resolved": 241,
+   "unresolved": 155
+  },
+  "s8": {
+   "effect_records": 1684,
+   "gate_findings": 319,
+   "gate_valid": false,
+   "mutating_producers": 373,
+   "producers_any_effect": 377,
+   "resolved": 248,
+   "unresolved": 125
+  }
+ },
+ "delegated_publication": {
+  "canonical_lease_intent_delegate_now": 4,
+  "cause": "runtime/guarded_registry_projection.py was hardened (prefix matching replaced by exact resolved custody roots). Every reviewed delegation pins that owner's bytes, so one owner change invalidated all six delegations at once. The callers did not change and still route every write through the owner.",
+  "entries": [
+   {
+    "caller_bytes_match": true,
+    "current_verdict": {
+     "classification": "leased",
+     "reason": "canonical_lease_intent_delegate"
+    },
+    "owner": "runtime/guarded_registry_projection.py",
+    "owner_bytes_match": true,
+    "producer": "scripts/build_agency_agent_graph.py"
+   },
+   {
+    "caller_bytes_match": true,
+    "current_verdict": null,
+    "owner": "runtime/guarded_registry_projection.py",
+    "owner_bytes_match": false,
+    "producer": "scripts/build_artifact_reachability.py"
+   },
+   {
+    "caller_bytes_match": true,
+    "current_verdict": {
+     "classification": "leased",
+     "reason": "canonical_lease_intent_delegate"
+    },
+    "owner": "runtime/guarded_registry_projection.py",
+    "owner_bytes_match": true,
+    "producer": "scripts/build_contract_ownership_registry.py"
+   },
+   {
+    "caller_bytes_match": true,
+    "current_verdict": {
+     "classification": "leased",
+     "reason": "canonical_lease_intent_delegate"
+    },
+    "owner": "runtime/guarded_registry_projection.py",
+    "owner_bytes_match": true,
+    "producer": "scripts/build_effect_surface_ownership.py"
+   },
+   {
+    "caller_bytes_match": true,
+    "current_verdict": null,
+    "owner": "runtime/guarded_registry_projection.py",
+    "owner_bytes_match": false,
+    "producer": "scripts/build_historical_external_references.py"
+   },
+   {
+    "caller_bytes_match": true,
+    "current_verdict": null,
+    "owner": "runtime/guarded_registry_projection.py",
+    "owner_bytes_match": false,
+    "producer": "scripts/build_provider_route_index.py"
+   },
+   {
+    "caller_bytes_match": true,
+    "current_verdict": null,
+    "owner": "runtime/guarded_registry_projection.py",
+    "owner_bytes_match": false,
+    "producer": "scripts/build_python_surface_ownership.py"
+   },
+   {
+    "caller_bytes_match": true,
+    "current_verdict": null,
+    "owner": "runtime/guarded_registry_projection.py",
+    "owner_bytes_match": false,
+    "producer": "scripts/build_registry_envelope_inventory.py"
+   },
+   {
+    "caller_bytes_match": true,
+    "current_verdict": {
+     "classification": "leased",
+     "reason": "canonical_lease_intent_delegate"
+    },
+    "owner": "runtime/guarded_registry_projection.py",
+    "owner_bytes_match": true,
+    "producer": "scripts/build_semantic_capability_index.py"
+   },
+   {
+    "caller_bytes_match": true,
+    "current_verdict": null,
+    "owner": "runtime/guarded_registry_projection.py",
+    "owner_bytes_match": false,
+    "producer": "scripts/build_test_group_index.py"
+   }
+  ],
+  "now_count": 11,
+  "s8_count": 21
+ },
+ "gained_resolutions": [],
+ "generated_utc": "2026-11-05",
+ "lost_resolutions": [
+  {
+   "current_sha256": "a1d905a0d884affa295948508d753ed231fc91a911d97d58da17412005698b76",
+   "current_verdict": null,
+   "grant_status": "no_grant_row",
+   "pinned_sha256": null,
+   "producer": "scripts/build_artifact_reachability.py"
+  },
+  {
+   "current_sha256": "fb583ff40ff155c728af7c685a524fd44d17b7a057bdc8a0162457a686930d27",
+   "current_verdict": null,
+   "grant_status": "no_grant_row",
+   "pinned_sha256": null,
+   "producer": "scripts/build_historical_external_references.py"
+  },
+  {
+   "current_sha256": "3d227a9b80adc93ce8581bc035a1bccb62acfe7b2feb747ba4cf08f0b14ba818",
+   "current_verdict": null,
+   "grant_status": "no_grant_row",
+   "pinned_sha256": null,
+   "producer": "scripts/build_provider_route_index.py"
+  },
+  {
+   "current_sha256": "e8203fa077667e01345d396e436d98b10f9c86c0c835963f98c11596b9975bd1",
+   "current_verdict": null,
+   "grant_status": "no_grant_row",
+   "pinned_sha256": null,
+   "producer": "scripts/build_python_surface_ownership.py"
+  },
+  {
+   "current_sha256": "ad54d8bc0b703b1adbd11ba61accda868d584c97dbdc3dd78ee7aab30638ef58",
+   "current_verdict": null,
+   "grant_status": "no_grant_row",
+   "pinned_sha256": null,
+   "producer": "scripts/build_registry_envelope_inventory.py"
+  },
+  {
+   "current_sha256": "3358a43e48c956f6af7570c153533969353265ed8bfb36abc71d247b2708afc4",
+   "current_verdict": null,
+   "grant_status": "no_grant_row",
+   "pinned_sha256": null,
+   "producer": "scripts/build_test_group_index.py"
+  },
+  {
+   "current_sha256": "b03ff51ddffe5b30ff02b0df67523a550e96af60e38d193f3dc5b46314653631",
+   "current_verdict": null,
+   "grant_status": "stale",
+   "pinned_sha256": "fabaa7fd05c0e9863ff6cf8fcd5d2d6925fee083d2ffacd79405a5ef068a1469",
+   "producer": "scripts/cleanup_python_caches.py"
+  }
+ ],
+ "option_a_scope": {
+  "excluded_paths": [
+   ".engineering-bootstrap/census-attribution/gate.py",
+   ".engineering-bootstrap/repair-tools/scripts/_pending.py",
+   ".engineering-bootstrap/repair-tools/scripts/_trace.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-accept-owners.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-attach-custody.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-attribute-effect-delta.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-break-ties.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-build-registries.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-census-detached.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-checkpoint-pass.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-close-session.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-close-session6.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-fingerprint-reachability.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-grant-confined-outputs.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-lawful-route-audit.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-open-session6.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-open-session7.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-output-guarantee-audit.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-probe-destinations.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-probe-px-verdicts.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-probe-verdict.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-publish-registry.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-px-skills-owner-audit.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-px-skills-packaging.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-record-progress.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-register-custodians.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-repin-grants.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-repin-sanitize-grant.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-residual-measure.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-run-census.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-run-tests-detached.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-sandbox-evidence.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-sandbox-run.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-scripts-confinement.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-scripts-coverage.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-simulate-grant.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-validate-registries.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-wrapper-probe.py"
+  ],
+  "mechanism": "explicit path list in runtime/effect_surface.py, not a directory prefix"
+ },
+ "producer_population": {
+  "resume_to_option_a_removed": [
+   ".engineering-bootstrap/census-attribution/gate.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-accept-owners.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-attach-custody.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-break-ties.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-build-registries.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-census-detached.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-fingerprint-reachability.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-grant-confined-outputs.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-lawful-route-audit.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-output-guarantee-audit.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-px-skills-owner-audit.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-px-skills-packaging.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-record-progress.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-register-custodians.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-repin-grants.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-residual-measure.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-run-census.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-run-tests-detached.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-sandbox-evidence.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-sandbox-run.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-scripts-confinement.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-scripts-coverage.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-simulate-grant.py"
+  ],
+  "s8_to_resume_added": [
+   ".engineering-bootstrap/census-attribution/gate.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-accept-owners.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-attach-custody.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-break-ties.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-build-registries.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-census-detached.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-fingerprint-reachability.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-grant-confined-outputs.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-lawful-route-audit.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-output-guarantee-audit.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-px-skills-owner-audit.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-px-skills-packaging.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-record-progress.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-register-custodians.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-repin-grants.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-residual-measure.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-run-census.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-run-tests-detached.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-sandbox-evidence.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-sandbox-run.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-scripts-confinement.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-scripts-coverage.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-simulate-grant.py",
+   "runtime/helper_mediated_custody.py"
+  ],
+  "s8_to_resume_removed": []
+ },
+ "reconciliation_24_vs_30": {
+  "added_mutating": 23,
+  "added_producers": 24,
+  "explanation": "The 24 added producer paths and the 30 newly unresolved paths are different populations. 23 of the 24 added producers are mutating (22 repair-tooling files plus runtime/helper_mediated_custody.py); the 24th is a process-only producer. The 30 newly unresolved = those 23 newly mutating producers + 7 product producers that were resolved in s8 and lost their resolution. The 7 are not new producers.",
+  "newly_unresolved": 30,
+  "newly_unresolved_from_lost_resolutions": 7,
+  "newly_unresolved_from_new_producers": 23
+ },
+ "schema_version": "px.px1067-resume-attribution/2.0"
+}

@@ -1,0 +1,177 @@
+"""Census with an independently established baseline.
+
+Two producer censuses are reported side by side and neither is assumed:
+
+* **HEAD discovery** — HEAD's `runtime/effect_surface.py` imported by file location, run
+  against the current tree. This measures *the tree*, not the module under test.
+* **Working discovery** — the uncommitted `runtime/effect_surface.py` against the same tree.
+  The difference between them is exactly the discovery changes this batch made.
+
+Classification is resolved from the working registry, whose overlay pins producer source by
+fingerprint, so it is meaningful for both populations. Any producer HEAD discovers that the
+working census no longer discovers is reported explicitly with its effects and its current
+classification: that is the only way a producer can become uncounted, and it must never go
+unreported.
+
+Run:  .venv-repair\\Scripts\\python.exe -c "exec(open('docs/repair/evidence/day1-batch2-census-baseline.py.txt',encoding='utf-8').read())"
+"""
+from __future__ import annotations
+
+import collections
+import importlib.util
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd().resolve()
+sys.path.insert(0, str(ROOT))
+EVIDENCE = ROOT / "docs/repair/evidence"
+
+from runtime.effect_surface import discover_effect_surfaces, validate_effect_surfaces  # noqa: E402
+from runtime.mutating_producer_registry import (  # noqa: E402
+    build_registry,
+    default_classification,
+    discover_mutating_producers,
+)
+from runtime.mutating_producer_custody_reviewed import (  # noqa: E402
+    DECLARED_OUTPUT_AUDIT_SOURCE,
+    DECLARED_OUTPUT_TARGET_RECONCILED,
+)
+
+
+def head_discovery() -> list[dict]:
+    """HEAD's discovery module, imported inside the runtime package, against this tree."""
+    import runtime
+
+    name = "runtime._head_effect_surface_census"
+    source = subprocess.run(
+        ["git", "show", "HEAD:runtime/effect_surface.py"],
+        cwd=ROOT, capture_output=True, check=True).stdout.decode("utf-8")
+    module = importlib.util.module_from_spec(importlib.util.spec_from_loader(name, loader=None))
+    module.__package__ = "runtime"
+    sys.modules[name] = module
+    try:
+        exec(compile(source, "<HEAD:runtime/effect_surface.py>", "exec"), module.__dict__)
+        return module.discover_effect_surfaces(ROOT)
+    finally:
+        sys.modules.pop(name, None)
+
+
+def summarize(records: list[dict], label: str) -> dict:
+    by_file: dict[str, set[str]] = {}
+    for record in records:
+        by_file.setdefault(str(record["path"]).replace("\\", "/"), set()).add(
+            str(record["effect"]))
+    producers = {path: tuple(sorted(effects)) for path, effects in by_file.items()}
+    resolved, unresolved = {}, {}
+    for path, effects in producers.items():
+        verdict = default_classification(ROOT, path, effects)
+        (resolved if verdict is not None else unresolved)[path] = verdict or effects
+    ids = collections.Counter(record.get("id") for record in records)
+    return {
+        "label": label,
+        "records": len(records),
+        "producers": len(producers),
+        "classified": len(resolved),
+        "unclassified": len(unresolved),
+        "scripts_producers": sum(1 for p in producers if p.startswith("scripts/")),
+        "scripts_unresolved": sum(1 for p in unresolved if p.startswith("scripts/")),
+        "px_skills_producers": sum(1 for p in producers if p.startswith(".px/skills/")),
+        "px_skills_unresolved": sum(
+            1 for p in unresolved if p.startswith(".px/skills/")),
+        "duplicate_ids": sorted(k for k, n in ids.items() if n > 1 and k is not None),
+        "reasons": dict(sorted(collections.Counter(
+            verdict["reason"] for verdict in resolved.values()).items())),
+        "producers_map": producers,
+        # Sorted lists, not counts: these are the denominators a reviewer re-checks, and a
+        # count alone cannot show which producer moved.
+        "unresolved_paths": sorted(unresolved),
+        "resolved_paths": sorted(resolved),
+    }
+
+
+def main() -> int:
+    head = summarize(head_discovery(), "HEAD discovery module, current tree")
+    work = summarize(discover_effect_surfaces(ROOT), "working discovery module, current tree")
+    built = build_registry(ROOT)
+
+    report = validate_effect_surfaces(ROOT)
+    gate = collections.Counter()
+    for error in report["errors"]:
+        if error.startswith("mutating-producer:"):
+            for needle, label in (
+                ("no current source-backed custody classification", "no_classification"),
+                ("published classification differs", "classification_differs"),
+                ("source custody evidence is missing or stale", "stale_fingerprint"),
+                ("declared effect denominator differs", "effect_denominator_differs"),
+                ("stale producer entry", "stale_producer_entry"),
+                ("unclassified mutating producer", "unclassified_by_discovery"),
+            ):
+                if needle in error:
+                    gate[label] += 1
+                    break
+            else:
+                gate["other_mutating_producer"] += 1
+        elif error == "effect-surface ownership registry is stale":
+            gate["registry_stale"] += 1
+        else:
+            gate["other:" + error[:80]] += 1
+
+    lost = sorted(set(head["producers_map"]) - set(work["producers_map"]))
+    gained = sorted(set(work["producers_map"]) - set(head["producers_map"]))
+    registry_only = sorted(set(head["producers_map"]) - set(built["producers"])
+                           - set(built["unclassified"]))
+
+    report_out = {
+        "head": {k: v for k, v in head.items() if k not in {"producers_map"}},
+        "working": {k: v for k, v in work.items() if k not in {"producers_map"}},
+        "head_unclassified_gained_vs_working": sorted(
+            set(head["unresolved_paths"]) - set(work["unresolved_paths"])),
+        "working_unclassified_gained_vs_head": sorted(
+            set(work["unresolved_paths"]) - set(head["unresolved_paths"])),
+        "delta": {
+            "records": work["records"] - head["records"],
+            "producers": work["producers"] - head["producers"],
+            "lost_producers": lost,
+            "lost_producer_effects": {p: head["producers_map"][p] for p in lost},
+            "lost_producer_current_verdict": {
+                p: default_classification(ROOT, p, head["producers_map"][p]) for p in lost},
+            "gained_producers": gained,
+        },
+        "registry": {"classified": len(built["producers"]),
+                     "unclassified": len(built["unclassified"])},
+        "registry_only_producers": registry_only,
+        "gate_valid": report["valid"],
+        "gate_error_count": len(report["errors"]),
+        "gate": dict(gate),
+        "overlay": dict(collections.Counter(
+            source for present, source in
+            ((p, DECLARED_OUTPUT_AUDIT_SOURCE.get(p)) for p in DECLARED_OUTPUT_TARGET_RECONCILED)
+            if present)),
+    }
+    (EVIDENCE / "day1-batch2-census-baseline.json").write_text(
+        json.dumps(report_out, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+
+    for label in ("head", "working"):
+        data = report_out[label]
+        print(f"{label:8s} records={data['records']} producers={data['producers']} "
+              f"classified={data['classified']} unresolved={data['unclassified']} "
+              f"scripts={data['scripts_producers']}/{data['scripts_unresolved']} unresolved "
+              f"px_skills={data['px_skills_producers']}/{data['px_skills_unresolved']} unresolved "
+              f"dup_ids={len(data['duplicate_ids'])}")
+    print("delta", {k: v for k, v in report_out["delta"].items()
+                    if k not in {"lost_producer_effects", "lost_producer_current_verdict"}})
+    print("lost producer verdicts", {
+        p: (v["reason"] if v else None)
+        for p, v in report_out["delta"]["lost_producer_current_verdict"].items()})
+    print("unclassified only under HEAD discovery:",
+          report_out["head_unclassified_gained_vs_working"])
+    print("registry only", registry_only)
+    print("gate", report_out["gate_error_count"], report_out["gate"])
+    print("overlay", report_out["overlay"])
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

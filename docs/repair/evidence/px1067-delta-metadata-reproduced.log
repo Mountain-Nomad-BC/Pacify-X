@@ -1,0 +1,245 @@
+......FFFF                                                               [100%]
+================================== FAILURES ===================================
+_________ test_delta_repair_rejects_invalid_head_metadata[malformed] __________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-smore8no/pytest-of-Ben/pytest-0/test_delta_repair_rejects_inva0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000018B32A57CD0>
+invalid = 'malformed'
+
+    @pytest.mark.parametrize("invalid", ["malformed", "nonobject", "string_count", "boolean_count"])
+    def test_delta_repair_rejects_invalid_head_metadata(tmp_path, monkeypatch, invalid):
+        target, unrelated, _ = _delta_fixture(tmp_path)
+        head_path = tmp_path / "registry/operational_gap_ledger.head.json"
+        head = json.loads(head_path.read_text())
+        if invalid == "malformed":
+            content = "{"
+        elif invalid == "nonobject":
+            content = "[]"
+        else:
+            head["delta_projection"]["event_count"] = "1" if invalid == "string_count" else True
+            content = json.dumps(head)
+        head_path.write_text(content)
+        monkeypatch.chdir(tmp_path)
+>       assert delta.main() == 1
+               ^^^^^^^^^^^^
+
+C:\Users\Ben\Documents\bootstrap_project\Pacify-X\tests\test_utility_secure_publication.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Ben\Documents\bootstrap_project\Pacify-X\scripts\repair_operational_gap_ledger_delta.py:55: in main
+    head = json.loads(head_path.read_text(encoding="utf-8"))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Ben\AppData\Local\Programs\Python\Python311\Lib\json\__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Ben\AppData\Local\Programs\Python\Python311\Lib\json\decoder.py:337: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <json.decoder.JSONDecoder object at 0x0000018B30C99F90>, s = '{', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+>           obj, end = self.scan_once(s, idx)
+                       ^^^^^^^^^^^^^^^^^^^^^^
+E           json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+
+C:\Users\Ben\AppData\Local\Programs\Python\Python311\Lib\json\decoder.py:353: JSONDecodeError
+_________ test_delta_repair_rejects_invalid_head_metadata[nonobject] __________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-smore8no/pytest-of-Ben/pytest-0/test_delta_repair_rejects_inva1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000018B32D73090>
+invalid = 'nonobject'
+
+    @pytest.mark.parametrize("invalid", ["malformed", "nonobject", "string_count", "boolean_count"])
+    def test_delta_repair_rejects_invalid_head_metadata(tmp_path, monkeypatch, invalid):
+        target, unrelated, _ = _delta_fixture(tmp_path)
+        head_path = tmp_path / "registry/operational_gap_ledger.head.json"
+        head = json.loads(head_path.read_text())
+        if invalid == "malformed":
+            content = "{"
+        elif invalid == "nonobject":
+            content = "[]"
+        else:
+            head["delta_projection"]["event_count"] = "1" if invalid == "string_count" else True
+            content = json.dumps(head)
+        head_path.write_text(content)
+        monkeypatch.chdir(tmp_path)
+>       assert delta.main() == 1
+               ^^^^^^^^^^^^
+
+C:\Users\Ben\Documents\bootstrap_project\Pacify-X\tests\test_utility_secure_publication.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def main() -> int:
+        """Repair the dangling delta through governed reconstruction."""
+        root = Path.cwd()
+        registry = root / "registry"
+    
+        # Step 1: Load and validate head
+        head_path = registry / "operational_gap_ledger.head.json"
+        if not head_path.exists():
+            print(f"ERROR: No head file at {head_path}", file=sys.stderr)
+            return 1
+    
+        head = json.loads(head_path.read_text(encoding="utf-8"))
+>       delta_projection = head.get("delta_projection")
+                           ^^^^^^^^
+E       AttributeError: 'list' object has no attribute 'get'
+
+C:\Users\Ben\Documents\bootstrap_project\Pacify-X\scripts\repair_operational_gap_ledger_delta.py:56: AttributeError
+________ test_delta_repair_rejects_invalid_head_metadata[string_count] ________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-smore8no/pytest-of-Ben/pytest-0/test_delta_repair_rejects_inva2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000018B33654710>
+invalid = 'string_count'
+
+    @pytest.mark.parametrize("invalid", ["malformed", "nonobject", "string_count", "boolean_count"])
+    def test_delta_repair_rejects_invalid_head_metadata(tmp_path, monkeypatch, invalid):
+        target, unrelated, _ = _delta_fixture(tmp_path)
+        head_path = tmp_path / "registry/operational_gap_ledger.head.json"
+        head = json.loads(head_path.read_text())
+        if invalid == "malformed":
+            content = "{"
+        elif invalid == "nonobject":
+            content = "[]"
+        else:
+            head["delta_projection"]["event_count"] = "1" if invalid == "string_count" else True
+            content = json.dumps(head)
+        head_path.write_text(content)
+        monkeypatch.chdir(tmp_path)
+>       assert delta.main() == 1
+               ^^^^^^^^^^^^
+
+C:\Users\Ben\Documents\bootstrap_project\Pacify-X\tests\test_utility_secure_publication.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def main() -> int:
+        """Repair the dangling delta through governed reconstruction."""
+        root = Path.cwd()
+        registry = root / "registry"
+    
+        # Step 1: Load and validate head
+        head_path = registry / "operational_gap_ledger.head.json"
+        if not head_path.exists():
+            print(f"ERROR: No head file at {head_path}", file=sys.stderr)
+            return 1
+    
+        head = json.loads(head_path.read_text(encoding="utf-8"))
+        delta_projection = head.get("delta_projection")
+        if not isinstance(delta_projection, dict):
+            print("ERROR: No delta_projection in head", file=sys.stderr)
+            return 1
+    
+        delta_path_str = delta_projection.get("path")
+        expected_sha = delta_projection.get("sha256")
+        expected_count = delta_projection.get("event_count")
+    
+        if not isinstance(delta_path_str, str) or not delta_path_str or not expected_sha or expected_count is None:
+            print(f"ERROR: Incomplete delta_projection: {delta_projection}", file=sys.stderr)
+            return 1
+    
+        # Step 2: Resolve delta path
+        from runtime.confined_output import confined_path
+        from runtime.operational_gap_ledger import DELTA_DIRECTORY_RELATIVE
+    
+        try:
+            # The canonical head stores a project-relative reference, including
+            # registry/. Do not accidentally prepend registry/ a second time.
+            delta_path = confined_path(
+                root / DELTA_DIRECTORY_RELATIVE,
+                root / delta_path_str.replace("\\", "/"),
+                label="ledger checkpoint delta",
+            )
+        except ValueError as error:
+            print(f"ERROR: {error}", file=sys.stderr)
+            return 1
+        print(f"Delta reference: {delta_path_str}")
+        print(f"Expected SHA256: {expected_sha}")
+        print(f"Expected event count: {expected_count}")
+    
+        # Step 3: Check if delta already exists
+        if delta_path.exists():
+            actual_sha = _sha256_bytes(delta_path.read_bytes())
+            if actual_sha == expected_sha:
+                print(f"OK: Delta already exists with correct hash")
+                return 0
+            else:
+                print(f"ERROR: Delta exists but SHA mismatch")
+                print(f"  Expected: {expected_sha}")
+                print(f"  Actual:   {actual_sha}")
+                return 1
+    
+        print(f"Rebuilding missing delta: {delta_path.name}")
+    
+        # Step 4: Load and decode events from jsonl
+        jsonl_path = registry / "operational_gap_ledger.jsonl"
+        if not jsonl_path.exists():
+            print(f"ERROR: No jsonl source at {jsonl_path}", file=sys.stderr)
+            return 1
+    
+        events_to_encode = []
+        with jsonl_path.open("r", encoding="utf-8") as f:
+            for i, line in enumerate(f):
+>               if len(events_to_encode) >= expected_count:
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               TypeError: '>=' not supported between instances of 'int' and 'str'
+
+C:\Users\Ben\Documents\bootstrap_project\Pacify-X\scripts\repair_operational_gap_ledger_delta.py:111: TypeError
+---------------------------- Captured stdout call -----------------------------
+Delta reference: registry/operational_gap_ledger.deltas/fixture-delta.jsonl
+Expected SHA256: a9e55ff2f7ad8056ac8a25fcde0eebc3a6648ca30cc92082a00d8350789086e7
+Expected event count: 1
+Rebuilding missing delta: fixture-delta.jsonl
+_______ test_delta_repair_rejects_invalid_head_metadata[boolean_count] ________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-smore8no/pytest-of-Ben/pytest-0/test_delta_repair_rejects_inva3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000018B32D17510>
+invalid = 'boolean_count'
+
+    @pytest.mark.parametrize("invalid", ["malformed", "nonobject", "string_count", "boolean_count"])
+    def test_delta_repair_rejects_invalid_head_metadata(tmp_path, monkeypatch, invalid):
+        target, unrelated, _ = _delta_fixture(tmp_path)
+        head_path = tmp_path / "registry/operational_gap_ledger.head.json"
+        head = json.loads(head_path.read_text())
+        if invalid == "malformed":
+            content = "{"
+        elif invalid == "nonobject":
+            content = "[]"
+        else:
+            head["delta_projection"]["event_count"] = "1" if invalid == "string_count" else True
+            content = json.dumps(head)
+        head_path.write_text(content)
+        monkeypatch.chdir(tmp_path)
+>       assert delta.main() == 1
+E       assert 0 == 1
+E        +  where 0 = <function main at 0x0000018B329F79C0>()
+E        +    where <function main at 0x0000018B329F79C0> = delta.main
+
+C:\Users\Ben\Documents\bootstrap_project\Pacify-X\tests\test_utility_secure_publication.py:98: AssertionError
+---------------------------- Captured stdout call -----------------------------
+Delta reference: registry/operational_gap_ledger.deltas/fixture-delta.jsonl
+Expected SHA256: a9e55ff2f7ad8056ac8a25fcde0eebc3a6648ca30cc92082a00d8350789086e7
+Expected event count: True
+Rebuilding missing delta: fixture-delta.jsonl
+Loaded 1 events from jsonl
+Canonical encoding: 63 bytes from 1 events
+SUCCESS: Delta rebuilt and verified
+  Path: C:\Users\Ben\AppData\Local\Temp\Pacify-X-session8-owned\pacifyx-smore8no\pytest-of-Ben\pytest-0\test_delta_repair_rejects_inva3\registry\operational_gap_ledger.deltas\fixture-delta.jsonl
+  Size: 63 bytes
+  SHA256: a9e55ff2f7ad8056ac8a25fcde0eebc3a6648ca30cc92082a00d8350789086e7
+=========================== short test summary info ===========================
+FAILED tests/test_utility_secure_publication.py::test_delta_repair_rejects_invalid_head_metadata[malformed]
+FAILED tests/test_utility_secure_publication.py::test_delta_repair_rejects_invalid_head_metadata[nonobject]
+FAILED tests/test_utility_secure_publication.py::test_delta_repair_rejects_invalid_head_metadata[string_count]
+FAILED tests/test_utility_secure_publication.py::test_delta_repair_rejects_invalid_head_metadata[boolean_count]
+4 failed, 6 passed in 0.45s
+

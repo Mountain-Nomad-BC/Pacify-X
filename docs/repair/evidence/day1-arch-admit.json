@@ -1,0 +1,35 @@
+{
+  "gap_id": "PX-OS-1067",
+  "session_id": "day1-architecture-decisions-20261031",
+  "authority": "Owner directs resolution of the D1-D5 decisions and the annotation-counter investigation using existing contracts and source evidence; implementation only where this instruction explicitly authorises it.",
+  "checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036435",
+  "expires_utc": "2026-11-02T06:06:22Z",
+  "expected_effect": "Each of D1-D5 receives an evidence-backed disposition; the annotation counter is established as correct under the ledger projection rules; the population-provenance ADR is validated against the live evaluator before any implementation decision.",
+  "rollback": "Revert only the handoff, evidence records and any isolated provenance mechanism explicitly implemented. No classification, registry or project-record change is part of this session.",
+  "effect_scopes": [
+    {
+      "effect": "read",
+      "scope": ["C:/Users/Ben/Documents/bootstrap_project/Pacify-X"]
+    },
+    {
+      "effect": "write",
+      "scope": [
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair/evidence",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/adr"
+      ]
+    },
+    {
+      "effect": "execute",
+      "scope": [
+        "D1-D5 decision investigation, annotation-counter verification, population ADR validation, focused tests and ledger checkpoint; no producer classification, no review written, no registry republish, no project-record deletion, no ADR acceptance without governance, no commit/stage/push/merge/reset, no certification"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "Annotation counter: the authoritative JSONL holds 6 card_annotated events for PX-OS-1067 and the projection's annotation_count is 6; len(annotations)=1 is the LATEST_HISTORY_LIMIT=1 projection, not a count.",
+      "reference": "docs/repair/evidence/day1-annotation-counter.json"
+    }
+  ]
+}

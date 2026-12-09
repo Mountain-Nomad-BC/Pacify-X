@@ -1,0 +1,25 @@
+{
+ "discovery": "working tree runtime/effect_surface.py",
+ "classification": "runtime/mutating_producer_registry.default_classification",
+ "producers": 378,
+ "resolved": 214,
+ "unresolved": 164,
+ "records": 1712,
+ "gate_errors": 298
+}
+{
+ "classified": 214,
+ "unclassified": 164,
+ "note": "build_registry classifies the same population; a difference from `census` would indicate overlay-vs-classifier divergence."
+}
+{
+ "producers": 398,
+ "resolved": 225,
+ "unresolved": 173,
+ "records": 1814
+}
+resolved only in working: 0
+resolved only in HEAD: 11 [{'path': 'runtime/cancellation_scope.py', 'reason': 'read_only_classifier', 'head_effects': ('filesystem_mutation',), 'working_effects': None, 'source_sha256': '83674bcdb52d0eb4dc632ac2f2aed53bc9380536eab1013dd12e67d7aa17d958'}, {'path': 'runtime/cognitive_core/formula_engine.py', 'reason': 'read_only_classifier', 'head_effects': ('filesystem_mutation',), 'working_effects': None, 'source_sha256': '73911519b14c818e8c58036971ca194e97b9966ff1d2e3cdd447921b600885d5'}, {'path': 'runtime/cognitive_core/knowledge.py', 'reason': 'read_only_classifier', 'head_effects': ('filesystem_mutation',), 'working_effects': None, 'source_sha256': 'fa85cc13bf76b1845d5d92167bfb8e9e4bdf83529b547ec0787da1a882faf27a'}, {'path': 'runtime/cognitive_core/navigator.py', 'reason': 'read_only_classifier', 'head_effects': ('filesystem_mutation',), 'working_effects': None, 'source_sha256': '7a60ca873808e83c02f3344d718602785dd2a04778a66ad87e03676db8bafd83'}, {'path': 'runtime/cognitive_core/temporal.py', 'reason': 'read_only_classifier', 'head_effects': ('filesystem_mutation',), 'working_effects': None, 'source_sha256': '5f46f9b8b1f26d264c5287671e64c125ead5dcd2fac70f20d5e1e58b0ec4985f'}]
+producers only in working: []
+producers only in head: ['.px/skills/secure-agent-supply-chain/scripts/authoritative_deterministic_archive.py', 'runtime/assurance_controls.py', 'runtime/cancellation_scope.py', 'runtime/cognitive_core/formula_engine.py', 'runtime/cognitive_core/knowledge.py', 'runtime/cognitive_core/navigator.py', 'runtime/cognitive_core/temporal.py', 'runtime/data_inventory.py', 'runtime/data_subject_records.py', 'runtime/engineering_os_paths.py', 'runtime/gremlin/authorization.py', 'runtime/model_branch_contracts.py', 'runtime/primitive_lint.py', 'runtime/project_impact.py', 'runtime/project_map_retrieval.py', 'runtime/registry.py', 'runtime/scheduler.py', 'runtime/semantic_code_paths.py', 'runtime/semantic_lsp_manager.py', 'scripts/split_operational_aggregate_cards.py']
+gate by cause: {'registry_stale': 1, 'no_classification': 157, 'stale_fingerprint': 98, 'classification_differs': 10, 'unclassified_by_discovery': 11, 'other': 2, 'stale_producer_entry': 19}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "px.producer-source-review/1.0",
+  "recorded_utc": "2026-11-21T06:20:21.402Z",
+  "path": "runtime/vscode_model_bridge.py",
+  "reviewer": "engineering-agent",
+  "review_kind": "complete_source_fresh_review",
+  "historical_revision": null,
+  "historical_sha256": null,
+  "historical_comparison": "unavailable; pinned Git blob is unreachable",
+  "source_sha256": "1098117825f8d9371dbed937b387723e7eff0c33d58afc2421c1f965e714f690",
+  "change_summary": "Reviewed the complete current 462-line VS Code model bridge. It exposes certified profiles backed by a running local router, bounds request and event-log inputs, binds native execution to physical project/task/run identity, and rechecks that identity before provider dispatch. Sandbox selection persists policy but reports no granted authority.",
+  "classification_assessment": "This is a provider client adapter, not model-routing or process authority. The native ownership check explicitly makes no pinned-handle or ancestor-race-elimination claim; event hashes and physical identity are not authentication. Catalog failures return explicit unavailable/invalid status. The remote bridge tests use a recording transport fixture; no production provider invocation is claimed.",
+  "validation": {
+    "python": "3.14.10",
+    "command": "TMPDIR=.tmp python -m pytest tests/test_native_bridge_owner.py tests/test_remote_model_bridge.py -q",
+    "result": "28 passed in 2.27s"
+  },
+  "status": "fresh_source_review_complete_owner_acceptance_pending",
+  "owner_approval": false,
+  "pin_updated": false
+}

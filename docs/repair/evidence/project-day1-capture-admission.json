@@ -1,0 +1,117 @@
+[
+  {
+    "schema_version": "px.operational-gap-ledger-event/1.0",
+    "sequence": 36295,
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036295",
+    "event_type": "work_session_closed",
+    "timestamp": "2026-10-29T03:12:54.608296Z",
+    "actor": "codex",
+    "previous_event_sha256": "c3ca228beb50fa0991e13136148a929e738ecfd6fbc12df3d0547020f64c3e76",
+    "payload": {
+      "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036294",
+      "evidence": [
+        {
+          "artifact_sha256": "95dc3aa4b2251df946f29d780b2803673cc96806ee631a21a8c4438703dc1726",
+          "artifact_size": 10744,
+          "claim": "Genuine signed local successor activated and entered repair with open intake.",
+          "reference": "docs/repair/evidence/project-rev1xx-day1-activation.json"
+        },
+        {
+          "artifact_sha256": "49d7d6c35fea720acdf0bef7325a8e27bb2d3ebeeecf977ba52a5dde3016ab8f",
+          "artifact_size": 782,
+          "claim": "Governed gate causally fails because successor validation policy replaces authored test profile capture.",
+          "reference": "docs/repair/evidence/resume10-project-day1-ui-event-section.json"
+        }
+      ],
+      "gap_id": "PX-OS-1067",
+      "outcome": "superseded",
+      "session_id": "project-rev1xx-day1-local-20261029"
+    },
+    "event_sha256": "29a495d1604602145cae38053f5ffeed66812ca157111e5f8d61c6b5d0d7b209"
+  },
+  {
+    "schema_version": "px.operational-gap-ledger-event/1.0",
+    "sequence": 36296,
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036296",
+    "event_type": "work_checkpoint",
+    "timestamp": "2026-10-29T03:12:55.130383Z",
+    "actor": "codex",
+    "previous_event_sha256": "29a495d1604602145cae38053f5ffeed66812ca157111e5f8d61c6b5d0d7b209",
+    "payload": {
+      "active_gap_id": "PX-OS-1067",
+      "evidence": [
+        {
+          "artifact_sha256": "95dc3aa4b2251df946f29d780b2803673cc96806ee631a21a8c4438703dc1726",
+          "artifact_size": 10744,
+          "claim": "Genuine signed local successor activated and entered repair with open intake.",
+          "reference": "docs/repair/evidence/project-rev1xx-day1-activation.json"
+        },
+        {
+          "artifact_sha256": "49d7d6c35fea720acdf0bef7325a8e27bb2d3ebeeecf977ba52a5dde3016ab8f",
+          "artifact_size": 782,
+          "claim": "Governed gate causally fails because successor validation policy replaces authored test profile capture.",
+          "reference": "docs/repair/evidence/resume10-project-day1-ui-event-section.json"
+        }
+      ],
+      "learned": "Local signed successor now in repair with111open findings.62focused controller/custody/billing checks pass. Governed UI gate exposes active-revision validation-policy incorrectly replacing authored registry/test_profiles configuration. Extend source scope to repair exact capture owner and test it, preserving both authority images.",
+      "newly_discovered_gap_ids": [],
+      "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+      "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036293",
+      "unresolved_branch_gap_ids": []
+    },
+    "event_sha256": "26aba44ba0cfedfce65761157171d02ab3cb1b19510dedd3c5c4b8d455e2e247"
+  },
+  {
+    "schema_version": "px.operational-gap-ledger-event/1.0",
+    "sequence": 36297,
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036297",
+    "event_type": "work_admitted",
+    "timestamp": "2026-10-29T03:12:55.663777Z",
+    "actor": "codex",
+    "previous_event_sha256": "26aba44ba0cfedfce65761157171d02ab3cb1b19510dedd3c5c4b8d455e2e247",
+    "payload": {
+      "authority": "User requests creation of fresh Rev1.xx Day1 successor and continuing repairs. Activated signed local repair campaign; Codex host authority.",
+      "checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036296",
+      "effect_scopes": [
+        {
+          "effect": "read",
+          "scope": [
+            "C:/Users/Ben/Documents/bootstrap_project/Pacify-X"
+          ]
+        },
+        {
+          "effect": "write",
+          "scope": [
+            "C:/Users/Ben/Documents/bootstrap_project/Pacify-X"
+          ]
+        },
+        {
+          "effect": "execute",
+          "scope": [
+            "Rev1.xx Day1 bounded console/controller and successor verification-input capture repairs; register genuine findings through revision owner, owned causal and neighboring tests, changed-section gates, evidence custody, tracking and local commits; no network, service, install, generated projection refresh, broad profile, package or certification"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_sha256": "95dc3aa4b2251df946f29d780b2803673cc96806ee631a21a8c4438703dc1726",
+          "artifact_size": 10744,
+          "claim": "Genuine signed local successor activated and entered repair with open intake.",
+          "reference": "docs/repair/evidence/project-rev1xx-day1-activation.json"
+        },
+        {
+          "artifact_sha256": "49d7d6c35fea720acdf0bef7325a8e27bb2d3ebeeecf977ba52a5dde3016ab8f",
+          "artifact_size": 782,
+          "claim": "Governed gate causally fails because successor validation policy replaces authored test profile capture.",
+          "reference": "docs/repair/evidence/resume10-project-day1-ui-event-section.json"
+        }
+      ],
+      "expected_effect": "Bounded controller/catalog and verification-capture repairs with real causal checks, native gates, retained evidence and local commits.",
+      "expires_utc": "2026-10-29T09:12:52.013781+00:00",
+      "gap_id": "PX-OS-1067",
+      "rollback": "Preserve inherited bytes and all failed receipts; revert only authored source if needed; preserve signed successor/history and retained custody.",
+      "session_id": "project-day1-console-and-verification-capture"
+    },
+    "event_sha256": "b10518180c756ded423a193e2b778b6ab45c96e95ce9b20352128ddda63fb31d"
+  }
+]

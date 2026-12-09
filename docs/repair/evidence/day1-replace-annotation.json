@@ -1,0 +1,37 @@
+{
+  "gap_id": "PX-OS-1067",
+  "note": "str.replace RE-EVALUATION COMPLETE with a real defect found and fixed: datetime.isoformat() returns str for every standard-library type that defines it, but the resolver required a proven-str receiver, so `datetime.now().isoformat().replace(...)` was counted as a filesystem mutation by method name alone. Fixed with a narrow _STR_RETURNING_FOR_ANY_RECEIVER set containing only isoformat, plus four regression tests.",
+  "evidence": [
+    {
+      "claim": "The four previously-flagged producers were checked under the corrected discovery before the fix: all four still appeared as mutating producers, so the earlier claim that the str.replace hardening had already cleared them was wrong.",
+      "reference": "docs/repair/evidence/day1-replace-reeval.json"
+    },
+    {
+      "claim": "Root cause isolated by shape: literal, str(x).replace, str-annotated parameter and proven-method chains were already refused correctly; only the isoformat chain was admitted as a mutation. The resolver withheld proof because the receiver datetime.now() is not a proven str, even though isoformat always returns str.",
+      "reference": "docs/repair/evidence/day1-replace-gap.py.txt"
+    },
+    {
+      "claim": "After the fix, all 139 records lost against HEAD are replace or copy string operations or read-mode opens, with zero real filesystem writes among them; 10 records were gained, all new open and stream.write coverage. The comparison spans the whole campaign because HEAD's module is 308 lines shorter, so only the class distribution is meaningful, not the absolute counts.",
+      "reference": "docs/repair/evidence/day1-census-delta.py.txt"
+    },
+    {
+      "claim": "Two of the four remain producers correctly: their replace calls are on values loaded from json, whose type is genuinely unprovable, so refusal is the conservative and correct outcome. Only the isoformat shapes were corrected.",
+      "reference": "docs/repair/evidence/day1-replace-reeval.json"
+    },
+    {
+      "claim": "Four regression tests added: isoformat chain is a string operation, isoformat with keywords is not admitted, replace on an unproven parameter remains a candidate, and a loop-variable replace is not proven.",
+      "reference": "tests/test_effect_surface.py"
+    },
+    {
+      "claim": "Census after the fix: 374 producers, 212 resolved, 162 unresolved, 1666 records, 299 gate findings.",
+      "reference": "docs/repair/evidence/day1-replace-reeval.json"
+    }
+  ],
+  "patch": {
+    "completion_evidence": [
+      "str.replace re-evaluation complete: a real discovery defect was found in the isoformat chain and fixed narrowly, with four regression tests. Every record removed is a string operation; no real mutation was lost.",
+      "Two of the four producers remain correctly unproven because their replace receivers come from json.load.",
+      "Census moved from 378/214/164/1712 to 374/212/162/1666; the movement is false positives removed, not classifications granted."
+    ]
+  }
+}

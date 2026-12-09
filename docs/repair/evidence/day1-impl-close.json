@@ -1,0 +1,29 @@
+{
+  "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036450",
+  "evidence": [
+    {
+      "claim": "B1, B3 and B6 accepted by owner instruction and recorded as separate approval events distinct from implementation and from review approval. B4 escalated without touching the review registry.",
+      "reference": "docs/repair/REV1XX_DAY1_GOVERNANCE_IMPLEMENTATION_HANDOFF_2026-11-01.md"
+    },
+    {
+      "claim": "Implemented review_evidence and output_roots modules with 28 new tests covering the review-evidence contract and all ten revocation points; registry/producer_output_roots.json created empty and valid.",
+      "reference": "tests/test_output_roots.py"
+    },
+    {
+      "claim": "No review approved, no producer classified, no grant invented, no gate weakened. Pilot is empty because the contract requires an owner grant and four of the six named generators fail the predicate.",
+      "reference": "docs/repair/evidence/day1-b6-pilot-evidence.json"
+    },
+    {
+      "claim": "Census after implementation: 378 producers, 214 resolved, 164 unresolved, 1712 records, custody 299, structural 21. The drift is attributable to the three new Python files and is reported rather than suppressed.",
+      "reference": "docs/repair/REV1XX_DAY1_GOVERNANCE_IMPLEMENTATION_HANDOFF_2026-11-01.md"
+    },
+    {
+      "claim": "Validation 225 passed, 6 failed, all pre-existing and documented separately; no previously passing test regressed.",
+      "reference": "docs/repair/evidence/day1-impl-tests.log"
+    }
+  ],
+  "gap_id": "PX-OS-1067",
+  "outcome": "completed",
+  "outcome_note": "The session's authorised scope was completed for B1, B3 and B6. B4 was escalated before mutation because the approved Option 2 withdraws review standing rather than migrating representation. B2, B5 and B7 remain open. The B6 pilot holds no grants because an owner grant is required and was not invented. Ledger schema admits only completed/cancelled/superseded; partial/blocked is recorded here, in the checkpoint and in the handoff.",
+  "session_id": "day1-governance-implementation-20261101"
+}

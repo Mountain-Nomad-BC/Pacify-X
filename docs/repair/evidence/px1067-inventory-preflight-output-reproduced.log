@@ -1,0 +1,26 @@
+F.                                                                       [100%]
+================================== FAILURES ===================================
+__________ test_inventory_cli_rejects_output_escape_before_rewriting __________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-a385t9w2/pytest-of-Ben/pytest-0/test_inventory_cli_rejects_out0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001C16007C0D0>
+
+    def test_inventory_cli_rejects_output_escape_before_rewriting(tmp_path, monkeypatch):
+        root = tmp_path / "project"
+        summary = _inventory_fixture(root, monkeypatch)
+        before = summary.read_bytes()
+        outside = tmp_path / "outside.json"
+        monkeypatch.setattr("sys.argv", ["rehash", "--parts-root", "parts", "--output", str(outside)])
+        with pytest.raises(ValueError, match="inside the repository"):
+            inventory.main()
+>       assert summary.read_bytes() == before
+E       assert b'{\n  "inven...e442356"\n}\n' == b'{"inventory...revious"}\r\n'
+E         
+E         At index 1 diff: b'\n' != b'"'
+E         Use -v to get more diff
+
+tests\test_utility_secure_publication.py:32: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_utility_secure_publication.py::test_inventory_cli_rejects_output_escape_before_rewriting
+1 failed, 1 passed, 14 deselected in 0.34s
+

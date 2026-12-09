@@ -1,0 +1,429 @@
+{
+ "destination_kinds": {
+  "derived_from_parameter": 9,
+  "function_parameter": 7,
+  "genuinely_untraced": 32
+ },
+ "helper_mediated": 17,
+ "producers": 26,
+ "rows": [
+  {
+   "path": "scripts/archive_committed_wal.py",
+   "resolution": [
+    {
+     "detail": null,
+     "expr": "archive_root",
+     "kind": "function_parameter",
+     "line": 189
+    }
+   ]
+  },
+  {
+   "path": "scripts/audit_validations_tree.py",
+   "resolution": [
+    {
+     "detail": "manifest",
+     "expr": "manifest",
+     "kind": "genuinely_untraced",
+     "line": 64
+    },
+    {
+     "detail": "summary_path",
+     "expr": "summary_path",
+     "kind": "genuinely_untraced",
+     "line": 101
+    },
+    {
+     "detail": "path",
+     "expr": "path",
+     "kind": "genuinely_untraced",
+     "line": 72
+    }
+   ]
+  },
+  {
+   "path": "scripts/bootstrap_usage_memory.py",
+   "resolution": [
+    {
+     "detail": "base",
+     "expr": "base",
+     "kind": "genuinely_untraced",
+     "line": 99
+    },
+    {
+     "detail": "base / subject_id",
+     "expr": "base / subject_id",
+     "kind": "derived_from_parameter",
+     "line": 103
+    }
+   ]
+  },
+  {
+   "path": "scripts/build_cybersecurity_provider_registry.py",
+   "resolution": [
+    {
+     "detail": "Path",
+     "expr": "path.parent",
+     "kind": "function_parameter",
+     "line": 298
+    },
+    {
+     "detail": "Path",
+     "expr": "path",
+     "kind": "function_parameter",
+     "line": 299
+    },
+    {
+     "detail": "ledger_path",
+     "expr": "ledger_path",
+     "kind": "genuinely_untraced",
+     "line": 582
+    },
+    {
+     "detail": "catalog_path",
+     "expr": "catalog_path",
+     "kind": "genuinely_untraced",
+     "line": 596
+    },
+    {
+     "detail": "bindings_path",
+     "expr": "bindings_path",
+     "kind": "genuinely_untraced",
+     "line": 616
+    },
+    {
+     "detail": "orchestrations_path",
+     "expr": "orchestrations_path",
+     "kind": "genuinely_untraced",
+     "line": 637
+    }
+   ]
+  },
+  {
+   "path": "scripts/build_operational_control_proof_matrix.py",
+   "resolution": [
+    {
+     "detail": "target",
+     "expr": "target",
+     "kind": "genuinely_untraced",
+     "line": 207
+    }
+   ]
+  },
+  {
+   "path": "scripts/build_profile_projections.py",
+   "resolution": [
+    {
+     "detail": "target.parent",
+     "expr": "target.parent",
+     "kind": "derived_from_parameter",
+     "line": 30
+    },
+    {
+     "detail": "target",
+     "expr": "target",
+     "kind": "genuinely_untraced",
+     "line": 31
+    }
+   ]
+  },
+  {
+   "path": "scripts/build_python_dependency_ownership.py",
+   "resolution": [
+    {
+     "detail": "path",
+     "expr": "path",
+     "kind": "genuinely_untraced",
+     "line": 193
+    },
+    {
+     "detail": "path",
+     "expr": "path",
+     "kind": "genuinely_untraced",
+     "line": 102
+    }
+   ]
+  },
+  {
+   "path": "scripts/build_typed_operational_surface_inventory.py",
+   "resolution": [
+    {
+     "detail": "target",
+     "expr": "target",
+     "kind": "genuinely_untraced",
+     "line": 389
+    }
+   ]
+  },
+  {
+   "path": "scripts/close_out_gap_dispositions.py",
+   "resolution": [
+    {
+     "detail": "path",
+     "expr": "path",
+     "kind": "genuinely_untraced",
+     "line": 174
+    }
+   ]
+  },
+  {
+   "path": "scripts/generated_dependency_graph.py",
+   "resolution": [
+    {
+     "detail": "target",
+     "expr": "target",
+     "kind": "genuinely_untraced",
+     "line": 29
+    }
+   ]
+  },
+  {
+   "path": "scripts/migrate_resource_ledger.py",
+   "resolution": [
+    {
+     "detail": "storage_root",
+     "expr": "storage_root",
+     "kind": "genuinely_untraced",
+     "line": 98
+    },
+    {
+     "detail": "generation",
+     "expr": "generation",
+     "kind": "genuinely_untraced",
+     "line": 99
+    }
+   ]
+  },
+  {
+   "path": "scripts/migrate_resource_storage_v3.py",
+   "resolution": [
+    {
+     "detail": "generation",
+     "expr": "generation",
+     "kind": "genuinely_untraced",
+     "line": 103
+    }
+   ]
+  },
+  {
+   "path": "scripts/migration/admit_capability_mining_skills.py",
+   "resolution": [
+    {
+     "detail": "Path",
+     "expr": "path.parent",
+     "kind": "function_parameter",
+     "line": 387
+    },
+    {
+     "detail": "Path",
+     "expr": "path",
+     "kind": "function_parameter",
+     "line": 388
+    },
+    {
+     "detail": "Path",
+     "expr": "path",
+     "kind": "function_parameter",
+     "line": 412
+    },
+    {
+     "detail": "ROOT / 'orchestration' / 'workflows'",
+     "expr": "ROOT / 'orchestration' / 'workflows'",
+     "kind": "derived_from_parameter",
+     "line": 497
+    }
+   ]
+  },
+  {
+   "path": "scripts/migration/extract_behavior_contracts.py",
+   "resolution": [
+    {
+     "detail": "destination",
+     "expr": "destination",
+     "kind": "genuinely_untraced",
+     "line": 264
+    },
+    {
+     "detail": "destination / 'summary.json'",
+     "expr": "destination / 'summary.json'",
+     "kind": "derived_from_parameter",
+     "line": 307
+    },
+    {
+     "detail": "destination / 'skill-candidates.json'",
+     "expr": "destination / 'skill-candidates.json'",
+     "kind": "derived_from_parameter",
+     "line": 310
+    },
+    {
+     "detail": "destination / 'exact-duplicates.json'",
+     "expr": "destination / 'exact-duplicates.json'",
+     "kind": "derived_from_parameter",
+     "line": 317
+    },
+    {
+     "detail": "destination / 'behavior-index.jsonl'",
+     "expr": "destination / 'behavior-index.jsonl'",
+     "kind": "derived_from_parameter",
+     "line": 265
+    }
+   ]
+  },
+  {
+   "path": "scripts/migration/sync_skill_packaging.py",
+   "resolution": [
+    {
+     "detail": "prepared",
+     "expr": "prepared",
+     "kind": "genuinely_untraced",
+     "line": 142
+    }
+   ]
+  },
+  {
+   "path": "scripts/phase0_inventory.py",
+   "resolution": [
+    {
+     "detail": "out.parent",
+     "expr": "out.parent",
+     "kind": "derived_from_parameter",
+     "line": 109
+    },
+    {
+     "detail": "out",
+     "expr": "out",
+     "kind": "genuinely_untraced",
+     "line": 110
+    }
+   ]
+  },
+  {
+   "path": "scripts/px_install.py",
+   "resolution": [
+    {
+     "detail": "COMMISSIONING_DIR",
+     "expr": "COMMISSIONING_DIR",
+     "kind": "genuinely_untraced",
+     "line": 413
+    },
+    {
+     "detail": "target",
+     "expr": "target",
+     "kind": "genuinely_untraced",
+     "line": 415
+    }
+   ]
+  },
+  {
+   "path": "scripts/reconcile_reference_candidate_admission.py",
+   "resolution": [
+    {
+     "detail": "path",
+     "expr": "path",
+     "kind": "genuinely_untraced",
+     "line": 108
+    }
+   ]
+  },
+  {
+   "path": "scripts/reconcile_skill_lifecycle_states.py",
+   "resolution": [
+    {
+     "detail": "Path",
+     "expr": "path",
+     "kind": "function_parameter",
+     "line": 15
+    },
+    {
+     "detail": "catalog_path",
+     "expr": "catalog_path",
+     "kind": "genuinely_untraced",
+     "line": 88
+    }
+   ]
+  },
+  {
+   "path": "scripts/record_custody_correction.py",
+   "resolution": [
+    {
+     "detail": "target",
+     "expr": "target",
+     "kind": "genuinely_untraced",
+     "line": 156
+    },
+    {
+     "detail": "path",
+     "expr": "path",
+     "kind": "genuinely_untraced",
+     "line": 145
+    }
+   ]
+  },
+  {
+   "path": "scripts/record_gap_0008_provenance.py",
+   "resolution": [
+    {
+     "detail": "path",
+     "expr": "path",
+     "kind": "genuinely_untraced",
+     "line": 111
+    }
+   ]
+  },
+  {
+   "path": "scripts/record_gap_completion_evidence.py",
+   "resolution": [
+    {
+     "detail": "path",
+     "expr": "path",
+     "kind": "genuinely_untraced",
+     "line": 201
+    }
+   ]
+  },
+  {
+   "path": "scripts/record_gap_completion_evidence_2.py",
+   "resolution": [
+    {
+     "detail": "path",
+     "expr": "path",
+     "kind": "genuinely_untraced",
+     "line": 113
+    }
+   ]
+  },
+  {
+   "path": "scripts/record_gap_dispositions.py",
+   "resolution": [
+    {
+     "detail": "path",
+     "expr": "path",
+     "kind": "genuinely_untraced",
+     "line": 200
+    }
+   ]
+  },
+  {
+   "path": "scripts/regenerate_projections.py",
+   "resolution": [
+    {
+     "detail": "workspace_parent",
+     "expr": "workspace_parent",
+     "kind": "derived_from_parameter",
+     "line": 177
+    }
+   ]
+  },
+  {
+   "path": "scripts/split_gap_0010.py",
+   "resolution": [
+    {
+     "detail": "path",
+     "expr": "path",
+     "kind": "genuinely_untraced",
+     "line": 127
+    }
+   ]
+  }
+ ]
+}

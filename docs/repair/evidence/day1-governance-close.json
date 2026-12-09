@@ -1,0 +1,25 @@
+{
+  "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036446",
+  "evidence": [
+    {
+      "claim": "Eight governance blockers converted into decision records with evidence, alternatives, consequences, acceptance tests and exact approval requirements. No approval, policy activation or ADR acceptance was fabricated.",
+      "reference": "docs/repair/REV1XX_DAY1_GOVERNANCE_DECISION_MATRIX_2026-11-01.md"
+    },
+    {
+      "claim": "Third evidence correction recorded: the legacy project record is referenced by nine files including a release product manifest, so it is referenced retained evidence, not a dormant duplicate. Both records untouched; duplicate detection unchanged.",
+      "reference": "docs/repair/evidence/day1-governance-evidence.json"
+    },
+    {
+      "claim": "All five accepted findings preserved and verified: path-provenance fix, five regression tests, census 377/214/163/1709, 151-pass two-failure baseline with both failures documented separately, 298 custody and 21 structural findings unsuppressed, D1 site findings and ledger helper intact.",
+      "reference": "docs/repair/REV1XX_DAY1_GOVERNANCE_DECISIONS_HANDOFF_2026-11-01.md"
+    },
+    {
+      "claim": "No source or test file changed; no producer classified; no registry published; nothing staged, committed, merged, pushed or reset. Ledger valid true.",
+      "reference": "docs/repair/REV1XX_DAY1_GOVERNANCE_DECISIONS_HANDOFF_2026-11-01.md"
+    }
+  ],
+  "gap_id": "PX-OS-1067",
+  "outcome": "completed",
+  "outcome_note": "The session's authorised scope was completed: every blocker is now an explicit, reviewable decision with a recommendation. The gap remains blocked on B1 (review-evidence acceptance), B2 (provider product decision), B3 (migration authority acknowledgement), B4 (migration option), B5 (population ADR acceptance), B6 (output-root acceptance then a representative batch), B7 (four runtime-state ownership questions) and B8 (derived: 163 producers resolving through B6 and B7). Ledger schema admits only completed/cancelled/superseded; partial/blocked is recorded here, in the checkpoint and in the handoff.",
+  "session_id": "day1-governance-decisions-20261101"
+}

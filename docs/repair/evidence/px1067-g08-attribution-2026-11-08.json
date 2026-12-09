@@ -1,0 +1,123 @@
+{
+  "schema_version": "px.px1067.g08-attribution/1.0",
+  "task": "G08 — gate failure attribution",
+  "date": "2026-11-08",
+  "head": "33edd1ece274cfff6ffee3cfb119bc243294cea8",
+  "branch": "work/px-os-1067-b7-runtime-state",
+  "source_basis": {
+    "log": "docs/repair/evidence/px1067-json-publication-gate-testing-governance.log",
+    "section": "testing-governance",
+    "note": "The retained log records chunk-01 with two named failures and chunk-02 with only diagnostics:attribution-truncated (91,490 stdout bytes, zero nodes). This file attributes both chunks by re-running the exact member sets. No repository input was edited to produce it."
+  },
+  "method": {
+    "interpreter": "C:/Users/Ben/AppData/Local/Programs/Python/Python311/python.exe",
+    "invocation": "python -B -m pytest -q -p no:cacheprovider --tb=no -rf <file list>  (background, stdout redirected to a file, read once)",
+    "why_not_the_section_runner": "The section runner truncates attribution before the first FAILED line for this chunk, which is the defect under investigation. Node enumeration therefore ran the same member files directly rather than through the truncating capture."
+  },
+  "chunk_01": {
+    "members": [
+      "tests/test_test_profiles.py",
+      "tests/test_test_runner_controls.py",
+      "tests/test_evidence_index.py",
+      "tests/test_cli_commands.py",
+      "tests/test_cache_quarantine.py",
+      "tests/test_capability_mining_skills.py",
+      "tests/test_resource_lifecycle.py",
+      "tests/test_file_lock_contention.py"
+    ],
+    "failures": [
+      {
+        "node": "tests/test_test_profiles.py::test_certification_groups_are_exhaustive_exclusive_and_bounded",
+        "error": "ValueError: test group index content or parser identity is invalid",
+        "raised_at": "runtime/verification_status.py:207",
+        "classification": "expected-red (stale test-group index; blocked by D5)",
+        "cause": "registry/test_group_index.json stores dependency_parser.source_sha256 c9b77be4..., but _parser_identity() hashes the working-tree runtime/verification_inputs.py, which is baaad2c3... . That file is one of the 37 intentionally preserved modified tracked files.",
+        "measured": {
+          "parser_version_matches": true,
+          "python_version_matches": true,
+          "source_sha256_matches": false,
+          "content_digest_valid": true,
+          "stored_blob_reachable_in_git": false,
+          "commits_scanned": 10
+        }
+      },
+      {
+        "node": "tests/test_test_profiles.py::test_group_status_is_receipt_driven_and_covers_every_test_file",
+        "error": "ValueError: test group index content or parser identity is invalid",
+        "raised_at": "runtime/verification_status.py:207",
+        "classification": "expected-red (same single root cause as above)",
+        "cause": "group_status() resolves through the same resolve_groups() staleness check; it is not an independent defect."
+      }
+    ],
+    "conclusion": "Both chunk-01 failures are one root cause: the stale test-group index parser identity. It cannot be regenerated while repair intake is open (D5 requires an admission covering registry, .agentic_engineering_os_px/runtime-core and .agentic_engineering_os_px/resource-lifecycle). These two failures must be attributed, not repaired by editing the tests or by touching the index.",
+    "important_limit": "The stored parser blob c9b77be4... exists in no reachable commit (10 scanned). Regenerating the index would therefore produce a new identity that no retained evidence can be compared against; that is a review question (D5), not an engineering one."
+  },
+  "chunk_02": {
+    "members": [
+      "tests/test_bytecode_guard.py",
+      "tests/test_repository_scope.py",
+      "tests/test_release_artifacts.py",
+      "tests/test_effect_surface.py",
+      "tests/test_clean_source_export.py",
+      "tests/test_operational_gap_ledger.py",
+      "tests/test_build_release_successor_configs.py",
+      "tests/test_reconcile_unverified_operational_controls.py"
+    ],
+    "retained_section_record": {
+      "passed": false,
+      "exit_code": 1,
+      "stdout_bytes": 91490,
+      "failure_nodes": ["diagnostics:attribution-truncated"]
+    },
+    "failures": [
+      {
+        "node": "tests/test_effect_surface.py::test_every_executable_effect_surface_is_owned_and_bounded",
+        "classification": "expected-red (this is the gate test that must stay red)",
+        "note": "Consistent with the punchlist, which records this test as the single standing failure of the focused run."
+      },
+      {
+        "node": "tests/test_clean_source_export.py::test_current_source_archive_is_bounded_and_excludes_local_custody",
+        "classification": "host-dependent failure of a preservation test",
+        "error": "ValueError: current archive capture exceeded its deadline -> result['valid'] is False",
+        "raised_at": "scripts/audit_source_archive.py:170, reached via :207 default timeout_seconds=120.0",
+        "cause": "The test calls audit_source_archive(root, worktree_attributes=True) with the default 120 s budget. The owner enumerates every authored path and reads each file twice (capture at :167-184, then re-verify at :187-193). On this host the inherited dirty tree makes that pass exceed 120 s, so the assertion fails on timing rather than on content.",
+        "measured": {
+          "authored_paths": 13911,
+          "error_text": "current archive capture exceeded its deadline",
+          "timing_of_components_seconds": {"module_import": "~1", "authored_paths": "~0.7"},
+          "timing_conclusion": "Enumeration and import are not the cost. The ~120 s is spent reading the 13,911 authored files twice, so the budget is consumed by the inherited dirty tree's size, not by any single slow call."
+        },
+        "classification_note": "Not a product defect and not the custody defect G09 addresses. It is a wall-clock assertion that encodes a machine speed. Do not raise the timeout to make it pass, and do not edit the module default. Either the test should pass an explicit budget appropriate to a fixture, or the budget should be expressed as work rather than seconds. That is a judgement call for the owner; it is recorded, not actioned."
+      }
+    ],
+    "truncation_mechanism": {
+      "site": "runtime/test_profiles.py::_bounded_output_evidence (lines 982-1060)",
+      "disables_attribution_when": [
+        "more than 100,000 output lines are seen (_PUBLIC_OUTPUT_LINE_LIMIT)",
+        "any single line exceeds 4,096 characters (_PUBLIC_OUTPUT_LINE_CHARS)",
+        "49 distinct failure nodes are already collected (_PUBLIC_FAILURE_LIMIT - 1)"
+      ],
+      "observed": "91,490 stdout bytes with zero nodes collected means truncation fired before the first FAILED line, which rules out the 49-node ceiling and points at the long-line rule.",
+      "status": "mechanism identified; the exact over-long emitting line was not captured this session"
+    },
+    "conclusion": "Chunk-02 contains exactly two failing nodes, not an unknown number. One is the deliberate gate test; one is a host-dependent timing assertion in a preservation test. Neither is a new custody defect."
+  },
+  "section_state": {
+    "fully_attributed": true,
+    "section_still_invalid": true,
+    "why_still_invalid": "The three attributed causes are all correctly red: stale index (D5), the standing gate test, and the timing-sensitive preservation test. A red section with complete attribution is the G08 deliverable; a green section is not available without D5.",
+    "gate_finding_count_unchanged": 323
+  },
+  "not_done": [
+    "The over-long line that triggers truncation was not captured; the mechanism is identified but not the emitting node.",
+    "No truncation repair was applied. Raising _PUBLIC_OUTPUT_CHAR_LIMIT would hide the symptom, and a side-channel node list (junitxml parsed under a byte budget) is a design choice that was not made.",
+    "No test was added proving that a chunk with >49 failures and an over-long line still yields its complete node list."
+  ],
+  "no_changes_to_authority": {
+    "pins_changed": 0,
+    "grants_changed": 0,
+    "registry_changed": 0,
+    "index_regenerated": false,
+    "tests_edited_to_pass": 0
+  }
+}

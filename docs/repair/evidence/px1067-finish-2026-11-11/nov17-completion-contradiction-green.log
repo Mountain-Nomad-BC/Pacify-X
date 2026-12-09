@@ -1,0 +1,37 @@
+✔ worker registry accepts an explicit provider profile and only declared latency classes (2.7291ms)
+✔ canonical event bus is bounded and monotonic (3.78ms)
+✔ router never selects a deterministically rejected worker (2.4256ms)
+✔ context compiler dedupes and honors budget (1.2778ms)
+✔ context compiler rejects a budget smaller than the task instruction (0.321ms)
+✔ context compiler reserves request message, output, and protocol tokens before selecting refs (0.2035ms)
+✔ context compiler rejects request reservations beyond the task budget (0.1771ms)
+✔ context compiler rejects a non-integer or non-finite request reservation (0.2631ms)
+✔ tiny librarian fallback produces visible structured classification (0.7262ms)
+✔ completion requires execution evidence and ignores prose (1.677ms)
+✔ tool execution requires the current run-owned execution context (6.1432ms)
+✔ valid current-run evidence satisfies the declared requirement (4.803ms)
+✔ foreign taskId cannot satisfy completion (0.3986ms)
+✔ foreign runId cannot satisfy completion (0.2817ms)
+✔ missing current run fails closed for required evidence (0.4998ms)
+✔ foreign current-run owner fails closed (0.2851ms)
+✔ out-of-run timestamp 2000-01-01T00:00:00.000Z cannot satisfy completion (0.2928ms)
+✔ out-of-run timestamp 2099-01-01T00:00:00.000Z cannot satisfy completion (0.2017ms)
+✔ out-of-run timestamp invalid cannot satisfy completion (0.3052ms)
+✔ conflicting duplicate identity invalidates both records regardless of order (0.382ms)
+✔ identical retransmission contributes one evidence ID (1.0495ms)
+✔ contradictory current-run assessments cannot satisfy a requirement (0.3196ms)
+✔ foreign-run failure cannot veto current-run evidence (0.2004ms)
+✔ informational evidence does not contradict a passing assessment (1.1779ms)
+✔ malformed evidence does not masquerade as a typed pass (0.5443ms)
+✔ actual controller completion filters current evidence (13.0661ms)
+✔ actual controller completion filters foreign-task evidence (0.8623ms)
+✔ actual controller completion filters previous-run evidence (0.7551ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 164.4429
+

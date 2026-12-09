@@ -1,0 +1,38 @@
+✖ registered native host persists project-owned budget history and preserves outstanding spend across restart (48.613ms)
+✔ valid native state takes precedence over corrupt legacy data even at registration (27.2734ms)
+✔ native state appearing at actual load cannot replay legacy-only tasks (31.7339ms)
+✔ native preexisting tasks with absent usage history are fenced while newly created tasks remain distinct (40.4061ms)
+✔ missing-history quarantine persists and a failed persistence owner refuses further admission (1.103ms)
+✔ registered production host defers project writes then publishes native task authority (15.3385ms)
+✔ native preparation preserves attributed legacy data and never replays it over native state (48.228ms)
+✔ unattributed legacy tasks and absent or multiple project roots fail before publication (3.3608ms)
+✔ native corruption cannot fall back to workspace storage or replace original bytes (6.2ms)
+✔ workspace switch during awaited refresh blocks provider dispatch and preserves old state (20.8787ms)
+✔ root changes forbid new actions while owned cancellation can settle the original run (43.3956ms)
+✔ actual registered host publishes the exact native run generation before adapter dispatch (102.9271ms)
+✔ native durable restart advances epoch and fences a real stale writer without changing bytes (58.9393ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 675.1915
+
+✖ failing tests:
+
+test at tests\task-store-generation-custody.test.js:25:1
+✖ registered native host persists project-owned budget history and preserves outstanding spend across restart (48.613ms)
+  AssertionError [ERR_ASSERTION]: registered host must use the canonical physical usage ledger
+      at TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\task-store-generation-custody.test.js:35:12)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+

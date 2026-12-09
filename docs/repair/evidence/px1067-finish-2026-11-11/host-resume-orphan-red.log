@@ -1,0 +1,161 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_________ test_resumed_host_run_uses_exact_current_signed_preparation _________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-pbovq1w2/pytest-of-Ben/pytest-0/test_resumed_host_run_uses_exa0')
+
+    def test_resumed_host_run_uses_exact_current_signed_preparation(tmp_path):
+        controller, spec, _, task, initial = host_fixture(tmp_path)
+        run_id = initial["run_id"]
+        for _ in range(2):
+            controller.request_lifecycle(run_id, "pause", approved=True, approved_by="human:owner")
+            controller.run_control.transition(run_id, "paused", actor=spec.owner, approved=True)
+            resumed = controller.resume_harness(spec, run_id=run_id, task=task, approval=True)
+            before = images(tmp_path)
+>           proof = AgentRuntimeController.assert_host_run_current(tmp_path, spec, run_id=run_id, task=task)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_host_model_currentness.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cls = <class 'runtime.agent_runtime.AgentRuntimeController'>
+project_root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-pbovq1w2/pytest-of-Ben/pytest-0/test_resumed_host_run_uses_exa0')
+spec = AgentSpec(agent_id='agent:demo', version='1.0.0', project_id='project:demo', owner='human:owner', harness_id='harness:...chema={'additionalProperties': True, 'type': 'object'}, output_schema={'additionalProperties': True, 'type': 'object'})
+run_id = 'run-aede5bc6b6004ecabbab261f31f7acfc'
+task = {'objective': 'bounded fixture'}
+
+    @classmethod
+    def assert_host_run_current(cls, project_root: Path, spec: AgentSpec, *, run_id: str, task: Mapping[str, object]) -> dict[str, object]:
+        """Observe existing signed host authority without initializing any owner."""
+        # A read-only view reuses the canonical admission checks. It never escapes
+        # this method and has no process/resource publisher installed.
+        view = cls.__new__(cls)
+        view.project_root = Path(project_root).resolve(strict=True)
+        view.state_root = view.project_root / ".agentic_engineering_os_px/studios/agents"
+        verify_safe_ancestors(view.project_root, view.state_root)
+        view.authority = StudioAuthorityStore.open_existing(view.project_root)
+        view.run_control = DurableRunControl.open_existing(view.project_root, view.state_root / "sessions")
+        # Use the canonical signed snapshot verifier without creating advisory
+        # lock/lease metadata. Concurrent publication fails closed on readback.
+        state = view.run_control._read_unlocked(run_id)
+        record_path, admission, live_hashes = view._admitted_context(spec)
+        path = record_path.parent / "runs" / f"{run_id}-prepared.json"
+        verify_safe_ancestors(view.project_root, path)
+        prepared = view.authority.verify_receipt(_read_revision_json(path))
+        if (spec.harness_id != "harness:vscode-lm" or spec.model.get("provider") not in {"vscode-lm", "pacify-local"}
+                or state["state"] != "running" or state["kind"] != "agent"
+                or state["subject_id"] != spec.agent_id or state["version"] != spec.version
+                or state["request_sha256"] != digest(task)
+                or prepared.get("schema_version") != "px.agent-host-run-prepared/1.0"
+                or prepared.get("run_id") != run_id or prepared.get("agent_id") != spec.agent_id
+                or prepared.get("task") != dict(task) or prepared.get("task_sha256") != digest(task)
+                or prepared.get("model") != dict(spec.model)
+                or prepared.get("agent_revision_sha256") != admission["agent_revision_sha256"]
+                or prepared.get("authority_record_hashes") != live_hashes
+                or prepared.get("control_sequence") != state["sequence"]
+                or view.run_control._read_unlocked(run_id) != state):
+>           raise PermissionError("signed host run is no longer current")
+E           PermissionError: signed host run is no longer current
+
+runtime\agent_runtime.py:1759: PermissionError
+__________ test_orphan_repair_rebuilds_a_native_readable_checkpoint ___________
+
+root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-pbovq1w2/pytest-of-Ben/pytest-0/test_orphan_repair_rebuilds_a_0')
+include_snapshot = True, attempts = 3
+
+    def _read_checkpoint(
+        root: Path, *, include_snapshot: bool, attempts: int = 3
+    ) -> tuple[dict[str, Any] | None, dict[str, Any]]:
+        error: Exception | None = None
+        for attempt in range(max(1, attempts)):
+            try:
+>               return _read_checkpoint_once(root, include_snapshot=include_snapshot)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Ben\Documents\bootstrap_project\Pacify-X\runtime\operational_gap_ledger.py:3015: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-pbovq1w2/pytest-of-Ben/pytest-0/test_orphan_repair_rebuilds_a_0')
+include_snapshot = True
+
+    def _read_checkpoint_once(
+        root: Path, *, include_snapshot: bool
+    ) -> tuple[dict[str, Any] | None, dict[str, Any]]:
+        head_path = _inside(root, root / HEAD_RELATIVE)
+        head_a_bytes = _read_bounded_regular(
+            head_path, MAX_HEAD_BYTES, "operational gap ledger compact head"
+        )
+        head = _decode_head(head_a_bytes)
+        current_fingerprint = _ledger_fingerprint(root)
+        portable_fingerprint = {
+            "size_bytes": current_fingerprint["size_bytes"],
+            "sha256": current_fingerprint["sha256"],
+        }
+        if head.get("ledger_fingerprint") != portable_fingerprint:
+>           raise ValueError("operational gap ledger checkpoint fingerprint is stale")
+E           ValueError: operational gap ledger checkpoint fingerprint is stale
+
+C:\Users\Ben\Documents\bootstrap_project\Pacify-X\runtime\operational_gap_ledger.py:2855: ValueError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-pbovq1w2/pytest-of-Ben/pytest-0/test_orphan_repair_rebuilds_a_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002895CF29D90>
+
+    def test_orphan_repair_rebuilds_a_native_readable_checkpoint(tmp_path, monkeypatch):
+        from scripts import resolve_operational_gap_ledger_orphan as orphan
+        from runtime.operational_gap_ledger import write_snapshot, read_head, read_snapshot
+        registry = tmp_path / "registry"
+        registry.mkdir()
+        ledger = registry / "operational_gap_ledger.jsonl"
+        ledger.write_bytes(b"")
+        expected = write_snapshot(tmp_path)
+        head_path = registry / "operational_gap_ledger.head.json"
+        head = json.loads(head_path.read_text())
+        head["delta_projection"] = {"path": "registry/operational_gap_ledger.deltas/missing.jsonl", "sha256": "0" * 64, "event_count": 1}
+        head_path.write_text(json.dumps(head))
+        before = ledger.read_bytes()
+        monkeypatch.chdir(tmp_path)
+        assert orphan.main() == 0
+>       assert read_snapshot(tmp_path) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Ben\Documents\bootstrap_project\Pacify-X\tests\test_utility_secure_publication.py:335: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Ben\Documents\bootstrap_project\Pacify-X\runtime\operational_gap_ledger.py:3035: in read_snapshot
+    snapshot, _head = _read_checkpoint(root, include_snapshot=True)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-pbovq1w2/pytest-of-Ben/pytest-0/test_orphan_repair_rebuilds_a_0')
+include_snapshot = True, attempts = 3
+
+    def _read_checkpoint(
+        root: Path, *, include_snapshot: bool, attempts: int = 3
+    ) -> tuple[dict[str, Any] | None, dict[str, Any]]:
+        error: Exception | None = None
+        for attempt in range(max(1, attempts)):
+            try:
+                return _read_checkpoint_once(root, include_snapshot=include_snapshot)
+            except (OSError, ValueError, json.JSONDecodeError) as candidate:
+                error = candidate
+                if attempt + 1 < max(1, attempts):
+                    time.sleep(0.005 * (attempt + 1))
+        assert error is not None
+>       raise ValueError(f"operational gap ledger checkpoint is unavailable: {error}") from error
+E       ValueError: operational gap ledger checkpoint is unavailable: operational gap ledger checkpoint fingerprint is stale
+
+C:\Users\Ben\Documents\bootstrap_project\Pacify-X\runtime\operational_gap_ledger.py:3021: ValueError
+---------------------------- Captured stdout call -----------------------------
+Dangling delta reference: registry/operational_gap_ledger.deltas/missing.jsonl
+Rebuilding checkpoint without delta projection...
+Loaded 0 events from jsonl
+Wrote snapshot with 0 events
+Wrote new head without delta projection
+Checkpoint SHA256: 76b022adbaf2c3a33cc139d2ec8b42ec3e2df725ff5fd9444c9929a95c5a8c30
+SUCCESS: Checkpoint rebuilt and orphaned delta reference resolved
+=========================== short test summary info ===========================
+FAILED tests/test_host_model_currentness.py::test_resumed_host_run_uses_exact_current_signed_preparation
+FAILED tests/test_utility_secure_publication.py::test_orphan_repair_rebuilds_a_native_readable_checkpoint
+2 failed in 1.64s
+

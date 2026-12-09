@@ -1,0 +1,19 @@
+import json, sys
+sys.path.insert(0,".")
+from pathlib import Path
+rows=[]
+for line in Path("registry/operational_gap_ledger.jsonl").read_text(encoding="utf-8").splitlines():
+    if not line.strip(): continue
+    e=json.loads(line)
+    p=e.get("payload") or {}
+    if e.get("event_type")=="card_annotated" and p.get("gap_id")=="PX-OS-1067":
+        rows.append({"sequence":e["sequence"],"timestamp":e["timestamp"],
+                     "note":p.get("note","")[:120],"event_sha256":e["event_sha256"]})
+c={"gap_id":"PX-OS-1067","authoritative_history_events":len(rows),"events":rows,
+   "projection_rules":{"LATEST_HISTORY_LIMIT":1,
+       "effect":"the snapshot projection keeps only the latest annotations row; "
+                "annotation_count is accumulated on append and therefore equals total history"},
+   "conclusion":"The counter is correct. It is total historical annotations, not current effective "
+                "ones. len(annotations) is the bounded projection, not the count."}
+Path("docs/repair/evidence/day1-annotation-counter.json").write_text(json.dumps(c,indent=1),encoding="utf-8")
+print(len(rows),"events; sha256 of latest:",rows[-1]["event_sha256"][:16])

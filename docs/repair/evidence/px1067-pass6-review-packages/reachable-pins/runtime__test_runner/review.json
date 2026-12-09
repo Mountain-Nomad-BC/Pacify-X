@@ -1,0 +1,52 @@
+{
+  "producer": "runtime/test_runner.py",
+  "current_sha256": "1b6a646addd0ef2dff56f5b75076666e0b1276d9119095d4632c5dee053eae00",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "leased",
+    "reason": "canonical_lease_intent_owner",
+    "sha256": "1d0ad66b2668f85c464eb8003cb01b2cf146efb271e51c08952b3ff04a9cfbca"
+  },
+  "imports": [
+    "from .process_supervisor import MAX_DISK_CONSUMPTION_LIMIT_BYTES, ProcessBudgets, ProcessSupervisor",
+    "from .process_supervisor import ProcessAdmissionExpired",
+    "from .resource_lifecycle import ResourceManager, ResourceStatus, RunState",
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "from threading import Event",
+    "from time import monotonic",
+    "from typing import Mapping, Sequence",
+    "import math",
+    "import os",
+    "import signal",
+    "import subprocess",
+    "import tempfile"
+  ],
+  "candidate_calls": [
+    {
+      "line": 218,
+      "expression": "process_temp_path.mkdir()",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 221,
+      "expression": "pytest_path.mkdir()",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "reachable-pins/runtime__test_runner",
+  "reviewed_revision": "9e4f7d2b2b85b46c3db666d837f0a959ad3b237b",
+  "reviewed_sha256": "1d0ad66b2668f85c464eb8003cb01b2cf146efb271e51c08952b3ff04a9cfbca",
+  "reviewed_blob_exact": true,
+  "diff_sha256": "fdba2060a4350cdf5922ca1eeebcc6c28f05f19676b671ecb6e4e106f8168da5",
+  "lf_normalized_equal": false,
+  "in_retained_unresolved_set": true
+}

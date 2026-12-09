@@ -1,0 +1,215 @@
+FFFF.                                                                    [100%]
+================================== FAILURES ===================================
+________ test_inventory_publication_preserves_unrelated_staging[False] ________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-aid2qob5/pytest-of-Ben/pytest-0/test_inventory_publication_pre0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000198A5E9F990>
+fail_replace = False
+
+    @pytest.mark.parametrize("fail_replace", [False, True])
+    def test_inventory_publication_preserves_unrelated_staging(tmp_path, monkeypatch, fail_replace):
+        target = tmp_path / "summary.md"
+        target.write_bytes(b"previous summary")
+        unrelated = target.with_name(f".{target.name}.{os.getpid()}.tmp")
+        unrelated.write_bytes(b"unrelated retained data")
+        if fail_replace:
+            def failed(*args, **kwargs):
+                raise OSError("controlled publication failure")
+            monkeypatch.setattr(os, "replace", failed)
+            with pytest.raises(OSError, match="controlled publication failure"):
+                inventory._publish(target, "caf�\r\nnew summary\n")
+            assert target.read_bytes() == b"previous summary"
+        else:
+            inventory._publish(target, "caf�\r\nnew summary\n")
+            assert target.read_bytes() == "caf�\r\nnew summary\n".encode("utf-8")
+>       assert unrelated.read_bytes() == b"unrelated retained data"
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_utility_secure_publication.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1050: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-aid2qob5/pytest-of-Ben/pytest-0/test_inventory_publication_pre0/.summary.md.11256.tmp')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-aid2qob5\\pytest-of-Ben\\pytest-0\\test_inventory_publication_pre0\\.summary.md.11256.tmp'
+
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1044: FileNotFoundError
+________ test_inventory_publication_preserves_unrelated_staging[True] _________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-aid2qob5/pytest-of-Ben/pytest-0/test_inventory_publication_pre1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000198A5E7AC50>
+fail_replace = True
+
+    @pytest.mark.parametrize("fail_replace", [False, True])
+    def test_inventory_publication_preserves_unrelated_staging(tmp_path, monkeypatch, fail_replace):
+        target = tmp_path / "summary.md"
+        target.write_bytes(b"previous summary")
+        unrelated = target.with_name(f".{target.name}.{os.getpid()}.tmp")
+        unrelated.write_bytes(b"unrelated retained data")
+        if fail_replace:
+            def failed(*args, **kwargs):
+                raise OSError("controlled publication failure")
+            monkeypatch.setattr(os, "replace", failed)
+            with pytest.raises(OSError, match="controlled publication failure"):
+                inventory._publish(target, "caf�\r\nnew summary\n")
+            assert target.read_bytes() == b"previous summary"
+        else:
+            inventory._publish(target, "caf�\r\nnew summary\n")
+            assert target.read_bytes() == "caf�\r\nnew summary\n".encode("utf-8")
+>       assert unrelated.read_bytes() == b"unrelated retained data"
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_utility_secure_publication.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1050: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-aid2qob5/pytest-of-Ben/pytest-0/test_inventory_publication_pre1/.summary.md.11256.tmp')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-aid2qob5\\pytest-of-Ben\\pytest-0\\test_inventory_publication_pre1\\.summary.md.11256.tmp'
+
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1044: FileNotFoundError
+____________ test_delta_repair_preserves_unrelated_staging[False] _____________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-aid2qob5/pytest-of-Ben/pytest-0/test_delta_repair_preserves_un0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000198A5B495D0>
+fail_replace = False
+
+    @pytest.mark.parametrize("fail_replace", [False, True])
+    def test_delta_repair_preserves_unrelated_staging(tmp_path, monkeypatch, fail_replace):
+        target, unrelated, image = _delta_fixture(tmp_path)
+        monkeypatch.chdir(tmp_path)
+        if fail_replace:
+            def failed(*args, **kwargs):
+                raise OSError("controlled publication failure")
+            monkeypatch.setattr(os, "replace", failed)
+            assert delta.main() == 1
+            assert not target.exists()
+        else:
+            assert delta.main() == 0
+            assert target.read_bytes() == image
+>       assert unrelated.read_bytes() == b"unrelated retained data"
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Ben\Documents\bootstrap_project\Pacify-X\tests\test_utility_secure_publication.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Ben\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1050: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-aid2qob5/pytest-of-Ben/pytest-0/test_delta_repair_preserves_un0/registry/fixture-delta.jsonl.tmp')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-aid2qob5\\pytest-of-Ben\\pytest-0\\test_delta_repair_preserves_un0\\registry\\fixture-delta.jsonl.tmp'
+
+C:\Users\Ben\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1044: FileNotFoundError
+---------------------------- Captured stdout call -----------------------------
+Delta reference: fixture-delta.jsonl
+Expected SHA256: a9e55ff2f7ad8056ac8a25fcde0eebc3a6648ca30cc92082a00d8350789086e7
+Expected event count: 1
+Rebuilding missing delta: fixture-delta.jsonl
+Loaded 1 events from jsonl
+Canonical encoding: 63 bytes from 1 events
+SUCCESS: Delta rebuilt and verified
+  Path: C:\Users\Ben\AppData\Local\Temp\Pacify-X-session8-owned\pacifyx-aid2qob5\pytest-of-Ben\pytest-0\test_delta_repair_preserves_un0\registry\fixture-delta.jsonl
+  Size: 63 bytes
+  SHA256: a9e55ff2f7ad8056ac8a25fcde0eebc3a6648ca30cc92082a00d8350789086e7
+_____________ test_delta_repair_preserves_unrelated_staging[True] _____________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-aid2qob5/pytest-of-Ben/pytest-0/test_delta_repair_preserves_un1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000198A5E0F110>
+fail_replace = True
+
+    @pytest.mark.parametrize("fail_replace", [False, True])
+    def test_delta_repair_preserves_unrelated_staging(tmp_path, monkeypatch, fail_replace):
+        target, unrelated, image = _delta_fixture(tmp_path)
+        monkeypatch.chdir(tmp_path)
+        if fail_replace:
+            def failed(*args, **kwargs):
+                raise OSError("controlled publication failure")
+            monkeypatch.setattr(os, "replace", failed)
+            assert delta.main() == 1
+            assert not target.exists()
+        else:
+            assert delta.main() == 0
+            assert target.read_bytes() == image
+>       assert unrelated.read_bytes() == b"unrelated retained data"
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Ben\Documents\bootstrap_project\Pacify-X\tests\test_utility_secure_publication.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Ben\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1050: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-aid2qob5/pytest-of-Ben/pytest-0/test_delta_repair_preserves_un1/registry/fixture-delta.jsonl.tmp')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-aid2qob5\\pytest-of-Ben\\pytest-0\\test_delta_repair_preserves_un1\\registry\\fixture-delta.jsonl.tmp'
+
+C:\Users\Ben\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1044: FileNotFoundError
+---------------------------- Captured stdout call -----------------------------
+Delta reference: fixture-delta.jsonl
+Expected SHA256: a9e55ff2f7ad8056ac8a25fcde0eebc3a6648ca30cc92082a00d8350789086e7
+Expected event count: 1
+Rebuilding missing delta: fixture-delta.jsonl
+Loaded 1 events from jsonl
+Canonical encoding: 63 bytes from 1 events
+---------------------------- Captured stderr call -----------------------------
+ERROR: controlled publication failure
+=========================== short test summary info ===========================
+FAILED tests/test_utility_secure_publication.py::test_inventory_publication_preserves_unrelated_staging[False]
+FAILED tests/test_utility_secure_publication.py::test_inventory_publication_preserves_unrelated_staging[True]
+FAILED tests/test_utility_secure_publication.py::test_delta_repair_preserves_unrelated_staging[False]
+FAILED tests/test_utility_secure_publication.py::test_delta_repair_preserves_unrelated_staging[True]
+4 failed, 1 passed in 0.41s
+

@@ -1,0 +1,38 @@
+from pathlib import Path
+import os,sys,json,hashlib,stat
+root=Path.cwd();sys.path.insert(0,str(root))
+from runtime.bounded_walk import bounded_walk,WalkLimits
+evidence=root/'docs/repair/evidence'
+workspace=Path(os.environ['TMP']).resolve(strict=True)
+allowed=Path((root/'.tmp/resume10/governance-external-temp-root.txt').read_text()).resolve(strict=True)
+assert workspace.is_relative_to(allowed) and not workspace.is_relative_to(root)
+source=evidence/'day1-mesh-refresh-local-change.patch'
+target=source.with_name(source.name+'.txt')
+assert source.is_file() and not source.is_symlink() and not target.exists()
+def snapshot():
+    walked=bounded_walk(evidence,limits=WalkLimits(max_files=100000,max_depth=128,
+        max_bytes=2*1024**3,max_entries=500000),symlink_policy='reject')
+    rows=[]
+    for entry in walked.entries:
+        path=entry.path; info=path.lstat()
+        row={'path':entry.relative,'kind':entry.kind,'mode':info.st_mode}
+        if entry.kind=='file':
+            row.update(size=info.st_size,mtime_ns=info.st_mtime_ns,
+                       sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+        rows.append(row)
+    return sorted(rows,key=lambda row:row['path'])
+first=snapshot();second=snapshot();assert first==second
+for name,rows in [('snapshot-1.json',first),('snapshot-2.json',second)]:
+    (workspace/name).write_text(json.dumps(rows,indent=2)+'\n')
+assert snapshot()==second,'Immediate pre-move full evidence-tree mismatch'
+digest=hashlib.sha256(source.read_bytes()).hexdigest()
+os.rename(source,target)
+assert hashlib.sha256(target.read_bytes()).hexdigest()==digest
+expected=[dict(row,path=target.name) if row['path']==source.name else row for row in second]
+assert snapshot()==sorted(expected,key=lambda row:row['path'])
+receipt={'two_full_evidence_tree_snapshots_equal':True,'immediate_pre_move_equal':True,
+ 'remaining_evidence_unchanged':True,'bytes_preserved':True,'snapshot_rows':len(first),
+ 'snapshot_workspace':str(workspace),'original':source.relative_to(root).as_posix(),
+ 'retained':target.relative_to(root).as_posix(),'sha256':digest,'deleted':False}
+(evidence/'day1-mesh-refresh-patch-retention.json').write_text(json.dumps(receipt,indent=2)+'\n')
+print(json.dumps(receipt))

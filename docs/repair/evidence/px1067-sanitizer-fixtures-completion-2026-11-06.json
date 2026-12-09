@@ -1,0 +1,18 @@
+{
+  "status": "completed",
+  "reproduced_sanitizer_failures": 6,
+  "before_proof": "px1067-json-publication-json-validated.json",
+  "after_proof": {
+    "exit_code": 0,
+    "tree_closed": true,
+    "resource_inactive": true,
+    "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-json-publication\\cleanup-receipts\\process-93e67c4e525e4cd391e1a7135407a8e6.json",
+    "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-39q2dbu3",
+    "log_sha256": "3dbf4fbbeef4c999065fc7887915f9d8bd6ce213918d266ffd8f692bb00e40f9"
+  },
+  "focused_passed": 69,
+  "changed_test": "tests/test_sanitize_tree.py",
+  "test_sha256": "565caac66a75b2003f1a12e8962c9da7bae652e3c78e733e460db2716d403b72",
+  "production_source_changes": 0,
+  "scope": "Explicit disposable installed-repository binding for both REPOSITORY_ROOT and __file__; source and sibling preservation roots inside registered owned test workspace. Root guards remain enforced; separate outside-repository and nested-preservation negative tests pass."
+}

@@ -1,0 +1,99 @@
+"""Per-site evidence for the ten remaining findings, with the classification each supports.
+
+Corrects an earlier grouping error: only some of these are exception-class bodies. Each site is
+described by what it actually is, and the review vocabulary is read from the registry rather than
+assumed.
+
+Run:  .venv-repair\\Scripts\\python.exe docs/repair/evidence/day1-d1-dispositions.py.txt
+"""
+from __future__ import annotations
+
+import ast
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd().resolve()
+sys.path.insert(0, str(ROOT))
+EVIDENCE = ROOT / "docs/repair/evidence"
+
+SITES = [
+    ("8ea874042bbc02dc69fc", "runtime/usage_memory.py", 63),
+    ("ace93f58cde8c0e54528", "runtime/yaml_subject_files.py", 251),
+    ("07f2d74000804befb73c", "scripts/inventory_repair_reconciliation.py", 73),
+    ("5836c6790b28317fd72f", "tests/test_file_lock_thread_custody.py", 43),
+    ("24643f758539402a5df4", "tests/test_gremlin_composition.py", 145),
+    ("5eeb652f9aafbc7816f8", "tests/test_workflow_worker.py", 141),
+    ("2b3d766cefb34752e3e8", "runtime/semantic_powershell_source.py", 35),
+    ("32c47d5ee6c78ff9128d", "tests/test_gemini_protocol.py", 69),
+    ("b161c45343f815d36873", "runtime/group_provider_adapters.py", 115),
+    ("8397df4df4a313d916c2", "tests/test_tie_fusion.py", 139),
+]
+
+# The vocabulary actually in use, read from the registry rather than assumed.
+VOCAB = "protocol_contract | safe_degradation | expected_control_flow | incomplete"
+
+
+def enclose(path: Path, line: int) -> tuple[ast.AST, str]:
+    """The innermost function or class containing `line`, and the statement at `line`."""
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    best = tree
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            if node.lineno <= line <= getattr(node, "end_lineno", node.lineno):
+                if node.lineno >= getattr(best, "lineno", 0):
+                    best = node
+    statement = next(
+        (node for node in ast.walk(best)
+         if isinstance(node, (ast.Pass, ast.Expr, ast.Raise, ast.FunctionDef))
+         and node.lineno == line),
+        None,
+    )
+    return best, type(statement).__name__ if statement is not None else "?"
+
+
+def main() -> int:
+    rows = []
+    for finding_id, relative, line in SITES:
+        path = ROOT / relative
+        enclosing, statement_kind = enclose(path, line)
+        kind = type(enclosing).__name__
+        name = getattr(enclosing, "name", "<module>")
+        # An exception class is one whose bases end in Error/Exception, or that has no body
+        # beyond `pass`.
+        bases = [ast.unparse(base) for base in getattr(enclosing, "bases", [])]
+        body = getattr(enclosing, "body", [])
+        exception_class = (
+            kind == "ClassDef"
+            and len(body) == 1
+            and isinstance(body[0], ast.Pass)
+            and any(b.endswith(("Error", "Exception", "Exit", "Warning")) for b in bases)
+        )
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        raised_at = [
+            node.lineno for node in ast.walk(tree)
+            if isinstance(node, ast.Raise) and name in ast.unparse(node)
+        ]
+        rows.append({
+            "finding_id": finding_id,
+            "path": relative,
+            "line": line,
+            "enclosing_kind": kind,
+            "enclosing_name": name,
+            "enclosing_bases": bases,
+            "statement_at_line": statement_kind,
+            "is_intentional_exception_type": exception_class,
+            "raised_elsewhere_at": raised_at[:5],
+        })
+
+    print(json.dumps(rows, indent=1))
+    (EVIDENCE / "day1-d1-dispositions.json").write_text(
+        json.dumps({"vocabulary": VOCAB, "rows": rows}, indent=1, sort_keys=True) + "\n",
+        encoding="utf-8")
+    print("\nintentional exception types:", sum(r["is_intentional_exception_type"] for r in rows))
+    print("everything else:", [r["path"] for r in rows if not r["is_intentional_exception_type"]])
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

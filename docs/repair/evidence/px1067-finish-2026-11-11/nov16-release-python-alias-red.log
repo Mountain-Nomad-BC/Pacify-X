@@ -1,0 +1,47 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_________ test_current_builder_rejects_original_path_aliases[python] __________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-xeq6b6_m/pytest-of-Ben/pytest-0/test_current_builder_rejects_o0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000246D2D77750>
+surface = 'python'
+
+    @pytest.mark.parametrize('surface', ['root', 'spec', 'code', 'automation-output', 'stage-output', 'artifact', 'installation', 'python'])
+    def test_current_builder_rejects_original_path_aliases(tmp_path, monkeypatch, surface):
+        spec, automation, stage, fixture = current_build_fixture(tmp_path, monkeypatch)
+        value = json.loads(spec.read_bytes())
+        root_alias = tmp_path / 'root-alias'
+        root_alias.symlink_to(fixture.root, target_is_directory=True)
+        if surface == 'root':
+            value['root'] = str(root_alias)
+        elif surface == 'spec':
+            alias = tmp_path / 'spec-alias.json'
+            alias.symlink_to(spec)
+            spec = alias
+        elif surface == 'code':
+            alias = tmp_path / 'Code-alias.exe'
+            alias.symlink_to(fixture.code_command)
+            value['install']['code_command'] = str(alias)
+        elif surface == 'python':
+            import sys
+            alias = tmp_path / 'python-alias.exe'
+            alias.symlink_to(Path(sys.executable))
+            value['python_command'] = str(alias)
+        elif surface == 'automation-output':
+            automation = root_alias / automation.relative_to(fixture.root)
+        elif surface == 'stage-output':
+            stage = root_alias / stage.relative_to(fixture.root)
+        elif surface == 'artifact':
+            value['artifact'] = str(root_alias / value['artifact'])
+        elif surface == 'installation':
+            value['install']['directory'] = str(root_alias / Path(value['install']['directory']).relative_to(fixture.root))
+        if surface != 'spec':
+            spec.write_text(json.dumps(value), encoding='utf-8')
+>       with pytest.raises((owner.BuildBlocked, ValueError), match='link|reparse'):
+E       Failed: DID NOT RAISE any of (BuildBlocked, ValueError)
+
+tests\test_build_release_successor_configs.py:358: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_build_release_successor_configs.py::test_current_builder_rejects_original_path_aliases[python]
+1 failed, 28 deselected in 1.46s
+

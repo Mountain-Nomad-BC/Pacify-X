@@ -1,0 +1,26 @@
+{
+  "active_gap_id": "PX-OS-1067",
+  "evidence": [
+    {
+      "claim": "B4 resolved on evidence: four stale reviews point at 16-line px/py_cert compatibility shims whose recorded lines do not exist, and one at runtime/model_protocol_translate.py:546 which now raises a range-check error instead of the reviewed body. There is no identity to preserve, so Option 2's withdraw semantics is the correct reading rather than a violation of provenance. Recorded as annotation 036457.",
+      "reference": "docs/repair/evidence/day1-b4-resolution.md"
+    },
+    {
+      "claim": "B6 pilot eligibility corrected: scripts/pipeline_common.py has no entrypoint, no main and no __main__ guard, and exposes library helpers called by producers; its write_jsonl trusts any path handed to it, so registering it would grant authority to a function any caller can point anywhere. It is a non-producer and is excluded from the pilot.",
+      "reference": "docs/repair/evidence/day1-b6-pilot-corrected.md"
+    },
+    {
+      "claim": "Corrected pilot: two eligible now (quarantine_paths, rollout/compare_trees), one eligible once contained (build_specialty_map), two blocked by defaulted options, one excluded as a non-producer. Still zero registered because registration requires an owner grant naming root, retention class and granting authority.",
+      "reference": "docs/repair/evidence/day1-b6-pilot-corrected.md"
+    },
+    {
+      "claim": "The review registry was not edited. Retirement would be additive via the existing historical_records channel but is held pending confirmation, because runtime/review_evidence.py operates on new-format records and the legacy entries carry no body_sha256 for it to validate.",
+      "reference": "registry/incomplete_finding_reviews.json"
+    }
+  ],
+  "learned": "B4 was not a contract conflict after all; it was a source fact I had not checked. The stale reviews point at shims, so the reviewed code does not exist anywhere and Option 2 is simply correct. Separately, I had mis-assessed pipeline_common as a failing generator when it is not a generator at all, which is a more important distinction for the pilot than containment.",
+  "newly_discovered_gap_ids": [],
+  "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+  "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036454",
+  "unresolved_branch_gap_ids": []
+}

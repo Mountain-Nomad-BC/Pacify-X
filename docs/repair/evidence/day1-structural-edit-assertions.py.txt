@@ -1,0 +1,20 @@
+import sys
+sys.path.insert(0,'.')
+from pathlib import Path
+from runtime.engineering_os_paths import resolve_project_management, CONTROL_DIR_NAMES
+root = Path('.').resolve()
+print('resolved project-management/state.json ->', resolve_project_management(root,'state.json').relative_to(root).as_posix())
+print('control dir names ->', CONTROL_DIR_NAMES)
+from runtime.structural_integrity import _is_committed_wal as w, _exclude_structural_path as e
+cases = {
+ 'legacy committed wal in scope': ('.engineering-bootstrap/doctor/wal/committed/tx/after/0.json', e),
+ 'legacy pending wal in scope': ('.engineering-bootstrap/doctor/wal/pending/tx/after/0.json', e),
+ 'legacy processing-order excluded': ('.engineering-bootstrap/processing-order/operational-verification/x.json', e),
+ 'legacy project-management NOT excluded': ('.engineering-bootstrap/project-management/state.json', e),
+ 'legacy release NOT excluded': ('.engineering-bootstrap/release/x.json', e),
+ 'legacy test-evidence NOT excluded': ('.engineering-bootstrap/test-evidence/x.json', e),
+ 'root source still audited': ('runtime/structural_integrity.py', e),
+ 'policies still audited': ('policies/declared-output-target.json', e),
+}
+for name,(p,fn) in cases.items():
+    print(f'{name:44s} {p:60s} excluded={fn(p)}')

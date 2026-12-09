@@ -1,0 +1,50 @@
+{
+  "head": "a4bddfdeec0e0d47a95546ebf1aba443e58be96b",
+  "staged_empty": true,
+  "committed": false,
+  "source_sha256": {
+    "extension/src/agentHarness/harnessController.js": "340cc2e1d4ea85cfd2d5cf6d2129b7e92500e8c8b0815eb5a2e48625b4fdbac7",
+    "extension/tests/agent-service-model-selection.test.js": "b280ac5c2c6b396029787ec48108ab9beedb289ccb36783aa7bcd137a299edeb"
+  },
+  "published_registry_sha256": "02cfa637b01af0b5358bb25b5d55a76564a5501d628a2600e8d0873d63f2ba0b",
+  "runs": {
+    "red": {
+      "exit_code": 1,
+      "log_sha256": "774db15750dd76411a36eee94c581391318e1a229d59e66bcd344c38f057e1e8"
+    },
+    "green": {
+      "exit_code": 0,
+      "log_sha256": "81131b430eab3071ade4aeabf9e3d62ab3ec9b1fc5741e3e8b5c7f49af108d25"
+    },
+    "repair-phase": {
+      "exit_code": 0,
+      "log_sha256": "11732bdb63322c4e5c1ce8a41f5a8cef28c85ed4e41ead07319da731b387de1d"
+    },
+    "ui-event-integrity": {
+      "exit_code": 0,
+      "log_sha256": "0e51f2dff66c7793ef93f5f68e856067f8bf4dfef0f4d0a4be8767d6774a6a60",
+      "passed_tests": 31
+    },
+    "agent-task-lifecycle": {
+      "exit_code": 0,
+      "log_sha256": "4b063a3c4485ec7ece20e086c86c226776d31297726d2773ef0172844365037b",
+      "passed_tests": 43
+    },
+    "billing-settlement": {
+      "exit_code": 0,
+      "log_sha256": "9ea594f3836b3015fe19270e67fbd228269aba195caed44a73c24c4b00f15b40",
+      "passed_tests": 22
+    },
+    "agent-tool-authority": {
+      "exit_code": 0,
+      "log_sha256": "77d92cdaf419bcbd2800d36b03a9bc7db780c2a669fe57a3a10b1b7638b3fbd0",
+      "passed_tests": 67
+    },
+    "billing-accounting": {
+      "exit_code": 0,
+      "log_sha256": "822176103a6433d1357640f7cfc1d53f5a6e553799e3798aac26568ccae3c986",
+      "passed_tests": 36
+    }
+  },
+  "campaign_acceptance": false
+}

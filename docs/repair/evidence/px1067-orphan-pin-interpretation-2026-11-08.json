@@ -1,0 +1,55 @@
+{
+  "schema_version": "px.px1067.orphan-pin-interpretation/1.0",
+  "session": "2026-11-08-orphan-pin-analysis",
+  "head": "33edd1ece274cfff6ffee3cfb119bc243294cea8",
+  "staged": false,
+
+  "question": "Why do 59 stale pins not appear among the 122 unresolved producers?",
+
+  "answer": "They are files that carry a custody pin but are not mutating producers in the census. A stale pin on a non-producer is inert: it cannot affect the producer gate because the gate never scores that file.",
+
+  "measured": {
+    "orphan_pins": 59,
+    "orphan_pins_declaring_effects": 38,
+    "orphan_pins_with_no_effects": 21,
+    "orphan_pins_censused_as_mutating": 0,
+    "pinned_classifications": {"exempt": 35, "leased": 24}
+  },
+
+  "why_38_declare_effects_but_are_not_mutating": {
+    "mechanism": "runtime.effect_surface records a `stream_discovery` diagnostic on each effect record. For these files it is one of unresolved_stream_receiver, unresolved_open_receiver or unresolved_open_mode: the recognizer cannot prove the receiver type, so the effect is recorded but the file is not promoted to a mutating producer.",
+    "is_this_a_defect": "No. It is the documented, deliberate limitation. The campaign forbids widening a recognizer to move a count, and receiver-type inference is exactly what that rule excludes.",
+    "scale": {
+      "records_with_unresolved_receiver": 248,
+      "distinct_files": 129,
+      "of_which_currently_unresolved_producers": 46,
+      "effect_value_on_all_248": "filesystem_mutation"
+    }
+  },
+
+  "retracted_concern": {
+    "what_I_initially_thought": "That 248 effect records with an unresolved receiver might be silently excluded from the mutating count, which would mean the census under-reports producers.",
+    "why_that_was_wrong": "All 248 records carry effect='filesystem_mutation'. The stream_discovery field is diagnostic metadata, not a mutating flag. The files are counted.",
+    "verification": "Counter of effect values across the 248 records returned exactly {'filesystem_mutation': 248}.",
+    "recorded_because": "I raised this as a possible significant finding before verifying it. It is not one."
+  },
+
+  "consequence_for_the_plan": {
+    "reviewing_all_128_stale_pins_would_close": 69,
+    "not": 128,
+    "reason": "59 of the 128 stale pins belong to files the gate does not score. Reviewing them is still correct hygiene, but it cannot move the unresolved count.",
+    "the_53_unresolved_without_a_stale_pin": {
+      "delegation_owner_stale": 6,
+      "no_pin": 8,
+      "predicate_rejected": 39,
+      "note": "These need a custody or ownership disposition, not a pin review. They are the D2 population."
+    }
+  },
+
+  "no_changes": {
+    "pins_updated": 0,
+    "recognizer_widened": false,
+    "registry_written": false,
+    "staged_or_committed": false
+  }
+}

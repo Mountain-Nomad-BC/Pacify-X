@@ -1,0 +1,52 @@
+[
+  {
+    "schema_version": "px.operational-gap-ledger-event/1.0",
+    "sequence": 36371,
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036371",
+    "event_type": "work_checkpoint",
+    "timestamp": "2026-10-30T01:06:41.534013Z",
+    "actor": "codex",
+    "previous_event_sha256": "054cf69e3835f57f710749bfef5704d582d0f68e21a2fbb52b1d29bbd873066b",
+    "payload": {
+      "active_gap_id": "PX-OS-1067",
+      "evidence": [
+        {
+          "artifact_sha256": "06ee83afe15d8c83f05a6fd088fcfc0c6bcf55a2942c60115edff7dadef48009",
+          "artifact_size": 46187,
+          "claim": "Read-only provenance found reachable same-path historical bytes for 25 of 114 reviewed mismatches; 5 current LF matches. Review authenticity not established; remaining 89 unresolved. No approvals or generated registry changed.",
+          "reference": "docs/repair/evidence/day1-custody-provenance.json"
+        }
+      ],
+      "learned": "Read-only provenance found reachable same-path historical bytes for 25 of 114 reviewed mismatches; 5 current LF matches. Review authenticity not established; remaining 89 unresolved. No approvals or generated registry changed.",
+      "newly_discovered_gap_ids": [],
+      "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+      "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036369",
+      "unresolved_branch_gap_ids": []
+    },
+    "event_sha256": "9af5754fa83795563c77c443e14e84f6e90ec4594b00ccfb602992a7137cf190"
+  },
+  {
+    "schema_version": "px.operational-gap-ledger-event/1.0",
+    "sequence": 36372,
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036372",
+    "event_type": "work_session_closed",
+    "timestamp": "2026-10-30T01:06:42.044144Z",
+    "actor": "codex",
+    "previous_event_sha256": "9af5754fa83795563c77c443e14e84f6e90ec4594b00ccfb602992a7137cf190",
+    "payload": {
+      "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036370",
+      "evidence": [
+        {
+          "artifact_sha256": "06ee83afe15d8c83f05a6fd088fcfc0c6bcf55a2942c60115edff7dadef48009",
+          "artifact_size": 46187,
+          "claim": "Read-only provenance found reachable same-path historical bytes for 25 of 114 reviewed mismatches; 5 current LF matches. Review authenticity not established; remaining 89 unresolved. No approvals or generated registry changed.",
+          "reference": "docs/repair/evidence/day1-custody-provenance.json"
+        }
+      ],
+      "gap_id": "PX-OS-1067",
+      "outcome": "completed",
+      "session_id": "day1-custody-provenance-20261029"
+    },
+    "event_sha256": "446de66baf3ac95450db2af53e4f5ca4e232111cfb93d10f2124c980f515a50d"
+  }
+]

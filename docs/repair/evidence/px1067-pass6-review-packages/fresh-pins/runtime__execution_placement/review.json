@@ -1,0 +1,82 @@
+{
+  "producer": "runtime/execution_placement.py",
+  "current_sha256": "14183d044e8ae476fb7612f76504558879b0af7309842933838ce19b630afbbe",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "leased",
+    "reason": "canonical_lease_intent_owner",
+    "sha256": "90a610223c34bb3e5dbf91926c5a65d05b2669c7edcd0320c0ec1c8bb1990ea9"
+  },
+  "imports": [
+    "from .file_lock import FileLock",
+    "from .hardware_routing import BenchmarkEvidence, Device, HardwareProfile, RoutingPolicy, WorkloadProfile, route_workload",
+    "from .model_attachment import model_attachment_from_dict, validate_model_attachment",
+    "from .model_group_preparation import member_attachment",
+    "from .remote_model_attachment import SCHEMA as REMOTE_ATTACHMENT_SCHEMA",
+    "from .remote_provider_placement import route_remote_provider as native_route",
+    "from .task_execution_plan import validate_task_execution_plan",
+    "from .work_admission import RuntimeWorkPlane",
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "from typing import Any, Mapping, Sequence",
+    "from uuid import uuid4",
+    "import hashlib",
+    "import json",
+    "import math",
+    "import os",
+    "import re"
+  ],
+  "candidate_calls": [
+    {
+      "line": 174,
+      "expression": "self.directory.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 178,
+      "expression": "prepared.write_text(\n            json.dumps(payload, indent=2, sort_keys=True) + \"\\n\", encoding=\"utf-8\"\n        )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 181,
+      "expression": "os.replace(prepared, self.state_path)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 195,
+      "expression": "self.directory.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 234,
+      "expression": "self.directory.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 626,
+      "expression": "target.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 628,
+      "expression": "prepared.write_text(rendered, encoding=\"utf-8\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 629,
+      "expression": "os.replace(prepared, target)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/runtime__execution_placement",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

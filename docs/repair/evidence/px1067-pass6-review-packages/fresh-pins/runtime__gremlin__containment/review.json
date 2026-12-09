@@ -1,0 +1,70 @@
+{
+  "producer": "runtime/gremlin/containment.py",
+  "current_sha256": "67759c8d8a24b17c3917da3fd2451ed43f3c53ff75a489d6ef8a968a90fe5aab",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "ebeb73be3cf467c46200aaab886b8212d486929dd82e4909223ac90db863063f"
+  },
+  "imports": [
+    "from ..isolated_sandbox import SandboxPolicy, sandbox_policy_from_dict",
+    "from ..isolated_sandbox import decide_connection",
+    "from ..json_io import bounded_canonical_json_bytes",
+    "from ..resource_lifecycle import ResourceManager",
+    "from ..resource_lifecycle import ResourceManager, VerifiedJobMembership",
+    "from .admin import ProtectedAdminControl",
+    "from .authorization import AuthorizationResolution, CapabilityLease, resolve_authorization",
+    "from .authorization import lease_denial_reason, trusted_utc",
+    "from .deviation import DeviationManifest, DeviationPackage",
+    "from .events import EffectEvent",
+    "from .health import HealthReport, evaluate_health",
+    "from .identity import ProcessIdentity",
+    "from .intervention import Intervention, InterventionTracker",
+    "from .observers import ObserverSet",
+    "from .policy import OBSERVE_ONLY, PolicyBundle, default_policy_bundle",
+    "from .receipts import ContainmentAuthority, ContainmentReceipt",
+    "from .registry import EnrollmentError, ProtectedExecution, ProtectedExecutionRegistry",
+    "from .runtime_identity import GremlinRuntimeIdentityStore, RuntimeIdentityMetadata",
+    "from .supervisor import DeterministicSupervisor, SupervisorUnavailable",
+    "from __future__ import annotations",
+    "from dataclasses import asdict, dataclass",
+    "from datetime import datetime, timedelta, timezone",
+    "from pathlib import Path",
+    "from typing import Any, Iterable, Mapping",
+    "import hashlib"
+  ],
+  "candidate_calls": [
+    {
+      "line": 691,
+      "expression": "package.write(\"provenance/execution_identity.json\", execution.identity.as_dict())",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 692,
+      "expression": "package.write(\"gremlin_nanny/trigger.json\", event.as_dict())",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 693,
+      "expression": "package.write(\n            \"authority/authorization_result.json\",\n            resolution.as_dict() if resolution else {\"final_decision\": \"terminate\"},\n        )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 697,
+      "expression": "package.write(\"decision/termination.json\", {\"action\": action, \"performed\": performed, \"detail\": detail})",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/runtime__gremlin__containment",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

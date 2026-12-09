@@ -1,0 +1,34 @@
+{
+  "active_gap_id": "PX-OS-1067",
+  "evidence": [
+    {
+      "claim": "Helper-mediated resolution corrected after finding two defects in my own audit tooling: a bound open read args[1] as the mode where a bound call takes it at args[0], so every read-mode bound open counted as a write; and a local bound once from args.<option> was not followed to its origin.",
+      "reference": "docs/repair/evidence/day1-destination-audit.py.txt"
+    },
+    {
+      "claim": "Corrected population is 82 producers, not 84: compatible 0, conditionally compatible 9, different-root 33, unresolved 40. Two producers left because their only write was a read-mode bound open.",
+      "reference": "docs/repair/evidence/day1-destination-audit.json"
+    },
+    {
+      "claim": "Three producers are provably caller-directed once single local bindings are followed, and the residual is 23 untraced rather than 26. A general interprocedural resolver is still not justified because the residual is smaller and heterogeneous rather than uniform.",
+      "reference": "docs/repair/evidence/day1-param-resolution-corrected.md"
+    },
+    {
+      "claim": "caller_directed is what declared_output_target already means, so those three are candidates for the existing predicate under normal batch rules, not for the reports/ grant and not for mixed_destination_effects.",
+      "reference": "docs/repair/evidence/day1-param-resolution-corrected.md"
+    },
+    {
+      "claim": "reports/ still has zero compatible candidates; the grant remains dormant and retirement is still recommended.",
+      "reference": "docs/repair/evidence/day1-param-annotation.json"
+    },
+    {
+      "claim": "Validation: 69 passed, 1 expected effect-surface gate failure. Repository census unchanged at 374 producers / 212 resolved / 162 unresolved because the corrections were to audit tooling, not to source.",
+      "reference": "docs/repair/evidence/day1-param-resolution.json"
+    }
+  ],
+  "learned": "Both defects were in my own measurement, not the codebase: a bound open counted as a write because the mode was read from the wrong argument position, and a caller-directed producer looked untraceable because a one-hop local binding was not followed. The corrected picture is that the residual problem is smaller than reported and more varied, which argues against building the resolver I had been considering.",
+  "newly_discovered_gap_ids": [],
+  "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+  "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036473",
+  "unresolved_branch_gap_ids": []
+}

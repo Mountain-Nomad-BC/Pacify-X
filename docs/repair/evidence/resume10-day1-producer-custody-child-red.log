@@ -1,0 +1,50 @@
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+_____ test_child_scope_does_not_authorize_a_whole_custody_root[registry] ______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-day1-owned/pacifyx-1aefhhoa/pytest-of-Ben/pytest-0/test_child_scope_does_not_auth0')
+narrowed = 'registry'
+
+    @pytest.mark.parametrize("narrowed", REQUIRED)
+    def test_child_scope_does_not_authorize_a_whole_custody_root(tmp_path, narrowed):
+        root = _root(tmp_path)
+        scope = _absolute(root, *(name + "/only-this-child" if name == narrowed else name
+                                  for name in REQUIRED))
+>       with pytest.raises(GuardedProjectionError, match="write scope omits") as refused:
+E       Failed: DID NOT RAISE GuardedProjectionError
+
+tests\test_publication_custody_guard.py:165: Failed
+_ test_child_scope_does_not_authorize_a_whole_custody_root[.agentic_engineering_os_px/runtime-core] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-day1-owned/pacifyx-1aefhhoa/pytest-of-Ben/pytest-0/test_child_scope_does_not_auth1')
+narrowed = '.agentic_engineering_os_px/runtime-core'
+
+    @pytest.mark.parametrize("narrowed", REQUIRED)
+    def test_child_scope_does_not_authorize_a_whole_custody_root(tmp_path, narrowed):
+        root = _root(tmp_path)
+        scope = _absolute(root, *(name + "/only-this-child" if name == narrowed else name
+                                  for name in REQUIRED))
+>       with pytest.raises(GuardedProjectionError, match="write scope omits") as refused:
+E       Failed: DID NOT RAISE GuardedProjectionError
+
+tests\test_publication_custody_guard.py:165: Failed
+_ test_child_scope_does_not_authorize_a_whole_custody_root[.agentic_engineering_os_px/resource-lifecycle] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-day1-owned/pacifyx-1aefhhoa/pytest-of-Ben/pytest-0/test_child_scope_does_not_auth2')
+narrowed = '.agentic_engineering_os_px/resource-lifecycle'
+
+    @pytest.mark.parametrize("narrowed", REQUIRED)
+    def test_child_scope_does_not_authorize_a_whole_custody_root(tmp_path, narrowed):
+        root = _root(tmp_path)
+        scope = _absolute(root, *(name + "/only-this-child" if name == narrowed else name
+                                  for name in REQUIRED))
+>       with pytest.raises(GuardedProjectionError, match="write scope omits") as refused:
+E       Failed: DID NOT RAISE GuardedProjectionError
+
+tests\test_publication_custody_guard.py:165: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_publication_custody_guard.py::test_child_scope_does_not_authorize_a_whole_custody_root[registry]
+FAILED tests/test_publication_custody_guard.py::test_child_scope_does_not_authorize_a_whole_custody_root[.agentic_engineering_os_px/runtime-core]
+FAILED tests/test_publication_custody_guard.py::test_child_scope_does_not_authorize_a_whole_custody_root[.agentic_engineering_os_px/resource-lifecycle]
+3 failed, 17 deselected in 1.71s
+

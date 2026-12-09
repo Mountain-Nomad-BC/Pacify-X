@@ -1,0 +1,51 @@
+{
+  "schema_version": "px.effect-identity/1.0",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036420",
+  "head": "a4bddfdeec0e0d47a95546ebf1aba443e58be96b",
+  "staged_empty": true,
+  "defect": "Record identity was path:line:col:call. A chained call such as a.replace(x).replace(y) yields two distinct calls with the same line and column, so both produced one id. The published registry carried 18 such collisions (1708 records, 1690 unique ids) and neither discovery, the validator nor the publisher detected them.",
+  "fix": {
+    "source": "runtime/effect_surface.py",
+    "sha256": "0a74848c3e25aea33bcf6f1a585a60090afddb27e97f9c0037266dc8f4467011",
+    "rule": "The locator keeps its meaning and gains a deterministic per-file occurrence ordinal: the first occurrence keeps the bare locator, later ones append `#n` before hashing. Ordinal order is ast.walk (breadth-first) order, which is stable for identical bytes on a supported interpreter, so existing ids for non-colliding sites are unchanged.",
+    "guard": "validate_effect_surfaces now reports duplicate ids in current discovery and in the published image, so this class can never pass silently again."
+  },
+  "publication": {
+    "published": true,
+    "publisher": "scripts/build_effect_surface_ownership.py",
+    "previous_sha256": "ed23f99d1e35a9be7cf43867df75d3cf8f9ded7cb2db2c918eb192e3786ecfe0",
+    "new_sha256": "030c77fd04ffab1fe61a73b7497ff89949ec95c2e847a2a2fdaf37f0ef5c4dbb",
+    "previous_records": 1708,
+    "new_records": 1709,
+    "previous_duplicate_ids": 18,
+    "new_duplicate_ids": [],
+    "matches_discovery": true,
+    "deterministic": true
+  },
+  "post_publication": {
+    "gate_total": 329,
+    "gate_non_producer": [],
+    "gate_producer": 329,
+    "structural_policy": [],
+    "census": {
+      "discovered": 379,
+      "resolved": 179,
+      "unresolved": 200
+    },
+    "unchanged_census": true
+  },
+  "tests": {
+    "command": "python -m pytest -q -p no:cacheprovider tests/test_declared_output_target.py tests/test_custody_reconciliation.py tests/test_effect_surface.py",
+    "result": "37 passed, 1 failed",
+    "failure": "test_every_executable_effect_surface_is_owned_and_bounded fails on the 329 producer-classification findings only; zero registry, identity or policy-reference errors remain.",
+    "new_tests": [
+      "test_chained_calls_on_one_line_receive_distinct_identities",
+      "test_effect_identity_is_deterministic_across_runs",
+      "test_duplicate_published_ids_are_reported"
+    ]
+  },
+  "still_open": [
+    "200 producers remain without a source-backed custody classification; that is evidence work, not registry work.",
+    "The producer registry remains refused while those 200 are unresolved."
+  ]
+}

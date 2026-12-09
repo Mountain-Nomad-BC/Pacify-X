@@ -1,0 +1,12 @@
+from pathlib import Path
+def show(f, a, b):
+    s=Path(f).read_text(encoding="utf-8").splitlines()
+    print("="*92); print(f, "lines", len(s))
+    for n in range(a, min(b, len(s))+1): print(f"{n:5d}| {s[n-1][:125]}")
+show("runtime/group_provider_adapters.py",108,116)
+show("runtime/model_branch_artifacts.py",188,196)
+show("runtime/semantic_powershell_source.py",29,36)
+show("runtime/usage_memory.py",57,64)
+show("runtime/yaml_subject_files.py",245,252)
+show("scripts/inventory_repair_reconciliation.py",66,74)
+show("scripts/regenerate_projections.py",234,242)

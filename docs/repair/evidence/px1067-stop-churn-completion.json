@@ -1,0 +1,72 @@
+{
+  "completed": [
+    "Removed experimental helper proof from live classification",
+    "Graph CLI now requires admitted guarded publication and refuses invalid graph publication"
+  ],
+  "focused_tests_passed": 24,
+  "gate": {
+    "passed": false,
+    "execution_valid": false,
+    "reused_chunks": [],
+    "failure_nodes": [
+      "tests/test_test_profiles.py::test_certification_groups_are_exhaustive_exclusive_and_bounded",
+      "tests/test_test_profiles.py::test_group_status_is_receipt_driven_and_covers_every_test_file",
+      "tests/test_cli_commands.py::CliCommandTests::test_audit_hygiene_is_dry_run_without_explicit_apply",
+      "tests/test_cli_commands.py::CliCommandTests::test_certification_hygiene_quarantines_startup_cache_recoverably",
+      "tests/test_cache_quarantine.py::CacheQuarantineTests::test_apply_moves_and_hash_verifies_without_hard_delete",
+      "tests/test_cache_quarantine.py::CacheQuarantineTests::test_external_runtime_caches_are_never_quarantined",
+      "tests/test_cache_quarantine.py::CacheQuarantineTests::test_generated_source_boundaries_stay_pruned_while_owned_cache_is_found",
+      "tests/test_cache_quarantine.py::CacheQuarantineTests::test_hostile_local_test_evidence_is_pruned_before_cache_discovery",
+      "tests/test_cache_quarantine.py::CacheQuarantineTests::test_preserved_skill_backups_are_never_quarantined",
+      "tests/test_cache_quarantine.py::CacheQuarantineTests::test_repository_root_pytest_cache_is_external_tool_custody",
+      "tests/test_release_artifacts.py::test_current_product_tree_identity_apply_is_a_fixed_point",
+      "tests/test_release_artifacts.py::test_materialized_release_source_is_bounded_and_complete",
+      "tests/test_release_artifacts.py::test_materialized_release_source_rejects_path_traversal",
+      "tests/test_effect_surface.py::test_every_executable_effect_surface_is_owned_and_bounded",
+      "tests/test_mutating_producer_registry_hardening.py::test_reviewed_publication_delegation_requires_exact_caller_and_owner[parameters-redacted]"
+    ]
+  },
+  "proofs": {
+    "focused": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-stop-churn\\cleanup-receipts\\process-51e921acfc614a22a10b0b53c8684931.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-4g_v1ozr",
+      "log_sha256": "ff2ef02aa650ceb9addd5c7c74dea1cb4197c19592793deaddd39859a48d016b"
+    },
+    "producer-fix": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-stop-churn\\cleanup-receipts\\process-e28ec68a122e45e79a64fc7ef21af68a.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-imudkjmn",
+      "log_sha256": "4200ed5985a04139ab1c446f52b69737caabcab7ddf0fca72d07ccedaa8a58a1"
+    },
+    "producer-green": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-stop-churn\\cleanup-receipts\\process-3d9c79014b584f6c922ab49ce6b74235.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-v1275y4_",
+      "log_sha256": "7f18194d5a2a2d98dedc7310ad992d5524330d5c9d0c2e5f64dfabe79e3a09c7"
+    },
+    "gate-testing-governance": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-stop-churn\\cleanup-receipts\\process-dcf05d72317f4b318da69b1eca3e65c9.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-c3nf5esx",
+      "log_sha256": "fccdcfc7e78856fdd65bd86351e398b7294bbe926137b69ba52f882d7d6da9b9"
+    }
+  },
+  "source_sha256": {
+    "runtime/mutating_producer_registry.py": "65ee8edf2ad1878d214374b7266db60c421347809f6d124271b28a4224c4f140",
+    "scripts/generated_dependency_graph.py": "3d7d07b3ead06c5af82c84da8b575c20b0c2c8f84871878f450f6a038cef4a7b",
+    "tests/test_generated_dependency_graph.py": "e578ec0608ecfebc314c3428eba6f567daf03e2da43c40f7a22c3adc95797b43",
+    "tests/test_helper_mediated_custody.py": "ad1e1d95f3c41d422258c0ea0a4417ee2450d4c1ce8f86ae0a1e4191b755a3e5"
+  },
+  "new_classifications_claimed": 0,
+  "review_approvals_created": 0,
+  "prototype_preserved": true
+}

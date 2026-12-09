@@ -1,0 +1,353 @@
+{
+ "censuses": {
+  "after_option_a_only": {
+   "effect_records": 1685,
+   "gate_findings": 317,
+   "gate_valid": false,
+   "mutating_producers": 374,
+   "producers_any_effect": 378,
+   "resolved": 241,
+   "unresolved": 133
+  },
+  "final": {
+   "effect_records": 1673,
+   "gate_findings": 316,
+   "gate_valid": false,
+   "mutating_producers": 373,
+   "producers_any_effect": 377,
+   "resolved": 241,
+   "unresolved": 132
+  },
+  "resume_before_changes": {
+   "effect_records": 1726,
+   "gate_findings": 341,
+   "gate_valid": false,
+   "mutating_producers": 396,
+   "producers_any_effect": 401,
+   "resolved": 241,
+   "unresolved": 155
+  },
+  "s8": {
+   "effect_records": 1684,
+   "gate_findings": 319,
+   "gate_valid": false,
+   "mutating_producers": 373,
+   "producers_any_effect": 377,
+   "resolved": 248,
+   "unresolved": 125
+  }
+ },
+ "changes": {
+  "runtime/effect_surface.py": {
+   "change_1": "REPAIR_TOOLING_PATHS: explicit path list of the 37 relocated PX-OS-1067 diagnostics plus .engineering-bootstrap/census-attribution/gate.py, excluded from discover_effect_surfaces. Not a directory prefix.",
+   "change_2": "_pure_string_replace_resolver: a call to a module-level function annotated `-> str` is now a proven string source, so `_text(node).replace(...)` is no longer counted as a filesystem mutation. Decorated, multiply defined, rebound, imported and non-str-annotated functions all refute the proof.",
+   "sha256": "c4c033df8bd647e201ac32f6b2d0ed65c0f301289ab06b709bb898ede30fc4cc"
+  },
+  "tests/test_output_root_grant_integrity.py": "new: 6 tests, stale-grant fail-closed",
+  "tests/test_repair_tooling_census_scope.py": "new: 44 tests, census scope both directions",
+  "tests/test_reviewed_delegation_owner_drift.py": "new: 6 tests, owner-drift invalidation",
+  "tests/test_string_replace_receiver_proof.py": "new: 10 tests, receiver-aware replace proof"
+ },
+ "delegated_publication": {
+  "canonical_lease_intent_delegate_final": 4,
+  "cause": "runtime/guarded_registry_projection.py was hardened: prefix matching was replaced by exact resolved custody roots. Every reviewed delegation pins that owner's bytes, so one owner change invalidated all six delegations at once. The callers did not change and still route every write through the owner. This is a correct invalidation, not a regression, and the pins were not rewritten.",
+  "entries": [
+   {
+    "caller_bytes_match": true,
+    "current_verdict": {
+     "classification": "leased",
+     "reason": "canonical_lease_intent_delegate"
+    },
+    "owner": "runtime/guarded_registry_projection.py",
+    "owner_bytes_match": true,
+    "producer": "scripts/build_agency_agent_graph.py"
+   },
+   {
+    "caller_bytes_match": true,
+    "current_verdict": null,
+    "owner": "runtime/guarded_registry_projection.py",
+    "owner_bytes_match": false,
+    "producer": "scripts/build_artifact_reachability.py"
+   },
+   {
+    "caller_bytes_match": true,
+    "current_verdict": {
+     "classification": "leased",
+     "reason": "canonical_lease_intent_delegate"
+    },
+    "owner": "runtime/guarded_registry_projection.py",
+    "owner_bytes_match": true,
+    "producer": "scripts/build_contract_ownership_registry.py"
+   },
+   {
+    "caller_bytes_match": true,
+    "current_verdict": {
+     "classification": "leased",
+     "reason": "canonical_lease_intent_delegate"
+    },
+    "owner": "runtime/guarded_registry_projection.py",
+    "owner_bytes_match": true,
+    "producer": "scripts/build_effect_surface_ownership.py"
+   },
+   {
+    "caller_bytes_match": true,
+    "current_verdict": null,
+    "owner": "runtime/guarded_registry_projection.py",
+    "owner_bytes_match": false,
+    "producer": "scripts/build_historical_external_references.py"
+   },
+   {
+    "caller_bytes_match": true,
+    "current_verdict": null,
+    "owner": "runtime/guarded_registry_projection.py",
+    "owner_bytes_match": false,
+    "producer": "scripts/build_provider_route_index.py"
+   },
+   {
+    "caller_bytes_match": true,
+    "current_verdict": null,
+    "owner": "runtime/guarded_registry_projection.py",
+    "owner_bytes_match": false,
+    "producer": "scripts/build_python_surface_ownership.py"
+   },
+   {
+    "caller_bytes_match": true,
+    "current_verdict": null,
+    "owner": "runtime/guarded_registry_projection.py",
+    "owner_bytes_match": false,
+    "producer": "scripts/build_registry_envelope_inventory.py"
+   },
+   {
+    "caller_bytes_match": true,
+    "current_verdict": {
+     "classification": "leased",
+     "reason": "canonical_lease_intent_delegate"
+    },
+    "owner": "runtime/guarded_registry_projection.py",
+    "owner_bytes_match": true,
+    "producer": "scripts/build_semantic_capability_index.py"
+   },
+   {
+    "caller_bytes_match": true,
+    "current_verdict": null,
+    "owner": "runtime/guarded_registry_projection.py",
+    "owner_bytes_match": false,
+    "producer": "scripts/build_test_group_index.py"
+   }
+  ],
+  "final_count": 11,
+  "s8_count": 21
+ },
+ "delta_attribution": {
+  "effect_records": {
+   "final": 1673,
+   "s8": 1684
+  },
+  "gate_findings": {
+   "final": 316,
+   "s8": 319
+  },
+  "mutating_population": {
+   "added": [],
+   "final": 373,
+   "removed": [],
+   "s8": 373
+  },
+  "producer_population": {
+   "added": [],
+   "final": 377,
+   "removed": [],
+   "s8": 377
+  },
+  "reconciliation_24_vs_30": "The 24 added producer paths and the 30 newly unresolved paths were different populations. 23 of the 24 added producers were mutating (22 repair-tooling files plus runtime/helper_mediated_custody.py); the 24th was process-only. The 30 newly unresolved were those 23 plus 7 product producers that had been resolved in s8 and lost their resolution. The 7 were not new producers. After the repair-tooling exclusion and the receiver-aware replace fix, the producer population returns to s8's 377/373 and the unresolved set returns to s8's 125.",
+  "resolved": {
+   "final": 241,
+   "gained": [],
+   "lost": [
+    "scripts/build_artifact_reachability.py",
+    "scripts/build_historical_external_references.py",
+    "scripts/build_provider_route_index.py",
+    "scripts/build_python_surface_ownership.py",
+    "scripts/build_registry_envelope_inventory.py",
+    "scripts/build_test_group_index.py",
+    "scripts/cleanup_python_caches.py"
+   ],
+   "s8": 248
+  },
+  "unresolved": {
+   "final": 132,
+   "newly_unresolved": [
+    "scripts/build_artifact_reachability.py",
+    "scripts/build_historical_external_references.py",
+    "scripts/build_provider_route_index.py",
+    "scripts/build_python_surface_ownership.py",
+    "scripts/build_registry_envelope_inventory.py",
+    "scripts/build_test_group_index.py",
+    "scripts/cleanup_python_caches.py"
+   ],
+   "no_longer_unresolved": [],
+   "s8": 125
+  }
+ },
+ "gate": {
+  "findings": 316,
+  "sample": [
+   "effect-surface ownership registry is stale",
+   "runtime/confined_output.py:86: hard-delete surface is prohibited",
+   "scripts/inventory/rehash_inventory_partitions.py:50: hard-delete surface is prohibited",
+   "scripts/repair_operational_gap_ledger_delta.py:147: hard-delete surface is prohibited",
+   "mutating-producer: .px/skills/analyze-repository-intelligence/scripts/authoritative_agents_md_generator.py: published classification differs from current source authority",
+   "mutating-producer: .px/skills/analyze-repository-intelligence/scripts/authoritative_reproduction_scaffold.py: published classification differs from current source authority",
+   "mutating-producer: .px/skills/audit-source-capabilities/scripts/audit_source_capabilities.py: published classification differs from current source authority",
+   "mutating-producer: .px/skills/audit-source-capabilities/scripts/build_declared_suite_reconstruction.py: published classification differs from current source authority",
+   "mutating-producer: .px/skills/govern-operating-kernel/scripts/authoritative_capability_router.py: published classification differs from current source authority",
+   "mutating-producer: .px/skills/govern-operating-kernel/scripts/authoritative_claim_ledger.py: published classification differs from current source authority"
+  ],
+  "valid": false
+ },
+ "generated_utc": "2026-11-05",
+ "limits": [
+  "No owner approval, fingerprint re-pin, registry publication or release claim.",
+  "The 7 lost resolutions remain unresolved pending authorized re-pin or re-review.",
+  "The gate remains invalid; its causes are unchanged and disclosed."
+ ],
+ "lost_resolutions": [
+  {
+   "cause": "reviewed delegation invalidated by the hardened owner",
+   "current_sha256": "a1d905a0d884affa295948508d753ed231fc91a911d97d58da17412005698b76",
+   "current_verdict": null,
+   "grant_status": "no_grant_row",
+   "pinned_sha256": null,
+   "producer": "scripts/build_artifact_reachability.py"
+  },
+  {
+   "cause": "reviewed delegation invalidated by the hardened owner",
+   "current_sha256": "fb583ff40ff155c728af7c685a524fd44d17b7a057bdc8a0162457a686930d27",
+   "current_verdict": null,
+   "grant_status": "no_grant_row",
+   "pinned_sha256": null,
+   "producer": "scripts/build_historical_external_references.py"
+  },
+  {
+   "cause": "reviewed delegation invalidated by the hardened owner",
+   "current_sha256": "3d227a9b80adc93ce8581bc035a1bccb62acfe7b2feb747ba4cf08f0b14ba818",
+   "current_verdict": null,
+   "grant_status": "no_grant_row",
+   "pinned_sha256": null,
+   "producer": "scripts/build_provider_route_index.py"
+  },
+  {
+   "cause": "reviewed delegation invalidated by the hardened owner",
+   "current_sha256": "e8203fa077667e01345d396e436d98b10f9c86c0c835963f98c11596b9975bd1",
+   "current_verdict": null,
+   "grant_status": "no_grant_row",
+   "pinned_sha256": null,
+   "producer": "scripts/build_python_surface_ownership.py"
+  },
+  {
+   "cause": "reviewed delegation invalidated by the hardened owner",
+   "current_sha256": "ad54d8bc0b703b1adbd11ba61accda868d584c97dbdc3dd78ee7aab30638ef58",
+   "current_verdict": null,
+   "grant_status": "no_grant_row",
+   "pinned_sha256": null,
+   "producer": "scripts/build_registry_envelope_inventory.py"
+  },
+  {
+   "cause": "reviewed delegation invalidated by the hardened owner",
+   "current_sha256": "3358a43e48c956f6af7570c153533969353265ed8bfb36abc71d247b2708afc4",
+   "current_verdict": null,
+   "grant_status": "no_grant_row",
+   "pinned_sha256": null,
+   "producer": "scripts/build_test_group_index.py"
+  },
+  {
+   "cause": "stale source-pinned output-root grant",
+   "current_sha256": "b03ff51ddffe5b30ff02b0df67523a550e96af60e38d193f3dc5b46314653631",
+   "current_verdict": null,
+   "grant_status": "stale",
+   "pinned_sha256": "fabaa7fd05c0e9863ff6cf8fcd5d2d6925fee083d2ffacd79405a5ef068a1469",
+   "producer": "scripts/cleanup_python_caches.py"
+  }
+ ],
+ "option_a_scope": {
+  "count": 38,
+  "excluded_paths": [
+   ".engineering-bootstrap/census-attribution/gate.py",
+   ".engineering-bootstrap/repair-tools/scripts/_pending.py",
+   ".engineering-bootstrap/repair-tools/scripts/_trace.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-accept-owners.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-attach-custody.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-attribute-effect-delta.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-break-ties.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-build-registries.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-census-detached.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-checkpoint-pass.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-close-session.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-close-session6.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-fingerprint-reachability.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-grant-confined-outputs.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-lawful-route-audit.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-open-session6.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-open-session7.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-output-guarantee-audit.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-probe-destinations.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-probe-px-verdicts.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-probe-verdict.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-publish-registry.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-px-skills-owner-audit.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-px-skills-packaging.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-record-progress.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-register-custodians.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-repin-grants.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-repin-sanitize-grant.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-residual-measure.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-run-census.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-run-tests-detached.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-sandbox-evidence.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-sandbox-run.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-scripts-confinement.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-scripts-coverage.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-simulate-grant.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-validate-registries.py",
+   ".engineering-bootstrap/repair-tools/scripts/px-os-1067-wrapper-probe.py"
+  ],
+  "mechanism": "explicit path list in runtime/effect_surface.py, not a directory prefix",
+  "provenance": "docs/repair/evidence/px1067-punchlist-tool-relocation.json (37 byte-identical files) plus census-attribution/gate.py"
+ },
+ "option_c_finding": {
+  "action_taken": "Corrected the effect classification with a receiver-aware proof and regression tests. NOT added to NATIVE_CONTROL_CUSTODY_OWNERS: it performs no durable write, so native control custody is not the correct category and no owner designation was applied.",
+  "disposition": "read-only analysis module; the single effect record was a false positive",
+  "evidence": "The only discovered effect was `_text(node).replace('\\\\', '/')` at line 401. `_text` is annotated `-> str`, so this is a string operation. The module contains no write_text, write_bytes, open(...,'w'), os.replace, shutil, unlink, mkdir or json.dump call; every textual hit is a string literal in a frozenset or a comment.",
+  "module": "runtime/helper_mediated_custody.py"
+ },
+ "schema_version": "px.px1067-resume-completion/1.0",
+ "verification": {
+  "effect_record_delta": {
+   "explanation": "11 fewer effect records: 10 are string-operation false positives removed by the receiver-aware replace proof, and 1 is scripts/generated_dependency_graph.py's direct write_text, which the earlier repair replaced with the guarded publication owner. No genuine filesystem mutation was suppressed.",
+   "final": 1673,
+   "s8": 1684
+  },
+  "gate": {
+   "findings": 316,
+   "non_producer_findings": [
+    "effect-surface ownership registry is stale",
+    "runtime/confined_output.py:86: hard-delete surface is prohibited",
+    "scripts/inventory/rehash_inventory_partitions.py:50: hard-delete surface is prohibited",
+    "scripts/repair_operational_gap_ledger_delta.py:147: hard-delete surface is prohibited"
+   ],
+   "note": "The 312 producer findings are the stale published registry, a separate known cause. The four non-producer findings are pre-existing: runtime/confined_output.py:86 was verified present in HEAD before this work.",
+   "producer_findings": 312,
+   "valid": false
+  },
+  "targeted_and_certification_suite": {
+   "command": "pytest -q tests/test_producer_census.py tests/test_output_root_classification.py tests/test_confined_output.py tests/test_runtime_state_ownership.py tests/test_runtime_state_ownership_approved.py tests/test_output_roots.py tests/test_mixed_destination_effects.py tests/test_cache_quarantine.py tests/test_verification_inputs.py tests/test_effect_surface.py tests/test_effect_stream_discovery.py tests/test_effect_surface_copy_recognizers.py tests/test_boundary_conformance.py tests/test_repair_tooling_census_scope.py tests/test_string_replace_receiver_proof.py tests/test_reviewed_delegation_owner_drift.py tests/test_output_root_grant_integrity.py",
+   "failure_is_expected": "This is the gate test that must stay red until the gate is genuinely valid. It is not a regression introduced by this work.",
+   "only_failure": "tests/test_effect_surface.py::test_every_executable_effect_surface_is_owned_and_bounded",
+   "result": "272 passed, 1 failed in 451.36s"
+  },
+  "test_pin_correction": {
+   "change": "scripts/cleanup_python_caches.py destination.mkdir moved from line 123 to line 138 when this campaign added the confinement code. The disposition is unchanged; only the content-derived locator moved. The pin was updated to the verified current location, not relaxed.",
+   "file": "tests/test_mixed_destination_effects.py"
+  }
+ }
+}

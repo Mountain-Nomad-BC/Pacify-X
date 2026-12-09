@@ -1,0 +1,79 @@
+.........F.F                                                             [100%]
+================================== FAILURES ===================================
+____ test_quarantine_is_recoverable_hash_bound_and_validated_before_delete ____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-d1e989np/pytest-of-Ben/pytest-0/test_quarantine_is_recoverable0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000024398331D50>
+
+    def test_quarantine_is_recoverable_hash_bound_and_validated_before_delete(
+        tmp_path: Path, monkeypatch,
+    ) -> None:
+        root = tmp_path / "repo"
+        temp = tmp_path / "system-temp"
+        cache = root / ".pytest_cache/v/cache"
+        cache.mkdir(parents=True)
+        (cache / "nodeids").write_text("[]", encoding="utf-8")
+        external = temp / "pacify-x-pytest-owned"
+        external.mkdir(parents=True)
+        (external / "result.txt").write_text("passed", encoding="utf-8")
+        monkeypatch.setenv("TEMP", str(temp))
+        manifest = Path("evidence/release/pre-candidate-quarantine-manifest.json")
+    
+        receipt = quarantine(root, manifest, run_id="unit-hygiene")
+    
+        assert receipt["valid"] is True
+        assert not (root / ".pytest_cache").exists()
+        assert not external.exists()
+        assert (root / ".quarantine/unit-hygiene/workspace/.pytest_cache").is_dir()
+        assert (root / ".quarantine/unit-hygiene/external-temp/pacify-x-pytest-owned").is_dir()
+        with patch(
+            "runtime.resource_lifecycle.resource_status",
+            return_value={
+                "valid": True,
+                "active_processes": 0,
+                "active_paths": 0,
+                "cleanup_failures": 0,
+            },
+        ):
+            validation = validate_quarantine(root, manifest)
+        assert validation["valid"] is True
+        assert validation["all_items_no_longer_needed"] is True
+>       assert validation["hard_delete_authorized_by_user"] is False
+E       assert True is False
+
+tests\test_pre_candidate_hygiene.py:240: AssertionError
+__________ test_resume_does_not_replace_mismatching_before_evidence ___________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-d1e989np/pytest-of-Ben/pytest-0/test_resume_does_not_replace_m0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000024398324AD0>
+
+    def test_resume_does_not_replace_mismatching_before_evidence(tmp_path, monkeypatch):
+        from scripts import pre_candidate_hygiene as owner
+    
+        root = tmp_path / "repo"
+        destination = root / ".quarantine/interrupted/workspace/.pytest_cache"
+        destination.mkdir(parents=True)
+        retained = destination / "evidence.txt"
+        retained.write_text("original retained image", encoding="utf-8")
+        before = owner._tree_evidence(destination)
+        retained.write_text("changed retained image", encoding="utf-8")
+        manifest = Path("evidence/release/interrupted.json")
+        (root / manifest).parent.mkdir(parents=True)
+        receipt = {
+            "schema_version": owner.MANIFEST_SCHEMA,
+            "run_id": "interrupted", "workspace": str(root.resolve()), "valid": False,
+            "records": [{"path": str(root / ".pytest_cache"),
+                         "quarantined_path": destination.relative_to(root).as_posix(),
+                         "cleanup_result": "started", "evidence": before}],
+        }
+        (root / manifest).write_text(json.dumps(receipt), encoding="utf-8")
+        monkeypatch.setattr(owner, "cleanup_targets", lambda _: ([], []))
+>       with pytest.raises(HygieneError, match="evidence.*differs|differs.*evidence"):
+E       Failed: DID NOT RAISE HygieneError
+
+tests\test_pre_candidate_hygiene.py:293: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_pre_candidate_hygiene.py::test_quarantine_is_recoverable_hash_bound_and_validated_before_delete
+FAILED tests/test_pre_candidate_hygiene.py::test_resume_does_not_replace_mismatching_before_evidence
+2 failed, 10 passed in 0.48s
+

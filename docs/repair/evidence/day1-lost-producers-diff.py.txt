@@ -1,0 +1,26 @@
+import subprocess, importlib.util, sys
+from pathlib import Path
+root=Path(".").resolve()
+sys.path.insert(0,".")
+def load(rev):
+    name=f"runtime._probe_{rev.replace(':','_')}"
+    src=subprocess.run(["git","show",rev+":runtime/effect_surface.py"],capture_output=True,check=True).stdout.decode()
+    import runtime
+    m=importlib.util.module_from_spec(importlib.util.spec_from_loader(name,loader=None)); m.__package__="runtime"
+    sys.modules[name]=m
+    try: exec(compile(src,rev,"exec"),m.__dict__)
+    finally: sys.modules.pop(name,None)
+    return m
+head=load("HEAD")
+from runtime import effect_surface as work
+def per(m, label):
+    recs=m.discover_effect_surfaces(root)
+    by={}
+    for r in recs: by.setdefault(r["path"],[]).append((r["line"],r["call"],r["effect"]))
+    return by
+h=per(head,"HEAD"); w=per(work,"WORK")
+targets=["runtime/cancellation_scope.py","runtime/registry.py","runtime/semantic_code_paths.py","runtime/engineering_os_paths.py","runtime/data_inventory.py",".px/skills/secure-agent-supply-chain/scripts/authoritative_deterministic_archive.py","scripts/split_operational_aggregate_cards.py","runtime/scheduler.py"]
+for t in targets:
+    print("==",t)
+    print("   HEAD:",h.get(t))
+    print("   WORK:",w.get(t))

@@ -1,0 +1,7 @@
+# Direct library observation method
+
+Technical work complete; owner acceptance remains pending. No CLI was added to either library.
+
+Replay from the repository using installed Python 3.11, a fresh PX-OS-1067 admission with exact read/write/execute scopes, and an owned ProcessSupervisor/ResourceManager workspace. Copy observer-source.txt into excluded temporary tooling as observe.py; use the retained `.tmp/px1067-library-observation/run.py` wrapper (or the same owned process contract) with each of secure-success, secure-failure, confined-success, confined-refusal. The observer requires TMP to name the registered owned workspace, PYTHONDONTWRITEBYTECODE=1, and a fresh workspace for each case. It copies and verifies runtime/scripts/policies, imports libraries from the copy, invokes actual functions, records Python audit events and hashes all before/after file contents. The observer-negative case must exit 1 with the explicit outside-write PermissionError and no created escape file.
+
+Read observations.json for the process receipts, assertions, exact hashes, limits and expected failures. Read source-manifest.json for all copied dependency identities. Preserve every workspace and failed proof. This is finite fixture evidence, not an OS sandbox, durable-state ownership, a grant, independent review, or authorization to activate canonical sandbox evidence. secure_publish accepts caller-chosen paths and does not enforce a repository root itself.

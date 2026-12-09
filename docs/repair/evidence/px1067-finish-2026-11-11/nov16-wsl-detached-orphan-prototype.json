@@ -1,0 +1,35 @@
+{
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036760",
+  "exit_code": 0,
+  "windows_wrapper_tree_closed": true,
+  "process_receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-f95262be01b34bcdbb11b20df1ba68bc.json",
+  "stdout": "{\"passed\": true, \"observed_pidfd_exit\": {\"launcher\": true, \"namespace_init\": true, \"detached_orphan\": true}, \"launcher_reaped\": true, \"init_reaped\": true, \"orphan_reaped\": true, \"orphan_reaper\": \"namespace-init-kernel-exit\", \"orphan_pidfd_reaped_value\": -1, \"source\": \"fixed-linux-detached-orphan-controller-death-fixture\", \"host_disconnect_proved\": false, \"creation_races_proved\": false, \"restart_reconciliation_proved\": false, \"broker_isolation_proved\": false, \"production_custody_proved\": false}\n",
+  "stderr": "",
+  "source_sha256": "78fdcdd93c9f487c71e14350e41e4ff6bc5bb12666491d8faa085ab6ee74ac1f",
+  "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-mfj3v7tj",
+  "production_custody_proved": false,
+  "guest_events": [
+    {
+      "passed": true,
+      "observed_pidfd_exit": {
+        "launcher": true,
+        "namespace_init": true,
+        "detached_orphan": true
+      },
+      "launcher_reaped": true,
+      "init_reaped": true,
+      "orphan_reaped": true,
+      "orphan_reaper": "namespace-init-kernel-exit",
+      "orphan_pidfd_reaped_value": -1,
+      "source": "fixed-linux-detached-orphan-controller-death-fixture",
+      "host_disconnect_proved": false,
+      "creation_races_proved": false,
+      "restart_reconciliation_proved": false,
+      "broker_isolation_proved": false,
+      "production_custody_proved": false
+    }
+  ],
+  "fixture_passed": true,
+  "guest_event_ledger_sha256": "901972e08d96c0f1a680c029c81e0c2be09aeb291ba836f5661e1e42b8515e98",
+  "guest_fixture_scope_closed": true
+}

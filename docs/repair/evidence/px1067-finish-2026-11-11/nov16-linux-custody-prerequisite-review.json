@@ -1,0 +1,69 @@
+{
+  "recorded_utc": "2026-11-17T02:34:20.899522+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036754",
+  "metadata_probe": {
+    "reference": "nov16-wsl-landlock-metadata.json",
+    "sha256": "327e7072964a4bd7d1630dfa2b201fe09d56290f149f5fbfa0801cc963e9a04d",
+    "guest_metadata": {
+      "uid": 1001,
+      "kernel": "6.18.33.2-microsoft-standard-WSL2",
+      "machine": "x86_64",
+      "landlock_abi": 7,
+      "errno": 0,
+      "error": null,
+      "ruleset_created": false,
+      "policy_enforced": false,
+      "children_spawned": false,
+      "guest_filesystem_writes": false,
+      "production_custody_proved": false
+    },
+    "process_receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-0200b33643c34e799cf40b5c173f1c92.json"
+  },
+  "primary_sources": [
+    {
+      "url": "https://wsl.dev/technical-documentation/interop/",
+      "finding": "WSL Windows launch uses /init and interop servers under /run/WSL. Unset WSL_INTEROP does not prevent ancestor-server discovery. An environment-only switch is insufficient."
+    },
+    {
+      "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html",
+      "finding": "cgroup.kill terminates the subtree, handling concurrent forks and migrations. A broker outside the subtree remains a separate containment concern."
+    },
+    {
+      "url": "https://docs.kernel.org/userspace-api/landlock.html",
+      "finding": "Pathname UNIX socket lookup restrictions require ABI9; abstract UNIX socket scope is available from ABI6. Actual host reports ABI7. Capability query alone installs no policy."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/torvalds/linux/master/arch/x86/entry/syscalls/syscall_64.tbl",
+      "finding": "x86_64 syscall444 is landlock_create_ruleset. Query used null ruleset/size0/version flag1 and created no ruleset."
+    }
+  ],
+  "independent_reviewer": "/root/review_deployment_path",
+  "prototype_candidate": "A new unprivileged user/PID/mount/network namespace owner, with explicitly admitted self-only maps and ephemeral kernel effects, could avoid global root/service/cgroup changes. It is not implemented.",
+  "required_boundaries": [
+    "Fresh restricted root and proc; private run/tmp and exact read-only executable/input mounts",
+    "Deny all external launch brokers, including WSL, user/system D-Bus, systemd and container daemons",
+    "Close inherited descriptors except explicit channels; deny AF_VSOCK and confinement-undo operations",
+    "Keeper cannot be signalled/modified by workload; capabilities/no_new_privs applied in correct order",
+    "Parent-death handshake before payload release, repeated after credential changes; creating thread lifetime bound",
+    "Trusted outside-namespace observer acquires retained pidfds before release, avoiding numeric PID reuse",
+    "Separate protected control and workload output, exact helper/source/artifact/nonce/attempt/boot bindings",
+    "Prove host disconnect behavior, independent absolute deadline fallback, controller failure and restart fencing",
+    "Actual fixed Electron smoke compatibility and independent complete physical closure"
+  ],
+  "scope_boundary": "Existing fixture admission does not authorize self UID/GID map writes, new private mounts/network effects, arbitrary payloads or guest filesystem writes. Admit exact new prototype effects only after all current jobs close. Network effects need their own current single-effect admission.",
+  "tiny_operator_review_addendum": {
+    "reviewer": "/root/review_mesh_freeze",
+    "reuse": "Local-only build_group_adapter_resolver with exactly one fixed model; generic resolver also supports remote providers, so tiny owner must explicitly refuse remote/additional rows.",
+    "proposed_actor": "pacify-x-tiny-operator",
+    "proposed_budget": "local-tiny-operator",
+    "budget_limits": "Separate reviewed finite local nonbillable zeroUSD allowance, unknown billing denied, fallback empty; enable only after commissioning. Neither Ollama development nor VSCode allowance authorizes it.",
+    "authority": "execute_provider_request streaming with native-verified exact policy, current source/generation/authority/effects and pre-release enrollment. Raw gateway.stream and self-hashed execution context alone do not confer authority.",
+    "failure": "Worker interruption may leave provider budget settlement uncertain; native parent must reconcile actual invocation state conservatively and retain unresolved accounting/custody."
+  },
+  "guest_policy_installed": false,
+  "host_or_guest_service_installed": false,
+  "production_linux_custody_proved": false,
+  "findings_closed": false,
+  "deployed": false,
+  "certified": false
+}

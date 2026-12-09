@@ -1,0 +1,26 @@
+{
+  "gap_id": "PX-OS-1067",
+  "session_id": "day1-governance-decisions-20261101",
+  "authority": "Owner directs conversion of the eight governance blockers into explicit reviewable decision records; no approval, policy activation, classification or ADR acceptance is granted by this session.",
+  "checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036444",
+  "expires_utc": "2026-11-03T06:06:22Z",
+  "expected_effect": "Each of the eight blockers carries a decision record with evidence, alternatives, consequences and the exact approval required; nothing is auto-approved and no guard or gate is altered.",
+  "rollback": "Delete the decision records and handoff. No source, test, registry, policy or ledger record is modified by the analysis itself.",
+  "effect_scopes": [
+    {"effect": "read", "scope": ["C:/Users/Ben/Documents/bootstrap_project/Pacify-X"]},
+    {"effect": "write", "scope": [
+      "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair",
+      "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair/evidence",
+      "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/adr"
+    ]},
+    {"effect": "execute", "scope": [
+      "Governance decision analysis, evidence reproduction, decision records, ledger checkpoint; no source or test change, no producer classification, no review approval, no ADR acceptance or registration, no registry publication, no project-record change, no commit/stage/push/merge/reset, no certification"
+    ]}
+  ],
+  "evidence": [
+    {
+      "claim": "Contract-hardening session closed with one discovery defect fixed and five regression tests; census 377 producers / 214 resolved / 163 unresolved / 1709 records; 151 tests passed, 2 pre-existing failures.",
+      "reference": "docs/repair/REV1XX_DAY1_CONTRACT_HARDENING_HANDOFF_2026-11-01.md"
+    }
+  ]
+}

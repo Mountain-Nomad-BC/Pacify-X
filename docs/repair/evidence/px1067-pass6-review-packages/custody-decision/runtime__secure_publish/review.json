@@ -1,0 +1,88 @@
+{
+  "producer": "runtime/secure_publish.py",
+  "current_sha256": "e9de12bcad2806f7d848d2da378be77634ea77e3da1171685bb8d9929af6e78c",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": null,
+  "imports": [
+    "from __future__ import annotations",
+    "from contextlib import contextmanager",
+    "from ctypes import wintypes",
+    "from pathlib import Path",
+    "from typing import BinaryIO, Callable",
+    "from uuid import uuid4",
+    "import ctypes",
+    "import msvcrt",
+    "import os",
+    "import stat",
+    "import time"
+  ],
+  "candidate_calls": [
+    {
+      "line": 69,
+      "expression": "current.mkdir()",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 92,
+      "expression": "os.open(path.anchor, flags)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 97,
+      "expression": "os.mkdir(part, mode=0o700, dir_fd=descriptor)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 100,
+      "expression": "os.open(part, flags, dir_fd=descriptor)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 117,
+      "expression": "atomic_write_stream(path, lambda stream: stream.write(payload))",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 117,
+      "expression": "stream.write(payload)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 141,
+      "expression": "os.open(prepared, flags, 0o600, **kwargs)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 155,
+      "expression": "os.replace(prepared, destination)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 166,
+      "expression": "os.replace(prepared, destination, src_dir_fd=directory, dst_dir_fd=directory)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 175,
+      "expression": "os.unlink(prepared, **kwargs)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 239,
+      "expression": "os.open(target.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/runtime__secure_publish",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

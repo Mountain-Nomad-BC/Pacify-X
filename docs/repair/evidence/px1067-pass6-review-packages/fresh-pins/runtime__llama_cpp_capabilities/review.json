@@ -1,0 +1,46 @@
+{
+  "producer": "runtime/llama_cpp_capabilities.py",
+  "current_sha256": "5abf55d246788a1cdeb5b2ce60a32b7f229f56ab07004524a1dbad1831befde7",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "read_only_probe",
+    "sha256": "70397bf94026062139ad35183bc2d5a70146c2e4a4c66658fc7ad985a28da424"
+  },
+  "imports": [
+    "from .model_profile import ModelRuntimeProfile",
+    "from __future__ import annotations",
+    "from dataclasses import asdict, dataclass",
+    "from pathlib import Path",
+    "from runtime.hash_utils import file_sha256 as _digest_file",
+    "from typing import Callable, Iterable, Mapping, Sequence",
+    "import hashlib",
+    "import json",
+    "import os",
+    "import re",
+    "import subprocess"
+  ],
+  "candidate_calls": [
+    {
+      "line": 66,
+      "expression": "raw.decode(\"utf-8\", errors=\"replace\").replace(\"\\r\\n\", \"\\n\").replace(\"\\r\", \"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 66,
+      "expression": "raw.decode(\"utf-8\", errors=\"replace\").replace(\"\\r\\n\", \"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/runtime__llama_cpp_capabilities",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

@@ -1,0 +1,82 @@
+{
+  "status": "completed_focused_validated_section_outcome_retained",
+  "reproduced_failures": 4,
+  "focused_passed": 26,
+  "integrated_passed": 152,
+  "proofs": {
+    "portable-reproduced": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-json-publication\\cleanup-receipts\\process-6f6cc76e5f954c69b1427b337a7b4bc1.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-65tsq_1g",
+      "log_sha256": "4fc239de45e2c25b87eca548b00216783aa3d5e836328d011caaee73ec4e396b"
+    },
+    "portable-validated": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-json-publication\\cleanup-receipts\\process-26d03f30810d40e6bfa8be90f6fc4861.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-0q7h4xxd",
+      "log_sha256": "75d0b8609cd3552dc10f899954a723122e6b0bf9cab4e893646199a3b96a23f7"
+    },
+    "rebuild-benchmark": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-json-publication\\cleanup-receipts\\process-7a4c0bcc48104f77b6b7496b15577020.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-xd6maq3e",
+      "log_sha256": "562f917b3db09ddb57c4cfe37de2c8bdb25ca352a4e31c8fa48ea119f9fad2f1"
+    },
+    "integrated-final": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-json-publication\\cleanup-receipts\\process-f951a6e5830a45f0b3c3becc0adb3b6c.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-wwlsqalv",
+      "log_sha256": "46061289018afdf0d42917d7184ba923948bcea0d226b4ae7de338eb8c0f4518"
+    }
+  },
+  "source_sha256": "b62932b240acf85532dd71702d7e0dd82539ef26e0b15b648920afd2f9be3af1",
+  "test_sha256": "ab94e7d7ea6ffa00e149a5bc519abcbe0b638e63c1c4901ff2cf6ee38decf72d",
+  "limits": [
+    "Portable component validation before mkdir/staging, not a new exclusive directory-custody guarantee.",
+    "Existing writer retained; no delegator removed from effect discovery by refactoring writes.",
+    "No ownership/pin/grant activation or live report publication."
+  ],
+  "required_section": {
+    "passed": false,
+    "execution_valid": false,
+    "failures": [
+      {
+        "chunk_id": "chunk-01",
+        "exit_code": 1,
+        "output_evidence": {
+          "stdout_sha256": "0af05c185453fd6efd171874dee4a1c8227ff92f6b728f43985ce4067955cbea",
+          "stdout_bytes": 6233,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 0,
+          "failure_nodes": [
+            "tests/test_test_profiles.py::test_certification_groups_are_exhaustive_exclusive_and_bounded",
+            "tests/test_test_profiles.py::test_group_status_is_receipt_driven_and_covers_every_test_file"
+          ]
+        }
+      },
+      {
+        "chunk_id": "chunk-02",
+        "exit_code": 1,
+        "output_evidence": {
+          "stdout_sha256": "28ad6233e014c2f6fccab46d5409502da7c2935f7c3b0a3c82b095da9c56db16",
+          "stdout_bytes": 91490,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 0,
+          "failure_nodes": [
+            "diagnostics:attribution-truncated"
+          ]
+        }
+      }
+    ],
+    "reused_chunks": []
+  },
+  "final_integrated_passed": 152
+}

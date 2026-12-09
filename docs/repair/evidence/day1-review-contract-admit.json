@@ -1,0 +1,39 @@
+{
+  "gap_id": "PX-OS-1067",
+  "session_id": "day1-review-contract-20261031",
+  "authority": "Owner directs evidence correction and remaining contract investigation: discovery verification, review dispositions, duplicate-record ownership, and a pre-verdict population ADR. No classification, registry or ownership change is authorised.",
+  "checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036428",
+  "expires_utc": "2026-11-02T06:06:22Z",
+  "expected_effect": "Two false statements are corrected in the ledger and the source document; the 'discovery regression' is established as corrected false positives rather than lost producers; all 12 unreviewed findings and 5 stale reviews receive evidence-backed dispositions without any review being written; the duplicate project-record question is answered as far as existing contracts allow; and a pre-verdict population contract is designed as an ADR without being implemented.",
+  "rollback": "Revert only the correction annotation, the two handoff documents and the ADR. No source, test, registry or classification change is part of this session.",
+  "effect_scopes": [
+    {
+      "effect": "read",
+      "scope": ["C:/Users/Ben/Documents/bootstrap_project/Pacify-X"]
+    },
+    {
+      "effect": "write",
+      "scope": [
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair/evidence",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/adr"
+      ]
+    },
+    {
+      "effect": "execute",
+      "scope": [
+        "Evidence correction, discovery verification, per-finding and per-review investigation, duplicate-record ownership investigation, pre-verdict population ADR, ledger annotation and checkpoint; no source or test change, no producer classification, no review written, no registry republish, no project-record deletion or exclusion, no new registered policy, no commit/stage/push/merge/reset, no certification"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "Two statements in the structural-evidence correction handoff were false: a non-existent producer path and an unsupported HEAD census. Corrected by an append-only card annotation.",
+      "reference": "docs/repair/evidence/day1-second-correction-payload.json"
+    },
+    {
+      "claim": "The supposed discovery regression is the batch-2 str.replace hardening removing string transformations that had been counted as filesystem mutations; the producer count is 379 both before and after, and Path.replace remains discoverable.",
+      "reference": "docs/repair/evidence/day1-census-recount.py.txt"
+    }
+  ]
+}

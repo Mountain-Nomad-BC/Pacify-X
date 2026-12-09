@@ -1,0 +1,49 @@
+{
+  "recorded_utc": "2026-11-17T13:15:34.247337+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036767",
+  "predecessor_checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036765",
+  "source_images": {
+    "extension/src/agentHarness/completionEvaluator.js": "11c6aaa8a85fe3f810a1acf8f82fa6efc2d4b481bb2bfa4016f160177b87d32d",
+    "extension/tests/completion-ownership-audit.test.js": "97f95fa454893721826abbf77d19305944e8f1dbe02c8ba628fda060ddc34c7d"
+  },
+  "causal_runs": {
+    "nov17-completion-contradiction-red": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-completion-contradiction-red.json",
+      "sha256": "ec5d5c5d49f96dca6587e929c26142d19c7b924d7c52f586a3a3188290ef5dd7",
+      "exit_code": 1,
+      "tree_closed": true
+    },
+    "nov17-completion-contradiction-green": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-completion-contradiction-green.json",
+      "sha256": "9cbbcba28c4932316edcb815c5b1ce112546c2c1248496dc77e53e6912c50666",
+      "exit_code": 0,
+      "tree_closed": true
+    },
+    "nov17-completion-agent-lifecycle-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-completion-agent-lifecycle-section.json",
+      "sha256": "ca744280e206b39a88874fd8d0857f48e3b2a7c1375c06d91292a9ad83469d38",
+      "exit_code": 0,
+      "tree_closed": true
+    }
+  },
+  "causal_red": "Current-run distinct-ID pass+fail of same type incorrectly returned complete=true. One failing regression reproduced.",
+  "repair": "Eligible current-run failures veto passes only of same evidence type; declared alternative types, informational records and foreign-run evidence retain their existing semantics.",
+  "final_governed_section": {
+    "reference": ".agentic_engineering_os_px/test-evidence/sections/agent-task-lifecycle.json",
+    "sha256": "3422de1b2f08eda2a7e0a4e5a44fcf59480ca500d73add5a36ae55f675be0bb2",
+    "passed_chunks": 4,
+    "total_chunks": 4,
+    "input_sha256": "1ebb79411ea7097b2a35f51f96f65bf395092f4bca8f51e17ae9049039dbf3cf"
+  },
+  "independent_review": "Requested; pending. Prior review agents hit usage limits; no independent approval claimed.",
+  "limitations": [
+    "Authentication/native evidence ingestion still missing; evaluator shape/scope filtering is not receipt authenticity.",
+    "No finding closure or production completion-evidence certification claimed.",
+    "Three older guest custody fences remain unresolved."
+  ],
+  "unresolved": 112,
+  "intake_open": true,
+  "owner_packet_unsigned_unapplied": true,
+  "deployed": false,
+  "certified": false
+}

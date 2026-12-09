@@ -1,0 +1,86 @@
+.......FFFF                                                              [100%]
+================================== FAILURES ===================================
+____ test_benchmark_publication_refuses_windows_normalized_path_aliases[.] ____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-65tsq_1g/pytest-of-Ben/pytest-0/test_benchmark_publication_ref0')
+suffix = '.'
+
+    @pytest.mark.parametrize('suffix', ['.', ' '])
+    def test_benchmark_publication_refuses_windows_normalized_path_aliases(tmp_path, suffix):
+        target = tmp_path / ('result.json' + suffix)
+        retained = tmp_path / 'result.json'
+        retained.write_bytes(b'{"previous":true}\n')
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_model_route_benchmark_safety.py:91: Failed
+____ test_benchmark_publication_refuses_windows_normalized_path_aliases[ ] ____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-65tsq_1g/pytest-of-Ben/pytest-0/test_benchmark_publication_ref1')
+suffix = ' '
+
+    @pytest.mark.parametrize('suffix', ['.', ' '])
+    def test_benchmark_publication_refuses_windows_normalized_path_aliases(tmp_path, suffix):
+        target = tmp_path / ('result.json' + suffix)
+        retained = tmp_path / 'result.json'
+        retained.write_bytes(b'{"previous":true}\n')
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_model_route_benchmark_safety.py:91: Failed
+_______ test_benchmark_publication_refuses_normalized_parent_aliases[.] _______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-65tsq_1g/pytest-of-Ben/pytest-0/test_benchmark_publication_ref2')
+suffix = '.'
+
+    @pytest.mark.parametrize('suffix', ['.', ' '])
+    def test_benchmark_publication_refuses_normalized_parent_aliases(tmp_path, suffix):
+        retained = tmp_path / 'reports'
+        retained.mkdir()
+        report = retained / 'result.json'
+        report.write_bytes(b'{"previous":true}\n')
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_model_route_benchmark_safety.py:102: Failed
+_______ test_benchmark_publication_refuses_normalized_parent_aliases[ ] _______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-65tsq_1g/pytest-of-Ben/pytest-0/test_benchmark_publication_ref3')
+suffix = ' '
+
+    @pytest.mark.parametrize('suffix', ['.', ' '])
+    def test_benchmark_publication_refuses_normalized_parent_aliases(tmp_path, suffix):
+        retained = tmp_path / 'reports'
+        retained.mkdir()
+        report = retained / 'result.json'
+        report.write_bytes(b'{"previous":true}\n')
+        with pytest.raises(ValueError):
+>           cli._atomic_write(tmp_path / ('reports' + suffix) / 'result.json', '{"replacement":true}\n')
+
+tests\test_model_route_benchmark_safety.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-65tsq_1g/pytest-of-Ben/pytest-0/test_benchmark_publication_ref3/reports /result.json')
+text = '{"replacement":true}\n'
+
+    def _atomic_write(path: Path, text: str) -> None:
+        reject_path_links(path)
+        reject_path_links(path.parent)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        handle, name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+        try:
+            with os.fdopen(handle, "w", encoding="utf-8", newline="\n") as stream:
+                stream.write(text)
+                stream.flush()
+                os.fsync(stream.fileno())
+>           os.replace(name, path)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-65tsq_1g\\pytest-of-Ben\\pytest-0\\test_benchmark_publication_ref3\\reports\\.result.json.fh0_wvnz.tmp' -> 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-65tsq_1g\\pytest-of-Ben\\pytest-0\\test_benchmark_publication_ref3\\reports \\result.json'
+
+scripts\benchmark_model_routes.py:105: FileNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/test_model_route_benchmark_safety.py::test_benchmark_publication_refuses_windows_normalized_path_aliases[.]
+FAILED tests/test_model_route_benchmark_safety.py::test_benchmark_publication_refuses_windows_normalized_path_aliases[ ]
+FAILED tests/test_model_route_benchmark_safety.py::test_benchmark_publication_refuses_normalized_parent_aliases[.]
+FAILED tests/test_model_route_benchmark_safety.py::test_benchmark_publication_refuses_normalized_parent_aliases[ ]
+4 failed, 7 passed in 0.49s
+

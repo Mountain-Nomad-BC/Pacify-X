@@ -1,0 +1,162 @@
+{
+  "schema_version": "px.repair-continuation/1.0",
+  "recorded_at": "2026-11-15T05:18:00.699152+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036724",
+  "private_deployment": true,
+  "deployed": false,
+  "certified": false,
+  "owner_approval_asserted": false,
+  "repairs": [
+    "Current planned package/install owners with authenticated observed receipts; disposable real package and simulated private install only",
+    "Single-effect install companion requires same-owner live control parent and closes before parent",
+    "Real Windows Job, process observer, Gremlin enrollment and native release closure proven",
+    "Projection enforcement now binds verified retained native Job instead of supervisor",
+    "Fixture log moved into registered runtime output namespace; source guard retained",
+    "Installed owner selects current repair campaign; revision release phase updates campaign, validation binding and active pointer together in native WAL. Exact phase, closed intake, zero unresolved required; replay/jump/open-state refusal tested.",
+    "Installed operational artifact identity can now be read from the exact native stage config only after authenticated package and private-install observations. Manual identity cannot be combined with this mode; missing manual legacy values fail closed. CLI planned locator stays unchanged. Real disposable package/simulated install readback and refusal tests passed; fixture child install admission and parent both settled. Current builder and smoke argv still need runtime hash-slot integration; no invented hash, live install, owner approval or certification.",
+    "Current spec/2 uses independently verified retained/live source freeze and exact frozen, closed, resolved campaign. Native derived control/config/install locators only; issued VSIX and existing private root preserved. Emits planned artifact/install without observed hashes or Git assertions; current template has deferred expected-sha slots and is CPU-validated before publication. Uses selected Python and host-specific Node command. Existing legacy generation retained only for legacy policy. Two publications remain exclusive; uncertainty retained, no deletion.",
+    "New mode guard compares typed configuration mode with actual authoritative campaign policy. Current campaign cannot use legacy configuration/unsigned receipt readers, even if stage-config flag is absent. Current policy requires exact native authority. Four concrete downgrade cases reproduced; repaired and loader entry points tested.",
+    "Stage-specific finite timeout limits: sections aggregate 43200 seconds, every other stage 14400. Required real sequential sections envelope is 27630; individual native command cap remains unchanged. Limits consumed by builder and candidate loader. Below-envelope and above-limit cases refused."
+  ],
+  "checks": {
+    "native_realization_focused": {
+      "passed": 8,
+      "proof": "nov14-real-native-release-job7.json"
+    },
+    "release_governance_focused": {
+      "passed": 243,
+      "proof": "nov14-release-governance-focused2.json"
+    },
+    "projection_focused": {
+      "passed": 34,
+      "proof": "nov14-projection-enforcement-job.json"
+    },
+    "projection_negative": {
+      "passed": 11,
+      "proof": "nov14-projection-job-negative.json"
+    },
+    "release_lifecycle": {
+      "passed_chunks": 10,
+      "total_chunks": 10,
+      "proof": "nov14-release-current-mode-final-gate.json"
+    },
+    "host_containment": {
+      "passed_chunks": 4,
+      "total_chunks": 4,
+      "proof": "nov14-host-containment-gate.json"
+    },
+    "testing_governance": {
+      "passed_chunks": 5,
+      "total_chunks": 7,
+      "proof": "nov14-testing-current-mode-final-gate.json",
+      "failures": [
+        "effect surface ownership",
+        "exact publication delegation bindings"
+      ]
+    },
+    "revision_lifecycle": {
+      "passed_chunks": 3,
+      "total_chunks": 3,
+      "proof": "nov14-revision-lifecycle-phase-gate.json"
+    },
+    "release_phase_focused": {
+      "passed": 89,
+      "proof": "nov14-release-phase-transaction.json"
+    },
+    "installed_campaign_routing": {
+      "passed": 16,
+      "proof": "nov14-installed-campaign-routing2.json"
+    },
+    "observed_operational_artifact": {
+      "passed": 78,
+      "proof": "nov14-observed-operational-artifact.json"
+    },
+    "current_configuration_focused": {
+      "passed": 178,
+      "proof": "nov14-current-builder-template-final.json"
+    }
+  },
+  "remaining": [
+    "Native current installed operational custody/effect admissions, including independently closed WSL descendants. Ubuntu cgroup v2 exists; UID 1001 lacks hierarchy write authority. Explicit owned privileged helper/delegation needed. Current production graph still refuses before claim/output.",
+    "Commissioned machine host and sandbox policy; owner-supplied authority-name decision pending.",
+    "Owner packet revision4 acceptance and independent source/ownership registrations.",
+    "112 campaign findings and explicit intake closure.",
+    "Ordered freeze, one reconciliation, current section gates, one full profile, one validation, one package, private install, installed operational proof and certification."
+  ],
+  "source_images": {
+    "runtime/release_process_custody.py": "8e2d6fe2d38da2cae081492a46246e910064a0f271e84809b0f8ec20e474b913",
+    "runtime/release_source_identity.py": "e18c85532acc83f7d0260a373d66543822c7f8d2f01cd41ee8bacf55e9037ecb",
+    "runtime/operational_gap_ledger.py": "c66e428e82a9628d7caa3c02fd7463475ef353a296268cae13f3fa7a80a50207",
+    "runtime/gremlin/policy.py": "502f83932006766c2b4515f16a5577d613c336f70ddc786fa16d2a3c6b134102",
+    "runtime/gremlin/containment.py": "2d1de885b038c890c773b954c0b4c1495d6a73ca8f73bf3d98436c3bf7104a11",
+    "scripts/run_release_candidate.py": "ba3e074801a405f6ad920ec7ae3bdd385adff5106bd3f9abd2bac35b42506f76",
+    "scripts/run_release_stage_owner.py": "723e34133bcbc48eba93e087e32ec7e174019802de34ca26d4471eedde9eccb7",
+    "scripts/regenerate_projections.py": "e179dbe327d1bae11d815699a33a536af1399a2aba186bbf8e943cddf263ad56",
+    "tests/test_release_stage_owner.py": "0e182c40ee70a9a1f2c16a0b5865a0ced0d70b2eb1b0b0a86ac093b485cfa02f",
+    "tests/test_projection_process_custody.py": "ca223cc198bffbb050d0a8905be861f05d1cbdfc8c63024c7c7d0a25916a89ea",
+    "tests/test_operational_gap_ledger.py": "497c822167cafe800beaa512b928599cd175b53583e43ff47987376e9c2c34e6",
+    "tests/test_release_candidate_driver.py": "aa808e9c76ce15723fdfd98d07dfcc64bd884194ccc4b195df3338b677fcd0da",
+    "runtime/revision_campaign_lifecycle.py": "b0309c4d8e1dfb1421e3e099a4c1447a14997de07658f74f2745b912f84b57d8",
+    "scripts/run_installed_operational_owner.py": "4f95037b8a4956a55b75445ed95dc916ecb2bfada2394a30bf3a4d0701d1cd85",
+    "tests/test_revision_campaign_lifecycle.py": "285ebd546fc9fafec4a854fb2201f9d5d6a91052a02ca34287e8f416de2fd2ef",
+    "tests/test_run_installed_operational_owner.py": "ed45c25b3049f3bfc3715d414efc033ea903289979bf15b0f16b1ce89f39c784",
+    "scripts/build_release_successor_configs.py": "247a0c436e56477720a35fe363b7ad124754326a4fdcb9a01d127a8352729b45",
+    "runtime/certification_contract.py": "3bf395c004c5787327b7f1de069ed2104801146b69034571b49f5c40c3ddcba3",
+    "registry/test_profiles.json": "397b9cca635c60250960a7e10a218cc9540a9ab1fe06f3197dca4eac1559717b",
+    "tests/test_build_release_successor_configs.py": "90c8254e7f791984d594db6a0abecc8098dd44d50741bdbe519b12879938e57e",
+    "tests/test_release_source_identity.py": "4fbecb2bd77f1ba13dea29c826e624d61b6cbd36acaf371b6ecde70d19f7e765",
+    "runtime/cli.py": "dfc446e824907a69da5e2b37ff175cc6f55e46a0dd92643b12d6cd127833fef1",
+    "tests/test_gremlin_composition.py": "c82cb4e39794cc20af308f1688596999e71761565ae320a8b148e7c1eed125f4"
+  },
+  "technical_delta_review": "nov14-technical-delta-review.json",
+  "owner_packet": {
+    "path": "owner-acceptance-batch-1-revision4.json",
+    "sha256": "115c44cf476363fe9845f7308314ce3462acadc583f08188afb0b0f7ea3f74fa",
+    "state": "unsigned_not_accepted_not_applied",
+    "revision3": "stale_do_not_apply"
+  },
+  "current_configuration_review": "nov14-current-configuration-review.json",
+  "technical_review_currentness": {
+    "rows": 128,
+    "changed": 0,
+    "missing": 0,
+    "owner_approval": false
+  },
+  "all_current_batch_run_trees_closed": true,
+  "latest_vscode_layout_review": "nov14-vscode-layout-review.json",
+  "latest_release_gate": {
+    "passed": true,
+    "chunks": 10,
+    "proof": "nov14-vscode-layout-release-gate.json"
+  },
+  "host_version_diagnostic": "nov14-code-version-layout.json",
+  "backup_receipt_discovery": "nov14-backup-receipt-listings.json",
+  "latest_source_version": "0.9.1",
+  "fresh_version_evidence": "nov14-fresh-source-version.json",
+  "wsl_metadata_evidence": "nov14-wsl-list-metadata.json",
+  "latest_review_currentness": {
+    "rows": 128,
+    "mismatches": [],
+    "owner_approval": false
+  },
+  "latest_commissioning_review": "nov14-commissioning-preservation-review.json",
+  "latest_host_gate": {
+    "passed_chunks": 4,
+    "total_chunks": 4,
+    "proof": "nov14-commissioning-final-host-gate.json"
+  },
+  "parent_receipt_search": "nov14-parent-receipt-breadth-search-report.json",
+  "historical_receipt_restoration": "nov15-historical-receipt-restoration-audit.json",
+  "historical_receipt_discovery_resolved": true,
+  "ide_history_receipt_search": "nov15-vscode-history-receipt-search-report.json",
+  "wsl_cgroup_prerequisites": "nov15-wsl-cgroup-metadata.json",
+  "linux_custody_proved": false,
+  "source_coverage_review": "nov14-builder-source-coverage-review.json",
+  "latest_testing_governance": {
+    "passed_chunks": 5,
+    "total_chunks": 7,
+    "proof": "nov14-builder-source-coverage-gate.json"
+  },
+  "owner_authority_names_pending": true,
+  "runner_report_collision_repaired": true
+}

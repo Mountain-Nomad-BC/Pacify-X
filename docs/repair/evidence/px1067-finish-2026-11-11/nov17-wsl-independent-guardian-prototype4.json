@@ -1,0 +1,120 @@
+{
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036760",
+  "checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036764",
+  "memberships": {
+    "writer": {
+      "parent_resource_id": "process-ac8b516c09fc43598958aa4b58ed03b6",
+      "job_object_id": "c09088b710fb4b3ba2a830f0391b057c",
+      "member_pid": 8796,
+      "member_process_start_identity": "process-start:3132c6c4897e2dcb77f5ccc68098685eba747c5e8cd3c6534c3ca97c1cf1f2b4",
+      "verified_at_utc": "2026-11-17T07:51:52.930732+00:00"
+    },
+    "guardian": {
+      "parent_resource_id": "process-99f1938ed7a345b08834fd0084797a05",
+      "job_object_id": "3eb0c749940147a2a03d6b978886173e",
+      "member_pid": 4272,
+      "member_process_start_identity": "process-start:c7b26e44e0672e63646dbcb76fefc72f37148ba3f063a66af471baa1574bff1a",
+      "verified_at_utc": "2026-11-17T07:51:52.930732+00:00"
+    },
+    "observer": {
+      "parent_resource_id": "process-98eb57b6306e4c5e8fe8ca61882f210d",
+      "job_object_id": "fbc26bfedeee409c9f3fb04f837de9fd",
+      "member_pid": 2580,
+      "member_process_start_identity": "process-start:885d62fb117ab75a27d3d3cf4e55b868907e23aed3c9899750aa0bea424511c3",
+      "verified_at_utc": "2026-11-17T07:51:52.930732+00:00"
+    }
+  },
+  "orchestration_failure": null,
+  "failures": {},
+  "threads_joined": true,
+  "results": {
+    "observer": {
+      "exit_code": 3221225786,
+      "status": "cancelled",
+      "tree_closed": true,
+      "shutdown_mode": "graceful",
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-7bcd4c0d002e403b98359beb0c5f92c7.json",
+      "stdout": "",
+      "stderr": ""
+    },
+    "writer": {
+      "exit_code": 3221225786,
+      "status": "cancelled",
+      "tree_closed": true,
+      "shutdown_mode": "graceful",
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-2c54ede8bff9472caa2cd13163e3bd75.json",
+      "stdout": "",
+      "stderr": ""
+    },
+    "guardian": {
+      "exit_code": 0,
+      "status": "exited",
+      "tree_closed": true,
+      "shutdown_mode": "natural",
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-2e9d6538005246faadccfa8a34fd9b6c.json",
+      "stdout": "{\"passed\": true, \"guest_scope_closed\": true, \"statuses\": {\"observer\": {\"mask\": 12, \"raw_wait_status\": 1, \"exit_code\": -1, \"pidfd_reaped\": true}, \"launcher\": {\"mask\": 12, \"raw_wait_status\": 9, \"exit_code\": -9, \"pidfd_reaped\": true}, \"namespace_init\": {\"mask\": 12, \"raw_wait_status\": 9, \"exit_code\": -9, \"pidfd_reaped\": true}, \"detached_orphan\": {\"mask\": 12, \"raw_wait_status\": 9, \"exit_code\": -9, \"pidfd_reaped\": true}, \"writer\": {\"mask\": 12, \"raw_wait_status\": 1, \"exit_code\": -1, \"pidfd_reaped\": true}}, \"guardian_identity\": {\"pid\": 563, \"session_id\": 563, \"start_ticks\": \"1626\", \"namespaces\": {\"pid\": \"pid:[4026532221]\", \"user\": \"user:[4026531837]\", \"mnt\": \"mnt:[4026532219]\"}}, \"cleanup_signals_used\": false, \"waitpid_reaping_claimed\": false, \"production_custody_proved\": false, \"host_death_proved\": false, \"restart_recovery_proved\": false}\n",
+      "stderr": ""
+    }
+  },
+  "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-7e5m9cic",
+  "source_sha256": {
+    "writer": "f7b8fb9eb6e0e893862d56f81ac032c11ee304110bb86887ef106b1d69b49ec6",
+    "observer": "f0aa3a5319b462dc273bcc54c6d553f92e377716ebd7cbdda585edc2b32a6191",
+    "guardian": "fe15390d9ba15701eba00d4d3fb2892d1b89ef1103adfefc2366d531bbc80d3b"
+  },
+  "production_custody_proved": false,
+  "stdin_eof_proved": false,
+  "guest_observation": {
+    "passed": true,
+    "guest_scope_closed": true,
+    "statuses": {
+      "observer": {
+        "mask": 12,
+        "raw_wait_status": 1,
+        "exit_code": -1,
+        "pidfd_reaped": true
+      },
+      "launcher": {
+        "mask": 12,
+        "raw_wait_status": 9,
+        "exit_code": -9,
+        "pidfd_reaped": true
+      },
+      "namespace_init": {
+        "mask": 12,
+        "raw_wait_status": 9,
+        "exit_code": -9,
+        "pidfd_reaped": true
+      },
+      "detached_orphan": {
+        "mask": 12,
+        "raw_wait_status": 9,
+        "exit_code": -9,
+        "pidfd_reaped": true
+      },
+      "writer": {
+        "mask": 12,
+        "raw_wait_status": 1,
+        "exit_code": -1,
+        "pidfd_reaped": true
+      }
+    },
+    "guardian_identity": {
+      "pid": 563,
+      "session_id": 563,
+      "start_ticks": "1626",
+      "namespaces": {
+        "pid": "pid:[4026532221]",
+        "user": "user:[4026531837]",
+        "mnt": "mnt:[4026532219]"
+      }
+    },
+    "cleanup_signals_used": false,
+    "waitpid_reaping_claimed": false,
+    "production_custody_proved": false,
+    "host_death_proved": false,
+    "restart_recovery_proved": false
+  },
+  "guest_fixture_scope_closed": true,
+  "observer_cancellation_descendant_exit_observed": true
+}

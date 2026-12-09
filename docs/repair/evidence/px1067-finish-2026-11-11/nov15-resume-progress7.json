@@ -1,0 +1,151 @@
+{
+  "recorded_utc": "2026-11-15T20:17:03.909377+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036730",
+  "previous_checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036738",
+  "prior_progress": "nov15-resume-progress6.json",
+  "registered_cards_component_repairs": [
+    "PX-AUD-023",
+    "PX-AUD-037",
+    "PX-AUD-038",
+    "PX-AUD-051",
+    "PX-AUD-100"
+  ],
+  "reviews": [
+    "nov15-query-plan-review.json",
+    "nov15-freeze-rollback-review.json",
+    "nov15-mesh-review.json"
+  ],
+  "source_images": {
+    "runtime/query_planner.py": "5b9c35adc358da8e1cab1557add675f0e8c7bdf53987e51f7e80d70526112cd1",
+    "runtime/retrieval.py": "2c72ed0e527740400c2086fe3e4e1e030e4647bba805b1c389ab3df0f5fbdd7b",
+    "runtime/source_freeze.py": "d3381768de258a4e63f12d2ce3c5c5def0584fe2875a22f794b72b24a03e6e9e",
+    "tests/test_query_plan_provenance.py": "8fe0d06b67701404fee29628d25bc5d7a1406b8289386dd5e99d3b312de4f32c",
+    "tests/test_query_plan_regression.py": "f5236e46e9dec3d10a9753bfb3c2b932fd4f4f135705c4750306a309df9d569d",
+    "tests/test_source_freeze_rollback.py": "adacca9bed34a18b4c898b036648a0e8c6f07e4627f269333620e915bbb2d725",
+    "registry/test_profiles.json": "ae4d6b03531d274bb7c860e898a373bebd657b4c63c4e050ab7f28772ad21ab0",
+    "extension/src/agentHarness/harnessController.js": "c390cd08e9f748e1f0acde33b56e6e1f370138da414f12cd1a0abc90b9aa036c",
+    "extension/tests/task-state-custody.test.js": "98812d583e15dc115be680a4b272150b01f9ff957acfc86694ae8798ddbff1dc",
+    ".tmp/px1067-finish-run.py": "09f4092c2c1e5fcf7a7eb49e592f56a0b5e8c23a73b029c8597d493ea4ae0602"
+  },
+  "focused_checks": {
+    "query_retrieval": 53,
+    "freeze_recovery": 64,
+    "mesh_and_neighbors": 72,
+    "additional_actual_mesh_selection_and_recovery": 26
+  },
+  "causal_failures": {
+    "query_plan": 8,
+    "freeze_recovery": 5,
+    "mesh": 3
+  },
+  "gates": {
+    "runtime-domain-contracts": {
+      "passed": false,
+      "input_matches_current_source": true,
+      "input_sha256": "4f3cc3807ef22b06e7d95db339a8990fe1e4485aae043f178a24bd9d36bf7be1",
+      "receipt_sha256": "702af81845f7930f95deea7ec8ea99a7ca2afacd11c9c2ffa9769235e7a14a44",
+      "passed_chunks": 14,
+      "total_chunks": 16,
+      "failed_nodes": [
+        "tests/test_config_and_registry.py::ConfigAndRegistryTests::test_registry_is_canonical_and_cross_checked",
+        "tests/test_orchestrator.py::OrchestratorTests::test_failed_postcondition_is_not_complete",
+        "tests/test_orchestrator.py::OrchestratorTests::test_handler_exception_becomes_structured_failure_and_unloads",
+        "tests/test_orchestrator.py::OrchestratorTests::test_missing_inputs_blocks_before_activation",
+        "tests/test_orchestrator.py::OrchestratorTests::test_nested_px_executor_is_blocked_before_handler_resolution",
+        "tests/test_orchestrator.py::OrchestratorTests::test_runs_authorized_handler_and_verifies_result",
+        "tests/test_orchestrator.py::OrchestratorTests::test_unregistered_handler_fails_closed"
+      ]
+    },
+    "secure-persistence": {
+      "passed": true,
+      "input_matches_current_source": true,
+      "input_sha256": "50becfb908f4a25208b41baf145948bebd247ebf54c5e8b3634d6df87c06f28e",
+      "receipt_sha256": "d83eba0a8129d4f790d6919e700c2eaad1fde00440f23c033d2aa73fe9761556",
+      "passed_chunks": 0,
+      "total_chunks": 0,
+      "failed_nodes": []
+    },
+    "agent-task-lifecycle": {
+      "passed": true,
+      "input_matches_current_source": true,
+      "input_sha256": "95f1cb721b92ef7d0d56fcf7c1a04eccd4e4271305ef1c2a47a6ce060718a1a4",
+      "receipt_sha256": "040b98cd4f59ccedf9ca92b7e437c222fdeba35b047cc54127ece67b4d97c117",
+      "passed_chunks": 4,
+      "total_chunks": 4,
+      "failed_nodes": []
+    },
+    "ui-event-integrity": {
+      "passed": true,
+      "input_matches_current_source": true,
+      "input_sha256": "c6141bcb46f64084c55fcf1b51a99592d559083afa2881de5b2603c0bfe1993f",
+      "receipt_sha256": "0bf746b8ac8b11d63cb542ec58373ecfbfbe4a68614abba04b009f1de5f56a65",
+      "passed_chunks": 5,
+      "total_chunks": 5,
+      "failed_nodes": []
+    },
+    "billing-settlement": {
+      "passed": true,
+      "input_matches_current_source": true,
+      "input_sha256": "bbf426d223595713828708384117383cc633d947e6c33e932bfa2f1e1aa71024",
+      "receipt_sha256": "10761ed65cc788c86badb57e911bcd7621a4918cba8d43c322f96664bd4bb11a",
+      "passed_chunks": 0,
+      "total_chunks": 0,
+      "failed_nodes": []
+    },
+    "agent-gateway-integration": {
+      "passed": true,
+      "input_matches_current_source": true,
+      "input_sha256": "d120a2d0f2a96fb703a3c1744b63aafd2b3d1a918f79b2f53864ac12de30528f",
+      "receipt_sha256": "ef3d399e721ad5021fb21e1b2a6755b26d9fe991be907afc2f8fed92259c4cfd",
+      "passed_chunks": 0,
+      "total_chunks": 0,
+      "failed_nodes": []
+    },
+    "billing-accounting": {
+      "passed": true,
+      "input_matches_current_source": true,
+      "input_sha256": "694709b8f9d6500fa8e8691691dad34f412aa8b168efa175e6a9461c833aa53f",
+      "receipt_sha256": "e9487270662f153cffff36f6a9a59c55f49fd979137a058a3c5adb75421c6e42",
+      "passed_chunks": 3,
+      "total_chunks": 3,
+      "failed_nodes": []
+    },
+    "dashboard-extension": {
+      "passed": true,
+      "input_matches_current_source": true,
+      "input_sha256": "58bb9de2ccd97e4c0e7cc1f128ea247c102042d89336a4000d0d3e66b573dcd5",
+      "receipt_sha256": "11e0d12d929d098b3e4dbaf35382b346699607072a8c85a2ae1cf23e4312022c",
+      "passed_chunks": 21,
+      "total_chunks": 21,
+      "failed_nodes": []
+    }
+  },
+  "remaining_gate_failure_cause": "Seven registry/orchestrator failures all trace to stale provider_route_scan index; independently reproduced in nov15-domain-remaining-failures.log. No guard bypass or premature generated reconciliation.",
+  "source_review_note": "Query review records the earlier profile image; this aggregate binds the final authored profile image. Reviews remain engineering evidence, not owner acceptance.",
+  "original_technical_review_images_current": 128,
+  "active_nov15_processes_in_owned_ledgers": {
+    ".tmp/px1067-finish-resources.json": [],
+    ".tmp/px1067-native-prerequisites-resources.json": []
+  },
+  "campaign": {
+    "path": ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/repair-campaign.json",
+    "phase": "repair",
+    "intake_open": true,
+    "unresolved": 112
+  },
+  "owner_packet_revision4_sha256": "115c44cf476363fe9845f7308314ce3462acadc583f08188afb0b0f7ea3f74fa",
+  "owner_packet_unsigned_unapplied": true,
+  "owner_authority_names_pending": true,
+  "remaining": [
+    "Native installed operational process/effect custody; namespace kernel fixture is not production custody.",
+    "Owner packet acceptance and named host/recovery authority decisions; live host/sandbox commissioning.",
+    "Remaining registered repair criteria and independent acceptance, including PX-AUD-072: governed memory preview still omits trusted current source/dependency revisions (source diagnosis only in this continuation).",
+    "Explicit user intake closure and ordered freeze/reconciliation/current sections/full profile/validation/package/private install/installed operational proof/certification."
+  ],
+  "source_pins_renewed": false,
+  "generated_reconciliation_run": false,
+  "live_freeze_or_restore_run": false,
+  "findings_closed": false,
+  "deployed": false,
+  "certified": false
+}

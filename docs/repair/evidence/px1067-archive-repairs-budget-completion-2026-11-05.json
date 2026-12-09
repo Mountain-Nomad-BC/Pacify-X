@@ -1,0 +1,24 @@
+{
+  "repair": "Enforce per-member and cumulative expanded-byte budgets before reading or hashing payloads. Two compressed-archive failures reproduced; six focused archive tests pass. Limits were tightened, not raised.",
+  "proofs": {
+    "budget-reproduced": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-archive-repairs\\cleanup-receipts\\process-fe186c96e9b643e89beb709d5e114f72.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-flt05tp7",
+      "log_sha256": "2a4a13488560ebc531d16accf0d51c03db697eba373c63e4e82a4ff1c81b4b00"
+    },
+    "budget-repaired": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-archive-repairs\\cleanup-receipts\\process-a0c69beccd494017990e768e0be4cca7.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-xa453f1x",
+      "log_sha256": "b6eeabaa94f6a82b8afe06ff978caa5f322079371ef3899b8577737be849beb3"
+    }
+  },
+  "source_sha256": "f6c43f88354d4c2122605a89fbc49337297c4bb082672e95e07b18b5790ef241",
+  "new_native_gate_run": false,
+  "authoritative_corpus_changed": false
+}

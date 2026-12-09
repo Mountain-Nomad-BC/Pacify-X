@@ -1,0 +1,62 @@
+{
+  "repair": "Clean product copies now retain a validated delta-dependent head, exact referenced legacy/chain deltas and required ancestors while excluding unrelated deltas. Bad/missing/escaping dependency references fail before destination creation. Eight failures reproduced, 28 final focused tests pass; combined governed verification retained.",
+  "proofs": {
+    "reproduced": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-copy-deltas\\cleanup-receipts\\process-c478bfa1d17348eaafb4c52b6284c0ff.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-q9oau4o8",
+      "log_sha256": "2bb2a3906a7fdf40abe657099df748d99b97788807aaa6ef48104f555c295a7f"
+    },
+    "focused-green": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-copy-deltas\\cleanup-receipts\\process-ef0e03dc45b04371a55ffd6ee054d79c.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-cvibkc4s",
+      "log_sha256": "eca3cbb29a2a9f9648f136559c9ba29bf89d6a473d5a0a537bb50d9f3a3dcc4f"
+    },
+    "focused-final": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-copy-deltas\\cleanup-receipts\\process-e30cc2d4e5814498a85f70fa9bcd0a66.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-xyih0lre",
+      "log_sha256": "f1d3107e99cccb222a88cc9efbcd47175cc85ae2c93c0ad759e4f7cecba8f568"
+    },
+    "gate-testing-governance": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-copy-deltas\\cleanup-receipts\\process-dad8c0f541394ca5b02663cb9a1725e6.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-y3dsamxa",
+      "log_sha256": "6b6a9d31681aefd9796948e774571b8d236c522f40c9fd5a1d14e988e440f45a"
+    }
+  },
+  "gate": {
+    "passed": false,
+    "execution_valid": false,
+    "failure_nodes": [
+      "tests/test_effect_surface.py::test_every_executable_effect_surface_is_owned_and_bounded",
+      "tests/test_test_profiles.py::test_certification_groups_are_exhaustive_exclusive_and_bounded",
+      "tests/test_test_profiles.py::test_group_status_is_receipt_driven_and_covers_every_test_file"
+    ],
+    "reused_chunks": []
+  },
+  "source_sha256": {
+    "runtime/release_boundary.py": "eade364b6572b0076abe8263cfc39f74f90c1cc667c4077f8699f500b6fa79f9",
+    "tests/test_operational_gap_ledger_delta_persistence.py": "916659676abf30d08ec1e51ea407f371308d859a76ef5f514cfa7cde163236f0",
+    "scripts/inventory/rehash_inventory_partitions.py": "7aef5f582ae1cd643f60a80306967ca9280a578d93e2c622b0f85f3205e0af8a",
+    "scripts/repair_operational_gap_ledger_delta.py": "187fcd7acc5a379a960de9056d256556ffb05df40fd4d5b8b8c45af9b2796039",
+    "tests/test_utility_secure_publication.py": "d12407c5b97c8943d5a7f8ee2290c229a788a58168c59a6af543918b808701e6"
+  },
+  "prior_utility_batch": "px1067-utility-publish-completion-2026-11-05.json",
+  "new_census_run": false,
+  "fingerprints_refreshed": 0,
+  "limits": [
+    "Census values in pass-2 cards are an inherited baseline, not a post-repair census.",
+    "Independent source review/owner acceptance and generated reconciliation remain open.",
+    "All source and documentation remained unchanged during the final archive gate capture."
+  ]
+}

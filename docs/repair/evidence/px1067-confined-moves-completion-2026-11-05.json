@@ -1,0 +1,24 @@
+{
+  "repair": "Refuse occupied file/directory destinations and destinations below the source before creating parents. Use rename without shutil copy-and-delete fallback; controlled cross-device failure leaves all source bytes intact. Four failures reproduced; 106 focused tests pass. These are preflight checks, not concurrent-writer exclusion. An earlier no-test command named a nonexistent test file; its exit-4 proof is retained and not counted.",
+  "proofs": {
+    "moves-reproduced-final": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-confined-paths\\cleanup-receipts\\process-79aa224e22b44b4281de8423e29420cf.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-mp6o8l7t",
+      "log_sha256": "7ab004e6424f303d1a13cb2501da1b123d80aa7d8d775b85eab433ebcf085cc5"
+    },
+    "moves-focused-final": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-confined-paths\\cleanup-receipts\\process-802fa64ed5a8479f8e2070c11cd1eefc.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-ax12xy67",
+      "log_sha256": "75f59ffb4cde1127c8ad97d8a901aa918cbfdab1669fdc43132b06d414908799"
+    }
+  },
+  "source_sha256": "1a3fdd560aee8dfb98bdfcf6de51c1b2a9e61fbac325fdac3dc7bac2a332d63c",
+  "new_native_gate_run": false,
+  "authoritative_corpus_changed": false
+}

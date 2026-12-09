@@ -1,0 +1,152 @@
+from pathlib import Path
+import hashlib,json,re,subprocess,sys
+root=Path.cwd();sys.path.insert(0,str(root))
+from runtime.operational_gap_ledger import read_snapshot,append_events,guard_work_admission
+a=json.loads((root/'docs/repair/evidence/day1-mesh-owner-fence-admission.json').read_text())[-1]
+s=read_snapshot(root)
+for scope in a['payload']['effect_scopes']:
+    guard_work_admission(s,gap_id=a['payload']['gap_id'],effect=scope['effect'],scope=scope['scope'],admission_event_id=a['event_id'])
+sections=['ui-event-integrity','agent-task-lifecycle','billing-settlement','agent-gateway-integration','agent-tool-authority','billing-accounting']
+verified={}
+for name,expected in [('red',1),('red-corrected',1),('green',0)]+[(section,0) for section in sections]:
+    stem='resume10-day1-mesh-owner-fence-'+name
+    proof=json.loads((root/'docs/repair/evidence'/f'{stem}.json').read_text())
+    assert proof['exit_code']==expected and proof['tree_closed'] and proof['resource_inactive']
+    log=Path(proof['log']).read_bytes()
+    assert hashlib.sha256(log).hexdigest()==proof['log_sha256']
+    row={'proof':f'{stem}.json','log_sha256':proof['log_sha256'],'tree_closed':True,'resource_inactive':True}
+    if name in sections:
+        result=json.loads(log)
+        receipt=result['section_receipt']
+        assert receipt['passed'] and receipt['execution_valid'] and not result['timed_out']
+        chunks=result.get('chunks',[])
+        row.update({'passed':True,'execution_valid':True,'reused_chunks':[x['chunk_id'] for x in chunks if x.get('reused')],
+                    'receipt_sha256':receipt['receipt_sha256']})
+        assert not row['reused_chunks'], 'Do not report reused results as fresh'
+        outputs=[x.get('stdout','') for x in result.get('chunk_results',[])] if chunks else [result.get('stdout','')]
+        row['fresh_test_count']=sum(int(n) for out in outputs for n in re.findall(r'tests (\d+)',out))
+    verified[name]=row
+head=subprocess.check_output(['git','rev-parse','HEAD'],timeout=10).decode().strip()
+assert not subprocess.check_output(['git','diff','--cached','--name-only'],timeout=10).strip()
+assert head=='a4bddfdeec0e0d47a95546ebf1aba443e58be96b'
+source_paths=['extension/src/agentHarness/harnessController.js','extension/tests/agent-service-model-selection.test.js']
+report={'head':head,'staged_empty':True,'focused_tests':39,'new_regressions':4,'proofs':verified,
+        'source_sha256':{p:hashlib.sha256((root/p).read_bytes()).hexdigest() for p in source_paths},
+        'limitations':['Process-local task-wide fence only; persisted mesh restart recovery remains unresolved.',
+                       'Two mesh regressions demonstrated actual provider replay; single-run cases additionally enforce consistent pre-allocation rejection.',
+                       'First red invocation included a bad explicit single-run test setup, corrected before product repair; both proofs retained.'],
+        'generated_registry_changed':False,'committed':False}
+(root/'docs/repair/evidence/day1-mesh-owner-fence-verification.json').write_text(json.dumps(report,indent=2)+'\n')
+for script in ['trace_custody_provenance.py','finalize_mesh_owner_fence.py']:
+    (root/'docs/repair/evidence'/('day1-'+script+'.txt')).write_bytes((root/'.tmp/resume10'/script).read_bytes())
+table='\n'.join(f"| {section} | {verified[section]['fresh_test_count']} | passed; fresh |" for section in sections)
+text=f'''# Day1 continuation: mesh owner fence and custody provenance
+
+Read this before `REV1XX_DAY1_HANDOFF_2026-10-30.md`; that document remains the
+baseline for the inherited repairs and remaining campaign work.
+
+## Completed implementation
+
+`HarnessController.sendMeshTurn` now refuses any active owner of the same task
+before it creates or selects a run. This mirrors `sendTurn`. A cancelled mesh run
+can remain active while its adapter has not returned, even after interrupt
+acknowledgement. Previously a replacement mesh run could dispatch during that
+interval. Two real held-open mesh regressions reproduced that replay; both now
+refuse before provider invocation. Four cases cover new and explicit run requests
+with prior mesh and single owners; rejected requests create no additional run.
+
+This is one new source line in an already dirty controller and four tests in the
+already dirty model-selection suite. Preserve the inherited changes. Nothing was
+staged or committed. HEAD remains `{head}`.
+
+Focused result: **39 passed, no failures or skips**. All six affected native
+sections passed with execution_valid=true and **zero reused chunks**:
+
+| Section | Tests | Result |
+|---|---:|---|
+{table}
+
+Proof family: `evidence/resume10-day1-mesh-owner-fence-*` (.json process proof and
+.log raw output). `day1-mesh-owner-fence-verification.json` verifies every log hash,
+exit status and owned process tree closure. Outer retained workspaces remain
+registered; inner native test workspaces report reclamation receipts.
+
+The initial red proof had an invalid explicit-single setup: single cancellation
+does not terminalize its run before adapter settlement, so creating a replacement
+run there was refused by TaskStore first. The corrected red proof uses the existing
+single run in that case. Both are retained; the genuine mesh replay cases failed
+with missing expected rejection before the one-line source fix.
+
+## Custody provenance diagnosis completed
+
+The predecessor's 114 review-byte mismatches were independently traced without
+refreshing any fingerprint. Across all reachable Git refs and exact original
+paths, 604 historical blobs (27,191,661 bytes) were inspected under explicit bounds.
+**25 of 114** have matching historical blob bytes (including separately labeled LF
+normalization matches). **Five** also match current bytes after CRLF-to-LF conversion.
+**89 have no match in that search.** These counts cover the entire reviewed table,
+not just the 104 discovered-producer stale-evidence errors.
+
+The review table history includes `9e4f7d2b2b85b46c3db666d837f0a959ad3b237b`
+and `f7e8fd940215a1f61b72e47d2ddcadf933d2e10b`. The per-file exact blob IDs and
+current/reviewed SHA256 values are in `evidence/day1-custody-provenance.json`.
+Finding bytes establishes reachability, **not review authenticity**, and does not
+authorize their current classification. No review record was renewed.
+Unreachable objects, renamed paths, retained archives and alternate repositories
+were not searched. Mirror byte similarity alone does not establish retirement or
+generation ownership. Do not delete `px/py_cert` based on resemblance.
+
+## What remains and how to continue
+
+1. Persisted mesh recovery is still open. `_load` fences only worker-selected live
+   runs; mesh has no durable equivalent marker. Implement a persisted dispatch or
+   ownership state acknowledged before branch invocation, immutable across modes;
+   conservatively handle legacy snapshots and cancellation that precedes settlement.
+   Fence recovered runs in both controller entry points. Prove a cold process
+   restart with the real DurableTaskState owner, including legacy and cancelled
+   unsettled images; a mocked recovery flag does not close this gap.
+2. Continue provenance with the 89 unmatched rows, and examine the matching historical
+   blobs against their review's originating revision. Alternatively conduct bounded
+   per-file source reviews with real rationale. Do not rebuild approvals mechanically.
+3. Secure-publish prepared failure-image custody remains open. The prior model added
+   an effect-surface classification, which alone does not implement registered failure
+   image ownership or verified reclamation. Avoid mistaking a whitelist for custody.
+4. Carry forward the 99 missing custody classifications, 11 unclassified producers,
+   pipeline effect-denominator mismatch, broader packaging/provider/host commissioning
+   and missing evidence. Prior testing-governance receipt still failed one test node;
+   it was not rerun here and is not a current pass. No claim of full-project completion.
+5. Intake remains open, 112 findings and 0/105 independent closures. Follow AGENTS.md
+   repair order; no broad projection refresh, full profile, package, install or
+   certification before the registered prerequisite stages. Preserve inherited dirty
+   files, relocation mappings, private keys and mutable native state. No git add -A,
+   reset, clean, merge or push.
+
+## Native sessions and resumption
+
+Provenance session: checkpoint ...036369/admission ...036370, closed ...036372.
+Mesh fence session: checkpoint ...036373/admission ...036374, closed in
+`evidence/day1-mesh-owner-fence-closure.json` after this handoff was written.
+Both used separate native read/write/execute guards and the repository plus existing
+external owned-temp root; no network/install/service/destructive effects admitted.
+Mint a fresh predecessor-bound admission before further scoped work. Do not replay
+closed admissions or auto-renew fingerprints. Helper `.tmp/resume10/admit_mesh_owner_fence.py`
+illustrates session construction; change its purpose and IDs for new work.
+
+Use `.venv-repair/Scripts/python.exe` (dev Python 3.11.9, not release-certified).
+The existing owned runner `.tmp/resume10/run_governance_external.py` works for
+repository/external-temp write scopes; `--section` must be immediately after run name.
+Set PX_GOVERNANCE_ADMISSION to the fresh admission. Run sections sequentially with
+sources fixed, retain .json/.log proofs, and inspect `chunks[].reused` explicitly.
+All six section commands completed through exec session polling in this continuation;
+no detached launcher or terminal timeout was needed here.
+'''
+handoff=root/'docs/repair/REV1XX_DAY1_MESH_OWNER_HANDOFF_2026-10-30.md'
+handoff.write_text(text,encoding='utf-8')
+prior=root/'docs/repair/REV1XX_DAY1_HANDOFF_2026-10-30.md'
+with prior.open('a',encoding='utf-8') as f:
+    f.write('\n\n## 8. Subsequent continuation\n\nSee `REV1XX_DAY1_MESH_OWNER_HANDOFF_2026-10-30.md` for the implemented task-wide\nmesh ownership fence, six fresh passing section gates, and per-file Git provenance\nresults (25 of 114 historical matches; 89 still unmatched). No review fingerprints\nwere renewed. Persisted mesh restart recovery remains open.\n')
+e=[{'reference':handoff.relative_to(root).as_posix(),'claim':'Mesh task-wide active-owner fence proved with held-open provider regressions; focused39pass and six fresh valid native sections. Read-only custody provenance25/114 historical matches,89 unmatched; approvals unchanged. Inherited dirty tree preserved; persisted mesh recovery and full campaign still open.'}]
+p=read_snapshot(root)['work_checkpoints'][-1]
+events=append_events(root,[{'event_type':'work_checkpoint','actor':'codex','payload':{'active_gap_id':p['active_gap_id'],'previous_checkpoint_event_id':p['event_id'],'learned':e[0]['claim'],'next_action':p['next_action'],'newly_discovered_gap_ids':[],'unresolved_branch_gap_ids':p['unresolved_branch_gap_ids'],'evidence':e}}, {'event_type':'work_session_closed','actor':'codex','payload':{'gap_id':a['payload']['gap_id'],'session_id':a['payload']['session_id'],'admission_event_id':a['event_id'],'outcome':'completed','evidence':e}}])
+(root/'docs/repair/evidence/day1-mesh-owner-fence-closure.json').write_text(json.dumps(events,indent=2)+'\n')
+print(json.dumps({'sections':{section:verified[section]['fresh_test_count'] for section in sections},'checkpoint':events[0]['event_id'],'closed':events[1]['event_id'],'handoff':str(handoff)}))

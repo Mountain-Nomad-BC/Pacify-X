@@ -1,0 +1,81 @@
+{
+  "producer": "runtime/provider_gateway.py",
+  "current_sha256": "ac2789762f19ad5bbdb966b5b3c88efb556aa9f596cd37874c6b3ef13737adf3",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "read_only_classifier",
+    "sha256": "d03efe779ccb45fbfec73f8d74e198f52d9d7aca532b1a086eea8d1e0c854d25"
+  },
+  "imports": [
+    "from .contracts import ContractValidationError, validate_instance",
+    "from .instrumentation_sdk import SDK_VERSION, build_operation_event",
+    "from .model_protocol import CanonicalModelEvent, CanonicalModelRequest, CanonicalStreamState, TOKEN_COUNT_SCHEMA_VERSION, TokenCount, canonical_json_bytes, canonical_request_from_mapping, canonical_sha256, validate_protocol_surface",
+    "from .model_protocol_translate import WireStreamTranslator, canonical_request_to_wire, iter_sse_frames",
+    "from .operational_event_bus import OperationalEventBus",
+    "from .provider_budget import ProviderBudgetLedger, ProviderUsage",
+    "from __future__ import annotations",
+    "from dataclasses import dataclass, replace",
+    "from datetime import datetime, timezone",
+    "from email.utils import parsedate_to_datetime",
+    "from pathlib import Path",
+    "from runtime.hash_utils import file_sha256 as _file_sha256",
+    "from typing import Callable, Iterable, Mapping, Protocol, Sequence",
+    "from urllib.error import HTTPError, URLError",
+    "from urllib.parse import urlsplit",
+    "from urllib.request import ProxyHandler, Request, build_opener",
+    "import ast",
+    "import hashlib",
+    "import json",
+    "import math",
+    "import time"
+  ],
+  "candidate_calls": [
+    {
+      "line": 511,
+      "expression": "self._opener.open(request, timeout=self.timeout_seconds)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 620,
+      "expression": "self._opener.open(request, timeout=self.timeout_seconds)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 697,
+      "expression": "self._opener.open(request, timeout=self.timeout_seconds)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 830,
+      "expression": "self._opener.open(\n            http_request,\n            timeout=control.remaining_seconds(cap=self.timeout_seconds),\n        )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 881,
+      "expression": "self._opener.open(\n            http_request,\n            timeout=control.remaining_seconds(cap=self.timeout_seconds),\n        )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 945,
+      "expression": "datetime.now(timezone.utc)\n        .isoformat(timespec=\"milliseconds\")\n        .replace(\"+00:00\", \"Z\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1839,
+      "expression": "replace(\n                request,\n                invocation_id=f\"{request.invocation_id}-fallback\",\n                adapter_id=fallback_adapter.adapter_id,\n            )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/runtime__provider_gateway",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

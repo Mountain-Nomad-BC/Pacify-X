@@ -1,0 +1,12 @@
+import sys
+sys.path.insert(0,".")
+from pathlib import Path
+from runtime.effect_surface import discover_effect_surfaces
+root=Path(".").resolve()
+targets={"scripts/attest_operational_card_evidence.py","scripts/bootstrap_operational_gap_ledger.py",
+"scripts/reconcile_live_walk_reports.py","scripts/reconcile_unverified_operational_controls.py"}
+for r in discover_effect_surfaces(root):
+    if r["path"] in targets:
+        lines=(root/r["path"]).read_text(encoding="utf-8-sig").splitlines()
+        src=lines[r["line"]-1].strip()[:95] if r["line"]<=len(lines) else "<oob>"
+        print(f'{r["path"]:58s} {r["line"]:5d} {r["call"]:22s} | {src}')

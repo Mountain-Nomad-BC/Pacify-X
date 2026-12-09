@@ -1,0 +1,24 @@
+import argparse,json,os,sys,hashlib
+from contextlib import contextmanager
+from pathlib import Path
+root=Path(sys.argv[1]);workspace=Path(sys.argv[2]);sys.path.insert(0,str(root))
+from runtime.cli import _gremlin_command
+class MemoryCredentialBackend:
+ backend_id='test-only-protected-store'
+ def __init__(self):self.values={}
+ @contextmanager
+ def transaction(self,target):yield
+ def read(self,target):return self.values.get(target)
+ def write(self,target,value):self.values[target]=value
+ def delete(self,target):return self.values.pop(target,None) is not None
+real=workspace/'actual-project';real.mkdir();alias=workspace/'supplied-project-alias';alias.symlink_to(real,target_is_directory=True)
+assert alias.is_symlink(),'real Windows directory symlink unavailable'
+backend=MemoryCredentialBackend();error=None;result=None
+try:result=_gremlin_command(argparse.Namespace(gremlin_action='commission',project=alias,nanny_authority_id='fixture-review-nanny',recovery_authority_id='fixture-review-recovery'),backend=backend)
+except Exception as exc:error=type(exc).__name__+': '+str(exc)
+files=sorted(p.relative_to(real).as_posix() for p in real.rglob('*') if p.is_file())
+keys=Path(os.environ['PX_STUDIO_KEY_ROOT'])
+report={'kind':'independent_causal_review','source':'runtime/cli.py','source_sha256':hashlib.sha256((root/'runtime/cli.py').read_bytes()).hexdigest(),'actual_windows_directory_symlink':alias.is_symlink(),'rejected':error is not None,'error':error,'result':result,'fixture_project_allocated_paths':files,'fixture_credential_count':len(backend.values),'fixture_key_root_exists':keys.exists(),'invariant':'linked original project rejected before any fixture authority allocation','production_keys_or_credentials_touched':False}
+(workspace/'reproduction-report.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+print(json.dumps(report,indent=2))
+assert error is not None and not files and not backend.values and not keys.exists(),'original project alias was accepted and fixture authority allocated'

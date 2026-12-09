@@ -1,0 +1,117 @@
+{
+  "producer": "scripts/migration/extract_behavior_contracts.py",
+  "current_sha256": "adfc661a16909e5115bc79e80142205e43f05cf07bc590253a1885b6e734b522",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "adfc661a16909e5115bc79e80142205e43f05cf07bc590253a1885b6e734b522"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from collections import Counter, defaultdict",
+    "from pathlib import Path",
+    "from runtime.hash_utils import file_sha256",
+    "from typing import Iterable",
+    "import argparse",
+    "import ast",
+    "import hashlib",
+    "import json",
+    "import re"
+  ],
+  "candidate_calls": [
+    {
+      "line": 264,
+      "expression": "destination.mkdir(parents=True, exist_ok=False)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 265,
+      "expression": "(destination / \"behavior-index.jsonl\").open(\n        \"x\", encoding=\"utf-8\", newline=\"\\n\"\n    )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 269,
+      "expression": "stream.write(json.dumps(item, ensure_ascii=False, sort_keys=True) + \"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 307,
+      "expression": "(destination / \"summary.json\").write_text(\n        json.dumps(summary, indent=2, ensure_ascii=False) + \"\\n\", encoding=\"utf-8\"\n    )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 310,
+      "expression": "(destination / \"skill-candidates.json\").write_text(\n        json.dumps(\n            {\"count\": len(skills), \"skills\": skills}, indent=2, ensure_ascii=False\n        )\n        + \"\\n\",\n        encoding=\"utf-8\",\n    )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 317,
+      "expression": "(destination / \"exact-duplicates.json\").write_text(\n        json.dumps(\n            {\"groups\": [paths for paths in hash_groups.values() if len(paths) > 1]},\n            indent=2,\n            ensure_ascii=False,\n        )\n        + \"\\n\",\n        encoding=\"utf-8\",\n    )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [
+      "UNRESOLVED_RELATIVE_TO_PROCESS_CWD",
+      "destination / 'exact-duplicates.json'",
+      "destination / 'skill-candidates.json'",
+      "destination / 'summary.json'"
+    ],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance",
+      "evidence"
+    ],
+    "producer": "scripts/migration/extract_behavior_contracts.py",
+    "unresolved_targets": [
+      {
+        "line": 307,
+        "reason": "call_not_resolved"
+      },
+      {
+        "line": 310,
+        "reason": "call_not_resolved"
+      },
+      {
+        "line": 317,
+        "reason": "call_not_resolved"
+      }
+    ],
+    "write_calls": [
+      [
+        264,
+        "destination.mkdir(parents=True, exist_ok=False)"
+      ],
+      [
+        307,
+        "(destination / 'summary.json').write_text(json.dumps(summary, indent=2, ensure_ascii=False"
+      ],
+      [
+        310,
+        "(destination / 'skill-candidates.json').write_text(json.dumps({'count': len(skills), 'skil"
+      ],
+      [
+        317,
+        "(destination / 'exact-duplicates.json').write_text(json.dumps({'groups': [paths for paths "
+      ],
+      [
+        265,
+        "(destination / 'behavior-index.jsonl').open('x', encoding='utf-8', newline='\\n')"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__migration__extract_behavior_contracts",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

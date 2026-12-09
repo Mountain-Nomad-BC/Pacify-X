@@ -1,0 +1,25 @@
+{
+  "gap_id": "PX-OS-1067",
+  "session_id": "day1-delegation-contract-design-20261101",
+  "authority": "Owner approves designing delegated_publication (B6-D1) and mixed_destination_effects (B6-D2) classifications, and investigating helper-mediated provenance (B6-D3). Design only; no implementation, registration or producer classification.",
+  "checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036465",
+  "expires_utc": "2026-11-04T06:06:22Z",
+  "expected_effect": "The nine delegated producers, six mixed-destination producers, 26 helper-mediated cases and three remaining no-write cases are individually verified; two contract proposals with positive and negative acceptance criteria are drafted; and the exact implementation authority still required is named.",
+  "rollback": "Delete the design records and handoff. No source, registry, policy or classification change is part of this session.",
+  "effect_scopes": [
+    {"effect": "read", "scope": ["C:/Users/Ben/Documents/bootstrap_project/Pacify-X"]},
+    {"effect": "write", "scope": [
+      "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair/evidence",
+      "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/adr"
+    ]},
+    {"effect": "execute", "scope": [
+      "Read-only verification of delegated, mixed and helper-mediated producers, contract drafting, ledger checkpoint and close; no source change, no producer classification, no registry publication, no policy registration, no grant activation, no commit/stage/push/merge/reset, no certification"
+    ]}
+  ],
+  "evidence": [
+    {
+      "claim": "The 84-producer destination audit classifies 0 compatible, 7 conditionally compatible, 33 different-root and 44 unresolved (26 untraceable, 12 no-write, 6 mixed).",
+      "reference": "docs/repair/evidence/day1-destination-audit.json"
+    }
+  ]
+}

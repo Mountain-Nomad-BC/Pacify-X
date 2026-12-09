@@ -1,0 +1,156 @@
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+_________ test_move_refuses_unsafe_destination_or_copy_fallback[file] _________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-mp6o8l7t/pytest-of-Ben/pytest-0/test_move_refuses_unsafe_desti0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001BE720228D0>
+kind = 'file'
+
+    @pytest.mark.parametrize("kind", ["file", "directory", "descendant", "cross_device"])
+    def test_move_refuses_unsafe_destination_or_copy_fallback(tmp_path, monkeypatch, kind):
+        import errno
+        from runtime.confined_output import confined_move
+    
+        source = tmp_path / "source"
+        source.mkdir()
+        (source / "owned.bin").write_bytes(b"owned source")
+        destination = tmp_path / "quarantine/retained"
+        if kind in {"file", "directory"}:
+            # Use file sources for overwrite and directory-container move behavior.
+            source = source / "owned.bin"
+            destination.parent.mkdir()
+            if kind == "file":
+                destination.write_bytes(b"retained destination")
+            else:
+                destination.mkdir()
+                (destination / "retained.bin").write_bytes(b"retained destination")
+        elif kind == "descendant":
+            destination = source / "nested/quarantine"
+        else:
+            def cross_device(*args, **kwargs):
+                raise OSError(errno.EXDEV, "controlled cross-device rename")
+            monkeypatch.setattr(os, "rename", cross_device)
+        before = {p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
+>       with pytest.raises((ValueError, OSError)):
+E       Failed: DID NOT RAISE any of (ValueError, OSError)
+
+tests\test_confined_output.py:165: Failed
+______ test_move_refuses_unsafe_destination_or_copy_fallback[directory] _______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-mp6o8l7t/pytest-of-Ben/pytest-0/test_move_refuses_unsafe_desti1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001BE72001290>
+kind = 'directory'
+
+    @pytest.mark.parametrize("kind", ["file", "directory", "descendant", "cross_device"])
+    def test_move_refuses_unsafe_destination_or_copy_fallback(tmp_path, monkeypatch, kind):
+        import errno
+        from runtime.confined_output import confined_move
+    
+        source = tmp_path / "source"
+        source.mkdir()
+        (source / "owned.bin").write_bytes(b"owned source")
+        destination = tmp_path / "quarantine/retained"
+        if kind in {"file", "directory"}:
+            # Use file sources for overwrite and directory-container move behavior.
+            source = source / "owned.bin"
+            destination.parent.mkdir()
+            if kind == "file":
+                destination.write_bytes(b"retained destination")
+            else:
+                destination.mkdir()
+                (destination / "retained.bin").write_bytes(b"retained destination")
+        elif kind == "descendant":
+            destination = source / "nested/quarantine"
+        else:
+            def cross_device(*args, **kwargs):
+                raise OSError(errno.EXDEV, "controlled cross-device rename")
+            monkeypatch.setattr(os, "rename", cross_device)
+        before = {p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
+>       with pytest.raises((ValueError, OSError)):
+E       Failed: DID NOT RAISE any of (ValueError, OSError)
+
+tests\test_confined_output.py:165: Failed
+______ test_move_refuses_unsafe_destination_or_copy_fallback[descendant] ______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-mp6o8l7t/pytest-of-Ben/pytest-0/test_move_refuses_unsafe_desti2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001BE717E0350>
+kind = 'descendant'
+
+    @pytest.mark.parametrize("kind", ["file", "directory", "descendant", "cross_device"])
+    def test_move_refuses_unsafe_destination_or_copy_fallback(tmp_path, monkeypatch, kind):
+        import errno
+        from runtime.confined_output import confined_move
+    
+        source = tmp_path / "source"
+        source.mkdir()
+        (source / "owned.bin").write_bytes(b"owned source")
+        destination = tmp_path / "quarantine/retained"
+        if kind in {"file", "directory"}:
+            # Use file sources for overwrite and directory-container move behavior.
+            source = source / "owned.bin"
+            destination.parent.mkdir()
+            if kind == "file":
+                destination.write_bytes(b"retained destination")
+            else:
+                destination.mkdir()
+                (destination / "retained.bin").write_bytes(b"retained destination")
+        elif kind == "descendant":
+            destination = source / "nested/quarantine"
+        else:
+            def cross_device(*args, **kwargs):
+                raise OSError(errno.EXDEV, "controlled cross-device rename")
+            monkeypatch.setattr(os, "rename", cross_device)
+        before = {p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
+        with pytest.raises((ValueError, OSError)):
+            confined_move(source, destination, root=tmp_path)
+        assert source.exists()
+        assert {p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()} == before
+        if kind == "descendant":
+>           assert not (source / "nested").exists()
+E           AssertionError: assert not True
+E            +  where True = exists()
+E            +    where exists = (WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-mp6o8l7t/pytest-of-Ben/pytest-0/test_move_refuses_unsafe_desti2/source') / 'nested').exists
+
+tests\test_confined_output.py:170: AssertionError
+_____ test_move_refuses_unsafe_destination_or_copy_fallback[cross_device] _____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-mp6o8l7t/pytest-of-Ben/pytest-0/test_move_refuses_unsafe_desti3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001BE717ED590>
+kind = 'cross_device'
+
+    @pytest.mark.parametrize("kind", ["file", "directory", "descendant", "cross_device"])
+    def test_move_refuses_unsafe_destination_or_copy_fallback(tmp_path, monkeypatch, kind):
+        import errno
+        from runtime.confined_output import confined_move
+    
+        source = tmp_path / "source"
+        source.mkdir()
+        (source / "owned.bin").write_bytes(b"owned source")
+        destination = tmp_path / "quarantine/retained"
+        if kind in {"file", "directory"}:
+            # Use file sources for overwrite and directory-container move behavior.
+            source = source / "owned.bin"
+            destination.parent.mkdir()
+            if kind == "file":
+                destination.write_bytes(b"retained destination")
+            else:
+                destination.mkdir()
+                (destination / "retained.bin").write_bytes(b"retained destination")
+        elif kind == "descendant":
+            destination = source / "nested/quarantine"
+        else:
+            def cross_device(*args, **kwargs):
+                raise OSError(errno.EXDEV, "controlled cross-device rename")
+            monkeypatch.setattr(os, "rename", cross_device)
+        before = {p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
+>       with pytest.raises((ValueError, OSError)):
+E       Failed: DID NOT RAISE any of (ValueError, OSError)
+
+tests\test_confined_output.py:165: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_confined_output.py::test_move_refuses_unsafe_destination_or_copy_fallback[file]
+FAILED tests/test_confined_output.py::test_move_refuses_unsafe_destination_or_copy_fallback[directory]
+FAILED tests/test_confined_output.py::test_move_refuses_unsafe_destination_or_copy_fallback[descendant]
+FAILED tests/test_confined_output.py::test_move_refuses_unsafe_destination_or_copy_fallback[cross_device]
+4 failed, 14 deselected in 0.31s
+

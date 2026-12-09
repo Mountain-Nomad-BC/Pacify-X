@@ -1,0 +1,120 @@
+{
+  "schema_version": "px.audit-reconciliation-multirecord/1.0",
+  "records": [
+    {
+      "generated_projection_failures_before": 9,
+      "generated_projection_failures_after": 7,
+      "generated_artifact_hygiene_before": false,
+      "generated_artifact_hygiene_after": true,
+      "fixed_this_session": [
+        "build_claims",
+        "profile_projections",
+        "generated_artifact_hygiene"
+      ],
+      "remaining_all_admission_gated": true,
+      "remaining": [
+        "provider_route_index",
+        "python_surface_ownership",
+        "test_group_index",
+        "registry_envelope_inventory",
+        "artifact_reachability",
+        "effect_surface_ownership",
+        "dependency_ownership"
+      ]
+    },
+    {
+      "defect": "655 intermediate build artifacts (546 __pycache__ directories plus build/ and engineering_loop_bootstrap.egg-info) were present in the tree.",
+      "origin": "Untracked, produced by this and prior test/import runs. Zero were tracked by git.",
+      "policy_basis": "policies/release-artifact-policy.json lists all three in intermediate_names / intermediate_name_suffixes, so they are classified as intermediates, not product.",
+      "action": "Removed the untracked intermediates.",
+      "safety_check": "git status shows zero deleted tracked files in runtime/, scripts/ or tests/. The 271 'D' entries are the documented inherited dirty baseline (.audit-handoff 184, .px 44, docs 42, REPAIR_HANDOFF.md 1) and pre-date this session.",
+      "result": "audit_generated_artifact_hygiene now returns passed=True."
+    },
+    {
+      "defect": "registry/build_claims.json and README.md carried stale source counts. Six counts had drifted from the live tree.",
+      "measured_drift": {
+        "runtime_module_count": {
+          "published": 420,
+          "actual": 481
+        },
+        "python_test_file_count": {
+          "published": 465,
+          "actual": 599
+        },
+        "other_counts_drifted": 4
+      },
+      "producer": "scripts/build_claims.py",
+      "admission_required": false,
+      "why_lawful": "The producer computes claims from the live tree and validates its own output; it writes a documentation-facts registry, not a guarded custody projection.",
+      "action": "Ran the canonical producer with --apply. It reported zero errors.",
+      "verification": "build_claims check now valid; next dry run reports stale=[] and extra=[].",
+      "retained_before_images": [
+        ".tmp/build_claims.before.json",
+        ".tmp/README.before.md"
+      ]
+    },
+    {
+      "defect": ".agentic_engineering_os_px/profiles/ did not exist. The audit reported owner_root present, projection_root missing.",
+      "evidence_it_is_a_projection": {
+        "tracked_in_git": 0,
+        "boundary_classification": "authored",
+        "class": "generated projection of authored owner TOML"
+      },
+      "producer": "scripts/build_profile_projections.py",
+      "admission_required": false,
+      "action": "Ran the canonical producer. It reported all five profiles stale, then wrote them.",
+      "result": "Five profile TOML files regenerated; --check now reports valid=true, stale=[], extra=[]."
+    },
+    {
+      "registry_envelope_inventory": {
+        "defect": "Two stale declared ownerships for a source-freeze receipt that no longer exists: registry/source-freeze/current-campaign/<tree>/receipt-*.json.",
+        "measured": "Regenerated inventory differs from published by EXACTLY two entries, and adds none. Policy and schema blocks are identical.",
+        "why_blocked": "scripts/build_registry_envelope_inventory.publish_guarded_registry_projection requires a work admission."
+      },
+      "registry_consistency": {
+        "defect": "registry/provider_route_scan.json is stale; the registry check names scripts/build_provider_route_index.py as the producer.",
+        "why_blocked": "Same admission requirement."
+      },
+      "provider_route_index": {
+        "why_blocked": "admission"
+      },
+      "python_surface_ownership": {
+        "detail": "mapped=1164; errors=622",
+        "why_blocked": "admission"
+      },
+      "test_group_index": {
+        "why_blocked": "admission; also blocked by D5 campaign-stage policy"
+      },
+      "artifact_reachability": {
+        "why_blocked": "admission"
+      },
+      "effect_surface_ownership": {
+        "why_blocked": "admission"
+      },
+      "dependency_ownership": {
+        "why_blocked": "admission"
+      }
+    },
+    {
+      "status": "VALID IN ISOLATION — not independently broken",
+      "measured": "validate_dependency_closure(ROOT) returns valid with 94 modules and zero errors.",
+      "implication": "Its apparent failure in the composed audit is a consequence of the same stale-projection family, not a separate defect. It should be re-measured after regeneration."
+    },
+    [
+      {
+        "claim": "622 unmapped effect surfaces is a large unknown requiring separate triage.",
+        "correction": "The 622 is the python-surface error count reported inside the audit check detail. The underlying unmapped set is 278 files, dominated by tests (137) and stale-registry drift. It is a stale-registry problem, not an unknown defect class."
+      },
+      {
+        "claim": "The boundary-rule fix reduced unmapped from 278 to 227.",
+        "correction": "That change was reverted. It contradicted runtime/effect_surface.REPAIR_TOOLING_PATHS and tests/test_repair_tooling_census_scope.py::test_repair_tooling_is_not_a_directory_prefix. Unmapped is 278."
+      }
+    ],
+    {
+      "guarded_registry_published": false,
+      "ledger_event_appended": false,
+      "staged_or_committed": false,
+      "tests_edited_to_pass": 0
+    }
+  ]
+}

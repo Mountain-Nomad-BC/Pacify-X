@@ -1,0 +1,77 @@
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+___ test_cli_commission_rejects_invalid_recovery_identity_before_effects[] ____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-aifk8zyz/pytest-of-Ben/pytest-0/test_cli_commission_rejects_in0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001D127769E50>
+recovery = ''
+
+    @pytest.mark.parametrize("recovery", ["", "not/an/authority", "x" * 129, "bad\nauthority"])
+    def test_cli_commission_rejects_invalid_recovery_identity_before_effects(tmp_path, monkeypatch, recovery):
+        from runtime.cli import _gremlin_command
+        root = tmp_path / "project"
+        root.mkdir()
+        monkeypatch.setenv("PX_STUDIO_KEY_ROOT", str(tmp_path / "host-keys"))
+        backend = MemoryCredentialBackend()
+>       with pytest.raises(ValueError, match="authority_id"):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_gremlin_composition.py:133: Failed
+_ test_cli_commission_rejects_invalid_recovery_identity_before_effects[not/an/authority] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-aifk8zyz/pytest-of-Ben/pytest-0/test_cli_commission_rejects_in1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001D12763FD10>
+recovery = 'not/an/authority'
+
+    @pytest.mark.parametrize("recovery", ["", "not/an/authority", "x" * 129, "bad\nauthority"])
+    def test_cli_commission_rejects_invalid_recovery_identity_before_effects(tmp_path, monkeypatch, recovery):
+        from runtime.cli import _gremlin_command
+        root = tmp_path / "project"
+        root.mkdir()
+        monkeypatch.setenv("PX_STUDIO_KEY_ROOT", str(tmp_path / "host-keys"))
+        backend = MemoryCredentialBackend()
+>       with pytest.raises(ValueError, match="authority_id"):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_gremlin_composition.py:133: Failed
+_ test_cli_commission_rejects_invalid_recovery_identity_before_effects[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-aifk8zyz/pytest-of-Ben/pytest-0/test_cli_commission_rejects_in2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001D1277E7150>
+recovery = 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+
+    @pytest.mark.parametrize("recovery", ["", "not/an/authority", "x" * 129, "bad\nauthority"])
+    def test_cli_commission_rejects_invalid_recovery_identity_before_effects(tmp_path, monkeypatch, recovery):
+        from runtime.cli import _gremlin_command
+        root = tmp_path / "project"
+        root.mkdir()
+        monkeypatch.setenv("PX_STUDIO_KEY_ROOT", str(tmp_path / "host-keys"))
+        backend = MemoryCredentialBackend()
+>       with pytest.raises(ValueError, match="authority_id"):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_gremlin_composition.py:133: Failed
+_ test_cli_commission_rejects_invalid_recovery_identity_before_effects[bad\nauthority] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-aifk8zyz/pytest-of-Ben/pytest-0/test_cli_commission_rejects_in3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001D12892F290>
+recovery = 'bad\nauthority'
+
+    @pytest.mark.parametrize("recovery", ["", "not/an/authority", "x" * 129, "bad\nauthority"])
+    def test_cli_commission_rejects_invalid_recovery_identity_before_effects(tmp_path, monkeypatch, recovery):
+        from runtime.cli import _gremlin_command
+        root = tmp_path / "project"
+        root.mkdir()
+        monkeypatch.setenv("PX_STUDIO_KEY_ROOT", str(tmp_path / "host-keys"))
+        backend = MemoryCredentialBackend()
+>       with pytest.raises(ValueError, match="authority_id"):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_gremlin_composition.py:133: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_gremlin_composition.py::test_cli_commission_rejects_invalid_recovery_identity_before_effects[]
+FAILED tests/test_gremlin_composition.py::test_cli_commission_rejects_invalid_recovery_identity_before_effects[not/an/authority]
+FAILED tests/test_gremlin_composition.py::test_cli_commission_rejects_invalid_recovery_identity_before_effects[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]
+FAILED tests/test_gremlin_composition.py::test_cli_commission_rejects_invalid_recovery_identity_before_effects[bad\nauthority]
+4 failed, 6 deselected in 0.68s
+

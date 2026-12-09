@@ -1,0 +1,44 @@
+FFF.......                                                               [100%]
+================================== FAILURES ===================================
+_ test_stable_child_control_reaches_running_root_and_sibling[cancelled-cancelled] _
+
+state = 'cancelled', target = 'cancelled'
+
+    @pytest.mark.parametrize('state,target',[('cancelled','cancelled'),('paused','paused')])
+    def test_stable_child_control_reaches_running_root_and_sibling(state,target):
+        scope=build_scope('scope','project','root',('child','sibling'))
+        result=resolve_control(scope,{'root':'running','child':state,'sibling':'running'})
+>       assert result['requested_control']==target
+E       AssertionError: assert None == 'cancelled'
+
+test_stable_child_control.py:10: AssertionError
+__ test_stable_child_control_reaches_running_root_and_sibling[paused-paused] __
+
+state = 'paused', target = 'paused'
+
+    @pytest.mark.parametrize('state,target',[('cancelled','cancelled'),('paused','paused')])
+    def test_stable_child_control_reaches_running_root_and_sibling(state,target):
+        scope=build_scope('scope','project','root',('child','sibling'))
+        result=resolve_control(scope,{'root':'running','child':state,'sibling':'running'})
+>       assert result['requested_control']==target
+E       AssertionError: assert None == 'paused'
+
+test_stable_child_control.py:10: AssertionError
+___________ test_cancelled_child_outranks_other_child_pause_request ___________
+
+    def test_cancelled_child_outranks_other_child_pause_request():
+        scope=build_scope('scope','project','root',('cancelled-child','pausing-child'))
+        result=resolve_control(scope,{'root':'running','cancelled-child':'cancelled','pausing-child':'pause_requested'})
+>       assert result['requested_control']=='cancelled'
+E       AssertionError: assert 'paused' == 'cancelled'
+E         
+E         - cancelled
+E         + paused
+
+test_stable_child_control.py:18: AssertionError
+=========================== short test summary info ===========================
+FAILED test_stable_child_control.py::test_stable_child_control_reaches_running_root_and_sibling[cancelled-cancelled]
+FAILED test_stable_child_control.py::test_stable_child_control_reaches_running_root_and_sibling[paused-paused]
+FAILED test_stable_child_control.py::test_cancelled_child_outranks_other_child_pause_request
+3 failed, 7 passed in 0.06s
+

@@ -1,0 +1,74 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+______ test_current_realization_build_install_and_authenticated_readback ______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-p463zuss/pytest-of-Ben/pytest-0/test_current_realization_build0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000210AB2FBB90>
+
+    def test_current_realization_build_install_and_authenticated_readback(tmp_path, monkeypatch):
+        from types import SimpleNamespace
+        from runtime.release_process_custody import require_release_admission
+        from scripts import run_release_candidate as driver
+        from scripts.run_release_stage_owner import private_installation_root, observe_completed_stages
+        stage, automation, path, effects, calls, authority, gap = _current_realization_fixture(tmp_path, monkeypatch)
+        before_config=path.read_bytes();governance=driver.LedgerCampaignGovernance(automation,gap)
+        package_admission=governance.admit('package');monkeypatch.setenv('PX_RELEASE_ADMISSION_EVENT_ID',package_admission['event_id'])
+        journal=driver.Journal(automation);journal.start('package',admission_event_id=package_admission['event_id'],gap_id=gap)
+        effects.execute('package',stage);effects.verify('package',stage)
+        observed=Config.load(path)
+        assert observed.artifact_state == 'observed_current' and observed.install_state == 'planned'
+        assert observed.artifact_sha256 == hashlib.sha256(stage.artifact.read_bytes()).hexdigest()
+        package_path=stage.evidence_dir/f'{stage.candidate_id}-package.json';original=package_path.read_bytes()
+        signed=json.loads(original);assert signed['artifact_rebuilt'] is True and signed['artifact_touched'] is True
+        unsigned=dict(signed);unsigned.pop('authentication');package_path.write_text(json.dumps(unsigned))
+        with pytest.raises(PermissionError):Config.load(path)
+        package_path.write_bytes(original)
+        wrong=authority.verify_receipt(signed);wrong['claim_id']='unrelated-native-claim'
+        package_path.write_text(json.dumps(authority.sign_receipt(wrong)))
+        with pytest.raises(OwnerBlocked,match='native stage/source'):Config.load(path)
+        package_path.write_bytes(original)
+        journal.finish('package',passed=True,details={'fixture_only':True});governance.settle('package',package_admission,passed=True)
+        install_admission=governance.admit('install');monkeypatch.setenv('PX_RELEASE_ADMISSION_EVENT_ID',install_admission['event_id'])
+        private=private_installation_root(stage)
+        monkeypatch.delenv('PX_RELEASE_INSTALL_ADMISSION_EVENT_ID',raising=False)
+        with pytest.raises(PermissionError):effects.execute('install',observed)
+        assert not private.exists()
+        require_release_admission(stage.root,install_admission['install_event_id'],(('install',str(private)),))
+        with pytest.raises(PermissionError):
+            require_release_admission(stage.root,install_admission['event_id'],(('install',str(private)),))
+        monkeypatch.setenv('PX_RELEASE_INSTALL_ADMISSION_EVENT_ID',install_admission['install_event_id'])
+        effects.execute('install',observed);effects.verify('install',observed)
+        installed=Config.load(path);assert installed.install_state == 'observed_current'
+        receipt=json.loads((stage.evidence_dir/f'{stage.candidate_id}-install.json').read_text())
+        assert receipt['machine_mutated'] is True and receipt['install_command_executed'] is True
+        assert receipt['installed_file_count'] == installed.installable_entry_count
+        assert path.read_bytes() == before_config
+        assert calls == ['package-build','install-realize','install-list']
+        current=driver.current_observed_configuration(automation)
+        assert current.artifact_sha256 == installed.artifact_sha256
+        for label in ('package','install'):
+            native=__import__('scripts.run_release_stage_owner',fromlist=['release']).release(installed)
+>           body=driver._validate_stage_receipt(current,(stage.evidence_dir/f'{stage.candidate_id}-{label}.json').relative_to(stage.root).as_posix(),
+                label=label,identity=native['identity'],expected_claim_id=native['stages'][label]['claim_id'])
+
+tests\test_release_stage_owner.py:1332: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\run_release_candidate.py:799: in _validate_stage_receipt
+    path = _evidence_file(config, reference, f"{label}_receipt")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+config = Config(root=WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-p463zuss/pytest-of-Ben/pytes...son', 'sha256': '39ce5de443ea5a74faa740d4c37276c48a52eebb5f2b8bc484157337951e82bb'}, artifact_state='observed_current')
+value = 'evidence/unit-release/disposable-unit-release-package.json'
+label = 'package_receipt'
+
+    def _evidence_file(config: Config, value: object, label: str) -> Path:
+        if not isinstance(value, dict):
+>           raise AutomationBlocked(f"{label} must be a path/hash object")
+E           scripts.run_release_candidate.AutomationBlocked: package_receipt must be a path/hash object
+
+scripts\run_release_candidate.py:748: AutomationBlocked
+=========================== short test summary info ===========================
+FAILED tests/test_release_stage_owner.py::test_current_realization_build_install_and_authenticated_readback
+1 failed, 54 deselected in 3.57s
+

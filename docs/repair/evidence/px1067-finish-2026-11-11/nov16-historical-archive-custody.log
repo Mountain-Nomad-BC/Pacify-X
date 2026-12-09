@@ -1,0 +1,27 @@
+{"snapshot": "archive-custody-full-tree-1", "enumerated_files": 395037, "directories_and_links": 84243}
+
+Traceback (most recent call last):
+  File "C:\Users\Ben\Documents\bootstrap_project\Pacify-X\.tmp\px1067-nov16-relocate-archive.py", line 69, in <module>
+    first,p1=snapshot('archive-custody-full-tree-1');second,p2=snapshot('archive-custody-full-tree-2')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ben\Documents\bootstrap_project\Pacify-X\.tmp\px1067-nov16-relocate-archive.py", line 62, in snapshot
+    with ThreadPoolExecutor(max_workers=16) as workers:rows.extend(workers.map(image,files,chunksize=64))
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ben\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ben\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ben\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ben\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\Ben\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ben\Documents\bootstrap_project\Pacify-X\.tmp\px1067-nov16-relocate-archive.py", line 56, in image
+    assert (info.st_size,info.st_mtime_ns,info.st_ino)==(opened.st_size,opened.st_mtime_ns,opened.st_ino),relative
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: .agentic_engineering_os_px/diagnostics/hardware-dashboard-cache.json

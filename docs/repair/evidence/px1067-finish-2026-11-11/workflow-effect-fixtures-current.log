@@ -1,0 +1,275 @@
+..............FFF........F..........                                     [100%]
+================================== FAILURES ===================================
+_ test_group_effect_binding_requires_complete_native_provider_effects[write-workspace:group] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-v7yel5sd/pytest-of-Ben/pytest-0/test_group_effect_binding_requ0')
+effect = 'write', scope = 'workspace:group'
+
+    @pytest.mark.parametrize("effect,scope", [("write", "workspace:group"), ("execute", "runtime")])
+    def test_group_effect_binding_requires_complete_native_provider_effects(tmp_path, effect, scope):
+        from runtime.workflow_worker import _verify_group_workflow_effect_receipt
+>       plan, fixture = _signed_group_effect_admission_fixture(tmp_path, [(effect, scope)])
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_workflow_worker.py:270: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_workflow_worker.py:257: in _signed_group_effect_admission_fixture
+    fixture = workflow_group_fixture(tmp_path, plan, group, claims=declared)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\workflow_group_owner_fixture.py:43: in workflow_group_fixture
+    authority.register_authority_transaction((binding,), grants, {binding.binding_id: "model-group"})
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <runtime.studio_authority.StudioAuthorityStore object at 0x0000022079AEA710>
+bindings = (CapabilityBinding(binding_id='binding:workflow-group', subject_kind='workflow', subject_id='workflow:effect', capabil...ace=None, cost_policy='non-billable', egress_policy='deny', state='admitted', evidence_refs=('unit:workflow-group',)),)
+grants = (EffectGrant(grant_id='grant:workflow-effect:0', subject_id='workflow:effect', effects=('write',), scope_roots=('works...oup',), approved_by='human:owner', evidence_refs=('unit:workflow-exact-effect',), expires_utc=None, state='admitted'),)
+executors = {'binding:workflow-group': 'model-group'}
+
+    def register_authority_transaction(
+        self,
+        bindings: tuple[CapabilityBinding, ...],
+        grants: tuple[EffectGrant, ...],
+        executors: Mapping[str, str] | None = None,
+    ) -> dict[str, object]:
+        """Publish one fully prevalidated authority set with compensating rollback."""
+        executor_map = {str(key): str(value) for key, value in (executors or {}).items()}
+        grant_map = {grant.grant_id: grant for grant in grants}
+        binding_map = {binding.binding_id: binding for binding in bindings}
+        if len(grant_map) != len(grants) or len(binding_map) != len(bindings):
+            raise ValueError("authority transaction contains duplicate identities")
+        if any(grant.state != "admitted" for grant in grants):
+            raise ValueError("authority transaction contains a non-admitted grant")
+        if any(binding.state != "admitted" for binding in bindings):
+            raise ValueError("authority transaction contains a non-admitted binding")
+        subjects = {grant.subject_id for grant in grants} | {binding.subject_id for binding in bindings}
+        if len(subjects) != 1:
+            raise ValueError("authority transaction must belong to exactly one subject")
+        capability_records: dict[str, dict[str, object]] = {}
+        referenced_grants: set[str] = set()
+        for binding in bindings:
+            referenced = [grant_map.get(grant_id) for grant_id in binding.effect_grant_ids]
+            if not referenced or any(grant is None for grant in referenced):
+                raise ValueError(f"binding references a grant outside this transaction: {binding.binding_id}")
+            if any(grant.subject_id != binding.subject_id for grant in referenced if grant):
+                raise ValueError(f"binding/grant subject mismatch: {binding.binding_id}")
+            referenced_grants.update(binding.effect_grant_ids)
+            effects = sorted({effect for grant in referenced if grant for effect in grant.effects})
+            identity = f"{binding.capability_id}@{binding.capability_version}"
+            record = {
+                "capability_id": binding.capability_id,
+                "version": binding.capability_version,
+                "effects": effects,
+                "state": "admitted",
+                "approved_by": next(grant.approved_by for grant in referenced if grant),
+            }
+            prior = capability_records.get(identity)
+            if prior is not None and prior != record:
+                raise ValueError(f"one capability version has conflicting authority definitions: {identity}")
+            capability_records[identity] = record
+            adapter = executor_map.get(binding.binding_id)
+            if adapter is not None and adapter not in {"identity", "increment", "double", "fail", "sleep"}:
+>               raise ValueError(f"workflow executor adapter is not in the closed registry: {adapter}")
+E               ValueError: workflow executor adapter is not in the closed registry: model-group
+
+runtime\studio_authority.py:387: ValueError
+_ test_group_effect_binding_requires_complete_native_provider_effects[execute-runtime] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-v7yel5sd/pytest-of-Ben/pytest-0/test_group_effect_binding_requ1')
+effect = 'execute', scope = 'runtime'
+
+    @pytest.mark.parametrize("effect,scope", [("write", "workspace:group"), ("execute", "runtime")])
+    def test_group_effect_binding_requires_complete_native_provider_effects(tmp_path, effect, scope):
+        from runtime.workflow_worker import _verify_group_workflow_effect_receipt
+>       plan, fixture = _signed_group_effect_admission_fixture(tmp_path, [(effect, scope)])
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_workflow_worker.py:270: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_workflow_worker.py:257: in _signed_group_effect_admission_fixture
+    fixture = workflow_group_fixture(tmp_path, plan, group, claims=declared)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\workflow_group_owner_fixture.py:43: in workflow_group_fixture
+    authority.register_authority_transaction((binding,), grants, {binding.binding_id: "model-group"})
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <runtime.studio_authority.StudioAuthorityStore object at 0x0000022079BAC110>
+bindings = (CapabilityBinding(binding_id='binding:workflow-group', subject_kind='workflow', subject_id='workflow:effect', capabil...ace=None, cost_policy='non-billable', egress_policy='deny', state='admitted', evidence_refs=('unit:workflow-group',)),)
+grants = (EffectGrant(grant_id='grant:workflow-effect:0', subject_id='workflow:effect', effects=('execute',), scope_roots=('runtime',), approved_by='human:owner', evidence_refs=('unit:workflow-exact-effect',), expires_utc=None, state='admitted'),)
+executors = {'binding:workflow-group': 'model-group'}
+
+    def register_authority_transaction(
+        self,
+        bindings: tuple[CapabilityBinding, ...],
+        grants: tuple[EffectGrant, ...],
+        executors: Mapping[str, str] | None = None,
+    ) -> dict[str, object]:
+        """Publish one fully prevalidated authority set with compensating rollback."""
+        executor_map = {str(key): str(value) for key, value in (executors or {}).items()}
+        grant_map = {grant.grant_id: grant for grant in grants}
+        binding_map = {binding.binding_id: binding for binding in bindings}
+        if len(grant_map) != len(grants) or len(binding_map) != len(bindings):
+            raise ValueError("authority transaction contains duplicate identities")
+        if any(grant.state != "admitted" for grant in grants):
+            raise ValueError("authority transaction contains a non-admitted grant")
+        if any(binding.state != "admitted" for binding in bindings):
+            raise ValueError("authority transaction contains a non-admitted binding")
+        subjects = {grant.subject_id for grant in grants} | {binding.subject_id for binding in bindings}
+        if len(subjects) != 1:
+            raise ValueError("authority transaction must belong to exactly one subject")
+        capability_records: dict[str, dict[str, object]] = {}
+        referenced_grants: set[str] = set()
+        for binding in bindings:
+            referenced = [grant_map.get(grant_id) for grant_id in binding.effect_grant_ids]
+            if not referenced or any(grant is None for grant in referenced):
+                raise ValueError(f"binding references a grant outside this transaction: {binding.binding_id}")
+            if any(grant.subject_id != binding.subject_id for grant in referenced if grant):
+                raise ValueError(f"binding/grant subject mismatch: {binding.binding_id}")
+            referenced_grants.update(binding.effect_grant_ids)
+            effects = sorted({effect for grant in referenced if grant for effect in grant.effects})
+            identity = f"{binding.capability_id}@{binding.capability_version}"
+            record = {
+                "capability_id": binding.capability_id,
+                "version": binding.capability_version,
+                "effects": effects,
+                "state": "admitted",
+                "approved_by": next(grant.approved_by for grant in referenced if grant),
+            }
+            prior = capability_records.get(identity)
+            if prior is not None and prior != record:
+                raise ValueError(f"one capability version has conflicting authority definitions: {identity}")
+            capability_records[identity] = record
+            adapter = executor_map.get(binding.binding_id)
+            if adapter is not None and adapter not in {"identity", "increment", "double", "fail", "sleep"}:
+>               raise ValueError(f"workflow executor adapter is not in the closed registry: {adapter}")
+E               ValueError: workflow executor adapter is not in the closed registry: model-group
+
+runtime\studio_authority.py:387: ValueError
+_ test_group_effect_binding_accepts_complete_signed_plan_and_rejects_rebinding _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-v7yel5sd/pytest-of-Ben/pytest-0/test_group_effect_binding_acce0')
+
+    def test_group_effect_binding_accepts_complete_signed_plan_and_rejects_rebinding(tmp_path):
+        from runtime.workflow_worker import _verify_group_workflow_effect_receipt
+>       plan, fixture = _signed_group_effect_admission_fixture(tmp_path)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_workflow_worker.py:278: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_workflow_worker.py:257: in _signed_group_effect_admission_fixture
+    fixture = workflow_group_fixture(tmp_path, plan, group, claims=declared)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\workflow_group_owner_fixture.py:43: in workflow_group_fixture
+    authority.register_authority_transaction((binding,), grants, {binding.binding_id: "model-group"})
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <runtime.studio_authority.StudioAuthorityStore object at 0x000002207B704710>
+bindings = (CapabilityBinding(binding_id='binding:workflow-group', subject_kind='workflow', subject_id='workflow:effect', capabil...ace=None, cost_policy='non-billable', egress_policy='deny', state='admitted', evidence_refs=('unit:workflow-group',)),)
+grants = (EffectGrant(grant_id='grant:workflow-effect:0', subject_id='workflow:effect', effects=('execute',), scope_roots=('run...ents',), approved_by='human:owner', evidence_refs=('unit:workflow-exact-effect',), expires_utc=None, state='admitted'))
+executors = {'binding:workflow-group': 'model-group'}
+
+    def register_authority_transaction(
+        self,
+        bindings: tuple[CapabilityBinding, ...],
+        grants: tuple[EffectGrant, ...],
+        executors: Mapping[str, str] | None = None,
+    ) -> dict[str, object]:
+        """Publish one fully prevalidated authority set with compensating rollback."""
+        executor_map = {str(key): str(value) for key, value in (executors or {}).items()}
+        grant_map = {grant.grant_id: grant for grant in grants}
+        binding_map = {binding.binding_id: binding for binding in bindings}
+        if len(grant_map) != len(grants) or len(binding_map) != len(bindings):
+            raise ValueError("authority transaction contains duplicate identities")
+        if any(grant.state != "admitted" for grant in grants):
+            raise ValueError("authority transaction contains a non-admitted grant")
+        if any(binding.state != "admitted" for binding in bindings):
+            raise ValueError("authority transaction contains a non-admitted binding")
+        subjects = {grant.subject_id for grant in grants} | {binding.subject_id for binding in bindings}
+        if len(subjects) != 1:
+            raise ValueError("authority transaction must belong to exactly one subject")
+        capability_records: dict[str, dict[str, object]] = {}
+        referenced_grants: set[str] = set()
+        for binding in bindings:
+            referenced = [grant_map.get(grant_id) for grant_id in binding.effect_grant_ids]
+            if not referenced or any(grant is None for grant in referenced):
+                raise ValueError(f"binding references a grant outside this transaction: {binding.binding_id}")
+            if any(grant.subject_id != binding.subject_id for grant in referenced if grant):
+                raise ValueError(f"binding/grant subject mismatch: {binding.binding_id}")
+            referenced_grants.update(binding.effect_grant_ids)
+            effects = sorted({effect for grant in referenced if grant for effect in grant.effects})
+            identity = f"{binding.capability_id}@{binding.capability_version}"
+            record = {
+                "capability_id": binding.capability_id,
+                "version": binding.capability_version,
+                "effects": effects,
+                "state": "admitted",
+                "approved_by": next(grant.approved_by for grant in referenced if grant),
+            }
+            prior = capability_records.get(identity)
+            if prior is not None and prior != record:
+                raise ValueError(f"one capability version has conflicting authority definitions: {identity}")
+            capability_records[identity] = record
+            adapter = executor_map.get(binding.binding_id)
+            if adapter is not None and adapter not in {"identity", "increment", "double", "fail", "sleep"}:
+>               raise ValueError(f"workflow executor adapter is not in the closed registry: {adapter}")
+E               ValueError: workflow executor adapter is not in the closed registry: model-group
+
+runtime\studio_authority.py:387: ValueError
+___________ test_signed_approval_runs_real_nodes_and_cannot_replay ____________
+
+isolated = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-v7yel5sd/pytest-of-Ben/pytest-0/test_signed_approval_runs_real0/project')
+
+    def test_signed_approval_runs_real_nodes_and_cannot_replay(isolated):
+        definition, bindings, grants = fixture()
+        studio = WorkflowStudio(isolated)
+        studio.save_revision(definition)
+        studio.register_authority(bindings, grants, {bindings[0].binding_id: "increment", bindings[1].binding_id: "double"})
+        studio.validate_and_admit(definition)
+        payload = {**json.loads(json.dumps(asdict(definition))), "node_id": "node:two"}
+        proof = approval_proof(isolated, "workflow", "approve", payload)
+        request = {**payload, "approval_capability": proof}
+>       result = studio_operation(isolated, "workflow", "approve", request)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_workflow_approval_boundary.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+runtime\studio_api.py:1342: in studio_operation
+    studio = WorkflowStudio(root, gremlin_runtime=_host_gremlin_composition(root))
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+runtime\studio_api.py:930: in _host_gremlin_composition
+    verifier = resolve_recovery_verifier_from_environment()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def resolve_recovery_verifier_from_environment():
+        """Resolve the host-supplied independent recovery verifier adapter.
+    
+        Gremlin composition refuses to sign containment without an independent
+        recovery verifier. The host supplies the concrete adapter module through an
+        admitted environment binding (``module:attribute``); a local token, a JSON
+        blob, or a synthetic callable is never an independent human authenticator.
+        An absent binding is an explicit unavailable state, not a substituted one.
+        """
+        import importlib
+        import os as _os
+        specification = _os.environ.get(RECOVERY_VERIFIER_ENVIRONMENT, "")
+        if not specification.strip():
+            return None
+        module_name, separator, attribute = specification.partition(":")
+        if (
+            not separator
+            or not module_name.strip()
+            or not attribute.strip()
+        ):
+>           raise ValueError(
+                RECOVERY_VERIFIER_ENVIRONMENT + " must bind 'module:attribute'"
+            )
+E           ValueError: PX_GREMLIN_RECOVERY_VERIFIER must bind 'module:attribute'
+
+runtime\gremlin\host_configuration.py:40: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_workflow_worker.py::test_group_effect_binding_requires_complete_native_provider_effects[write-workspace:group]
+FAILED tests/test_workflow_worker.py::test_group_effect_binding_requires_complete_native_provider_effects[execute-runtime]
+FAILED tests/test_workflow_worker.py::test_group_effect_binding_accepts_complete_signed_plan_and_rejects_rebinding
+FAILED tests/test_workflow_approval_boundary.py::test_signed_approval_runs_real_nodes_and_cannot_replay
+4 failed, 32 passed in 4.79s
+

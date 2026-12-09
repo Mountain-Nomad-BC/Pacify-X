@@ -1,0 +1,130 @@
+{
+  "producer": "runtime/evidence_custody.py",
+  "current_sha256": "64137279f71d7a145bb1484693a989483aa39491a1f12690535dbe4932688010",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "owned_ephemeral_reclamation",
+    "sha256": "e960f5e7ee3bfa448c9af666174dae83fa24a11e4cdbcf518db77713149d93d1"
+  },
+  "imports": [
+    "from .bounded_walk import _is_junction",
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "from typing import Any, Iterable, Mapping",
+    "from uuid import uuid4",
+    "import hashlib",
+    "import json",
+    "import os",
+    "import shutil",
+    "import stat",
+    "import zipfile"
+  ],
+  "candidate_calls": [
+    {
+      "line": 62,
+      "expression": "output_dir.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 63,
+      "expression": "work_dir.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 77,
+      "expression": "bundle.open(\"rb\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 84,
+      "expression": "target.write_bytes(data)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 219,
+      "expression": "output_dir.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 224,
+      "expression": "bundle.open(\"xb\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 226,
+      "expression": "stream.write((asset_dir / str(chunk[\"filename\"])).read_bytes())",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 229,
+      "expression": "prepared.mkdir()",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 239,
+      "expression": "row.filename.replace(\"\\\\\", \"/\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 266,
+      "expression": "row.filename.replace(\"\\\\\", \"/\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 268,
+      "expression": "target.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 270,
+      "expression": "target.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 271,
+      "expression": "archive.open(row)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 271,
+      "expression": "target.open(\"xb\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 273,
+      "expression": "destination.write(data)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 274,
+      "expression": "os.replace(prepared, output_dir)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 284,
+      "expression": "bundle.unlink()",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 286,
+      "expression": "shutil.rmtree(prepared)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "reachable-pins/runtime__evidence_custody",
+  "reviewed_revision": "b6d09e69eb65fb2ba3eb71ed527abd85be2619d0",
+  "reviewed_sha256": "e960f5e7ee3bfa448c9af666174dae83fa24a11e4cdbcf518db77713149d93d1",
+  "reviewed_blob_exact": true,
+  "diff_sha256": "8296dada415c70089c852b3ca4f40f9a96bd211279ab7ae45c3ad3bc686409d2",
+  "lf_normalized_equal": false,
+  "in_retained_unresolved_set": true
+}

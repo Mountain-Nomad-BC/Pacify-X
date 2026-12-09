@@ -1,0 +1,46 @@
+{
+  "producer": "runtime/semantic_prefreeze_census.py",
+  "current_sha256": "ef1053548d870093f42fdc8186722a7eb01ad8efc81d9caa81f47f6a22e398ee",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "read_only_classifier",
+    "sha256": "607ca2fb46ec044a1073a1281e1f0bf78b421fecd4b6a250721fcc242aff90cf"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from collections import Counter, defaultdict",
+    "from pathlib import Path",
+    "from runtime.semantic_entity_worthiness import assess_entity_worthiness, build_exclusion_ledger",
+    "from runtime.semantic_evidence_graph import DEFAULT_WEIGHTS, EvidenceGraph, build_evidence_graph, measure_weights",
+    "from runtime.semantic_surfaces import collect_corpus_snapshot",
+    "from runtime.semantic_taxonomy import AMBIGUOUS, KIND_VOCABULARY, NOVEL_TERM, OUTCOMES, RESOLVED, SUBJECT_CANDIDATES, TAXONOMY_SCHEMA, UNRESOLVED, SurfaceEntity, canonical_term, tokenize",
+    "from typing import Any",
+    "import json",
+    "import math",
+    "import random"
+  ],
+  "candidate_calls": [
+    {
+      "line": 81,
+      "expression": "entity.source_path.replace(\"/\", \" \").replace(\".\", \" \")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 81,
+      "expression": "entity.source_path.replace(\"/\", \" \")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/runtime__semantic_prefreeze_census",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

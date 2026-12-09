@@ -1,0 +1,58 @@
+--- a/extension/src/agentHarness/harnessController.js
++++ b/extension/src/agentHarness/harnessController.js
+@@ -255,6 +255,7 @@
+   }
+ 
+   async sendMeshTurn(input) {
++    await this.refreshWorkers?.();
+     const branchRequests = Array.isArray(input.branches) ? input.branches : [];
+     if (branchRequests.length < 1 || branchRequests.length > 12) throw new Error('mesh-requires-1..12-branches');
+     const task = input.taskId ? this.taskStore.requireTask(input.taskId) : this.createTask(input);
+--- a/extension/tests/agent-service-model-selection.test.js
++++ b/extension/tests/agent-service-model-selection.test.js
+@@ -8,6 +8,45 @@
+ const { ContextCompiler } = require("../src/agentHarness/contextCompiler");
+ const { TinyLibrarian } = require("../src/agentHarness/tinyLibrarian");
+ const { CanonicalEventBus } = require("../src/agentHarness/eventBus");
++
++const meshRefreshInput = () => ({goal:"verify current mesh admission", message:"hello", mode:"ASK",
++  maxEffectClass:"READ_ONLY", contextBudgetTokens:2000,
++  branches:[{serviceId:"service-a",modelId:"auto",workerId:"auto"}]});
++
++test("mesh refresh failure prevents task creation and adapter dispatch", async () => {
++  const {host,calls} = setup();
++  host.refreshWorkers = async () => { throw new Error("controlled-refresh-failure"); };
++  await assert.rejects(host.sendMeshTurn(meshRefreshInput()), /controlled-refresh-failure/);
++  assert.deepEqual(calls, []);
++  assert.equal(host.taskStore.listTasks().length, 0);
++  assert.equal(host.active.size, 0);
++});
++
++test("mesh refresh revocation is applied before selecting a worker", async () => {
++  const {host,calls} = setup();
++  let refreshed = 0;
++  host.refreshWorkers = async () => {
++    refreshed++;
++    host.workerRegistry.register({...host.workerRegistry.get("a"),enabled:false}, host.workerRegistry.adapter("a"));
++  };
++  const result = await host.sendMeshTurn(meshRefreshInput());
++  assert.equal(refreshed, 1);
++  assert.equal(result.convergence.completedCount, 1);
++  assert.deepEqual(calls.map(call => call[0]), ["b"]);
++});
++
++test("mesh refresh acknowledgment precedes all provider dispatch", async () => {
++  const {host,calls} = setup();
++  let release;
++  host.refreshWorkers = () => new Promise(resolve => { release = resolve; });
++  const turn = host.sendMeshTurn(meshRefreshInput());
++  try {
++    await new Promise(resolve => setImmediate(resolve));
++    assert.deepEqual(calls, []);
++    assert.equal(host.taskStore.listTasks().length, 0);
++  } finally { release?.(); await turn; }
++  assert.equal(calls.length, 1);
++});
+ 
+ function setup({huge=false, exhausted=false, streamed=false, late=false}={}) {
+   let failedCallback=null; const toolHandles=[]; const calls=[]; const registry=new WorkerRegistry();

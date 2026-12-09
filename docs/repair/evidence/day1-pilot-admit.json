@@ -1,0 +1,25 @@
+{
+  "gap_id": "PX-OS-1067",
+  "session_id": "day1-pilot-live-20261101",
+  "authority": "Owner instruction to proceed. Scope: exercise the accepted output-root contract against real producer source by building the containment evidence the contract requires, and verify the contract end to end on fixtures derived from that real source. No grant is issued and no producer is registered or classified.",
+  "checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036458",
+  "expires_utc": "2026-11-04T06:06:22Z",
+  "expected_effect": "The contract is validated against the two eligible producers' actual mutation sites rather than only synthetic fixtures; any gap in the contract that real source exposes is found now, before a grant is issued.",
+  "rollback": "Delete the validation record and any test added. No registry, source or classification change is part of this session.",
+  "effect_scopes": [
+    {"effect": "read", "scope": ["C:/Users/Ben/Documents/bootstrap_project/Pacify-X"]},
+    {"effect": "write", "scope": [
+      "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/tests",
+      "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair/evidence"
+    ]},
+    {"effect": "execute", "scope": [
+      "Contract validation against real producer mutation sites, focused tests, ledger checkpoint and close; no grant, no registration, no classification, no registry publication, no source change to producers, no commit/stage/push/merge/reset, no certification"
+    ]}
+  ],
+  "evidence": [
+    {
+      "claim": "Two producers satisfy every contract term: scripts/quarantine_paths.py and scripts/rollout/compare_trees.py.",
+      "reference": "docs/repair/evidence/day1-b6-pilot-corrected.md"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+import ast, sys
+from pathlib import Path
+sys.path.insert(0,".")
+from runtime.effect_surface import _stream_effect_resolver
+src = Path("scripts/attest_operational_card_evidence.py").read_text(encoding="utf-8-sig")
+tree = ast.parse(src)
+resolver = _stream_effect_resolver(tree)
+for node in ast.walk(tree):
+    if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == "open":
+        print(node.lineno, "|", ast.unparse(node)[:80], "->", resolver(node))

@@ -1,0 +1,141 @@
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+_ test_capacity_ledger_corruption_never_becomes_available_capacity[truncated] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-gpzq2xrc/pytest-of-Ben/pytest-0/test_capacity_ledger_corruptio0')
+damage = 'truncated'
+
+    @pytest.mark.parametrize("damage", ["truncated", "wrong-schema", "invalid-active", "negative-reservation"])
+    def test_capacity_ledger_corruption_never_becomes_available_capacity(tmp_path, damage):
+        import json
+    
+        workload = _workload()
+        benchmark = _benchmark(workload)
+        placement = route_hardware(_plan(benchmark.revision), workload=workload,
+                                   hardware=_hardware(), benchmark=benchmark)
+        ledger = PlacementCapacityLedger(tmp_path)
+        reservation = ledger.reserve(placement, run_id="existing-run")
+        state = json.loads(ledger.state_path.read_text())
+        if damage == "truncated":
+            image = b'{"active":'
+        else:
+            if damage == "wrong-schema":
+                state["schema_version"] = "unsupported"
+            elif damage == "invalid-active":
+                state["active"] = []
+            else:
+                row = state["active"][reservation["reservation_id"]]
+                row["reserved_bytes"] = -placement["available_capacity_bytes"]
+                row["reservation_sha256"] = _hash({k: v for k, v in row.items() if k != "reservation_sha256"})
+            image = json.dumps(state).encode("utf-8")
+        ledger.state_path.write_bytes(image)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_execution_placement.py:342: Failed
+_ test_capacity_ledger_corruption_never_becomes_available_capacity[wrong-schema] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-gpzq2xrc/pytest-of-Ben/pytest-0/test_capacity_ledger_corruptio1')
+damage = 'wrong-schema'
+
+    @pytest.mark.parametrize("damage", ["truncated", "wrong-schema", "invalid-active", "negative-reservation"])
+    def test_capacity_ledger_corruption_never_becomes_available_capacity(tmp_path, damage):
+        import json
+    
+        workload = _workload()
+        benchmark = _benchmark(workload)
+        placement = route_hardware(_plan(benchmark.revision), workload=workload,
+                                   hardware=_hardware(), benchmark=benchmark)
+        ledger = PlacementCapacityLedger(tmp_path)
+        reservation = ledger.reserve(placement, run_id="existing-run")
+        state = json.loads(ledger.state_path.read_text())
+        if damage == "truncated":
+            image = b'{"active":'
+        else:
+            if damage == "wrong-schema":
+                state["schema_version"] = "unsupported"
+            elif damage == "invalid-active":
+                state["active"] = []
+            else:
+                row = state["active"][reservation["reservation_id"]]
+                row["reserved_bytes"] = -placement["available_capacity_bytes"]
+                row["reservation_sha256"] = _hash({k: v for k, v in row.items() if k != "reservation_sha256"})
+            image = json.dumps(state).encode("utf-8")
+        ledger.state_path.write_bytes(image)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_execution_placement.py:342: Failed
+_ test_capacity_ledger_corruption_never_becomes_available_capacity[invalid-active] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-gpzq2xrc/pytest-of-Ben/pytest-0/test_capacity_ledger_corruptio2')
+damage = 'invalid-active'
+
+    @pytest.mark.parametrize("damage", ["truncated", "wrong-schema", "invalid-active", "negative-reservation"])
+    def test_capacity_ledger_corruption_never_becomes_available_capacity(tmp_path, damage):
+        import json
+    
+        workload = _workload()
+        benchmark = _benchmark(workload)
+        placement = route_hardware(_plan(benchmark.revision), workload=workload,
+                                   hardware=_hardware(), benchmark=benchmark)
+        ledger = PlacementCapacityLedger(tmp_path)
+        reservation = ledger.reserve(placement, run_id="existing-run")
+        state = json.loads(ledger.state_path.read_text())
+        if damage == "truncated":
+            image = b'{"active":'
+        else:
+            if damage == "wrong-schema":
+                state["schema_version"] = "unsupported"
+            elif damage == "invalid-active":
+                state["active"] = []
+            else:
+                row = state["active"][reservation["reservation_id"]]
+                row["reserved_bytes"] = -placement["available_capacity_bytes"]
+                row["reservation_sha256"] = _hash({k: v for k, v in row.items() if k != "reservation_sha256"})
+            image = json.dumps(state).encode("utf-8")
+        ledger.state_path.write_bytes(image)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_execution_placement.py:342: Failed
+_ test_capacity_ledger_corruption_never_becomes_available_capacity[negative-reservation] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-gpzq2xrc/pytest-of-Ben/pytest-0/test_capacity_ledger_corruptio3')
+damage = 'negative-reservation'
+
+    @pytest.mark.parametrize("damage", ["truncated", "wrong-schema", "invalid-active", "negative-reservation"])
+    def test_capacity_ledger_corruption_never_becomes_available_capacity(tmp_path, damage):
+        import json
+    
+        workload = _workload()
+        benchmark = _benchmark(workload)
+        placement = route_hardware(_plan(benchmark.revision), workload=workload,
+                                   hardware=_hardware(), benchmark=benchmark)
+        ledger = PlacementCapacityLedger(tmp_path)
+        reservation = ledger.reserve(placement, run_id="existing-run")
+        state = json.loads(ledger.state_path.read_text())
+        if damage == "truncated":
+            image = b'{"active":'
+        else:
+            if damage == "wrong-schema":
+                state["schema_version"] = "unsupported"
+            elif damage == "invalid-active":
+                state["active"] = []
+            else:
+                row = state["active"][reservation["reservation_id"]]
+                row["reserved_bytes"] = -placement["available_capacity_bytes"]
+                row["reservation_sha256"] = _hash({k: v for k, v in row.items() if k != "reservation_sha256"})
+            image = json.dumps(state).encode("utf-8")
+        ledger.state_path.write_bytes(image)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_execution_placement.py:342: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_execution_placement.py::test_capacity_ledger_corruption_never_becomes_available_capacity[truncated]
+FAILED tests/test_execution_placement.py::test_capacity_ledger_corruption_never_becomes_available_capacity[wrong-schema]
+FAILED tests/test_execution_placement.py::test_capacity_ledger_corruption_never_becomes_available_capacity[invalid-active]
+FAILED tests/test_execution_placement.py::test_capacity_ledger_corruption_never_becomes_available_capacity[negative-reservation]
+4 failed, 11 deselected in 0.88s
+

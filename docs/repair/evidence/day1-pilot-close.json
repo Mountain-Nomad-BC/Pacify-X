@@ -1,0 +1,21 @@
+{
+  "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036460",
+  "evidence": [
+    {
+      "claim": "The output-root contract was exercised against the two eligible producers' real mutation sites, not only synthetic fixtures. One real gap found and fixed before any grant: the authorized root was treated as contained in itself, so a directory root would have authorized writing onto the root entry. Containment now requires a destination strictly below the root, with a named regression test (17 output-root tests).",
+      "reference": "docs/repair/evidence/day1-b6-contract-validation.md"
+    },
+    {
+      "claim": "No grant issued, no producer registered or classified, no registry published. Testing the contract does not create authority to use it.",
+      "reference": "docs/repair/evidence/day1-b6-pilot-corrected.md"
+    },
+    {
+      "claim": "Validation: 49 passed, 1 failed (expected effect-surface gate). No source outside runtime/output_roots.py and its test changed.",
+      "reference": "docs/repair/evidence/day1-pilot-tests.log"
+    }
+  ],
+  "gap_id": "PX-OS-1067",
+  "outcome": "completed",
+  "outcome_note": "Scope completed: the accepted output-root contract is now validated against real producer source and one genuine containment gap was closed before it could reach a grant. The gap remains blocked on B6 (one owner grant naming root, retention class and granting authority), B7 (four runtime-state ownership questions), B2 (provider product decision), B5 (population ADR registration) and the held B4 retirement mutation. Ledger schema admits only completed/cancelled/superseded; partial/blocked is recorded here and in the checkpoint.",
+  "session_id": "day1-pilot-live-20261101"
+}

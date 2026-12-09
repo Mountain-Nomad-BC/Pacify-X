@@ -1,0 +1,47 @@
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+____________ test_vsix_packaging_has_one_current_generated_bundle _____________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-2l66ijp8/pytest-of-Ben/pytest-0/test_vsix_packaging_has_one_cu0')
+
+    def test_vsix_packaging_has_one_current_generated_bundle(tmp_path):
+        import zipfile
+        extension, completed = _run_vsix_fixture(tmp_path, 'duplicate')
+        assert completed.returncode == 0, completed.stderr
+        with zipfile.ZipFile(extension / 'dist/z-fixture-0.1.0.vsix') as archive:
+            names = archive.namelist()
+>           assert len(names) == len(set(names))
+E           AssertionError: assert 6 == 5
+E            +  where 6 = len(['[Content_Types].xml', 'extension.vsixmanifest', 'extension/package.json', 'extension/src/extension.bundle.js', 'extension/src/extension.bundle.js', 'extension/src/extension.js'])
+E            +  and   5 = len({'[Content_Types].xml', 'extension.vsixmanifest', 'extension/package.json', 'extension/src/extension.bundle.js', 'extension/src/extension.js'})
+E            +    where {'[Content_Types].xml', 'extension.vsixmanifest', 'extension/package.json', 'extension/src/extension.bundle.js', 'extension/src/extension.js'} = set(['[Content_Types].xml', 'extension.vsixmanifest', 'extension/package.json', 'extension/src/extension.bundle.js', 'extension/src/extension.bundle.js', 'extension/src/extension.js'])
+
+tests\test_release_stage_owner.py:1090: AssertionError
+_______________ test_vsix_packaging_preserves_a_racing_artifact _______________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-2l66ijp8/pytest-of-Ben/pytest-0/test_vsix_packaging_preserves_0')
+
+    def test_vsix_packaging_preserves_a_racing_artifact(tmp_path):
+        extension, completed = _run_vsix_fixture(tmp_path, 'race')
+>       assert completed.returncode != 0
+E       assert 0 != 0
+E        +  where 0 = CompletedProcess(args=['C:\\Program Files\\nodejs\\node.EXE', '-e', "\nconst fs = require('node:fs');\nconst path = re...ion\\dist\\z-fixture-0.1.0.vsix\nSHA256 ef14f2500a9add249eb275a6db52e727e75d1a1a0bde19173bd2386eaeca161b\n', stderr='').returncode
+
+tests\test_release_stage_owner.py:1098: AssertionError
+_______ test_vsix_packaging_refuses_incomplete_issued_version_inventory _______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-2l66ijp8/pytest-of-Ben/pytest-0/test_vsix_packaging_refuses_in0')
+
+    def test_vsix_packaging_refuses_incomplete_issued_version_inventory(tmp_path):
+        extension, completed = _run_vsix_fixture(tmp_path, 'budget')
+>       assert completed.returncode != 0
+E       assert 0 != 0
+E        +  where 0 = CompletedProcess(args=['C:\\Program Files\\nodejs\\node.EXE', '-e', "\nconst fs = require('node:fs');\nconst path = re...ion\\dist\\z-fixture-0.1.0.vsix\nSHA256 ef14f2500a9add249eb275a6db52e727e75d1a1a0bde19173bd2386eaeca161b\n', stderr='').returncode
+
+tests\test_release_stage_owner.py:1105: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_release_stage_owner.py::test_vsix_packaging_has_one_current_generated_bundle
+FAILED tests/test_release_stage_owner.py::test_vsix_packaging_preserves_a_racing_artifact
+FAILED tests/test_release_stage_owner.py::test_vsix_packaging_refuses_incomplete_issued_version_inventory
+3 failed, 45 deselected in 1.76s
+

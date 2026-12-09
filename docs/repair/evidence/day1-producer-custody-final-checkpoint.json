@@ -1,0 +1,55 @@
+{
+  "head": "a4bddfdeec0e0d47a95546ebf1aba443e58be96b",
+  "events": [
+    {
+      "schema_version": "px.operational-gap-ledger-event/1.0",
+      "sequence": 36356,
+      "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036356",
+      "event_type": "work_checkpoint",
+      "timestamp": "2026-10-29T19:35:29.319791Z",
+      "actor": "codex",
+      "previous_event_sha256": "d94839a0b391f16a2522b781c740d125c96e595de66ff968f96aaddcff7ed3a8",
+      "payload": {
+        "active_gap_id": "PX-OS-1067",
+        "evidence": [
+          {
+            "artifact_sha256": "6d4289f40b13a647c0cbefd2648899ceec8bafcc389b83ea5aa30f21c8ded4b1",
+            "artifact_size": 25763,
+            "claim": "Exact custody-root guard fixed with three causal cases; four individually reviewed caller approvals renewed, strict drift checks preserved; focused59pass1skip. Final testing-governance 1070 passed, 5 failed, 2 skipped, not acceptance. Introduced patch artifact retained inert byte-exactly. Nine owned runs closed, registry unchanged, no stage/commit or release action.",
+            "reference": "docs/repair/REV1XX_DAY1_FULL_HANDOFF_2026-10-29.md"
+          }
+        ],
+        "learned": "Exact custody-root guard fixed with three causal cases; four individually reviewed caller approvals renewed, strict drift checks preserved; focused59pass1skip. Final testing-governance 1070 passed, 5 failed, 2 skipped, not acceptance. Introduced patch artifact retained inert byte-exactly. Nine owned runs closed, registry unchanged, no stage/commit or release action.",
+        "newly_discovered_gap_ids": [],
+        "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+        "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036355",
+        "unresolved_branch_gap_ids": []
+      },
+      "event_sha256": "fd71970cdc0b5a5ab4a41049b4031305ed27995ce0dd25cdc04b9c939fbe7e7d"
+    },
+    {
+      "schema_version": "px.operational-gap-ledger-event/1.0",
+      "sequence": 36357,
+      "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036357",
+      "event_type": "work_session_closed",
+      "timestamp": "2026-10-29T19:35:29.684299Z",
+      "actor": "codex",
+      "previous_event_sha256": "fd71970cdc0b5a5ab4a41049b4031305ed27995ce0dd25cdc04b9c939fbe7e7d",
+      "payload": {
+        "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036354",
+        "evidence": [
+          {
+            "artifact_sha256": "6d4289f40b13a647c0cbefd2648899ceec8bafcc389b83ea5aa30f21c8ded4b1",
+            "artifact_size": 25763,
+            "claim": "Exact custody-root guard fixed with three causal cases; four individually reviewed caller approvals renewed, strict drift checks preserved; focused59pass1skip. Final testing-governance 1070 passed, 5 failed, 2 skipped, not acceptance. Introduced patch artifact retained inert byte-exactly. Nine owned runs closed, registry unchanged, no stage/commit or release action.",
+            "reference": "docs/repair/REV1XX_DAY1_FULL_HANDOFF_2026-10-29.md"
+          }
+        ],
+        "gap_id": "PX-OS-1067",
+        "outcome": "completed",
+        "session_id": "day1-producer-custody-20261029"
+      },
+      "event_sha256": "819410f26342ebdfcf1525ad5865f716606dc87dae06623dca61c0926bc42382"
+    }
+  ]
+}

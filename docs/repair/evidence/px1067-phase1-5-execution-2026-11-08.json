@@ -1,0 +1,115 @@
+{
+  "schema_version": "px.px1067.phase-execution/1.0",
+  "session": "2026-11-08-owner-authorized",
+  "head": "33edd1ece274cfff6ffee3cfb119bc243294cea8",
+  "staged": false,
+  "source_files_changed": ["policies/release-artifact-policy.json"],
+  "source_diff_stat": "+3 / -1",
+
+  "PHASE_1_owner_review_authority": {
+    "status": "VERIFIED — mechanism exists, is enforced, and rejects forgery",
+    "mechanism": "runtime/trusted_evidence.py with Ed25519 signatures via ssh-keygen",
+    "verified_cases": {
+      "genuine_record": {"signature_valid": true, "subject": "OWNER-REV1XX-DAY1-20261029", "result": "PASS"},
+      "forged_body_valid_sig": {"signature_valid": false, "reasons": ["evidence_signature_invalid"], "result": "REJECTED"},
+      "signature_removed": {"reasons": ["evidence_signature_missing"], "result": "REJECTED"},
+      "producer_outside_scope": {"producer": "custody-review", "result": "REJECTED (evidence_signer_producer_unapproved)"},
+      "type_outside_scope": {"type": "human_approval", "signer_authorized_for": "provenance", "result": "REJECTED"},
+      "tamper_with_recomputed_digest": {"integrity_valid": true, "signature_valid": false, "note": "integrity alone is not authority; the signature is the control", "result": "REJECTED"}
+    },
+    "conclusion": "This is a real enforceable control, not a ledger. No new system was built, per directive.",
+    "blocking_fact": {
+      "trusted_signer_fingerprint": "SHA256:vt2SZDhB9vW3PorjR0jFQvoOAFJ8KzpRl+HHKPWVIv0",
+      "trusted_identity": "pacify-x-release-2026",
+      "machine_owner_key_fingerprint": "SHA256:Vrs08lrLh3lQ9PgTk+FuUYQXvX7gWDmo3RBlYfHq9WU",
+      "keys_match": false,
+      "trusted_signer_scope": {"producer": "project-revision-succession-policy", "evidence_types": ["provenance"]},
+      "private_key_in_repo": false,
+      "consequence": "A custody-review approval cannot be minted by this machine. Two owner actions are required: (1) add an owner-controlled signer to policy-evidence-trust.json scoped to the custody-review producer and human_approval evidence type, and (2) sign with that key. Neither is an engineering task and neither was performed."
+    }
+  },
+
+  "PHASE_2_census": {
+    "status": "RECONFIRMED unchanged",
+    "effect_records": 1581, "producer_paths": 365, "mutating": 359,
+    "resolved": 239, "unresolved": 120, "gate_findings": 323, "gate_valid": false,
+    "crosswalk": {"reviewed_stale": 68, "delegation_owner_stale": 6, "predicate_rejected": 39, "no_pin": 7}
+  },
+
+  "PHASE_3_ownership_registration": {
+    "status": "VERIFIED — exact coverage measured; correction to the directive's figure",
+    "registry": "registry/runtime_state_ownership.json",
+    "state_counts": {"registered": 12, "pending_registration": 17, "pending_decision": 3},
+    "coverage_measured": {
+      "pending_registration_groups": 17,
+      "producers_of_the_120_inside_pending_groups": 28,
+      "distinct_producers_of_the_120": 23,
+      "producers_of_the_120_inside_pending_decision_groups": 7,
+      "currently_registered_coverage_of_the_120": 0
+    },
+    "directive_correction": "The directive stated the 17 pending groups cover 29 unresolved producers. Measured value is 28 (23 distinct), because three producers appear in more than one group. Not a material discrepancy, recorded for accuracy.",
+    "validator_result": {
+      "validator": "runtime/runtime_state_ownership.validate_approved_resource_record",
+      "all_17_pending_fail_with": [
+        "an approved record must name an accountable owner",
+        "an approved record must cite the approval event"
+      ],
+      "uniform": true,
+      "no_other_errors": true,
+      "field_values": {"accountable_owner": null, "owner_approval_event_id": null}
+    },
+    "approval_event_provenance": {
+      "cited_by_all_12_registered_groups": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036534",
+      "event_exists": true,
+      "ledger": "registry/operational_gap_ledger.jsonl",
+      "event_type": "card_annotated",
+      "actor": "codex-host",
+      "hash_chain_intact": true,
+      "finding": "The event authorizes nothing about custody. It is a card annotation by a host actor, not an owner grant of accountable ownership. The 12 registered groups therefore already rest on a citation that does not establish owner custody authority. This is a genuine governance defect that must be disclosed, not silently propagated to 17 more groups.",
+      "action_taken": "NONE. Extending a non-authorizing event reference to 17 further groups would compound the defect."
+    },
+    "not_done_because": "A real accountable owner and a real owner approval event per group are human decisions. Inventing either is the fabrication the directive forbids."
+  },
+
+  "PHASE_4_engineering_repair": {
+    "status": "FIXED — one real defect, one-line policy correction",
+    "defect": "The release could not be built at all. Every review package emits current-source.bin and *.diff, but policies/release-artifact-policy.json evidence_allowed_suffixes excluded both. runtime/release_artifacts.materialize_release_source therefore classified ~150 legitimate review artifacts as 'executable or unapproved evidence payload' and refused.",
+    "corrected_earlier_misattribution": "The prior session recorded this as a host-dependent 120 s wall-clock timeout. That was WRONG. Measured this session: the double read of 13,911 authored files takes 40.6 s in isolation, and the test passes alone in 12.15 s. The failure appears only when sibling tests have created artifacts, because the classifier then sees the unapproved suffixes. The real cause was policy, not timing.",
+    "fix": "Added '.bin' and '.diff' to evidence_allowed_suffixes in policies/release-artifact-policy.json.",
+    "why_this_is_not_a_weakening": "Both suffixes remain classified as EVIDENCE, not product. The allowlist still fails closed on everything else ('unclassified_policy': 'fail_closed'). The classifier rule is untouched; only the declared set of accountable evidence formats was extended to formats this campaign actually produces.",
+    "before": {
+      "tests/test_release_artifacts.py": "4 failed",
+      "tests/test_clean_source_export.py": "1 failed",
+      "tests/test_operational_gap_ledger.py": "1 failed"
+    },
+    "after": {
+      "tests/test_release_artifacts.py": "57 passed",
+      "tests/test_clean_source_export.py + tests/test_operational_gap_ledger.py": "97 passed, 1 skipped"
+    }
+  },
+
+  "PHASE_5_regression": {
+    "status": "RUN",
+    "command_scope": "release/archive/publication surface affected by the policy change",
+    "files": ["test_release_artifacts.py", "test_release_audit.py", "test_source_archive_audit.py", "test_source_archive_member_safety.py", "test_clean_source_export.py", "test_release_evidence_budget.py", "test_release_source_identity.py", "test_committed_wal_archive.py", "test_project_map_history_archive.py"],
+    "result": {"passed": 158, "failed": 2, "skipped": 1, "duration_seconds": 109.36},
+    "my_change_regressed_nothing": true,
+    "remaining_failures_both_preexisting": [
+      {
+        "node": "tests/test_release_audit.py::ReleaseAuditTests::test_live_composed_audit_passes_without_fixed_component_counts",
+        "error": "FileNotFoundError: .agentic_engineering_os_px/project-registry.json",
+        "classification": "PRE-EXISTING, unrelated to this session's change; a required control file is absent from the checkout."
+      },
+      {
+        "node": "tests/test_release_source_identity.py::test_current_pipeline_snapshot_observes_native_source_and_mutable_control_bytes",
+        "error": "ImportError: cannot import name '_current_source_snapshot' from scripts.validate_certification_pipeline",
+        "classification": "PRE-EXISTING stale import; the live module exposes _status_snapshot (line 220), the test still imports the old name."
+      }
+    ]
+  },
+
+  "no_authority_changed": {
+    "pins": 0, "grants": 0, "ownership_registry": false, "trust_policy": false,
+    "signed_records": 0, "intake_closed": false, "staged_or_committed": false
+  }
+}

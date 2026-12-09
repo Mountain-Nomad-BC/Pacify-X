@@ -1,0 +1,66 @@
+{
+  "producer": "scripts/migrate_resource_storage_v3.py",
+  "current_sha256": "043fd615b0da0784e213c5225455ec0c87befbfe8832a97e00e0fc7f649ee6cf",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "043fd615b0da0784e213c5225455ec0c87befbfe8832a97e00e0fc7f649ee6cf"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from dataclasses import asdict",
+    "from pathlib import Path",
+    "from runtime.archive_io import reject_path_links",
+    "from runtime.file_lock import FileLock",
+    "from runtime.json_io import bounded_canonical_json_bytes, decode_json_object",
+    "from runtime.resource_lifecycle import ResourceLedger, ResourceRecord",
+    "from runtime.resource_storage import DATABASE_SCHEMA_VERSION, IndexedResourceStorage, SELECTOR_SCHEMA, selected_storage",
+    "from runtime.wal_transaction import _atomic_replace, _bounded_image, _write_new",
+    "from scripts.migrate_resource_ledger import _require_quiescent",
+    "from uuid import uuid4",
+    "import argparse",
+    "import hashlib",
+    "import json",
+    "import os",
+    "import sys"
+  ],
+  "candidate_calls": [
+    {
+      "line": 103,
+      "expression": "generation.mkdir(exist_ok=False)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [
+      "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+    ],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance",
+      "evidence"
+    ],
+    "producer": "scripts/migrate_resource_storage_v3.py",
+    "unresolved_targets": [],
+    "write_calls": [
+      [
+        103,
+        "generation.mkdir(exist_ok=False)"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__migrate_resource_storage_v3",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

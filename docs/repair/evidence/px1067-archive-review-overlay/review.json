@@ -1,0 +1,17 @@
+{
+  "producer": "scripts/audit_source_archive.py",
+  "status": "NOT_REVIEWED_NOT_APPROVED",
+  "supersedes_current_source_for": "unallocated-unresolved/scripts__audit_source_archive",
+  "base_index_sha256": "e8f37429facce2ed623d7c4954e20c4d132692922b131625e12c7d33fd6df507",
+  "prior_source_sha256": "6f6dc17afe5819fb3d6aa49bade9a20b748875a1608bae9a370adc8c0c77a84f",
+  "current_source_sha256": "8c8c92f156c7e3b9fe237db1ff5ae161d90a22bbef0224047b6a72eeae9e9e53",
+  "diff_sha256": "e199b1b2734266350381797f81b4224a4caf00b3f80148d2870f8aac12a99b7b",
+  "repairs": [
+    "Expanded-byte budget enforced before payload reads",
+    "Portable-name/collision, link/special-file and forbidden-directory refusal",
+    "Independent member-count ceiling",
+    "Truncated gzip EOF/I/O refusal diagnostics"
+  ],
+  "authority_changes": 0,
+  "review_required": "Re-review this producer using the overlay; other pass-6 source images remain valid only after normal drift checks."
+}

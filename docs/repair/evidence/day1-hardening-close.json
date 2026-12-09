@@ -1,0 +1,29 @@
+{
+  "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036443",
+  "evidence": [
+    {
+      "claim": "One demonstrated discovery defect fixed with five regression tests: an explicit read mode on a bound open over a single-assignment path-bound local was treated as an unresolved receiver, so a pure read counted as a mutation. Producers 378 to 377, unresolved 164 to 163, records 1712 to 1709; no classification granted.",
+      "reference": "docs/repair/REV1XX_DAY1_CONTRACT_HARDENING_HANDOFF_2026-11-01.md"
+    },
+    {
+      "claim": "D1 reconciled by enumeration: 126 findings, 12 unreviewed, 2 verified, 10 remaining of which 9 are implemented and 1 needs an owner decision. Two prior site descriptions were wrong and are corrected. No review written.",
+      "reference": "docs/repair/evidence/day1-d1-inventory.json"
+    },
+    {
+      "claim": "Output-root contract now complete including revocation (ten points, eight tests) but not accepted, registered or implemented. Review-authority, population and runtime-state contracts validated to the governance boundary and stopped there.",
+      "reference": "docs/adr/ADR-REV1XX-PRODUCER-OUTPUT-ROOT-001.md"
+    },
+    {
+      "claim": "Delegated-write discovery verified with six synthetic fixtures; mixed writes are discovered, so the earlier invisibility claim was wrong. Ledger tooling added and demonstrated to reject guessed identifiers.",
+      "reference": "docs/repair/evidence/day1-ledger_tools.py.txt"
+    },
+    {
+      "claim": "Validation: 151 passed, 2 failed, 0 skipped; both failures pre-existing and documented; no newly introduced failure. Custody gate remains red at 298 findings and structural audit at 21 errors by decision.",
+      "reference": "docs/repair/evidence/day1-hardening-tests.log"
+    }
+  ],
+  "gap_id": "PX-OS-1067",
+  "outcome": "completed",
+  "outcome_note": "The session's authorised scope was completed. The gap is NOT closed and remains blocked on B1 (review authority acceptance), B2 (provider-path product decision), B3 (legacy record retention authority), B4 (review migration option), B5 (population ADR acceptance and policy registration), B6 (output-root acceptance then a representative batch), B7 (runtime state ownership contract) and B8 (163 unresolved producers). Ledger schema admits only completed/cancelled/superseded; partial/blocked is recorded here, in the checkpoint and in the handoff.",
+  "session_id": "day1-contract-hardening-20261101"
+}

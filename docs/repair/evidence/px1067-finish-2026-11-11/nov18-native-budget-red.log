@@ -1,0 +1,34 @@
+✖ registered native host persists project-owned budget history and preserves outstanding spend across restart (45.6033ms)
+✔ valid native state takes precedence over corrupt legacy data even at registration (22.7873ms)
+✔ native state appearing at actual load cannot replay legacy-only tasks (22.9699ms)
+✔ native preexisting tasks with absent usage history are fenced while newly created tasks remain distinct (35.047ms)
+✔ missing-history quarantine persists and a failed persistence owner refuses further admission (1.1175ms)
+✔ registered production host defers project writes then publishes native task authority (14.2282ms)
+✔ native preparation preserves attributed legacy data and never replays it over native state (44.2083ms)
+✔ unattributed legacy tasks and absent or multiple project roots fail before publication (1.8396ms)
+✔ native corruption cannot fall back to workspace storage or replace original bytes (4.1216ms)
+✔ workspace switch during awaited refresh blocks provider dispatch and preserves old state (15.1488ms)
+✔ root changes forbid new actions while owned cancellation can settle the original run (33.4032ms)
+✔ actual registered host publishes the exact native run generation before adapter dispatch (80.3171ms)
+✔ native durable restart advances epoch and fences a real stale writer without changing bytes (50.3253ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 803.6672
+
+✖ failing tests:
+
+test at tests\task-store-generation-custody.test.js:25:1
+✖ registered native host persists project-owned budget history and preserves outstanding spend across restart (45.6033ms)
+  Error: billable-approval-required
+      at BudgetLedger.reserve (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\src\agentHarness\budgetLedger.js:120:35)
+      at TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\task-store-generation-custody.test.js:32:32)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.start (node:internal/test_runner/test:1177:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17)
+

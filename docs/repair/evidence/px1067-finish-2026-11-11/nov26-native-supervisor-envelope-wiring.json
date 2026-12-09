@@ -1,0 +1,22 @@
+{
+  "schema_version": "px.producer-review-evidence/1.0",
+  "created_utc": "2026-11-27T01:00:17.991168+00:00",
+  "authority": "Owner completion mandate; standing owner decision 036823, exact current admission .tmp/093m_admission.json.",
+  "changes": [
+    {
+      "path": "runtime/release_process_custody.py",
+      "sha256": "71bcc8b41a6adaf21f87d965ec89ce20275be44c240dd6f2159ecbeec9b2e223",
+      "review": "Added pure release_command_supervision_budget, fed it to native supervisor. It uses existing authoritative child+600 envelope, already composed in parent stage clocks and authority expiry. No new mutation site, capability, destination, admission bypass or currentness bypass. Governed CLI inner deadlines unchanged; external native package/install supervision explicitly bounded by enclosing envelope. Structural owned_durable_resource classification retained."
+    },
+    {
+      "path": "scripts/run_release_stage_owner.py",
+      "prior_sha256": "bdcb9e5d3435bc16900992fd21c6b915460343e198904f66bd7657b727ceeb52",
+      "sha256": "d4b94e4f930f40873322e2476b46cccafa0f990e41c4ebf6732661d606a18206",
+      "review": "Only validation caller literal 2400 restored to 1800; native enclosing supervision/authority 1800+600=2400 matches existing outer validate stage. No write site, cleanup or authority flow changed; owned_ephemeral_reclamation and target origins unchanged."
+    }
+  ],
+  "causal_evidence": [
+    ".tmp/093m-clock-probe2.json",
+    ".tmp/093m-custody-tests.json"
+  ]
+}

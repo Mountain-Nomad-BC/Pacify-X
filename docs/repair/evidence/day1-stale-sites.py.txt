@@ -1,0 +1,8 @@
+from pathlib import Path
+for f,ns in [("px/py_cert/scripts/run_release_stage_owner.py",[479,480,481,482,483,1209,1210,1211,1212]),
+("runtime/model_protocol_translate.py",[544,545,546,547,548]),
+("px/py_cert/scripts/validate_certification_pipeline.py",[77,78,79,80,81])]:
+    s=Path(f).read_text(encoding="utf-8").splitlines()
+    print("="*90); print(f, "lines:", len(s))
+    for n in ns:
+        if 1<=n<=len(s): print(f"{n:5d}| {s[n-1][:120]}")

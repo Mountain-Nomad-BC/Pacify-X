@@ -1,0 +1,117 @@
+FFFF.                                                                    [100%]
+================================== FAILURES ===================================
+________ test_benchmark_report_refuses_input_and_policy_aliases[input] ________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-b9hrctzi/pytest-of-Ben/pytest-0/test_benchmark_report_refuses_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F667147810>
+alias = 'input'
+
+    @pytest.mark.parametrize('alias', ['input', 'policy', 'input_hardlink', 'policy_hardlink'])
+    def test_benchmark_report_refuses_input_and_policy_aliases(tmp_path, monkeypatch, alias):
+        root = tmp_path / 'project'
+        policy = root / 'models/benchmark-policy.json'
+        policy.parent.mkdir(parents=True)
+        policy.write_text('{"retained_policy":true}\n')
+        source = tmp_path / 'benchmark-input.json'
+        source.write_text('{"retained_fixture":true}\n')
+        protected = source if alias.startswith('input') else policy
+        output = protected
+        if alias.endswith('hardlink'):
+            output = tmp_path / 'report-alias.json'
+            os.link(protected, output)
+        before = {path: path.read_bytes() for path in {source, policy, output}}
+        calls = []
+        monkeypatch.setattr(cli, 'benchmark_payload', lambda *args: calls.append(args) or {'authority_granted': False})
+        monkeypatch.setattr('sys.argv', ['benchmark', '--root', str(root), '--input', str(source), '--output', str(output)])
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_model_route_benchmark_safety.py:27: Failed
+_______ test_benchmark_report_refuses_input_and_policy_aliases[policy] ________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-b9hrctzi/pytest-of-Ben/pytest-0/test_benchmark_report_refuses_1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F6668D6950>
+alias = 'policy'
+
+    @pytest.mark.parametrize('alias', ['input', 'policy', 'input_hardlink', 'policy_hardlink'])
+    def test_benchmark_report_refuses_input_and_policy_aliases(tmp_path, monkeypatch, alias):
+        root = tmp_path / 'project'
+        policy = root / 'models/benchmark-policy.json'
+        policy.parent.mkdir(parents=True)
+        policy.write_text('{"retained_policy":true}\n')
+        source = tmp_path / 'benchmark-input.json'
+        source.write_text('{"retained_fixture":true}\n')
+        protected = source if alias.startswith('input') else policy
+        output = protected
+        if alias.endswith('hardlink'):
+            output = tmp_path / 'report-alias.json'
+            os.link(protected, output)
+        before = {path: path.read_bytes() for path in {source, policy, output}}
+        calls = []
+        monkeypatch.setattr(cli, 'benchmark_payload', lambda *args: calls.append(args) or {'authority_granted': False})
+        monkeypatch.setattr('sys.argv', ['benchmark', '--root', str(root), '--input', str(source), '--output', str(output)])
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_model_route_benchmark_safety.py:27: Failed
+___ test_benchmark_report_refuses_input_and_policy_aliases[input_hardlink] ____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-b9hrctzi/pytest-of-Ben/pytest-0/test_benchmark_report_refuses_2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F66712EDD0>
+alias = 'input_hardlink'
+
+    @pytest.mark.parametrize('alias', ['input', 'policy', 'input_hardlink', 'policy_hardlink'])
+    def test_benchmark_report_refuses_input_and_policy_aliases(tmp_path, monkeypatch, alias):
+        root = tmp_path / 'project'
+        policy = root / 'models/benchmark-policy.json'
+        policy.parent.mkdir(parents=True)
+        policy.write_text('{"retained_policy":true}\n')
+        source = tmp_path / 'benchmark-input.json'
+        source.write_text('{"retained_fixture":true}\n')
+        protected = source if alias.startswith('input') else policy
+        output = protected
+        if alias.endswith('hardlink'):
+            output = tmp_path / 'report-alias.json'
+            os.link(protected, output)
+        before = {path: path.read_bytes() for path in {source, policy, output}}
+        calls = []
+        monkeypatch.setattr(cli, 'benchmark_payload', lambda *args: calls.append(args) or {'authority_granted': False})
+        monkeypatch.setattr('sys.argv', ['benchmark', '--root', str(root), '--input', str(source), '--output', str(output)])
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_model_route_benchmark_safety.py:27: Failed
+___ test_benchmark_report_refuses_input_and_policy_aliases[policy_hardlink] ___
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-b9hrctzi/pytest-of-Ben/pytest-0/test_benchmark_report_refuses_3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F667118950>
+alias = 'policy_hardlink'
+
+    @pytest.mark.parametrize('alias', ['input', 'policy', 'input_hardlink', 'policy_hardlink'])
+    def test_benchmark_report_refuses_input_and_policy_aliases(tmp_path, monkeypatch, alias):
+        root = tmp_path / 'project'
+        policy = root / 'models/benchmark-policy.json'
+        policy.parent.mkdir(parents=True)
+        policy.write_text('{"retained_policy":true}\n')
+        source = tmp_path / 'benchmark-input.json'
+        source.write_text('{"retained_fixture":true}\n')
+        protected = source if alias.startswith('input') else policy
+        output = protected
+        if alias.endswith('hardlink'):
+            output = tmp_path / 'report-alias.json'
+            os.link(protected, output)
+        before = {path: path.read_bytes() for path in {source, policy, output}}
+        calls = []
+        monkeypatch.setattr(cli, 'benchmark_payload', lambda *args: calls.append(args) or {'authority_granted': False})
+        monkeypatch.setattr('sys.argv', ['benchmark', '--root', str(root), '--input', str(source), '--output', str(output)])
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_model_route_benchmark_safety.py:27: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_model_route_benchmark_safety.py::test_benchmark_report_refuses_input_and_policy_aliases[input]
+FAILED tests/test_model_route_benchmark_safety.py::test_benchmark_report_refuses_input_and_policy_aliases[policy]
+FAILED tests/test_model_route_benchmark_safety.py::test_benchmark_report_refuses_input_and_policy_aliases[input_hardlink]
+FAILED tests/test_model_route_benchmark_safety.py::test_benchmark_report_refuses_input_and_policy_aliases[policy_hardlink]
+4 failed, 1 passed in 0.28s
+

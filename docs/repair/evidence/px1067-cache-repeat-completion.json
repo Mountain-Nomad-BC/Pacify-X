@@ -1,0 +1,30 @@
+{
+  "repair": "Preserve retained quarantine across repeat runs and relocate nested cache trees exactly once; refuse quarantine nested inside a selected cache before mutations.",
+  "before": "Three regression failures reproduced.",
+  "after": "22 relevant tests passed, 40 deselected.",
+  "proofs": {
+    "reproduced": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-cache-repeat\\cleanup-receipts\\process-2a8e64e471774fa9b31d9dc085a28a52.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-ibn2dgzt",
+      "log_sha256": "6dedc9df5e99003f6d04f43cef4523a55ba8ff49b5fd0057d591ea0d58ac6b13"
+    },
+    "repaired": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-cache-repeat\\cleanup-receipts\\process-8b717f3892da4201846ea2e7b7333a80.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-jluapff0",
+      "log_sha256": "70a4ee48cec236323ef3059aab2abf61db2196916622056b2e110de26752d622"
+    }
+  },
+  "source_sha256": {
+    "scripts/cleanup_python_caches.py": "29842186f359bfd3b513d8e3b583139594ace74a15b54ebf0d6ee6f061efe8bf",
+    "tests/test_cache_quarantine.py": "e953d0004487a9520d34bffed78adaed33e692f7dfe6f4c4684593409b3e2e35"
+  },
+  "control_plane_changed": false,
+  "new_section_gate_run": false,
+  "limits": "Focused utility repair. Previous governed section receipt predates this source change and is not current acceptance. No grant/fingerprint refresh, producer resolution, census or release claim."
+}

@@ -1,0 +1,16 @@
+"""Census after B1: how many of the seven delegating producers now resolve?"""
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, ".")
+from runtime.producer_census import census
+
+result = census(Path(".").resolve())
+Path("docs/repair/evidence/day1-b1-census.json").write_text(
+    json.dumps(result, indent=1, sort_keys=True), encoding="utf-8")
+for key in ("effect_records", "producers_any_effect", "mutating_producers",
+            "resolved", "unresolved", "gate_findings"):
+    print(f"{key:24s} {result[key]}")
+print("by reason:", json.dumps(result["resolved_by_reason"]))
+print("unresolved by family:", json.dumps(result["unresolved_by_family"]))

@@ -1,0 +1,22 @@
+--- reviewed
+
++++ current
+
+@@ -3891,11 +3891,15 @@
+
+             candidate_retained = prior_retained_bytes + len(appended)
+             candidate_depth = len(prior_segments) + 1
+             # Compaction is driven by aggregate retained bytes and chain depth,
+             # never by the size of a single delta.
+             compact = (
+-                candidate_retained > DELTA_RETAINED_BYTES_COMPACTION_THRESHOLD
++                # A cumulative predecessor cannot parent a new incremental
++                # segment from its older base snapshot. Fold its verified
++                # projection once before starting the incremental chain.
++                legacy_predecessor is not None
++                or candidate_retained > DELTA_RETAINED_BYTES_COMPACTION_THRESHOLD
+                 or candidate_depth > DELTA_CHAIN_DEPTH_COMPACTION_THRESHOLD
+                 or len(appended) > MAX_INCREMENTAL_DELTA_SEGMENT_BYTES
+             )
+             if compact:
+                 published = _write_snapshot_unlocked(root, current, predicted_size)

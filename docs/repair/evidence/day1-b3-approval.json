@@ -1,0 +1,29 @@
+{
+  "gap_id": "PX-OS-1067",
+  "note": "DECISION B3 APPROVED: retain the legacy project record .engineering-bootstrap/project-record.json. Identity, contents and existing references preserved. The nine references are recorded as retention evidence and classified below as historical-reference versus active-runtime-dependency.",
+  "evidence": [
+    {
+      "claim": "Owner instruction 2026-11-01 approves B3: preserve identity, contents and references; record the nine references as retention evidence; distinguish historical evidence references from active runtime dependencies; do not delete, migrate, overwrite or reclassify without separately verified authority.",
+      "reference": "docs/repair/REV1XX_DAY1_GOVERNANCE_DECISION_MATRIX_2026-11-01.md"
+    },
+    {
+      "claim": "All nine references are TRACKED and every one is a data or evidence document; there are ZERO references from Python source. git grep across *.py for the legacy path returns nothing. No runtime module reads it.",
+      "reference": "docs/repair/evidence/day1-b3-references.json"
+    },
+    {
+      "claim": "Classification: adoption-plan.json, commissioning-history, commissioning-receipt.json and evidence/release-runs product-manifest.json are historical reference or release evidence. docs/architecture/data/source_exclusions.json and graph_baseline_evidence-map.json are architectural inventories. The two docs/repair/evidence inventories are audit artefacts. None is an active runtime dependency.",
+      "reference": "docs/repair/evidence/day1-b3-references.json"
+    },
+    {
+      "claim": "Structural duplicate finding is NOT resolved by this decision. The retention clause governs preserved history; it does not declare a byte-identical pair an accepted reviewed projection, and no such classification exists.",
+      "reference": "docs/repair/REV1XX_DAY1_GOVERNANCE_DECISION_MATRIX_2026-11-01.md"
+    }
+  ],
+  "patch": {
+    "completion_evidence": [
+      "B3 APPROVED by owner instruction 2026-11-01: the legacy project record is retained. Nine tracked references recorded as retention evidence; zero source references, so no active runtime dependency.",
+      "Both project records remain byte-identical and untouched; duplicate detection unchanged and the structural duplicate finding remains open.",
+      "Structural and custody gates remain red."
+    ]
+  }
+}

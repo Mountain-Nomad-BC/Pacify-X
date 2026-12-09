@@ -1,0 +1,118 @@
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+____ test_inventory_report_cannot_replace_partition_files[inventory.jsonl] ____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-d8y934df/pytest-of-Ben/pytest-0/test_inventory_report_cannot_r0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000019B14617A90>
+destination = 'inventory.jsonl'
+
+    @pytest.mark.parametrize("destination", ["inventory.jsonl", "file_inventory_summary.json", "file_inventory_summary.md", "hardlink"])
+    def test_inventory_report_cannot_replace_partition_files(tmp_path, monkeypatch, destination):
+        root = tmp_path / "project"
+        summary = _inventory_fixture(root, monkeypatch)
+        markdown = summary.with_suffix(".md")
+        markdown.write_text("- Inventory SHA-256: `previous`\n")
+        source = summary.with_name("inventory.jsonl")
+        output = summary.with_name(destination)
+        if destination == "hardlink":
+            os.link(source, output)
+        originals = {path: path.read_bytes() for path in (summary, markdown, source, output)}
+        monkeypatch.setattr("sys.argv", ["rehash", "--parts-root", "parts", "--output", str(output)])
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_utility_secure_publication.py:88: Failed
+---------------------------- Captured stdout call -----------------------------
+{
+  "updated_count": 1
+}
+_ test_inventory_report_cannot_replace_partition_files[file_inventory_summary.json] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-d8y934df/pytest-of-Ben/pytest-0/test_inventory_report_cannot_r1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000019B14615450>
+destination = 'file_inventory_summary.json'
+
+    @pytest.mark.parametrize("destination", ["inventory.jsonl", "file_inventory_summary.json", "file_inventory_summary.md", "hardlink"])
+    def test_inventory_report_cannot_replace_partition_files(tmp_path, monkeypatch, destination):
+        root = tmp_path / "project"
+        summary = _inventory_fixture(root, monkeypatch)
+        markdown = summary.with_suffix(".md")
+        markdown.write_text("- Inventory SHA-256: `previous`\n")
+        source = summary.with_name("inventory.jsonl")
+        output = summary.with_name(destination)
+        if destination == "hardlink":
+            os.link(source, output)
+        originals = {path: path.read_bytes() for path in (summary, markdown, source, output)}
+        monkeypatch.setattr("sys.argv", ["rehash", "--parts-root", "parts", "--output", str(output)])
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_utility_secure_publication.py:88: Failed
+---------------------------- Captured stdout call -----------------------------
+{
+  "updated_count": 1
+}
+_ test_inventory_report_cannot_replace_partition_files[file_inventory_summary.md] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-d8y934df/pytest-of-Ben/pytest-0/test_inventory_report_cannot_r2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000019B145EB690>
+destination = 'file_inventory_summary.md'
+
+    @pytest.mark.parametrize("destination", ["inventory.jsonl", "file_inventory_summary.json", "file_inventory_summary.md", "hardlink"])
+    def test_inventory_report_cannot_replace_partition_files(tmp_path, monkeypatch, destination):
+        root = tmp_path / "project"
+        summary = _inventory_fixture(root, monkeypatch)
+        markdown = summary.with_suffix(".md")
+        markdown.write_text("- Inventory SHA-256: `previous`\n")
+        source = summary.with_name("inventory.jsonl")
+        output = summary.with_name(destination)
+        if destination == "hardlink":
+            os.link(source, output)
+        originals = {path: path.read_bytes() for path in (summary, markdown, source, output)}
+        monkeypatch.setattr("sys.argv", ["rehash", "--parts-root", "parts", "--output", str(output)])
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_utility_secure_publication.py:88: Failed
+---------------------------- Captured stdout call -----------------------------
+{
+  "updated_count": 1
+}
+_______ test_inventory_report_cannot_replace_partition_files[hardlink] ________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-d8y934df/pytest-of-Ben/pytest-0/test_inventory_report_cannot_r3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000019B145CDB10>
+destination = 'hardlink'
+
+    @pytest.mark.parametrize("destination", ["inventory.jsonl", "file_inventory_summary.json", "file_inventory_summary.md", "hardlink"])
+    def test_inventory_report_cannot_replace_partition_files(tmp_path, monkeypatch, destination):
+        root = tmp_path / "project"
+        summary = _inventory_fixture(root, monkeypatch)
+        markdown = summary.with_suffix(".md")
+        markdown.write_text("- Inventory SHA-256: `previous`\n")
+        source = summary.with_name("inventory.jsonl")
+        output = summary.with_name(destination)
+        if destination == "hardlink":
+            os.link(source, output)
+        originals = {path: path.read_bytes() for path in (summary, markdown, source, output)}
+        monkeypatch.setattr("sys.argv", ["rehash", "--parts-root", "parts", "--output", str(output)])
+        with pytest.raises(ValueError):
+            inventory.main()
+>       assert {path: path.read_bytes() for path in originals} == originals
+E       AssertionError: assert {WindowsPath(...nk'): b'{}\n'} == {WindowsPath(...nk'): b'{}\n'}
+E         
+E         Omitting 2 identical items, use -vv to show
+E         Differing items:
+E         {WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-d8y934df/pytest-of-Ben/pytest-0/test_inv...e_inventory_summary.md'): b'- Inventory SHA-256: `ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356`\n'} != {WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-d8y934df/pytest-of-Ben/pytest-0/test_inventory_report_cannot_r3/project/parts/a/file_inventory_summary.md'): b'- Inventory SHA-256: `previous`\r\n'}
+E         {WindowsPath('C:/Users/Ben/AppData/Local/Temp/P...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests\test_utility_secure_publication.py:90: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_utility_secure_publication.py::test_inventory_report_cannot_replace_partition_files[inventory.jsonl]
+FAILED tests/test_utility_secure_publication.py::test_inventory_report_cannot_replace_partition_files[file_inventory_summary.json]
+FAILED tests/test_utility_secure_publication.py::test_inventory_report_cannot_replace_partition_files[file_inventory_summary.md]
+FAILED tests/test_utility_secure_publication.py::test_inventory_report_cannot_replace_partition_files[hardlink]
+4 failed, 20 deselected in 0.44s
+

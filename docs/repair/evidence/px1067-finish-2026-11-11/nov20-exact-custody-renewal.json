@@ -1,0 +1,42 @@
+{
+  "prior_admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036785",
+  "new_session_id": "px1067-projection-finish-6033444134b34ef684f3a87d6a271a56",
+  "expires_utc": "2026-11-21T02:33:44.318001+00:00",
+  "effect_scopes": [
+    {
+      "effect": "write",
+      "scope": [
+        "C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111",
+        "C:/Users/Ben/Documents/bootstrap_project/.vscode",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.agentic_engineering_os_px/resource-lifecycle",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.agentic_engineering_os_px/runtime-core",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.tmp",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/contracts",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair/evidence/px1067-finish-2026-11-11",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/extension/src",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/registry",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/runtime",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/test_profiles.json",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/tests"
+      ]
+    },
+    {
+      "effect": "read",
+      "scope": [
+        "C:/Users/Ben/Documents/bootstrap_project",
+        "C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111"
+      ]
+    },
+    {
+      "effect": "execute",
+      "scope": [
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X",
+        "C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111"
+      ]
+    }
+  ],
+  "change_from_prior": "Write scopes narrowed from the repository root to exact custody roots: registry, runtime-core, resource-lifecycle, repair evidence directory, .tmp, runtime, extension/src, tests, contracts, external workspace base, and the bootstrap .vscode directory. Registry projection publication previously refused because the exact custody test rejects an ancestor grant; this renewal enumerates each custody root explicitly without widening any authority beyond what the prior root grant already covered.",
+  "reason": "Same PX-OS-1067 repair continuation; exact custody scopes required by publish_guarded_registry_projection so retained stale generated projections can be reconciled through their admitted owners.",
+  "authority_note": "No network, install, service, destructive scope, owner signatures or private owner key access.",
+  "superseded_by": "repository-contained exact custody renewal after the guarded containment test refused out-of-repository absolute paths"
+}

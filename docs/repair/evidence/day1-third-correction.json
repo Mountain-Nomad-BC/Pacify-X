@@ -1,0 +1,22 @@
+  {
+  "gap_id": "PX-OS-1067",
+  "note": "EVIDENCE CORRECTION (third). Corrects the D2 analysis in docs/repair/REV1XX_DAY1_CONTRACT_FOUNDATIONS_HANDOFF_2026-11-01.md, which stated that no source reads the legacy project record and that no recorded path references it. Both statements are false. The cited events are not edited; this note supersedes them on that claim only.",
+  "reopen_reason": "The legacy project record is referenced by nine files including a release evidence manifest, so it is referenced retained evidence, not a dormant duplicate.",
+  "evidence": [
+    {
+      "claim": "CORRECTED: the D2 section of the contract-foundations handoff asserted 'no source names .engineering-bootstrap/project-record.json' and 'no recorded path references it'. git grep finds 9 references, including evidence/release-runs/rel-0.6.2-0a059f670913/product-manifest.json and docs/architecture/data/source_exclusions.json. The legacy record is therefore referenced retained evidence, and preservation is the correct default under the existing retention clause.",
+      "reference": "docs/repair/evidence/day1-governance-evidence.json"
+    },
+    {
+      "claim": "Consequence for the decision: B3 is no longer 'no retention role established'. The retention clause plausibly covers the file; what remains undecided is whether a contract should name it explicitly and whether the duplicate should become a reviewed pair. Both project records were left untouched and duplicate detection was not weakened.",
+      "reference": "docs/repair/REV1XX_DAY1_GOVERNANCE_DECISION_MATRIX_2026-11-01.md"
+    }
+  ],
+  "patch": {
+    "completion_evidence": [
+      "THIRD EVIDENCE CORRECTION: D2's claim that nothing references the legacy project record was false; 9 references exist including a release product manifest, making it referenced retained evidence.",
+      "Structural integrity remains NOT clean; custody gate remains red at 298 findings.",
+      "Session verdict: partial, blocked on owner decisions."
+    ]
+  }
+}

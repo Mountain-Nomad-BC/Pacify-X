@@ -1,0 +1,34 @@
+import json, os, shutil, sys
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+sys.path.insert(0,str(Path.cwd()))
+from runtime.operational_gap_ledger import read_snapshot,guard_work_admission
+from runtime.resource_lifecycle import ResourceManager,RunState
+from runtime.process_supervisor import ProcessSupervisor
+from runtime import vscode_model_bridge as bridge
+r=Path.cwd();s=json.loads((r/'docs/repair/evidence/px1067-finish-session-2026-11-11.json').read_text());snap=read_snapshot(r)
+for row in s['scopes']:guard_work_admission(snap,gap_id='PX-OS-1067',effect=row['effect'],scope=row['scope'],admission_event_id=s['admission'])
+name='nov19-native-selection-profile-diagnostic'
+manager=ResourceManager(r/'.tmp/px1067-native-budget-parity-resources.json')
+w=manager.create_workspace(Path(os.environ['TMPDIR']),project_id='px1067',run_id=name,lane_id='repair',creator='engineering-agent',retention_required=True)
+limits=dict(startup_timeout_seconds=60,idle_timeout_seconds=60,total_timeout_seconds=60,graceful_shutdown_seconds=2,force_shutdown_seconds=5,stdout_limit_bytes=1048576,stderr_limit_bytes=65536)
+action=dict(action_id=name,effects=['process'],allowed_effects=['process'],owned_paths=[str(r),w.path],target_paths=[str(r),w.path],budget=limits,limits=limits,approval=True,policy_override_requested=False)
+p=ProcessSupervisor(manager).run([shutil.which('node'),str(r/'.tmp/px1067-nov19-native-selection.js'),w.path],cwd=r,action=action,project_id='px1067',run_id=name,lane_id='repair',creator='engineering-agent',environment={**os.environ,'TMP':w.path,'TEMP':w.path,'TMPDIR':w.path})
+assert p.tree_closed and not manager.ledger.get(p.resource_id).active
+manager.mark_run_ended(name,RunState.COMPLETED if p.exit_code==0 else RunState.FAILED,retain_reason='Controlled canonical-host selection diagnostic retained; no actual model/provider/network effects')
+assert p.exit_code==0,p.stderr.text
+captured=json.loads(p.stdout.text);project=Path(captured['sourceRoot']);assert project.resolve().is_relative_to(Path(w.path).resolve())
+(project/'.agentic_engineering_os_px/runtime-core/agent-console/task-state.json').write_text(json.dumps(captured['state']),encoding='utf-8')
+payload=captured['payload'];assert payload['profile_id']=='selected-profile'
+payload['profile_id']='other-profile'
+profile=SimpleNamespace(max_output_tokens=512,context_tokens=4096,profile_id='other-profile',profile_sha256='c'*64,lane='control')
+model={'model_sha256':'d'*64,'session_id':'local-model-session-other','model_id':'other-model'}
+with patch.object(bridge,'_model',return_value=(model,profile,SimpleNamespace(_router_origin=lambda _:'http://127.0.0.1:19876'))),patch.object(bridge,'_gateway',side_effect=AssertionError('provider invocation forbidden')) as gateway:
+ request,_=bridge._request(r,project,payload);bridge._recheck_native_execution(project,request);assert gateway.call_count==0
+folder=r/'docs/repair/evidence/px1067-finish-2026-11-11'
+for source in ['px1067-nov19-native-selection.js','px1067-nov19-native-selection.py']:
+ with (folder/(source+'.source.txt')).open('xb') as f:f.write((r/'.tmp'/source).read_bytes())
+report={'selected_profile_id':captured['selectedProfile']['profile_id'],'selected_model_sha256':captured['selectedProfile']['model_sha256'],'selected_worker_id':captured['state']['runs'][0]['activeWorkerId'],'requested_profile_id':profile.profile_id,'accepted_model_sha256':request.model_id,'same_original_physical_task_owner':True,'different_profile_accepted_by_cpu_request_and_recheck':True,'model_readiness_stubbed':True,'actual_provider_calls':0,'actual_network_requests':0,'actual_js_producer':'Registered native canonical fabric host, real task/budget stores, gateway invoker and McpModelFabricBridge controlled runner; synthetic typed receipt for fixture host teardown only.','limitation':'CPU currentness gate evidence only. Does not show successful native catalog admission or actual provider dispatch for another model, nor establish authentication/authorization bypass.','tree_closed':p.tree_closed,'receipt':p.receipt_path,'workspace':w.path,'admission':s['admission'],'checkpoint':s['checkpoint']}
+with (folder/(name+'.json')).open('x',encoding='utf-8') as f:f.write(json.dumps(report,indent=2)+'\n')
+print(json.dumps(report),flush=True)

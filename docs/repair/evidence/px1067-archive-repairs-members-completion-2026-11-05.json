@@ -1,0 +1,24 @@
+{
+  "repair": "Validate original portable archive names and canonical collision identities; refuse duplicate/case-colliding names, links, special files and forbidden directories. Eleven failures reproduced; 84 focused archive tests pass. Ordinary directories and regular source files remain accepted.",
+  "proofs": {
+    "members-reproduced": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-archive-repairs\\cleanup-receipts\\process-2c71d8e2d33f4480a6b946b8e07e0bda.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-f7mzzh3s",
+      "log_sha256": "f5274f71a354ef8329bc192030ff77932afb93d058b8546ed444f36a033fe761"
+    },
+    "members-repaired": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-archive-repairs\\cleanup-receipts\\process-59362a95e014469685fd87d0be0b8373.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-71tlwcgw",
+      "log_sha256": "3aa0e09424d566657ed0705e6da4964e81cde6b940faefa5f5409e13b6aec3c1"
+    }
+  },
+  "source_sha256": "6f3df3e7bdc9c7e7fd59dae1c0b57a354ef8a45b87d8bc42b98451bd2112640f",
+  "new_native_gate_run": false,
+  "authoritative_corpus_changed": false
+}

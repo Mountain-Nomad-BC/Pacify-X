@@ -1,0 +1,45 @@
+{
+  "producer": "runtime/recovery.py",
+  "current_sha256": "ec5a18f01fc1b62ae46ab314b96638838aa2cec8f88d9880940224490448a732",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "leased",
+    "reason": "canonical_lease_intent_owner",
+    "sha256": "665b1f2cd8925f7b86e94aa12c169b7f1022dc5c487261539b0d23bb89ca2013"
+  },
+  "imports": [
+    "from .state_invariants import validate_coordination_startup",
+    "from .wal_transaction import BytesArtifact, JsonArtifact, JsonTextArtifact, JsonWal",
+    "from __future__ import annotations",
+    "from dataclasses import asdict, dataclass",
+    "from datetime import datetime, timezone",
+    "from pathlib import Path",
+    "from typing import Callable, Iterable, Mapping, Sequence",
+    "import base64",
+    "import hashlib",
+    "import json",
+    "import re"
+  ],
+  "candidate_calls": [
+    {
+      "line": 197,
+      "expression": "path.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "reachable-pins/runtime__recovery",
+  "reviewed_revision": "b6d09e69eb65fb2ba3eb71ed527abd85be2619d0",
+  "reviewed_sha256": "665b1f2cd8925f7b86e94aa12c169b7f1022dc5c487261539b0d23bb89ca2013",
+  "reviewed_blob_exact": true,
+  "diff_sha256": "0bdb8441b254f739bb915a34d13f55515569b1f498e88813bab3f135775b8808",
+  "lf_normalized_equal": false,
+  "in_retained_unresolved_set": true
+}

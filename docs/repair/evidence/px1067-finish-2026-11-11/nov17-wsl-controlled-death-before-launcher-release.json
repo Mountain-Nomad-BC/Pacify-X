@@ -1,0 +1,38 @@
+{
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036760",
+  "exit_code": 0,
+  "windows_wrapper_tree_closed": true,
+  "process_receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-9d533bfe606649df8788963eba4a3f1c.json",
+  "stdout": "{\"passed\": true, \"boundary\": \"before-launcher-release\", \"enrolled_roles\": [\"launcher\"], \"observed_pidfd_exit\": {\"launcher\": true}, \"retained_exit_info\": {\"launcher\": {\"mask\": 12, \"raw_wait_status\": 9, \"exit_code\": -9}}, \"all_enrolled_tasks_reaped\": true, \"next_gate_not_released\": true, \"controlled_boundary_only\": true, \"exhaustive_creation_races_proved\": false, \"production_custody_proved\": false}\n",
+  "stderr": "",
+  "source_sha256": "63c7623f846def9dea7f3fe314b3befec6c4bf0bf8f817b730ce8d2b344765cf",
+  "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-gaax422a",
+  "production_custody_proved": false,
+  "guest_events": [
+    {
+      "passed": true,
+      "boundary": "before-launcher-release",
+      "enrolled_roles": [
+        "launcher"
+      ],
+      "observed_pidfd_exit": {
+        "launcher": true
+      },
+      "retained_exit_info": {
+        "launcher": {
+          "mask": 12,
+          "raw_wait_status": 9,
+          "exit_code": -9
+        }
+      },
+      "all_enrolled_tasks_reaped": true,
+      "next_gate_not_released": true,
+      "controlled_boundary_only": true,
+      "exhaustive_creation_races_proved": false,
+      "production_custody_proved": false
+    }
+  ],
+  "fixture_passed": true,
+  "guest_event_ledger_sha256": "23d93ac97d0488853ef0c819c1d8386e5c1c1c62d9f6f3cc751578ef5c40d04c",
+  "guest_fixture_scope_closed": true
+}

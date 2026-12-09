@@ -1,0 +1,62 @@
+{
+  "head": "a4bddfdeec0e0d47a95546ebf1aba443e58be96b",
+  "staged_empty": true,
+  "defect": "registry/effect_surface_ownership.json was a stale generated projection: 1,408 published records against 1,812 discovered. That single stale-registry error was reported alongside the genuine producer-custody errors, so the custody backlog could not be measured.",
+  "red": "test_every_executable_effect_surface_is_owned_and_bounded failed on 'effect-surface ownership registry is stale'",
+  "green": "the stale-registry error no longer occurs after guarded republication",
+  "published_record_count": 1812,
+  "discovered_record_count": 1812,
+  "registry_sha256": "0733294ee0d0fc0164bbfdb85eb057c49b1bbce46ceadde80a93aee870cbcc7f",
+  "remaining": {
+    "total_errors": 215,
+    "producer_errors": 215,
+    "other_errors": [],
+    "discovered_producers": 397,
+    "published_producers": 386,
+    "unresolved_by_source": 110,
+    "discovered_but_unpublished": 11,
+    "unresolvable_sample": [
+      "runtime/agent_fleet_controls.py",
+      "runtime/agent_handoff.py",
+      "runtime/agent_runtime.py",
+      "runtime/airllm_runtime.py",
+      "runtime/assurance_controls.py",
+      "runtime/capability_routing.py",
+      "runtime/capability_scheduler.py",
+      "runtime/cli.py",
+      "runtime/cognitive_assurance.py",
+      "runtime/completion_controls.py",
+      "runtime/contracts.py",
+      "runtime/coverage_assurance.py",
+      "runtime/data_inventory.py",
+      "runtime/data_subject_records.py",
+      "runtime/engineering_os_paths.py",
+      "runtime/event_ledger.py",
+      "runtime/evidence_custody.py",
+      "runtime/execution_placement.py",
+      "runtime/gremlin/admin.py",
+      "runtime/gremlin/authorization.py"
+    ],
+    "unpublished": [
+      "runtime/gremlin/authorization.py",
+      "runtime/gremlin/recovery_verifier_console.py",
+      "runtime/memory_broker.py",
+      "runtime/model_protocol_translate.py",
+      "runtime/project_revision_succession.py",
+      "runtime/secure_publish.py",
+      "runtime/yaml_subject_files.py",
+      "scripts/inventory_repair_reconciliation.py",
+      "scripts/probe_native_job_containment.py",
+      "scripts/rollout/compare_trees.py",
+      "scripts/rollout/integration_plan.py"
+    ]
+  },
+  "note": "Republishing the effect-surface registry does NOT touch producer fingerprints. The producer registry is still refused by publication while 110 producers lack a current source-backed classification; that is authored review work, not a refresh.",
+  "not_performed": [
+    "producer fingerprint renewal",
+    "mutating_producers.json republication",
+    "commit or staging",
+    "revision reconciliation",
+    "full profile, validation, package, install, certification, push"
+  ]
+}

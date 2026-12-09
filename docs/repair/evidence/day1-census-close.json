@@ -1,0 +1,25 @@
+{
+  "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036478",
+  "evidence": [
+    {
+      "claim": "A1 recorded truthfully without backdating: work ran under a closed admission with no covering admission; no retroactive authorization was fabricated.",
+      "reference": "docs/repair/evidence/day1-a1-annotation.json"
+    },
+    {
+      "claim": "A2-A4 complete: canonical census with normative definitions plus six regression tests, and a real registry defect fixed where discover_mutating_producers returned every producer rather than mutating ones.",
+      "reference": "runtime/producer_census.py"
+    },
+    {
+      "claim": "Canonical baseline: 374 producers with any effect, 370 mutating, 210 resolved, 160 unresolved, 1684 records, 301 gate findings, zero duplicate ids. Two gate-asserting tests confirmed pre-existing failures, not regressions.",
+      "reference": "docs/repair/evidence/day1-canonical-census.log"
+    },
+    {
+      "claim": "103 of 396 reviewed fingerprints are inert, matching neither worktree nor HEAD, confirming a previously unread handover's warning.",
+      "reference": "docs/repair/evidence/day1-fingerprint-check.json"
+    }
+  ],
+  "gap_id": "PX-OS-1067",
+  "outcome": "completed",
+  "outcome_note": "Scope completed for A1-A4. Remaining phases A5, A6, A7, B1-B8 and the runtime ownership contract each need their own admission because their authority differs. The gap remains open; gates remain red.",
+  "session_id": "day1-a1-a4-canonical-census-20261101"
+}

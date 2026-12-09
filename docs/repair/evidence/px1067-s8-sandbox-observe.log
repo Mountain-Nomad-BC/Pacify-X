@@ -1,0 +1,51 @@
+[
+  {
+    "producer": "scripts/import_adversarial_reaudit.py",
+    "arguments": [
+      "register.md",
+      "--output",
+      "reports/reaudit.json"
+    ],
+    "exit_code": 0,
+    "created": [
+      "reports/reaudit.json"
+    ],
+    "modified": [],
+    "escaping_paths": [],
+    "observed_confined": true,
+    "observed_source_sha256": "32014db808efd8cf01f09b250ddc5460f5efec8afe55fadca948d589865af034",
+    "stderr_tail": "",
+    "tree_closed": true,
+    "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-session8\\cleanup-receipts\\process-8850362531ae4cc9a6962a25574479d1.json",
+    "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-rafb7ela"
+  },
+  {
+    "producer": "scripts/build_integration_disposition.py",
+    "arguments": [
+      "--root",
+      ".",
+      "--source",
+      "upstream-source",
+      "--source-alias",
+      "upstream",
+      "--owner-output",
+      "reports/owners.json",
+      "--disposition-output",
+      "reports/disposition.json"
+    ],
+    "exit_code": 0,
+    "created": [
+      "reports/disposition.json",
+      "reports/owners.json"
+    ],
+    "modified": [],
+    "escaping_paths": [],
+    "observed_confined": true,
+    "observed_source_sha256": "f66aa76f192145ed7e8c239a692e38118c323052eccb12a88e1989173150b661",
+    "stderr_tail": "",
+    "tree_closed": true,
+    "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-session8\\cleanup-receipts\\process-dcccf35d1f5847d4bdcf0057554321cf.json",
+    "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-vjb7dxfy"
+  }
+]
+

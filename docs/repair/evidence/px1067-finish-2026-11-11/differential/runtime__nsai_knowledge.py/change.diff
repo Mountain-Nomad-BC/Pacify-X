@@ -1,0 +1,34 @@
+--- reviewed
+
++++ current
+
+@@ -4,10 +4,12 @@
+
+ execute, or grant authority. Individual JSON object files are the source
+ artifacts; ``knowledge/nsai/index.json`` is a disposable derived projection.
+ """
+ 
+ from __future__ import annotations
++
++from .secure_publish import atomic_write_bytes
+ 
+ from dataclasses import dataclass
+ import hashlib
+ import json
+ import math
+@@ -357,13 +359,11 @@
+
+     library = _library_root(root)
+     payload = build_nsai_index(library, contract_root=contract_root)
+     target = library / "index.json"
+     reject_path_links(target)
+     raw = pretty_json_bytes(payload)
+-    temporary = target.with_name(target.name + ".tmp")
+-    temporary.write_bytes(raw)
+-    temporary.replace(target)
++    atomic_write_bytes(target, raw)
+     return payload
+ 
+ 
+ def audit_nsai_library(
+     root: Path,

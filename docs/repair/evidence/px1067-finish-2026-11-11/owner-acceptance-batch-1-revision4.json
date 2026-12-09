@@ -1,0 +1,187 @@
+{
+  "schema_version": "px.owner-acceptance-proposal/1.0",
+  "state": "draft_not_signed_or_applied",
+  "proposal_id": "px1067-publication-owner-acceptance-batch1-20261114-revision4",
+  "reviewer": "engineering-agent",
+  "owner": "runtime/guarded_registry_projection.py",
+  "owner_sha256": "5509919561d7f5260f5c3ea3b9656eca4e5d28721ce461abed074e39f724e1ef",
+  "reviewed_source_image": "docs/repair/evidence/px1067-finish-2026-11-11/publication-owner-reviewed.bin",
+  "decision_requested": "Accept the exact publication-owner bytes and ten caller source images in revision4; authorize local owner signing and renewal only of these ten owner_sha256 delegation bindings. Other source pins, ownership registrations and intake closure remain separate.",
+  "technical_review": "Complete owner source inspected. Absolute/mixed read/write scopes now use shared canonical physical-path resolution; exact three custody roots remain mandatory. Native lease and intent rechecks, source/readback equality, temporary custody settlement, uncertainty fences and negative sibling-path tests retained.",
+  "validation": [
+    {
+      "reference": "mirror-green.json",
+      "result": "62 focused tests passed"
+    },
+    {
+      "reference": "secure-persistence.json",
+      "result": "Governed secure-persistence section passed; 37 primitive tests"
+    },
+    {
+      "reference": "revision-lifecycle-final.json",
+      "result": "Governed revision lifecycle section passed"
+    },
+    {
+      "reference": "reconciliation-default-green.json",
+      "result": "61 focused audit/publication tests passed"
+    },
+    {
+      "reference": "secure-persistence-reconciliation.json",
+      "result": "Governed secure-persistence passed"
+    },
+    {
+      "reference": "native-runtime-reconciliation.json",
+      "result": "Governed native-runtime-integration passed"
+    },
+    {
+      "reference": "contract-owner-declarations-green2.json",
+      "result": "96 focused contract/declaration tests passed"
+    },
+    {
+      "reference": "nov14-release-governance-focused2.json",
+      "result": "243 focused tests passed"
+    },
+    {
+      "reference": "nov14-release-lifecycle-gate.json",
+      "result": "9/9 governed release lifecycle chunks passed"
+    },
+    {
+      "reference": "nov14-host-containment-gate.json",
+      "result": "4/4 governed host containment chunks passed"
+    },
+    {
+      "reference": "nov14-testing-governance-gate.json",
+      "result": "5/7 passed; stale effect ownership and exact delegation binding failures retained, no certification claim"
+    }
+  ],
+  "unchanged_callers": [
+    {
+      "caller": "scripts/build_agency_agent_graph.py",
+      "caller_sha256": "e7343c48d7e35a303d86ad5c64ac32f2870551a4725908aa5a650d9de2657631",
+      "previous_owner_sha256": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+      "proposed_owner_sha256": "5509919561d7f5260f5c3ea3b9656eca4e5d28721ce461abed074e39f724e1ef",
+      "call_locations": [
+        39
+      ]
+    },
+    {
+      "caller": "scripts/build_artifact_reachability.py",
+      "caller_sha256": "a1d905a0d884affa295948508d753ed231fc91a911d97d58da17412005698b76",
+      "previous_owner_sha256": "98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c",
+      "proposed_owner_sha256": "5509919561d7f5260f5c3ea3b9656eca4e5d28721ce461abed074e39f724e1ef",
+      "call_locations": [
+        21
+      ]
+    },
+    {
+      "caller": "scripts/build_contract_ownership_registry.py",
+      "caller_sha256": "9afd53d60c51b0db2076fd620f4335051d51c530221f6a77ba92f68e4546ccb1",
+      "previous_owner_sha256": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+      "proposed_owner_sha256": "5509919561d7f5260f5c3ea3b9656eca4e5d28721ce461abed074e39f724e1ef",
+      "call_locations": [
+        1011
+      ],
+      "review_disposition": "Changed declaration-only caller reviewed; publication delegation unchanged"
+    },
+    {
+      "caller": "scripts/build_effect_surface_ownership.py",
+      "caller_sha256": "34582e1cf9d2f66331d4ff1c808a779ae59eb7543f9665a251539c3181c16046",
+      "previous_owner_sha256": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+      "proposed_owner_sha256": "5509919561d7f5260f5c3ea3b9656eca4e5d28721ce461abed074e39f724e1ef",
+      "call_locations": [
+        22
+      ]
+    },
+    {
+      "caller": "scripts/build_historical_external_references.py",
+      "caller_sha256": "fb583ff40ff155c728af7c685a524fd44d17b7a057bdc8a0162457a686930d27",
+      "previous_owner_sha256": "98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c",
+      "proposed_owner_sha256": "5509919561d7f5260f5c3ea3b9656eca4e5d28721ce461abed074e39f724e1ef",
+      "call_locations": [
+        31
+      ]
+    },
+    {
+      "caller": "scripts/build_provider_route_index.py",
+      "caller_sha256": "3d227a9b80adc93ce8581bc035a1bccb62acfe7b2feb747ba4cf08f0b14ba818",
+      "previous_owner_sha256": "98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c",
+      "proposed_owner_sha256": "5509919561d7f5260f5c3ea3b9656eca4e5d28721ce461abed074e39f724e1ef",
+      "call_locations": [
+        22
+      ]
+    },
+    {
+      "caller": "scripts/build_python_surface_ownership.py",
+      "caller_sha256": "e8203fa077667e01345d396e436d98b10f9c86c0c835963f98c11596b9975bd1",
+      "previous_owner_sha256": "98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c",
+      "proposed_owner_sha256": "5509919561d7f5260f5c3ea3b9656eca4e5d28721ce461abed074e39f724e1ef",
+      "call_locations": [
+        34
+      ]
+    },
+    {
+      "caller": "scripts/build_registry_envelope_inventory.py",
+      "caller_sha256": "ad54d8bc0b703b1adbd11ba61accda868d584c97dbdc3dd78ee7aab30638ef58",
+      "previous_owner_sha256": "98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c",
+      "proposed_owner_sha256": "5509919561d7f5260f5c3ea3b9656eca4e5d28721ce461abed074e39f724e1ef",
+      "call_locations": [
+        459
+      ]
+    },
+    {
+      "caller": "scripts/build_semantic_capability_index.py",
+      "caller_sha256": "57bc52c70c4ca37f5729086559e76fbc0c6dc63e5c499352de0afbf6d1a0740b",
+      "previous_owner_sha256": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+      "proposed_owner_sha256": "5509919561d7f5260f5c3ea3b9656eca4e5d28721ce461abed074e39f724e1ef",
+      "call_locations": [
+        28
+      ]
+    },
+    {
+      "caller": "scripts/build_test_group_index.py",
+      "caller_sha256": "3358a43e48c956f6af7570c153533969353265ed8bfb36abc71d247b2708afc4",
+      "previous_owner_sha256": "98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c",
+      "proposed_owner_sha256": "5509919561d7f5260f5c3ea3b9656eca4e5d28721ce461abed074e39f724e1ef",
+      "call_locations": [
+        25
+      ]
+    }
+  ],
+  "helper_source_identities": {
+    "runtime/archive_io.py": "8c631d02d76b72897e90bb108e31aa7da5224449e38abbbd623b77d955a24c62",
+    "runtime/json_io.py": "99e293f70e8624e3878d4c5017e5322eaf850a4904a4b76c57a8e264e95e8091",
+    "runtime/operational_gap_ledger.py": "c66e428e82a9628d7caa3c02fd7463475ef353a296268cae13f3fa7a80a50207",
+    "runtime/scope_lease.py": "61337e6e272f5fe7b7576305ee11dbb66b69d93ee885dba340bad77b253bd746",
+    "runtime/effect_intent.py": "cffae5d7e86bed9a34f92ec4e175cdad8fbfe0f2be9c145bb4eb25b7da7c4b9c",
+    "runtime/studio_models.py": "2ff364769370dba8f389da3bf61281735bc8eb18d5bc0c4346f343d7eb8ba771",
+    "runtime/resource_lifecycle.py": "4b5fea7bf8fe9d5656d451a58bfbd7acb4929ef97c6c3d2567fcf6ae1b3989ea"
+  },
+  "limits": [
+    "Acceptance covers the publication owner and the ten exact reviewed caller bindings, not all product source or release certification.",
+    "The 126-producer census is still red. Underlying helper and other producer reviews/ownership requirements remain independent.",
+    "No standing write, deletion, installation or public marketplace authority is conferred.",
+    "Private deployment remains the requested distribution scope."
+  ],
+  "human_approval_created": false,
+  "pins_updated": false,
+  "supersedes": {
+    "path": "docs/repair/evidence/px1067-finish-2026-11-11/owner-acceptance-batch-1-revision3.json",
+    "sha256": "cbd13a63a91b587812fc2f717ed4ba80fc5cf08fa2ef5b39e430f887d3792560"
+  },
+  "revision_reason": "Native install companion admission protocol changed the ledger helper. Exact delta reviewed; no publication-owner or ten caller bytes changed. Revision3 must remain unsigned for current source.",
+  "changed_helpers": [
+    {
+      "path": "runtime/operational_gap_ledger.py",
+      "previous_sha256": "8a5cf0bbdc96d2bf65055b2a51671b8c02a90d00209483c904e590d36f2f2332",
+      "source_sha256": "c66e428e82a9628d7caa3c02fd7463475ef353a296268cae13f3fa7a80a50207",
+      "technical_review": "docs/repair/evidence/px1067-finish-2026-11-11/nov14-technical-delta-review.json"
+    }
+  ],
+  "changed_callers": [
+    {
+      "path": "scripts/build_contract_ownership_registry.py",
+      "previous_sha256": "1997de2a898cccecd9f34892efaa3a8628688a35dfe45da293300bc4ecb1df03",
+      "source_sha256": "9afd53d60c51b0db2076fd620f4335051d51c530221f6a77ba92f68e4546ccb1"
+    }
+  ]
+}

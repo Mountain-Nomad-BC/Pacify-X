@@ -1,0 +1,67 @@
+"""Re-evaluate the four str.replace producers under the corrected discovery contract.
+
+The claim to test: after the `str.replace` hardening, do these producers still appear as mutating
+producers, and if so on what call?
+
+Run:  .venv-repair\\Scripts\\python.exe docs/repair/evidence/day1-replace-reeval.py.txt
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd().resolve()
+sys.path.insert(0, str(ROOT))
+EVIDENCE = ROOT / "docs/repair/evidence"
+
+from runtime.effect_surface import discover_effect_surfaces  # noqa: E402
+from runtime.mutating_producer_registry import default_classification  # noqa: E402
+
+TARGETS = (
+    "scripts/bootstrap_operational_gap_ledger.py",
+    "scripts/reconcile_live_walk_reports.py",
+    "scripts/reconcile_unverified_operational_controls.py",
+    "scripts/reconcile_cohesion_cards.py",
+)
+
+
+def main() -> int:
+    by_file: dict[str, list[dict]] = {}
+    for record in discover_effect_surfaces(ROOT):
+        by_file.setdefault(record["path"], []).append(record)
+
+    rows = []
+    for path in TARGETS:
+        records = by_file.get(path, [])
+        effects = tuple(sorted({record["effect"] for record in records}))
+        verdict = default_classification(ROOT, path, effects) if effects else None
+        rows.append({
+            "path": path,
+            "still_a_producer": bool(records),
+            "effects": list(effects),
+            "calls": sorted({record["call"] for record in records}),
+            "records": [{"line": record["line"], "call": record["call"],
+                         "effect": record["effect"]} for record in records],
+            "current_classification": verdict,
+        })
+
+    report = {
+        "still_producers": sum(1 for row in rows if row["still_a_producer"]),
+        "no_longer_producers": sum(1 for row in rows if not row["still_a_producer"]),
+        "rows": rows,
+    }
+    (EVIDENCE / "day1-replace-reeval.json").write_text(
+        json.dumps(report, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+
+    for row in rows:
+        print(f'{row["path"]:58s} producer={row["still_a_producer"]!s:6s} '
+              f'effects={row["effects"]} calls={row["calls"]}')
+    print()
+    print("still producers:", report["still_producers"],
+          "| no longer producers:", report["no_longer_producers"])
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

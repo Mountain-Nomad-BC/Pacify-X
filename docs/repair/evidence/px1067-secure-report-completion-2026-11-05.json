@@ -1,0 +1,58 @@
+{
+  "repair": "Confined JSON publication now uses the existing secure publisher, preserving unrelated PID-named files and removing duplicate hard-delete implementation. Data loss reproduced before repair; 64 focused tests pass; actual native gate retained.",
+  "proofs": {
+    "reproduced": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-secure-report\\cleanup-receipts\\process-a08dd6111941479e93fd758ea407375e.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-s4s1akyb",
+      "log_sha256": "4cd77801ae58e982442963b4a06f0f7d095e3f4953620734a45caa6b67cbc212"
+    },
+    "focused-green": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-secure-report\\cleanup-receipts\\process-878e251eee234803928bba68586885fd.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-tv59rdje",
+      "log_sha256": "6c8803f2f6c720190b94059fe7a94e2d00b033b86278f4f79d4bc0caf34de344"
+    },
+    "gate-testing-governance": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-secure-report\\cleanup-receipts\\process-4a896e5b02b04337bd8bdb30249aeab2.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-oeippzke",
+      "log_sha256": "44674d6e0c4277e17c6d20a043b534b56f3c7404d76c6b2a65a0bcc8c46f2c69"
+    }
+  },
+  "gate": {
+    "passed": false,
+    "execution_valid": false,
+    "failure_nodes": [
+      "tests/test_effect_surface.py::test_every_executable_effect_surface_is_owned_and_bounded",
+      "tests/test_test_profiles.py::test_certification_groups_are_exhaustive_exclusive_and_bounded",
+      "tests/test_test_profiles.py::test_group_status_is_receipt_driven_and_covers_every_test_file"
+    ],
+    "reused_chunks": []
+  },
+  "source_sha256": {
+    "runtime/confined_output.py": "a937e20d454abae6b3969014e353d463bdb6f4313608a14c3e23274743e59b03",
+    "tests/test_confined_output.py": "2f025636d674cde3ae2ab723132885f30049967555e8c55533a9a573135550df",
+    "runtime/secure_publish.py": "e9de12bcad2806f7d848d2da378be77634ea77e3da1171685bb8d9929af6e78c",
+    "policies/artifact-preservation.json": "9374601a259beb58f701f860faf2f1c6fb56896ee48e86610aae706cf6f1ec40"
+  },
+  "existing_reclamation_owner": {
+    "path": "runtime/secure_publish.py",
+    "policy": "policies/artifact-preservation.json"
+  },
+  "caller_direct_hard_delete_calls": 0,
+  "new_allowlist_entries": 0,
+  "fingerprints_refreshed": 0,
+  "new_census_run": false,
+  "limits": [
+    "No producer resolution count or global census delta claimed.",
+    "Two other listed direct hard-delete sites are unchanged.",
+    "Decision-level source reviews, grant acceptance, ownership and reconciliation remain open."
+  ]
+}

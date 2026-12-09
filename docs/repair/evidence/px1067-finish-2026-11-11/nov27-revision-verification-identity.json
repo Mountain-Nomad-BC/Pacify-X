@@ -1,0 +1,22 @@
+{
+  "source": "runtime/verification_inputs.py",
+  "sha256": "da70bbc11be878e786ae12d1eecc33b14531fd57eb4e214308632c5f85e9d691",
+  "prior_review": {
+    "classification": "leased",
+    "reason": "canonical_lease_intent_owner",
+    "sha256": "baaad2c39a9aa914c24b084e45503659bda79228b7a7c53334fdcc83dd8ba929",
+    "target_origin": [
+      "caller_parameter:path"
+    ]
+  },
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000037030",
+  "review": [
+    "Only selected current-revision pointer/policy get semantic fingerprint digests.",
+    "Raw captured digests remain unchanged for verify() and tamper detection.",
+    "current_revision_root authenticates full current pointer, policy and campaign before capture and again afterward.",
+    "Exclude only pointer campaign_sha256/policy_sha256 and policy revision_succession.campaign_state_sha256. All other policy, event, project and predecessor fields remain bound.",
+    "No filesystem mutation target, cleanup, lease, process or capabilities changed. Classification and target origins unchanged."
+  ],
+  "terminal_report": ".tmp/093m-campaign-report.json",
+  "tests": ".tmp/093n-causal-tests.json"
+}

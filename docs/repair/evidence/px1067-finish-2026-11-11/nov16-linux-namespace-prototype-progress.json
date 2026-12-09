@@ -1,0 +1,60 @@
+{
+  "recorded_utc": "2026-11-17T02:46:05.878774+00:00",
+  "checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036758",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036760",
+  "runs": {
+    "nov16-wsl-private-proc-prototype": {
+      "reference": "nov16-wsl-private-proc-prototype.json",
+      "sha256": "3c4157a9db0568c8c95e260a8ae86b0812f0d895a0c4a088b0411581e87cf410",
+      "source_sha256": "6e4fe630b1faefaa7d0bcfc2fb9b87ccab828751cf7b7ede3976012a36142fed",
+      "event_ledger": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-e73rv4ym\\kernel-events.jsonl",
+      "event_ledger_sha256": "77f50bf80541d712f19e7ebf50c8eb5d73ee985bea5ad4694fe2f7a2a116b2f0",
+      "passed": true,
+      "windows_wrapper_tree_closed": true,
+      "production_custody_proved": false
+    },
+    "nov16-wsl-parent-death-prototype": {
+      "reference": "nov16-wsl-parent-death-prototype.json",
+      "sha256": "ea8a3c97edc0909fca045c6f8a5027e4313a35190373ebd58643f6fe79d1c702",
+      "source_sha256": "18811826c2366ac0831a39690298cac763c86b5da09375ed347f24a535eaaf00",
+      "event_ledger": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-m9m038sy\\kernel-events.jsonl",
+      "event_ledger_sha256": "d0bb875b5548932d5c3715132eecdd6147f5d3bf25e95d0639bbc33bef98c196",
+      "passed": true,
+      "windows_wrapper_tree_closed": true,
+      "production_custody_proved": false
+    }
+  },
+  "verified_fixture_claims": [
+    "Self-only UID/GID1001 maps into fresh unprivileged user namespace, private mount/PID namespace and fresh read-only proc mount.",
+    "Init pidfd acquired before release; namespace identities independently matched, init SIGKILL pidfd exit and reaping.",
+    "Second fixture keeps subreaper observer outside new namespaces, acquires launcher and init pidfds before release.",
+    "Keeper sets parent-death SIGKILL after maps, checks inherited parent pidfd and acknowledges READY. Observer kills only launcher; both pidfd exits observed, launcher and adopted init reaped with SIGKILL status.",
+    "Durable fsynced creation/enrollment/death records retained in owned external workspace.",
+    "Second runner keeps active unresolved guest fence on failed or ambiguous closure; Windows wrapper exit cannot authorize guest closure."
+  ],
+  "independent_review": {
+    "reviewer": "/root/review_deployment_path",
+    "result": "Both fixed-fixture narrow success claims supported; no blocking flaw found for these claims. No production custody approval.",
+    "limitations": [
+      "Fresh proc supplements original proc; no concealment/root isolation",
+      "Keeper still namespace-root; capability/seccomp/network/broker boundaries absent",
+      "No arbitrary workload or detached descendant in these new fixtures",
+      "Observer death/Windows disconnect and early creation races untested",
+      "One-message handshake framing is fixture-only, not authenticated general protocol",
+      "No restart reconciliation"
+    ]
+  },
+  "next_action": "Extend fixed parent-death fixture with a detached orphan: durable creation intent, independently retained orphan pidfd and identity before READY, prove alive before trigger and exit/reaping afterward; then controller-death creation phases, host disconnect and durable recovery. Confinement/network needs separately admitted exact effects.",
+  "root_owned_jobs_closed": true,
+  "guest_root_service_or_global_config_changes": false,
+  "network_effects_performed": false,
+  "source_pins_renewed": false,
+  "generated_reconciliation": false,
+  "owner_packet_unsigned_unapplied": true,
+  "intake_closure_question_pending": true,
+  "findings_closed": false,
+  "unresolved": 112,
+  "intake_open": true,
+  "deployed": false,
+  "certified": false
+}

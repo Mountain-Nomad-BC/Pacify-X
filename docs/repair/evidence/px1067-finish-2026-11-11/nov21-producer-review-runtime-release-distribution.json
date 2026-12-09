@@ -1,0 +1,21 @@
+{
+  "schema_version": "px.producer-source-review/1.0",
+  "recorded_utc": "2026-11-21T05:13:04.3653785Z",
+  "path": "runtime/release_distribution.py",
+  "reviewer": "engineering-agent",
+  "review_kind": "exact_historical_differential",
+  "historical_revision": "9e4f7d2b2b85b46c3db666d837f0a959ad3b237b",
+  "historical_sha256": "297114dc05b221013717cf09bbf2227072f7f0f7e772c774500c39147ab70bb1",
+  "source_sha256": "1ac17249d6815a756f89ca8b8c8d33f973742141f24d6b4c4401b4eb93a2bc6e",
+  "change_summary": "Reviewed the complete 11-line addition and 1-line removal. Projection input selection now includes exact declared files, prunes non-ancestors, excludes unselected regular files that only appear to be path ancestors, and retains links/reparse points and non-regular entries for the bounded walker to reject.",
+  "classification_assessment": "The existing leased classification remains relevant to the broader release-distribution owner. This delta changes source-tree filtering only; it does not grant release authority or bypass the walker's link and resource bounds.",
+  "validation": {
+    "python": "3.14.10",
+    "command": "python -m pytest tests/test_release_distribution_controls.py::test_projection_byte_budget_counts_declared_files_not_possible_file_ancestors -q",
+    "result": "2 passed",
+    "broader_suite_note": "The two-file module run was stopped after four minutes without a reported test failure; only the focused regression is claimed."
+  },
+  "status": "differential_review_complete_owner_acceptance_pending",
+  "owner_approval": false,
+  "pin_updated": false
+}

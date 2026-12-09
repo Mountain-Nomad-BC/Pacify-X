@@ -1,0 +1,139 @@
+....FF.............F..FF                                                 [100%]
+================================== FAILURES ===================================
+______________ test_structural_integrity_has_closed_denominators ______________
+
+    def test_structural_integrity_has_closed_denominators() -> None:
+        result = _root_audit()
+        non_document_errors = [
+            item
+            for item in result["errors"]
+            if not item.startswith("documentation: stale deployment claim")
+        ]
+>       assert not non_document_errors, non_document_errors
+E       AssertionError: ["duplicate_files: unreviewed exact duplicate group: ['.agentic_engineering_os_px/project-record.json', '.engineering-...logic group: ['tests/support/fixtures.py:75:plan', 'tests/test_audit_regressions_rounds_1_5.py:432:memory_plan']", ...]
+E       assert not ["duplicate_files: unreviewed exact duplicate group: ['.agentic_engineering_os_px/project-record.json', '.engineering-...logic group: ['tests/support/fixtures.py:75:plan', 'tests/test_audit_regressions_rounds_1_5.py:432:memory_plan']", ...]
+
+tests\test_structural_integrity.py:142: AssertionError
+______ test_hash_ledger_head_and_anchor_are_a_reviewed_exact_projection _______
+
+    def test_hash_ledger_head_and_anchor_are_a_reviewed_exact_projection() -> None:
+        result = _root_audit()
+        groups = [
+            item
+            for item in result["duplicate_file_groups"]
+            if item["classification"] == "ledger-authority-head-anchor"
+        ]
+        assert groups
+        assert all(any(path.endswith("/head.json") for path in group["paths"]) for group in groups)
+        assert all(any("/anchors/" in path for path in group["paths"]) for group in groups)
+        assert result["category_count"] == 15
+        assert result["reachability_records"] > 100
+        assert result["required_audit_item_count"] == 21
+>       assert all(item["passed"] for item in result["audit_items"].values())
+E       assert False
+E        +  where False = all(<generator object test_hash_ledger_head_and_anchor_are_a_reviewed_exact_projection.<locals>.<genexpr> at 0x00000250D4092DC0>)
+
+tests\test_structural_integrity.py:158: AssertionError
+____ test_embedded_skill_body_projection_is_a_declared_reviewed_duplicate _____
+
+    def test_embedded_skill_body_projection_is_a_declared_reviewed_duplicate() -> None:
+        """A byte-identical embedded skill body is a reviewed projection, not drift."""
+    
+        result = _root_audit()
+        projections = [
+            item
+            for item in result["duplicate_file_groups"]
+            if item["classification"] == "embedded-skill-body-projections"
+        ]
+        assert projections, "the embedded skill body projection is not recognised"
+        for item in projections:
+            assert item["equivalence_rule"] == "byte-for-byte"
+            assert item["authoritative_source"] == ".px/skills"
+            assert item["regeneration_command"]
+            assert len(item["paths"]) == 2
+            canonical = [p for p in item["paths"] if p.startswith(".px/skills/")]
+            embedded = [
+                p for p in item["paths"] if p.startswith("extension/resources/skills/")
+            ]
+            assert len(canonical) == 1 and len(embedded) == 1
+>       assert result["categories"]["duplicate_files"]["passed"]
+E       assert False
+
+tests\test_structural_integrity.py:321: AssertionError
+________ test_runtime_file_digest_helpers_are_reviewed_digest_adapters ________
+
+    def test_runtime_file_digest_helpers_are_reviewed_digest_adapters() -> None:
+        result = _root_audit()
+        helpers = [
+            item
+            for item in result["duplicate_logic_groups"]
+            if {
+                location.rsplit(":", 1)[-1]
+                for location in item["locations"]
+            } >= {"_digest_file", "_file_sha256"}
+            and {
+                location.split(":", 1)[0]
+                for location in item["locations"]
+            } >= {
+                "runtime/local_model_runtime.py",
+                "runtime/provider_gateway.py",
+            }
+        ]
+>       assert len(helpers) == 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests\test_structural_integrity.py:383: AssertionError
+___________ test_release_owner_digest_and_json_helpers_are_reviewed ___________
+
+    def test_release_owner_digest_and_json_helpers_are_reviewed() -> None:
+        result = _root_audit()
+        groups = result["duplicate_logic_groups"]
+        digest_paths = {
+            "runtime/project_control_plane.py",
+            "runtime/project_intelligence.py",
+            "runtime/workspace_manager.py",
+            "scripts/archive_project_map_history.py",
+            "scripts/migration/extract_behavior_contracts.py",
+            "scripts/pre_candidate_hygiene.py",
+            "scripts/run_installed_operational_owner.py",
+            "scripts/run_release_candidate.py",
+            "scripts/run_release_stage_owner.py",
+            "scripts/verify_release_publication.py",
+        }
+>       digest_group = next(
+            item
+            for item in groups
+            if {location.split(":", 1)[0] for location in item["locations"]}
+            >= digest_paths
+        )
+E       StopIteration
+
+tests\test_structural_integrity.py:403: StopIteration
+=================================== PASSES ====================================
+=========================== short test summary info ===========================
+PASSED tests/test_structural_integrity.py::test_completed_wal_images_are_inactive_but_pending_wal_remains_auditable
+PASSED tests/test_structural_integrity.py::test_logic_review_identity_is_interpreter_neutral
+PASSED tests/test_structural_integrity.py::test_ellipsis_finding_identity_is_source_derived_across_python_versions
+PASSED tests/test_structural_integrity.py::test_structural_mutation_clone_excludes_retained_evidence
+PASSED tests/test_structural_integrity.py::test_ledger_anchor_and_retained_history_are_reviewed_custody
+PASSED tests/test_structural_integrity.py::test_exact_root_and_pycert_pair_classifies_as_certification_control_projections
+PASSED tests/test_structural_integrity.py::test_divergent_or_mismatched_paths_do_not_receive_certification_control_projections
+PASSED tests/test_structural_integrity.py::test_structural_audit_never_writes_dynamic_loader_bytecode
+PASSED tests/test_structural_integrity.py::test_orphan_registry_file_fails_closed
+PASSED tests/test_structural_integrity.py::test_defined_but_unbound_orchestration_fails_closed
+PASSED tests/test_structural_integrity.py::test_undiscoverable_skill_fails_closed
+PASSED tests/test_structural_integrity.py::test_unowned_yaml_fails_closed
+PASSED tests/test_structural_integrity.py::test_dead_contract_fails_closed
+PASSED tests/test_structural_integrity.py::test_stale_release_pinned_execution_plan_fails_closed
+PASSED tests/test_structural_integrity.py::test_project_management_checkpoint_drift_fails_closed
+PASSED tests/test_structural_integrity.py::test_declared_generated_duplicates_regenerate_cleanly
+PASSED tests/test_structural_integrity.py::test_undeclared_duplicate_group_fails_audit
+PASSED tests/test_structural_integrity.py::test_same_named_but_unrelated_skill_bodies_are_not_a_reviewed_projection
+PASSED tests/test_structural_integrity.py::test_portable_hash_helpers_have_behavioral_parity
+FAILED tests/test_structural_integrity.py::test_structural_integrity_has_closed_denominators
+FAILED tests/test_structural_integrity.py::test_hash_ledger_head_and_anchor_are_a_reviewed_exact_projection
+FAILED tests/test_structural_integrity.py::test_embedded_skill_body_projection_is_a_declared_reviewed_duplicate
+FAILED tests/test_structural_integrity.py::test_runtime_file_digest_helpers_are_reviewed_digest_adapters
+FAILED tests/test_structural_integrity.py::test_release_owner_digest_and_json_helpers_are_reviewed
+5 failed, 19 passed in 930.18s (0:15:30)

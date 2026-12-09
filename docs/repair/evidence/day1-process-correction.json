@@ -1,0 +1,21 @@
+{
+  "gap_id": "PX-OS-1067",
+  "note": "PROCESS ERROR CORRECTED: the helper-mediated resolution work was performed under the already-closed admission day1-replace-reevaluation-20261101 (036472, closed by 036474) instead of a fresh session. The work itself is recorded correctly by annotation 036475 and checkpoint 036473, but it lacked its own admission. This annotation records that gap rather than pretending the coverage was proper.",
+  "evidence": [
+    {
+      "claim": "No admission was opened for the helper-mediated resolution work; the annotation and checkpoint were appended under the prior session whose closure had already been recorded. Ledger state is otherwise valid with zero open admissions.",
+      "reference": "docs/repair/evidence/day1-param-annotation.json"
+    },
+    {
+      "claim": "The substantive findings stand and are independently verifiable: two audit-tooling defects fixed, population corrected from 84 to 82, three producers reclassified as provably caller-directed, residual 23 untraced, reports/ still with zero candidates.",
+      "reference": "docs/repair/evidence/day1-param-resolution-corrected.md"
+    }
+  ],
+  "patch": {
+    "completion_evidence": [
+      "Helper-mediated resolution corrected with two audit-tooling defects fixed and three producers reclassified as provably caller-directed.",
+      "PROCESS GAP: that work ran without its own admission, under an already-closed session. Recorded here rather than concealed; the ledger is valid and has zero open admissions.",
+      "reports/ grant remains dormant with zero compatible candidates."
+    ]
+  }
+}

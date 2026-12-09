@@ -1,0 +1,25 @@
+import json,os,signal,sys,time
+from pathlib import Path
+p=Path(sys.argv[1])
+def identity():
+ pid=os.getpid()
+ own=Path('/proc/self/stat').read_text()
+ assert int(own.split()[0])==pid, 'local PID and proc PID view differ'
+ namespaces={n:os.readlink('/proc/self/ns/'+n) for n in ('pid','user','mnt')}
+ assert os.readlink('/proc/1/ns/pid')==namespaces['pid'], 'proc mount is not this PID view'
+ return dict(pid=pid,start_ticks=own.rsplit(')',1)[1].split()[19],boot=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),namespaces=namespaces,pid1_start_ticks=Path('/proc/1/stat').read_text().rsplit(')',1)[1].split()[19],proc_pid=pid)
+row=identity()
+with (p/'writer-identity.pending').open('x') as f:
+ json.dump(row,f);f.flush();os.fsync(f.fileno())
+os.rename(p/'writer-identity.pending',p/'writer-identity.json')
+signal.signal(signal.SIGALRM,lambda *_:os._exit(124));signal.alarm(40)
+deadline=time.monotonic()+8
+while not (p/'writer-enrolled').is_file():
+ if time.monotonic()>deadline:raise TimeoutError('observer enrollment missing')
+ time.sleep(.02)
+with (p/'writer-started').open('x') as f:
+ f.write('ready');f.flush();os.fsync(f.fileno())
+for i in range(150):
+ with (p/'heartbeat').open('w') as f:
+  f.write(str(i));f.flush();os.fsync(f.fileno())
+ time.sleep(.2)

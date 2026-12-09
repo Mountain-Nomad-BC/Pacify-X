@@ -1,0 +1,45 @@
+{
+  "schema_version": "px.repair-progress/1.0",
+  "recorded_utc": "2026-11-12T05:36:15.125656+00:00",
+  "private_deployment_requested": true,
+  "deployed": false,
+  "certified": false,
+  "source_reviews": {
+    "historical_differential": 39,
+    "fresh_source": 50,
+    "remaining_original_stale_pin_sources": 39
+  },
+  "latest_measured_unresolved_producers": 126,
+  "census_limit": "Last full census preceded subsequent repairs; no new producer modules introduced and no pins renewed. Not a fresh post-repair census.",
+  "repairs": [
+    "Transcript input original/ancestor link checks precede resolution; Windows junction regressions.",
+    "Transcript manifest-selected source copy is confined before external content reads.",
+    "Transcript records and CSV creation refuse concurrent existing images.",
+    "Runtime recorder rejects event-name path escape before filesystem mutation.",
+    "Benchmark writer uses secure publication, preserves foreign staging, confines destination before execution.",
+    "Abandoned effect reconciliation requires explicitly configured trusted authority, including empty-set default."
+  ],
+  "passing_evidence": [
+    "transcript-exclusive-green.json",
+    "recorder-path-green.json",
+    "benchmark-publication-green.json",
+    "reconciliation-default-green.json",
+    "secure-persistence-reconciliation.json",
+    "native-runtime-reconciliation.json"
+  ],
+  "known_red_section": {
+    "reference": "testing-governance-followup.json",
+    "failures": "One effect-surface ownership test and four exact delegation-owner binding cases; no gate weakened."
+  },
+  "owner_acceptance": {
+    "state": "awaiting_explicit_owner_response",
+    "proposal": "docs/repair/evidence/px1067-finish-2026-11-11/owner-acceptance-batch-1-revision2.json",
+    "sha256": "b4349c8dadaa6db253e7c6ec1d61321e9bbf3d947cc3db7615e990befc7686d5",
+    "old_proposal": "Retained unsigned; superseded by revision2 after helper repair.",
+    "approvals_signed": false,
+    "delegation_bindings_renewed": false
+  },
+  "other_owned_active_processes": 0,
+  "recording_process_closure": "Established separately by resume-state-record-verified.json after this recorder exits.",
+  "remaining": "Owner acceptance, remaining source review/repairs and ownership registrations, then governed freeze/reconciliation/section receipts/full profile/validation/package/private install/installed tests/certification. No release-order bypass."
+}

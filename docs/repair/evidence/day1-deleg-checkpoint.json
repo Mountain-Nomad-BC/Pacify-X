@@ -1,0 +1,30 @@
+{
+  "active_gap_id": "PX-OS-1067",
+  "evidence": [
+    {
+      "claim": "Four instructed premises corrected by source verification: seven delegating producers not nine; the three no-write cases are str.replace false positives; seventeen genuinely untraced destinations not twenty-six because sixteen resolve to plain function parameters the audit missed; the six mixed-destination producers confirmed.",
+      "reference": "docs/repair/REV1XX_DAY1_DELEGATION_CONTRACT_DESIGN_HANDOFF_2026-11-01.md"
+    },
+    {
+      "claim": "delegated_publication needs no new machinery: REVIEWED_DELEGATED_PUBLICATION already binds ten callers to the guarded projection by source fingerprint and owner hash. Only vocabulary and an explicit no-filesystem-effect assertion are missing.",
+      "reference": "runtime/mutating_producer_registry.py"
+    },
+    {
+      "claim": "A general interprocedural resolver is not justified by the evidence; sixteen of the twenty-six were audit misses on plain parameters, and fixture-based resolution is the cheaper deterministic step for the remaining seventeen.",
+      "reference": "docs/repair/evidence/day1-helper-or-param.json"
+    },
+    {
+      "claim": "The reports/ grant stays dormant with zero registered producers and is recommended for retirement; no producer adopts the root.",
+      "reference": "docs/repair/REV1XX_DAY1_DELEGATION_CONTRACT_DESIGN_HANDOFF_2026-11-01.md"
+    },
+    {
+      "claim": "Census preserved at 378 producers / 214 resolved / 164 unresolved; no producer classified, no source or registry change, no policy registered.",
+      "reference": "docs/repair/evidence/day1-deleg-design-annotation.json"
+    }
+  ],
+  "learned": "The delegation problem was smaller and better understood than its name suggested: the mechanism already exists in production for ten callers, so the classification is a naming and evaluation task. The larger correction is that sixteen 'untraceable' destinations were plain parameters my audit never checked, which means a substantial share of the remaining uncertainty is my tooling rather than the codebase.",
+  "newly_discovered_gap_ids": [],
+  "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+  "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036465",
+  "unresolved_branch_gap_ids": []
+}

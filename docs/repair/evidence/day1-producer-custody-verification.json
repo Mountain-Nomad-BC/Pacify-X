@@ -1,0 +1,202 @@
+{
+  "head": "a4bddfdeec0e0d47a95546ebf1aba443e58be96b",
+  "staged_empty": true,
+  "committed": false,
+  "published_registry_sha256": "02cfa637b01af0b5358bb25b5d55a76564a5501d628a2600e8d0873d63f2ba0b",
+  "section_passed": false,
+  "section_execution_valid": false,
+  "duration_seconds": 408.829,
+  "failure_nodes": [
+    "tests/test_test_profiles.py::test_certification_groups_are_exhaustive_exclusive_and_bounded",
+    "tests/test_test_profiles.py::test_group_status_is_receipt_driven_and_covers_every_test_file",
+    "tests/test_cli_commands.py::CliCommandTests::test_startup_classification_and_working_set_commands_are_bounded",
+    "tests/test_release_artifacts.py::test_materialized_release_source_is_bounded_and_complete",
+    "tests/test_effect_surface.py::test_every_executable_effect_surface_is_owned_and_bounded"
+  ],
+  "pytest_totals": {
+    "passed": 1070,
+    "failed": 5,
+    "skipped": 2
+  },
+  "reused_chunks": [],
+  "all_owned_runs_closed": true,
+  "raw_log_hashes_verified": 9,
+  "proofs": {
+    "resume10-day1-producer-custody-child-red": {
+      "command": [
+        "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.venv-repair\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_publication_custody_guard.py",
+        "-k",
+        "child_scope"
+      ],
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\resume10\\owned\\cleanup-receipts\\process-e9389b7522a04d6293aaa1a8ef93eb66.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-day1-owned\\pacifyx-1aefhhoa",
+      "log": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\docs\\repair\\evidence\\resume10-day1-producer-custody-child-red.log",
+      "log_sha256": "80d513a4e58b79b8e1572822900374735e42f5335a2f96d7f45f6e32d4eee9d4"
+    },
+    "resume10-day1-producer-custody-focused": {
+      "command": [
+        "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.venv-repair\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_publication_custody_guard.py",
+        "tests/test_guarded_projection_callers.py",
+        "tests/test_mutating_producer_registry_hardening.py"
+      ],
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\resume10\\owned\\cleanup-receipts\\process-ad9670bdbfdd4581b67f42f16a3ec405.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-day1-owned\\pacifyx-h4tluzbk",
+      "log": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\docs\\repair\\evidence\\resume10-day1-producer-custody-focused.log",
+      "log_sha256": "00f8b3070f25176e43c0ee4679aea9f2f636e95371f856a2555b8d7c54c84875"
+    },
+    "resume10-day1-producer-custody-testing-governance": {
+      "command": [
+        "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.venv-repair\\Scripts\\python.exe",
+        "-m",
+        "runtime.cli",
+        "test-section",
+        "run",
+        "testing-governance"
+      ],
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\resume10\\owned\\cleanup-receipts\\process-4a81b29caefd4025972f778ace4efe7e.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-day1-owned\\pacifyx-xxhfinfk",
+      "log": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\docs\\repair\\evidence\\resume10-day1-producer-custody-testing-governance.log",
+      "log_sha256": "0434b4bf9a05142cf57c80a09ea1d2514556201a973018e1e844bfe68ca5e055"
+    },
+    "resume10-day1-producer-custody-patch-retention": {
+      "command": [
+        "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.venv-repair\\Scripts\\python.exe",
+        ".tmp/resume10/retain_mesh_patch_inert.py"
+      ],
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\resume10\\owned\\cleanup-receipts\\process-e3941f7065a84f24bcd01b4ef3aa21a8.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-day1-owned\\pacifyx-ls3lhsd1",
+      "log": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\docs\\repair\\evidence\\resume10-day1-producer-custody-patch-retention.log",
+      "log_sha256": "e6548a2d1c2e6addce26c2cc68ad27cec605c5cfd9220305595a694f2496e508"
+    },
+    "resume10-day1-producer-custody-testing-governance-stable": {
+      "command": [
+        "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.venv-repair\\Scripts\\python.exe",
+        "-m",
+        "runtime.cli",
+        "test-section",
+        "run",
+        "testing-governance"
+      ],
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\resume10\\owned\\cleanup-receipts\\process-cb31e872aaa54a569ce366d2e181624e.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-day1-owned\\pacifyx-0fcleyi5",
+      "log": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\docs\\repair\\evidence\\resume10-day1-producer-custody-testing-governance-stable.log",
+      "log_sha256": "4ab6c3e9972d01c7c22f1a8e06549ac142a10d05857d21886b2eb428e2718282"
+    },
+    "resume10-day1-producer-delegation-renewal": {
+      "command": [
+        "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.venv-repair\\Scripts\\python.exe",
+        ".tmp/resume10/renew_reviewed_publication_records.py"
+      ],
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\resume10\\owned\\cleanup-receipts\\process-c113ebfdbb144c879418de8d596d957a.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-day1-owned\\pacifyx-75u252kx",
+      "log": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\docs\\repair\\evidence\\resume10-day1-producer-delegation-renewal.log",
+      "log_sha256": "836a362200122fb71baba2043d57f3700af610acdf437999ebb2e6347ed427e0"
+    },
+    "resume10-day1-producer-delegation-green": {
+      "command": [
+        "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.venv-repair\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_publication_custody_guard.py",
+        "tests/test_guarded_projection_callers.py",
+        "tests/test_mutating_producer_registry_hardening.py"
+      ],
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\resume10\\owned\\cleanup-receipts\\process-814a2a2435a24e88b2ff874b8793c867.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-day1-owned\\pacifyx-gii4u8rr",
+      "log": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\docs\\repair\\evidence\\resume10-day1-producer-delegation-green.log",
+      "log_sha256": "bd332026afe78f4cc2d4445664d13521fe2b4d0ae7c474d9f01e9132958ffffd"
+    },
+    "resume10-day1-producer-delegation-testing-governance": {
+      "command": [
+        "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.venv-repair\\Scripts\\python.exe",
+        "-m",
+        "runtime.cli",
+        "test-section",
+        "run",
+        "testing-governance",
+        "--section"
+      ],
+      "exit_code": 2,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\resume10\\owned\\cleanup-receipts\\process-3d3cc7747d734d1a99cc13ef0c3a5711.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-day1-owned\\pacifyx-1v22tyv4",
+      "log": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\docs\\repair\\evidence\\resume10-day1-producer-delegation-testing-governance.log",
+      "log_sha256": "edf2aaadf8de77657099c7aa3f9b42b6c5031cfeb0775b3edf89df170acb6fbd"
+    },
+    "resume10-day1-producer-delegation-testing-governance-final": {
+      "command": [
+        "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.venv-repair\\Scripts\\python.exe",
+        "-m",
+        "runtime.cli",
+        "test-section",
+        "run",
+        "testing-governance"
+      ],
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\resume10\\owned\\cleanup-receipts\\process-d616ff099e57404484e464d61085aca0.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-day1-owned\\pacifyx-a02y_irm",
+      "log": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\docs\\repair\\evidence\\resume10-day1-producer-delegation-testing-governance-final.log",
+      "log_sha256": "3f1692a833f41f8759054ea7579230159f1994039520561066c89e9fd531eae7"
+    }
+  },
+  "reviewed_callers": [
+    "scripts/build_effect_surface_ownership.py",
+    "scripts/build_contract_ownership_registry.py",
+    "scripts/build_agency_agent_graph.py",
+    "scripts/build_semantic_capability_index.py"
+  ],
+  "unrenewed_callers": [
+    "scripts/build_artifact_reachability.py",
+    "scripts/build_historical_external_references.py",
+    "scripts/build_python_surface_ownership.py",
+    "scripts/build_registry_envelope_inventory.py",
+    "scripts/build_provider_route_index.py",
+    "scripts/build_test_group_index.py"
+  ],
+  "source_sha256": {
+    "runtime/guarded_registry_projection.py": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+    "runtime/mutating_producer_registry.py": "a9e0aef9ad1f717303f880adbfbabda913c5dab6dc736675dad18789a7821e37",
+    "tests/test_publication_custody_guard.py": "7301c7884302401dca5f37bc7eee04367524d4500907d982be588e86bf6b2576",
+    "tests/test_guarded_projection_callers.py": "4c836ee954cbe599cc702af3ae9994fbe02abdda8c7661a89b251e18cce1b9fc",
+    "registry/test_profiles.json": "7233aecefd481c283e74214494f37e7aad601fd3b428ffabd03dc63167359df2"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "producer": "runtime/release_boundary.py",
+  "current_sha256": "eade364b6572b0076abe8263cfc39f74f90c1cc667c4077f8699f500b6fa79f9",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "072247d48f089ccbabb25fbce620550d72b0c61ce4bdb9bd077bdac9c0a194b6"
+  },
+  "imports": [
+    "from .archive_io import reject_path_links",
+    "from .operational_gap_ledger import DELTA_DIRECTORY_RELATIVE, _referenced_delta_paths",
+    "from .repository_scope import is_external_environment_relative",
+    "from __future__ import annotations",
+    "from pathlib import Path, PurePosixPath",
+    "import json",
+    "import shutil"
+  ],
+  "candidate_calls": [
+    {
+      "line": 44,
+      "expression": "raw.replace(\"\\\\\", \"/\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 101,
+      "expression": "shutil.copytree(source, destination, ignore=ignore)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "reachable-pins/runtime__release_boundary",
+  "reviewed_revision": "9e4f7d2b2b85b46c3db666d837f0a959ad3b237b",
+  "reviewed_sha256": "072247d48f089ccbabb25fbce620550d72b0c61ce4bdb9bd077bdac9c0a194b6",
+  "reviewed_blob_exact": true,
+  "diff_sha256": "493f1d51f1884600a0d589011f5980cd5f70e3dec559b052bacd687e67f4d188",
+  "lf_normalized_equal": false,
+  "in_retained_unresolved_set": true
+}

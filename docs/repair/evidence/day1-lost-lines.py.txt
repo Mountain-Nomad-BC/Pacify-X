@@ -1,0 +1,8 @@
+from pathlib import Path
+checks=[("runtime/cancellation_scope.py",149),("runtime/registry.py",599),("runtime/semantic_code_paths.py",22),
+("runtime/engineering_os_paths.py",190),("runtime/data_inventory.py",358),("runtime/data_inventory.py",387),
+(".px/skills/secure-agent-supply-chain/scripts/authoritative_deterministic_archive.py",22),
+("scripts/split_operational_aggregate_cards.py",97),("runtime/scheduler.py",93)]
+for f,line in checks:
+    lines=Path(f).read_text(encoding="utf-8").splitlines()
+    print(f"{f}:{line}  ->  {lines[line-1].strip()[:110]}")

@@ -1,0 +1,92 @@
+{
+  "producer": "scripts/migration/admit_capability_mining_skills.py",
+  "current_sha256": "6fdde2c6976acb8c305f6321527aa520d7aab19b74ce116a51f16b7fbcfb6095",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "6fdde2c6976acb8c305f6321527aa520d7aab19b74ce116a51f16b7fbcfb6095"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "import hashlib",
+    "import json",
+    "import re"
+  ],
+  "candidate_calls": [
+    {
+      "line": 387,
+      "expression": "path.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 388,
+      "expression": "path.write_text(json.dumps(value, indent=2) + \"\\n\", encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 412,
+      "expression": "path.write_text(text.rstrip() + \"\\n\", encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 497,
+      "expression": "(ROOT / \"orchestration\" / \"workflows\").mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [
+      "CONFINED_REPOSITORY_ROOT_DESTINATION"
+    ],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance"
+    ],
+    "producer": "scripts/migration/admit_capability_mining_skills.py",
+    "unresolved_targets": [
+      {
+        "call": "path.write_text",
+        "line": 412,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "path"
+      },
+      {
+        "line": 497,
+        "reason": "call_not_resolved"
+      }
+    ],
+    "write_calls": [
+      [
+        387,
+        "path.parent.mkdir(parents=True, exist_ok=True)"
+      ],
+      [
+        388,
+        "path.write_text(json.dumps(value, indent=2) + '\\n', encoding='utf-8', newline='\\n')"
+      ],
+      [
+        412,
+        "path.write_text(text.rstrip() + '\\n', encoding='utf-8', newline='\\n')"
+      ],
+      [
+        497,
+        "(ROOT / 'orchestration' / 'workflows').mkdir(parents=True, exist_ok=True)"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__migration__admit_capability_mining_skills",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

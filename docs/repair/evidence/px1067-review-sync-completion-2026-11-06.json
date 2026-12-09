@@ -1,0 +1,50 @@
+{
+  "status": "diagnostic_review_inputs_repaired_not_approved",
+  "proofs": {
+    "stale-reproduced": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-review-sync\\cleanup-receipts\\process-f12933f2d0f94c408f7d340a6ba993cf.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-beopkzqi",
+      "log_sha256": "c3bcd1e1aa4f4463fc0d8df5734902da60c94e770d97552e3df78338422db034"
+    },
+    "freshness-repaired": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-review-sync\\cleanup-receipts\\process-eb360f5b0ed7492a821b1a0a703508db.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-00o10mfs",
+      "log_sha256": "c3bcd1e1aa4f4463fc0d8df5734902da60c94e770d97552e3df78338422db034"
+    },
+    "image-mismatch-reproduced": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-review-sync\\cleanup-receipts\\process-60c03bd739154d4495b6cb5ed87d868f.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-yms5i7eq",
+      "log_sha256": "54269a5621192c1e53f6e0589f00c7075281e44a2c45c8db8ed1087bec77dbbc"
+    },
+    "freshness-final": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-review-sync\\cleanup-receipts\\process-06c64b9088c94059b3eb6067c5f85b1f.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-njzz0bbl",
+      "log_sha256": "cde6639730b701f891cc1efd2b4873b12448fe057a4bd97c64a5bb11a1cf10d2"
+    }
+  },
+  "freshness_passed": 9,
+  "current_entries_validated": 127,
+  "superseded_entries_retained": 4,
+  "rebuilt": [
+    "scripts/audit_source_archive.py",
+    "scripts/benchmark_model_routes.py"
+  ],
+  "historical_baseline_not_fresh_census": true,
+  "production_source_changes_this_item": 0,
+  "authority_changes": 0,
+  "test_sha256": "c68d3d2874c5c6dfa6818278b34d70ba7fe8f9866bb62886ac91029af62d5356",
+  "index_sha256": "dedd30f3946263ae389cb886acb1624e37ba6612de3ee1de3db3ad02ee01e8c8",
+  "detail": "Two existing packages had metadata/index hashes inconsistent with retained source images. Freshness tests formerly compared only live source to index. New test validates retained image, package metadata, producer identity and index together. Earlier failed rebuild stopped before mutation; its failed attempt is retained."
+}

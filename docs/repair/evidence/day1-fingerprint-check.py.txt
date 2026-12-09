@@ -1,0 +1,78 @@
+"""Verify the pre-existing handover's warning about reviewed fingerprints.
+
+`docs/repair/HELP_AND_RESOLUTIONS.md` (written 2026-10-30) claims the reviewed custody table
+records fingerprints "against source that never existed in this repository's history", and that
+`publish_registry` would turn unreviewed files into "individually source-reviewed" records.
+
+That is a serious claim about evidence integrity. This checks it directly rather than repeating it.
+
+Run:  .venv-repair\\Scripts\\python.exe docs/repair/evidence/day1-fingerprint-check.py.txt
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd().resolve()
+sys.path.insert(0, str(ROOT))
+EVIDENCE = ROOT / "docs/repair/evidence"
+
+
+def reviewable_entries() -> dict[str, str]:
+    from runtime.mutating_producer_custody_reviewed import (
+        DECLARED_OUTPUT_TARGET_RECONCILED,
+        REVIEWED_PRODUCER_CUSTODY,
+    )
+
+    entries = {path: row["sha256"] for path, row in REVIEWED_PRODUCER_CUSTODY.items()}
+    entries.update({path: row["sha256"]
+                    for path, row in DECLARED_OUTPUT_TARGET_RECONCILED.items()})
+    return entries
+
+
+def head_bytes(path: str) -> bytes | None:
+    completed = subprocess.run(["git", "show", f"HEAD:{path}"], cwd=ROOT,
+                               capture_output=True)
+    return completed.stdout if completed.returncode == 0 else None
+
+
+def main() -> int:
+    entries = reviewable_entries()
+    rows = []
+    for path, recorded in sorted(entries.items()):
+        target = ROOT / path
+        current = (hashlib.sha256(target.read_bytes()).hexdigest()
+                   if target.is_file() else None)
+        head = head_bytes(path)
+        head_hash = hashlib.sha256(head).hexdigest() if head is not None else None
+        rows.append({
+            "path": path, "recorded": recorded, "worktree": current, "head": head_hash,
+            "matches_worktree": recorded == current,
+            "matches_head": recorded == head_hash,
+            "resolvable_today": recorded == current,
+        })
+
+    summary = {
+        "entries": len(rows),
+        "match_worktree": sum(row["matches_worktree"] for row in rows),
+        "match_head": sum(row["matches_head"] for row in rows),
+        "match_neither": sum(1 for row in rows
+                             if not row["matches_worktree"] and not row["matches_head"]),
+        "inert": sum(1 for row in rows if not row["resolvable_today"]),
+        "rows": rows,
+    }
+    (EVIDENCE / "day1-fingerprint-check.json").write_text(
+        json.dumps(summary, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    print("entries:", summary["entries"])
+    print("match worktree:", summary["match_worktree"],
+          "| match HEAD:", summary["match_head"],
+          "| match neither:", summary["match_neither"])
+    print("inert (fingerprint does not match current bytes):", summary["inert"])
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

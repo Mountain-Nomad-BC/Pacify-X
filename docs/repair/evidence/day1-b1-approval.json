@@ -1,0 +1,25 @@
+{
+  "gap_id": "PX-OS-1067",
+  "note": "DECISION B1 APPROVED: owner accepts the review-evidence contract (ADR-REV1XX-REVIEW-EVIDENCE-001.md) for the nine pending reviews, subject to verifying its contents against existing governance requirements. Acceptance of the contract is NOT acceptance of the nine reviews: each must independently satisfy its evidence and authorization requirements.",
+  "evidence": [
+    {
+      "claim": "Owner instruction 2026-11-01 approves B1: preserve reviewer identity, evidence provenance, decision authority and immutable audit history; do not convert contract acceptance into review acceptance; do not fabricate approvals or retroactively manufacture review evidence.",
+      "reference": "docs/adr/ADR-REV1XX-REVIEW-EVIDENCE-001.md"
+    },
+    {
+      "claim": "Contract contents verified against the governance requirements before acceptance: mandatory body_sha256, named authority that an automated reviewer cannot assert for protocol_contract, supersedes chain, additive retirement, fail-closed staleness, and deterministic review_id. All seven required separations are present.",
+      "reference": "docs/repair/REV1XX_DAY1_CONTRACT_HARDENING_HANDOFF_2026-11-01.md"
+    },
+    {
+      "claim": "The nine pending reviews are NOT approved by this event. No review record is written, and the review registry remains unchanged.",
+      "reference": "registry/incomplete_finding_reviews.json"
+    }
+  ],
+  "patch": {
+    "completion_evidence": [
+      "B1 APPROVED by owner instruction 2026-11-01: the review-evidence contract is accepted. Nine pending reviews remain individually unapproved and must each satisfy their own evidence and authorization requirements.",
+      "Contract contents verified before acceptance (body fingerprint, named authority, supersession, additive retirement, fail-closed staleness, deterministic identity).",
+      "Structural and custody gates remain red; no review written and no producer classified."
+    ]
+  }
+}

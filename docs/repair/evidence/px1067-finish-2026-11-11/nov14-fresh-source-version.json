@@ -1,0 +1,41 @@
+{
+  "at": "2026-11-15T04:43:27.594524+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036720",
+  "from": "0.9.0",
+  "to": "0.9.1",
+  "issued_inventory_entries": 81,
+  "issued_inventory_roots": [
+    "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\extension\\dist",
+    "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.agentic_engineering_os_px\\quarantine\\release-artifacts\\vscode"
+  ],
+  "source_images": {
+    "pyproject.toml": "b324ddba79a2b85ef5f90a27753f02ce3c91e643b92b2254f2e778b1d75c9c01",
+    "extension/package.json": "3d03dd6b78f4aecc7bd9c32786ac5404ac2e49743d9a0ca520b90e32a8424340",
+    "extension/package-lock.json": "dfccea30a8cc93ea5d29f54d811550c952033a3e1bd24892bb6ffac4daa92730",
+    "runtime/version.py": "53aec639ff18e73788f3b3fa6ad5d3666b76cc1005e56061f451996f4d62c750",
+    "README.md": "cfbb0f45591ab2a4eceaeeaabf22640905e166800ef06383a577ce3d7b7a2f99"
+  },
+  "package_built": false,
+  "installed": false,
+  "certified": false,
+  "notes": "Six authored current-version entries updated across five files, including runtime VERSION and README current line. Historical changelog entries and issued VSIX bytes preserved. All generated/source pins untouched; no release built or claimed.",
+  "verified_at": "2026-11-15T04:45:00.428634+00:00",
+  "observed_version_surfaces": {
+    "pyproject": "0.9.1",
+    "runtime": "0.9.1",
+    "extension": "0.9.1",
+    "lock": "0.9.1",
+    "lock_package": "0.9.1",
+    "readme": "0.9.1"
+  },
+  "focused_checks": {
+    "passed": 136,
+    "proof": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-59970e9ce2764561bae5bed940b5f48b.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-j0jfq5f3"
+    }
+  },
+  "signed_release_declaration_unchanged": true
+}

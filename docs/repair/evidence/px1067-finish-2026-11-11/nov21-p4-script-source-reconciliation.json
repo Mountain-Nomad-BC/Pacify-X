@@ -1,0 +1,184 @@
+{
+  "schema_version": "px.os1067.script-source-reconciliation/1.0",
+  "recorded_utc": "2026-11-21T06:38:06.182Z",
+  "task": "PX-OS-1067",
+  "priority": 4,
+  "historical_audit": {
+    "path": "docs/repair/evidence/px-os-1067-script-producer-audit.json",
+    "baseline_commit": "a4bddfdeec0e0d47a95546ebf1aba443e58be96b",
+    "producer_count": 78,
+    "unchanged_source_hashes": 55,
+    "changed_source_hashes": 23,
+    "missing_sources": 0,
+    "changed_sources_with_exact_current_source_review": 23,
+    "baseline_comparison": {
+      "ast_changed_with_retrievable_baseline": 21,
+      "baseline_blob_unavailable": 2
+    },
+    "triage_disposition": "all 78 remain unresolved; current-source review evidence is not owner approval, a resource grant, or a registration",
+    "scope_note": "This reconciles source-hash currentness only. It does not refresh the P4 effect-destination trace or resolve producer ownership."
+  },
+  "changed_sources": [
+    {
+      "path": "scripts/archive_committed_wal.py",
+      "prior_sha256": "61cba45563cefbe499f41af5ca0e12c41395a142ed95355b50f6d4de4f90e3ef",
+      "live_sha256": "c41bfda2466972dcc498a54847112e8bace44748b9c7c030df862295dbba9e7d",
+      "review_kind": "exact_historical_differential",
+      "review": "docs/repair/evidence/px1067-finish-2026-11-11/technical-review-batch.json"
+    },
+    {
+      "path": "scripts/archive_project_map_history.py",
+      "prior_sha256": "43bdf83675029bace24f79994d2e1772d2612a72091954e3e4b6390c3d365e05",
+      "live_sha256": "07b1f7065a27db041fb807cdef7fa3e86c6d5bb304f12d8f67df7502c4d55133",
+      "review_kind": "complete_source",
+      "review": "docs/repair/evidence/px1067-finish-2026-11-11/technical-review-batch.json"
+    },
+    {
+      "path": "scripts/audit_sanitization.py",
+      "prior_sha256": "c48cb91b0142dc2f4d86f17d24cf241e54778f8d504096cd41dcf15409c05e9d",
+      "live_sha256": "d60f33698dab0e3f9553cc3e9d760501671b747f1c2db2c8f004bc454a200462",
+      "review_kind": "exact_historical_differential",
+      "review": "docs/repair/evidence/px1067-finish-2026-11-11/technical-review-batch.json"
+    },
+    {
+      "path": "scripts/audit_source_archive.py",
+      "prior_sha256": "6f6dc17afe5819fb3d6aa49bade9a20b748875a1608bae9a370adc8c0c77a84f",
+      "live_sha256": "8c8c92f156c7e3b9fe237db1ff5ae161d90a22bbef0224047b6a72eeae9e9e53",
+      "review_kind": "exact_historical_differential",
+      "review": "docs/repair/evidence/px1067-finish-2026-11-11/technical-review-batch.json"
+    },
+    {
+      "path": "scripts/benchmark_local_models.py",
+      "prior_sha256": "7cf9fe083645e2c42e9ad585e7f3941c4b3cd6a69272102f92873ca278cad62d",
+      "live_sha256": "44659f0575a7f13ed8ad14fe6783510a3d8986ce7436bce138359c2bb1085a1c",
+      "review_kind": "complete_source",
+      "review": "docs/repair/evidence/px1067-finish-2026-11-11/technical-review-batch.json"
+    },
+    {
+      "path": "scripts/benchmark_model_routes.py",
+      "prior_sha256": "768bacf8e896f8447f02ad59975f8178a1064fb7854742611d636d01fc4976e2",
+      "live_sha256": "b62932b240acf85532dd71702d7e0dd82539ef26e0b15b648920afd2f9be3af1",
+      "review_kind": "exact_historical_differential",
+      "review": "docs/repair/evidence/px1067-finish-2026-11-11/technical-review-batch.json"
+    },
+    {
+      "path": "scripts/build_integration_disposition.py",
+      "prior_sha256": "308c646d0066c0cd640a6f967974092342867b5c5acd52bf759321cd985c0d30",
+      "live_sha256": "f66aa76f192145ed7e8c239a692e38118c323052eccb12a88e1989173150b661",
+      "review_kind": "exact_historical_differential",
+      "review": "docs/repair/evidence/px1067-finish-2026-11-11/technical-review-batch.json"
+    },
+    {
+      "path": "scripts/build_python_dependency_ownership.py",
+      "prior_sha256": "cdfa56c3875243c6a3b2e2a703483e780370a838b5762d26669184710a8d9eba",
+      "live_sha256": "e49acddec8096874774839ccebd41f481189979708f134ce40c469d4693ad15f",
+      "review_kind": "exact_historical_differential",
+      "review": "docs/repair/evidence/px1067-finish-2026-11-11/nov21-producer-review-scripts-build-python-dependency-ownership.json"
+    },
+    {
+      "path": "scripts/build_release_successor_configs.py",
+      "prior_sha256": "f585c1209778bae0eafcc0832a973e690bc63140695c017e89a451c8f662a31d",
+      "live_sha256": "562f9b3f146a5e144be33ad1abaa6abf89e153ab8de271e6e17daa16fdb39c7a",
+      "review_kind": "complete_source",
+      "review": "docs/repair/evidence/px1067-finish-2026-11-11/technical-review-batch.json"
+    },
+    {
+      "path": "scripts/certify_local_model_profiles.py",
+      "prior_sha256": "6b9442ea22b25712c803c18f1e03ce31c281786e5fb57a7348dd9021a61f49c7",
+      "live_sha256": "5ac348ac9cbc8296d566193c35ed45d6400898fd249e2e749646dca1f0147b04",
+      "review_kind": "complete_source",
+      "review": "docs/repair/evidence/px1067-finish-2026-11-11/technical-review-batch.json"
+    },
+    {
+      "path": "scripts/cleanup_python_caches.py",
+      "prior_sha256": "e945b7a196196dc6ae76e3c8bb85fac6d56d1882561e8425c9d5860aa56200b8",
+      "live_sha256": "b03ff51ddffe5b30ff02b0df67523a550e96af60e38d193f3dc5b46314653631",
+      "review_kind": "exact_historical_differential",
+      "review": "docs/repair/evidence/px1067-finish-2026-11-11/technical-review-batch.json"
+    },
+    {
+      "path": "scripts/generated_dependency_graph.py",
+      "prior_sha256": "4adb5b2ad9446518f597e8140fc49dcd817a7c5d8b8c2edd086922c12ee9872a",
+      "live_sha256": "3d7d07b3ead06c5af82c84da8b575c20b0c2c8f84871878f450f6a038cef4a7b",
+      "review_kind": "exact_historical_differential",
+      "review": "docs/repair/evidence/px1067-finish-2026-11-11/technical-review-batch.json"
+    },
+    {
+      "path": "scripts/import_adversarial_reaudit.py",
+      "prior_sha256": "fb4958ba1d466423b38ae7661721f3d5f04e8db187cbfad6ba9b57a59cc8e7a0",
+      "live_sha256": "32014db808efd8cf01f09b250ddc5460f5efec8afe55fadca948d589865af034",
+      "review_kind": "exact_historical_differential",
+      "review": "docs/repair/evidence/px1067-finish-2026-11-11/technical-review-batch.json"
+    },
+    {
+      "path": "scripts/inventory/build_file_inventory.py",
+      "prior_sha256": "a501e904201e98dc565f41b32c48426f346d8a47a2002f1279113efbe45e3f2e",
+      "live_sha256": "b113a4c31bc0af692ae6e24f13ecdcfbc3fa69d1f79a5be725625c4416fb2195",
+      "review_kind": "exact_historical_differential",
+      "review": "docs/repair/evidence/px1067-finish-2026-11-11/technical-review-batch.json"
+    },
+    {
+      "path": "scripts/inventory/rehash_inventory_partitions.py",
+      "prior_sha256": "53ea299b6e4eb8f44b96731307f547c729e9748eaeaeb0660ede00ecd5e13763",
+      "live_sha256": "7557a7f6c934caab6400d2cfb6d522ddee7d7e445dfaf4c6f7f97b66f9a9efde",
+      "review_kind": "exact_historical_differential",
+      "review": "docs/repair/evidence/px1067-finish-2026-11-11/technical-review-batch.json"
+    },
+    {
+      "path": "scripts/pre_candidate_hygiene.py",
+      "prior_sha256": "157dd101ff79040ed68d5f41f6fc436c8691fdcd1c78545f47bc16baf0205ec7",
+      "live_sha256": "aeb1bf0633264d15fa325c7705a184feb99275a0f6e3490ba20f7a36bd38a03f",
+      "review_kind": "complete_source",
+      "review": "docs/repair/evidence/px1067-finish-2026-11-11/technical-review-batch.json"
+    },
+    {
+      "path": "scripts/regenerate_projections.py",
+      "prior_sha256": "6e01a93c14ab93458e90d82897762dad21a865bcba04109d9e79eef045bebdea",
+      "live_sha256": "e179dbe327d1bae11d815699a33a536af1399a2aba186bbf8e943cddf263ad56",
+      "review_kind": "complete_source",
+      "review": "docs/repair/evidence/px1067-finish-2026-11-11/technical-review-batch.json"
+    },
+    {
+      "path": "scripts/repair_operational_gap_ledger_delta.py",
+      "prior_sha256": "153e37a5a13486462ac205a457de41d4737073a70632c5204c4401e79b91e3ce",
+      "live_sha256": "62d4e35743b9a2a144d5311b8723bfa4b6f7429e3ade133ea447e3e79f889e08",
+      "review_kind": "complete_source",
+      "review": "docs/repair/evidence/px1067-finish-2026-11-11/additional-eight-producer-reviews.json"
+    },
+    {
+      "path": "scripts/resolve_operational_gap_ledger_orphan.py",
+      "prior_sha256": "e74762238a48eb3634764094d3fb1a1162866d6c878800f0ed87325cf7e165fd",
+      "live_sha256": "11bbd519e8bb11ef1353997a6511a89583390e88760b77bc7bdb273b29d409ef",
+      "review_kind": "complete_source",
+      "review": "docs/repair/evidence/px1067-finish-2026-11-11/additional-eight-producer-reviews.json"
+    },
+    {
+      "path": "scripts/run_installed_operational_owner.py",
+      "prior_sha256": "cdee1403cfe7e628c2c03f89938d19debc4525f12e02bef80ef64b41d115be96",
+      "live_sha256": "19fe36cf684c99c04f12348da6d810c6d4acd8a96b988cae3467bcc9611155e8",
+      "review_kind": "complete_source",
+      "review": "docs/repair/evidence/px1067-finish-2026-11-11/technical-review-batch.json"
+    },
+    {
+      "path": "scripts/run_release_candidate.py",
+      "prior_sha256": "71ba12c294f30c9465092177f104caad19cf9f98b9e3d1bffe8aa36fc883ca60",
+      "live_sha256": "ba3e074801a405f6ad920ec7ae3bdd385adff5106bd3f9abd2bac35b42506f76",
+      "review_kind": "complete_source",
+      "review": "docs/repair/evidence/px1067-finish-2026-11-11/technical-review-batch.json"
+    },
+    {
+      "path": "scripts/run_release_stage_owner.py",
+      "prior_sha256": "91617e29aef2596ceffd7a3f6d2f56d9c266c070ec85229c8a5f2a73730607dd",
+      "live_sha256": "9d65c6e684e41c81741a8d36a7a88bc8228384a4f67b28140f62285574e527fb",
+      "review_kind": "complete_source",
+      "review": "docs/repair/evidence/px1067-finish-2026-11-11/technical-review-batch.json"
+    },
+    {
+      "path": "scripts/sanitize_tree.py",
+      "prior_sha256": "e9777baa1797d7e687620b51d51e7368f57e5f896354339e408b5d32659eb7c2",
+      "live_sha256": "9960b8a50b55b1493f6ac207e547ffd4b4e213ddee5d684484d2c2496a781355",
+      "review_kind": "exact_historical_differential",
+      "review": "docs/repair/evidence/px1067-finish-2026-11-11/technical-review-batch.json"
+    }
+  ]
+}

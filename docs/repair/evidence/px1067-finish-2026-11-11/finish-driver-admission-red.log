@@ -1,0 +1,97 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_______ test_current_driver_admission_has_real_native_filesystem_scopes _______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-hlhmvvxi/pytest-of-Ben/pytest-0/test_current_driver_admission_0')
+
+    def test_current_driver_admission_has_real_native_filesystem_scopes(tmp_path):
+        from dataclasses import replace
+        from tests.test_publication_custody_guard import _root, GAP
+        from scripts.run_release_candidate import LedgerCampaignGovernance
+        from runtime.release_process_custody import require_release_admission
+        root = _root(tmp_path)
+        source = root / "source-freeze.json"
+        source.write_text('{"fixture": "admission source locator only"}')
+        value = replace(config(root), identity_kind="standalone_current_campaign", artifact_state="planned",
+                        artifact_sha256="", artifact_size=0, artifact_mtime_ns=0,
+                        source_freeze_reference={"path":source.name,"sha256":hashlib.sha256(source.read_bytes()).hexdigest()})
+>       admission = LedgerCampaignGovernance(value, GAP).admit("full_profile")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_release_candidate_driver.py:995: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <scripts.run_release_candidate.LedgerCampaignGovernance object at 0x0000027507C82C10>
+step = 'full_profile'
+
+    def admit(self, step: str) -> dict[str, str]:
+        from runtime.operational_gap_ledger import append_event
+    
+        snapshot = self._snapshot()
+>       checkpoint = snapshot.get("work_checkpoints", [])[-1]
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+scripts\run_release_candidate.py:1363: IndexError
+____ test_current_driver_requires_admission_before_creating_owner_outputs _____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-hlhmvvxi/pytest-of-Ben/pytest-0/test_current_driver_requires_a0')
+
+    def test_current_driver_requires_admission_before_creating_owner_outputs(tmp_path):
+        from dataclasses import replace
+        value = replace(config(tmp_path), identity_kind="standalone_current_campaign")
+        owners = SubprocessOwners(value, manager=SimpleNamespace())
+        with pytest.raises((AutomationBlocked, PermissionError), match="admission"):
+>           owners.run("validate", (("not-launched",),))
+
+tests\test_release_candidate_driver.py:1012: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <scripts.run_release_candidate.SubprocessOwners object at 0x0000027507E5E9D0>
+step = 'validate', commands = (('not-launched',),)
+
+    def run(
+        self, step: str, commands: tuple[tuple[str, ...], ...]
+    ) -> Mapping[str, Any]:
+        self.config.log_root.mkdir(parents=True, exist_ok=True)
+        if step == "identity":
+            _prepare_identity_manifest(self.config)
+        environment = dict(os.environ)
+        environment.update(PYTHONDONTWRITEBYTECODE="1", PYTHONPATH=str(self.config.root))
+        evidence: list[dict[str, Any]] = []
+        valid = True
+        timeout_seconds = self.config.timeouts_seconds[step]
+        deadline = time.monotonic() + timeout_seconds
+        for index, argv in enumerate(commands, 1):
+            suffix = "" if len(commands) == 1 else f"-{index:02d}"
+            log = self.config.log_root / f"{self.config.evidence_prefix}-{step}{suffix}.log"
+            if log.exists():
+                raise AutomationBlocked(f"owner log already exists: {log}")
+            started = time.monotonic()
+            with log.open("x", encoding="utf-8", newline="\n") as stream:
+>               record, process = self.manager.spawn_owned_process(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    list(argv),
+                    cwd=self.config.root,
+                    project_id="pacify-x",
+                    run_id=self.config.candidate_id,
+                    lane_id=f"{step}-{index:02d}",
+                    creator="scripts.run_release_candidate",
+                    ownership="supervised",
+                    environment={
+                        **environment,
+                        "PX_RELEASE_OWNER_RUN_ID": self.config.candidate_id,
+                        "PX_RELEASE_OWNER_LANE_ID": f"{step}-{index:02d}",
+                    },
+                    stdout=stream,
+                    stderr=subprocess.STDOUT,
+                    text=True,
+                )
+E               AttributeError: 'types.SimpleNamespace' object has no attribute 'spawn_owned_process'
+
+scripts\run_release_candidate.py:1081: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_release_candidate_driver.py::test_current_driver_admission_has_real_native_filesystem_scopes
+FAILED tests/test_release_candidate_driver.py::test_current_driver_requires_admission_before_creating_owner_outputs
+2 failed, 26 deselected in 0.74s
+

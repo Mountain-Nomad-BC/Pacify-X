@@ -1,0 +1,50 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_cleanup_refusal_does_not_hide_writer_failure_and_exposes_retained_image _
+
+stream = <_io.BufferedWriter name=11>
+
+    def writer(stream):
+        stream.write(b"unpublished partial image")
+>       raise failure
+E       ValueError: primary writer failure
+
+tests\test_secure_publish.py:18: ValueError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-day1-owned/pacifyx-hbektfaa/pytest-of-Ben/pytest-0/test_cleanup_refusal_does_not_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001E939558310>
+
+    def test_cleanup_refusal_does_not_hide_writer_failure_and_exposes_retained_image(tmp_path, monkeypatch):
+        from runtime import secure_publish
+        target = tmp_path / "cleanup-refused.json"
+        target.write_bytes(b"previous")
+        failure = ValueError("primary writer failure")
+        def writer(stream):
+            stream.write(b"unpublished partial image")
+            raise failure
+        def refuse(*args, **kwargs):
+            raise PermissionError("injected cleanup sharing refusal")
+        monkeypatch.setattr(secure_publish.os, "unlink", refuse)
+        with pytest.raises(ValueError) as caught:
+>           secure_publish.atomic_write_stream(target, writer)
+
+tests\test_secure_publish.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+runtime\secure_publish.py:166: in atomic_write_stream
+    os.unlink(prepared, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = (WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-day1-owned/pacifyx-hbektfaa/pytest-of-Ben/pytest-0/test_cleanup_refusal_does_not_0/.cleanup-refused.json.23e83298ced94afca82a0c34de83f649.prepared'),)
+kwargs = {}
+
+    def refuse(*args, **kwargs):
+>       raise PermissionError("injected cleanup sharing refusal")
+E       PermissionError: injected cleanup sharing refusal
+
+tests\test_secure_publish.py:20: PermissionError
+=========================== short test summary info ===========================
+FAILED tests/test_secure_publish.py::test_cleanup_refusal_does_not_hide_writer_failure_and_exposes_retained_image
+1 failed, 32 deselected in 0.15s
+

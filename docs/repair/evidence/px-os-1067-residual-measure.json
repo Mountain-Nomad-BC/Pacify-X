@@ -1,0 +1,2375 @@
+{
+ "by_kind": {
+  "repository_state": [
+   "runtime/agent_fleet_controls.py",
+   "runtime/airllm_runtime.py",
+   "runtime/capability_routing.py",
+   "runtime/cli.py",
+   "runtime/completion_controls.py",
+   "runtime/confined_output.py",
+   "runtime/contracts.py",
+   "runtime/coverage_assurance.py",
+   "runtime/declared_output_target.py",
+   "runtime/evidence_custody.py",
+   "runtime/execution_placement.py",
+   "runtime/gremlin/admin.py",
+   "runtime/gremlin/containment.py",
+   "runtime/gremlin/deviation.py",
+   "runtime/gremlin/recovery_verifier_console.py",
+   "runtime/isolated_sandbox.py",
+   "runtime/knowledge_foundry.py",
+   "runtime/librarian_answer.py",
+   "runtime/llama_cpp_capabilities.py",
+   "runtime/member_execution.py",
+   "runtime/memory_intelligence.py",
+   "runtime/model_protocol_translate.py",
+   "runtime/operational_gap_ledger.py",
+   "runtime/personal_record_store.py",
+   "runtime/plan_registry.py",
+   "runtime/process_supervisor.py",
+   "runtime/project_control_plane.py",
+   "runtime/project_intelligence.py",
+   "runtime/provider_gateway.py",
+   "runtime/recovery.py",
+   "runtime/release_artifacts.py",
+   "runtime/release_campaign.py",
+   "runtime/release_certification.py",
+   "runtime/release_preflight.py",
+   "runtime/release_process_custody.py",
+   "runtime/release_repository_context.py",
+   "runtime/remote_provider_profiles.py",
+   "runtime/remote_service_protocols.py",
+   "runtime/retrieval_generation.py",
+   "runtime/secure_publish.py",
+   "runtime/semantic_authored_sources.py",
+   "runtime/semantic_code_service.py",
+   "runtime/semantic_lsp_transport.py",
+   "runtime/semantic_prefreeze_census.py",
+   "runtime/semantic_surfaces.py",
+   "runtime/skill_studio.py",
+   "runtime/studio_api.py",
+   "runtime/studio_worker_launch.py",
+   "runtime/test_profiles.py",
+   "runtime/test_runner.py",
+   "runtime/tool_intake.py",
+   "runtime/transcript_analysis.py",
+   "runtime/verification_inputs.py",
+   "scripts/admit_semantic_ownership.py",
+   "scripts/archive_committed_wal.py",
+   "scripts/archive_project_map_history.py",
+   "scripts/assemble_operational_control_evidence.py",
+   "scripts/audit_source_archive.py",
+   "scripts/audit_validations_tree.py",
+   "scripts/benchmark_local_models.py",
+   "scripts/benchmark_model_routes.py",
+   "scripts/benchmark_operational_gap_ledger.py",
+   "scripts/bootstrap_operational_gap_ledger.py",
+   "scripts/bootstrap_usage_memory.py",
+   "scripts/build_claims.py",
+   "scripts/build_cognitive_index.py",
+   "scripts/build_completion_status.py",
+   "scripts/build_cybersecurity_provider_registry.py",
+   "scripts/build_operation_health_snapshot.py",
+   "scripts/build_operational_control_proof_matrix.py",
+   "scripts/build_profile_projections.py",
+   "scripts/build_pxos102_automation_config.py",
+   "scripts/build_pxos103_automation_config.py",
+   "scripts/build_python_dependency_ownership.py",
+   "scripts/build_reclamation_learning_promotion.py",
+   "scripts/build_release_successor_configs.py",
+   "scripts/build_typed_operational_surface_inventory.py",
+   "scripts/certify_local_model_profiles.py",
+   "scripts/clean_source_export.py",
+   "scripts/close_out_gap_dispositions.py",
+   "scripts/declare_plan_corpus_count_owners.py",
+   "scripts/extract_structured_text.py",
+   "scripts/fix_boundary_rule_matching.py",
+   "scripts/generated_dependency_graph.py",
+   "scripts/inventory/build_archive_inventory.py",
+   "scripts/inventory/build_file_inventory.py",
+   "scripts/inventory_repair_reconciliation.py",
+   "scripts/map_archives.py",
+   "scripts/migrate_px_skills.py",
+   "scripts/migrate_resource_ledger.py",
+   "scripts/migrate_resource_storage_v3.py",
+   "scripts/migration/admit_capability_mining_skills.py",
+   "scripts/migration/build_external_requirement_disposition.py",
+   "scripts/migration/extract_behavior_contracts.py",
+   "scripts/migration/plan_behavior_skill_admission.py",
+   "scripts/migration/sync_skill_packaging.py",
+   "scripts/normalize_contract_ids.py",
+   "scripts/phase0_inventory.py",
+   "scripts/pre_candidate_hygiene.py",
+   "scripts/probe_native_job_containment.py",
+   "scripts/prove_envelope_count_invariant.py",
+   "scripts/px_install.py",
+   "scripts/reconcile_active_capability_hashes.py",
+   "scripts/reconcile_capability_map.py",
+   "scripts/reconcile_cohesion_cards.py",
+   "scripts/reconcile_declared_tool_hashes.py",
+   "scripts/reconcile_nested_skill_source_hashes.py",
+   "scripts/reconcile_punch_card_evidence.py",
+   "scripts/reconcile_reference_candidate_admission.py",
+   "scripts/reconcile_skill_contract_links.py",
+   "scripts/reconcile_skill_lifecycle_states.py",
+   "scripts/record_custody_correction.py",
+   "scripts/record_gap_0008_provenance.py",
+   "scripts/record_gap_completion_evidence.py",
+   "scripts/record_gap_completion_evidence_2.py",
+   "scripts/record_gap_dispositions.py",
+   "scripts/record_recovery_round.py",
+   "scripts/regenerate_projections.py",
+   "scripts/repair_operational_gap_ledger_delta.py",
+   "scripts/resolve_operational_gap_ledger_orphan.py",
+   "scripts/run_installed_operational_owner.py",
+   "scripts/run_release_candidate.py",
+   "scripts/run_release_stage_owner.py",
+   "scripts/split_gap_0010.py",
+   "scripts/verify_release_publication.py"
+  ]
+ },
+ "by_mechanism": {
+  "direct_mutation": [
+   "runtime/agent_fleet_controls.py",
+   "runtime/airllm_runtime.py",
+   "runtime/capability_routing.py",
+   "runtime/cli.py",
+   "runtime/completion_controls.py",
+   "runtime/confined_output.py",
+   "runtime/contracts.py",
+   "runtime/coverage_assurance.py",
+   "runtime/declared_output_target.py",
+   "runtime/evidence_custody.py",
+   "runtime/execution_placement.py",
+   "runtime/gremlin/admin.py",
+   "runtime/gremlin/containment.py",
+   "runtime/gremlin/deviation.py",
+   "runtime/gremlin/recovery_verifier_console.py",
+   "runtime/isolated_sandbox.py",
+   "runtime/knowledge_foundry.py",
+   "runtime/librarian_answer.py",
+   "runtime/llama_cpp_capabilities.py",
+   "runtime/member_execution.py",
+   "runtime/memory_intelligence.py",
+   "runtime/model_protocol_translate.py",
+   "runtime/operational_gap_ledger.py",
+   "runtime/personal_record_store.py",
+   "runtime/plan_registry.py",
+   "runtime/process_supervisor.py",
+   "runtime/project_control_plane.py",
+   "runtime/project_intelligence.py",
+   "runtime/provider_gateway.py",
+   "runtime/recovery.py",
+   "runtime/release_artifacts.py",
+   "runtime/release_campaign.py",
+   "runtime/release_certification.py",
+   "runtime/release_process_custody.py",
+   "runtime/release_repository_context.py",
+   "runtime/remote_provider_profiles.py",
+   "runtime/remote_service_protocols.py",
+   "runtime/retrieval_generation.py",
+   "runtime/secure_publish.py",
+   "runtime/semantic_authored_sources.py",
+   "runtime/semantic_code_service.py",
+   "runtime/semantic_lsp_transport.py",
+   "runtime/semantic_prefreeze_census.py",
+   "runtime/semantic_surfaces.py",
+   "runtime/skill_studio.py",
+   "runtime/studio_api.py",
+   "runtime/studio_worker_launch.py",
+   "runtime/test_profiles.py",
+   "runtime/test_runner.py",
+   "runtime/tool_intake.py",
+   "runtime/transcript_analysis.py",
+   "runtime/verification_inputs.py",
+   "scripts/admit_semantic_ownership.py",
+   "scripts/assemble_operational_control_evidence.py",
+   "scripts/audit_validations_tree.py",
+   "scripts/benchmark_local_models.py",
+   "scripts/benchmark_model_routes.py",
+   "scripts/bootstrap_operational_gap_ledger.py",
+   "scripts/bootstrap_usage_memory.py",
+   "scripts/build_claims.py",
+   "scripts/build_cognitive_index.py",
+   "scripts/build_completion_status.py",
+   "scripts/build_cybersecurity_provider_registry.py",
+   "scripts/build_operation_health_snapshot.py",
+   "scripts/build_operational_control_proof_matrix.py",
+   "scripts/build_profile_projections.py",
+   "scripts/build_pxos102_automation_config.py",
+   "scripts/build_pxos103_automation_config.py",
+   "scripts/build_python_dependency_ownership.py",
+   "scripts/build_reclamation_learning_promotion.py",
+   "scripts/build_typed_operational_surface_inventory.py",
+   "scripts/certify_local_model_profiles.py",
+   "scripts/close_out_gap_dispositions.py",
+   "scripts/declare_plan_corpus_count_owners.py",
+   "scripts/extract_structured_text.py",
+   "scripts/fix_boundary_rule_matching.py",
+   "scripts/inventory/build_archive_inventory.py",
+   "scripts/inventory/build_file_inventory.py",
+   "scripts/inventory_repair_reconciliation.py",
+   "scripts/map_archives.py",
+   "scripts/migrate_px_skills.py",
+   "scripts/migration/admit_capability_mining_skills.py",
+   "scripts/migration/build_external_requirement_disposition.py",
+   "scripts/migration/extract_behavior_contracts.py",
+   "scripts/migration/plan_behavior_skill_admission.py",
+   "scripts/migration/sync_skill_packaging.py",
+   "scripts/normalize_contract_ids.py",
+   "scripts/phase0_inventory.py",
+   "scripts/px_install.py",
+   "scripts/reconcile_active_capability_hashes.py",
+   "scripts/reconcile_capability_map.py",
+   "scripts/reconcile_declared_tool_hashes.py",
+   "scripts/reconcile_nested_skill_source_hashes.py",
+   "scripts/reconcile_punch_card_evidence.py",
+   "scripts/reconcile_reference_candidate_admission.py",
+   "scripts/reconcile_skill_contract_links.py",
+   "scripts/reconcile_skill_lifecycle_states.py",
+   "scripts/record_custody_correction.py",
+   "scripts/record_gap_0008_provenance.py",
+   "scripts/record_gap_completion_evidence.py",
+   "scripts/record_gap_completion_evidence_2.py",
+   "scripts/record_gap_dispositions.py",
+   "scripts/record_recovery_round.py",
+   "scripts/repair_operational_gap_ledger_delta.py",
+   "scripts/resolve_operational_gap_ledger_orphan.py",
+   "scripts/run_installed_operational_owner.py",
+   "scripts/split_gap_0010.py",
+   "scripts/verify_release_publication.py"
+  ],
+  "helper_mediated_custody": [
+   "runtime/release_preflight.py",
+   "scripts/archive_committed_wal.py",
+   "scripts/archive_project_map_history.py",
+   "scripts/audit_source_archive.py",
+   "scripts/benchmark_operational_gap_ledger.py",
+   "scripts/build_release_successor_configs.py",
+   "scripts/clean_source_export.py",
+   "scripts/generated_dependency_graph.py",
+   "scripts/migrate_resource_ledger.py",
+   "scripts/migrate_resource_storage_v3.py",
+   "scripts/pre_candidate_hygiene.py",
+   "scripts/probe_native_job_containment.py",
+   "scripts/prove_envelope_count_invariant.py",
+   "scripts/reconcile_cohesion_cards.py",
+   "scripts/regenerate_projections.py",
+   "scripts/run_release_candidate.py",
+   "scripts/run_release_stage_owner.py"
+  ]
+ },
+ "census": "docs/repair/evidence/px-os-1067-census-2026-11-04k.json",
+ "custody_owner_paths": [
+  "runtime/authoritative_json.py",
+  "runtime/effect_grants.py",
+  "runtime/effect_intent.py",
+  "runtime/file_lock.py",
+  "runtime/mutation_queue.py",
+  "runtime/operation_authority.py",
+  "runtime/primitive_authority.py",
+  "runtime/resource_lifecycle.py",
+  "runtime/scope_lease.py",
+  "runtime/studio_authority.py",
+  "runtime/wal_transaction.py"
+ ],
+ "gap_id": "PX-OS-1067",
+ "generated_by": "docs/repair/evidence/px-os-1067-residual-measure.py (session 8)",
+ "method": "For each unresolved producer: direct effects from the shared canonical scan, destinations from the classifier's own extractor, and the custody owners reachable through its import closure. A reachable owner is a mechanism, never a verdict: delegation needs the effect to be reached at run time, which this measurement does not attempt to assert.",
+ "ownership_pending": [
+  {
+   "group_members": 1,
+   "outside_readers": [],
+   "outside_writers": [],
+   "registration_state": "pending_decision",
+   "resource_id": "configured-durable-state-migration"
+  },
+  {
+   "group_members": 6,
+   "outside_readers": [],
+   "outside_writers": [],
+   "registration_state": "pending_decision",
+   "resource_id": "delegated-persistent-mutation"
+  },
+  {
+   "group_members": 1,
+   "outside_readers": [],
+   "outside_writers": [],
+   "registration_state": "pending_registration",
+   "resource_id": "execution-placement-state"
+  },
+  {
+   "group_members": 1,
+   "outside_readers": [],
+   "outside_writers": [],
+   "registration_state": "pending_registration",
+   "resource_id": "fleet-session-state"
+  },
+  {
+   "group_members": 1,
+   "outside_readers": [],
+   "outside_writers": [],
+   "registration_state": "pending_registration",
+   "resource_id": "knowledge-foundry-state"
+  },
+  {
+   "group_members": 1,
+   "outside_readers": [
+    "runtime/memory_vault.py",
+    "runtime/workspace_manager.py"
+   ],
+   "outside_writers": [],
+   "registration_state": "pending_registration",
+   "resource_id": "memory-intelligence-state"
+  },
+  {
+   "group_members": 1,
+   "outside_readers": [
+    "ledger validation tools",
+    "runtime/producer_census.py"
+   ],
+   "outside_writers": [],
+   "registration_state": "pending_registration",
+   "resource_id": "operational-gap-ledger"
+  },
+  {
+   "group_members": 1,
+   "outside_readers": [
+    "runtime/release_repository_context.py",
+    "runtime/world_state.py"
+   ],
+   "outside_writers": [],
+   "registration_state": "pending_registration",
+   "resource_id": "plan-registry-state"
+  },
+  {
+   "group_members": 1,
+   "outside_readers": [],
+   "outside_writers": [],
+   "registration_state": "pending_registration",
+   "resource_id": "project-control-transactions"
+  },
+  {
+   "group_members": 1,
+   "outside_readers": [
+    "runtime/verification_inputs.py",
+    "runtime/world_state.py"
+   ],
+   "outside_writers": [],
+   "registration_state": "pending_registration",
+   "resource_id": "project-intelligence-map"
+  },
+  {
+   "group_members": 2,
+   "outside_readers": [
+    "runtime/engineering_lifecycle.py"
+   ],
+   "outside_writers": [],
+   "registration_state": "pending_registration",
+   "resource_id": "project-management-tool-intake"
+  },
+  {
+   "group_members": 1,
+   "outside_readers": [],
+   "outside_writers": [],
+   "registration_state": "pending_registration",
+   "resource_id": "provider-routing-registry"
+  },
+  {
+   "group_members": 5,
+   "outside_readers": [
+    "runtime/release_repository_context.py",
+    "runtime/world_state.py"
+   ],
+   "outside_writers": [],
+   "registration_state": "pending_registration",
+   "resource_id": "release-control-and-evidence"
+  },
+  {
+   "group_members": 0,
+   "outside_readers": [
+    "runtime/remote_provider_profiles.py"
+   ],
+   "outside_writers": [],
+   "registration_state": "pending_decision",
+   "resource_id": "remote-provider-profile-state"
+  },
+  {
+   "group_members": 1,
+   "outside_readers": [
+    "runtime/admitted_fabric_integrations.py"
+   ],
+   "outside_writers": [],
+   "registration_state": "pending_registration",
+   "resource_id": "retrieval-generation-store"
+  },
+  {
+   "group_members": 13,
+   "outside_readers": [],
+   "outside_writers": [],
+   "registration_state": "pending_registration",
+   "resource_id": "run-scoped-resource-lifecycle"
+  },
+  {
+   "group_members": 1,
+   "outside_readers": [
+    "runtime/semantic_surfaces.py",
+    "runtime/source_boundary.py"
+   ],
+   "outside_writers": [],
+   "registration_state": "pending_registration",
+   "resource_id": "skill-studio-and-projections"
+  },
+  {
+   "group_members": 2,
+   "outside_readers": [
+    "runtime/semantic_surfaces.py",
+    "runtime/source_boundary.py"
+   ],
+   "outside_writers": [],
+   "registration_state": "pending_registration",
+   "resource_id": "studio-authored-skill-revisions"
+  },
+  {
+   "group_members": 1,
+   "outside_readers": [
+    "runtime/semantic_orchestration.py"
+   ],
+   "outside_writers": [],
+   "registration_state": "pending_registration",
+   "resource_id": "studio-knowledge-model-records"
+  },
+  {
+   "group_members": 3,
+   "outside_readers": [
+    "runtime/release_artifacts.py",
+    "runtime/verification_inputs.py"
+   ],
+   "outside_writers": [],
+   "registration_state": "pending_registration",
+   "resource_id": "test-profile-and-run-state"
+  }
+ ],
+ "producers": [
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "self.root"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/agent_fleet_controls.py",
+   "source_sha256": "95cb0d0e9130c6f92254d71d37faa083a1e5e6c2aaae720d0f9be384ea5687fc"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/airllm_runtime.py",
+   "source_sha256": "04e478f982a487c557882aea203005683675915d268edbf7483478a01f4ec387"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/capability_routing.py",
+   "source_sha256": "1651e6b532ce785ea3982dc9648b675162fca2700902a90beb34c107ed1d61d3"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION",
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/cli.py",
+   "source_sha256": "4953b7a4524da209bf8b33fee55b5fa012681640443d624c77484a933ccfb3ab"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/completion_controls.py",
+   "source_sha256": "a6ec88f2ca858d460793af7d72c040e3c2c510685bff35eabc426222feb6500c"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/confined_output.py",
+   "source_sha256": "2240868feed5b0d29429785cec18db330c00b799b029f26e0e01cbbb3784f00b"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/contracts.py",
+   "source_sha256": "47ba42b38766c170dfa2072de422f58dce6fc3148214e7acad9bebe3f8496f19"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/coverage_assurance.py",
+   "source_sha256": "eda4ce8844d3a78cc033444af81347600c008dd00de4365d42686c758019128e"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/declared_output_target.py",
+   "source_sha256": "9457de0250e1e456a167b655c22684a6e607bdc6027fe882f05b20be1942c649"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION",
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/evidence_custody.py",
+   "source_sha256": "64137279f71d7a145bb1484693a989483aa39491a1f12690535dbe4932688010"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION",
+    "self.directory",
+    "target.parent"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/execution_placement.py",
+   "source_sha256": "14183d044e8ae476fb7612f76504558879b0af7309842933838ce19b630afbbe"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/gremlin/admin.py",
+   "source_sha256": "4792f40c2f1e64af47f599848156ce40f9c1c263b812e893095ddfb74ed5d4ed"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/gremlin/containment.py",
+   "source_sha256": "67759c8d8a24b17c3917da3fd2451ed43f3c53ff75a489d6ef8a968a90fe5aab"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD",
+    "target.parent"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/gremlin/deviation.py",
+   "source_sha256": "f8b6c6353af4417cc9415c26366160e24594a8f7184a7ddc34be9ca5c03f790c"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/gremlin/recovery_verifier_console.py",
+   "source_sha256": "1cc1ee659d1d9f330c3d2b0d1a0b8657082a933f8022e4215c95991e0112ddf4"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/isolated_sandbox.py",
+   "source_sha256": "455ed98e1a28261902587442493c942f93597cb9d39836c20e7e40656c12021b"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/knowledge_foundry.py",
+   "source_sha256": "151f9dfa0ce25b4b1890192bf8caed2411c087d5abbcfea4e84a8538efcfb6dd"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/librarian_answer.py",
+   "source_sha256": "41288625c260372cda8ed6824ac8b4e20c0dde22cbe58c378d484def6f33a78f"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/llama_cpp_capabilities.py",
+   "source_sha256": "5abf55d246788a1cdeb5b2ce60a32b7f229f56ab07004524a1dbad1831befde7"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/member_execution.py",
+   "source_sha256": "dcdc43e6f9bcc2b3dfb03a9f6554ff9052245d166c3dbbff12b9ed7e97d35f9e"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "completed.parent",
+    "path.parent"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/memory_intelligence.py",
+   "source_sha256": "367751d48ad35c75885b8f7c5d05bc1ce6b5fc6bb01c595919eba2feb3990084"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/model_protocol_translate.py",
+   "source_sha256": "de7c1c2456a13fbfa7ba60d180241d7f4f84a8607549fd5878650419da049e6d"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD",
+    "lock.parent",
+    "path.parent",
+    "segment_path.parent",
+    "target.parent"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/operational_gap_ledger.py",
+   "source_sha256": "8a5cf0bbdc96d2bf65055b2a51671b8c02a90d00209483c904e590d36f2f2332"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/personal_record_store.py",
+   "source_sha256": "b9a0b70e1e515a59069ad74b44c75085d5d8774e7f84cebccd603217e2e38c33"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION",
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD",
+    "archive.parent",
+    "history.parent",
+    "lock.parent",
+    "processing / 'repair-campaign.json'",
+    "project / 'policies'",
+    "project / 'policies/rev1xx-validation.json'",
+    "target.parent"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/plan_registry.py",
+   "source_sha256": "30ad5e5275e11b2a8633065b92bcc304bfde19a1af24a5ef1bf03b8d0afd2bd3"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "path.parent"
+   ],
+   "direct_effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/process_supervisor.py",
+   "source_sha256": "53bcabb997356f972db194edb7273157e4492036486f56c055f5dcb4965c0886"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION",
+    "target.parent"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/project_control_plane.py",
+   "source_sha256": "4c053d40ac4f36ec3d502c98526e527482d0adf042180c22f4c2feebcbfece4b"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION",
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD",
+    "failure.parent",
+    "stage_root / 'map-summary.md'"
+   ],
+   "direct_effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/project_intelligence.py",
+   "source_sha256": "2cef7ff5d870f4863572821915864c9c357c4a1b5560460a1b83aef1bc3ab3b1"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/provider_gateway.py",
+   "source_sha256": "ac2789762f19ad5bbdb966b5b3c88efb556aa9f596cd37874c6b3ef13737adf3"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "path.parent"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/recovery.py",
+   "source_sha256": "ec5a18f01fc1b62ae46ab314b96638838aa2cec8f88d9880940224490448a732"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/release_artifacts.py",
+   "source_sha256": "75a607e4ffce6badf4f086080a30ca6d5cae9f6f585060ca4d4bca0df9d514b1"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION",
+    "archive_path.parent"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/release_campaign.py",
+   "source_sha256": "40101119ac7aa5bae46a48140f47183735a8a1b6706134e47a537bd3400010d2"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION",
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD",
+    "target.parent",
+    "test_log.parent"
+   ],
+   "direct_effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/release_certification.py",
+   "source_sha256": "3a251b1ba4ebd5d3fae6f406e51cce4052dc7b88981b679d62b6c954ef0bda44"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [
+    "runtime/resource_lifecycle.py"
+   ],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION",
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+   ],
+   "direct_effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "kind": "repository_state",
+   "mechanism": "helper_mediated_custody",
+   "path": "runtime/release_preflight.py",
+   "source_sha256": "779e58f129a321e105e676fd5f72008347d73f6fe037ba008ab5e0637b81d314"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "config.log_dir"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/release_process_custody.py",
+   "source_sha256": "ee603c7c1245ce2196e96bf6eb3b42bf4c2815e57d2d7b37259e55b0a4e5c493"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/release_repository_context.py",
+   "source_sha256": "60f0168f75859af785bc7a0600335940b4b693852daf7e7ffb17d361752199eb"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/remote_provider_profiles.py",
+   "source_sha256": "00be2492426c6f5ce249fe6d1b53e7bfc8a1567143a2b40ebf78b873ba704b23"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/remote_service_protocols.py",
+   "source_sha256": "7e00d913d198450db65368d3ac00bc8e94f4ad30e9674ed3695fbab1671ae682"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION",
+    "path.parent"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/retrieval_generation.py",
+   "source_sha256": "4912a9efb501a088716b864b70d0ac3366e23840d5966d77ea4cd5fa2437cb22"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/secure_publish.py",
+   "source_sha256": "e9de12bcad2806f7d848d2da378be77634ea77e3da1171685bb8d9929af6e78c"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/semantic_authored_sources.py",
+   "source_sha256": "aa9b8dad7d0faafd9f8e381c71a04cc6693014d65fe187f6f4bbc9ce7c3c994b"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/semantic_code_service.py",
+   "source_sha256": "94d8745dbb226a96e35c4ddc47f2d8b932de6caddef51906b5011650ae1a848f"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/semantic_lsp_transport.py",
+   "source_sha256": "c94b3ba97f75ca8625e0a41885fe5643a716abc6766c539064bc6c2fd72938f9"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/semantic_prefreeze_census.py",
+   "source_sha256": "ef1053548d870093f42fdc8186722a7eb01ad8efc81d9caa81f47f6a22e398ee"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/semantic_surfaces.py",
+   "source_sha256": "0f296868cc9b12d71c420b79990b9a8e011e10639e9f1fab8722f663668f1bfc"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION",
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD",
+    "displaced.parent"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/skill_studio.py",
+   "source_sha256": "2c79d422d65b681e82dc63f2fecd7883b685fae878c4fb4deb40930d20be3d8f"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/studio_api.py",
+   "source_sha256": "4fb48c3cae636257f9465e6d5aff761022d6bd7db47f3ccb40fd2bd3ffdfba7d"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/studio_worker_launch.py",
+   "source_sha256": "248f8611751fbb71603a82aa24accac4667c410ed3097e176e3d424337879001"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/test_profiles.py",
+   "source_sha256": "cd176e68f18ad436fc70eb814e2956dc17c8598ccb1a28df7dbcc0b1b92ef62e"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/test_runner.py",
+   "source_sha256": "1b6a646addd0ef2dff56f5b75076666e0b1276d9119095d4632c5dee053eae00"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/tool_intake.py",
+   "source_sha256": "0dda93efa8bfa9670e839aaaf119b30d97490b3ffcc6e6a7fd28548c670a9c8e"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION",
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD",
+    "output.parent",
+    "stage / 'data'",
+    "stage / 'run.json'",
+    "stage / 'sources'",
+    "target.parent"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/transcript_analysis.py",
+   "source_sha256": "58fd56a719a503aadb9c1e40709455b3faaf231e36641158d12d6f72d4d8fc16"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "runtime/verification_inputs.py",
+   "source_sha256": "c9b77be40e813e11cdd6ec57ae5d61340dbcf47d61ad72af18acd4b9c073928b"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/admit_semantic_ownership.py",
+   "source_sha256": "374fbb713920665b35bbd13fae78877ef48806b613434feb3d88805a61295c3b"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [
+    "runtime/wal_transaction.py"
+   ],
+   "destinations": [
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "helper_mediated_custody",
+   "path": "scripts/archive_committed_wal.py",
+   "source_sha256": "61cba45563cefbe499f41af5ca0e12c41395a142ed95355b50f6d4de4f90e3ef"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [
+    "runtime/wal_transaction.py"
+   ],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION",
+    "retained_lock.parent"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "helper_mediated_custody",
+   "path": "scripts/archive_project_map_history.py",
+   "source_sha256": "43bdf83675029bace24f79994d2e1772d2612a72091954e3e4b6390c3d365e05"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "output.parent"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/assemble_operational_control_evidence.py",
+   "source_sha256": "d651ef9656cd15ab7eeeba35ec90ca7adb0d6636a6ec710ebc2a056207b2bf5e"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [
+    "runtime/resource_lifecycle.py"
+   ],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "helper_mediated_custody",
+   "path": "scripts/audit_source_archive.py",
+   "source_sha256": "6f6dc17afe5819fb3d6aa49bade9a20b748875a1608bae9a370adc8c0c77a84f"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/audit_validations_tree.py",
+   "source_sha256": "97cc394ce4afe230892145d7d4a6eeb355e5a59506f5a12ac00b86b5d388f104"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/benchmark_local_models.py",
+   "source_sha256": "7cf9fe083645e2c42e9ad585e7f3941c4b3cd6a69272102f92873ca278cad62d"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "path.parent"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/benchmark_model_routes.py",
+   "source_sha256": "768bacf8e896f8447f02ad59975f8178a1064fb7854742611d636d01fc4976e2"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [
+    "runtime/file_lock.py"
+   ],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION",
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD",
+    "output.parent"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "helper_mediated_custody",
+   "path": "scripts/benchmark_operational_gap_ledger.py",
+   "source_sha256": "270963bf98ddfc9b6f25f499587c4d83ae4f7b9bf9a727f97750bed0b4d2fd73"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/bootstrap_operational_gap_ledger.py",
+   "source_sha256": "8a54e6e46d60d3701deab87c4a1a7da6b679e73375e10bf8d0ae8398f170e102"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/bootstrap_usage_memory.py",
+   "source_sha256": "c938c8ab047f483394dfa2fc05b490ec3f819962e5a0cd8d7f7a45dc53edbe1d"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/build_claims.py",
+   "source_sha256": "468f8e278f7f0de67090a51e8573d525df313afa138ed29f49881341dc3671b5"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/build_cognitive_index.py",
+   "source_sha256": "3afd648f95c5c8d4e85fb7149f83bc00069f4e5ca46febcb5e6414b3cd6fb291"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/build_completion_status.py",
+   "source_sha256": "e6fd9af64a4722284889fd606bbf044d55b962dd99b4ae22c13b738cc5910456"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/build_cybersecurity_provider_registry.py",
+   "source_sha256": "a73f4939318a1336cf15e530378ec8ea121db2523a670799908d8b931cb2ac12"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD",
+    "claims_output.parent",
+    "coverage_output.parent",
+    "output.parent"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/build_operation_health_snapshot.py",
+   "source_sha256": "a82dbd3d609ac3a2ce178c8e7a13041cb03b77b376db1cc7af6cd63d66447cb7"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/build_operational_control_proof_matrix.py",
+   "source_sha256": "1fe730beb182c6268284c80519249ec2349cc1bca33057c2726664e182c924da"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/build_profile_projections.py",
+   "source_sha256": "902bdff2301bf67927eafacd5a3f7cccc6a105bb3fb88c9d4e485f556a98c1dd"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/build_pxos102_automation_config.py",
+   "source_sha256": "492b163a32791308ca3e4384b7829a807f7aacf6f57106f5918dd48d5319a92e"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/build_pxos103_automation_config.py",
+   "source_sha256": "430229afebad40d34be1d7b8834f0ef9cd75fee11bc176d974d178d0da58bbb8"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/build_python_dependency_ownership.py",
+   "source_sha256": "cdfa56c3875243c6a3b2e2a703483e780370a838b5762d26669184710a8d9eba"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD",
+    "output.parent"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/build_reclamation_learning_promotion.py",
+   "source_sha256": "d16939d8442c521883e3332db05b5e125019b32ba7050de0708dc1f1d69709e9"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [
+    "runtime/resource_lifecycle.py"
+   ],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "kind": "repository_state",
+   "mechanism": "helper_mediated_custody",
+   "path": "scripts/build_release_successor_configs.py",
+   "source_sha256": "f585c1209778bae0eafcc0832a973e690bc63140695c017e89a451c8f662a31d"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/build_typed_operational_surface_inventory.py",
+   "source_sha256": "0a27814ea062236124f33080f37f228b852a69cac01fd15d3dc5d0cd8ac7637a"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/certify_local_model_profiles.py",
+   "source_sha256": "6b9442ea22b25712c803c18f1e03ce31c281786e5fb57a7348dd9021a61f49c7"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [
+    "runtime/resource_lifecycle.py"
+   ],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "kind": "repository_state",
+   "mechanism": "helper_mediated_custody",
+   "path": "scripts/clean_source_export.py",
+   "source_sha256": "2c068cd26f5db3e465b5c2e433d57adf3613ff295b2dc8cef8a4ed1ac6c1bfb6"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/close_out_gap_dispositions.py",
+   "source_sha256": "b176ac9e6982ed00d4dafc4cb8a212963d5857c15fb86e5b6eb59bdb9a85ee91"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/declare_plan_corpus_count_owners.py",
+   "source_sha256": "93b92a787515033ad96ac00bdb3f8ff499e70dcbd35c061e99919b80269d829f"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/extract_structured_text.py",
+   "source_sha256": "dac4c658e197ee77c9532325197afc42eeb321254fc090f6194143e9c0045314"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/fix_boundary_rule_matching.py",
+   "source_sha256": "a593094641b63711aadb0c6530f5c6bba5486c330c364b78c12265b779fd76b6"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [
+    "runtime/resource_lifecycle.py"
+   ],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "helper_mediated_custody",
+   "path": "scripts/generated_dependency_graph.py",
+   "source_sha256": "4adb5b2ad9446518f597e8140fc49dcd817a7c5d8b8c2edd086922c12ee9872a"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION",
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/inventory/build_archive_inventory.py",
+   "source_sha256": "4ee7035c4d3f10d6ffb01c57e7e12b56af9d8640c6c82b82220325f4542de1fd"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION",
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/inventory/build_file_inventory.py",
+   "source_sha256": "a501e904201e98dc565f41b32c48426f346d8a47a2002f1279113efbe45e3f2e"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/inventory_repair_reconciliation.py",
+   "source_sha256": "9f7ed5062800e8f69cf102fb14f413c9ca908d595bea6c2da39ccd0498d32be8"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/map_archives.py",
+   "source_sha256": "7e9b8f8f41a633200e990b40bcab969a49c7ab04be50b0a0d6ed06f8e42c2163"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION",
+    "target.parent"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/migrate_px_skills.py",
+   "source_sha256": "0b54f08964389bf3d458fab1599b934dd10ac5008f4f5959ff56bedfa8bb3c42"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [
+    "runtime/file_lock.py",
+    "runtime/resource_lifecycle.py",
+    "runtime/wal_transaction.py"
+   ],
+   "destinations": [
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "helper_mediated_custody",
+   "path": "scripts/migrate_resource_ledger.py",
+   "source_sha256": "206c211f6ce53d5b58f22c030bdb8532950f3dec5c82109bbb18b3a882e90922"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [
+    "runtime/file_lock.py",
+    "runtime/resource_lifecycle.py",
+    "runtime/wal_transaction.py"
+   ],
+   "destinations": [
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "helper_mediated_custody",
+   "path": "scripts/migrate_resource_storage_v3.py",
+   "source_sha256": "043fd615b0da0784e213c5225455ec0c87befbfe8832a97e00e0fc7f649ee6cf"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/migration/admit_capability_mining_skills.py",
+   "source_sha256": "6fdde2c6976acb8c305f6321527aa520d7aab19b74ce116a51f16b7fbcfb6095"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/migration/build_external_requirement_disposition.py",
+   "source_sha256": "3f4899a28235027c4323dccfeea5931aadcb1c78ce7d9a04d0c254b14b682bb1"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD",
+    "destination / 'exact-duplicates.json'",
+    "destination / 'skill-candidates.json'",
+    "destination / 'summary.json'"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/migration/extract_behavior_contracts.py",
+   "source_sha256": "adfc661a16909e5115bc79e80142205e43f05cf07bc590253a1885b6e734b522"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/migration/plan_behavior_skill_admission.py",
+   "source_sha256": "c6c1d57a221fd898350088f625508088e798f830438fbc9b4d8bd7bc1adbb69a"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/migration/sync_skill_packaging.py",
+   "source_sha256": "e4030b312339a5b4b87354f6a1f8bfdcc39f9502d0930879fbb5b13af7673476"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/normalize_contract_ids.py",
+   "source_sha256": "e3e3c0d02515bdfb14197c31c9e043b4408b2dc9c1126dac8e50597db2f29d18"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/phase0_inventory.py",
+   "source_sha256": "1cd0bc6de65800d9ba027a0888c478e5441be983c46d5ffe3a530ec9e17e3476"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [
+    "runtime/resource_lifecycle.py"
+   ],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION",
+    "path.parent"
+   ],
+   "direct_effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "kind": "repository_state",
+   "mechanism": "helper_mediated_custody",
+   "path": "scripts/pre_candidate_hygiene.py",
+   "source_sha256": "157dd101ff79040ed68d5f41f6fc436c8691fdcd1c78545f47bc16baf0205ec7"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [
+    "runtime/resource_lifecycle.py"
+   ],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "helper_mediated_custody",
+   "path": "scripts/probe_native_job_containment.py",
+   "source_sha256": "039744c369e332c245618f936dc6496a5be308bd1284fb056ffde610c6592bc9"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [
+    "runtime/resource_lifecycle.py"
+   ],
+   "destinations": [
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD",
+    "target.parent"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "helper_mediated_custody",
+   "path": "scripts/prove_envelope_count_invariant.py",
+   "source_sha256": "f3899f8e5ba5249d5f1c34efb38a47521cc99f48b85e786904f13d595c7c1399"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/px_install.py",
+   "source_sha256": "9343d7efba2ca11b6b316abb21c64a0f203ee1031c7fd922f5de6cf3926f46fd"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/reconcile_active_capability_hashes.py",
+   "source_sha256": "9d2341ca2f93b2165a77c12d8c1df6f93a3b2a84afad6f636a1d1af80349de57"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/reconcile_capability_map.py",
+   "source_sha256": "36a7abe155de4b516ce9879ed6022a25317c0a185fd36b568cb337a4305658fb"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [
+    "runtime/resource_lifecycle.py",
+    "runtime/wal_transaction.py"
+   ],
+   "destinations": [],
+   "direct_effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "kind": "repository_state",
+   "mechanism": "helper_mediated_custody",
+   "path": "scripts/reconcile_cohesion_cards.py",
+   "source_sha256": "2ea9852391098e8746916fcbaedaa77842145a23b3a8c4f75b037f5ece44170a"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/reconcile_declared_tool_hashes.py",
+   "source_sha256": "4983b9cabef1631e1a9bac22caa93474627a2f57160dc9f9196f081ba7d929c5"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/reconcile_nested_skill_source_hashes.py",
+   "source_sha256": "a44b6fcf8d887218539598fedd2bc91854787f5560908e40c6a4f555e0de05d0"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/reconcile_punch_card_evidence.py",
+   "source_sha256": "2ee7fd0c1246fd0462d44417c3ee092ef14b56f4a6ead26f3ba312135c7a36f5"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/reconcile_reference_candidate_admission.py",
+   "source_sha256": "378649286aed210b9aafcb489a0980c0e03045fb3e7afe6414f0710f9cb739e5"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/reconcile_skill_contract_links.py",
+   "source_sha256": "0a1a4df3ee31e9b04911a40f087a4f029ff0d4100afb9815b7d7e7983bc3e73d"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION",
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/reconcile_skill_lifecycle_states.py",
+   "source_sha256": "03df49e78863012fb7904bf91df133086dd7b6d5033d2a65d76a149df6c1c510"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/record_custody_correction.py",
+   "source_sha256": "cba35bdf827b9912a782ebbd4c564bb4494b7411d073c4e0a79fa2fc566c2006"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/record_gap_0008_provenance.py",
+   "source_sha256": "0f444ce5064976ed24d57f7296ceee655da0a474faaebf76758a03d24ee51ec8"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/record_gap_completion_evidence.py",
+   "source_sha256": "1f272fbef7d0ad76ae2aed82099d8b7e9e9837df0f1243f62312019965c14808"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/record_gap_completion_evidence_2.py",
+   "source_sha256": "bc24479fc7a85f88a68174652cc18d28763612cdda6a2db81670ae2bef1ca753"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/record_gap_dispositions.py",
+   "source_sha256": "9f1d5cca2476749bd382fa36617b9b256497a62fa349408d9215ba7034f35163"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/record_recovery_round.py",
+   "source_sha256": "a7215dae39ce6939aa5dd5c8a8294f5c8f76abf7bed810d61187bb57d436b26c"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [
+    "runtime/resource_lifecycle.py"
+   ],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "helper_mediated_custody",
+   "path": "scripts/regenerate_projections.py",
+   "source_sha256": "6e01a93c14ab93458e90d82897762dad21a865bcba04109d9e79eef045bebdea"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD",
+    "delta_path.parent"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/repair_operational_gap_ledger_delta.py",
+   "source_sha256": "153e37a5a13486462ac205a457de41d4737073a70632c5204c4401e79b91e3ce"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/resolve_operational_gap_ledger_orphan.py",
+   "source_sha256": "e74762238a48eb3634764094d3fb1a1162866d6c878800f0ed87325cf7e165fd"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION",
+    "paths.log.parent"
+   ],
+   "direct_effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/run_installed_operational_owner.py",
+   "source_sha256": "cdee1403cfe7e628c2c03f89938d19debc4525f12e02bef80ef64b41d115be96"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [
+    "runtime/resource_lifecycle.py"
+   ],
+   "destinations": [
+    "path.parent",
+    "self.config.log_root"
+   ],
+   "direct_effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "kind": "repository_state",
+   "mechanism": "helper_mediated_custody",
+   "path": "scripts/run_release_candidate.py",
+   "source_sha256": "71ba12c294f30c9465092177f104caad19cf9f98b9e3d1bffe8aa36fc883ca60"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [
+    "runtime/resource_lifecycle.py"
+   ],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION",
+    "config.log_dir"
+   ],
+   "direct_effects": [
+    "filesystem_mutation",
+    "network",
+    "process"
+   ],
+   "kind": "repository_state",
+   "mechanism": "helper_mediated_custody",
+   "path": "scripts/run_release_stage_owner.py",
+   "source_sha256": "91617e29aef2596ceffd7a3f6d2f56d9c266c070ec85229c8a5f2a73730607dd"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": true,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "CONFINED_REPOSITORY_ROOT_DESTINATION"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/split_gap_0010.py",
+   "source_sha256": "32aaf9abacd76980c816e79705e1810b3bbc5379eb8fee11b4885eed8874a42d"
+  },
+  {
+   "caller_destinations": [],
+   "confined_destinations": false,
+   "custody_owners_reachable": [],
+   "destinations": [
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+   ],
+   "direct_effects": [
+    "filesystem_mutation"
+   ],
+   "kind": "repository_state",
+   "mechanism": "direct_mutation",
+   "path": "scripts/verify_release_publication.py",
+   "source_sha256": "75983d02c4e50862aa5f86e83a9be44d07a9f055af1f708fd1e7bdb2b054bc60"
+  }
+ ],
+ "schema_version": "px.residual-measure/1.1"
+}

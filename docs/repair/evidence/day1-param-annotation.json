@@ -1,0 +1,33 @@
+{
+  "gap_id": "PX-OS-1067",
+  "note": "HELPER-MEDIATED RESOLUTION CORRECTED. Re-running the audit after fixing two defects in my own tooling changed the population from 84 to 82 producers and raised caller-directed producers from 0 to 3. The two removed producers had only read-mode bound opens miscounted as writes; three producers are provably caller-directed once a single local binding from args.<option> is followed. The residual is 23 untraced, not 26, and remains heterogeneous - a general interprocedural resolver is still not justified.",
+  "evidence": [
+    {
+      "claim": "Two audit defects were found and fixed: a bound open read args[1] as the mode when a bound call takes the mode at args[0], so every read-mode bound open counted as a write candidate; and a local bound once from args.<option> was not followed to its origin, so caller-directed producers were reported untraceable.",
+      "reference": "docs/repair/evidence/day1-destination-audit.py.txt"
+    },
+    {
+      "claim": "Corrected population 82 producers: compatible 0, conditionally compatible 9, different-root 33, unresolved 40. Two producers left the population because their only write was a read-mode bound open.",
+      "reference": "docs/repair/evidence/day1-destination-audit.json"
+    },
+    {
+      "claim": "Corrected resolution of the 26: 9 caller_supplied, 30 local_untraced, 1 self_resolved, 6 untraced, producing 3 caller_directed and 23 residual_untraced producers.",
+      "reference": "docs/repair/evidence/day1-param-resolution.json"
+    },
+    {
+      "claim": "caller_directed is not a new classification: it is what declared_output_target already means, so those three are candidates for the existing predicate under normal batch rules, not for the reports/ grant and not for mixed_destination_effects.",
+      "reference": "docs/repair/evidence/day1-param-resolution-corrected.md"
+    },
+    {
+      "claim": "reports/ still has zero compatible candidates. The grant remains dormant and is still recommended for retirement.",
+      "reference": "docs/repair/evidence/day1-destination-audit.json"
+    }
+  ],
+  "patch": {
+    "completion_evidence": [
+      "Helper-mediated resolution corrected: two audit-tooling defects fixed, population corrected from 84 to 82, three producers now provably caller-directed and 23 residual untraced rather than 26.",
+      "A general interprocedural resolver is still not justified because the residual is smaller and heterogeneous rather than uniform.",
+      "reports/ remains with zero compatible candidates; grant dormant and recommended for retirement."
+    ]
+  }
+}

@@ -1,0 +1,165 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+___________ test_builder_does_not_inventory_its_own_outputs[False] ____________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-bd168ajd/pytest-of-Ben/pytest-0/test_builder_does_not_inventor0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000145DF2A9390>
+custom = False
+
+    @pytest.mark.parametrize("custom", [False, True])
+    def test_builder_does_not_inventory_its_own_outputs(tmp_path, monkeypatch, custom):
+        root = tmp_path / "source"
+        root.mkdir()
+        (root / "a.md").write_text("# Stable input\n")
+        output = root / "inventory.jsonl"
+        args = ["inventory", "--root", f"fixture={root}", "--output", str(output)]
+        expected = {"a.md"}
+        if custom:
+            args += ["--summary", str(root / "custom-summary.json"), "--errors", str(root / "custom-errors.jsonl")]
+            # Only the actual destinations are excluded, not generic report names.
+            (root / "file_inventory_summary.json").write_text('{"ordinary_input":true}\n')
+            expected.add("file_inventory_summary.json")
+        monkeypatch.setattr("sys.argv", args)
+        assert builder.main() == 0
+        first = output.read_bytes()
+        assert builder.main() == 0
+>       assert output.read_bytes() == first
+E       assert b'{"bytes":16...tools":[]}}\n' == b'{"bytes":16...tools":[]}}\n'
+E         
+E         Use -v to get more diff
+
+tests\test_inventory_builder_safety.py:26: AssertionError
+---------------------------- Captured stdout call -----------------------------
+{
+  "schema_version": "1.0",
+  "record_count": 1,
+  "error_count": 0,
+  "inventory_sha256": "b21e4052375b404335bb3d11aaade57c75a69308461a61c563615c608f391883",
+  "roots": [
+    {
+      "label": "fixture",
+      "files_discovered": 1,
+      "records": 1,
+      "reconciled": true
+    }
+  ],
+  "content_kinds": {
+    "text": 1
+  },
+  "domains": {
+    "general": 1
+  },
+  "extensions": {
+    ".md": 1
+  }
+}
+{
+  "schema_version": "1.0",
+  "record_count": 5,
+  "error_count": 0,
+  "inventory_sha256": "ba76099e324faa0e69b4069b05ee53b987efc83bb8d592460d39f060a015b5b4",
+  "roots": [
+    {
+      "label": "fixture",
+      "files_discovered": 5,
+      "records": 5,
+      "reconciled": true
+    }
+  ],
+  "content_kinds": {
+    "text": 5
+  },
+  "domains": {
+    "general": 5
+  },
+  "extensions": {
+    ".md": 2,
+    ".jsonl": 2,
+    ".json": 1
+  }
+}
+____________ test_builder_does_not_inventory_its_own_outputs[True] ____________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-bd168ajd/pytest-of-Ben/pytest-0/test_builder_does_not_inventor1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000145DF085E10>
+custom = True
+
+    @pytest.mark.parametrize("custom", [False, True])
+    def test_builder_does_not_inventory_its_own_outputs(tmp_path, monkeypatch, custom):
+        root = tmp_path / "source"
+        root.mkdir()
+        (root / "a.md").write_text("# Stable input\n")
+        output = root / "inventory.jsonl"
+        args = ["inventory", "--root", f"fixture={root}", "--output", str(output)]
+        expected = {"a.md"}
+        if custom:
+            args += ["--summary", str(root / "custom-summary.json"), "--errors", str(root / "custom-errors.jsonl")]
+            # Only the actual destinations are excluded, not generic report names.
+            (root / "file_inventory_summary.json").write_text('{"ordinary_input":true}\n')
+            expected.add("file_inventory_summary.json")
+        monkeypatch.setattr("sys.argv", args)
+        assert builder.main() == 0
+        first = output.read_bytes()
+        assert builder.main() == 0
+>       assert output.read_bytes() == first
+E       assert b'{"bytes":16...tools":[]}}\n' == b'{"bytes":16...tools":[]}}\n'
+E         
+E         At index 623 diff: b'0' != b'2'
+E         Use -v to get more diff
+
+tests\test_inventory_builder_safety.py:26: AssertionError
+---------------------------- Captured stdout call -----------------------------
+{
+  "schema_version": "1.0",
+  "record_count": 2,
+  "error_count": 0,
+  "inventory_sha256": "041a7b7c3acf6ec8fd719303617e17ee566f62c9be5b781248b1660e16fc86c8",
+  "roots": [
+    {
+      "label": "fixture",
+      "files_discovered": 2,
+      "records": 2,
+      "reconciled": true
+    }
+  ],
+  "content_kinds": {
+    "text": 2
+  },
+  "domains": {
+    "general": 2
+  },
+  "extensions": {
+    ".md": 1,
+    ".json": 1
+  }
+}
+{
+  "schema_version": "1.0",
+  "record_count": 6,
+  "error_count": 0,
+  "inventory_sha256": "441c661704b6b88ceb9cd7c662f6634bf827e679820d8ac10fdedb40b033c970",
+  "roots": [
+    {
+      "label": "fixture",
+      "files_discovered": 6,
+      "records": 6,
+      "reconciled": true
+    }
+  ],
+  "content_kinds": {
+    "text": 6
+  },
+  "domains": {
+    "general": 6
+  },
+  "extensions": {
+    ".md": 2,
+    ".jsonl": 2,
+    ".json": 2
+  }
+}
+=========================== short test summary info ===========================
+FAILED tests/test_inventory_builder_safety.py::test_builder_does_not_inventory_its_own_outputs[False]
+FAILED tests/test_inventory_builder_safety.py::test_builder_does_not_inventory_its_own_outputs[True]
+2 failed in 0.33s
+

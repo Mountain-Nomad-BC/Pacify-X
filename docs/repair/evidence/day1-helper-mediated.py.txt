@@ -1,0 +1,62 @@
+"""Characterise the 26 helper-mediated producers: which helper hides the destination?
+
+The question for B6-D3 is whether a deterministic interprocedural resolver is justified. That
+depends on whether the helpers are few, local, and structurally analysable, or open-ended.
+
+Run:  .venv-repair\\Scripts\\python.exe docs/repair/evidence/day1-helper-mediated.py.txt
+"""
+from __future__ import annotations
+
+import ast
+import collections
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd().resolve()
+sys.path.insert(0, str(ROOT))
+EVIDENCE = ROOT / "docs/repair/evidence"
+
+
+def helper_of(source: str, line: int) -> str:
+    """The callable at `line` that performs the write, if it is a bare name or attribute."""
+    tree = ast.parse(source)
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call) and node.lineno == line:
+            return ast.unparse(node.func)
+    return "<none>"
+
+
+def main() -> int:
+    audit = json.loads((EVIDENCE / "day1-destination-audit.json").read_text(encoding="utf-8"))
+    rows = [row for row in audit["rows"]
+            if row["reason"] == "destination could not be traced"]
+    helpers = collections.Counter()
+    detail = []
+    for row in rows:
+        source = (ROOT / row["path"]).read_text(encoding="utf-8-sig")
+        names = []
+        for write in row["writes"]:
+            helper = helper_of(source, write["line"])
+            names.append(helper)
+            helpers[helper] += 1
+        detail.append({"path": row["path"], "helpers": sorted(set(names)),
+                       "writes": row["writes"]})
+
+    report = {
+        "producers": len(rows),
+        "distinct_helpers": len(helpers),
+        "helpers": dict(helpers.most_common()),
+        "rows": detail,
+    }
+    (EVIDENCE / "day1-helper-mediated.json").write_text(
+        json.dumps(report, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+
+    print("producers:", report["producers"], "| distinct helpers:", report["distinct_helpers"])
+    for helper, count in helpers.most_common(15):
+        print(f"  {count:3d}  {helper}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

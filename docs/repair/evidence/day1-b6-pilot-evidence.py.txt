@@ -1,0 +1,105 @@
+"""Per-producer evidence for the B6 pilot, so each producer is judged individually.
+
+A batch-2 predate verdict is not contract-grade ownership evidence. This gathers, per producer:
+the exact write sites and their origins, the containment call site (if any), destructive sites,
+the retention story, and whether the destination is defaulted. A producer appearing here is
+**not** registered by virtue of appearing; it must satisfy every term in §3 of the ADR.
+
+Run:  .venv-repair\\Scripts\\python.exe docs/repair/evidence/day1-b6-pilot-evidence.py.txt
+"""
+from __future__ import annotations
+
+import ast
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd().resolve()
+sys.path.insert(0, str(ROOT))
+EVIDENCE = ROOT / "docs/repair/evidence"
+
+from runtime.mutating_producer_custody_reviewed import (  # noqa: E402
+    DECLARED_OUTPUT_AUDIT_SOURCE,
+    DECLARED_OUTPUT_TARGET_RECONCILED,
+)
+
+AUDIT = EVIDENCE / "day1-batch2-scripts-predicate.json"
+
+# Containment helpers seen in the tree. A producer is "contained" only if it calls one of these
+# before writing; recognising the call is evidence that a guard exists, not that it is correct.
+CONTAINMENT_CALLS = {
+    "reject_path_links", "_inside", "is_relative_to", "relative_to", "resolve",
+}
+
+
+def containment_sites(tree: ast.AST, write_line: int) -> list[str]:
+    found = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call):
+            name = ast.unparse(node.func)
+            leaf = name.rsplit(".", 1)[-1]
+            if leaf in CONTAINMENT_CALLS and node.lineno <= write_line:
+                found.append(f"{node.lineno}:{leaf}")
+    return sorted(set(found), key=lambda item: int(item.split(":")[0]))[:4]
+
+
+def main() -> int:
+    audit = json.loads(AUDIT.read_text(encoding="utf-8"))
+    qualified = sorted(
+        path for path in DECLARED_OUTPUT_TARGET_RECONCILED
+        if DECLARED_OUTPUT_AUDIT_SOURCE.get(path) == AUDIT.name)
+
+    rows = []
+    for path in qualified:
+        source = (ROOT / path).read_text(encoding="utf-8-sig")
+        tree = ast.parse(source)
+        row = audit[path]
+        writes = []
+        for target in row["targets"]:
+            writes.append({
+                "line": target["line"],
+                "call": target["call"],
+                "target": target["target"],
+                "origin": target["origin"],
+                "containment_before_write": containment_sites(tree, target["line"]),
+            })
+        defaults = [
+            {"line": node.lineno, "arg": arg}
+            for node in ast.walk(tree) if isinstance(node, ast.Call)
+            for keyword in node.keywords if keyword.arg == "default"
+            for arg in [ast.unparse(node)]
+        ]
+        rows.append({
+            "path": path,
+            "source_sha256": hashlib.sha256((ROOT / path).read_bytes()).hexdigest(),
+            "origins": row["origins"],
+            "writes": writes,
+            "destructive_sites": row["destructive_sites"],
+            "directory_preconditions": row["directory_preconditions"],
+            "has_defaulted_option": bool(defaults),
+            "every_write_has_caller_origin": all(
+                str(write["origin"]).startswith("caller_parameter") for write in writes),
+            "every_write_guarded": all(write["containment_before_write"] for write in writes),
+        })
+
+    (EVIDENCE / "day1-b6-pilot-evidence.json").write_text(
+        json.dumps({"producers": rows}, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+
+    print(f"{'producer':46s} {'caller':7s} {'guarded':8s} {'destructive':11s} {'defaulted'}")
+    for row in rows:
+        print(f"{row['path'].split('/')[-1]:46s} "
+              f"{str(row['every_write_has_caller_origin']):7s} "
+              f"{str(row['every_write_guarded']):8s} "
+              f"{str(bool(row['destructive_sites'])):11s} {row['has_defaulted_option']}")
+    print()
+    eligible = [r for r in rows if r["every_write_has_caller_origin"]
+                and not r["destructive_sites"] and not r["has_defaulted_option"]]
+    print("eligible on these terms:", len(eligible), "of", len(rows))
+    for row in eligible:
+        print("  ", row["path"], "| guarded:", row["every_write_guarded"])
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

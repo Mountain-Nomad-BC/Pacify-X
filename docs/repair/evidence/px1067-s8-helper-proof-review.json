@@ -1,0 +1,998 @@
+{
+  "schema_version": "px.helper-custody-proof-review/1.0",
+  "method": "Inspect only the inherited nonempty helper candidates, classify each exact current source with the canonical single-file owner, retain enclosing functions and source lines. No repository rescan or approvals.",
+  "limitations": "Call sites are measured; resource ownership, all-branch delegation and lifecycle receipt coverage need source review. No new recognizer is justified solely by this artifact.",
+  "candidates": [
+    {
+      "producer": "runtime/release_preflight.py",
+      "source_sha256": "779e58f129a321e105e676fd5f72008347d73f6fe037ba008ab5e0637b81d314",
+      "inherited_reachable_owners": [
+        "runtime/resource_lifecycle.py"
+      ],
+      "direct_owner_imports": [],
+      "current_mutation_candidates": [
+        {
+          "call": "path.parent.mkdir",
+          "line": 69,
+          "function": "_atomic_json",
+          "source": "path.parent.mkdir(parents=True, exist_ok=True)"
+        },
+        {
+          "call": "prepared.write_text",
+          "line": 71,
+          "function": "_atomic_json",
+          "source": "prepared.write_text("
+        },
+        {
+          "call": "replace",
+          "line": 281,
+          "function": "_preflight_feedback_targets",
+          "source": "normalized = bounded_text(target, \"feedback target\", maximum=4096, strip=False).replace(\"\\\\\", \"/\")"
+        },
+        {
+          "call": "allowed.mkdir",
+          "line": 1377,
+          "function": "run_preflight",
+          "source": "allowed.mkdir(parents=True, exist_ok=True)"
+        },
+        {
+          "call": "os.replace",
+          "line": 82,
+          "function": "_atomic_json",
+          "source": "os.replace(prepared, path)"
+        }
+      ],
+      "proof_status": "Not approved: imports/reachability do not prove that every durable effect is published by an accountable owner."
+    },
+    {
+      "producer": "scripts/archive_committed_wal.py",
+      "source_sha256": "61cba45563cefbe499f41af5ca0e12c41395a142ed95355b50f6d4de4f90e3ef",
+      "inherited_reachable_owners": [
+        "runtime/wal_transaction.py"
+      ],
+      "direct_owner_imports": [
+        {
+          "module": "runtime.wal_transaction",
+          "symbols": [
+            "JsonWal",
+            "_reject_nominal_link_chain"
+          ],
+          "line": 36
+        },
+        {
+          "module": "runtime.wal_transaction",
+          "symbols": [
+            "_validate_manifest",
+            "_bounded_image"
+          ],
+          "line": 58
+        },
+        {
+          "module": "runtime.wal_transaction",
+          "symbols": [
+            "_atomic_replace",
+            "_reject_nominal_link_chain"
+          ],
+          "line": 124
+        },
+        {
+          "module": "runtime.wal_transaction",
+          "symbols": [
+            "_wal_lock"
+          ],
+          "line": 150
+        }
+      ],
+      "current_mutation_candidates": [
+        {
+          "call": "archive_root.mkdir",
+          "line": 189,
+          "function": "apply",
+          "source": "archive_root.mkdir(parents=True, exist_ok=True)"
+        }
+      ],
+      "proof_status": "Not approved: imports/reachability do not prove that every durable effect is published by an accountable owner."
+    },
+    {
+      "producer": "scripts/archive_project_map_history.py",
+      "source_sha256": "43bdf83675029bace24f79994d2e1772d2612a72091954e3e4b6390c3d365e05",
+      "inherited_reachable_owners": [
+        "runtime/wal_transaction.py"
+      ],
+      "direct_owner_imports": [
+        {
+          "module": "runtime.wal_transaction",
+          "symbols": [
+            "_bounded_image"
+          ],
+          "line": 31
+        },
+        {
+          "module": "runtime.wal_transaction",
+          "symbols": [
+            "_reject_nominal_link_chain"
+          ],
+          "line": 46
+        },
+        {
+          "module": "runtime.wal_transaction",
+          "symbols": [
+            "_bounded_image",
+            "_reject_nominal_link_chain"
+          ],
+          "line": 60
+        },
+        {
+          "module": "runtime.wal_transaction",
+          "symbols": [
+            "_bounded_image",
+            "_reject_nominal_link_chain"
+          ],
+          "line": 103
+        },
+        {
+          "module": "runtime.wal_transaction",
+          "symbols": [
+            "_bounded_image"
+          ],
+          "line": 193
+        },
+        {
+          "module": "runtime.wal_transaction",
+          "symbols": [
+            "_reject_nominal_link_chain"
+          ],
+          "line": 235
+        },
+        {
+          "module": "runtime.wal_transaction",
+          "symbols": [
+            "_bounded_image"
+          ],
+          "line": 311
+        },
+        {
+          "module": "runtime.wal_transaction",
+          "symbols": [
+            "_atomic_replace",
+            "_reject_nominal_link_chain",
+            "_write_new",
+            "_attach_outcome"
+          ],
+          "line": 394
+        },
+        {
+          "module": "runtime.wal_transaction",
+          "symbols": [
+            "_bounded_image"
+          ],
+          "line": 396
+        }
+      ],
+      "current_mutation_candidates": [
+        {
+          "call": "os.replace",
+          "line": 342,
+          "function": "_write_archive",
+          "source": "os.replace(temporary, target)"
+        },
+        {
+          "call": "temporary.open",
+          "line": 318,
+          "function": "_write_archive",
+          "source": "with temporary.open('xb') as stream, zipfile.ZipFile("
+        },
+        {
+          "call": "path.unlink",
+          "line": 164,
+          "function": "reclaim_archived_inventory",
+          "source": "path.unlink()"
+        },
+        {
+          "call": "path.rmdir",
+          "line": 172,
+          "function": "reclaim_archived_inventory",
+          "source": "path.rmdir()"
+        },
+        {
+          "call": "archive.open",
+          "line": 380,
+          "function": "_verify_archive",
+          "source": "with archive.open('MANIFEST.json') as stream:"
+        },
+        {
+          "call": "archive_root.mkdir",
+          "line": 455,
+          "function": "apply",
+          "source": "archive_root.mkdir(exist_ok=True)"
+        },
+        {
+          "call": "retained_lock.parent.mkdir",
+          "line": 495,
+          "function": "apply",
+          "source": "retained_lock.parent.mkdir(exist_ok=True)"
+        },
+        {
+          "call": "os.replace",
+          "line": 498,
+          "function": "apply",
+          "source": "os.replace(lock, retained_lock)"
+        },
+        {
+          "call": "archive.open",
+          "line": 386,
+          "function": "_verify_archive",
+          "source": "with archive.open(name) as stream:"
+        }
+      ],
+      "proof_status": "Not approved: imports/reachability do not prove that every durable effect is published by an accountable owner."
+    },
+    {
+      "producer": "scripts/audit_source_archive.py",
+      "source_sha256": "6f6dc17afe5819fb3d6aa49bade9a20b748875a1608bae9a370adc8c0c77a84f",
+      "inherited_reachable_owners": [
+        "runtime/resource_lifecycle.py"
+      ],
+      "direct_owner_imports": [
+        {
+          "module": "runtime.resource_lifecycle",
+          "symbols": [
+            "ResourceManager"
+          ],
+          "line": 23
+        }
+      ],
+      "current_mutation_candidates": [
+        {
+          "call": "tarfile.open",
+          "line": 149,
+          "function": "_audit_current_source",
+          "source": "with tarfile.open(archive_path, \"x\") as archive:"
+        },
+        {
+          "call": "tarfile.open",
+          "line": 75,
+          "function": "_inspect_archive",
+          "source": "with tarfile.open(archive_path, mode=\"r:*\") as archive:"
+        }
+      ],
+      "proof_status": "Not approved: imports/reachability do not prove that every durable effect is published by an accountable owner."
+    },
+    {
+      "producer": "scripts/benchmark_operational_gap_ledger.py",
+      "source_sha256": "270963bf98ddfc9b6f25f499587c4d83ae4f7b9bf9a727f97750bed0b4d2fd73",
+      "inherited_reachable_owners": [
+        "runtime/file_lock.py"
+      ],
+      "direct_owner_imports": [
+        {
+          "module": "runtime.file_lock",
+          "symbols": [
+            "FileLock",
+            "FileLockTimeout"
+          ],
+          "line": 19
+        }
+      ],
+      "current_mutation_candidates": [
+        {
+          "call": "target.mkdir",
+          "line": 83,
+          "function": "_copy_live_registry",
+          "source": "target.mkdir(parents=True)"
+        },
+        {
+          "call": "shutil.copy2",
+          "line": 89,
+          "function": "_copy_live_registry",
+          "source": "shutil.copy2(source / \"registry\" / name, target / name)"
+        },
+        {
+          "call": "output.parent.mkdir",
+          "line": 265,
+          "function": "main",
+          "source": "output.parent.mkdir(parents=True, exist_ok=True)"
+        },
+        {
+          "call": "output.write_text",
+          "line": 266,
+          "function": "main",
+          "source": "output.write_text(encoded, encoding=\"utf-8\")"
+        },
+        {
+          "call": "ledger_path.open",
+          "line": 178,
+          "function": "benchmark_ledger",
+          "source": "with ledger_path.open(\"r+b\") as handle:"
+        }
+      ],
+      "proof_status": "Not approved: imports/reachability do not prove that every durable effect is published by an accountable owner."
+    },
+    {
+      "producer": "scripts/build_release_successor_configs.py",
+      "source_sha256": "f585c1209778bae0eafcc0832a973e690bc63140695c017e89a451c8f662a31d",
+      "inherited_reachable_owners": [
+        "runtime/resource_lifecycle.py"
+      ],
+      "direct_owner_imports": [],
+      "current_mutation_candidates": [
+        {
+          "call": "path.parent.mkdir",
+          "line": 123,
+          "function": "_write_new",
+          "source": "path.parent.mkdir(parents=True, exist_ok=True)"
+        },
+        {
+          "call": "path.write_text",
+          "line": 124,
+          "function": "_write_new",
+          "source": "path.write_text("
+        },
+        {
+          "call": "replace",
+          "line": 640,
+          "function": "build",
+          "source": "\"root\": os.path.relpath(root, automation_output.parent).replace(\"\\\\\", \"/\"),"
+        },
+        {
+          "call": "replace",
+          "line": 670,
+          "function": "build",
+          "source": "\"root\": os.path.relpath(root, stage_output.parent).replace(\"\\\\\", \"/\"),"
+        },
+        {
+          "call": "stage_output.unlink",
+          "line": 703,
+          "function": "build",
+          "source": "stage_output.unlink()"
+        }
+      ],
+      "proof_status": "Not approved: imports/reachability do not prove that every durable effect is published by an accountable owner."
+    },
+    {
+      "producer": "scripts/clean_source_export.py",
+      "source_sha256": "2c068cd26f5db3e465b5c2e433d57adf3613ff295b2dc8cef8a4ed1ac6c1bfb6",
+      "inherited_reachable_owners": [
+        "runtime/resource_lifecycle.py"
+      ],
+      "direct_owner_imports": [
+        {
+          "module": "runtime.resource_lifecycle",
+          "symbols": [
+            "ResourceManager",
+            "RunState"
+          ],
+          "line": 874
+        }
+      ],
+      "current_mutation_candidates": [
+        {
+          "call": "path.parent.mkdir",
+          "line": 387,
+          "function": "_write_json",
+          "source": "path.parent.mkdir(parents=True, exist_ok=True)"
+        },
+        {
+          "call": "path.write_text",
+          "line": 388,
+          "function": "_write_json",
+          "source": "path.write_text("
+        },
+        {
+          "call": "write_text",
+          "line": 778,
+          "function": "_materialize_candidate",
+          "source": "(stage / \"AUDIT_REPLAY_CONTRACT.json\").write_text("
+        },
+        {
+          "call": "write_text",
+          "line": 821,
+          "function": "_materialize_candidate",
+          "source": "(stage / \"AUDIT_EXPORT_MANIFEST.json\").write_text("
+        },
+        {
+          "call": "output.parent.mkdir",
+          "line": 873,
+          "function": "create_clean_export",
+          "source": "output.parent.mkdir(parents=True, exist_ok=True)"
+        },
+        {
+          "call": "target.parent.mkdir",
+          "line": 488,
+          "function": "_rebuild_candidate_projections_unlocked",
+          "source": "target.parent.mkdir(parents=True, exist_ok=True)"
+        },
+        {
+          "call": "target.write_bytes",
+          "line": 489,
+          "function": "_rebuild_candidate_projections_unlocked",
+          "source": "target.write_bytes(payload)"
+        },
+        {
+          "call": "target.parent.mkdir",
+          "line": 737,
+          "function": "_materialize_candidate",
+          "source": "target.parent.mkdir(parents=True, exist_ok=True)"
+        },
+        {
+          "call": "shutil.copyfile",
+          "line": 738,
+          "function": "_materialize_candidate",
+          "source": "shutil.copyfile(source, target)"
+        },
+        {
+          "call": "target.parent.mkdir",
+          "line": 747,
+          "function": "_materialize_candidate",
+          "source": "target.parent.mkdir(parents=True, exist_ok=True)"
+        },
+        {
+          "call": "shutil.copyfile",
+          "line": 748,
+          "function": "_materialize_candidate",
+          "source": "shutil.copyfile(source, target)"
+        },
+        {
+          "call": "write_text",
+          "line": 760,
+          "function": "_materialize_candidate",
+          "source": "(stage / \"AUDIT_ARTIFACTS/SHA256SUMS.txt\").write_text("
+        },
+        {
+          "call": "write_text",
+          "line": 768,
+          "function": "_materialize_candidate",
+          "source": "(stage / \"AUDIT_BUNDLE_README.md\").write_text("
+        },
+        {
+          "call": "os.replace",
+          "line": 974,
+          "function": "create_clean_export",
+          "source": "os.replace(prepared, output)"
+        },
+        {
+          "call": "receipt_prepared.write_text",
+          "line": 996,
+          "function": "create_clean_export",
+          "source": "receipt_prepared.write_text("
+        },
+        {
+          "call": "os.replace",
+          "line": 1001,
+          "function": "create_clean_export",
+          "source": "os.replace(receipt_prepared, receipt_output)"
+        },
+        {
+          "call": "archive.extractall",
+          "line": 952,
+          "function": "create_clean_export",
+          "source": "archive.extractall(replay)"
+        }
+      ],
+      "proof_status": "Not approved: imports/reachability do not prove that every durable effect is published by an accountable owner."
+    },
+    {
+      "producer": "scripts/generated_dependency_graph.py",
+      "source_sha256": "4adb5b2ad9446518f597e8140fc49dcd817a7c5d8b8c2edd086922c12ee9872a",
+      "inherited_reachable_owners": [
+        "runtime/resource_lifecycle.py"
+      ],
+      "direct_owner_imports": [],
+      "current_mutation_candidates": [
+        {
+          "call": "target.write_text",
+          "line": 29,
+          "function": "main",
+          "source": "target.write_text(rendered, encoding=\"utf-8\", newline=\"\\n\")"
+        }
+      ],
+      "proof_status": "Not approved: imports/reachability do not prove that every durable effect is published by an accountable owner."
+    },
+    {
+      "producer": "scripts/migrate_resource_ledger.py",
+      "source_sha256": "206c211f6ce53d5b58f22c030bdb8532950f3dec5c82109bbb18b3a882e90922",
+      "inherited_reachable_owners": [
+        "runtime/file_lock.py",
+        "runtime/resource_lifecycle.py",
+        "runtime/wal_transaction.py"
+      ],
+      "direct_owner_imports": [
+        {
+          "module": "runtime.file_lock",
+          "symbols": [
+            "FileLock",
+            "_process_exists",
+            "_process_start_fingerprint"
+          ],
+          "line": 23
+        },
+        {
+          "module": "runtime.resource_lifecycle",
+          "symbols": [
+            "ResourceLedger",
+            "ResourceRecord",
+            "_resource_records_from_image"
+          ],
+          "line": 25
+        },
+        {
+          "module": "runtime.wal_transaction",
+          "symbols": [
+            "_atomic_replace",
+            "_bounded_image",
+            "_write_new"
+          ],
+          "line": 27
+        }
+      ],
+      "current_mutation_candidates": [
+        {
+          "call": "storage_root.mkdir",
+          "line": 98,
+          "function": "migrate",
+          "source": "storage_root.mkdir(exist_ok=True)"
+        },
+        {
+          "call": "generation.mkdir",
+          "line": 99,
+          "function": "migrate",
+          "source": "generation.mkdir(exist_ok=False)"
+        }
+      ],
+      "proof_status": "Not approved: imports/reachability do not prove that every durable effect is published by an accountable owner."
+    },
+    {
+      "producer": "scripts/migrate_resource_storage_v3.py",
+      "source_sha256": "043fd615b0da0784e213c5225455ec0c87befbfe8832a97e00e0fc7f649ee6cf",
+      "inherited_reachable_owners": [
+        "runtime/file_lock.py",
+        "runtime/resource_lifecycle.py",
+        "runtime/wal_transaction.py"
+      ],
+      "direct_owner_imports": [
+        {
+          "module": "runtime.file_lock",
+          "symbols": [
+            "FileLock"
+          ],
+          "line": 22
+        },
+        {
+          "module": "runtime.resource_lifecycle",
+          "symbols": [
+            "ResourceLedger",
+            "ResourceRecord"
+          ],
+          "line": 24
+        },
+        {
+          "module": "runtime.wal_transaction",
+          "symbols": [
+            "_atomic_replace",
+            "_bounded_image",
+            "_write_new"
+          ],
+          "line": 31
+        }
+      ],
+      "current_mutation_candidates": [
+        {
+          "call": "generation.mkdir",
+          "line": 103,
+          "function": "migrate",
+          "source": "generation.mkdir(exist_ok=False)"
+        }
+      ],
+      "proof_status": "Not approved: imports/reachability do not prove that every durable effect is published by an accountable owner."
+    },
+    {
+      "producer": "scripts/pre_candidate_hygiene.py",
+      "source_sha256": "157dd101ff79040ed68d5f41f6fc436c8691fdcd1c78545f47bc16baf0205ec7",
+      "inherited_reachable_owners": [
+        "runtime/resource_lifecycle.py"
+      ],
+      "direct_owner_imports": [
+        {
+          "module": "runtime.resource_lifecycle",
+          "symbols": [
+            "resource_status"
+          ],
+          "line": 669
+        },
+        {
+          "module": "runtime.resource_lifecycle",
+          "symbols": [
+            "resource_status"
+          ],
+          "line": 717
+        }
+      ],
+      "current_mutation_candidates": [
+        {
+          "call": "path.parent.mkdir",
+          "line": 132,
+          "function": "_atomic_json",
+          "source": "path.parent.mkdir(parents=True, exist_ok=True)"
+        },
+        {
+          "call": "os.replace",
+          "line": 139,
+          "function": "_atomic_json",
+          "source": "os.replace(temporary, path)"
+        },
+        {
+          "call": "temporary.open",
+          "line": 134,
+          "function": "_atomic_json",
+          "source": "with temporary.open(\"x\", encoding=\"utf-8\", newline=\"\\n\") as stream:"
+        },
+        {
+          "call": "stream.write",
+          "line": 136,
+          "function": "_atomic_json",
+          "source": "stream.write(\"\\n\")"
+        },
+        {
+          "call": "quarantine_root.mkdir",
+          "line": 554,
+          "function": "quarantine",
+          "source": "quarantine_root.mkdir(parents=True, exist_ok=False)"
+        },
+        {
+          "call": "destination.parent.mkdir",
+          "line": 620,
+          "function": "quarantine",
+          "source": "destination.parent.mkdir(parents=True, exist_ok=True)"
+        },
+        {
+          "call": "shutil.move",
+          "line": 621,
+          "function": "quarantine",
+          "source": "shutil.move(str(source), str(destination))"
+        },
+        {
+          "call": "write_text",
+          "line": 1066,
+          "function": "main",
+          "source": "(root / REPORT_MD).write_text(_markdown(result), encoding=\"utf-8\", newline=\"\\n\")"
+        }
+      ],
+      "proof_status": "Not approved: imports/reachability do not prove that every durable effect is published by an accountable owner."
+    },
+    {
+      "producer": "scripts/probe_native_job_containment.py",
+      "source_sha256": "039744c369e332c245618f936dc6496a5be308bd1284fb056ffde610c6592bc9",
+      "inherited_reachable_owners": [
+        "runtime/resource_lifecycle.py"
+      ],
+      "direct_owner_imports": [
+        {
+          "module": "runtime.resource_lifecycle",
+          "symbols": [
+            "ResourceManager"
+          ],
+          "line": 18
+        }
+      ],
+      "current_mutation_candidates": [
+        {
+          "call": "owned.mkdir",
+          "line": 26,
+          "function": "run_probe",
+          "source": "owned.mkdir(parents=True, exist_ok=True)"
+        },
+        {
+          "call": "child.write_text",
+          "line": 32,
+          "function": "run_probe",
+          "source": "child.write_text(\"import pathlib,sys,time\\np=pathlib.Path(sys.argv[1])\\ni=0\\n\""
+        },
+        {
+          "call": "workload.write_text",
+          "line": 35,
+          "function": "run_probe",
+          "source": "workload.write_text(\"import json,os,pathlib,subprocess,sys,time\\n\""
+        },
+        {
+          "call": "destination.open",
+          "line": 148,
+          "function": "run_probe",
+          "source": "with destination.open(\"x\", encoding=\"utf-8\", newline=\"\\n\") as stream:"
+        },
+        {
+          "call": "stream.write",
+          "line": 150,
+          "function": "run_probe",
+          "source": "stream.write(\"\\n\")"
+        }
+      ],
+      "proof_status": "Not approved: imports/reachability do not prove that every durable effect is published by an accountable owner."
+    },
+    {
+      "producer": "scripts/prove_envelope_count_invariant.py",
+      "source_sha256": "f3899f8e5ba5249d5f1c34efb38a47521cc99f48b85e786904f13d595c7c1399",
+      "inherited_reachable_owners": [
+        "runtime/resource_lifecycle.py"
+      ],
+      "direct_owner_imports": [
+        {
+          "module": "runtime.resource_lifecycle",
+          "symbols": [
+            "ResourceManager"
+          ],
+          "line": 42
+        }
+      ],
+      "current_mutation_candidates": [
+        {
+          "call": "shutil.copytree",
+          "line": 60,
+          "function": "stage",
+          "source": "shutil.copytree(ROOT / \"registry\", root / \"registry\")"
+        },
+        {
+          "call": "target.parent.mkdir",
+          "line": 70,
+          "function": "stage",
+          "source": "target.parent.mkdir(parents=True, exist_ok=True)"
+        },
+        {
+          "call": "path.write_text",
+          "line": 115,
+          "function": "main",
+          "source": "path.write_text(json.dumps(payload, indent=2) + \"\\n\", encoding=\"utf-8\")"
+        },
+        {
+          "call": "target.write_bytes",
+          "line": 72,
+          "function": "stage",
+          "source": "target.write_bytes((ROOT / relative).read_bytes())"
+        }
+      ],
+      "proof_status": "Not approved: imports/reachability do not prove that every durable effect is published by an accountable owner."
+    },
+    {
+      "producer": "scripts/reconcile_cohesion_cards.py",
+      "source_sha256": "2ea9852391098e8746916fcbaedaa77842145a23b3a8c4f75b037f5ece44170a",
+      "inherited_reachable_owners": [
+        "runtime/resource_lifecycle.py",
+        "runtime/wal_transaction.py"
+      ],
+      "direct_owner_imports": [
+        {
+          "module": "runtime.wal_transaction",
+          "symbols": [
+            "JsonTextArtifact",
+            "JsonTransition",
+            "JsonWal",
+            "TextArtifact"
+          ],
+          "line": 31
+        },
+        {
+          "module": "runtime.resource_lifecycle",
+          "symbols": [
+            "ResourceRecord",
+            "resource_status_from_image",
+            "_resource_status_records"
+          ],
+          "line": 1210
+        }
+      ],
+      "current_mutation_candidates": [
+        {
+          "call": "card_started.replace",
+          "line": 1171,
+          "function": "_validate_close_control_plane",
+          "source": "card_started_at = datetime.fromisoformat(card_started.replace(\"Z\", \"+00:00\"))"
+        },
+        {
+          "call": "claimed.replace",
+          "line": 1004,
+          "function": "_validate_close_control_plane",
+          "source": "claimed_at = datetime.fromisoformat(claimed.replace(\"Z\", \"+00:00\"))"
+        },
+        {
+          "call": "finished.replace",
+          "line": 1005,
+          "function": "_validate_close_control_plane",
+          "source": "finished_at = datetime.fromisoformat(finished.replace(\"Z\", \"+00:00\"))"
+        },
+        {
+          "call": "started.replace",
+          "line": 1142,
+          "function": "_validate_close_control_plane",
+          "source": "started_at = datetime.fromisoformat(started.replace(\"Z\", \"+00:00\"))"
+        },
+        {
+          "call": "finished.replace",
+          "line": 1143,
+          "function": "_validate_close_control_plane",
+          "source": "finished_at = datetime.fromisoformat(finished.replace(\"Z\", \"+00:00\"))"
+        },
+        {
+          "call": "card_finished.replace",
+          "line": 1185,
+          "function": "_validate_close_control_plane",
+          "source": "card_finished.replace(\"Z\", \"+00:00\")"
+        }
+      ],
+      "proof_status": "Not approved: imports/reachability do not prove that every durable effect is published by an accountable owner."
+    },
+    {
+      "producer": "scripts/regenerate_projections.py",
+      "source_sha256": "6e01a93c14ab93458e90d82897762dad21a865bcba04109d9e79eef045bebdea",
+      "inherited_reachable_owners": [
+        "runtime/resource_lifecycle.py"
+      ],
+      "direct_owner_imports": [
+        {
+          "module": "runtime.resource_lifecycle",
+          "symbols": [
+            "ResourceManager",
+            "ResourceStatus",
+            "RunState"
+          ],
+          "line": 121
+        }
+      ],
+      "current_mutation_candidates": [
+        {
+          "call": "workspace_parent.mkdir",
+          "line": 177,
+          "function": "run",
+          "source": "workspace_parent.mkdir(parents=True, exist_ok=True)"
+        }
+      ],
+      "proof_status": "Not approved: imports/reachability do not prove that every durable effect is published by an accountable owner."
+    },
+    {
+      "producer": "scripts/run_release_candidate.py",
+      "source_sha256": "71ba12c294f30c9465092177f104caad19cf9f98b9e3d1bffe8aa36fc883ca60",
+      "inherited_reachable_owners": [
+        "runtime/resource_lifecycle.py"
+      ],
+      "direct_owner_imports": [
+        {
+          "module": "runtime.resource_lifecycle",
+          "symbols": [
+            "ResourceManager"
+          ],
+          "line": 1054
+        },
+        {
+          "module": "runtime.resource_lifecycle",
+          "symbols": [
+            "resource_status"
+          ],
+          "line": 1106
+        }
+      ],
+      "current_mutation_candidates": [
+        {
+          "call": "path.parent.mkdir",
+          "line": 172,
+          "function": "_atomic_json",
+          "source": "path.parent.mkdir(parents=True, exist_ok=True)"
+        },
+        {
+          "call": "os.replace",
+          "line": 181,
+          "function": "_atomic_json",
+          "source": "os.replace(temporary, path)"
+        },
+        {
+          "call": "temporary.open",
+          "line": 176,
+          "function": "_atomic_json",
+          "source": "with temporary.open(\"x\", encoding=\"utf-8\", newline=\"\\n\") as stream:"
+        },
+        {
+          "call": "stream.write",
+          "line": 178,
+          "function": "_atomic_json",
+          "source": "stream.write(\"\\n\")"
+        },
+        {
+          "call": "self.config.log_root.mkdir",
+          "line": 1066,
+          "function": "run",
+          "source": "self.config.log_root.mkdir(parents=True, exist_ok=True)"
+        },
+        {
+          "call": "text.replace",
+          "line": 738,
+          "function": "_iso_utc",
+          "source": "parsed = datetime.fromisoformat(text.replace(\"Z\", \"+00:00\"))"
+        },
+        {
+          "call": "log.open",
+          "line": 1081,
+          "function": "run",
+          "source": "with log.open(\"x\", encoding=\"utf-8\", newline=\"\\n\") as stream:"
+        }
+      ],
+      "proof_status": "Not approved: imports/reachability do not prove that every durable effect is published by an accountable owner."
+    },
+    {
+      "producer": "scripts/run_release_stage_owner.py",
+      "source_sha256": "91617e29aef2596ceffd7a3f6d2f56d9c266c070ec85229c8a5f2a73730607dd",
+      "inherited_reachable_owners": [
+        "runtime/resource_lifecycle.py"
+      ],
+      "direct_owner_imports": [
+        {
+          "module": "runtime.resource_lifecycle",
+          "symbols": [
+            "ResourceLedger",
+            "_resource_status_records"
+          ],
+          "line": 329
+        }
+      ],
+      "current_mutation_candidates": [
+        {
+          "call": "path.parent.mkdir",
+          "line": 94,
+          "function": "atomic_json",
+          "source": "path.parent.mkdir(parents=True, exist_ok=True)"
+        },
+        {
+          "call": "os.replace",
+          "line": 103,
+          "function": "atomic_json",
+          "source": "os.replace(prepared, path)"
+        },
+        {
+          "call": "prepared.open",
+          "line": 98,
+          "function": "atomic_json",
+          "source": "with prepared.open(\"x\", encoding=\"utf-8\", newline=\"\\n\") as stream:"
+        },
+        {
+          "call": "stream.write",
+          "line": 100,
+          "function": "atomic_json",
+          "source": "stream.write(\"\\n\")"
+        },
+        {
+          "call": "path.parent.mkdir",
+          "line": 543,
+          "function": "probe_output",
+          "source": "path.parent.mkdir(parents=True, exist_ok=True)"
+        },
+        {
+          "call": "config.log_dir.mkdir",
+          "line": 590,
+          "function": "command",
+          "source": "config.log_dir.mkdir(parents=True, exist_ok=True)"
+        },
+        {
+          "call": "log.open",
+          "line": 592,
+          "function": "command",
+          "source": "with log.open(\"x\", encoding=\"utf-8\", newline=\"\\n\") as stream:"
+        },
+        {
+          "call": "probe.open",
+          "line": 548,
+          "function": "probe_output",
+          "source": "with probe.open(\"x\", encoding=\"utf-8\", newline=\"\\n\") as stream:"
+        },
+        {
+          "call": "stream.write",
+          "line": 549,
+          "function": "probe_output",
+          "source": "stream.write(\"probe\\n\")"
+        },
+        {
+          "call": "probe.unlink",
+          "line": 554,
+          "function": "probe_output",
+          "source": "probe.unlink()"
+        }
+      ],
+      "proof_status": "Not approved: imports/reachability do not prove that every durable effect is published by an accountable owner."
+    }
+  ]
+}

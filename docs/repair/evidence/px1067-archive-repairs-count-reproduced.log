@@ -1,0 +1,41 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+________________ test_zero_byte_member_flood_is_bounded[False] ________________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-l1x79uqw/pytest-of-Ben/pytest-0/test_zero_byte_member_flood_is0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001AD4D3BF050>
+current = False
+
+    @pytest.mark.parametrize('current', [False, True])
+    def test_zero_byte_member_flood_is_bounded(tmp_path, monkeypatch, current):
+        path = tmp_path / 'fixture.tar.gz'
+        manifest = _archive(path, [('empty-a', b''), ('empty-b', b'')], current=current)
+        monkeypatch.setattr(auditor, 'MAX_SOURCE_ARCHIVE_MEMBERS', 5, raising=False)
+        result = auditor._inspect_archive(path, revision='disposable', worktree_attributes=False,
+                                          current_manifest=manifest if current else None)
+>       assert result['valid'] is False
+E       assert True is False
+
+tests\test_source_archive_member_safety.py:74: AssertionError
+________________ test_zero_byte_member_flood_is_bounded[True] _________________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-l1x79uqw/pytest-of-Ben/pytest-0/test_zero_byte_member_flood_is1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001AD4D3BDBD0>
+current = True
+
+    @pytest.mark.parametrize('current', [False, True])
+    def test_zero_byte_member_flood_is_bounded(tmp_path, monkeypatch, current):
+        path = tmp_path / 'fixture.tar.gz'
+        manifest = _archive(path, [('empty-a', b''), ('empty-b', b'')], current=current)
+        monkeypatch.setattr(auditor, 'MAX_SOURCE_ARCHIVE_MEMBERS', 5, raising=False)
+        result = auditor._inspect_archive(path, revision='disposable', worktree_attributes=False,
+                                          current_manifest=manifest if current else None)
+>       assert result['valid'] is False
+E       assert True is False
+
+tests\test_source_archive_member_safety.py:74: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_source_archive_member_safety.py::test_zero_byte_member_flood_is_bounded[False]
+FAILED tests/test_source_archive_member_safety.py::test_zero_byte_member_flood_is_bounded[True]
+2 failed, 14 deselected in 0.22s
+

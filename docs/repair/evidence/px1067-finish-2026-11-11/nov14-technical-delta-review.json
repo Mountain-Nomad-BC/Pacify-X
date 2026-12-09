@@ -1,0 +1,45 @@
+{
+  "reviewed_at": "2026-11-14T18:39:49.064483+00:00",
+  "reviewer": "engineering-agent",
+  "owner_approval": false,
+  "pins_updated": false,
+  "notes": {
+    "runtime/operational_gap_ledger.py": "Reviewed exact install-companion delta: separate single install effect; exact live nonchild read/write/execute parent, same actor/gap/checkpoint, absolute traversal-free subset of parent write scopes, bounded expiry and one open child. Append, replay and consumption validate parent; parent cannot close with open child. Ordinary independent mutators still conflict. Ten causal admission tests and 243 combined focused tests passed. No live companion minted.",
+    "scripts/regenerate_projections.py": "Reviewed native enforcement delta: verify exact retained live Job membership before enrollment; registry carries actual Job with live handle rather than ProcessSupervisor. Mismatched custody fails before enrollment; existing retained-custody cleanup preserved. 34 focused tests and 11 projection tests including wrong-Job refusal passed. No reconciliation executed.",
+    "scripts/run_release_candidate.py": "Reviewed physical per-stage native admissions, explicit child environment binding, same-owner install companion settlement, authenticated stage-observation hydration and current receipt checks. 243 combined focused tests and release-lifecycle 9/9 passed. Open findings: current builder/readiness still blocks planned artifacts; downstream automation observation propagation unfinished; outer owner launch remains ResourceManager-owned rather than native protected Gremlin launch.",
+    "scripts/run_release_stage_owner.py": "Reviewed planned current package/install realization with fixed argv, fresh version and private destination, separate install admission, native single-attempt claims, bounded archive/tree audit, signed observations and readback. Actual disposable package plus simulated install and real native Windows command custody tests passed. No live installation or certification. Failure settlement robustness remains review follow-up.",
+    "runtime/gremlin/containment.py": "Reviewed dedicated release-command observer denominator: applies only when all active enrollments use that process-only profile; all previous profiles retain full observer health requirements. Real Windows enrollment/closure and host-containment 4/4 passed."
+  },
+  "additional": {
+    "runtime/gremlin/policy.py": "Dedicated release-command profile declares process-tree enforcement only, real containment and fail-closed Job termination; it does not claim filesystem/network kernel observers."
+  },
+  "source_sha256": {
+    "runtime/operational_gap_ledger.py": "c66e428e82a9628d7caa3c02fd7463475ef353a296268cae13f3fa7a80a50207",
+    "scripts/regenerate_projections.py": "e179dbe327d1bae11d815699a33a536af1399a2aba186bbf8e943cddf263ad56",
+    "scripts/run_release_candidate.py": "7a2855a9acec37224af902d72e377ad609b4e82d557fb68025feb27675bc5bbe",
+    "scripts/run_release_stage_owner.py": "51e282fb54675698ed447d9ad215c4abfed7a05051442b867a236ba996db7686",
+    "runtime/gremlin/containment.py": "2d1de885b038c890c773b954c0b4c1495d6a73ca8f73bf3d98436c3bf7104a11",
+    "runtime/gremlin/policy.py": "502f83932006766c2b4515f16a5577d613c336f70ddc786fa16d2a3c6b134102",
+    "runtime/release_process_custody.py": "8e2d6fe2d38da2cae081492a46246e910064a0f271e84809b0f8ec20e474b913",
+    "runtime/release_source_identity.py": "5bc6a6ca32240a02d3f6a6f2d0e9c54054b01d1f2cf7c617a36266b887562c3d",
+    "runtime/revision_campaign_lifecycle.py": "b0309c4d8e1dfb1421e3e099a4c1447a14997de07658f74f2745b912f84b57d8",
+    "scripts/run_installed_operational_owner.py": "f2cfcaad5b2c6add0cdde4829930ef806f43fd88406d1f8c5ec8919ba7733f6c",
+    "tests/test_revision_campaign_lifecycle.py": "285ebd546fc9fafec4a854fb2201f9d5d6a91052a02ca34287e8f416de2fd2ef",
+    "tests/test_run_installed_operational_owner.py": "017ec9e9833ea580cd18268f5fd133c8885f14a7cbe85e374852cf0192cce9f9",
+    "tests/test_release_stage_owner.py": "44223487e6d26420dc4330a7e2605fc2e1094ac6c510f5bd42fc66d4c8c551af"
+  },
+  "phase_transaction_review": {
+    "description": "Exact closed canonical phase pairs; native admission and activation lock; verified current pointer/campaign bytes; no intake or unresolved bypass; native three-image WAL publication retains validation/pointer consistency. Standalone legacy fallback unchanged; installed identity reads selected campaign and refuses missing selected path. Disposable tests prove pointer validity, predecessor byte preservation, replay, jump and open-state refusal. No live campaign modified.",
+    "checks": [
+      "nov14-release-phase-transaction.json",
+      "nov14-installed-campaign-routing2.json",
+      "nov14-release-lifecycle-phase-gate.json",
+      "nov14-revision-lifecycle-phase-gate.json"
+    ]
+  },
+  "observed_operational_artifact_review": {
+    "description": "Installed operational artifact identity can now be read from the exact native stage config only after authenticated package and private-install observations. Manual identity cannot be combined with this mode; missing manual legacy values fail closed. CLI planned locator stays unchanged. Real disposable package/simulated install readback and refusal tests passed; fixture child install admission and parent both settled. Current builder and smoke argv still need runtime hash-slot integration; no invented hash, live install, owner approval or certification.",
+    "focused_proof": "nov14-observed-operational-artifact.json",
+    "governed_proof": "nov14-release-lifecycle-observed-gate.json"
+  }
+}

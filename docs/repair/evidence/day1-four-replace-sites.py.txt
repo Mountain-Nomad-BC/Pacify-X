@@ -1,0 +1,24 @@
+"""Show the recorded site for the four str.replace producers, so each can be re-evaluated."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, ".")
+from runtime.effect_surface import discover_effect_surfaces
+
+root = Path(".").resolve()
+targets = {
+    "scripts/bootstrap_operational_gap_ledger.py",
+    "scripts/reconcile_live_walk_reports.py",
+    "scripts/reconcile_unverified_operational_controls.py",
+    "scripts/reconcile_cohesion_cards.py",
+}
+seen = 0
+for record in discover_effect_surfaces(root):
+    if record["path"] not in targets:
+        continue
+    seen += 1
+    lines = (root / record["path"]).read_text(encoding="utf-8-sig").splitlines()
+    line = int(record["line"])
+    source = lines[line - 1].strip()[:95] if line <= len(lines) else "<out of range>"
+    print(f'{record["path"]:56s} {line:5d} {record["call"]:14s} | {source}')
+print("records seen:", seen)

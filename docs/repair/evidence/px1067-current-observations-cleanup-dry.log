@@ -1,0 +1,28 @@
+
+Traceback (most recent call last):
+  File "C:\Users\Ben\Documents\bootstrap_project\Pacify-X\.tmp\px1067-current-observations\observe.py", line 88, in <module>
+    runpy.run_path(str(project/producer), run_name='__main__')
+  File "<frozen runpy>", line 291, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Ben\AppData\Local\Temp\Pacify-X-session8-owned\pacifyx-3lp0mlt0\observed-project\scripts\cleanup_python_caches.py", line 216, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "C:\Users\Ben\AppData\Local\Temp\Pacify-X-session8-owned\pacifyx-3lp0mlt0\observed-project\scripts\cleanup_python_caches.py", line 210, in main
+    publish_json(root, output, result)
+  File "C:\Users\Ben\AppData\Local\Temp\Pacify-X-session8-owned\pacifyx-3lp0mlt0\observed-project\runtime\confined_output.py", line 89, in publish_json
+    atomic_write_bytes(target, encoded)
+  File "C:\Users\Ben\AppData\Local\Temp\Pacify-X-session8-owned\pacifyx-3lp0mlt0\observed-project\runtime\secure_publish.py", line 117, in atomic_write_bytes
+    atomic_write_stream(path, lambda stream: stream.write(payload))
+  File "C:\Users\Ben\AppData\Local\Temp\Pacify-X-session8-owned\pacifyx-3lp0mlt0\observed-project\runtime\secure_publish.py", line 124, in atomic_write_stream
+    with parent(target) as directory:
+  File "C:\Users\Ben\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\Ben\AppData\Local\Temp\Pacify-X-session8-owned\pacifyx-3lp0mlt0\observed-project\runtime\secure_publish.py", line 69, in _windows_parent
+    current.mkdir()
+  File "C:\Users\Ben\AppData\Local\Programs\Python\Python311\Lib\pathlib.py", line 1116, in mkdir
+    os.mkdir(self, mode)
+  File "C:\Users\Ben\Documents\bootstrap_project\Pacify-X\.tmp\px1067-current-observations\observe.py", line 78, in observe
+    raise PermissionError('observation refused a write outside its disposable project')
+PermissionError: observation refused a write outside its disposable project

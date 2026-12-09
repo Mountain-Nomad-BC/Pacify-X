@@ -1,0 +1,12 @@
+import sys
+sys.path.insert(0,".")
+from pathlib import Path
+from runtime.effect_surface import discover_effect_surfaces
+root=Path(".").resolve()
+for r in discover_effect_surfaces(root):
+    if r["path"]=="scripts/attest_operational_card_evidence.py":
+        lines=(root/r["path"]).read_text(encoding="utf-8-sig").splitlines()
+        print(r["line"], r["call"], "|", lines[r["line"]-1].strip()[:110])
+print()
+s=Path("scripts/attest_operational_card_evidence.py").read_text(encoding="utf-8").splitlines()
+for n in range(84,100): print(f"{n:4d}| {s[n-1][:110]}")

@@ -1,0 +1,87 @@
+"""Pre-mutation verification for B4: are the five review IDs still stale?
+
+Retiring a review that has since become current would remove a live decision. This checks, for
+each of the five, that the scanner produces no finding with that ID today, and records the current
+state of the file it pointed at.
+
+Run:  .venv-repair\\Scripts\\python.exe docs/repair/evidence/day1-b4-precheck.py.txt
+"""
+from __future__ import annotations
+
+import hashlib
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd().resolve()
+sys.path.insert(0, str(ROOT))
+EVIDENCE = ROOT / "docs/repair/evidence"
+REVIEWS = ROOT / "registry/incomplete_finding_reviews.json"
+SCANNER = ROOT / ".px/skills/audit-incomplete-implementations/scripts/audit_incomplete.py"
+
+STALE = (
+    "8d51001e7fb188a71f61",
+    "e356fa8e9a2aeb263e98",
+    "6ab059c47ec859a87ce6",
+    "6f12652da28305cf3d12",
+    "ec4f7e301e5cc6ad0fdf",
+)
+
+
+def main() -> int:
+    spec = importlib.util.spec_from_file_location("_b4_scanner", SCANNER)
+    scanner = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(scanner)
+    result = scanner.audit(ROOT, review_registry=REVIEWS)
+    current_ids = {item["id"] for item in result["findings"]}
+
+    registry = json.loads(REVIEWS.read_text(encoding="utf-8"))
+    records = {row["id"]: row for row in registry["records"]}
+
+    rows = []
+    for identifier in STALE:
+        row = records.get(identifier)
+        if row is None:
+            rows.append({"id": identifier, "error": "not present in registry"})
+            continue
+        target = ROOT / row["path"]
+        lines = target.read_text(encoding="utf-8").splitlines() if target.is_file() else []
+        rows.append({
+            "id": identifier,
+            "path": row["path"],
+            "line": row["line"],
+            "rule": row["rule"],
+            "classification": row["classification"],
+            "resurfaced": identifier in current_ids,
+            "file_exists": target.is_file(),
+            "file_lines": len(lines),
+            "line_in_range": len(lines) >= row["line"],
+            "current_sha256": (hashlib.sha256(target.read_bytes()).hexdigest()
+                               if target.is_file() else None),
+            "has_body_fingerprint": any("sha256" in key.lower() for key in row),
+        })
+
+    safe = all(row.get("resurfaced") is False for row in rows)
+    report = {
+        "stale_count": len(STALE),
+        "resurfaced_count": sum(1 for row in rows if row.get("resurfaced")),
+        "safe_to_retire": safe,
+        "registry_records": len(registry["records"]),
+        "historical_records": len(registry.get("historical_records", [])),
+        "rows": rows,
+    }
+    (EVIDENCE / "day1-b4-precheck.json").write_text(
+        json.dumps(report, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+
+    for row in rows:
+        print(f'{row["id"]} {row["path"]}:{row["line"]} '
+              f'exists={row["file_exists"]} lines={row["file_lines"]} '
+              f'resurfaced={row["resurfaced"]} body_fp={row["has_body_fingerprint"]}')
+    print()
+    print("safe to retire:", safe)
+    return 0 if safe else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

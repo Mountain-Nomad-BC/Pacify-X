@@ -1,0 +1,564 @@
+{
+  "recorded_utc": "2026-11-20T17:59:36.645546+00:00",
+  "predecessor_checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036781",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036785",
+  "source_images": {
+    "runtime/vscode_model_bridge.py": {
+      "sha256": "2ccc7c07d5c00aae7053de74a42194e3baf62c4c5a181c4beb959ac2ab677639",
+      "source_copy": "docs/repair/evidence/px1067-finish-2026-11-11/nov19-bridge-runtime__vscode_model_bridge.py.source.txt"
+    },
+    "runtime/execution_context.py": {
+      "sha256": "9c88b186c118de0dc8c3b75cd893aff344badfc529df65257abc0610cfb0b747",
+      "source_copy": "docs/repair/evidence/px1067-finish-2026-11-11/nov19-bridge-runtime__execution_context.py.source.txt"
+    },
+    "contracts/execution-context.schema.json": {
+      "sha256": "03b979078272285e52603aac23c28755eadbb9963ef8ada3088570e9027d8613",
+      "source_copy": "docs/repair/evidence/px1067-finish-2026-11-11/nov19-bridge-contracts__execution-context.schema.json.source.txt"
+    },
+    "extension/src/agentHarness/executionContext.js": {
+      "sha256": "37ec82708764165cf2c4d149418f72a28e0eb9786458b207d4686f6c980fedea",
+      "source_copy": "docs/repair/evidence/px1067-finish-2026-11-11/nov19-bridge-extension__src__agentHarness__executionContext.js.source.txt"
+    },
+    "extension/src/agentHarness/harnessController.js": {
+      "sha256": "a1469c2fcc08c2e05ddd4edf286c674949259a2cd95eaa4607b64ea6776a2886",
+      "source_copy": "docs/repair/evidence/px1067-finish-2026-11-11/nov19-bridge-extension__src__agentHarness__harnessController.js.source.txt"
+    },
+    "tests/test_native_bridge_owner.py": {
+      "sha256": "39fc3078c14ed1aef9603134bf5f0bff6dbb0c9525d076c7d3c30f004bd04311",
+      "source_copy": "docs/repair/evidence/px1067-finish-2026-11-11/nov19-bridge-final-test_native_bridge_owner.py.source.txt"
+    },
+    "tests/fixtures/native_bridge_state.js": {
+      "sha256": "a4d7a7479f8cca0d2c9150a365c1e60edc5b5b655e092e8e78fab8fb6c0c0be5",
+      "source_copy": "docs/repair/evidence/px1067-finish-2026-11-11/nov19-bridge-tests__fixtures__native_bridge_state.js.source.txt"
+    },
+    "registry/test_profiles.json": {
+      "sha256": "5feadafc8f18b31645341773bba1ba1960976247a5b1a5f08e7a995366c91947",
+      "source_copy": "docs/repair/evidence/px1067-finish-2026-11-11/nov19-bridge-registry__test_profiles.json.source.txt"
+    }
+  },
+  "focused_tests": {
+    "passed": 47,
+    "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov19-native-bridge-revision-focused.json",
+    "qualification": "Focused run preceded synthetic-fixture lifetime metadata and explicit contained-rename checks. Final native gate reruns that fixture and its causal tests on the final image."
+  },
+  "gates": {
+    "native-runtime-integration": {
+      "passed": true,
+      "current": true,
+      "input_sha256": "7173cfefd69f452919765dbd696fa90090b56cfd7ef94697b317b204ed2e3c27",
+      "receipt_sha256": "5d6f07190f9734d4f6339a4c2904089c5dae6487185a1bc97c75b02e0ebca2d6",
+      "timed_out": false,
+      "execution_valid": true,
+      "duration_seconds": 16.062,
+      "chunks": 4,
+      "passed_chunks": 4,
+      "failures": {}
+    },
+    "ui-event-integrity": {
+      "passed": true,
+      "current": true,
+      "input_sha256": "561bae0000e974e4e14653c5f49860f8d380b6ebe43940edb870b679edb86b98",
+      "receipt_sha256": "795c576d27ec5f7e0db80eb96ebab7b53b0f841f4cb7a80a5d99ca600b0902c5",
+      "timed_out": false,
+      "execution_valid": true,
+      "duration_seconds": 115.953,
+      "chunks": 5,
+      "passed_chunks": 5,
+      "failures": {}
+    },
+    "agent-task-lifecycle": {
+      "passed": true,
+      "current": true,
+      "input_sha256": "104984a0f583645ed006a0bb3ba1fa65222ac424571941cfd3553880478619cd",
+      "receipt_sha256": "f56a63d40546bbca382565a5bb0066a8a9858ca477632391671b8a5894d5d8d3",
+      "timed_out": false,
+      "execution_valid": true,
+      "duration_seconds": 78.343,
+      "chunks": 4,
+      "passed_chunks": 4,
+      "failures": {}
+    },
+    "billing-settlement": {
+      "passed": true,
+      "current": true,
+      "input_sha256": "eb0b32c1897de9063cb051e6a65ad979fb501bccbdc309ba5e558ed07ee5647b",
+      "receipt_sha256": "39acb4784311d19a594d8ec8fc2e36e638298d425fe1da3642a834bb05a6ee08",
+      "timed_out": false,
+      "execution_valid": true,
+      "duration_seconds": 16.797,
+      "chunks": 0,
+      "passed_chunks": 0,
+      "failures": {}
+    },
+    "agent-gateway-integration": {
+      "passed": true,
+      "current": true,
+      "input_sha256": "84159526084c968877580ba0813cf380fa5ef8c849f8bf491da1960d1ca95873",
+      "receipt_sha256": "f6e39aa957c427518eea249671a3e9c07842e836f1373ab9f6b82a53f93a87aa",
+      "timed_out": false,
+      "execution_valid": true,
+      "duration_seconds": 16.734,
+      "chunks": 0,
+      "passed_chunks": 0,
+      "failures": {}
+    },
+    "billing-accounting": {
+      "passed": true,
+      "current": true,
+      "input_sha256": "675c17fa50cd1c388eed3ad0d2e180f443906d6348b774224a99a69cdad6a9a7",
+      "receipt_sha256": "0af6e60ea6863601f4b09a0827c850ec6b88f5b517efacad222a0a00669bbf02",
+      "timed_out": false,
+      "execution_valid": true,
+      "duration_seconds": 58.828,
+      "chunks": 3,
+      "passed_chunks": 3,
+      "failures": {}
+    },
+    "secure-persistence": {
+      "passed": true,
+      "current": true,
+      "input_sha256": "7c58324756bed4bdb6becc124da686cb475f941a48a7b1a3bf3006a8dd0d488b",
+      "receipt_sha256": "eafbfd7893c0b913a052e7f27ebc2aeec071b3e3ebc373eaa6dbf57827c8a86c",
+      "timed_out": false,
+      "execution_valid": true,
+      "duration_seconds": 31.297,
+      "chunks": 0,
+      "passed_chunks": 0,
+      "failures": {}
+    },
+    "runtime-domain-contracts": {
+      "passed": false,
+      "current": true,
+      "input_sha256": "d66df78f55b234dc705dec54182e9a662d851dc9f8d07a75e6ff6f9e571dc815",
+      "receipt_sha256": "8b36e2f46a595b34165f063bfa61caacf1d4c52316487efe515b8b6221693caf",
+      "timed_out": false,
+      "execution_valid": false,
+      "duration_seconds": 425.968,
+      "chunks": 16,
+      "passed_chunks": 14,
+      "failures": {
+        "chunk-04": {
+          "failure_nodes": [
+            "tests/test_config_and_registry.py::ConfigAndRegistryTests::test_registry_is_canonical_and_cross_checked"
+          ],
+          "timed_out": false,
+          "execution_started": true,
+          "process_tree_terminated": true,
+          "exit_code": 1
+        },
+        "chunk-05": {
+          "failure_nodes": [
+            "tests/test_orchestrator.py::OrchestratorTests::test_failed_postcondition_is_not_complete",
+            "tests/test_orchestrator.py::OrchestratorTests::test_handler_exception_becomes_structured_failure_and_unloads",
+            "tests/test_orchestrator.py::OrchestratorTests::test_missing_inputs_blocks_before_activation",
+            "tests/test_orchestrator.py::OrchestratorTests::test_nested_px_executor_is_blocked_before_handler_resolution",
+            "tests/test_orchestrator.py::OrchestratorTests::test_runs_authorized_handler_and_verifies_result",
+            "tests/test_orchestrator.py::OrchestratorTests::test_unregistered_handler_fails_closed"
+          ],
+          "timed_out": false,
+          "execution_started": true,
+          "process_tree_terminated": true,
+          "exit_code": 1
+        }
+      }
+    },
+    "testing-governance": {
+      "passed": false,
+      "current": true,
+      "input_sha256": "b61d08564f35e2290c7658a7d7978b155b6025d2ab567c5f2aaa7f91e4ab8987",
+      "receipt_sha256": "5bbd125582f446352bd5f4245630a23ceaec729bc30e8bffaaad956efac80ab8",
+      "timed_out": false,
+      "execution_valid": false,
+      "duration_seconds": 1574.297,
+      "chunks": 7,
+      "passed_chunks": 4,
+      "failures": {
+        "chunk-01": {
+          "failure_nodes": [
+            "tests/test_test_profiles.py::test_certification_groups_are_exhaustive_exclusive_and_bounded",
+            "tests/test_test_profiles.py::test_group_status_is_receipt_driven_and_covers_every_test_file"
+          ],
+          "timed_out": false,
+          "execution_started": true,
+          "process_tree_terminated": true,
+          "exit_code": 1
+        },
+        "chunk-02": {
+          "failure_nodes": [
+            "tests/test_effect_surface.py::test_every_executable_effect_surface_is_owned_and_bounded",
+            "tests/test_clean_source_export.py::test_current_source_archive_is_bounded_and_excludes_local_custody"
+          ],
+          "timed_out": false,
+          "execution_started": true,
+          "process_tree_terminated": true,
+          "exit_code": 1
+        },
+        "chunk-07": {
+          "failure_nodes": [
+            "tests/test_mutating_producer_registry_hardening.py::test_reviewed_publication_delegation_requires_exact_caller_and_owner[parameters-redacted]"
+          ],
+          "timed_out": false,
+          "execution_started": true,
+          "process_tree_terminated": true,
+          "exit_code": 1
+        }
+      }
+    }
+  },
+  "green_current_sections": 7,
+  "runs": {
+    "nov19-native-selection-diagnostic": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov19-native-selection-diagnostic.json",
+      "sha256": "400bd9dafc1f1fe7a9e18b97089fa14033c9d72851605b7ad391177d0e50c143",
+      "exit_code": 0,
+      "tree_closed": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-8a817cbb28bc447dac123a78ebb13eb2.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-ebj0h7ky"
+    },
+    "nov19-native-bridge-revision-focused": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov19-native-bridge-revision-focused.json",
+      "sha256": "c76c37be3ee741f386ac169dbef16c6fe06912a2a8f653016145fc33c64edd31",
+      "exit_code": 0,
+      "tree_closed": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-34955e4399e143299885c83474715600.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-g8tg34gd"
+    },
+    "nov19-native-bridge-native-runtime-integration-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov19-native-bridge-native-runtime-integration-section.json",
+      "sha256": "f497f4f7dc1e4606083f39cb7b49f17c1a887e02158ee88215be5172bab9ed25",
+      "exit_code": 0,
+      "tree_closed": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-50a790d694e44321bc208807db19fec6.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-_bwk7l99"
+    },
+    "nov19-native-bridge-ui-event-integrity-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov19-native-bridge-ui-event-integrity-section.json",
+      "sha256": "13781e2e77e171d0e4b18fd845d7515a66af0b16f272ffcabb5d4f87da779ac1",
+      "exit_code": 1,
+      "tree_closed": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-3ee0d0d4c2194f53bc94104567ac4a90.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-3zo3at8f"
+    },
+    "nov19-native-bridge-final-native-runtime-integration-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov19-native-bridge-final-native-runtime-integration-section.json",
+      "sha256": "671ecc6634f4948e53064b7a09b24687ac42980afbe7a8853d90316a774e742c",
+      "exit_code": 0,
+      "tree_closed": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-a387d1d06d874cc5a244b5cd838ab225.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-omwndnql"
+    },
+    "nov19-native-bridge-final-runtime-domain-contracts-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov19-native-bridge-final-runtime-domain-contracts-section.json",
+      "sha256": "ee23f1b28f8d47cf5535575fac6577070d2ffe920bc71b78fad563ac1fe232a4",
+      "exit_code": 1,
+      "tree_closed": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-dffc7ad95e3c46a19d7e9a174cae7edd.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-5qdwghkv"
+    },
+    "nov19-native-bridge-sequential-ui-event-integrity-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov19-native-bridge-sequential-ui-event-integrity-section.json",
+      "sha256": "fbd6ba58ccaebba48f89e57998b676c0761897d70dc0f58b9ea2e22a46beb07a",
+      "exit_code": 0,
+      "tree_closed": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-adfb3daef8d9458c84b76ce2b51bc5e6.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-2bnk2223"
+    },
+    "nov19-native-bridge-sequential-agent-task-lifecycle-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov19-native-bridge-sequential-agent-task-lifecycle-section.json",
+      "sha256": "1f20df47353ac823f83c2b3683f34d9f4db36f6a44d55de813b94ed2fb74b59e",
+      "exit_code": 0,
+      "tree_closed": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-9461931bdd5b4475a27e15172c5135d8.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-291qobvi"
+    },
+    "nov19-native-bridge-sequential-billing-settlement-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov19-native-bridge-sequential-billing-settlement-section.json",
+      "sha256": "4598b501ea68d212602f558895b969778c35d13bb697dedf0806e2f1c8a1ec3f",
+      "exit_code": 0,
+      "tree_closed": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-7488e2fc7a274aa6bf0dd8d49936fdcd.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-57miw3v5"
+    },
+    "nov19-native-bridge-sequential-agent-gateway-integration-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov19-native-bridge-sequential-agent-gateway-integration-section.json",
+      "sha256": "f59d0719d2ffb09b777486fe7b07e8a77de6b90650843a661b0cb4b649df395c",
+      "exit_code": 0,
+      "tree_closed": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-ef5d8aa26bba46398d1c086afa6625ea.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-4jnfkrg2"
+    },
+    "nov19-native-bridge-sequential-billing-accounting-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov19-native-bridge-sequential-billing-accounting-section.json",
+      "sha256": "55d69022272c6fcf3c6f89b44a92efdd522ef66f23a94c47cc7dca808d2c6a23",
+      "exit_code": 0,
+      "tree_closed": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-196a3924a75f4ccfb9e4867084240179.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-tn8wiizz"
+    },
+    "nov19-native-bridge-sequential-secure-persistence-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov19-native-bridge-sequential-secure-persistence-section.json",
+      "sha256": "263b49d1b7e340978ed78985e9724ceab45856daa1c6e3a564c388d8ded7e249",
+      "exit_code": 0,
+      "tree_closed": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-ee0504a500074505ae08987f5c8c166d.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-tdvy09im"
+    },
+    "nov19-native-bridge-sequential-runtime-domain-contracts-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov19-native-bridge-sequential-runtime-domain-contracts-section.json",
+      "sha256": "853391e9e9fe8ae3415c0bf9fea3544bfb0c97589819ee27e842abc0f5b33b9a",
+      "exit_code": 1,
+      "tree_closed": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-8da24e111acf407895486e409153c80c.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-uqddtu_r"
+    },
+    "nov19-native-bridge-sequential-testing-governance-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov19-native-bridge-sequential-testing-governance-section.json",
+      "sha256": "42bc8a8d5877358fbe540819d1bbc312d25284d1f4da69245fd6ed152156b86c",
+      "exit_code": 1,
+      "tree_closed": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-f1577aa07dc9441d93615de06dd0ec0c.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-cx24fux3"
+    }
+  },
+  "resource_ledgers": {
+    "px1067-finish-resources": {
+      "active": [],
+      "sha256": "1692d3aa163b88ed12fde939a0f3503ad53948180214e827cf939eb9e4c08d5d"
+    },
+    "px1067-native-prerequisites-resources": {
+      "active": [],
+      "sha256": "ec64a875eb1299e2b59bddbe49d54a103d799690548217ff60f15dd5a0551a8a"
+    },
+    "px1067-wrapper-writer-resources": {
+      "active": [],
+      "sha256": "e1c4a6f54596d257285eab87a3946bf42b96dbb5564801e15afa6d33dcfbfbc4"
+    },
+    "px1067-wrapper-observer-resources": {
+      "active": [],
+      "sha256": "d7c4d2e5a7e3c9543f08bd33c394ff67a0b7897d522f44a7f3933d6ae0e9e15b"
+    },
+    "px1067-wrapper-guardian-resources": {
+      "active": [],
+      "sha256": "ece8d269fbc4dd6b2d453077dffe78125967982276131ddd79cd3e9f77be95a4"
+    },
+    "px1067-native-budget-parity-resources": {
+      "active": [],
+      "sha256": "65fab7987579410fd6de4a631dd2c947fc5bce0d7b81f2690c7f1b54c359fb91"
+    }
+  },
+  "governed_test_owners": {
+    "scope": "Test-section owners for the nine repair-relevant section names created from 2026-11-19T00:00:00 UTC through settlement, inclusive of later UTC dates; excludes other section names and host processes.",
+    "records": 92,
+    "active": [],
+    "ledger_sha256": "0dff5c91278286a2c9bfc53ca369ea491ad1bc7f2e67a570ef1658b8c4fac7cc"
+  },
+  "independent_review": {
+    "agent": "/root/review_mesh_freeze",
+    "approved": "Narrow native physical-owner/task/run-generation currentness repair; final producer-bound task revision and predispatch recheck inspected; no blocking defect found.",
+    "source_hashes": {
+      "runtime/vscode_model_bridge.py": "2ccc7c07d5c00aae7053de74a42194e3baf62c4c5a181c4beb959ac2ab677639",
+      "runtime/execution_context.py": "9c88b186c118de0dc8c3b75cd893aff344badfc529df65257abc0610cfb0b747",
+      "extension/src/agentHarness/executionContext.js": "37ec82708764165cf2c4d149418f72a28e0eb9786458b207d4686f6c980fedea",
+      "extension/src/agentHarness/harnessController.js": "a1469c2fcc08c2e05ddd4edf286c674949259a2cd95eaa4607b64ea6776a2886"
+    },
+    "exclusions": [
+      "Authentication and worker/profile/mesh authority",
+      "Pinned-handle/ancestor races and same-inode rollback"
+    ],
+    "schema_limitation": "All three native fields are independently optional in schema; paired presence is enforced by Python and JS decoders, not schema validation alone.",
+    "prior_review": "/root/review_deployment_path identified the producer task-revision window and subsequently verified its correction and the selection diagnostic/design. /root/review_mesh_freeze independently approved the final narrow production repair."
+  },
+  "gate_scope": "Nine repair-relevant sections only. Shared test-policy edit also invalidates other sections; they were not broadly refreshed during open repair intake.",
+  "observed_git": {
+    "observed_utc": "2026-11-19T20:50:00+00:00",
+    "head": "dbc6066281f43f2ad67ec3daaec1ee0b37ae398b",
+    "branch": "work/px-os-1067-b7-runtime-state",
+    "modified_tracked_paths": [
+      "contracts/execution-context.schema.json",
+      "extension/src/agentHarness/executionContext.js",
+      "extension/src/agentHarness/harnessController.js",
+      "registry/test_profiles.json",
+      "runtime/execution_context.py",
+      "runtime/vscode_model_bridge.py"
+    ],
+    "staged_paths": 0,
+    "untracked_status_entries": 1222,
+    "qualification": "Prior root read-only Git observation at approximately20:50 UTC, not a fresh settlement measurement; directory entries can aggregate files. Earlier1220-entry count belongs to initial Nov19 audit. No commits/staging/discards."
+  },
+  "next_selection_diagnostic": {
+    "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov19-native-selection-profile-diagnostic.json",
+    "record": {
+      "selected_profile_id": "selected-profile",
+      "selected_model_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "selected_worker_id": "px-fabric-selected-profile",
+      "requested_profile_id": "other-profile",
+      "accepted_model_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "same_original_physical_task_owner": true,
+      "different_profile_accepted_by_cpu_request_and_recheck": true,
+      "model_readiness_stubbed": true,
+      "actual_provider_calls": 0,
+      "actual_network_requests": 0,
+      "actual_js_producer": "Registered native canonical fabric host, real task/budget stores, gateway invoker and McpModelFabricBridge controlled runner; synthetic typed receipt for fixture host teardown only.",
+      "limitation": "CPU currentness gate evidence only. Does not show successful native catalog admission or actual provider dispatch for another model, nor establish authentication/authorization bypass.",
+      "tree_closed": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-0f39989193e140099ec632c6e73ddb9e.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-ebj0h7ky\\pacifyx-v_q9aayw",
+      "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036777",
+      "checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036780"
+    },
+    "independent_review": "/root/review_deployment_path approved actual producer path, same-owner substituted-profile CPU acceptance and both process closures; confirmed no actual provider/admission/auth-bypass claim."
+  },
+  "next_design_review": {
+    "agent": "/root/review_deployment_path",
+    "state": "Read-only design review completed; implementation not started.",
+    "proposal": "Use existing native TaskStore snapshot owner for a bounded immutable execution-ID selection map. _commit advances store revision without changing run revision, preserving concurrent mesh contexts. Persist actual host selection and flush before invocation; compare exact branch/task/run/profile/model/provider/session with current native admission and recheck before dispatch.",
+    "limit": "Worker IDs, descriptor hashes and public task-state records are not authentication or authority grants; budget and native authorization remain separate requirements."
+  },
+  "fixture_lifecycle_correction": "Synthetic Node fixture workspace is registered ephemeral, retention_required=False, and settled before managed pytest cleanup. Initial fixture incorrectly requested retention beneath a runner-reclaimable process-temp root; corrected before final native rerun. Source snapshots, outer process proofs and governed gate receipts retained; no user data involved.",
+  "remaining_boundaries": [
+    "Public identity/digests are currentness checks, not authentication or authority grants.",
+    "Worker/profile selection authorization and durable mesh branch ownership remain unresolved; an observed activeWorkerId comparison does not supply them.",
+    "No pinned filesystem handle, ancestor-race elimination, same-inode rollback prevention or cross-filesystem identity portability claim.",
+    "Model readiness stubbed in regressions; zero actual provider/network calls; legitimate separate non-agent route preserved.",
+    "All three native fields are independently optional in schema; paired presence is enforced by Python and JS decoders, not schema validation alone."
+  ],
+  "active_campaign": {
+    "schema_version": "px.processing-order-status/1.0",
+    "valid": true,
+    "managed": true,
+    "campaign_id": "pacify-x-rev1xx-day1-20261029",
+    "project_id": "prj_pacify_x_rev1xx_day1_20261029",
+    "phase": "repair",
+    "intake_open": true,
+    "unresolved": [
+      "PX-AUD-005",
+      "PX-AUD-006",
+      "PX-AUD-007",
+      "PX-AUD-008",
+      "PX-AUD-009",
+      "PX-AUD-010",
+      "PX-AUD-011",
+      "PX-AUD-012",
+      "PX-AUD-016",
+      "PX-AUD-017",
+      "PX-AUD-018",
+      "PX-AUD-022",
+      "PX-AUD-031",
+      "PX-AUD-032",
+      "PX-AUD-033",
+      "PX-AUD-034",
+      "PX-AUD-035",
+      "PX-AUD-036",
+      "PX-AUD-046",
+      "PX-AUD-048",
+      "PX-AUD-059",
+      "PX-AUD-001",
+      "PX-AUD-002",
+      "PX-AUD-003",
+      "PX-AUD-004",
+      "PX-AUD-013",
+      "PX-AUD-019",
+      "PX-AUD-020",
+      "PX-AUD-047",
+      "PX-AUD-044",
+      "PX-AUD-045",
+      "PX-AUD-049",
+      "PX-AUD-066",
+      "PX-AUD-068",
+      "PX-AUD-084",
+      "PX-AUD-085",
+      "PX-AUD-086",
+      "PX-AUD-087",
+      "PX-AUD-088",
+      "PX-AUD-089",
+      "PX-AUD-024",
+      "PX-AUD-026",
+      "PX-AUD-050",
+      "PX-AUD-056",
+      "PX-AUD-063",
+      "PX-AUD-067",
+      "PX-AUD-078",
+      "PX-AUD-023",
+      "PX-AUD-025",
+      "PX-AUD-037",
+      "PX-AUD-038",
+      "PX-AUD-039",
+      "PX-AUD-041",
+      "PX-AUD-042",
+      "PX-AUD-043",
+      "PX-AUD-060",
+      "PX-AUD-061",
+      "PX-AUD-062",
+      "PX-AUD-065",
+      "PX-AUD-095",
+      "PX-AUD-027",
+      "PX-AUD-028",
+      "PX-AUD-052",
+      "PX-AUD-053",
+      "PX-AUD-054",
+      "PX-AUD-055",
+      "PX-AUD-057",
+      "PX-AUD-058",
+      "PX-AUD-064",
+      "PX-AUD-090",
+      "PX-AUD-091",
+      "PX-AUD-092",
+      "PX-AUD-093",
+      "PX-AUD-094",
+      "PX-AUD-040",
+      "PX-AUD-069",
+      "PX-AUD-070",
+      "PX-AUD-071",
+      "PX-AUD-072",
+      "PX-AUD-073",
+      "PX-AUD-100",
+      "PX-AUD-030",
+      "PX-AUD-074",
+      "PX-AUD-075",
+      "PX-AUD-076",
+      "PX-AUD-077",
+      "PX-AUD-079",
+      "PX-AUD-080",
+      "PX-AUD-081",
+      "PX-AUD-082",
+      "PX-AUD-083",
+      "PX-AUD-096",
+      "PX-AUD-097",
+      "PX-AUD-098",
+      "PX-AUD-099",
+      "PX-AUD-101",
+      "PX-AUD-102",
+      "PX-AUD-103",
+      "PX-AUD-104",
+      "PX-AUD-105",
+      "PX-AUD-014",
+      "PX-AUD-015",
+      "PX-AUD-021",
+      "PX-AUD-029",
+      "PX-AUD-051",
+      "DAY1-controller-cancellation",
+      "DAY1-selection-validation",
+      "DAY1-mesh-context-reserve",
+      "DAY1-controller-reconstruction-review",
+      "DAY1-console-catalog-currentness",
+      "DAY1-canonical-host-state-adoption",
+      "DAY1-verification-policy-capture"
+    ],
+    "unresolved_count": 112,
+    "blocked_stages": [
+      "operational_verification",
+      "revision_reconciliation",
+      "full_profile",
+      "validate",
+      "package",
+      "install",
+      "installed_operational_test",
+      "certify"
+    ],
+    "next_required_phase": "operational_verification",
+    "rule": "Repair intake and operational work freeze before revision reconciliation; downstream closure advances once in order."
+  },
+  "private_deployment_complete": false,
+  "owner_packet_signed_or_applied": false,
+  "release_discipline": "No generated reconciliation, full profile, validate, package, live install, certification, staging/commit/push, owner signatures or private owner key access."
+}

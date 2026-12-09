@@ -1,0 +1,67 @@
+{
+  "repair": "String-helper receiver proof now requires a directly module-defined synchronous non-generator function; four accepted counterexamples refuted, 112 focused tests pass. Native gate outcome retained without waiver or authority refresh.",
+  "proofs": {
+    "reproduced": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-helper-scope\\cleanup-receipts\\process-63136aef59734051ad826c0bdf1f9df1.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-2qui04a1",
+      "log_sha256": "995e2db24e91873c341c4e7383b32f2656152a2a7fb255345b46356759c79089"
+    },
+    "repaired": {
+      "exit_code": 4,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-helper-scope\\cleanup-receipts\\process-b3fb52e0891742e4afc95ec6cd402b79.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-wos61i1p",
+      "log_sha256": "88d81f36c6717ad92178b20b6d9b357ae250f11c25ed312bf2c0f9c6b108087e"
+    },
+    "focused-green": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-helper-scope\\cleanup-receipts\\process-2950be06a27b44259fd0ffe60032d837.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-xx5pw4jf",
+      "log_sha256": "198f85eee254b32292eaf58117a87aaa057da18e25a0728a7ccb4254966ed9bd"
+    },
+    "review-packet": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-helper-scope\\cleanup-receipts\\process-b4b2c09d4a6f4beaad58d7c89fe35372.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-b_r4ufw_",
+      "log_sha256": "18dfa18950d7ab4ee33a906ef5470c954185e6731ec66b5f1bf51d3d19e7ccee"
+    },
+    "gate-testing-governance": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-helper-scope\\cleanup-receipts\\process-36f64906c3ec4ce68f472d7c9c558c6a.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-rirodt9b",
+      "log_sha256": "04e47cfc85d1d23fd8ee720810f8766ddfa693df984d1e0e28283e08d8270029"
+    }
+  },
+  "gate": {
+    "passed": false,
+    "execution_valid": false,
+    "failure_nodes": [
+      "tests/test_effect_surface.py::test_every_executable_effect_surface_is_owned_and_bounded",
+      "tests/test_test_profiles.py::test_certification_groups_are_exhaustive_exclusive_and_bounded",
+      "tests/test_test_profiles.py::test_group_status_is_receipt_driven_and_covers_every_test_file"
+    ],
+    "reused_chunks": []
+  },
+  "source_sha256": {
+    "runtime/effect_surface.py": "90b87a2e85f7d76e3b100fac24555eb523dc18309ef92e7efc439befeebcf601",
+    "tests/test_string_replace_receiver_proof.py": "b2503d2797e40a2c58e2d8d675f8e24ba1ab410341a1a5e32195bebad3c118df"
+  },
+  "new_census_run": false,
+  "approvals_created": 0,
+  "fingerprints_refreshed": 0,
+  "limits": [
+    "No producer resolution or count improvement claimed.",
+    "Six owner-level decisions/review requirements remain open.",
+    "The no-tests invocation is retained; only focused-green counts as focused verification."
+  ]
+}

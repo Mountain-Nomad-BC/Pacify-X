@@ -1,0 +1,14 @@
+...........................F..................................           [100%]
+================================== FAILURES ===================================
+____________ test_reachability_scan_detects_direct_provider_bypass ____________
+
+    def test_reachability_scan_detects_direct_provider_bypass() -> None:
+        live = scan_direct_provider_routes(ROOT)
+>       assert live["valid"] is True
+E       assert False is True
+
+tests\test_provider_gateway.py:357: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_provider_gateway.py::test_reachability_scan_detects_direct_provider_bypass
+1 failed, 61 passed in 16.41s
+

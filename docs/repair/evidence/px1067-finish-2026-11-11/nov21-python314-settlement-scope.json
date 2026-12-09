@@ -1,0 +1,62 @@
+{
+  "prior_admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036805",
+  "checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036797",
+  "new_session_id": "px1067-py314-settlement-97d366e0ca6843d1b00b3959162f343c",
+  "expires_utc": "2026-11-21T11:25:14.301105+00:00",
+  "effect_scopes": [
+    {
+      "effect": "write",
+      "scope": [
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.agentic_engineering_os_px/runtime-core",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.agentic_engineering_os_px/test-evidence",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.github/workflows/ci.yml",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.python-version",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.tmp",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/README.md",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair/PX_OS_1067_HANDOFF_2026-11-09.md",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair/evidence/px1067-finish-2026-11-11",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair/evidence/px1067-finish-session-2026-11-11.json",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/extension/README.md",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/policies/platform-support.json",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/pyproject.toml",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/registry/python_dependency_ownership.json",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/scripts/build_python_dependency_ownership.py",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/tests/test_platform_support.py"
+      ]
+    },
+    {
+      "effect": "read",
+      "scope": [
+        "C:/Users/Ben/Documents/bootstrap_project",
+        "C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111",
+        "C:/Users/Ben/AppData/Local/Programs/Microsoft VS Code",
+        "C:/Windows/System32/wsl.exe",
+        "wsl://Ubuntu/proc/self",
+        "wsl://Ubuntu/sys/fs/cgroup",
+        "C:/Users/Ben/AppData/Roaming/Code/User/History",
+        "C:/Users/Ben/Music/Pacify-X-main/Pacify-X-main",
+        "C:/Users/Ben/AppData/Local/Pacify-X/authority-keys",
+        "credential://Pacify-X/Gremlin/runtime/pacify-x-local-nanny",
+        "wsl://Ubuntu/proc/sys/kernel/random/boot_id",
+        "wsl://Ubuntu/kernel/owned-namespace-custody-prototype-identities",
+        "registry://HKEY_CURRENT_USER/Software/Microsoft/Windows/CurrentVersion/Lxss",
+        "registry://HKEY_LOCAL_MACHINE/SOFTWARE/Microsoft/Cryptography/MachineGuid",
+        "host://Windows/current-token-user-and-process-identity"
+      ]
+    },
+    {
+      "effect": "execute",
+      "scope": [
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X",
+        "C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111",
+        "C:/Users/Ben/AppData/Local/Programs/Microsoft VS Code",
+        "C:/Windows/System32/wsl.exe",
+        "wsl://Ubuntu/usr/bin/python3",
+        "wsl://Ubuntu/kernel/owned-pid-namespace-closure-reproduction",
+        "wsl://Ubuntu/kernel/owned-user-mount-pid-namespace-custody-prototype"
+      ]
+    }
+  ],
+  "reason": "User requests whole-workspace Python 3.14 unification, testing/status refresh and continued PX-OS-1067 gate work; write additions are limited to its test receipts, temp outputs, session ledger/checkpoint and handoff evidence.",
+  "authority_note": "No network, install, service, destructive scope, owner signatures, or private owner-key access added."
+}

@@ -1,0 +1,63 @@
+{
+  "producer": "scripts/build_operational_control_proof_matrix.py",
+  "current_sha256": "1fe730beb182c6268284c80519249ec2349cc1bca33057c2726664e182c924da",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "1fe730beb182c6268284c80519249ec2349cc1bca33057c2726664e182c924da"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "import argparse",
+    "import hashlib",
+    "import json",
+    "import re"
+  ],
+  "candidate_calls": [
+    {
+      "line": 207,
+      "expression": "target.write_bytes(encoded)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [
+      "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+    ],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance",
+      "evidence"
+    ],
+    "producer": "scripts/build_operational_control_proof_matrix.py",
+    "unresolved_targets": [
+      {
+        "call": "target.write_bytes",
+        "line": 207,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "target"
+      }
+    ],
+    "write_calls": [
+      [
+        207,
+        "target.write_bytes(encoded)"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__build_operational_control_proof_matrix",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

@@ -1,0 +1,56 @@
+{
+  "recorded_utc": "2026-11-16T20:48:24.606483+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036754",
+  "source_images": {
+    "runtime/local_model_runtime.py": "5cedaf478b258bd8db6976bcff5629d3d9c17560316e3eef95db66ca29e483a7",
+    "tests/test_model_pool.py": "bb765c3f3976d2d5b728b986168962954b78161eeb40e534dbd23bca61e306ce"
+  },
+  "causal_runs": {
+    "nov16-native-pool-owner-red": "8 failed,1 passed",
+    "nov16-native-pool-process-red": "2 failed",
+    "nov16-native-pool-review-red": "5 failed"
+  },
+  "final_focused": {
+    "run": "nov16-native-pool-owner-green2",
+    "passed": 52,
+    "tree_closed": true
+  },
+  "hardware_section": {
+    "run": "nov16-native-pool-hardware-section",
+    "passed": 116,
+    "tree_closed": true
+  },
+  "independent_review": {
+    "reviewer": "/root/review_memory_query",
+    "result": "Narrow source approval after explicit teardown authority and verified closed-epoch corrections. Final subsequent change only clarified publication-failure documentation."
+  },
+  "behavior": [
+    "Resource-scoped nonreentrant native lifetime mutex and persisted session/epoch ownership.",
+    "Reconcile actual router observations before exposing pool; unknown observations retain occupancy.",
+    "Direct load/unload/stop/recover share coordination; active pool cannot be bypassed.",
+    "Unclosed durable owner epochs refuse reconstruction after coordinator death.",
+    "Explicit supplied teardown authority required; active leases refuse closure.",
+    "Publication failure invalidates exposed wrapper and preserves actual durable epoch outcome."
+  ],
+  "process_tests": "Real owned child competition and os._exit coordinator death; fixture router only, no installed model process restart claim.",
+  "canonical_control_gates": {
+    "model_group": "95 passed before later native pool source change",
+    "runtime_domain": "14/16 chunks;7 stale provider-index failures before later native pool source change"
+  },
+  "operational_backend_review": {
+    "reviewer": "/root/review_deployment_path",
+    "result": "Current operational refusal remains necessary. Windows custody mechanics reusable; WSL kernel fixture does not supply production ownership, controller-death handling, restart reconciliation, broker escape boundary or durable host-bound guest proof. Current UID lacks delegated writable cgroup."
+  },
+  "limits": [
+    "No live installed model teardown/restart acceptance.",
+    "Other changed-section input currentness must be rechecked after source settles.",
+    "Native operational custody and sandbox/network enforcement unfinished."
+  ],
+  "original_128_technical_hashes_current": true,
+  "owner_packet_unsigned_unapplied": true,
+  "findings_closed": false,
+  "intake_open": true,
+  "unresolved": 112,
+  "deployed": false,
+  "certified": false
+}

@@ -1,0 +1,131 @@
+FF.FFFFFF                                                                [100%]
+================================== FAILURES ===================================
+____________ test_native_pool_reconciles_initial_inventory[loaded] ____________
+
+native_pool_fixture = (<function native_pool_fixture.<locals>.owner at 0x000001EE2B71C400>, {'a': ModelRuntimeProfile(schema_version='px.mod..., ('GET', 'http://127.0.0.1:12345/models', None)], {'state': 'running', 'resource_id': 'fixture-same-physical-router'})
+observed = 'loaded'
+
+    @pytest.mark.parametrize("observed",["loaded","unknown","unloaded"])
+    def test_native_pool_reconciles_initial_inventory(native_pool_fixture,observed):
+        owner,profiles,physical,calls,state=native_pool_fixture
+        physical["a"]=observed
+        pool=owner().open_model_pool("session",profiles)
+        if observed=="unloaded":
+            pool.ensure_loaded("b",supplied_authority=True)
+            assert physical["b"]=="loaded"
+        else:
+>           with pytest.raises(RuntimeError):pool.ensure_loaded("b",supplied_authority=True)
+E           Failed: DID NOT RAISE RuntimeError
+
+.tmp\test_nov16_native_pool_owner.py:54: Failed
+___________ test_native_pool_reconciles_initial_inventory[unknown] ____________
+
+native_pool_fixture = (<function native_pool_fixture.<locals>.owner at 0x000001EE2C952480>, {'a': ModelRuntimeProfile(schema_version='px.mod..., ('GET', 'http://127.0.0.1:12345/models', None)], {'state': 'running', 'resource_id': 'fixture-same-physical-router'})
+observed = 'unknown'
+
+    @pytest.mark.parametrize("observed",["loaded","unknown","unloaded"])
+    def test_native_pool_reconciles_initial_inventory(native_pool_fixture,observed):
+        owner,profiles,physical,calls,state=native_pool_fixture
+        physical["a"]=observed
+        pool=owner().open_model_pool("session",profiles)
+        if observed=="unloaded":
+            pool.ensure_loaded("b",supplied_authority=True)
+            assert physical["b"]=="loaded"
+        else:
+>           with pytest.raises(RuntimeError):pool.ensure_loaded("b",supplied_authority=True)
+E           Failed: DID NOT RAISE RuntimeError
+
+.tmp\test_nov16_native_pool_owner.py:54: Failed
+__________ test_native_pool_second_runtime_cannot_forget_live_lease ___________
+
+native_pool_fixture = (<function native_pool_fixture.<locals>.owner at 0x000001EE2CA44B80>, {'a': ModelRuntimeProfile(schema_version='px.mod..., ('GET', 'http://127.0.0.1:12345/models', None)], {'state': 'running', 'resource_id': 'fixture-same-physical-router'})
+
+    def test_native_pool_second_runtime_cannot_forget_live_lease(native_pool_fixture):
+        owner,profiles,physical,calls,state=native_pool_fixture
+        first=owner().open_model_pool("session",profiles)
+        first.acquire("a",owner="first",supplied_authority=True)
+>       with pytest.raises(RuntimeError):owner().open_model_pool("session",profiles)
+E       Failed: DID NOT RAISE RuntimeError
+
+.tmp\test_nov16_native_pool_owner.py:62: Failed
+_________ test_native_direct_mutation_cannot_bypass_active_pool[load] _________
+
+native_pool_fixture = (<function native_pool_fixture.<locals>.owner at 0x000001EE2C953D80>, {'a': ModelRuntimeProfile(schema_version='px.mod..., ('GET', 'http://127.0.0.1:12345/models', None)], {'state': 'running', 'resource_id': 'fixture-same-physical-router'})
+operation = 'load'
+
+    @pytest.mark.parametrize("operation",["load","unload","stop"])
+    def test_native_direct_mutation_cannot_bypass_active_pool(native_pool_fixture,operation):
+        owner,profiles,physical,calls,state=native_pool_fixture
+        native=owner();pool=native.open_model_pool("session",profiles)
+        pool.acquire("a",owner="first",supplied_authority=True)
+        before=list(calls)
+>       with pytest.raises(RuntimeError):
+E       Failed: DID NOT RAISE RuntimeError
+
+.tmp\test_nov16_native_pool_owner.py:71: Failed
+________ test_native_direct_mutation_cannot_bypass_active_pool[unload] ________
+
+native_pool_fixture = (<function native_pool_fixture.<locals>.owner at 0x000001EE2CA444A0>, {'a': ModelRuntimeProfile(schema_version='px.mod..., ('GET', 'http://127.0.0.1:12345/models', None)], {'state': 'running', 'resource_id': 'fixture-same-physical-router'})
+operation = 'unload'
+
+    @pytest.mark.parametrize("operation",["load","unload","stop"])
+    def test_native_direct_mutation_cannot_bypass_active_pool(native_pool_fixture,operation):
+        owner,profiles,physical,calls,state=native_pool_fixture
+        native=owner();pool=native.open_model_pool("session",profiles)
+        pool.acquire("a",owner="first",supplied_authority=True)
+        before=list(calls)
+>       with pytest.raises(RuntimeError):
+E       Failed: DID NOT RAISE RuntimeError
+
+.tmp\test_nov16_native_pool_owner.py:71: Failed
+_________ test_native_direct_mutation_cannot_bypass_active_pool[stop] _________
+
+native_pool_fixture = (<function native_pool_fixture.<locals>.owner at 0x000001EE2B71C860>, {'a': ModelRuntimeProfile(schema_version='px.mod...), ('terminate', 'fixture-same-physical-router')], {'state': 'stopped', 'resource_id': 'fixture-same-physical-router'})
+operation = 'stop'
+
+    @pytest.mark.parametrize("operation",["load","unload","stop"])
+    def test_native_direct_mutation_cannot_bypass_active_pool(native_pool_fixture,operation):
+        owner,profiles,physical,calls,state=native_pool_fixture
+        native=owner();pool=native.open_model_pool("session",profiles)
+        pool.acquire("a",owner="first",supplied_authority=True)
+        before=list(calls)
+>       with pytest.raises(RuntimeError):
+E       Failed: DID NOT RAISE RuntimeError
+
+.tmp\test_nov16_native_pool_owner.py:71: Failed
+____ test_native_pool_close_preserves_leases_then_invalidates_old_wrapper _____
+
+native_pool_fixture = (<function native_pool_fixture.<locals>.owner at 0x000001EE2C9522A0>, {'a': ModelRuntimeProfile(schema_version='px.mod..., ('GET', 'http://127.0.0.1:12345/models', None)], {'state': 'running', 'resource_id': 'fixture-same-physical-router'})
+
+    def test_native_pool_close_preserves_leases_then_invalidates_old_wrapper(native_pool_fixture):
+        owner,profiles,physical,calls,state=native_pool_fixture
+        native=owner();pool=native.open_model_pool("session",profiles)
+        lease=pool.acquire("a",owner="first",supplied_authority=True)
+>       with pytest.raises(RuntimeError):pool.close()
+                                         ^^^^^^^^^^
+E       AttributeError: 'ModelPool' object has no attribute 'close'
+
+.tmp\test_nov16_native_pool_owner.py:82: AttributeError
+_______ test_native_pool_unclosed_epoch_is_not_adopted_as_empty_leases ________
+
+native_pool_fixture = (<function native_pool_fixture.<locals>.owner at 0x000001EE2CA44EA0>, {'a': ModelRuntimeProfile(schema_version='px.mod..._v=None)}, {'a': 'unloaded', 'b': 'unloaded'}, [], {'state': 'running', 'resource_id': 'fixture-same-physical-router'})
+
+    def test_native_pool_unclosed_epoch_is_not_adopted_as_empty_leases(native_pool_fixture):
+        owner,profiles,physical,calls,state=native_pool_fixture
+        native=owner()
+        native._append("pool_owner_opened",{"session_id":"session","resource_id":state["resource_id"],"epoch_id":"lost-owner"})
+>       with pytest.raises(RuntimeError):owner().open_model_pool("session",profiles)
+E       Failed: DID NOT RAISE RuntimeError
+
+.tmp\test_nov16_native_pool_owner.py:95: Failed
+=========================== short test summary info ===========================
+FAILED .tmp/test_nov16_native_pool_owner.py::test_native_pool_reconciles_initial_inventory[loaded]
+FAILED .tmp/test_nov16_native_pool_owner.py::test_native_pool_reconciles_initial_inventory[unknown]
+FAILED .tmp/test_nov16_native_pool_owner.py::test_native_pool_second_runtime_cannot_forget_live_lease
+FAILED .tmp/test_nov16_native_pool_owner.py::test_native_direct_mutation_cannot_bypass_active_pool[load]
+FAILED .tmp/test_nov16_native_pool_owner.py::test_native_direct_mutation_cannot_bypass_active_pool[unload]
+FAILED .tmp/test_nov16_native_pool_owner.py::test_native_direct_mutation_cannot_bypass_active_pool[stop]
+FAILED .tmp/test_nov16_native_pool_owner.py::test_native_pool_close_preserves_leases_then_invalidates_old_wrapper
+FAILED .tmp/test_nov16_native_pool_owner.py::test_native_pool_unclosed_epoch_is_not_adopted_as_empty_leases
+8 failed, 1 passed in 1.42s
+

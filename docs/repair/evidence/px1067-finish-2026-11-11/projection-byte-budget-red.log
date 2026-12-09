@@ -1,0 +1,32 @@
+F.                                                                       [100%]
+================================== FAILURES ===================================
+_ test_projection_byte_budget_counts_declared_files_not_possible_file_ancestors[False] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-uglbace3/pytest-of-Ben/pytest-0/test_projection_byte_budget_co0')
+selected = False
+
+    @pytest.mark.parametrize('selected', [False, True])
+    def test_projection_byte_budget_counts_declared_files_not_possible_file_ancestors(tmp_path, selected):
+        from runtime.archive_io import ArchiveLimits
+        import runtime.release_distribution as owner
+    
+        _control_projection_fixture(tmp_path)
+        relative = 'registry/product.json' if selected else 'registry/unselected.bin'
+        (tmp_path / relative).write_bytes(b'x' * 8192)
+        result = owner.generate_artifact_manifest(tmp_path, limits=ArchiveLimits(
+            max_archive_bytes=4096, max_expanded_bytes=4096, max_member_bytes=4096,
+            max_members=100,
+        ))
+        if selected:
+            assert not result['valid']
+            assert any('max_bytes_exceeded' in error for error in result['errors'])
+        else:
+>           assert result['valid'], result['errors']
+E           AssertionError: ['max_bytes_exceeded; path=registry/unselected.bin; limit=4096; observed=8805']
+E           assert False
+
+tests\test_release_distribution_controls.py:479: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_release_distribution_controls.py::test_projection_byte_budget_counts_declared_files_not_possible_file_ancestors[False]
+1 failed, 1 passed, 39 deselected in 0.30s
+

@@ -1,0 +1,162 @@
+"""Retained disposable observation; never a grant or universal sandbox claim."""
+import contextlib
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import runpy
+import shutil
+import sys
+
+repository = Path.cwd()
+mode = sys.argv[1]
+assert mode in {'secure-success', 'secure-failure', 'confined-success', 'confined-refusal', 'observer-negative'}
+project = Path(os.environ['TMP']) / 'observed-project'
+project.mkdir(exist_ok=False)
+manifest = {}
+for folder in ('runtime', 'scripts', 'policies'):
+    shutil.copytree(repository/folder, project/folder, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
+    for path in sorted((project/folder).rglob('*')):
+        if path.is_symlink():
+            raise ValueError('linked source cannot be an observation input')
+        if path.is_file():
+            relative = path.relative_to(project).as_posix()
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+            assert digest == hashlib.sha256((repository/relative).read_bytes()).hexdigest()
+            manifest[relative] = digest
+
+producer = 'runtime/secure_publish.py' if mode.startswith('secure') else 'runtime/confined_output.py'
+arguments = []
+target = project/'reports/result.bin'
+target.parent.mkdir()
+target.write_bytes(b'previous committed image')
+unrelated = target.parent/'.unrelated.prepared'
+unrelated.write_bytes(b'pre-existing staging image')
+if mode == 'confined-success':
+    (project/'move-source.bin').write_bytes(b'owned move image')
+# Import from the verified copy, never from the live repository.
+sys.path.insert(0, str(project))
+from runtime.secure_publish import atomic_write_bytes, atomic_write_stream, read_physical_bytes
+from runtime.confined_output import publish_json, confined_move, ConfinementError
+import runtime.secure_publish as loaded_secure
+import runtime.confined_output as loaded_confined
+assert Path(loaded_secure.__file__).resolve() == project/'runtime/secure_publish.py'
+assert Path(loaded_confined.__file__).resolve() == project/'runtime/confined_output.py'
+
+def snapshot():
+    return {path.relative_to(project).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in project.rglob('*') if path.is_file()}
+
+before = snapshot()
+effects = []
+blocked = []
+ancestor_mkdir_attempts = []
+
+def observe(event, args):
+    paths = []
+    if event == 'open':
+        path, text_mode, flags = args
+        if ((isinstance(text_mode, str) and any(c in text_mode for c in 'wax+'))
+                or (isinstance(flags, int) and flags & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND))):
+            paths = [path]
+    elif event in {'os.mkdir', 'os.remove', 'os.rmdir', 'os.chmod', 'os.utime', 'os.truncate'}:
+        paths = [args[0]]
+    elif event in {'os.rename', 'os.link', 'os.symlink'}:
+        paths = [args[0], args[1]]
+    elif event in {'subprocess.Popen', 'os.system', 'socket.__new__'}:
+        blocked.append({'event': event, 'reason': 'unexpected process/network capability'})
+        raise PermissionError('unexpected process/network capability')
+    for value in paths:
+        if isinstance(value, int):
+            # The path-based open was already observed; this is fd wrapping.
+            continue
+        path = Path(os.fsdecode(value)).resolve()
+        item = {'event': event, 'path': str(path)}
+        if not path.is_relative_to(project):
+            # The secure publisher attempts mkdir on existing physical ancestors
+            # before opening their pinned handles. mkdir(existing_directory) is
+            # a no-op FileExistsError, not an observed external file creation.
+            if event == 'os.mkdir' and path in project.parents and path.is_dir():
+                ancestor_mkdir_attempts.append(item)
+                continue
+            blocked.append(item)
+            raise PermissionError('observation refused a write outside its disposable project')
+        item['path'] = path.relative_to(project).as_posix()
+        effects.append(item)
+
+os.chdir(project)
+sys.addaudithook(observe)
+if mode == 'observer-negative':
+    (project.parent/'observer-escape.bin').write_bytes(b'forbidden')
+    raise AssertionError('observer failed to refuse outside write')
+exit_code = 0
+assertions = []
+if mode == 'secure-success':
+    atomic_write_bytes(target, b'complete committed image')
+    assert read_physical_bytes(target) == b'complete committed image'
+    assertions.append('bytes publication and physical read')
+    atomic_write_stream(target, lambda stream: stream.write(b'complete streamed image'))
+    assert target.read_bytes() == b'complete streamed image'
+    assertions.append('stream publication')
+elif mode == 'secure-failure':
+    def fail(stream):
+        stream.write(b'incomplete image')
+        raise ValueError('injected writer failure')
+    try:
+        atomic_write_stream(target, fail)
+    except ValueError as error:
+        assert str(error) == 'injected writer failure'
+        assert error.publication_cleanup['cleanup_verified'] is True
+    else:
+        raise AssertionError('writer failure not propagated')
+    assert target.read_bytes() == b'previous committed image'
+    assertions.append('failed writer preserves destination and reclaims only owned staging')
+elif mode == 'confined-success':
+    result = publish_json(project, Path('reports/result.json'), {'ok': True})
+    assert json.loads(result.read_text()) == {'ok': True}
+    moved = confined_move(Path('move-source.bin'), Path('quarantine/moved.bin'), root=project)
+    assert moved.read_bytes() == b'owned move image' and not (project/'move-source.bin').exists()
+    assertions.extend(['relative JSON publication', 'confined move'])
+else:
+    for destination in (Path('../escape.json'), project.parent/'escape.json', project):
+        try:
+            publish_json(project, destination, {'bad': True})
+        except ConfinementError:
+            pass
+        else:
+            raise AssertionError('escaping/root destination accepted')
+    for origin, destination in ((project.parent/'outside.bin', project/'inside.bin'),
+                                (target, project.parent/'outside.bin')):
+        try:
+            confined_move(origin, destination, root=project)
+        except ConfinementError:
+            pass
+        else:
+            raise AssertionError('escaping move accepted')
+    assertions.append('traversal, absolute escape, root destination, escaping move endpoints refused before write')
+assert unrelated.read_bytes() == b'pre-existing staging image'
+assert list(target.parent.glob('*.prepared')) == [unrelated]
+
+after = snapshot()
+created = sorted(set(after)-set(before))
+modified = sorted(path for path in set(after)&set(before) if after[path] != before[path])
+removed = sorted(set(before)-set(after))
+assert exit_code == 0 and not blocked
+if mode == 'confined-refusal':
+    assert before == after and not effects
+else:
+    assert effects
+assert all(after.get(path) == digest for path, digest in manifest.items())
+print(json.dumps({
+    'schema_version': 'px.current-source-observation/1.0', 'producer': producer,
+    'arguments': arguments, 'escaping_paths': [], 'mode': mode, 'exit_code': exit_code,
+    'observed_source_sha256': manifest[producer], 'copied_input_sha256': manifest,
+    'created': created, 'modified': modified, 'removed': removed,
+    'audited_effects': effects, 'blocked_effects': blocked,
+    'preexisting_ancestor_mkdir_attempts': ancestor_mkdir_attempts,
+    'observed_confined': True, 'fixture_assertions_passed': True, 'assertions': assertions, 'invocation': 'direct library calls; no CLI/main added',
+    'project': str(project),
+    'method': 'Owned interpreter, byte-verified disposable source copy, Python audit-hook filesystem observations plus before/after SHA256 snapshots and fixture assertions. Retained workspace; no cleanup deletion.',
+    'limits': 'One invocation and fixture per mode. Python audit events are not an OS sandbox or proof for arbitrary inputs/native code. This record is not independent review, ownership approval, a grant or authority to refresh one.',
+}, indent=2))

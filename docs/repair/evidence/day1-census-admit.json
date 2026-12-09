@@ -1,0 +1,26 @@
+{
+  "gap_id": "PX-OS-1067",
+  "session_id": "day1-a1-a4-canonical-census-20261101",
+  "authority": "Owner authorises Part A items A1-A4: record the closed-admission violation truthfully, repair evidence validation, add regression tests, and establish one deterministic canonical census.",
+  "checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036476",
+  "expires_utc": "2026-11-05T06:06:22Z",
+  "expected_effect": "The closed-admission violation is recorded without retroactive fabrication; a canonical census with explicit counting definitions exists and is reproducible; audit tooling defects have regression coverage.",
+  "rollback": "Revert the canonical census module and its tests. Ledger annotations are append-only and superseded, never deleted.",
+  "effect_scopes": [
+    {"effect": "read", "scope": ["C:/Users/Ben/Documents/bootstrap_project/Pacify-X"]},
+    {"effect": "write", "scope": [
+      "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/runtime",
+      "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/tests",
+      "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair/evidence"
+    ]},
+    {"effect": "execute", "scope": [
+      "Canonical census implementation with explicit definitions and regression tests, evidence validation repair, ledger annotation and checkpoint; no producer classification, no review retirement, no registry publication, no policy registration, no commit/stage/push/merge/reset, no certification"
+    ]}
+  ],
+  "evidence": [
+    {
+      "claim": "Census figures reported across sessions diverged (379/378/377/374) with different causes and no single counting definition; no canonical script existed.",
+      "reference": "docs/repair/PX-OS-1067_RESOLUTIONS_NEEDED_2026-11-01.md"
+    }
+  ]
+}

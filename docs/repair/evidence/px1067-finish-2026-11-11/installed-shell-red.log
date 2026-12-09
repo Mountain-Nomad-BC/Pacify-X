@@ -1,0 +1,74 @@
+FFF.                                                                     [100%]
+================================== FAILURES ===================================
+_ test_ubuntu_command_rejects_additional_shell_actions_before_any_effect[append] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-5pdl93kr/pytest-of-Ben/pytest-0/test_ubuntu_command_rejects_ad0')
+mutation = 'append'
+
+    @pytest.mark.parametrize("mutation", ["append", "quoted-text", "substitution"])
+    def test_ubuntu_command_rejects_additional_shell_actions_before_any_effect(tmp_path, mutation):
+        from dataclasses import replace
+    
+        config = _config(tmp_path)
+        shell = config.ubuntu.command[-1]
+        if mutation == "append":
+            shell += "; echo unexpected-action"
+        elif mutation == "quoted-text":
+            shell = "echo " + shlex.quote(shell)
+        else:
+            shell = "TMPDIR=$(echo unexpected-action) " + shell
+        config = replace(config, ubuntu=replace(config.ubuntu, command=(*config.ubuntu.command[:-1], shell)))
+>       with pytest.raises(OwnerBlocked, match="Ubuntu smoke command"):
+E       Failed: DID NOT RAISE OwnerBlocked
+
+tests\test_run_installed_operational_owner.py:37: Failed
+_ test_ubuntu_command_rejects_additional_shell_actions_before_any_effect[quoted-text] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-5pdl93kr/pytest-of-Ben/pytest-0/test_ubuntu_command_rejects_ad1')
+mutation = 'quoted-text'
+
+    @pytest.mark.parametrize("mutation", ["append", "quoted-text", "substitution"])
+    def test_ubuntu_command_rejects_additional_shell_actions_before_any_effect(tmp_path, mutation):
+        from dataclasses import replace
+    
+        config = _config(tmp_path)
+        shell = config.ubuntu.command[-1]
+        if mutation == "append":
+            shell += "; echo unexpected-action"
+        elif mutation == "quoted-text":
+            shell = "echo " + shlex.quote(shell)
+        else:
+            shell = "TMPDIR=$(echo unexpected-action) " + shell
+        config = replace(config, ubuntu=replace(config.ubuntu, command=(*config.ubuntu.command[:-1], shell)))
+>       with pytest.raises(OwnerBlocked, match="Ubuntu smoke command"):
+E       Failed: DID NOT RAISE OwnerBlocked
+
+tests\test_run_installed_operational_owner.py:37: Failed
+_ test_ubuntu_command_rejects_additional_shell_actions_before_any_effect[substitution] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-5pdl93kr/pytest-of-Ben/pytest-0/test_ubuntu_command_rejects_ad2')
+mutation = 'substitution'
+
+    @pytest.mark.parametrize("mutation", ["append", "quoted-text", "substitution"])
+    def test_ubuntu_command_rejects_additional_shell_actions_before_any_effect(tmp_path, mutation):
+        from dataclasses import replace
+    
+        config = _config(tmp_path)
+        shell = config.ubuntu.command[-1]
+        if mutation == "append":
+            shell += "; echo unexpected-action"
+        elif mutation == "quoted-text":
+            shell = "echo " + shlex.quote(shell)
+        else:
+            shell = "TMPDIR=$(echo unexpected-action) " + shell
+        config = replace(config, ubuntu=replace(config.ubuntu, command=(*config.ubuntu.command[:-1], shell)))
+>       with pytest.raises(OwnerBlocked, match="Ubuntu smoke command"):
+E       Failed: DID NOT RAISE OwnerBlocked
+
+tests\test_run_installed_operational_owner.py:37: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_run_installed_operational_owner.py::test_ubuntu_command_rejects_additional_shell_actions_before_any_effect[append]
+FAILED tests/test_run_installed_operational_owner.py::test_ubuntu_command_rejects_additional_shell_actions_before_any_effect[quoted-text]
+FAILED tests/test_run_installed_operational_owner.py::test_ubuntu_command_rejects_additional_shell_actions_before_any_effect[substitution]
+3 failed, 1 passed, 11 deselected in 0.25s
+

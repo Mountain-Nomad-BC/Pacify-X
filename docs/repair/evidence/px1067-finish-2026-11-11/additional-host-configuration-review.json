@@ -1,0 +1,8 @@
+{
+  "path": "runtime/gremlin/host_configuration.py",
+  "source_sha256": "c898b6cbd320df56758bf89b913ec62e784f63ae9944b54704f596555d99d821",
+  "review_kind": "complete_source",
+  "owner_approval": false,
+  "pin_updated": false,
+  "rationale": "Complete source reviewed: explicit host module:attribute adapter, missing binding unavailable; bounded signed host configuration requires exact root, separate nanny/recovery identities, Windows credential backend and current identity generation/key hash; open-existing authority and inspection do not commission a missing host. Repaired environment resolver to reject unbound classes and supplied explicit console adapter instance. 82 focused release/host tests pass. Dynamic adapter import is trusted host configuration and may execute module initialization; authentic human factor and replay verification remain with recovery authority. No live host identity created."
+}

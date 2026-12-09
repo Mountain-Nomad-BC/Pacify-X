@@ -1,0 +1,60 @@
+{
+  "producer": "runtime/guarded_registry_projection.py",
+  "current_sha256": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": null,
+  "imports": [
+    "from .archive_io import reject_path_links",
+    "from .effect_intent import EffectIntentLedger",
+    "from .json_io import bounded_canonical_json_bytes",
+    "from .json_io import decode_json_object, read_bounded_bytes",
+    "from .operational_gap_ledger import read_snapshot, guard_work_admission",
+    "from .resource_lifecycle import ResourceManager, RunState",
+    "from .scope_lease import ScopeLeaseStore",
+    "from .studio_models import write_json_atomic",
+    "from __future__ import annotations",
+    "from datetime import datetime, timedelta, timezone",
+    "from pathlib import Path, PurePosixPath",
+    "from typing import Mapping",
+    "from uuid import uuid4",
+    "import hashlib",
+    "import json",
+    "import os"
+  ],
+  "candidate_calls": [
+    {
+      "line": 177,
+      "expression": "target.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 180,
+      "expression": "workspace_root.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 189,
+      "expression": "os.replace(prepared, target)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "delegation-owner/runtime__guarded_registry_projection",
+  "affected_callers": [
+    "scripts/build_artifact_reachability.py",
+    "scripts/build_historical_external_references.py",
+    "scripts/build_provider_route_index.py",
+    "scripts/build_python_surface_ownership.py",
+    "scripts/build_registry_envelope_inventory.py",
+    "scripts/build_test_group_index.py"
+  ],
+  "decision_required": "D1: determine whether owner review plus unchanged caller verification suffices, or each caller requires renewed review.",
+  "in_retained_unresolved_set": false
+}

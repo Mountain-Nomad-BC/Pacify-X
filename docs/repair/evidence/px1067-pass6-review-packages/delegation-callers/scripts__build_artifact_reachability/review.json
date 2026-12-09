@@ -1,0 +1,36 @@
+{
+  "producer": "scripts/build_artifact_reachability.py",
+  "current_sha256": "a1d905a0d884affa295948508d753ed231fc91a911d97d58da17412005698b76",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "a1d905a0d884affa295948508d753ed231fc91a911d97d58da17412005698b76"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "from runtime.artifact_reachability import build_artifact_reachability",
+    "from runtime.guarded_registry_projection import publish_guarded_registry_projection",
+    "import argparse",
+    "import json",
+    "import sys"
+  ],
+  "candidate_calls": [
+    {
+      "line": 21,
+      "expression": "publish_guarded_registry_projection(ROOT, \"registry/artifact_reachability.json\", value,\n        admission_event_id=args.admission_event_id)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "delegation-callers/scripts__build_artifact_reachability",
+  "in_retained_unresolved_set": true
+}

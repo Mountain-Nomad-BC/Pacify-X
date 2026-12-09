@@ -1,0 +1,3622 @@
+{
+ "compatible": [],
+ "conditionally_compatible": [
+  "scripts/audit_sanitization.py",
+  "scripts/build_integration_disposition.py",
+  "scripts/build_operation_health_snapshot.py",
+  "scripts/build_reclamation_learning_promotion.py",
+  "scripts/import_adversarial_reaudit.py",
+  "scripts/inventory/build_archive_inventory.py",
+  "scripts/inventory/build_file_inventory.py",
+  "scripts/inventory/rehash_inventory_partitions.py",
+  "scripts/map_archives.py"
+ ],
+ "counts": {
+  "conditionally_compatible": 9,
+  "different-root": 33,
+  "unresolved": 40
+ },
+ "different_root": [
+  "scripts/admit_semantic_ownership.py",
+  "scripts/archive_project_map_history.py",
+  "scripts/audit_source_archive.py",
+  "scripts/benchmark_local_models.py",
+  "scripts/benchmark_model_routes.py",
+  "scripts/build_claims.py",
+  "scripts/build_completion_status.py",
+  "scripts/build_pxos102_automation_config.py",
+  "scripts/build_pxos103_automation_config.py",
+  "scripts/build_release_successor_configs.py",
+  "scripts/certify_local_model_profiles.py",
+  "scripts/clean_source_export.py",
+  "scripts/declare_plan_corpus_count_owners.py",
+  "scripts/fix_boundary_rule_matching.py",
+  "scripts/inventory_repair_reconciliation.py",
+  "scripts/migrate_px_skills.py",
+  "scripts/migration/build_external_requirement_disposition.py",
+  "scripts/migration/plan_behavior_skill_admission.py",
+  "scripts/normalize_contract_ids.py",
+  "scripts/pre_candidate_hygiene.py",
+  "scripts/probe_native_job_containment.py",
+  "scripts/prove_envelope_count_invariant.py",
+  "scripts/reconcile_active_capability_hashes.py",
+  "scripts/reconcile_capability_map.py",
+  "scripts/reconcile_declared_tool_hashes.py",
+  "scripts/reconcile_nested_skill_source_hashes.py",
+  "scripts/reconcile_punch_card_evidence.py",
+  "scripts/reconcile_skill_contract_links.py",
+  "scripts/record_recovery_round.py",
+  "scripts/run_installed_operational_owner.py",
+  "scripts/run_release_candidate.py",
+  "scripts/run_release_stage_owner.py",
+  "scripts/verify_release_publication.py"
+ ],
+ "population": 82,
+ "rows": [
+  {
+   "classification": "different-root",
+   "options": {},
+   "path": "scripts/admit_semantic_ownership.py",
+   "reason": "producer resolves its own durable root",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "REGISTRY",
+     "kind": "content_write",
+     "line": 38,
+     "origin": "module_constant"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "options": {
+    "apply": {
+     "default": null,
+     "option": "--apply",
+     "required": false
+    },
+    "keep_latest": {
+     "default": "200",
+     "option": "--keep-latest",
+     "required": false
+    },
+    "root": {
+     "default": "Path.cwd()",
+     "option": "--root",
+     "required": false
+    },
+    "wal_root": {
+     "default": "Path('.agentic_engineering_os_px/operation-bus/wal')",
+     "option": "--wal-root",
+     "required": false
+    }
+   },
+   "path": "scripts/archive_committed_wal.py",
+   "reason": "destination could not be traced",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "archive_root",
+     "kind": "directory_create",
+     "line": 189,
+     "origin": "local_from_wal.journal_root / 'archives'"
+    }
+   ]
+  },
+  {
+   "classification": "different-root",
+   "options": {
+    "apply": {
+     "default": null,
+     "option": "--apply",
+     "required": false
+    },
+    "keep_latest": {
+     "default": "2",
+     "option": "--keep-latest",
+     "required": false
+    },
+    "root": {
+     "default": "Path.cwd()",
+     "option": "--root",
+     "required": false
+    }
+   },
+   "path": "scripts/archive_project_map_history.py",
+   "reason": "destructive site; output contract cannot cover",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "os",
+     "kind": "transfer_or_replace",
+     "line": 342,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "temporary",
+     "kind": "content_write",
+     "line": 318,
+     "origin": "local_from_target.with_suffix('.zip.prepared')"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "destructive",
+     "line": 164,
+     "origin": "local_from_root / row['path']"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "destructive",
+     "line": 172,
+     "origin": "local_from_root / row['path']"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "archive_root",
+     "kind": "directory_create",
+     "line": 455,
+     "origin": "local_from_control / 'project-map-history-archives'"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "retained_lock.parent",
+     "kind": "directory_create",
+     "line": 495,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "os",
+     "kind": "transfer_or_replace",
+     "line": 498,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "archive",
+     "kind": "open_uncertain",
+     "line": 386,
+     "origin": "local_from_archive_root / locator"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "options": {
+    "output": {
+     "default": null,
+     "option": "--output",
+     "required": true
+    },
+    "root": {
+     "default": "Path.cwd()",
+     "option": "--root",
+     "required": false
+    },
+    "stage_receipt": {
+     "default": "[]",
+     "option": "--stage-receipt",
+     "required": false
+    },
+    "ui_receipt": {
+     "default": null,
+     "option": "--ui-receipt",
+     "required": true
+    }
+   },
+   "path": "scripts/assemble_operational_control_evidence.py",
+   "reason": "mixed caller and self-resolved destinations",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "output.parent",
+     "kind": "directory_create",
+     "line": 234,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "caller_supplied",
+     "destination_expr": "output",
+     "kind": "content_write",
+     "line": 235,
+     "origin": "cli_option:--output"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "json",
+     "kind": "content_write",
+     "line": 236,
+     "origin": "module_constant"
+    }
+   ]
+  },
+  {
+   "classification": "conditionally_compatible",
+   "options": {
+    "exclude_name": {
+     "default": "[]",
+     "option": "--exclude-name",
+     "required": false
+    },
+    "output": {
+     "default": null,
+     "option": "--output",
+     "required": true
+    },
+    "root": {
+     "default": null,
+     "option": "--root",
+     "required": true
+    }
+   },
+   "path": "scripts/audit_sanitization.py",
+   "reason": "destination is caller-supplied; reports/ is possible but not guaranteed",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "args.output.parent",
+     "kind": "directory_create",
+     "line": 368,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "caller_supplied",
+     "destination_expr": "args.output",
+     "kind": "content_write",
+     "line": 369,
+     "origin": "cli_option:--output"
+    }
+   ]
+  },
+  {
+   "classification": "different-root",
+   "options": {
+    "revision": {
+     "default": "'HEAD'",
+     "option": "--revision",
+     "required": false
+    },
+    "root": {
+     "default": null,
+     "option": "--root",
+     "required": true
+    },
+    "worktree_attributes": {
+     "default": null,
+     "option": "--worktree-attributes",
+     "required": false
+    }
+   },
+   "path": "scripts/audit_source_archive.py",
+   "reason": "producer resolves its own durable root",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "tarfile",
+     "kind": "content_write",
+     "line": 149,
+     "origin": "module_constant"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "options": {
+    "report": {
+     "default": null,
+     "option": "--report",
+     "required": true
+    },
+    "root": {
+     "default": null,
+     "option": "--root",
+     "required": true
+    }
+   },
+   "path": "scripts/audit_validations_tree.py",
+   "reason": "destination could not be traced",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "manifest",
+     "kind": "content_write",
+     "line": 64,
+     "origin": "local_from_report / 'validations-file-manifest-20260926.csv'"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "summary_path",
+     "kind": "content_write",
+     "line": 101,
+     "origin": "local_from_report / 'validations-file-manifest-summary-20260926.json'"
+    }
+   ]
+  },
+  {
+   "classification": "different-root",
+   "options": {
+    "generate_tokens": {
+     "default": "64",
+     "option": "--generate-tokens",
+     "required": false
+    },
+    "gpu_layers": {
+     "default": null,
+     "option": "--gpu-layers",
+     "required": false
+    },
+    "llama_bench": {
+     "default": null,
+     "option": "--llama-bench",
+     "required": true
+    },
+    "model": {
+     "default": null,
+     "option": "--model",
+     "required": true
+    },
+    "output": {
+     "default": null,
+     "option": "--output",
+     "required": true
+    },
+    "profile": {
+     "default": null,
+     "option": "--profile",
+     "required": true
+    },
+    "prompt_tokens": {
+     "default": "128",
+     "option": "--prompt-tokens",
+     "required": false
+    },
+    "repeats": {
+     "default": "3",
+     "option": "--repeats",
+     "required": false
+    },
+    "root": {
+     "default": "str(ROOT)",
+     "option": "--root",
+     "required": false
+    },
+    "supplement_json": {
+     "default": null,
+     "option": "--supplement-json",
+     "required": false
+    },
+    "threads": {
+     "default": null,
+     "option": "--threads",
+     "required": false
+    },
+    "threads_batch": {
+     "default": null,
+     "option": "--threads-batch",
+     "required": false
+    },
+    "timeout_seconds": {
+     "default": "300.0",
+     "option": "--timeout-seconds",
+     "required": false
+    }
+   },
+   "path": "scripts/benchmark_local_models.py",
+   "reason": "destructive site; output contract cannot cover",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path.parent",
+     "kind": "directory_create",
+     "line": 53,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "temporary",
+     "kind": "content_write",
+     "line": 56,
+     "origin": "local_from_path.with_name(path.name + f'.{os.getpid()}.tmp')"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "os",
+     "kind": "transfer_or_replace",
+     "line": 57,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "temporary",
+     "kind": "destructive",
+     "line": 60,
+     "origin": "local_from_path.with_name(path.name + f'.{os.getpid()}.tmp')"
+    }
+   ]
+  },
+  {
+   "classification": "different-root",
+   "options": {
+    "input": {
+     "default": null,
+     "option": "--input",
+     "required": true
+    },
+    "output": {
+     "default": null,
+     "option": "--output",
+     "required": true
+    },
+    "root": {
+     "default": null,
+     "option": "--root",
+     "required": true
+    }
+   },
+   "path": "scripts/benchmark_model_routes.py",
+   "reason": "destructive site; output contract cannot cover",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path.parent",
+     "kind": "directory_create",
+     "line": 102,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "os",
+     "kind": "transfer_or_replace",
+     "line": 109,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "os",
+     "kind": "destructive",
+     "line": 112,
+     "origin": "module_constant"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "options": {
+    "append_samples": {
+     "default": "3",
+     "option": "--append-samples",
+     "required": false
+    },
+    "output": {
+     "default": null,
+     "option": "--output",
+     "required": false
+    },
+    "root": {
+     "default": "Path.cwd()",
+     "option": "--root",
+     "required": false
+    }
+   },
+   "path": "scripts/benchmark_operational_gap_ledger.py",
+   "reason": "mixed caller and self-resolved destinations",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "target",
+     "kind": "directory_create",
+     "line": 83,
+     "origin": "local_from_destination / 'registry'"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "shutil",
+     "kind": "transfer_or_replace",
+     "line": 89,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "output.parent",
+     "kind": "directory_create",
+     "line": 265,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "caller_supplied",
+     "destination_expr": "output",
+     "kind": "content_write",
+     "line": 266,
+     "origin": "cli_option:--output"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "ledger_path",
+     "kind": "content_write",
+     "line": 178,
+     "origin": "local_from_benchmark_root / ledger.LEDGER_RELATIVE"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "path": "scripts/bootstrap_operational_gap_ledger.py",
+   "reason": "no write detected by this audit",
+   "writes": []
+  },
+  {
+   "classification": "unresolved",
+   "options": {
+    "apply": {
+     "default": null,
+     "option": "--apply",
+     "required": false
+    },
+    "check": {
+     "default": null,
+     "option": "--check",
+     "required": false
+    },
+    "root": {
+     "default": "Path('.')",
+     "option": "--root",
+     "required": false
+    }
+   },
+   "path": "scripts/bootstrap_usage_memory.py",
+   "reason": "destination could not be traced",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "base",
+     "kind": "directory_create",
+     "line": 99,
+     "origin": "local_from_root / KIND_ROOT[kind]"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "base / subject_id",
+     "kind": "directory_create",
+     "line": 103,
+     "origin": "module_constant"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "path": "scripts/build_artifact_reachability.py",
+   "reason": "no write detected by this audit",
+   "writes": []
+  },
+  {
+   "classification": "different-root",
+   "options": {
+    "apply": {
+     "default": null,
+     "option": "--apply",
+     "required": false
+    },
+    "root": {
+     "default": "Path.cwd()",
+     "option": "--root",
+     "required": false
+    }
+   },
+   "path": "scripts/build_claims.py",
+   "reason": "producer resolves its own durable root",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "target.parent",
+     "kind": "directory_create",
+     "line": 34,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "os",
+     "kind": "transfer_or_replace",
+     "line": 41,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "temporary",
+     "kind": "content_write",
+     "line": 36,
+     "origin": "local_from_target.with_name(f'.{target.name}.prepared')"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "json",
+     "kind": "content_write",
+     "line": 37,
+     "origin": "module_constant"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "path": "scripts/build_cognitive_index.py",
+   "reason": "no write detected by this audit",
+   "writes": []
+  },
+  {
+   "classification": "different-root",
+   "options": {
+    "apply": {
+     "default": null,
+     "option": "--apply",
+     "required": false
+    },
+    "root": {
+     "default": "Path.cwd()",
+     "option": "--root",
+     "required": false
+    }
+   },
+   "path": "scripts/build_completion_status.py",
+   "reason": "producer resolves its own durable root",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "temporary",
+     "kind": "content_write",
+     "line": 391,
+     "origin": "local_from_target.with_name(f'.{target.name}.prepared')"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "os",
+     "kind": "transfer_or_replace",
+     "line": 394,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "target.parent",
+     "kind": "directory_create",
+     "line": 416,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "temporary",
+     "kind": "content_write",
+     "line": 418,
+     "origin": "local_from_target.with_name(f'.{target.name}.prepared')"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "os",
+     "kind": "transfer_or_replace",
+     "line": 421,
+     "origin": "module_constant"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "options": {
+    "check": {
+     "default": null,
+     "option": "--check",
+     "required": false
+    },
+    "root": {
+     "default": "Path.cwd()",
+     "option": "--root",
+     "required": false
+    },
+    "source": {
+     "default": null,
+     "option": "--source",
+     "required": true
+    }
+   },
+   "path": "scripts/build_cybersecurity_provider_registry.py",
+   "reason": "destination could not be traced",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path.parent",
+     "kind": "directory_create",
+     "line": 298,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 299,
+     "origin": "local_from_str(row['path'])"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "ledger_path",
+     "kind": "content_write",
+     "line": 582,
+     "origin": "local_from_root / 'registry/admission_ledger.json'"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "catalog_path",
+     "kind": "content_write",
+     "line": 596,
+     "origin": "local_from_root / 'registry/skill_catalog.toml'"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "bindings_path",
+     "kind": "content_write",
+     "line": 616,
+     "origin": "local_from_root / 'registry/workflow_execution_bindings.json'"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "orchestrations_path",
+     "kind": "content_write",
+     "line": 637,
+     "origin": "local_from_root / 'registry/skill_orchestrations.json'"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "path": "scripts/build_historical_external_references.py",
+   "reason": "no write detected by this audit",
+   "writes": []
+  },
+  {
+   "classification": "conditionally_compatible",
+   "options": {
+    "disposition_output": {
+     "default": null,
+     "option": "--disposition-output",
+     "required": true
+    },
+    "expected_tree_sha256": {
+     "default": null,
+     "option": "--expected-tree-sha256",
+     "required": false
+    },
+    "owner_output": {
+     "default": null,
+     "option": "--owner-output",
+     "required": true
+    },
+    "root": {
+     "default": null,
+     "option": "--root",
+     "required": true
+    },
+    "source": {
+     "default": null,
+     "option": "--source",
+     "required": true
+    },
+    "source_alias": {
+     "default": null,
+     "option": "--source-alias",
+     "required": true
+    }
+   },
+   "path": "scripts/build_integration_disposition.py",
+   "reason": "destination is caller-supplied; reports/ is possible but not guaranteed",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "args.owner_output.parent",
+     "kind": "directory_create",
+     "line": 37,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "args.disposition_output.parent",
+     "kind": "directory_create",
+     "line": 38,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "caller_supplied",
+     "destination_expr": "args.owner_output",
+     "kind": "content_write",
+     "line": 39,
+     "origin": "cli_option:--owner-output"
+    },
+    {
+     "constraint": "caller_supplied",
+     "destination_expr": "args.disposition_output",
+     "kind": "content_write",
+     "line": 40,
+     "origin": "cli_option:--disposition-output"
+    }
+   ]
+  },
+  {
+   "classification": "conditionally_compatible",
+   "options": {
+    "coverage_output": {
+     "default": null,
+     "option": "--coverage-output",
+     "required": false
+    },
+    "evidence_dir": {
+     "default": "Path('evidence/punch-cards')",
+     "option": "--evidence-dir",
+     "required": false
+    },
+    "health_claims_output": {
+     "default": null,
+     "option": "--health-claims-output",
+     "required": false
+    },
+    "max_age_seconds": {
+     "default": "600",
+     "option": "--max-age-seconds",
+     "required": false
+    },
+    "output": {
+     "default": null,
+     "option": "--output",
+     "required": true
+    },
+    "root": {
+     "default": "Path.cwd()",
+     "option": "--root",
+     "required": false
+    }
+   },
+   "path": "scripts/build_operation_health_snapshot.py",
+   "reason": "destination is caller-supplied; reports/ is possible but not guaranteed",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "output.parent",
+     "kind": "directory_create",
+     "line": 249,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "caller_supplied",
+     "destination_expr": "output",
+     "kind": "content_write",
+     "line": 250,
+     "origin": "cli_option:--output"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "claims_output.parent",
+     "kind": "directory_create",
+     "line": 266,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "claims_output",
+     "kind": "content_write",
+     "line": 267,
+     "origin": "local_from_args.health_claims_output if args.health_claims_output.is_ab"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "coverage_output.parent",
+     "kind": "directory_create",
+     "line": 288,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "caller_supplied",
+     "destination_expr": "coverage_output",
+     "kind": "content_write",
+     "line": 289,
+     "origin": "cli_option:--coverage-output"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "options": {
+    "check": {
+     "default": null,
+     "option": "--check",
+     "required": false
+    },
+    "root": {
+     "default": "Path.cwd()",
+     "option": "--root",
+     "required": false
+    }
+   },
+   "path": "scripts/build_operational_control_proof_matrix.py",
+   "reason": "destination could not be traced",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "target",
+     "kind": "content_write",
+     "line": 207,
+     "origin": "local_from_args.root.resolve(strict=True) / TARGET"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "options": {
+    "check": {
+     "default": null,
+     "option": "--check",
+     "required": false
+    },
+    "root": {
+     "default": "Path('.')",
+     "option": "--root",
+     "required": false
+    }
+   },
+   "path": "scripts/build_profile_projections.py",
+   "reason": "destination could not be traced",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "target.parent",
+     "kind": "directory_create",
+     "line": 30,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "target",
+     "kind": "content_write",
+     "line": 31,
+     "origin": "local_from_projection / source.name"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "path": "scripts/build_provider_route_index.py",
+   "reason": "no write detected by this audit",
+   "writes": []
+  },
+  {
+   "classification": "different-root",
+   "options": {},
+   "path": "scripts/build_pxos102_automation_config.py",
+   "reason": "producer resolves its own durable root",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "out",
+     "kind": "content_write",
+     "line": 176,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "json",
+     "kind": "content_write",
+     "line": 177,
+     "origin": "module_constant"
+    }
+   ]
+  },
+  {
+   "classification": "different-root",
+   "options": {},
+   "path": "scripts/build_pxos103_automation_config.py",
+   "reason": "producer resolves its own durable root",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "out",
+     "kind": "content_write",
+     "line": 176,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "json",
+     "kind": "content_write",
+     "line": 177,
+     "origin": "module_constant"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "options": {
+    "check": {
+     "default": null,
+     "option": "--check",
+     "required": false
+    },
+    "root": {
+     "default": "Path('.')",
+     "option": "--root",
+     "required": false
+    }
+   },
+   "path": "scripts/build_python_dependency_ownership.py",
+   "reason": "destination could not be traced",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 193,
+     "origin": "local_from_root / relative"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "path": "scripts/build_python_surface_ownership.py",
+   "reason": "no write detected by this audit",
+   "writes": []
+  },
+  {
+   "classification": "conditionally_compatible",
+   "options": {
+    "check": {
+     "default": null,
+     "option": "--check",
+     "required": false
+    },
+    "output": {
+     "default": "Path('evidence/learning/owned-workspace-reclamation-promotion-20260813.json')",
+     "option": "--output",
+     "required": false
+    },
+    "root": {
+     "default": "Path('.')",
+     "option": "--root",
+     "required": false
+    }
+   },
+   "path": "scripts/build_reclamation_learning_promotion.py",
+   "reason": "destination is caller-supplied; reports/ is possible but not guaranteed",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "output.parent",
+     "kind": "directory_create",
+     "line": 224,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "caller_supplied",
+     "destination_expr": "output",
+     "kind": "content_write",
+     "line": 225,
+     "origin": "cli_option:--output"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "path": "scripts/build_registry_envelope_inventory.py",
+   "reason": "no write detected by this audit",
+   "writes": []
+  },
+  {
+   "classification": "different-root",
+   "options": {
+    "automation_output": {
+     "default": null,
+     "option": "--automation-output",
+     "required": true
+    },
+    "spec": {
+     "default": null,
+     "option": "--spec",
+     "required": true
+    },
+    "stage_output": {
+     "default": null,
+     "option": "--stage-output",
+     "required": true
+    }
+   },
+   "path": "scripts/build_release_successor_configs.py",
+   "reason": "destructive site; output contract cannot cover",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path.parent",
+     "kind": "directory_create",
+     "line": 123,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 124,
+     "origin": "local_from_base / name"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "os.path.relpath(root, automation_output.parent)",
+     "kind": "transfer_or_replace",
+     "line": 640,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "os.path.relpath(root, stage_output.parent)",
+     "kind": "transfer_or_replace",
+     "line": 670,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "caller_supplied",
+     "destination_expr": "stage_output",
+     "kind": "destructive",
+     "line": 703,
+     "origin": "cli_option:--stage-output"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "path": "scripts/build_test_group_index.py",
+   "reason": "no write detected by this audit",
+   "writes": []
+  },
+  {
+   "classification": "unresolved",
+   "options": {
+    "check": {
+     "default": null,
+     "option": "--check",
+     "required": false
+    },
+    "root": {
+     "default": "Path.cwd()",
+     "option": "--root",
+     "required": false
+    }
+   },
+   "path": "scripts/build_typed_operational_surface_inventory.py",
+   "reason": "destination could not be traced",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "target",
+     "kind": "content_write",
+     "line": 389,
+     "origin": "local_from_args.root.resolve(strict=True) / TARGET"
+    }
+   ]
+  },
+  {
+   "classification": "different-root",
+   "options": {
+    "gates": {
+     "default": null,
+     "option": "--gates",
+     "required": true
+    },
+    "output": {
+     "default": null,
+     "option": "--output",
+     "required": true
+    },
+    "receipt": {
+     "default": null,
+     "option": "--receipt",
+     "required": true
+    },
+    "root": {
+     "default": "str(ROOT)",
+     "option": "--root",
+     "required": false
+    }
+   },
+   "path": "scripts/certify_local_model_profiles.py",
+   "reason": "destructive site; output contract cannot cover",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path.parent",
+     "kind": "directory_create",
+     "line": 47,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "temporary",
+     "kind": "content_write",
+     "line": 50,
+     "origin": "local_from_path.with_name(path.name + f'.{os.getpid()}.tmp')"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "os",
+     "kind": "transfer_or_replace",
+     "line": 51,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "temporary",
+     "kind": "destructive",
+     "line": 54,
+     "origin": "local_from_path.with_name(path.name + f'.{os.getpid()}.tmp')"
+    }
+   ]
+  },
+  {
+   "classification": "different-root",
+   "options": {
+    "allow_uncertified": {
+     "default": null,
+     "option": "--allow-uncertified",
+     "required": false
+    },
+    "artifact": {
+     "default": "[]",
+     "option": "--artifact",
+     "required": false
+    },
+    "output": {
+     "default": null,
+     "option": "--output",
+     "required": true
+    },
+    "root": {
+     "default": "Path.cwd()",
+     "option": "--root",
+     "required": false
+    }
+   },
+   "path": "scripts/clean_source_export.py",
+   "reason": "producer resolves its own durable root",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path.parent",
+     "kind": "directory_create",
+     "line": 387,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 388,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "stage / 'AUDIT_REPLAY_CONTRACT.json'",
+     "kind": "content_write",
+     "line": 778,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "stage / 'AUDIT_EXPORT_MANIFEST.json'",
+     "kind": "content_write",
+     "line": 821,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "output.parent",
+     "kind": "directory_create",
+     "line": 873,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "target.parent",
+     "kind": "directory_create",
+     "line": 488,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "target",
+     "kind": "content_write",
+     "line": 489,
+     "origin": "local_from_stage / 'AUDIT_ARTIFACTS' / name"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "target.parent",
+     "kind": "directory_create",
+     "line": 737,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "shutil",
+     "kind": "transfer_or_replace",
+     "line": 738,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "target.parent",
+     "kind": "directory_create",
+     "line": 747,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "shutil",
+     "kind": "transfer_or_replace",
+     "line": 748,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "stage / 'AUDIT_ARTIFACTS/SHA256SUMS.txt'",
+     "kind": "content_write",
+     "line": 760,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "stage / 'AUDIT_BUNDLE_README.md'",
+     "kind": "content_write",
+     "line": 768,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "os",
+     "kind": "transfer_or_replace",
+     "line": 974,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "receipt_prepared",
+     "kind": "content_write",
+     "line": 996,
+     "origin": "local_from_output.with_name(f'.{output.name}.{uuid4().hex}.receipt.prep"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "os",
+     "kind": "transfer_or_replace",
+     "line": 1001,
+     "origin": "module_constant"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "options": {
+    "apply": {
+     "default": null,
+     "option": "--apply",
+     "required": false
+    },
+    "output": {
+     "default": null,
+     "option": "--output",
+     "required": false
+    },
+    "quarantine_root": {
+     "default": null,
+     "option": "--quarantine-root",
+     "required": false
+    },
+    "root": {
+     "default": null,
+     "option": "--root",
+     "required": true
+    }
+   },
+   "path": "scripts/cleanup_python_caches.py",
+   "reason": "mixed caller and self-resolved destinations",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "destination",
+     "kind": "directory_create",
+     "line": 115,
+     "origin": "local_from_quarantine_base / stamp"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "destination / 'receipt.json'",
+     "kind": "content_write",
+     "line": 148,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "args.output.parent",
+     "kind": "directory_create",
+     "line": 174,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "caller_supplied",
+     "destination_expr": "args.output",
+     "kind": "content_write",
+     "line": 175,
+     "origin": "cli_option:--output"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "target.parent",
+     "kind": "directory_create",
+     "line": 119,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "shutil",
+     "kind": "transfer_or_replace",
+     "line": 120,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "target.parent",
+     "kind": "directory_create",
+     "line": 124,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "shutil",
+     "kind": "transfer_or_replace",
+     "line": 125,
+     "origin": "module_constant"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "options": {},
+   "path": "scripts/close_out_gap_dispositions.py",
+   "reason": "destination could not be traced",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 174,
+     "origin": "local_from_WORK / f'{gap_id}.json'"
+    }
+   ]
+  },
+  {
+   "classification": "different-root",
+   "options": {},
+   "path": "scripts/declare_plan_corpus_count_owners.py",
+   "reason": "producer resolves its own durable root",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "INVENTORY",
+     "kind": "content_write",
+     "line": 128,
+     "origin": "module_constant"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "path": "scripts/extract_structured_text.py",
+   "reason": "no write detected by this audit",
+   "writes": []
+  },
+  {
+   "classification": "different-root",
+   "options": {},
+   "path": "scripts/fix_boundary_rule_matching.py",
+   "reason": "producer resolves its own durable root",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "TARGET",
+     "kind": "content_write",
+     "line": 59,
+     "origin": "module_constant"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "options": {
+    "check": {
+     "default": null,
+     "option": "--check",
+     "required": false
+    },
+    "root": {
+     "default": "Path.cwd()",
+     "option": "--root",
+     "required": false
+    }
+   },
+   "path": "scripts/generated_dependency_graph.py",
+   "reason": "destination could not be traced",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "target",
+     "kind": "content_write",
+     "line": 29,
+     "origin": "local_from_root / 'registry/generated_dependency_graph.json'"
+    }
+   ]
+  },
+  {
+   "classification": "conditionally_compatible",
+   "options": {
+    "output": {
+     "default": null,
+     "option": "--output",
+     "required": true
+    }
+   },
+   "path": "scripts/import_adversarial_reaudit.py",
+   "reason": "destination is caller-supplied; reports/ is possible but not guaranteed",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "args.output.parent",
+     "kind": "directory_create",
+     "line": 107,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "caller_supplied",
+     "destination_expr": "args.output",
+     "kind": "content_write",
+     "line": 108,
+     "origin": "cli_option:--output"
+    }
+   ]
+  },
+  {
+   "classification": "conditionally_compatible",
+   "options": {
+    "include_entries": {
+     "default": null,
+     "option": "--include-entries",
+     "required": false
+    },
+    "maps_dir": {
+     "default": null,
+     "option": "--maps-dir",
+     "required": false
+    },
+    "max_compression_ratio": {
+     "default": "defaults.max_compression_ratio",
+     "option": "--max-compression-ratio",
+     "required": false
+    },
+    "max_entries": {
+     "default": "defaults.max_entries",
+     "option": "--max-entries",
+     "required": false
+    },
+    "max_entry_compression_ratio": {
+     "default": "defaults.max_entry_compression_ratio",
+     "option": "--max-entry-compression-ratio",
+     "required": false
+    },
+    "max_entry_uncompressed_bytes": {
+     "default": "defaults.max_entry_uncompressed_bytes",
+     "option": "--max-entry-uncompressed-bytes",
+     "required": false
+    },
+    "max_uncompressed_bytes": {
+     "default": "defaults.max_uncompressed_bytes",
+     "option": "--max-uncompressed-bytes",
+     "required": false
+    },
+    "output": {
+     "default": null,
+     "option": "--output",
+     "required": true
+    },
+    "root": {
+     "default": null,
+     "option": "--root",
+     "required": true
+    }
+   },
+   "path": "scripts/inventory/build_archive_inventory.py",
+   "reason": "destination is caller-supplied; reports/ is possible but not guaranteed",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "caller_supplied",
+     "destination_expr": "maps_dir",
+     "kind": "directory_create",
+     "line": 333,
+     "origin": "cli_option:--maps-dir"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "args.output.parent",
+     "kind": "directory_create",
+     "line": 423,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "caller_supplied",
+     "destination_expr": "args.output",
+     "kind": "content_write",
+     "line": 424,
+     "origin": "cli_option:--output"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "maps_dir / f'archive-{map_id}.json'",
+     "kind": "content_write",
+     "line": 343,
+     "origin": "attribute_or_expression"
+    }
+   ]
+  },
+  {
+   "classification": "conditionally_compatible",
+   "options": {
+    "errors": {
+     "default": null,
+     "option": "--errors",
+     "required": false
+    },
+    "exclude": {
+     "default": "[]",
+     "option": "--exclude",
+     "required": false
+    },
+    "max_structure_bytes": {
+     "default": "2 * 1024 * 1024",
+     "option": "--max-structure-bytes",
+     "required": false
+    },
+    "output": {
+     "default": null,
+     "option": "--output",
+     "required": true
+    },
+    "root": {
+     "default": null,
+     "option": "--root",
+     "required": true
+    },
+    "root_files_only": {
+     "default": null,
+     "option": "--root-files-only",
+     "required": false
+    },
+    "summary": {
+     "default": null,
+     "option": "--summary",
+     "required": false
+    }
+   },
+   "path": "scripts/inventory/build_file_inventory.py",
+   "reason": "destination is caller-supplied; reports/ is possible but not guaranteed",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "args.output.parent",
+     "kind": "directory_create",
+     "line": 276,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "summary_path",
+     "kind": "content_write",
+     "line": 316,
+     "origin": "local_from_args.summary or args.output.with_name('file_inventory_summar"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "markdown",
+     "kind": "content_write",
+     "line": 318,
+     "origin": "local_from_args.output.with_name('file_inventory_summary.md')"
+    },
+    {
+     "constraint": "caller_supplied",
+     "destination_expr": "args.output",
+     "kind": "content_write",
+     "line": 278,
+     "origin": "cli_option:--output"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "error_path",
+     "kind": "content_write",
+     "line": 284,
+     "origin": "local_from_args.errors or args.output.with_name('file_inventory_errors."
+    }
+   ]
+  },
+  {
+   "classification": "conditionally_compatible",
+   "options": {
+    "output": {
+     "default": null,
+     "option": "--output",
+     "required": false
+    },
+    "parts_root": {
+     "default": null,
+     "option": "--parts-root",
+     "required": true
+    }
+   },
+   "path": "scripts/inventory/rehash_inventory_partitions.py",
+   "reason": "destination is caller-supplied; reports/ is possible but not guaranteed",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "summary",
+     "kind": "content_write",
+     "line": 22,
+     "origin": "local_from_inventory.with_name('file_inventory_summary.json')"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "args.output.parent",
+     "kind": "directory_create",
+     "line": 48,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "caller_supplied",
+     "destination_expr": "args.output",
+     "kind": "content_write",
+     "line": 49,
+     "origin": "cli_option:--output"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "markdown",
+     "kind": "content_write",
+     "line": 32,
+     "origin": "local_from_inventory.with_name('file_inventory_summary.md')"
+    }
+   ]
+  },
+  {
+   "classification": "different-root",
+   "options": {
+    "output": {
+     "default": null,
+     "option": "--output",
+     "required": true
+    },
+    "source": {
+     "default": null,
+     "option": "--source",
+     "required": true
+    },
+    "target": {
+     "default": null,
+     "option": "--target",
+     "required": true
+    }
+   },
+   "path": "scripts/inventory_repair_reconciliation.py",
+   "reason": "producer resolves its own durable root",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "options.output",
+     "kind": "content_write",
+     "line": 96,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "json",
+     "kind": "content_write",
+     "line": 97,
+     "origin": "module_constant"
+    }
+   ]
+  },
+  {
+   "classification": "conditionally_compatible",
+   "options": {
+    "out": {
+     "default": null,
+     "option": "--out",
+     "required": true
+    },
+    "root": {
+     "default": null,
+     "option": "--root",
+     "required": true
+    }
+   },
+   "path": "scripts/map_archives.py",
+   "reason": "destination is caller-supplied; reports/ is possible but not guaranteed",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "args.out.parent",
+     "kind": "directory_create",
+     "line": 81,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "caller_supplied",
+     "destination_expr": "args.out",
+     "kind": "content_write",
+     "line": 82,
+     "origin": "cli_option:--out"
+    }
+   ]
+  },
+  {
+   "classification": "different-root",
+   "options": {
+    "refresh_eligibility": {
+     "default": null,
+     "option": "--refresh-eligibility",
+     "required": false
+    },
+    "repair_pyproject_projection": {
+     "default": null,
+     "option": "--repair-pyproject-projection",
+     "required": false
+    },
+    "rewrite_catalog_only": {
+     "default": null,
+     "option": "--rewrite-catalog-only",
+     "required": false
+    },
+    "rewrite_operational_paths": {
+     "default": null,
+     "option": "--rewrite-operational-paths",
+     "required": false
+    },
+    "root": {
+     "default": "Path.cwd()",
+     "option": "--root",
+     "required": false
+    },
+    "seal_backup_inventories": {
+     "default": null,
+     "option": "--seal-backup-inventories",
+     "required": false
+    },
+    "user_skills": {
+     "default": null,
+     "option": "--user-skills",
+     "required": true
+    }
+   },
+   "path": "scripts/migrate_px_skills.py",
+   "reason": "producer resolves its own durable root",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path.parent",
+     "kind": "directory_create",
+     "line": 36,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "prepared",
+     "kind": "content_write",
+     "line": 38,
+     "origin": "local_from_target.with_name(f'.{target.name}.{uuid4().hex}.prepared')"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "prepared_transaction",
+     "kind": "directory_create",
+     "line": 101,
+     "origin": "local_from_transactions / f'.{transaction_id}.prepared'"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "shutil",
+     "kind": "transfer_or_replace",
+     "line": 179,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "target / 'skill.yaml'",
+     "kind": "content_write",
+     "line": 199,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 446,
+     "origin": "local_from_root / 'pyproject.toml'"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "prepared",
+     "kind": "content_write",
+     "line": 579,
+     "origin": "local_from_target.with_name(f'.{target.name}.{uuid4().hex}.prepared')"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "prepared_transaction / image",
+     "kind": "content_write",
+     "line": 111,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "prepared_skills",
+     "kind": "directory_create",
+     "line": 355,
+     "origin": "local_from_control / 'prepared-skills'"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "source",
+     "kind": "directory_create",
+     "line": 383,
+     "origin": "local_from_root / '.agents' / 'skills'"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 531,
+     "origin": "local_from_root / 'pyproject.toml'"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "target.parent",
+     "kind": "directory_create",
+     "line": 85,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "prepared",
+     "kind": "content_write",
+     "line": 87,
+     "origin": "local_from_target.with_name(f'.{target.name}.{uuid4().hex}.prepared')"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "options": {
+    "expected_legacy_sha256": {
+     "default": null,
+     "option": "--expected-legacy-sha256",
+     "required": true
+    },
+    "ledger": {
+     "default": null,
+     "option": "--ledger",
+     "required": true
+    }
+   },
+   "path": "scripts/migrate_resource_ledger.py",
+   "reason": "destination could not be traced",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "storage_root",
+     "kind": "directory_create",
+     "line": 98,
+     "origin": "local_from_owner.path.parent / 'ledger-storage'"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "generation",
+     "kind": "directory_create",
+     "line": 99,
+     "origin": "local_from_storage_root / epoch"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "options": {
+    "dry_run": {
+     "default": null,
+     "option": "--dry-run",
+     "required": false
+    },
+    "expected_selector_sha256": {
+     "default": null,
+     "option": "--expected-selector-sha256",
+     "required": true
+    },
+    "ledger": {
+     "default": null,
+     "option": "--ledger",
+     "required": true
+    }
+   },
+   "path": "scripts/migrate_resource_storage_v3.py",
+   "reason": "destination could not be traced",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "generation",
+     "kind": "directory_create",
+     "line": 103,
+     "origin": "local_from_storage_root / epoch"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "options": {},
+   "path": "scripts/migration/admit_capability_mining_skills.py",
+   "reason": "destination could not be traced",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path.parent",
+     "kind": "directory_create",
+     "line": 387,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 388,
+     "origin": "local_from_ROOT / 'registry' / 'skill_catalog.toml'"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 412,
+     "origin": "local_from_ROOT / 'registry' / 'skill_catalog.toml'"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "ROOT / 'orchestration' / 'workflows'",
+     "kind": "directory_create",
+     "line": 497,
+     "origin": "module_constant"
+    }
+   ]
+  },
+  {
+   "classification": "different-root",
+   "options": {
+    "catalog": {
+     "default": null,
+     "option": "--catalog",
+     "required": true
+    },
+    "index": {
+     "default": null,
+     "option": "--index",
+     "required": true
+    },
+    "output_root": {
+     "default": null,
+     "option": "--output-root",
+     "required": true
+    }
+   },
+   "path": "scripts/migration/build_external_requirement_disposition.py",
+   "reason": "producer resolves its own durable root",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "destination",
+     "kind": "directory_create",
+     "line": 221,
+     "origin": "local_from_args.output_root.resolve() / str(payload['disposition_sha256"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "path",
+     "kind": "open_uncertain",
+     "line": 141,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "destination / 'source-12-disposition.json'",
+     "kind": "content_write",
+     "line": 222,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "json",
+     "kind": "content_write",
+     "line": 225,
+     "origin": "module_constant"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "options": {
+    "output_root": {
+     "default": null,
+     "option": "--output-root",
+     "required": true
+    },
+    "source": {
+     "default": null,
+     "option": "--source",
+     "required": true
+    }
+   },
+   "path": "scripts/migration/extract_behavior_contracts.py",
+   "reason": "destination could not be traced",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "destination",
+     "kind": "directory_create",
+     "line": 264,
+     "origin": "local_from_args.output_root.resolve() / tree_hash"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "destination / 'summary.json'",
+     "kind": "content_write",
+     "line": 307,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "destination / 'skill-candidates.json'",
+     "kind": "content_write",
+     "line": 310,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "destination / 'exact-duplicates.json'",
+     "kind": "content_write",
+     "line": 317,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "destination / 'behavior-index.jsonl'",
+     "kind": "content_write",
+     "line": 265,
+     "origin": "attribute_or_expression"
+    }
+   ]
+  },
+  {
+   "classification": "different-root",
+   "options": {
+    "catalog": {
+     "default": null,
+     "option": "--catalog",
+     "required": true
+    },
+    "index_dir": {
+     "default": null,
+     "option": "--index-dir",
+     "required": true
+    },
+    "output_root": {
+     "default": null,
+     "option": "--output-root",
+     "required": true
+    }
+   },
+   "path": "scripts/migration/plan_behavior_skill_admission.py",
+   "reason": "producer resolves its own durable root",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "output",
+     "kind": "directory_create",
+     "line": 355,
+     "origin": "local_from_args.output_root.resolve() / str(plan['plan_sha256'])"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "path",
+     "kind": "open_uncertain",
+     "line": 178,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "path",
+     "kind": "open_uncertain",
+     "line": 184,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "output / 'admission-plan.json'",
+     "kind": "content_write",
+     "line": 356,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "json",
+     "kind": "content_write",
+     "line": 359,
+     "origin": "module_constant"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "options": {},
+   "path": "scripts/migration/sync_skill_packaging.py",
+   "reason": "destination could not be traced",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "prepared",
+     "kind": "content_write",
+     "line": 142,
+     "origin": "local_from_PYPROJECT.with_name(f'.{PYPROJECT.name}.{uuid4().hex}.prepar"
+    }
+   ]
+  },
+  {
+   "classification": "different-root",
+   "options": {
+    "root": {
+     "default": "Path.cwd()",
+     "option": "--root",
+     "required": false
+    }
+   },
+   "path": "scripts/normalize_contract_ids.py",
+   "reason": "producer resolves its own durable root",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 21,
+     "origin": "module_constant"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "options": {},
+   "path": "scripts/phase0_inventory.py",
+   "reason": "destination could not be traced",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "out.parent",
+     "kind": "directory_create",
+     "line": 109,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "out",
+     "kind": "content_write",
+     "line": 110,
+     "origin": "local_from_ROOT / '.agentic_engineering_os_px/test-evidence/implementat"
+    }
+   ]
+  },
+  {
+   "classification": "different-root",
+   "options": {
+    "artifact": {
+     "default": null,
+     "option": "--artifact",
+     "required": true
+    },
+    "artifact_sha256": {
+     "default": null,
+     "option": "--artifact-sha256",
+     "required": true
+    },
+    "artifact_size": {
+     "default": null,
+     "option": "--artifact-size",
+     "required": true
+    },
+    "candidate_campaign_id": {
+     "default": null,
+     "option": "--candidate-campaign-id",
+     "required": false
+    },
+    "expected_report": {
+     "default": null,
+     "option": "--expected-report",
+     "required": false
+    },
+    "manifest": {
+     "default": null,
+     "option": "--manifest",
+     "required": true
+    },
+    "predecessor_campaign_id": {
+     "default": null,
+     "option": "--predecessor-campaign-id",
+     "required": true
+    },
+    "resume": {
+     "default": null,
+     "option": "--resume",
+     "required": false
+    },
+    "root": {
+     "default": "ROOT",
+     "option": "--root",
+     "required": false
+    },
+    "run_id": {
+     "default": null,
+     "option": "--run-id",
+     "required": true
+    },
+    "write_report": {
+     "default": null,
+     "option": "--write-report",
+     "required": false
+    }
+   },
+   "path": "scripts/pre_candidate_hygiene.py",
+   "reason": "producer resolves its own durable root",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path.parent",
+     "kind": "directory_create",
+     "line": 132,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "os",
+     "kind": "transfer_or_replace",
+     "line": 139,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "temporary",
+     "kind": "content_write",
+     "line": 134,
+     "origin": "local_from_path.with_name(f'{path.name}.{uuid4().hex}.new')"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "json",
+     "kind": "content_write",
+     "line": 135,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "quarantine_root",
+     "kind": "directory_create",
+     "line": 554,
+     "origin": "local_from_(root / QUARANTINE_ROOT / run_id).resolve()"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "destination.parent",
+     "kind": "directory_create",
+     "line": 620,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "shutil",
+     "kind": "transfer_or_replace",
+     "line": 621,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "root / REPORT_MD",
+     "kind": "content_write",
+     "line": 1066,
+     "origin": "module_constant"
+    }
+   ]
+  },
+  {
+   "classification": "different-root",
+   "options": {},
+   "path": "scripts/probe_native_job_containment.py",
+   "reason": "producer resolves its own durable root",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "owned",
+     "kind": "directory_create",
+     "line": 26,
+     "origin": "local_from_ROOT / '.tmp/owned-host-probes'"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "child",
+     "kind": "content_write",
+     "line": 32,
+     "origin": "local_from_workspace / 'heartbeat.py'"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "workload",
+     "kind": "content_write",
+     "line": 35,
+     "origin": "local_from_workspace / 'workload.py'"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "destination",
+     "kind": "content_write",
+     "line": 148,
+     "origin": "local_from_workspace / 'operating-proof.json'"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "json",
+     "kind": "content_write",
+     "line": 149,
+     "origin": "module_constant"
+    }
+   ]
+  },
+  {
+   "classification": "different-root",
+   "options": {},
+   "path": "scripts/prove_envelope_count_invariant.py",
+   "reason": "producer resolves its own durable root",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "shutil",
+     "kind": "transfer_or_replace",
+     "line": 60,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "target.parent",
+     "kind": "directory_create",
+     "line": 70,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 115,
+     "origin": "local_from_root / relative"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "target",
+     "kind": "content_write",
+     "line": 72,
+     "origin": "local_from_root / relative"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "options": {
+    "apply": {
+     "default": null,
+     "option": "--apply",
+     "required": false
+    },
+    "dry_run": {
+     "default": null,
+     "option": "--dry-run",
+     "required": false
+    },
+    "json": {
+     "default": null,
+     "option": "--json",
+     "required": false
+    },
+    "non_interactive": {
+     "default": null,
+     "option": "--non-interactive",
+     "required": false
+    },
+    "profile": {
+     "default": null,
+     "option": "--role",
+     "required": false
+    }
+   },
+   "path": "scripts/px_install.py",
+   "reason": "destination could not be traced",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "COMMISSIONING_DIR",
+     "kind": "directory_create",
+     "line": 413,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "target",
+     "kind": "content_write",
+     "line": 415,
+     "origin": "local_from_COMMISSIONING_DIR / 'commissioning-plan.json'"
+    }
+   ]
+  },
+  {
+   "classification": "different-root",
+   "options": {},
+   "path": "scripts/reconcile_active_capability_hashes.py",
+   "reason": "producer resolves its own durable root",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "prepared",
+     "kind": "content_write",
+     "line": 38,
+     "origin": "local_from_path.with_name(f'.{path.name}.{uuid4().hex}.prepared')"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "os",
+     "kind": "transfer_or_replace",
+     "line": 39,
+     "origin": "module_constant"
+    }
+   ]
+  },
+  {
+   "classification": "different-root",
+   "options": {
+    "apply": {
+     "default": null,
+     "option": "--apply",
+     "required": false
+    },
+    "check": {
+     "default": null,
+     "option": "--check",
+     "required": false
+    },
+    "root": {
+     "default": "Path('.')",
+     "option": "--root",
+     "required": false
+    }
+   },
+   "path": "scripts/reconcile_capability_map.py",
+   "reason": "producer resolves its own durable root",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "prepared",
+     "kind": "content_write",
+     "line": 75,
+     "origin": "local_from_path.with_name(f'.{path.name}.{uuid4().hex}.prepared')"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "os",
+     "kind": "transfer_or_replace",
+     "line": 76,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "contracts_dir",
+     "kind": "directory_create",
+     "line": 178,
+     "origin": "local_from_root / 'registry/skills'"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "path": "scripts/reconcile_cohesion_cards.py",
+   "reason": "no write detected by this audit",
+   "writes": []
+  },
+  {
+   "classification": "different-root",
+   "options": {
+    "check": {
+     "default": null,
+     "option": "--check",
+     "required": false
+    }
+   },
+   "path": "scripts/reconcile_declared_tool_hashes.py",
+   "reason": "producer resolves its own durable root",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "ROOT / relative",
+     "kind": "content_write",
+     "line": 69,
+     "origin": "module_constant"
+    }
+   ]
+  },
+  {
+   "classification": "different-root",
+   "options": {
+    "check": {
+     "default": null,
+     "option": "--check",
+     "required": false
+    },
+    "root": {
+     "default": "Path('.')",
+     "option": "--root",
+     "required": false
+    }
+   },
+   "path": "scripts/reconcile_nested_skill_source_hashes.py",
+   "reason": "producer resolves its own durable root",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "prepared",
+     "kind": "content_write",
+     "line": 145,
+     "origin": "local_from_path.with_name(f'.{path.name}.{uuid4().hex}.prepared')"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "os",
+     "kind": "transfer_or_replace",
+     "line": 146,
+     "origin": "module_constant"
+    }
+   ]
+  },
+  {
+   "classification": "different-root",
+   "options": {
+    "apply": {
+     "default": null,
+     "option": "--apply",
+     "required": false
+    },
+    "root": {
+     "default": "Path.cwd()",
+     "option": "--root",
+     "required": false
+    }
+   },
+   "path": "scripts/reconcile_punch_card_evidence.py",
+   "reason": "producer resolves its own durable root",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 82,
+     "origin": "module_constant"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "options": {
+    "root": {
+     "default": "Path.cwd()",
+     "option": "--root",
+     "required": false
+    }
+   },
+   "path": "scripts/reconcile_reference_candidate_admission.py",
+   "reason": "destination could not be traced",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 108,
+     "origin": "local_from_root / 'registry/reference_candidate_admission.json'"
+    }
+   ]
+  },
+  {
+   "classification": "different-root",
+   "options": {
+    "apply": {
+     "default": null,
+     "option": "--apply",
+     "required": false
+    },
+    "check": {
+     "default": null,
+     "option": "--check",
+     "required": false
+    },
+    "root": {
+     "default": "Path('.')",
+     "option": "--root",
+     "required": false
+    }
+   },
+   "path": "scripts/reconcile_skill_contract_links.py",
+   "reason": "producer resolves its own durable root",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "prepared",
+     "kind": "content_write",
+     "line": 54,
+     "origin": "local_from_path.with_name(f'.{path.name}.{uuid4().hex}.prepared')"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "os",
+     "kind": "transfer_or_replace",
+     "line": 55,
+     "origin": "module_constant"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "options": {
+    "root": {
+     "default": null,
+     "option": "--root",
+     "required": true
+    }
+   },
+   "path": "scripts/reconcile_skill_lifecycle_states.py",
+   "reason": "destination could not be traced",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 15,
+     "origin": "local_from_resolved / 'registry' / 'skill_packages' / f'{skill_id}.json"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "catalog_path",
+     "kind": "content_write",
+     "line": 88,
+     "origin": "local_from_resolved / 'registry' / 'skill_catalog.toml'"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "options": {},
+   "path": "scripts/record_custody_correction.py",
+   "reason": "destination could not be traced",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "target",
+     "kind": "content_write",
+     "line": 156,
+     "origin": "local_from_Path(__file__).resolve().parents[1] / '.agentic_engineering_"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 145,
+     "origin": "local_from_WORK / f'{gap_id}.json'"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "options": {},
+   "path": "scripts/record_gap_0008_provenance.py",
+   "reason": "destination could not be traced",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 111,
+     "origin": "local_from_WORK / 'PX-GAP-0008.json'"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "options": {},
+   "path": "scripts/record_gap_completion_evidence.py",
+   "reason": "destination could not be traced",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 201,
+     "origin": "local_from_WORK / f'{gap_id}.json'"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "options": {},
+   "path": "scripts/record_gap_completion_evidence_2.py",
+   "reason": "destination could not be traced",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 113,
+     "origin": "local_from_WORK / f'{gap_id}.json'"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "options": {},
+   "path": "scripts/record_gap_dispositions.py",
+   "reason": "destination could not be traced",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 200,
+     "origin": "local_from_WORK / f'{gap_id}.json'"
+    }
+   ]
+  },
+  {
+   "classification": "different-root",
+   "options": {},
+   "path": "scripts/record_recovery_round.py",
+   "reason": "producer resolves its own durable root",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "REGISTER",
+     "kind": "content_write",
+     "line": 195,
+     "origin": "module_constant"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "options": {
+    "admission_event_id": {
+     "default": null,
+     "option": "--admission-event-id",
+     "required": false
+    },
+    "authoritative": {
+     "default": null,
+     "option": "--authoritative",
+     "required": false
+    },
+    "check_only": {
+     "default": null,
+     "option": "--check-only",
+     "required": false
+    }
+   },
+   "path": "scripts/regenerate_projections.py",
+   "reason": "destination could not be traced",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "workspace_parent",
+     "kind": "directory_create",
+     "line": 177,
+     "origin": "local_from_control_root / 'projection-workspaces'"
+    }
+   ]
+  },
+  {
+   "classification": "different-root",
+   "options": {
+    "artifact": {
+     "default": null,
+     "option": "--artifact",
+     "required": true
+    },
+    "artifact_mtime_ns": {
+     "default": null,
+     "option": "--artifact-mtime-ns",
+     "required": true
+    },
+    "artifact_sha256": {
+     "default": null,
+     "option": "--artifact-sha256",
+     "required": true
+    },
+    "artifact_size": {
+     "default": null,
+     "option": "--artifact-size",
+     "required": true
+    },
+    "candidate_id": {
+     "default": null,
+     "option": "--candidate-id",
+     "required": true
+    },
+    "execute": {
+     "default": null,
+     "option": "--execute",
+     "required": false
+    },
+    "exhaustive_argv_json": {
+     "default": null,
+     "option": "--exhaustive-argv-json",
+     "required": true
+    },
+    "exhaustive_log": {
+     "default": null,
+     "option": "--exhaustive-log",
+     "required": true
+    },
+    "exhaustive_receipt": {
+     "default": null,
+     "option": "--exhaustive-receipt",
+     "required": true
+    },
+    "exhaustive_report": {
+     "default": null,
+     "option": "--exhaustive-report",
+     "required": true
+    },
+    "exhaustive_timeout_seconds": {
+     "default": "4200",
+     "option": "--exhaustive-timeout-seconds",
+     "required": false
+    },
+    "install_receipt": {
+     "default": null,
+     "option": "--install-receipt",
+     "required": true
+    },
+    "package_receipt": {
+     "default": null,
+     "option": "--package-receipt",
+     "required": true
+    },
+    "root": {
+     "default": "Path.cwd()",
+     "option": "--root",
+     "required": false
+    },
+    "smoke_timeout_seconds": {
+     "default": "600",
+     "option": "--smoke-timeout-seconds",
+     "required": false
+    },
+    "summary_output": {
+     "default": null,
+     "option": "--summary-output",
+     "required": true
+    }
+   },
+   "path": "scripts/run_installed_operational_owner.py",
+   "reason": "destructive site; output contract cannot cover",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path.parent",
+     "kind": "directory_create",
+     "line": 73,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "os",
+     "kind": "transfer_or_replace",
+     "line": 83,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "os",
+     "kind": "transfer_or_replace",
+     "line": 252,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "paths.log.parent",
+     "kind": "directory_create",
+     "line": 255,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "paths.log",
+     "kind": "content_write",
+     "line": 256,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "prepared",
+     "kind": "content_write",
+     "line": 78,
+     "origin": "local_from_path.with_name(f'.{path.name}.{uuid4().hex}.new')"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "json",
+     "kind": "content_write",
+     "line": 79,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "prepared",
+     "kind": "destructive",
+     "line": 86,
+     "origin": "local_from_path.with_name(f'.{path.name}.{uuid4().hex}.new')"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "prepared",
+     "kind": "content_write",
+     "line": 247,
+     "origin": "local_from_path.with_name(f'.{path.name}.{uuid4().hex}.new')"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "json",
+     "kind": "content_write",
+     "line": 248,
+     "origin": "module_constant"
+    }
+   ]
+  },
+  {
+   "classification": "different-root",
+   "options": {
+    "admission_event_id": {
+     "default": null,
+     "option": "--admission-event-id",
+     "required": false
+    },
+    "campaign_report": {
+     "default": null,
+     "option": "--campaign-report",
+     "required": false
+    },
+    "check": {
+     "default": null,
+     "option": "--check",
+     "required": false
+    },
+    "config": {
+     "default": null,
+     "option": "--config",
+     "required": true
+    },
+    "confirm_candidate": {
+     "default": null,
+     "option": "--confirm-candidate",
+     "required": false
+    },
+    "execute_all": {
+     "default": null,
+     "option": "--execute-all",
+     "required": false
+    },
+    "execute_next": {
+     "default": null,
+     "option": "--execute-next",
+     "required": false
+    },
+    "gap_id": {
+     "default": null,
+     "option": "--gap-id",
+     "required": false
+    }
+   },
+   "path": "scripts/run_release_candidate.py",
+   "reason": "producer resolves its own durable root",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path.parent",
+     "kind": "directory_create",
+     "line": 172,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "os",
+     "kind": "transfer_or_replace",
+     "line": 181,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "temporary",
+     "kind": "content_write",
+     "line": 176,
+     "origin": "local_from_path.with_name(f'{path.name}.{uuid4().hex}.new')"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "json",
+     "kind": "content_write",
+     "line": 177,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "self.config.log_root",
+     "kind": "directory_create",
+     "line": 1066,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "log",
+     "kind": "content_write",
+     "line": 1081,
+     "origin": "local_from_self.config.log_root / f'{self.config.evidence_prefix}-{step"
+    }
+   ]
+  },
+  {
+   "classification": "different-root",
+   "options": {
+    "check": {
+     "default": null,
+     "option": "--check",
+     "required": false
+    },
+    "config": {
+     "default": null,
+     "option": "--config",
+     "required": true
+    },
+    "execute": {
+     "default": null,
+     "option": "--execute",
+     "required": false
+    },
+    "step": {
+     "default": null,
+     "option": "--step",
+     "required": true
+    }
+   },
+   "path": "scripts/run_release_stage_owner.py",
+   "reason": "destructive site; output contract cannot cover",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path.parent",
+     "kind": "directory_create",
+     "line": 94,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "os",
+     "kind": "transfer_or_replace",
+     "line": 103,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "prepared",
+     "kind": "content_write",
+     "line": 98,
+     "origin": "local_from_path.with_name(f'.{path.name}.{uuid4().hex}.new')"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "json",
+     "kind": "content_write",
+     "line": 99,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "path.parent",
+     "kind": "directory_create",
+     "line": 543,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "config.log_dir",
+     "kind": "directory_create",
+     "line": 590,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "log",
+     "kind": "content_write",
+     "line": 592,
+     "origin": "local_from_self.command(config, step, [sys.executable, '-B', '-m', 'run"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "probe",
+     "kind": "content_write",
+     "line": 548,
+     "origin": "local_from_path.with_name(f'.{path.name}.{uuid4().hex}.probe')"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "probe",
+     "kind": "destructive",
+     "line": 554,
+     "origin": "local_from_path.with_name(f'.{path.name}.{uuid4().hex}.probe')"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "options": {
+    "apply": {
+     "default": null,
+     "option": "--apply",
+     "required": false
+    },
+    "exclude_name": {
+     "default": "[]",
+     "option": "--exclude-name",
+     "required": false
+    },
+    "output": {
+     "default": null,
+     "option": "--output",
+     "required": false
+    },
+    "preservation_root": {
+     "default": null,
+     "option": "--preservation-root",
+     "required": false
+    },
+    "root": {
+     "default": null,
+     "option": "--root",
+     "required": true
+    }
+   },
+   "path": "scripts/sanitize_tree.py",
+   "reason": "mixed caller and self-resolved destinations",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "os",
+     "kind": "transfer_or_replace",
+     "line": 89,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "os",
+     "kind": "transfer_or_replace",
+     "line": 115,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "preservation",
+     "kind": "directory_create",
+     "line": 169,
+     "origin": "local_from_preservation_root.resolve() if preservation_root else None"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "preservation / 'preservation-receipt.json'",
+     "kind": "content_write",
+     "line": 226,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "args.output.parent",
+     "kind": "directory_create",
+     "line": 310,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "caller_supplied",
+     "destination_expr": "args.output",
+     "kind": "content_write",
+     "line": 311,
+     "origin": "cli_option:--output"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "target.parent",
+     "kind": "directory_create",
+     "line": 210,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "shutil",
+     "kind": "transfer_or_replace",
+     "line": 211,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "failed_temporary_quarantine",
+     "kind": "directory_create",
+     "line": 121,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "shutil",
+     "kind": "transfer_or_replace",
+     "line": 128,
+     "origin": "module_constant"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "options": {},
+   "path": "scripts/split_gap_0010.py",
+   "reason": "destination could not be traced",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 127,
+     "origin": "local_from_WORK / 'PX-GAP-0010.json'"
+    }
+   ]
+  },
+  {
+   "classification": "different-root",
+   "options": {
+    "assets": {
+     "default": null,
+     "option": "--assets",
+     "required": true
+    },
+    "candidate_id": {
+     "default": null,
+     "option": "--candidate-id",
+     "required": false
+    },
+    "output": {
+     "default": null,
+     "option": "--output",
+     "required": true
+    },
+    "release": {
+     "default": null,
+     "option": "--release",
+     "required": true
+    },
+    "replace_release_evidence": {
+     "default": null,
+     "option": "--replace-release-evidence",
+     "required": false
+    },
+    "repository": {
+     "default": null,
+     "option": "--repository",
+     "required": true
+    },
+    "source_commit": {
+     "default": null,
+     "option": "--source-commit",
+     "required": true
+    },
+    "vsix_name": {
+     "default": null,
+     "option": "--vsix-name",
+     "required": true
+    },
+    "vsix_sha256": {
+     "default": null,
+     "option": "--vsix-sha256",
+     "required": true
+    },
+    "vsix_size": {
+     "default": null,
+     "option": "--vsix-size",
+     "required": true
+    }
+   },
+   "path": "scripts/verify_release_publication.py",
+   "reason": "destructive site; output contract cannot cover",
+   "requires_reports_root": false,
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "parent",
+     "kind": "directory_create",
+     "line": 74,
+     "origin": "local_from_target.parent"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "shutil",
+     "kind": "transfer_or_replace",
+     "line": 79,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "os",
+     "kind": "transfer_or_replace",
+     "line": 85,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "os",
+     "kind": "transfer_or_replace",
+     "line": 83,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "shutil",
+     "kind": "destructive",
+     "line": 87,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "shutil",
+     "kind": "destructive",
+     "line": 94,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "os",
+     "kind": "transfer_or_replace",
+     "line": 90,
+     "origin": "module_constant"
+    }
+   ]
+  }
+ ],
+ "unresolved": [
+  "scripts/archive_committed_wal.py",
+  "scripts/assemble_operational_control_evidence.py",
+  "scripts/audit_validations_tree.py",
+  "scripts/benchmark_operational_gap_ledger.py",
+  "scripts/bootstrap_operational_gap_ledger.py",
+  "scripts/bootstrap_usage_memory.py",
+  "scripts/build_artifact_reachability.py",
+  "scripts/build_cognitive_index.py",
+  "scripts/build_cybersecurity_provider_registry.py",
+  "scripts/build_historical_external_references.py",
+  "scripts/build_operational_control_proof_matrix.py",
+  "scripts/build_profile_projections.py",
+  "scripts/build_provider_route_index.py",
+  "scripts/build_python_dependency_ownership.py",
+  "scripts/build_python_surface_ownership.py",
+  "scripts/build_registry_envelope_inventory.py",
+  "scripts/build_test_group_index.py",
+  "scripts/build_typed_operational_surface_inventory.py",
+  "scripts/cleanup_python_caches.py",
+  "scripts/close_out_gap_dispositions.py",
+  "scripts/extract_structured_text.py",
+  "scripts/generated_dependency_graph.py",
+  "scripts/migrate_resource_ledger.py",
+  "scripts/migrate_resource_storage_v3.py",
+  "scripts/migration/admit_capability_mining_skills.py",
+  "scripts/migration/extract_behavior_contracts.py",
+  "scripts/migration/sync_skill_packaging.py",
+  "scripts/phase0_inventory.py",
+  "scripts/px_install.py",
+  "scripts/reconcile_cohesion_cards.py",
+  "scripts/reconcile_reference_candidate_admission.py",
+  "scripts/reconcile_skill_lifecycle_states.py",
+  "scripts/record_custody_correction.py",
+  "scripts/record_gap_0008_provenance.py",
+  "scripts/record_gap_completion_evidence.py",
+  "scripts/record_gap_completion_evidence_2.py",
+  "scripts/record_gap_dispositions.py",
+  "scripts/regenerate_projections.py",
+  "scripts/sanitize_tree.py",
+  "scripts/split_gap_0010.py"
+ ]
+}

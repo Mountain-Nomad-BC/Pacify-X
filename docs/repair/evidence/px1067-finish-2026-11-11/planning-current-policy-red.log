@@ -1,0 +1,56 @@
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+______ test_policy_read_selects_project_revision_not_policies_directory _______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-5azsv4c3/pytest-of-Ben/pytest-0/test_policy_read_selects_proje0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001D807D12B50>
+
+    def test_policy_read_selects_project_revision_not_policies_directory(tmp_path, monkeypatch):
+        root, legacy, policy = selected_revision(tmp_path, monkeypatch)
+>       assert plans._planning_object(legacy) == json.loads(policy.read_text())
+E       AssertionError: assert {'authority':...b038fa'}, ...} == {'authority':...b038fa'}, ...}
+E         
+E         Omitting 9 identical items, use -vv to show
+E         Differing items:
+E         {'campaign_id': 'prj_pacify_x_rev1xx_unbuilt-initial-operational-repair'} != {'campaign_id': 'selected-current-campaign'}
+E         Use -v to get more diff
+
+tests\test_plan_current_campaign.py:28: AssertionError
+______ test_begin_campaign_updates_selected_policy_and_preserves_legacy _______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-5azsv4c3/pytest-of-Ben/pytest-0/test_begin_campaign_updates_se0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001D807C98110>
+
+    def test_begin_campaign_updates_selected_policy_and_preserves_legacy(tmp_path, monkeypatch):
+        root, legacy, policy = selected_revision(tmp_path, monkeypatch)
+        before = legacy.read_bytes()
+        result = plans.begin_plan_campaign(root)
+>       assert result["valid"] and result["campaign_id"] == "selected-current-campaign"
+E       AssertionError: assert (True and 'prj_pacify_x...tional-repair' == 'selected-current-campaign'
+E         
+E         - selected-current-campaign
+E         + prj_pacify_x_rev1xx_unbuilt-initial-operational-repair)
+
+tests\test_plan_current_campaign.py:35: AssertionError
+_________ test_foundation_policy_publication_targets_current_revision _________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-5azsv4c3/pytest-of-Ben/pytest-0/test_foundation_policy_publica0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001D807D4BDD0>
+
+    def test_foundation_policy_publication_targets_current_revision(tmp_path, monkeypatch):
+        root, legacy, policy = selected_revision(tmp_path, monkeypatch)
+        before = legacy.read_bytes()
+        payload = policy.read_bytes() + b"\n"
+        plans._foundation_owned_write(root, "policies/rev1xx-validation.json", payload)
+>       assert policy.read_bytes() == payload
+E       assert b'{"authority...077cd1c9c7"}}' == b'{"authority...7cd1c9c7"}}\n'
+E         
+E         Use -v to get more diff
+
+tests\test_plan_current_campaign.py:45: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_plan_current_campaign.py::test_policy_read_selects_project_revision_not_policies_directory
+FAILED tests/test_plan_current_campaign.py::test_begin_campaign_updates_selected_policy_and_preserves_legacy
+FAILED tests/test_plan_current_campaign.py::test_foundation_policy_publication_targets_current_revision
+3 failed, 8 deselected in 0.70s
+

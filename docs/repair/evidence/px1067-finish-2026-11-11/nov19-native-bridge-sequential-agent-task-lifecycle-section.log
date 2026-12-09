@@ -1,0 +1,425 @@
+{
+  "schema_version": "px.test-section/1.0",
+  "valid": true,
+  "section": "agent-task-lifecycle",
+  "description": "Task/run persistence acknowledgement, cancellation and owner binding; stale worker registration/health rejection; no model or installed-host certification from local controlled adapters.",
+  "dependencies": [],
+  "inputs": [
+    ".agentic_engineering_os_px/processing-order/active-revision.json",
+    ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
+    "extension/src/agentHarness/adapters/base.js",
+    "extension/src/agentHarness/adapters/codexAppServer.js",
+    "extension/src/agentHarness/adapters/copilotSdk.js",
+    "extension/src/agentHarness/adapters/mock.js",
+    "extension/src/agentHarness/adapters/ollama.js",
+    "extension/src/agentHarness/adapters/openaiCompatible.js",
+    "extension/src/agentHarness/adapters/pxProviderGateway.js",
+    "extension/src/agentHarness/adapters/streamCustody.js",
+    "extension/src/agentHarness/agentConsoleMessages.js",
+    "extension/src/agentHarness/agentConsoleProjection.js",
+    "extension/src/agentHarness/agentConsoleView.js",
+    "extension/src/agentHarness/budgetLedger.js",
+    "extension/src/agentHarness/completionEvaluator.js",
+    "extension/src/agentHarness/contextCompiler.js",
+    "extension/src/agentHarness/contracts.js",
+    "extension/src/agentHarness/durableTaskState.js",
+    "extension/src/agentHarness/eventBus.js",
+    "extension/src/agentHarness/executionContext.js",
+    "extension/src/agentHarness/harnessController.js",
+    "extension/src/agentHarness/ids.js",
+    "extension/src/agentHarness/legacyTaskMigration.js",
+    "extension/src/agentHarness/projectBudgetLedger.js",
+    "extension/src/agentHarness/projectTaskStore.js",
+    "extension/src/agentHarness/pxProviderInvoker.js",
+    "extension/src/agentHarness/registerAgentConsole.js",
+    "extension/src/agentHarness/router.js",
+    "extension/src/agentHarness/taskStore.js",
+    "extension/src/agentHarness/tinyLibrarian.js",
+    "extension/src/agentHarness/toolBroker.js",
+    "extension/src/agentHarness/vscodeTools.js",
+    "extension/src/agentHarness/workerRegistry.js",
+    "extension/tests/agent-harness-core.test.js",
+    "extension/tests/completion-ownership-audit.test.js",
+    "extension/tests/task-state-custody.test.js",
+    "extension/tests/task-store-generation-custody.test.js",
+    "registry/test_profiles.json"
+  ],
+  "input_sha256": "104984a0f583645ed006a0bb3ba1fa65222ac424571941cfd3553880478619cd",
+  "command": [
+    "node",
+    "--test",
+    "tests/task-state-custody.test.js",
+    "tests/agent-harness-core.test.js",
+    "tests/completion-ownership-audit.test.js",
+    "tests/task-store-generation-custody.test.js"
+  ],
+  "cwd": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\extension",
+  "cwd_relative": "extension",
+  "timeout_seconds": 300.0,
+  "chunks": [
+    {
+      "chunk_id": "chunk-01",
+      "input_sha256": "6f9af52e1aa5ac1506956d0685d37ead118e1eca51f7ac0934cb29d7238a33ec",
+      "member_count": 1,
+      "members": [
+        "tests/task-state-custody.test.js"
+      ],
+      "passed": true,
+      "timed_out": false,
+      "duration_seconds": 9.921,
+      "output_evidence": {
+        "stdout_sha256": "fb62aa2a4cd4ba0ea16d6a81b0c8087e38a1abe43088566bfe58e24f9ccdafaa",
+        "stdout_bytes": 2986,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "failure_nodes": []
+      },
+      "receipt_sha256": "f21ef09a00b0709ae964a1a2d21eda1c252d83d98a5abc5867af03c56bb65fc6",
+      "reused": false,
+      "execution_started": true,
+      "process_tree_terminated": true,
+      "receipt_published": true,
+      "execution_valid": true,
+      "exit_code": 0
+    },
+    {
+      "chunk_id": "chunk-02",
+      "input_sha256": "b57b8081d3794fd9d4f90b0d36cfa0a406f81dffba6d09ba0d7d6bdd595daa23",
+      "member_count": 1,
+      "members": [
+        "tests/agent-harness-core.test.js"
+      ],
+      "passed": true,
+      "timed_out": false,
+      "duration_seconds": 10.516,
+      "output_evidence": {
+        "stdout_sha256": "580604f88fc4ace6f8d724c370169d72f93d310b200b59a5d62aca6ef69fee43",
+        "stdout_bytes": 922,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "failure_nodes": []
+      },
+      "receipt_sha256": "07247974f52f4694ae10a2f46ffaaf234b0597a8de2f309372ed3466d1cad2c2",
+      "reused": false,
+      "execution_started": true,
+      "process_tree_terminated": true,
+      "receipt_published": true,
+      "execution_valid": true,
+      "exit_code": 0
+    },
+    {
+      "chunk_id": "chunk-03",
+      "input_sha256": "daf29772843edee784cf43698423094431f35692a89a73ee9a6bd440c4d5c8d8",
+      "member_count": 1,
+      "members": [
+        "tests/completion-ownership-audit.test.js"
+      ],
+      "passed": true,
+      "timed_out": false,
+      "duration_seconds": 10.454,
+      "output_evidence": {
+        "stdout_sha256": "d996ba3e18d5f6d380a91624b03fbac4344c7f638116c05896be6483f894118f",
+        "stdout_bytes": 1511,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "failure_nodes": []
+      },
+      "receipt_sha256": "5aa5a3faabccdd0e1b198765c9d7f65036dc7e5702aaa945093d9bad20ccc1fe",
+      "reused": false,
+      "execution_started": true,
+      "process_tree_terminated": true,
+      "receipt_published": true,
+      "execution_valid": true,
+      "exit_code": 0
+    },
+    {
+      "chunk_id": "chunk-04",
+      "input_sha256": "74935d5f691289870307925055832fb6dc8cbababbfc71f11035ba824290e533",
+      "member_count": 1,
+      "members": [
+        "tests/task-store-generation-custody.test.js"
+      ],
+      "passed": true,
+      "timed_out": false,
+      "duration_seconds": 12.281,
+      "output_evidence": {
+        "stdout_sha256": "cb95a83fb1a490a10bc959103900898532c88bfec393a8651ee10b96f1d9eeb0",
+        "stdout_bytes": 2779,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "failure_nodes": []
+      },
+      "receipt_sha256": "1bf407010f7dad5cf1c7b1d712bf51f5d0756c6e5fa330c4a88ea79f674679c9",
+      "reused": false,
+      "execution_started": true,
+      "process_tree_terminated": true,
+      "receipt_published": true,
+      "execution_valid": true,
+      "exit_code": 0
+    }
+  ],
+  "max_parallel_chunks": 1,
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "0"
+  },
+  "dependency_analysis": {
+    "kind": "static-local-python-plus-declared-assets",
+    "unresolved_dynamic_imports": {},
+    "runtime_coverage_complete": false
+  },
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 85.875,
+  "chunk_results": [
+    {
+      "schema_version": "px.test-section-chunk-receipt/1.2",
+      "input_sha256": "6f9af52e1aa5ac1506956d0685d37ead118e1eca51f7ac0934cb29d7238a33ec",
+      "execution_valid": true,
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 9.921,
+      "section": "agent-task-lifecycle",
+      "chunk_id": "chunk-01",
+      "members": [
+        "tests/task-state-custody.test.js"
+      ],
+      "member_count": 1,
+      "output_evidence": {
+        "stdout_sha256": "fb62aa2a4cd4ba0ea16d6a81b0c8087e38a1abe43088566bfe58e24f9ccdafaa",
+        "stdout_bytes": 2986,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "failure_nodes": []
+      },
+      "receipt_sha256": "f21ef09a00b0709ae964a1a2d21eda1c252d83d98a5abc5867af03c56bb65fc6",
+      "reused": false,
+      "receipt_published": true,
+      "receipt_path": "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.agentic_engineering_os_px/test-evidence/section-chunks/agent-task-lifecycle/chunk-01.json",
+      "stdout": "\u2714 failed synchronous save cannot publish a task mutation (4.7002ms)\n\u2714 cancelled task cannot return to implementation or start a run (0.4352ms)\n\u2714 only one live run can own a task (1.839ms)\n\u2714 task and run identities cannot be rebound by an update (0.481ms)\n\u2714 corrupt persisted state is refused rather than silently replaced with empty state (0.2024ms)\n\u2714 persistence rejection prevents further dispatch-facing reads (0.8626ms)\n\u2714 stale disposable cannot delete a replacement worker registration (1.8302ms)\n\u2714 late health response cannot overwrite replacement worker health (0.5887ms)\n\u2714 mesh conclusions bind the complete branch text (14.7547ms)\n\u2714 all-failed mesh cannot persist or emit successful completion (3.3427ms)\n\u2714 mesh completed/completed preserves its terminal outcome (1.7743ms)\n\u2714 mesh completed/failed preserves its terminal outcome (1.2216ms)\n\u2714 mesh cancelled/cancelled preserves its terminal outcome (0.9752ms)\n\u2714 mesh failed/cancelled preserves its terminal outcome (0.8403ms)\n\u2714 mesh timeout/timeout preserves its terminal outcome (0.7073ms)\n\u2714 one successful branch out of twelve is partial with whole-mesh support (0.8753ms)\n\u2714 controller does not dispatch before worker selection is durably acknowledged (10.7992ms)\n\u2714 cancellation settles usage but cannot publish completion or late deltas (3.4715ms)\n\u2714 controller rejects a run belonging to another task before dispatch (0.5631ms)\n\u2714 returned task values cannot mutate persisted ownership or constraints (0.3042ms)\n\u2714 restart cannot redispatch a worker-selected run with unknown previous effects (0.6411ms)\n\u2714 cancel request has a bound while unsettled adapter remains fenced from replacement (21.7867ms)\n\u2714 mesh cancellation bounds stalled interrupts and retains active ownership (32.5497ms)\n\u2714 mesh cancellation records acknowledged interrupt outcome (0.8826ms)\n\u2714 mesh cancellation records unsupported interrupt outcome (0.5356ms)\n\u2714 mesh cancellation records failed interrupt outcome (0.476ms)\n\u2714 legacy running snapshot retains recovery custody across repeated loads (0.8549ms)\n\u2714 legacy waiting snapshot retains recovery custody across repeated loads (0.3832ms)\n\u2714 legacy blocked snapshot retains recovery custody across repeated loads (0.47ms)\n\u2714 legacy cancelled snapshot retains recovery custody across repeated loads (0.4889ms)\n\u2714 partially marked dispatch snapshot refuses missing dispatchMode (0.7912ms)\n\u2714 partially marked dispatch snapshot refuses missing dispatchPending (0.4016ms)\n\u2714 legacy migration durably imports validated immutable rows and preserves recovery fences (50.1719ms)\n\u2714 legacy import rejects a malformed later row without exposing earlier rows (0.9376ms)\n\u2714 legacy import cannot attach a run to a conflicting native task (0.4132ms)\n\u2714 legacy migration awaits durable acknowledgement before publishing its receipt (16.8555ms)\n\u2139 tests 36\n\u2139 suites 0\n\u2139 pass 36\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 375.3968\n",
+      "stderr": "",
+      "execution_started": true,
+      "process_tree_terminated": true
+    },
+    {
+      "schema_version": "px.test-section-chunk-receipt/1.2",
+      "input_sha256": "b57b8081d3794fd9d4f90b0d36cfa0a406f81dffba6d09ba0d7d6bdd595daa23",
+      "execution_valid": true,
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 10.516,
+      "section": "agent-task-lifecycle",
+      "chunk_id": "chunk-02",
+      "members": [
+        "tests/agent-harness-core.test.js"
+      ],
+      "member_count": 1,
+      "output_evidence": {
+        "stdout_sha256": "580604f88fc4ace6f8d724c370169d72f93d310b200b59a5d62aca6ef69fee43",
+        "stdout_bytes": 922,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "failure_nodes": []
+      },
+      "receipt_sha256": "07247974f52f4694ae10a2f46ffaaf234b0597a8de2f309372ed3466d1cad2c2",
+      "reused": false,
+      "receipt_published": true,
+      "receipt_path": "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.agentic_engineering_os_px/test-evidence/section-chunks/agent-task-lifecycle/chunk-02.json",
+      "stdout": "\u2714 worker registry accepts an explicit provider profile and only declared latency classes (4.2621ms)\n\u2714 canonical event bus is bounded and monotonic (5.2684ms)\n\u2714 router never selects a deterministically rejected worker (3.3767ms)\n\u2714 context compiler dedupes and honors budget (1.729ms)\n\u2714 context compiler rejects a budget smaller than the task instruction (0.4306ms)\n\u2714 context compiler reserves request message, output, and protocol tokens before selecting refs (0.2533ms)\n\u2714 context compiler rejects request reservations beyond the task budget (0.2385ms)\n\u2714 context compiler rejects a non-integer or non-finite request reservation (0.3417ms)\n\u2714 tiny librarian fallback produces visible structured classification (0.974ms)\n\u2714 completion requires execution evidence and ignores prose (2.2489ms)\n\u2139 tests 10\n\u2139 suites 0\n\u2139 pass 10\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 253.4563\n",
+      "stderr": "",
+      "execution_started": true,
+      "process_tree_terminated": true
+    },
+    {
+      "schema_version": "px.test-section-chunk-receipt/1.2",
+      "input_sha256": "daf29772843edee784cf43698423094431f35692a89a73ee9a6bd440c4d5c8d8",
+      "execution_valid": true,
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 10.454,
+      "section": "agent-task-lifecycle",
+      "chunk_id": "chunk-03",
+      "members": [
+        "tests/completion-ownership-audit.test.js"
+      ],
+      "member_count": 1,
+      "output_evidence": {
+        "stdout_sha256": "d996ba3e18d5f6d380a91624b03fbac4344c7f638116c05896be6483f894118f",
+        "stdout_bytes": 1511,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "failure_nodes": []
+      },
+      "receipt_sha256": "5aa5a3faabccdd0e1b198765c9d7f65036dc7e5702aaa945093d9bad20ccc1fe",
+      "reused": false,
+      "receipt_published": true,
+      "receipt_path": "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.agentic_engineering_os_px/test-evidence/section-chunks/agent-task-lifecycle/chunk-03.json",
+      "stdout": "\u2714 valid current-run evidence satisfies the declared requirement (6.5522ms)\n\u2714 foreign taskId cannot satisfy completion (0.4603ms)\n\u2714 foreign runId cannot satisfy completion (0.3626ms)\n\u2714 missing current run fails closed for required evidence (0.6615ms)\n\u2714 foreign current-run owner fails closed (0.4028ms)\n\u2714 out-of-run timestamp 2000-01-01T00:00:00.000Z cannot satisfy completion (0.4716ms)\n\u2714 out-of-run timestamp 2099-01-01T00:00:00.000Z cannot satisfy completion (0.3223ms)\n\u2714 out-of-run timestamp invalid cannot satisfy completion (0.3389ms)\n\u2714 conflicting duplicate identity invalidates both records regardless of order (0.4433ms)\n\u2714 identical retransmission contributes one evidence ID (1.1957ms)\n\u2714 contradictory current-run assessments cannot satisfy a requirement (0.5922ms)\n\u2714 foreign-run failure cannot veto current-run evidence (0.3066ms)\n\u2714 informational evidence does not contradict a passing assessment (1.7447ms)\n\u2714 a failed type does not veto an independently passing declared alternative (0.7298ms)\n\u2714 malformed evidence does not masquerade as a typed pass (0.5175ms)\n\u2714 actual controller completion filters current evidence (13.0196ms)\n\u2714 actual controller completion filters foreign-task evidence (1.3378ms)\n\u2714 actual controller completion filters previous-run evidence (0.8929ms)\n\u2714 actual controller completion filters contradictory evidence (0.9188ms)\n\u2139 tests 19\n\u2139 suites 0\n\u2139 pass 19\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 248.2568\n",
+      "stderr": "",
+      "execution_started": true,
+      "process_tree_terminated": true
+    },
+    {
+      "schema_version": "px.test-section-chunk-receipt/1.2",
+      "input_sha256": "74935d5f691289870307925055832fb6dc8cbababbfc71f11035ba824290e533",
+      "execution_valid": true,
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 12.281,
+      "section": "agent-task-lifecycle",
+      "chunk_id": "chunk-04",
+      "members": [
+        "tests/task-store-generation-custody.test.js"
+      ],
+      "member_count": 1,
+      "output_evidence": {
+        "stdout_sha256": "cb95a83fb1a490a10bc959103900898532c88bfec393a8651ee10b96f1d9eeb0",
+        "stdout_bytes": 2779,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "failure_nodes": []
+      },
+      "receipt_sha256": "1bf407010f7dad5cf1c7b1d712bf51f5d0756c6e5fa330c4a88ea79f674679c9",
+      "reused": false,
+      "receipt_published": true,
+      "receipt_path": "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.agentic_engineering_os_px/test-evidence/section-chunks/agent-task-lifecycle/chunk-04.json",
+      "stdout": "\u2714 registered native host persists project-owned budget history and preserves outstanding spend across restart (157.9346ms)\n\u2714 failed initial task snapshot cannot publish a usable owner or create budget state (1.9412ms)\n\u2714 legacy unbound task migration cannot adopt an existing bound budget (58.8275ms)\n\u2714 well-formed hashed native budget cannot introduce an unattributed financial owner (71.9493ms)\n\u2714 copied native task or budget state cannot adopt another physical project (124.6754ms)\n\u2714 copied native state after same-path directory replacement cannot reuse live or restarted authority (59.407ms)\n\u2714 an existing binding without native directory identity refuses without adopting a new identity (57.3656ms)\n\u2714 unavailable native directory identity cannot fall back to a pathname binding (1.2858ms)\n\u2714 missing native budget after earlier spend fences historical tasks even with a valid Memento ledger (110.4598ms)\n\u2714 a task published before known-zero enrollment stays quarantined after restart (71.5105ms)\n\u2714 competing native budget writer cannot replace a newer reservation (99.8835ms)\n\u2714 budget persistence failure prevents actual registered provider dispatch (124.3963ms)\n\u2714 native financial mutations reject unknown free owners without writes while quarantined local usage remains supported (95.1954ms)\n\u2714 workspace switch rejects new reservations while original owned settlement persists (84.7322ms)\n\u2714 valid native state takes precedence over corrupt legacy data even at registration (24.4793ms)\n\u2714 native state appearing at actual load cannot replay legacy-only tasks (27.7547ms)\n\u2714 native preexisting tasks with absent usage history are fenced while newly created tasks remain distinct (59.591ms)\n\u2714 missing-history quarantine persists and a failed persistence owner refuses further admission (0.4677ms)\n\u2714 registered production host defers project writes then publishes native task authority (49.4306ms)\n\u2714 native preparation preserves attributed legacy data and never replays it over native state (46.1602ms)\n\u2714 unattributed legacy tasks and absent or multiple project roots fail before publication (2.1378ms)\n\u2714 native corruption cannot fall back to workspace storage or replace original bytes (4.7089ms)\n\u2714 workspace switch during awaited refresh blocks provider dispatch and preserves old state (53.0105ms)\n\u2714 root changes forbid new actions while owned cancellation can settle the original run (232.5273ms)\n\u2714 actual registered host publishes the exact native run generation before adapter dispatch (121.7604ms)\n\u2714 native durable restart advances epoch and fences a real stale writer without changing bytes (39.1705ms)\n\u2139 tests 26\n\u2139 suites 0\n\u2139 pass 26\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 1992.4423\n",
+      "stderr": "",
+      "execution_started": true,
+      "process_tree_terminated": true
+    }
+  ],
+  "section_receipt": {
+    "schema_version": "px.test-section-receipt/1.2",
+    "input_sha256": "104984a0f583645ed006a0bb3ba1fa65222ac424571941cfd3553880478619cd",
+    "execution_valid": true,
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_seconds": 78.343,
+    "section": "agent-task-lifecycle",
+    "dependencies": [],
+    "command": [
+      "node",
+      "--test",
+      "tests/task-state-custody.test.js",
+      "tests/agent-harness-core.test.js",
+      "tests/completion-ownership-audit.test.js",
+      "tests/task-store-generation-custody.test.js"
+    ],
+    "cwd": "extension",
+    "chunks": [
+      {
+        "chunk_id": "chunk-01",
+        "input_sha256": "6f9af52e1aa5ac1506956d0685d37ead118e1eca51f7ac0934cb29d7238a33ec",
+        "member_count": 1,
+        "members": [
+          "tests/task-state-custody.test.js"
+        ],
+        "passed": true,
+        "timed_out": false,
+        "duration_seconds": 9.921,
+        "output_evidence": {
+          "stdout_sha256": "fb62aa2a4cd4ba0ea16d6a81b0c8087e38a1abe43088566bfe58e24f9ccdafaa",
+          "stdout_bytes": 2986,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 0,
+          "failure_nodes": []
+        },
+        "receipt_sha256": "f21ef09a00b0709ae964a1a2d21eda1c252d83d98a5abc5867af03c56bb65fc6",
+        "reused": false,
+        "execution_started": true,
+        "process_tree_terminated": true,
+        "receipt_published": true,
+        "execution_valid": true,
+        "exit_code": 0
+      },
+      {
+        "chunk_id": "chunk-02",
+        "input_sha256": "b57b8081d3794fd9d4f90b0d36cfa0a406f81dffba6d09ba0d7d6bdd595daa23",
+        "member_count": 1,
+        "members": [
+          "tests/agent-harness-core.test.js"
+        ],
+        "passed": true,
+        "timed_out": false,
+        "duration_seconds": 10.516,
+        "output_evidence": {
+          "stdout_sha256": "580604f88fc4ace6f8d724c370169d72f93d310b200b59a5d62aca6ef69fee43",
+          "stdout_bytes": 922,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 0,
+          "failure_nodes": []
+        },
+        "receipt_sha256": "07247974f52f4694ae10a2f46ffaaf234b0597a8de2f309372ed3466d1cad2c2",
+        "reused": false,
+        "execution_started": true,
+        "process_tree_terminated": true,
+        "receipt_published": true,
+        "execution_valid": true,
+        "exit_code": 0
+      },
+      {
+        "chunk_id": "chunk-03",
+        "input_sha256": "daf29772843edee784cf43698423094431f35692a89a73ee9a6bd440c4d5c8d8",
+        "member_count": 1,
+        "members": [
+          "tests/completion-ownership-audit.test.js"
+        ],
+        "passed": true,
+        "timed_out": false,
+        "duration_seconds": 10.454,
+        "output_evidence": {
+          "stdout_sha256": "d996ba3e18d5f6d380a91624b03fbac4344c7f638116c05896be6483f894118f",
+          "stdout_bytes": 1511,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 0,
+          "failure_nodes": []
+        },
+        "receipt_sha256": "5aa5a3faabccdd0e1b198765c9d7f65036dc7e5702aaa945093d9bad20ccc1fe",
+        "reused": false,
+        "execution_started": true,
+        "process_tree_terminated": true,
+        "receipt_published": true,
+        "execution_valid": true,
+        "exit_code": 0
+      },
+      {
+        "chunk_id": "chunk-04",
+        "input_sha256": "74935d5f691289870307925055832fb6dc8cbababbfc71f11035ba824290e533",
+        "member_count": 1,
+        "members": [
+          "tests/task-store-generation-custody.test.js"
+        ],
+        "passed": true,
+        "timed_out": false,
+        "duration_seconds": 12.281,
+        "output_evidence": {
+          "stdout_sha256": "cb95a83fb1a490a10bc959103900898532c88bfec393a8651ee10b96f1d9eeb0",
+          "stdout_bytes": 2779,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 0,
+          "failure_nodes": []
+        },
+        "receipt_sha256": "1bf407010f7dad5cf1c7b1d712bf51f5d0756c6e5fa330c4a88ea79f674679c9",
+        "reused": false,
+        "execution_started": true,
+        "process_tree_terminated": true,
+        "receipt_published": true,
+        "execution_valid": true,
+        "exit_code": 0
+      }
+    ],
+    "receipt_sha256": "df2513eb5b8c48058aa10df86d8f46223a90306474e6db212a99e7e8fbbc95a5"
+  },
+  "receipt_path": "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.agentic_engineering_os_px/test-evidence/sections/agent-task-lifecycle.json",
+  "receipt_published": true,
+  "secondary_errors": [],
+  "deadline_exceeded_seconds": 0,
+  "deadline_scope": "section resolution, admission, scheduling, execution and observed closure; OS calls and cleanup remain cooperative"
+}
+

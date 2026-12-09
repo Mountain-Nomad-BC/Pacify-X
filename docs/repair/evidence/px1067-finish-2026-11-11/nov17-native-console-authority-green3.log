@@ -1,0 +1,21 @@
+✔ valid native state takes precedence over corrupt legacy data even at registration (24.1357ms)
+✔ native state appearing at actual load cannot replay legacy-only tasks (19.5141ms)
+✔ native preexisting tasks with absent usage history are fenced while newly created tasks remain distinct (31.4217ms)
+✔ missing-history quarantine persists and a failed persistence owner refuses further admission (0.709ms)
+✔ registered production host defers project writes then publishes native task authority (10.3076ms)
+✔ native preparation preserves attributed legacy data and never replays it over native state (38.0523ms)
+✔ unattributed legacy tasks and absent or multiple project roots fail before publication (1.1743ms)
+✔ native corruption cannot fall back to workspace storage or replace original bytes (2.2318ms)
+✔ workspace switch during awaited refresh blocks provider dispatch and preserves old state (11.2841ms)
+✔ root changes forbid new actions while owned cancellation can settle the original run (28.1692ms)
+✔ actual registered host publishes the exact native run generation before adapter dispatch (64.4259ms)
+✔ native durable restart advances epoch and fences a real stale writer without changing bytes (35.8584ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 402.7038
+

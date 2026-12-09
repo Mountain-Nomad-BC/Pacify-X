@@ -1,0 +1,10 @@
+from pathlib import Path
+def show(f, a, b):
+    s=Path(f).read_text(encoding="utf-8").splitlines()
+    print("="*92); print(f, "lines", len(s))
+    for n in range(a, min(b, len(s))+1): print(f"{n:5d}| {s[n-1][:125]}")
+show("tests/test_file_lock_thread_custody.py",36,48)
+show("tests/test_gemini_protocol.py",62,74)
+show("tests/test_gremlin_composition.py",138,150)
+show("tests/test_tie_fusion.py",132,144)
+show("tests/test_workflow_worker.py",134,146)

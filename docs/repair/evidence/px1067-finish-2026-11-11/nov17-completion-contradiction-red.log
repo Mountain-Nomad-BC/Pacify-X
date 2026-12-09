@@ -1,0 +1,49 @@
+✔ valid current-run evidence satisfies the declared requirement (4.4033ms)
+✔ foreign taskId cannot satisfy completion (0.2916ms)
+✔ foreign runId cannot satisfy completion (0.223ms)
+✔ missing current run fails closed for required evidence (0.4119ms)
+✔ foreign current-run owner fails closed (0.2686ms)
+✔ out-of-run timestamp 2000-01-01T00:00:00.000Z cannot satisfy completion (0.2515ms)
+✔ out-of-run timestamp 2099-01-01T00:00:00.000Z cannot satisfy completion (0.1955ms)
+✔ out-of-run timestamp invalid cannot satisfy completion (0.2778ms)
+✔ conflicting duplicate identity invalidates both records regardless of order (0.3289ms)
+✔ identical retransmission contributes one evidence ID (0.9214ms)
+✖ contradictory current-run assessments cannot satisfy a requirement (0.9805ms)
+✔ foreign-run failure cannot veto current-run evidence (1.1784ms)
+✔ informational evidence does not contradict a passing assessment (0.2168ms)
+✔ malformed evidence does not masquerade as a typed pass (0.3739ms)
+✔ actual controller completion filters current evidence (11.2825ms)
+✔ actual controller completion filters foreign-task evidence (0.7803ms)
+✔ actual controller completion filters previous-run evidence (0.6245ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 16
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 330.3388
+
+✖ failing tests:
+
+test at tests\completion-ownership-audit.test.js:37:1
+✖ contradictory current-run assessments cannot satisfy a requirement (0.9805ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\completion-ownership-audit.test.js:42:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+

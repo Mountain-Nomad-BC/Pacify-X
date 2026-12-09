@@ -1,0 +1,46 @@
+{
+ "approval_created": false,
+ "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+ "candidate_calls": [
+  {
+   "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects",
+   "expression": "execution_context.deadline_utc.replace(\"Z\", \"+00:00\")",
+   "line": 148
+  }
+ ],
+ "current_sha256": "dcdc43e6f9bcc2b3dfb03a9f6554ff9052245d166c3dbbff12b9ed7e97d35f9e",
+ "existing_predicate_evidence": null,
+ "historical_authority": {
+  "classification": "exempt",
+  "reason": "read_only_probe",
+  "sha256": "31276f2af267286c1d47a80ec88a413e537cf12c08efd5bc2a389b441e0de6f4"
+ },
+ "imports": [
+  "from .execution_context import ExecutionContext",
+  "from .gremlin.enrollment import ContainmentRequired, require_containment_proof",
+  "from .group_provider_adapters import GroupProviderBinding, RemoteGroupProviderBinding",
+  "from .model_group_preparation import MemberExecutionInput, context_sha256",
+  "from .model_protocol import CanonicalModelRequest",
+  "from .provider_gateway import ProviderInvocationError, ProviderRequest, execute_provider_request",
+  "from .remote_member_execution import execute_local_custodied_member",
+  "from .remote_member_execution import execute_remote_member",
+  "from .remote_model_attachment import RemoteModelAttachment",
+  "from __future__ import annotations",
+  "from datetime import datetime, timezone",
+  "from typing import Callable, Mapping",
+  "import json"
+ ],
+ "in_retained_unresolved_set": true,
+ "package": "fresh-pins/runtime__member_execution",
+ "producer": "runtime/member_execution.py",
+ "required_review": [
+  "Read complete source and called mutation helpers; do not equate imports with delegation.",
+  "Account for every durable/temp/reclamation effect and negative/error path.",
+  "Establish destination authority independently of the writer.",
+  "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+ ],
+ "review_status": "NOT_REVIEWED",
+ "superseded": true,
+ "superseded_reason": "Producer left the census population when a str.replace false positive was repaired. The package is retained for provenance and must not be presented as actionable.",
+ "superseded_utc": "2026-11-05"
+}

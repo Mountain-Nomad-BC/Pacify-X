@@ -1,0 +1,48 @@
+import sys
+sys.path.insert(0,'C:/Users/Ben/Documents/bootstrap_project/Pacify-X')
+import pytest
+from runtime.cancellation_scope import build_scope,resolve_control,CancellationScopeError
+
+@pytest.mark.parametrize('state,target',[('cancelled','cancelled'),('paused','paused')])
+def test_stable_child_control_reaches_running_root_and_sibling(state,target):
+    scope=build_scope('scope','project','root',('child','sibling'))
+    result=resolve_control(scope,{'root':'running','child':state,'sibling':'running'})
+    assert result['requested_control']==target
+    assert result['adopt']=={'root':target,'sibling':target}
+    assert 'child' not in result['adopt']
+    assert result['authority_granted'] is False
+
+def test_cancelled_child_outranks_other_child_pause_request():
+    scope=build_scope('scope','project','root',('cancelled-child','pausing-child'))
+    result=resolve_control(scope,{'root':'running','cancelled-child':'cancelled','pausing-child':'pause_requested'})
+    assert result['requested_control']=='cancelled'
+    assert result['adopt']=={'root':'cancelled','pausing-child':'cancelled'}
+
+@pytest.mark.parametrize('state,target',[('cancel_requested','cancelled'),('interrupted','cancelled'),('pause_requested','paused')])
+def test_requested_controls_keep_existing_positive_path(state,target):
+    scope=build_scope('scope','project','root',('child',))
+    result=resolve_control(scope,{'root':'running','child':state})
+    assert result['requested_control']==target
+    assert result['adopt']['root']==target
+
+def test_cancelled_root_is_never_resurrected_by_child_pause():
+    scope=build_scope('scope','project','root',('child',))
+    result=resolve_control(scope,{'root':'cancelled','child':'pause_requested'})
+    assert 'root' not in result['adopt']
+    assert 'root' in result['terminal_members']
+
+def test_no_requested_control_keeps_running_members_unchanged():
+    scope=build_scope('scope','project','root',('child',))
+    result=resolve_control(scope,{'root':'running','child':'running'})
+    assert result['requested_control'] is None and result['adopt']=={}
+
+def test_expired_deadline_cancels_running_members():
+    scope=build_scope('scope','project','root',('child',))
+    result=resolve_control(scope,{'root':'running','child':'running'},now_utc='2026-11-16T12:00:00Z',deadline_utc='2026-11-16T11:59:59Z')
+    assert result['adopt']=={'root':'cancelled','child':'cancelled'}
+    assert result['deadline_expired'] is True
+
+def test_foreign_scope_member_cannot_inject_control():
+    scope=build_scope('scope','project','root',('child',))
+    with pytest.raises(CancellationScopeError,match='exact scope membership'):
+        resolve_control(scope,{'root':'running','child':'running','foreign':'cancelled'})

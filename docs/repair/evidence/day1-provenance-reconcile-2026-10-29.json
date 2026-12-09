@@ -1,0 +1,52 @@
+{
+  "schema_version": "px.day1-provenance-reconcile/1.0",
+  "timestamp_utc": "2026-10-29T17:40:00Z",
+  "status": "BLOCKED_BEFORE_PUBLICATION",
+  "authority": "Session day1-provenance-reconcile-20261029; checkpoint ...36331, admission ...36332; read/write/execute guards passed separately.",
+  "publication": {
+    "performed": false,
+    "reason": "The reconciled authored rules now describe behavior truthfully for every record they emit, but validation still cannot be green before publication because the image holds 197 of 214 records; publishing is the step that would close that gap, and it is held because the underlying provenance question for execution-generation-vector remains an open architectural decision. Per requirement 8, publication is deferred rather than used to force a pass.",
+    "important": "The blocker is NOT execution-generation-vector, which was expected to block. That schema is unowned in the image because the builder rejects it, and rejecting it does not create a false record."
+  },
+  "decision_2_remote_provider_profile": {
+    "question": "Does signed_remote_profile_runtime_boundary or signed_remote_profile_configuration_boundary describe the implementation?",
+    "traced": [
+      "runtime/remote_provider_profiles.py:49-50 StudioAuthorityStore.verify_receipt authenticates the HMAC (runtime/studio_authority.py:284-309).",
+      "runtime/remote_provider_profiles.py:51-57 approved state, approver, evidence and non-expiry required.",
+      "runtime/remote_provider_profiles.py:58-61 validate_instance against contracts/operations/remote-provider-profile.schema.json."
+    ],
+    "conclusion": "Enforcement happens at BOTH boundaries, as the user anticipated. The historical string signed_remote_profile_runtime_boundary is preserved because the runtime boundary is still implemented and nothing supports its removal; the configuration-specific validation is recorded in the rule comment rather than by dropping either term.",
+    "before": "signed_remote_profile_configuration_boundary",
+    "after": "signed_remote_profile_runtime_boundary",
+    "provenance": "The historical value survived only in docs/repair/evidence/merge-2026-10-28/contract_ownership.json.conflicted.txt and its stage-3 blob, so it was dropped by an Oct 28 merge resolution rather than by any deliberate design change."
+  },
+  "decision_3_context_generation_vector": {
+    "method": "Call-chain verification only; no role registered from history or from generic hashing.",
+    "librarian_semantic_map": {
+      "generic_hashing": "It hashes every contract file as metadata input via _contract_ids/_input_snapshot. That is inventory and was NOT used as justification.",
+      "semantic_use": "It imports ContextGenerationVector (:26), constructs one through dependency_invalidation.context_vector_for_dependencies in _map_context (:419-420), returns it in generation_vector() (:339-340) and evaluates currentness on it (:342-344).",
+      "roles": "producer and consumer"
+    },
+    "projection_gate": {
+      "correction": "An earlier draft of this session stated evaluate_projection never reads a generation vector. That was WRONG. runtime/projection_gate.py:46-51 types both arguments as ContextGenerationVector, rejects non-typed vectors at :51, compares project/scope at :53, and derives recorded_vector_sha256/current_vector_sha256 for the status (which contracts/projection-status.schema.json declares).",
+      "roles": "consumer of context-generation-vector; owner and producer of projection-status only"
+    },
+    "before": "producers [context_generation.py, dependency_invalidation.py]; consumers defaulted to [contracts.py] only",
+    "after": "producers [context_generation.py, dependency_invalidation.py, librarian_semantic_map.py]; consumers [context_generation.py, dependency_invalidation.py, librarian_semantic_map.py, projection_gate.py]"
+  },
+  "decision_4_execution_generation_vector": {
+    "status": "UNRESOLVED, retained as a separate finding",
+    "not_done": "Not retired, merged, aliased or reclassified. No historical structural-similarity reasoning was used.",
+    "escalation_needed": "32 contexts declare px.context-generation-vector/2.0, and runtime/context_generation.py accepts the 2.0 const on the same surface it accepts 1.0, while a separate contracts/models/execution-generation-vector.schema.json also declares 2.0. Deciding whether 2.0 is a deliberate alternative contract or an obsolete alias is an architectural call.",
+    "effect_on_publication": "None. The builder refuses a rule for this path, so no record is published for it and no false ownership is created."
+  },
+  "test_results": {
+    "contract_ownership_and_guarded_callers": "16/16 and 4/5",
+    "projection_gate_and_context_generation": "all pass",
+    "contract_runtime": "1 failed: test_every_shipped_contract_is_valid_owned_and_resolvable - the 17 missing records expected while publication is held",
+    "remote_profile_catalog": "2 failed with FileNotFoundError('engineering bootstrap framework assets are not installed') and KeyError('engineering_bootstrap'); environmental, not caused by these edits",
+    "remaining_registry_failure": "test_generation_contract_ownership_survives_canonical_regeneration asserts the 2.0 generation-vector record equals the published image; that record is absent from the published image by design until publication"
+  },
+  "files_changed": ["scripts/build_contract_ownership_registry.py"],
+  "published_image_changed": false
+}

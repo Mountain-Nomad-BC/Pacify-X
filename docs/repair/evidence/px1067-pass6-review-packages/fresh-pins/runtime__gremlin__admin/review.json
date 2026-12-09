@@ -1,0 +1,46 @@
+{
+  "producer": "runtime/gremlin/admin.py",
+  "current_sha256": "4792f40c2f1e64af47f599848156ce40f9c1c263b812e893095ddfb74ed5d4ed",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "read_only_classifier",
+    "sha256": "5fdbb0fb70ea0426f49dd7220dd1b51632b80c0feb4bb009e2d1402678ee56cd"
+  },
+  "imports": [
+    "from ..json_io import bounded_canonical_json_bytes",
+    "from __future__ import annotations",
+    "from dataclasses import asdict, dataclass, replace",
+    "from datetime import datetime, timedelta, timezone",
+    "import hashlib",
+    "import hmac"
+  ],
+  "candidate_calls": [
+    {
+      "line": 83,
+      "expression": "replace(authorization, signature=digest)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 87,
+      "expression": "str(value).replace(\"Z\", \"+00:00\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 121,
+      "expression": "self.expires_at_utc.replace(\"Z\", \"+00:00\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/runtime__gremlin__admin",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

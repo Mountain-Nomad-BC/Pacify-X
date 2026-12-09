@@ -1,0 +1,123 @@
+#!/usr/bin/env python
+"""Resolve operational gap ledger delta orphan by rebuilding checkpoint without delta.
+
+When a delta is missing but the head references it, the safest governed repair is:
+1. Reload all events from the jsonl (the primary source of truth)
+2. Rebuild a full snapshot with all events
+3. Clear the delta_projection (since we don't have the missing delta)
+4. Write a new head.json with the full snapshot checkpoint
+
+This restores the invariant: every referenced delta exists, or no delta is referenced.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+
+def _digest(value: object) -> str:
+    """Compute canonical SHA256 digest of a value (from operational_gap_ledger.py)."""
+    canonical = json.dumps(
+        value, sort_keys=True, ensure_ascii=False, separators=(",", ":")
+    ).encode("utf-8")
+    return hashlib.sha256(canonical).hexdigest()
+
+
+def main() -> int:
+    """Rebuild checkpoint to resolve dangling delta reference."""
+    root = Path.cwd()
+    registry = root / "registry"
+    
+    head_path = registry / "operational_gap_ledger.head.json"
+    jsonl_path = registry / "operational_gap_ledger.jsonl"
+    snapshot_path = registry / "operational_gap_ledger.snapshot.json"
+    
+    if not head_path.exists():
+        print(f"ERROR: No head file at {head_path}", file=sys.stderr)
+        return 1
+    if not jsonl_path.exists():
+        print(f"ERROR: No jsonl source at {jsonl_path}", file=sys.stderr)
+        return 1
+    
+    # Load current head to preserve metadata
+    head = json.loads(head_path.read_text(encoding="utf-8"))
+    
+    # Check if delta is referenced but missing
+    delta_projection = head.get("delta_projection")
+    if not delta_projection:
+        print("OK: No delta projection in head; nothing to repair")
+        return 0
+    
+    delta_path_str = delta_projection.get("path")
+    delta_path = registry / delta_path_str.replace("/", "\\")
+    
+    if delta_path.exists():
+        print(f"OK: Referenced delta exists at {delta_path}")
+        return 0
+    
+    print(f"Dangling delta reference: {delta_path_str}")
+    print(f"Rebuilding checkpoint without delta projection...")
+    
+    # Load all events from jsonl
+    events = []
+    with jsonl_path.open("r", encoding="utf-8") as f:
+        for line in f:
+            if line.strip():
+                try:
+                    event = json.loads(line)
+                    events.append(event)
+                except json.JSONDecodeError as e:
+                    print(f"ERROR: Could not decode event: {e}", file=sys.stderr)
+                    return 1
+    
+    print(f"Loaded {len(events)} events from jsonl")
+    
+    # Rebuild full snapshot
+    snapshot = {
+        "schema_version": "px.operational-gap-ledger-snapshot/1.0",
+        "event_count": len(events),
+        "events": events,
+        "head_event_sha256": events[-1].get("event_sha256") if events else "0" * 64,
+        "ledger_size_bytes": sum(len(json.dumps(e, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) + 1 for e in events),
+    }
+    
+    # Write snapshot
+    snapshot_path.write_text(
+        json.dumps(snapshot, sort_keys=True, ensure_ascii=False, indent=2),
+        encoding="utf-8"
+    )
+    print(f"Wrote snapshot with {len(events)} events")
+    
+    # Rebuild head WITHOUT delta projection
+    new_head = {
+        "schema_version": head.get("schema_version", "px.operational-gap-ledger/1.0"),
+        "checkpoint_id": head.get("checkpoint_id"),
+        "created_utc": head.get("created_utc"),
+        "current_projection_sha256": _digest(snapshot),
+    }
+    
+    # Copy metadata fields from original head
+    for field in ["dashboard", "verification_basis", "previous_checkpoint_sha256"]:
+        if field in head:
+            new_head[field] = head[field]
+    
+    # Compute checkpoint hash
+    new_head["checkpoint_sha256"] = _digest({k: v for k, v in new_head.items() if k != "checkpoint_sha256"})
+    
+    # Write new head
+    head_path.write_text(
+        json.dumps(new_head, sort_keys=True, ensure_ascii=False, indent=2),
+        encoding="utf-8"
+    )
+    print(f"Wrote new head without delta projection")
+    print(f"Checkpoint SHA256: {new_head['checkpoint_sha256']}")
+    
+    print(f"SUCCESS: Checkpoint rebuilt and orphaned delta reference resolved")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,99 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+______ test_current_realization_build_install_and_authenticated_readback ______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-uc3fb2d4/pytest-of-Ben/pytest-0/test_current_realization_build0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000020832CAAB10>
+
+    def test_current_realization_build_install_and_authenticated_readback(tmp_path, monkeypatch):
+        from types import SimpleNamespace
+        from runtime.release_process_custody import require_release_admission
+        from scripts import run_release_candidate as driver
+        from scripts.run_release_stage_owner import private_installation_root, observe_completed_stages
+        stage, automation, path, effects, calls, authority, gap = _current_realization_fixture(tmp_path, monkeypatch)
+        before_config=path.read_bytes();governance=driver.LedgerCampaignGovernance(automation,gap)
+        package_admission=governance.admit('package');monkeypatch.setenv('PX_RELEASE_ADMISSION_EVENT_ID',package_admission['event_id'])
+        effects.execute('package',stage);effects.verify('package',stage)
+        observed=Config.load(path)
+        assert observed.artifact_state == 'observed_current' and observed.install_state == 'planned'
+        assert observed.artifact_sha256 == hashlib.sha256(stage.artifact.read_bytes()).hexdigest()
+        package_path=stage.evidence_dir/f'{stage.candidate_id}-package.json';original=package_path.read_bytes()
+        signed=json.loads(original);assert signed['artifact_rebuilt'] is True and signed['artifact_touched'] is True
+        unsigned=dict(signed);unsigned.pop('authentication');package_path.write_text(json.dumps(unsigned))
+        with pytest.raises(PermissionError):Config.load(path)
+        package_path.write_bytes(original)
+        wrong=authority.verify_receipt(signed);wrong['claim_id']='unrelated-native-claim'
+        package_path.write_text(json.dumps(authority.sign_receipt(wrong)))
+        with pytest.raises(OwnerBlocked,match='native stage/source'):Config.load(path)
+        package_path.write_bytes(original)
+>       install_admission=governance.admit('install');monkeypatch.setenv('PX_RELEASE_ADMISSION_EVENT_ID',install_admission['event_id'])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_release_stage_owner.py:1310: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\run_release_candidate.py:1477: in admit
+    event = append_event(
+runtime\operational_gap_ledger.py:3992: in append_event
+    return append_events(
+runtime\operational_gap_ledger.py:3821: in append_events
+    event, current, encoded = _prepare_event(
+runtime\operational_gap_ledger.py:3590: in _prepare_event
+    _validate_work_admission_append(current, prepared_payload)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+current = {'card_relationships': [], 'cards': {'PX-OS-9001': {'annotation_count': 0, 'annotations': [], 'assigned_owner': 'codex...ry', 'blockers': [], ...}}, 'closed_admission_event_id_sha256s': [], 'created_utc': '2026-11-14T12:45:20.582180Z', ...}
+payload = {'gap_id': 'PX-OS-9001', 'checkpoint_event_id': 'gap-event:custody-guard-fixture:000000000003', 'session_id': 'release...rity': 'Run the disposable-unit-release install owner exactly once inside the registered release campaign order.', ...}
+
+    def _validate_work_admission_append(
+        current: Mapping[str, Any], payload: Mapping[str, Any]
+    ) -> None:
+        """Allow concurrent reads, but retain one mutating owner per active gap.
+    
+        This is deliberately an append-time check instead of a projection rule so
+        historical ledgers containing the defect remain readable and repairable.
+        Bounded sessions remain active across same-gap checkpoints until explicitly
+        closed; legacy single-effect admissions remain active only at their exact
+        checkpoint.
+        """
+    
+        gap_id = str(payload.get("gap_id") or "")
+        checkpoint_event_id = str(payload.get("checkpoint_event_id") or "")
+        new_effects = _work_admission_effects(payload)
+        new_is_mutating = bool(new_effects & _MUTATING_WORK_EFFECTS)
+        closures = current.get("work_session_closures", [])
+        closed_admission_ids = {
+            str(item.get("admission_event_id") or "")
+            for item in closures
+            if isinstance(item, Mapping)
+        }
+        closed_admission_hashes = set(map(
+            str, current.get("closed_admission_event_id_sha256s", [])
+        ))
+        for existing in current.get("work_admissions", []):
+            if not isinstance(existing, Mapping) or existing.get("gap_id") != gap_id:
+                continue
+            is_session = isinstance(existing.get("effect_scopes"), list)
+            if is_session:
+                existing_id = str(existing.get("event_id") or "")
+                if (
+                    existing_id in closed_admission_ids
+                    or _text_sha256(existing_id) in closed_admission_hashes
+                ):
+                    continue
+            elif existing.get("checkpoint_event_id") != checkpoint_event_id:
+                continue
+            existing_is_mutating = bool(
+                _work_admission_effects(existing) & _MUTATING_WORK_EFFECTS
+            )
+            if new_is_mutating or existing_is_mutating:
+>               raise ValueError(
+                    "mutating work admission conflicts with an open admission "
+                    "for the active gap"
+                )
+E               ValueError: mutating work admission conflicts with an open admission for the active gap
+
+runtime\operational_gap_ledger.py:3334: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_release_stage_owner.py::test_current_realization_build_install_and_authenticated_readback
+1 failed, 54 deselected in 2.52s
+

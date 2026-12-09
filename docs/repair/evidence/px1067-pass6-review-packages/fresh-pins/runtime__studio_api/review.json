@@ -1,0 +1,65 @@
+{
+  "producer": "runtime/studio_api.py",
+  "current_sha256": "4fb48c3cae636257f9465e6d5aff761022d6bd7db47f3ccb40fd2bd3ffdfba7d",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "leased",
+    "reason": "canonical_lease_intent_owner",
+    "sha256": "61f742b864ecee42a4b4e003f583edc626d938e5a1634bd060a6bc5b9056f402"
+  },
+  "imports": [
+    "from .agent_builder import AgentBuilderGraph, agent_builder_graph_from_mapping, agent_builder_graph_from_spec, assert_agent_builder_graph_matches_spec, normalize_agent_editor_layout",
+    "from .agent_runtime import AgentRuntimeController",
+    "from .gremlin.host_configuration import CONFIGURATION_RELATIVE, load_configured_gremlin_runtime, resolve_recovery_verifier_from_environment",
+    "from .json_io import decode_json_object, validate_json_value",
+    "from .knowledge_core_controller import KnowledgeCoreController",
+    "from .knowledge_foundry import foundry_candidate_from_mapping, validate_retained_foundry_candidate",
+    "from .numeric_inputs import bounded_integer, finite_number",
+    "from .paths import framework_root",
+    "from .skill_studio import SkillStudio, _component",
+    "from .studio_authority import StudioAuthorityStore",
+    "from .studio_models import AgentSpec, CapabilityBinding, EffectGrant, SkillPackage, WorkflowDefinition, WorkflowEdge, WorkflowNode, WorkflowPort, allocate_studio_version, canonical_bytes, digest, require_initial_studio_identity, studio_identity_absence, StudioVersionConflict",
+    "from .studio_protocol import ALL_STUDIO_OPERATIONS, STUDIO_KINDS, require_studio_operation",
+    "from .studio_run_control import DurableRunControl",
+    "from .workflow_studio import WorkflowStudio",
+    "from __future__ import annotations",
+    "from dataclasses import asdict",
+    "from pathlib import Path",
+    "from typing import Any, Mapping",
+    "import argparse",
+    "import base64",
+    "import hashlib",
+    "import json",
+    "import math",
+    "import re",
+    "import sys"
+  ],
+  "candidate_calls": [
+    {
+      "line": 584,
+      "expression": "_text(node[\"failure_policy\"]).strip().lower().replace(\"_\", \"-\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1509,
+      "expression": "sys.stderr.write(\n            json.dumps(envelope, sort_keys=True, separators=(\",\", \":\")) + \"\\n\"\n        )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1527,
+      "expression": "sys.stderr.write(\n            json.dumps(envelope, sort_keys=True, separators=(\",\", \":\")) + \"\\n\"\n        )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/runtime__studio_api",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

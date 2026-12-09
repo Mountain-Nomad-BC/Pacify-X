@@ -1,0 +1,62 @@
+[
+  {
+    "scenario": "active",
+    "phase": "seed",
+    "exit_code": 0,
+    "stdout": "{\"phase\":\"seed\",\"scenario\":\"active\",\"pid\":19720,\"run\":{\"schemaVersion\":\"px.agent-run/1.0\",\"epoch\":1,\"revision\":2,\"runId\":\"run-e1936b17-c708-4886-a81e-2f8294c19001\",\"taskId\":\"task-643ffa59-8931-4e55-9458-e72d5d8117eb\",\"createdAt\":\"2026-10-30T01:17:25.728Z\",\"updatedAt\":\"2026-10-30T01:17:25.741Z\",\"status\":\"running\",\"dispatchMode\":\"mesh\",\"dispatchPending\":true,\"activeWorkerId\":null,\"providerSessionRef\":null,\"routeHistory\":[],\"round\":0,\"lastError\":null}}\n",
+    "stderr": "",
+    "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\resume10\\owned\\cleanup-receipts\\process-1b2ff271fc9f414b855969a7a7f2bcc7.json",
+    "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-day1-owned\\pacifyx-pj98mkzm\\pacifyx-6eu5yfi0",
+    "tree_closed": true
+  },
+  {
+    "scenario": "active",
+    "phase": "verify",
+    "exit_code": 0,
+    "stdout": "{\"phase\":\"verify\",\"scenario\":\"active\",\"pid\":27276,\"epoch\":2,\"calls\":0,\"recoveryRequired\":true}\n",
+    "stderr": "",
+    "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\resume10\\owned\\cleanup-receipts\\process-7e6c2b4f09ee42c5b114a8c3452163c5.json",
+    "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-day1-owned\\pacifyx-pj98mkzm\\pacifyx-6eu5yfi0",
+    "tree_closed": true
+  },
+  {
+    "scenario": "active",
+    "phase": "verify",
+    "exit_code": 0,
+    "stdout": "{\"phase\":\"verify\",\"scenario\":\"active\",\"pid\":22244,\"epoch\":3,\"calls\":0,\"recoveryRequired\":true}\n",
+    "stderr": "",
+    "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\resume10\\owned\\cleanup-receipts\\process-9415c41753994e2ea36d4b4c39e3c9f6.json",
+    "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-day1-owned\\pacifyx-pj98mkzm\\pacifyx-6eu5yfi0",
+    "tree_closed": true
+  },
+  {
+    "scenario": "cancelled",
+    "phase": "seed",
+    "exit_code": 0,
+    "stdout": "{\"phase\":\"seed\",\"scenario\":\"cancelled\",\"pid\":27272,\"run\":{\"schemaVersion\":\"px.agent-run/1.0\",\"epoch\":1,\"revision\":3,\"runId\":\"run-e3571dee-a544-4b00-9c6b-ae5337185fe3\",\"taskId\":\"task-926d2ca8-3d74-49f2-820c-b38a3bd8d548\",\"createdAt\":\"2026-10-30T01:17:27.580Z\",\"updatedAt\":\"2026-10-30T01:17:27.603Z\",\"status\":\"cancelled\",\"dispatchMode\":\"mesh\",\"dispatchPending\":true,\"activeWorkerId\":null,\"providerSessionRef\":null,\"routeHistory\":[],\"round\":0,\"lastError\":\"Cancellation requested by operator.\"}}\n",
+    "stderr": "",
+    "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\resume10\\owned\\cleanup-receipts\\process-450f898ff07043e3b551683dc60c9b25.json",
+    "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-day1-owned\\pacifyx-pj98mkzm\\pacifyx-oibwuxuc",
+    "tree_closed": true
+  },
+  {
+    "scenario": "cancelled",
+    "phase": "verify",
+    "exit_code": 0,
+    "stdout": "{\"phase\":\"verify\",\"scenario\":\"cancelled\",\"pid\":26300,\"epoch\":2,\"calls\":0,\"recoveryRequired\":true}\n",
+    "stderr": "",
+    "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\resume10\\owned\\cleanup-receipts\\process-6ca06b4f313c4d2ebab3813129f41104.json",
+    "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-day1-owned\\pacifyx-pj98mkzm\\pacifyx-oibwuxuc",
+    "tree_closed": true
+  },
+  {
+    "scenario": "cancelled",
+    "phase": "verify",
+    "exit_code": 0,
+    "stdout": "{\"phase\":\"verify\",\"scenario\":\"cancelled\",\"pid\":19024,\"epoch\":3,\"calls\":0,\"recoveryRequired\":true}\n",
+    "stderr": "",
+    "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\resume10\\owned\\cleanup-receipts\\process-19ad64dd001d47aa86800cbb46d5d8d4.json",
+    "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-day1-owned\\pacifyx-pj98mkzm\\pacifyx-oibwuxuc",
+    "tree_closed": true
+  }
+]

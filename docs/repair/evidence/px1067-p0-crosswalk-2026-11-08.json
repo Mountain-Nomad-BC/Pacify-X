@@ -1,0 +1,1280 @@
+{
+  "buckets": {
+    "delegation_owner_stale": [
+      "scripts/build_artifact_reachability.py",
+      "scripts/build_historical_external_references.py",
+      "scripts/build_provider_route_index.py",
+      "scripts/build_python_surface_ownership.py",
+      "scripts/build_registry_envelope_inventory.py",
+      "scripts/build_test_group_index.py"
+    ],
+    "no_pin": [
+      "runtime/confined_output.py",
+      "runtime/gremlin/recovery_verifier_console.py",
+      "runtime/model_protocol_translate.py",
+      "runtime/secure_publish.py",
+      "scripts/inventory_repair_reconciliation.py",
+      "scripts/repair_operational_gap_ledger_delta.py",
+      "scripts/resolve_operational_gap_ledger_orphan.py"
+    ],
+    "predicate_rejected": [
+      "runtime/gremlin/deviation.py",
+      "runtime/release_process_custody.py",
+      "runtime/semantic_code_service.py",
+      "runtime/semantic_lsp_transport.py",
+      "scripts/admit_semantic_ownership.py",
+      "scripts/assemble_operational_control_evidence.py",
+      "scripts/audit_validations_tree.py",
+      "scripts/benchmark_operational_gap_ledger.py",
+      "scripts/bootstrap_operational_gap_ledger.py",
+      "scripts/build_claims.py",
+      "scripts/build_completion_status.py",
+      "scripts/build_cybersecurity_provider_registry.py",
+      "scripts/build_operation_health_snapshot.py",
+      "scripts/build_operational_control_proof_matrix.py",
+      "scripts/build_pxos102_automation_config.py",
+      "scripts/build_pxos103_automation_config.py",
+      "scripts/build_python_dependency_ownership.py",
+      "scripts/build_typed_operational_surface_inventory.py",
+      "scripts/declare_plan_corpus_count_owners.py",
+      "scripts/extract_structured_text.py",
+      "scripts/inventory/build_archive_inventory.py",
+      "scripts/map_archives.py",
+      "scripts/migrate_px_skills.py",
+      "scripts/migrate_resource_ledger.py",
+      "scripts/migrate_resource_storage_v3.py",
+      "scripts/migration/admit_capability_mining_skills.py",
+      "scripts/migration/extract_behavior_contracts.py",
+      "scripts/migration/sync_skill_packaging.py",
+      "scripts/prove_envelope_count_invariant.py",
+      "scripts/px_install.py",
+      "scripts/reconcile_active_capability_hashes.py",
+      "scripts/reconcile_capability_map.py",
+      "scripts/reconcile_declared_tool_hashes.py",
+      "scripts/reconcile_nested_skill_source_hashes.py",
+      "scripts/reconcile_punch_card_evidence.py",
+      "scripts/reconcile_reference_candidate_admission.py",
+      "scripts/reconcile_skill_contract_links.py",
+      "scripts/reconcile_skill_lifecycle_states.py",
+      "scripts/record_recovery_round.py"
+    ],
+    "reviewed_stale": [
+      "runtime/agent_fleet_controls.py",
+      "runtime/airllm_runtime.py",
+      "runtime/capability_routing.py",
+      "runtime/cli.py",
+      "runtime/completion_controls.py",
+      "runtime/contracts.py",
+      "runtime/coverage_assurance.py",
+      "runtime/evidence_custody.py",
+      "runtime/execution_placement.py",
+      "runtime/gremlin/admin.py",
+      "runtime/gremlin/containment.py",
+      "runtime/isolated_sandbox.py",
+      "runtime/knowledge_foundry.py",
+      "runtime/librarian_answer.py",
+      "runtime/llama_cpp_capabilities.py",
+      "runtime/memory_intelligence.py",
+      "runtime/operational_gap_ledger.py",
+      "runtime/personal_record_store.py",
+      "runtime/plan_registry.py",
+      "runtime/process_supervisor.py",
+      "runtime/project_control_plane.py",
+      "runtime/project_intelligence.py",
+      "runtime/provider_gateway.py",
+      "runtime/recovery.py",
+      "runtime/release_artifacts.py",
+      "runtime/release_boundary.py",
+      "runtime/release_campaign.py",
+      "runtime/release_certification.py",
+      "runtime/release_preflight.py",
+      "runtime/release_repository_context.py",
+      "runtime/remote_service_protocols.py",
+      "runtime/retrieval_generation.py",
+      "runtime/semantic_authored_sources.py",
+      "runtime/semantic_prefreeze_census.py",
+      "runtime/semantic_surfaces.py",
+      "runtime/skill_studio.py",
+      "runtime/studio_api.py",
+      "runtime/studio_worker_launch.py",
+      "runtime/test_profiles.py",
+      "runtime/test_runner.py",
+      "runtime/tool_intake.py",
+      "runtime/transcript_analysis.py",
+      "runtime/verification_inputs.py",
+      "scripts/archive_committed_wal.py",
+      "scripts/archive_project_map_history.py",
+      "scripts/audit_source_archive.py",
+      "scripts/benchmark_local_models.py",
+      "scripts/benchmark_model_routes.py",
+      "scripts/build_cognitive_index.py",
+      "scripts/build_release_successor_configs.py",
+      "scripts/certify_local_model_profiles.py",
+      "scripts/clean_source_export.py",
+      "scripts/close_out_gap_dispositions.py",
+      "scripts/generated_dependency_graph.py",
+      "scripts/inventory/build_file_inventory.py",
+      "scripts/inventory/merge_inventory_partitions.py",
+      "scripts/pre_candidate_hygiene.py",
+      "scripts/record_custody_correction.py",
+      "scripts/record_gap_0008_provenance.py",
+      "scripts/record_gap_completion_evidence.py",
+      "scripts/record_gap_completion_evidence_2.py",
+      "scripts/record_gap_dispositions.py",
+      "scripts/regenerate_projections.py",
+      "scripts/run_installed_operational_owner.py",
+      "scripts/run_release_candidate.py",
+      "scripts/run_release_stage_owner.py",
+      "scripts/split_gap_0010.py",
+      "scripts/verify_release_publication.py"
+    ]
+  },
+  "rows": [
+    {
+      "detail": {
+        "classification": "leased",
+        "live": "95cb0d0e9130c6f92254d71d37faa083a1e5e6c2aaae720d0f9be384ea5687fc",
+        "pinned": "86f2a11bbd34aba738d2809d7f6915b21175cdb625f05eeabe54fe2dc64269ed"
+      },
+      "live_sha256": "95cb0d0e9130c6f92254d71d37faa083a1e5e6c2aaae720d0f9be384ea5687fc",
+      "path": "runtime/agent_fleet_controls.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "04e478f982a487c557882aea203005683675915d268edbf7483478a01f4ec387",
+        "pinned": "5e79bdda1d44cb65e5f3796af734bc7802fe5dadef060ffb185264dff4a68512"
+      },
+      "live_sha256": "04e478f982a487c557882aea203005683675915d268edbf7483478a01f4ec387",
+      "path": "runtime/airllm_runtime.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "leased",
+        "live": "1651e6b532ce785ea3982dc9648b675162fca2700902a90beb34c107ed1d61d3",
+        "pinned": "f32d12baa354be924e275f6d4c0ab8c49be4ecc45cf0fcd51a02be7ee43a8514"
+      },
+      "live_sha256": "1651e6b532ce785ea3982dc9648b675162fca2700902a90beb34c107ed1d61d3",
+      "path": "runtime/capability_routing.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "leased",
+        "live": "4953b7a4524da209bf8b33fee55b5fa012681640443d624c77484a933ccfb3ab",
+        "pinned": "0a3ef8a844a65ade2c6ac1366bcf60c6f3e3c513a881a883f9f80c65af890644"
+      },
+      "live_sha256": "4953b7a4524da209bf8b33fee55b5fa012681640443d624c77484a933ccfb3ab",
+      "path": "runtime/cli.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "a6ec88f2ca858d460793af7d72c040e3c2c510685bff35eabc426222feb6500c",
+        "pinned": "1a8903496dc0035aa0ea5dc2ba04a088e66b68f7151f08738f94792b1b746a52"
+      },
+      "live_sha256": "a6ec88f2ca858d460793af7d72c040e3c2c510685bff35eabc426222feb6500c",
+      "path": "runtime/completion_controls.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": "absent from pins and delegations",
+      "live_sha256": "e29379ea12beeff8b72cae0a2d3922e1fbf1b2737625d75d9e47ed83568f68b0",
+      "path": "runtime/confined_output.py",
+      "stage": "no_pin"
+    },
+    {
+      "detail": {
+        "classification": "leased",
+        "live": "47ba42b38766c170dfa2072de422f58dce6fc3148214e7acad9bebe3f8496f19",
+        "pinned": "39685372b7c611489fa64212296cc622a796cd58bc87f77e66262caf9d4f8d92"
+      },
+      "live_sha256": "47ba42b38766c170dfa2072de422f58dce6fc3148214e7acad9bebe3f8496f19",
+      "path": "runtime/contracts.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "leased",
+        "live": "eda4ce8844d3a78cc033444af81347600c008dd00de4365d42686c758019128e",
+        "pinned": "0ea9d2af2b818beade6d1f4018d304fdd41bcefb1dada9941e095523163c9dee"
+      },
+      "live_sha256": "eda4ce8844d3a78cc033444af81347600c008dd00de4365d42686c758019128e",
+      "path": "runtime/coverage_assurance.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "64137279f71d7a145bb1484693a989483aa39491a1f12690535dbe4932688010",
+        "pinned": "e960f5e7ee3bfa448c9af666174dae83fa24a11e4cdbcf518db77713149d93d1"
+      },
+      "live_sha256": "64137279f71d7a145bb1484693a989483aa39491a1f12690535dbe4932688010",
+      "path": "runtime/evidence_custody.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "leased",
+        "live": "14183d044e8ae476fb7612f76504558879b0af7309842933838ce19b630afbbe",
+        "pinned": "90a610223c34bb3e5dbf91926c5a65d05b2669c7edcd0320c0ec1c8bb1990ea9"
+      },
+      "live_sha256": "14183d044e8ae476fb7612f76504558879b0af7309842933838ce19b630afbbe",
+      "path": "runtime/execution_placement.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "4792f40c2f1e64af47f599848156ce40f9c1c263b812e893095ddfb74ed5d4ed",
+        "pinned": "5fdbb0fb70ea0426f49dd7220dd1b51632b80c0feb4bb009e2d1402678ee56cd"
+      },
+      "live_sha256": "4792f40c2f1e64af47f599848156ce40f9c1c263b812e893095ddfb74ed5d4ed",
+      "path": "runtime/gremlin/admin.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "67759c8d8a24b17c3917da3fd2451ed43f3c53ff75a489d6ef8a968a90fe5aab",
+        "pinned": "ebeb73be3cf467c46200aaab886b8212d486929dd82e4909223ac90db863063f"
+      },
+      "live_sha256": "67759c8d8a24b17c3917da3fd2451ed43f3c53ff75a489d6ef8a968a90fe5aab",
+      "path": "runtime/gremlin/containment.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "f8b6c6353af4417cc9415c26366160e24594a8f7184a7ddc34be9ca5c03f790c",
+      "path": "runtime/gremlin/deviation.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": "absent from pins and delegations",
+      "live_sha256": "1cc1ee659d1d9f330c3d2b0d1a0b8657082a933f8022e4215c95991e0112ddf4",
+      "path": "runtime/gremlin/recovery_verifier_console.py",
+      "stage": "no_pin"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "455ed98e1a28261902587442493c942f93597cb9d39836c20e7e40656c12021b",
+        "pinned": "b3136a2403b7868d4d1d1c37c9bae0ccf68cc3ac7e4602e1d0c221db5d42917f"
+      },
+      "live_sha256": "455ed98e1a28261902587442493c942f93597cb9d39836c20e7e40656c12021b",
+      "path": "runtime/isolated_sandbox.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "151f9dfa0ce25b4b1890192bf8caed2411c087d5abbcfea4e84a8538efcfb6dd",
+        "pinned": "0fdb414e1121c0cc1c4e088ceeee9f1eda3ffce11b2bd0f0d912c7f100303fc4"
+      },
+      "live_sha256": "151f9dfa0ce25b4b1890192bf8caed2411c087d5abbcfea4e84a8538efcfb6dd",
+      "path": "runtime/knowledge_foundry.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "41288625c260372cda8ed6824ac8b4e20c0dde22cbe58c378d484def6f33a78f",
+        "pinned": "5f1a025a10065de05625c742ef12a17820ba76afb8681909b138a410c0fcc03e"
+      },
+      "live_sha256": "41288625c260372cda8ed6824ac8b4e20c0dde22cbe58c378d484def6f33a78f",
+      "path": "runtime/librarian_answer.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "5abf55d246788a1cdeb5b2ce60a32b7f229f56ab07004524a1dbad1831befde7",
+        "pinned": "70397bf94026062139ad35183bc2d5a70146c2e4a4c66658fc7ad985a28da424"
+      },
+      "live_sha256": "5abf55d246788a1cdeb5b2ce60a32b7f229f56ab07004524a1dbad1831befde7",
+      "path": "runtime/llama_cpp_capabilities.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "leased",
+        "live": "367751d48ad35c75885b8f7c5d05bc1ce6b5fc6bb01c595919eba2feb3990084",
+        "pinned": "923d9566bb074140871a8b6f768fa4bc12cff01073c2d3eb1e7c5c014e717834"
+      },
+      "live_sha256": "367751d48ad35c75885b8f7c5d05bc1ce6b5fc6bb01c595919eba2feb3990084",
+      "path": "runtime/memory_intelligence.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": "absent from pins and delegations",
+      "live_sha256": "de7c1c2456a13fbfa7ba60d180241d7f4f84a8607549fd5878650419da049e6d",
+      "path": "runtime/model_protocol_translate.py",
+      "stage": "no_pin"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "8a5cf0bbdc96d2bf65055b2a51671b8c02a90d00209483c904e590d36f2f2332",
+        "pinned": "61b4dd084307a9de4acd68ec794510835259d2bf55a8b1741db64ddaab35540e"
+      },
+      "live_sha256": "8a5cf0bbdc96d2bf65055b2a51671b8c02a90d00209483c904e590d36f2f2332",
+      "path": "runtime/operational_gap_ledger.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "b9a0b70e1e515a59069ad74b44c75085d5d8774e7f84cebccd603217e2e38c33",
+        "pinned": "acc2963eb51a37eec1a0c58283569379597f6cd3572fad927a39c6f25b478f12"
+      },
+      "live_sha256": "b9a0b70e1e515a59069ad74b44c75085d5d8774e7f84cebccd603217e2e38c33",
+      "path": "runtime/personal_record_store.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "leased",
+        "live": "30ad5e5275e11b2a8633065b92bcc304bfde19a1af24a5ef1bf03b8d0afd2bd3",
+        "pinned": "ee7e27896dcb6f4fb03f315e1d6643bfedb523566da481001d597199ecf5a538"
+      },
+      "live_sha256": "30ad5e5275e11b2a8633065b92bcc304bfde19a1af24a5ef1bf03b8d0afd2bd3",
+      "path": "runtime/plan_registry.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "leased",
+        "live": "53bcabb997356f972db194edb7273157e4492036486f56c055f5dcb4965c0886",
+        "pinned": "990b30784fc2ae3a8deb0c09f0524c8ec426ad78b69da699b0fda89b378cf08f"
+      },
+      "live_sha256": "53bcabb997356f972db194edb7273157e4492036486f56c055f5dcb4965c0886",
+      "path": "runtime/process_supervisor.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "4c053d40ac4f36ec3d502c98526e527482d0adf042180c22f4c2feebcbfece4b",
+        "pinned": "667b1e3eb84e4b9601985b3b662c6d4d126f1bda6934dc23140b6b7e44fd5cfd"
+      },
+      "live_sha256": "4c053d40ac4f36ec3d502c98526e527482d0adf042180c22f4c2feebcbfece4b",
+      "path": "runtime/project_control_plane.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "2cef7ff5d870f4863572821915864c9c357c4a1b5560460a1b83aef1bc3ab3b1",
+        "pinned": "d7e3856f73234006b5c247a57f745ff5919a16c03ade9ae09a090f2e9471c43f"
+      },
+      "live_sha256": "2cef7ff5d870f4863572821915864c9c357c4a1b5560460a1b83aef1bc3ab3b1",
+      "path": "runtime/project_intelligence.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "ac2789762f19ad5bbdb966b5b3c88efb556aa9f596cd37874c6b3ef13737adf3",
+        "pinned": "d03efe779ccb45fbfec73f8d74e198f52d9d7aca532b1a086eea8d1e0c854d25"
+      },
+      "live_sha256": "ac2789762f19ad5bbdb966b5b3c88efb556aa9f596cd37874c6b3ef13737adf3",
+      "path": "runtime/provider_gateway.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "leased",
+        "live": "ec5a18f01fc1b62ae46ab314b96638838aa2cec8f88d9880940224490448a732",
+        "pinned": "665b1f2cd8925f7b86e94aa12c169b7f1022dc5c487261539b0d23bb89ca2013"
+      },
+      "live_sha256": "ec5a18f01fc1b62ae46ab314b96638838aa2cec8f88d9880940224490448a732",
+      "path": "runtime/recovery.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "leased",
+        "live": "75a607e4ffce6badf4f086080a30ca6d5cae9f6f585060ca4d4bca0df9d514b1",
+        "pinned": "1923f0a0a01d9463365e638ca3f2b745f6364a7d112f8f4efe308facaefa7112"
+      },
+      "live_sha256": "75a607e4ffce6badf4f086080a30ca6d5cae9f6f585060ca4d4bca0df9d514b1",
+      "path": "runtime/release_artifacts.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "eade364b6572b0076abe8263cfc39f74f90c1cc667c4077f8699f500b6fa79f9",
+        "pinned": "072247d48f089ccbabb25fbce620550d72b0c61ce4bdb9bd077bdac9c0a194b6"
+      },
+      "live_sha256": "eade364b6572b0076abe8263cfc39f74f90c1cc667c4077f8699f500b6fa79f9",
+      "path": "runtime/release_boundary.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "leased",
+        "live": "40101119ac7aa5bae46a48140f47183735a8a1b6706134e47a537bd3400010d2",
+        "pinned": "a8bc49d64edb8477a32cbe629611cac73a270986ea66a32928b8ca84e1f143e4"
+      },
+      "live_sha256": "40101119ac7aa5bae46a48140f47183735a8a1b6706134e47a537bd3400010d2",
+      "path": "runtime/release_campaign.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "leased",
+        "live": "3a251b1ba4ebd5d3fae6f406e51cce4052dc7b88981b679d62b6c954ef0bda44",
+        "pinned": "0f72d1f220f1031c7235a97750df27c9d8727f3b5df0ede76319a09321fc0367"
+      },
+      "live_sha256": "3a251b1ba4ebd5d3fae6f406e51cce4052dc7b88981b679d62b6c954ef0bda44",
+      "path": "runtime/release_certification.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "leased",
+        "live": "779e58f129a321e105e676fd5f72008347d73f6fe037ba008ab5e0637b81d314",
+        "pinned": "939639231372694b03622306b53249bb3cfc297a8b2a4569aaef2161ab133de0"
+      },
+      "live_sha256": "779e58f129a321e105e676fd5f72008347d73f6fe037ba008ab5e0637b81d314",
+      "path": "runtime/release_preflight.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "ee603c7c1245ce2196e96bf6eb3b42bf4c2815e57d2d7b37259e55b0a4e5c493",
+      "path": "runtime/release_process_custody.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "60f0168f75859af785bc7a0600335940b4b693852daf7e7ffb17d361752199eb",
+        "pinned": "a55fd2adef818aeaaa7289307f79a6e8886d46b9e04dcdc82466afbd2d0b1c27"
+      },
+      "live_sha256": "60f0168f75859af785bc7a0600335940b4b693852daf7e7ffb17d361752199eb",
+      "path": "runtime/release_repository_context.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "7e00d913d198450db65368d3ac00bc8e94f4ad30e9674ed3695fbab1671ae682",
+        "pinned": "2efc606b6a9236bf246450494d441595712a685922e4d176d444af9babe51b78"
+      },
+      "live_sha256": "7e00d913d198450db65368d3ac00bc8e94f4ad30e9674ed3695fbab1671ae682",
+      "path": "runtime/remote_service_protocols.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "4912a9efb501a088716b864b70d0ac3366e23840d5966d77ea4cd5fa2437cb22",
+        "pinned": "979b0c59ad85a0b88d68e7ce51efe329886e5921a4ef2897a6f50d47069cfb84"
+      },
+      "live_sha256": "4912a9efb501a088716b864b70d0ac3366e23840d5966d77ea4cd5fa2437cb22",
+      "path": "runtime/retrieval_generation.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": "absent from pins and delegations",
+      "live_sha256": "e9de12bcad2806f7d848d2da378be77634ea77e3da1171685bb8d9929af6e78c",
+      "path": "runtime/secure_publish.py",
+      "stage": "no_pin"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "aa9b8dad7d0faafd9f8e381c71a04cc6693014d65fe187f6f4bbc9ce7c3c994b",
+        "pinned": "22635200cb2a55f0b9d934b26534b1e231ea4baa4609b399da721358e5e0a58c"
+      },
+      "live_sha256": "aa9b8dad7d0faafd9f8e381c71a04cc6693014d65fe187f6f4bbc9ce7c3c994b",
+      "path": "runtime/semantic_authored_sources.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "94d8745dbb226a96e35c4ddc47f2d8b932de6caddef51906b5011650ae1a848f",
+      "path": "runtime/semantic_code_service.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "c94b3ba97f75ca8625e0a41885fe5643a716abc6766c539064bc6c2fd72938f9",
+      "path": "runtime/semantic_lsp_transport.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "ef1053548d870093f42fdc8186722a7eb01ad8efc81d9caa81f47f6a22e398ee",
+        "pinned": "607ca2fb46ec044a1073a1281e1f0bf78b421fecd4b6a250721fcc242aff90cf"
+      },
+      "live_sha256": "ef1053548d870093f42fdc8186722a7eb01ad8efc81d9caa81f47f6a22e398ee",
+      "path": "runtime/semantic_prefreeze_census.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "0f296868cc9b12d71c420b79990b9a8e011e10639e9f1fab8722f663668f1bfc",
+        "pinned": "5fb907a16e863c1d9213a641effb7ad3a9b448d338e38e2dc6ebc785f815d64b"
+      },
+      "live_sha256": "0f296868cc9b12d71c420b79990b9a8e011e10639e9f1fab8722f663668f1bfc",
+      "path": "runtime/semantic_surfaces.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "2c79d422d65b681e82dc63f2fecd7883b685fae878c4fb4deb40930d20be3d8f",
+        "pinned": "3c7a404e13b5ad0daef053e85a55ec7a0f295be045126b02d05732d22bdc9927"
+      },
+      "live_sha256": "2c79d422d65b681e82dc63f2fecd7883b685fae878c4fb4deb40930d20be3d8f",
+      "path": "runtime/skill_studio.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "leased",
+        "live": "4fb48c3cae636257f9465e6d5aff761022d6bd7db47f3ccb40fd2bd3ffdfba7d",
+        "pinned": "61f742b864ecee42a4b4e003f583edc626d938e5a1634bd060a6bc5b9056f402"
+      },
+      "live_sha256": "4fb48c3cae636257f9465e6d5aff761022d6bd7db47f3ccb40fd2bd3ffdfba7d",
+      "path": "runtime/studio_api.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "leased",
+        "live": "248f8611751fbb71603a82aa24accac4667c410ed3097e176e3d424337879001",
+        "pinned": "191541ea23612cb68be9d9a979acced12c5a1c7e1345067fde7225d55a35cb2f"
+      },
+      "live_sha256": "248f8611751fbb71603a82aa24accac4667c410ed3097e176e3d424337879001",
+      "path": "runtime/studio_worker_launch.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "cd176e68f18ad436fc70eb814e2956dc17c8598ccb1a28df7dbcc0b1b92ef62e",
+        "pinned": "f232f2f68230efaa09f9261355ba91f6609754aaf36d31a118a49f771c1ef7a0"
+      },
+      "live_sha256": "cd176e68f18ad436fc70eb814e2956dc17c8598ccb1a28df7dbcc0b1b92ef62e",
+      "path": "runtime/test_profiles.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "leased",
+        "live": "1b6a646addd0ef2dff56f5b75076666e0b1276d9119095d4632c5dee053eae00",
+        "pinned": "1d0ad66b2668f85c464eb8003cb01b2cf146efb271e51c08952b3ff04a9cfbca"
+      },
+      "live_sha256": "1b6a646addd0ef2dff56f5b75076666e0b1276d9119095d4632c5dee053eae00",
+      "path": "runtime/test_runner.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "0dda93efa8bfa9670e839aaaf119b30d97490b3ffcc6e6a7fd28548c670a9c8e",
+        "pinned": "ade2582cb7cd3551cce184ce4a4dd042bea0b75cbd7e75f2f0fbf6ffc398a22d"
+      },
+      "live_sha256": "0dda93efa8bfa9670e839aaaf119b30d97490b3ffcc6e6a7fd28548c670a9c8e",
+      "path": "runtime/tool_intake.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "leased",
+        "live": "58fd56a719a503aadb9c1e40709455b3faaf231e36641158d12d6f72d4d8fc16",
+        "pinned": "d9076d2bc435b0952bc431da42c49b83a08df0f1413932127f1481d064063338"
+      },
+      "live_sha256": "58fd56a719a503aadb9c1e40709455b3faaf231e36641158d12d6f72d4d8fc16",
+      "path": "runtime/transcript_analysis.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "leased",
+        "live": "baaad2c39a9aa914c24b084e45503659bda79228b7a7c53334fdcc83dd8ba929",
+        "pinned": "44b31218c8c1ab424cfd5ca677cd9c41972910c60706a6a27e705e25e88dafe2"
+      },
+      "live_sha256": "baaad2c39a9aa914c24b084e45503659bda79228b7a7c53334fdcc83dd8ba929",
+      "path": "runtime/verification_inputs.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "374fbb713920665b35bbd13fae78877ef48806b613434feb3d88805a61295c3b",
+      "path": "scripts/admit_semantic_ownership.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "c41bfda2466972dcc498a54847112e8bace44748b9c7c030df862295dbba9e7d",
+        "pinned": "61cba45563cefbe499f41af5ca0e12c41395a142ed95355b50f6d4de4f90e3ef"
+      },
+      "live_sha256": "c41bfda2466972dcc498a54847112e8bace44748b9c7c030df862295dbba9e7d",
+      "path": "scripts/archive_committed_wal.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "07b1f7065a27db041fb807cdef7fa3e86c6d5bb304f12d8f67df7502c4d55133",
+        "pinned": "3df8a23d056fdcd63b1f07e498a8bdc7dc6aa639b057ae2bbc8597d49375d9eb"
+      },
+      "live_sha256": "07b1f7065a27db041fb807cdef7fa3e86c6d5bb304f12d8f67df7502c4d55133",
+      "path": "scripts/archive_project_map_history.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "d651ef9656cd15ab7eeeba35ec90ca7adb0d6636a6ec710ebc2a056207b2bf5e",
+      "path": "scripts/assemble_operational_control_evidence.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "8c8c92f156c7e3b9fe237db1ff5ae161d90a22bbef0224047b6a72eeae9e9e53",
+        "pinned": "6f6dc17afe5819fb3d6aa49bade9a20b748875a1608bae9a370adc8c0c77a84f"
+      },
+      "live_sha256": "8c8c92f156c7e3b9fe237db1ff5ae161d90a22bbef0224047b6a72eeae9e9e53",
+      "path": "scripts/audit_source_archive.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "97cc394ce4afe230892145d7d4a6eeb355e5a59506f5a12ac00b86b5d388f104",
+      "path": "scripts/audit_validations_tree.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "7cf9fe083645e2c42e9ad585e7f3941c4b3cd6a69272102f92873ca278cad62d",
+        "pinned": "0e07e82ac8617add11cd9b30a26812b54b2e6cefcb243aaf8b3b7448fe5d3949"
+      },
+      "live_sha256": "7cf9fe083645e2c42e9ad585e7f3941c4b3cd6a69272102f92873ca278cad62d",
+      "path": "scripts/benchmark_local_models.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "b62932b240acf85532dd71702d7e0dd82539ef26e0b15b648920afd2f9be3af1",
+        "pinned": "768bacf8e896f8447f02ad59975f8178a1064fb7854742611d636d01fc4976e2"
+      },
+      "live_sha256": "b62932b240acf85532dd71702d7e0dd82539ef26e0b15b648920afd2f9be3af1",
+      "path": "scripts/benchmark_model_routes.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "270963bf98ddfc9b6f25f499587c4d83ae4f7b9bf9a727f97750bed0b4d2fd73",
+      "path": "scripts/benchmark_operational_gap_ledger.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "8a54e6e46d60d3701deab87c4a1a7da6b679e73375e10bf8d0ae8398f170e102",
+      "path": "scripts/bootstrap_operational_gap_ledger.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "caller_live": "a1d905a0d884affa295948508d753ed231fc91a911d97d58da17412005698b76",
+        "caller_pinned": "a1d905a0d884affa295948508d753ed231fc91a911d97d58da17412005698b76",
+        "owner": "runtime/guarded_registry_projection.py",
+        "owner_live": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+        "owner_pinned": "98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c"
+      },
+      "live_sha256": "a1d905a0d884affa295948508d753ed231fc91a911d97d58da17412005698b76",
+      "path": "scripts/build_artifact_reachability.py",
+      "stage": "delegation_owner_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "468f8e278f7f0de67090a51e8573d525df313afa138ed29f49881341dc3671b5",
+      "path": "scripts/build_claims.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "3afd648f95c5c8d4e85fb7149f83bc00069f4e5ca46febcb5e6414b3cd6fb291",
+        "pinned": "e8bbeb15e26efe5b74db9f786650631d220656ee9fd3d7f89829287ddd4bb1a0"
+      },
+      "live_sha256": "3afd648f95c5c8d4e85fb7149f83bc00069f4e5ca46febcb5e6414b3cd6fb291",
+      "path": "scripts/build_cognitive_index.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "e6fd9af64a4722284889fd606bbf044d55b962dd99b4ae22c13b738cc5910456",
+      "path": "scripts/build_completion_status.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "a73f4939318a1336cf15e530378ec8ea121db2523a670799908d8b931cb2ac12",
+      "path": "scripts/build_cybersecurity_provider_registry.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "caller_live": "fb583ff40ff155c728af7c685a524fd44d17b7a057bdc8a0162457a686930d27",
+        "caller_pinned": "fb583ff40ff155c728af7c685a524fd44d17b7a057bdc8a0162457a686930d27",
+        "owner": "runtime/guarded_registry_projection.py",
+        "owner_live": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+        "owner_pinned": "98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c"
+      },
+      "live_sha256": "fb583ff40ff155c728af7c685a524fd44d17b7a057bdc8a0162457a686930d27",
+      "path": "scripts/build_historical_external_references.py",
+      "stage": "delegation_owner_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "a82dbd3d609ac3a2ce178c8e7a13041cb03b77b376db1cc7af6cd63d66447cb7",
+      "path": "scripts/build_operation_health_snapshot.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "1fe730beb182c6268284c80519249ec2349cc1bca33057c2726664e182c924da",
+      "path": "scripts/build_operational_control_proof_matrix.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "caller_live": "3d227a9b80adc93ce8581bc035a1bccb62acfe7b2feb747ba4cf08f0b14ba818",
+        "caller_pinned": "3d227a9b80adc93ce8581bc035a1bccb62acfe7b2feb747ba4cf08f0b14ba818",
+        "owner": "runtime/guarded_registry_projection.py",
+        "owner_live": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+        "owner_pinned": "98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c"
+      },
+      "live_sha256": "3d227a9b80adc93ce8581bc035a1bccb62acfe7b2feb747ba4cf08f0b14ba818",
+      "path": "scripts/build_provider_route_index.py",
+      "stage": "delegation_owner_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "492b163a32791308ca3e4384b7829a807f7aacf6f57106f5918dd48d5319a92e",
+      "path": "scripts/build_pxos102_automation_config.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "430229afebad40d34be1d7b8834f0ef9cd75fee11bc176d974d178d0da58bbb8",
+      "path": "scripts/build_pxos103_automation_config.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "cdfa56c3875243c6a3b2e2a703483e780370a838b5762d26669184710a8d9eba",
+      "path": "scripts/build_python_dependency_ownership.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "caller_live": "e8203fa077667e01345d396e436d98b10f9c86c0c835963f98c11596b9975bd1",
+        "caller_pinned": "e8203fa077667e01345d396e436d98b10f9c86c0c835963f98c11596b9975bd1",
+        "owner": "runtime/guarded_registry_projection.py",
+        "owner_live": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+        "owner_pinned": "98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c"
+      },
+      "live_sha256": "e8203fa077667e01345d396e436d98b10f9c86c0c835963f98c11596b9975bd1",
+      "path": "scripts/build_python_surface_ownership.py",
+      "stage": "delegation_owner_stale"
+    },
+    {
+      "detail": {
+        "caller_live": "ad54d8bc0b703b1adbd11ba61accda868d584c97dbdc3dd78ee7aab30638ef58",
+        "caller_pinned": "ad54d8bc0b703b1adbd11ba61accda868d584c97dbdc3dd78ee7aab30638ef58",
+        "owner": "runtime/guarded_registry_projection.py",
+        "owner_live": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+        "owner_pinned": "98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c"
+      },
+      "live_sha256": "ad54d8bc0b703b1adbd11ba61accda868d584c97dbdc3dd78ee7aab30638ef58",
+      "path": "scripts/build_registry_envelope_inventory.py",
+      "stage": "delegation_owner_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "f585c1209778bae0eafcc0832a973e690bc63140695c017e89a451c8f662a31d",
+        "pinned": "3f3b6012271452acc66fdfcbc9106bdb1143cbf0239fbe68c6e435a726622439"
+      },
+      "live_sha256": "f585c1209778bae0eafcc0832a973e690bc63140695c017e89a451c8f662a31d",
+      "path": "scripts/build_release_successor_configs.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "caller_live": "3358a43e48c956f6af7570c153533969353265ed8bfb36abc71d247b2708afc4",
+        "caller_pinned": "3358a43e48c956f6af7570c153533969353265ed8bfb36abc71d247b2708afc4",
+        "owner": "runtime/guarded_registry_projection.py",
+        "owner_live": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+        "owner_pinned": "98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c"
+      },
+      "live_sha256": "3358a43e48c956f6af7570c153533969353265ed8bfb36abc71d247b2708afc4",
+      "path": "scripts/build_test_group_index.py",
+      "stage": "delegation_owner_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "0a27814ea062236124f33080f37f228b852a69cac01fd15d3dc5d0cd8ac7637a",
+      "path": "scripts/build_typed_operational_surface_inventory.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "6b9442ea22b25712c803c18f1e03ce31c281786e5fb57a7348dd9021a61f49c7",
+        "pinned": "027c4d2d149d23014494d10a343c213f7bf44e7ea04a7005fd1653ac1c98e306"
+      },
+      "live_sha256": "6b9442ea22b25712c803c18f1e03ce31c281786e5fb57a7348dd9021a61f49c7",
+      "path": "scripts/certify_local_model_profiles.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "2c068cd26f5db3e465b5c2e433d57adf3613ff295b2dc8cef8a4ed1ac6c1bfb6",
+        "pinned": "438eb240a0d49cc1d7427d6caa4abc21e9fbc2b7056b645a355b55d82d3af043"
+      },
+      "live_sha256": "2c068cd26f5db3e465b5c2e433d57adf3613ff295b2dc8cef8a4ed1ac6c1bfb6",
+      "path": "scripts/clean_source_export.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "b176ac9e6982ed00d4dafc4cb8a212963d5857c15fb86e5b6eb59bdb9a85ee91",
+        "pinned": "8e544bcd85176d83df43256a236532c5fa9f79270f0c4406d9a92cf66b4b7a66"
+      },
+      "live_sha256": "b176ac9e6982ed00d4dafc4cb8a212963d5857c15fb86e5b6eb59bdb9a85ee91",
+      "path": "scripts/close_out_gap_dispositions.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "93b92a787515033ad96ac00bdb3f8ff499e70dcbd35c061e99919b80269d829f",
+      "path": "scripts/declare_plan_corpus_count_owners.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "dac4c658e197ee77c9532325197afc42eeb321254fc090f6194143e9c0045314",
+      "path": "scripts/extract_structured_text.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "3d7d07b3ead06c5af82c84da8b575c20b0c2c8f84871878f450f6a038cef4a7b",
+        "pinned": "4adb5b2ad9446518f597e8140fc49dcd817a7c5d8b8c2edd086922c12ee9872a"
+      },
+      "live_sha256": "3d7d07b3ead06c5af82c84da8b575c20b0c2c8f84871878f450f6a038cef4a7b",
+      "path": "scripts/generated_dependency_graph.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "4ee7035c4d3f10d6ffb01c57e7e12b56af9d8640c6c82b82220325f4542de1fd",
+      "path": "scripts/inventory/build_archive_inventory.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "b113a4c31bc0af692ae6e24f13ecdcfbc3fa69d1f79a5be725625c4416fb2195",
+        "pinned": "a501e904201e98dc565f41b32c48426f346d8a47a2002f1279113efbe45e3f2e"
+      },
+      "live_sha256": "b113a4c31bc0af692ae6e24f13ecdcfbc3fa69d1f79a5be725625c4416fb2195",
+      "path": "scripts/inventory/build_file_inventory.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "29808e90511cb67c7e6ef8ac34f5f075e6f38b781b8776d9505849e256283f7f",
+        "pinned": "5a4d1f077bf1c507a9d2097838520facb51f65a15debea088b8e5213c01632af"
+      },
+      "live_sha256": "29808e90511cb67c7e6ef8ac34f5f075e6f38b781b8776d9505849e256283f7f",
+      "path": "scripts/inventory/merge_inventory_partitions.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": "absent from pins and delegations",
+      "live_sha256": "9f7ed5062800e8f69cf102fb14f413c9ca908d595bea6c2da39ccd0498d32be8",
+      "path": "scripts/inventory_repair_reconciliation.py",
+      "stage": "no_pin"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "7e9b8f8f41a633200e990b40bcab969a49c7ab04be50b0a0d6ed06f8e42c2163",
+      "path": "scripts/map_archives.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "0b54f08964389bf3d458fab1599b934dd10ac5008f4f5959ff56bedfa8bb3c42",
+      "path": "scripts/migrate_px_skills.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "206c211f6ce53d5b58f22c030bdb8532950f3dec5c82109bbb18b3a882e90922",
+      "path": "scripts/migrate_resource_ledger.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "043fd615b0da0784e213c5225455ec0c87befbfe8832a97e00e0fc7f649ee6cf",
+      "path": "scripts/migrate_resource_storage_v3.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "6fdde2c6976acb8c305f6321527aa520d7aab19b74ce116a51f16b7fbcfb6095",
+      "path": "scripts/migration/admit_capability_mining_skills.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "adfc661a16909e5115bc79e80142205e43f05cf07bc590253a1885b6e734b522",
+      "path": "scripts/migration/extract_behavior_contracts.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "e4030b312339a5b4b87354f6a1f8bfdcc39f9502d0930879fbb5b13af7673476",
+      "path": "scripts/migration/sync_skill_packaging.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "157dd101ff79040ed68d5f41f6fc436c8691fdcd1c78545f47bc16baf0205ec7",
+        "pinned": "ecb667cde457a31932a276e7b4dedb9dc7d10ca0150586f18a1cf17598fd434d"
+      },
+      "live_sha256": "157dd101ff79040ed68d5f41f6fc436c8691fdcd1c78545f47bc16baf0205ec7",
+      "path": "scripts/pre_candidate_hygiene.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "f3899f8e5ba5249d5f1c34efb38a47521cc99f48b85e786904f13d595c7c1399",
+      "path": "scripts/prove_envelope_count_invariant.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "9343d7efba2ca11b6b316abb21c64a0f203ee1031c7fd922f5de6cf3926f46fd",
+      "path": "scripts/px_install.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "9d2341ca2f93b2165a77c12d8c1df6f93a3b2a84afad6f636a1d1af80349de57",
+      "path": "scripts/reconcile_active_capability_hashes.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "36a7abe155de4b516ce9879ed6022a25317c0a185fd36b568cb337a4305658fb",
+      "path": "scripts/reconcile_capability_map.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "4983b9cabef1631e1a9bac22caa93474627a2f57160dc9f9196f081ba7d929c5",
+      "path": "scripts/reconcile_declared_tool_hashes.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "a44b6fcf8d887218539598fedd2bc91854787f5560908e40c6a4f555e0de05d0",
+      "path": "scripts/reconcile_nested_skill_source_hashes.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "2ee7fd0c1246fd0462d44417c3ee092ef14b56f4a6ead26f3ba312135c7a36f5",
+      "path": "scripts/reconcile_punch_card_evidence.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "378649286aed210b9aafcb489a0980c0e03045fb3e7afe6414f0710f9cb739e5",
+      "path": "scripts/reconcile_reference_candidate_admission.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "0a1a4df3ee31e9b04911a40f087a4f029ff0d4100afb9815b7d7e7983bc3e73d",
+      "path": "scripts/reconcile_skill_contract_links.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "03df49e78863012fb7904bf91df133086dd7b6d5033d2a65d76a149df6c1c510",
+      "path": "scripts/reconcile_skill_lifecycle_states.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "cba35bdf827b9912a782ebbd4c564bb4494b7411d073c4e0a79fa2fc566c2006",
+        "pinned": "dd3b2a306d8be9b0528b622454e20944110ceda42a2cdaac289ec4ad760bb79f"
+      },
+      "live_sha256": "cba35bdf827b9912a782ebbd4c564bb4494b7411d073c4e0a79fa2fc566c2006",
+      "path": "scripts/record_custody_correction.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "0f444ce5064976ed24d57f7296ceee655da0a474faaebf76758a03d24ee51ec8",
+        "pinned": "1eaa7cef71f632503c3a2dc861967bd55f50c5c01c1b06c5864626f21628aa8d"
+      },
+      "live_sha256": "0f444ce5064976ed24d57f7296ceee655da0a474faaebf76758a03d24ee51ec8",
+      "path": "scripts/record_gap_0008_provenance.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "1f272fbef7d0ad76ae2aed82099d8b7e9e9837df0f1243f62312019965c14808",
+        "pinned": "df7bc9f40789c858bc196bd232895b090b6e2e533cf538b9187cda75ae7a172a"
+      },
+      "live_sha256": "1f272fbef7d0ad76ae2aed82099d8b7e9e9837df0f1243f62312019965c14808",
+      "path": "scripts/record_gap_completion_evidence.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "bc24479fc7a85f88a68174652cc18d28763612cdda6a2db81670ae2bef1ca753",
+        "pinned": "44bc99c81b05112d72a91d05c31bdc5fbccc74eab91cae9fb54990303495e714"
+      },
+      "live_sha256": "bc24479fc7a85f88a68174652cc18d28763612cdda6a2db81670ae2bef1ca753",
+      "path": "scripts/record_gap_completion_evidence_2.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "9f1d5cca2476749bd382fa36617b9b256497a62fa349408d9215ba7034f35163",
+        "pinned": "51e1f9624c6704077a117e2034d1ac588734cc9196f0b0e1f776c480329c7b08"
+      },
+      "live_sha256": "9f1d5cca2476749bd382fa36617b9b256497a62fa349408d9215ba7034f35163",
+      "path": "scripts/record_gap_dispositions.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "reason": "declared_output_target"
+      },
+      "live_sha256": "a7215dae39ce6939aa5dd5c8a8294f5c8f76abf7bed810d61187bb57d436b26c",
+      "path": "scripts/record_recovery_round.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "6e01a93c14ab93458e90d82897762dad21a865bcba04109d9e79eef045bebdea",
+        "pinned": "d29b96506a7656f96926d1ba3edc52033232899bfe79a8e8764dc4bb37082820"
+      },
+      "live_sha256": "6e01a93c14ab93458e90d82897762dad21a865bcba04109d9e79eef045bebdea",
+      "path": "scripts/regenerate_projections.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": "absent from pins and delegations",
+      "live_sha256": "62d4e35743b9a2a144d5311b8723bfa4b6f7429e3ade133ea447e3e79f889e08",
+      "path": "scripts/repair_operational_gap_ledger_delta.py",
+      "stage": "no_pin"
+    },
+    {
+      "detail": "absent from pins and delegations",
+      "live_sha256": "e74762238a48eb3634764094d3fb1a1162866d6c878800f0ed87325cf7e165fd",
+      "path": "scripts/resolve_operational_gap_ledger_orphan.py",
+      "stage": "no_pin"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "cdee1403cfe7e628c2c03f89938d19debc4525f12e02bef80ef64b41d115be96",
+        "pinned": "d4c9843a73b86a6ac555294544c8b2786f0802a9780113cff4d298d2bea1bc6b"
+      },
+      "live_sha256": "cdee1403cfe7e628c2c03f89938d19debc4525f12e02bef80ef64b41d115be96",
+      "path": "scripts/run_installed_operational_owner.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "71ba12c294f30c9465092177f104caad19cf9f98b9e3d1bffe8aa36fc883ca60",
+        "pinned": "ce3aa4d3978e4ce56f81ac5b71574f07759a7e9b43a34c364d7dec77eb54aa05"
+      },
+      "live_sha256": "71ba12c294f30c9465092177f104caad19cf9f98b9e3d1bffe8aa36fc883ca60",
+      "path": "scripts/run_release_candidate.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "91617e29aef2596ceffd7a3f6d2f56d9c266c070ec85229c8a5f2a73730607dd",
+        "pinned": "ae48da55d19a6232d07299795ac7beb5f5cd5027d2bc94d58289dfc5b93305f3"
+      },
+      "live_sha256": "91617e29aef2596ceffd7a3f6d2f56d9c266c070ec85229c8a5f2a73730607dd",
+      "path": "scripts/run_release_stage_owner.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "32aaf9abacd76980c816e79705e1810b3bbc5379eb8fee11b4885eed8874a42d",
+        "pinned": "0c542fa56e66fdbedd7188c2cd64ac935d1d5906b51706f49b0f4d28cd127a6a"
+      },
+      "live_sha256": "32aaf9abacd76980c816e79705e1810b3bbc5379eb8fee11b4885eed8874a42d",
+      "path": "scripts/split_gap_0010.py",
+      "stage": "reviewed_stale"
+    },
+    {
+      "detail": {
+        "classification": "exempt",
+        "live": "75983d02c4e50862aa5f86e83a9be44d07a9f055af1f708fd1e7bdb2b054bc60",
+        "pinned": "b4e27c95263902394634874bab7e9ba01ca1f16a44cc8b4e859f77e6ff504c80"
+      },
+      "live_sha256": "75983d02c4e50862aa5f86e83a9be44d07a9f055af1f708fd1e7bdb2b054bc60",
+      "path": "scripts/verify_release_publication.py",
+      "stage": "reviewed_stale"
+    }
+  ],
+  "unresolved": 120
+}

@@ -1,0 +1,67 @@
+{
+ "adr_status": {
+  "ADR-REV1XX-FRESH-VALIDATION-001.md": "accepted by explicit owner instruction on 2026-10-03.",
+  "ADR-REV1XX-PREVERDICT-POPULATION-001.md": "**proposed \u2014 design only.** Not registered in `policies/policy_index.json`, not implemente",
+  "ADR-REV1XX-PRODUCER-OUTPUT-ROOT-001.md": "**proposed \u2014 documentation only.** Not registered in `policies/policy_index.json`, not",
+  "ADR-REV1XX-REVIEW-EVIDENCE-001.md": "**proposed \u2014 design only.** Not registered, not implemented, and the existing review",
+  "ADR-REV1XX-RUNTIME-STATE-OWNERSHIP-001.md": "**proposed \u2014 design only.** Establishes no owner, classifies no producer, creates no"
+ },
+ "census": {
+  "gate_errors": 298,
+  "producers": 377,
+  "records": 1709,
+  "resolved": 214,
+  "unresolved": 163,
+  "unresolved_by_family": {
+   ".px": 13,
+   "runtime": 66,
+   "scripts": 84
+  }
+ },
+ "head": "a4bddfde",
+ "policy_index": {
+  "ids": [
+   "agency-agent-runtime",
+   "analyze-plan-execute-verify",
+   "artifact-preservation",
+   "benchmark-operational-assurance",
+   "canonical-owner",
+   "change-control",
+   "closed-loop-assurance",
+   "codex-host-skill-boundary",
+   "contained-execution",
+   "release-coverage-assurance",
+   "declared-output-target",
+   "effect-grant-trust",
+   "evidence-required",
+   "execution-placement",
+   "external-tool-quarantine",
+   "hardware-aware-execution",
+   "learning-promotion",
+   "operation-authority-boundary",
+   "operational-evidence-retention",
+   "permission-boundary",
+   "platform-support",
+   "public-data-allowlist",
+   "recovery",
+   "release-artifact-classification",
+   "release-invariants",
+   "release-closure-preflight",
+   "release-signing-trust",
+   "resource-lifecycle-retention",
+   "rev1xx-validation",
+   "risk-classification",
+   "runtime-assurance-privacy",
+   "skeptical-certification"
+  ],
+  "policy_count": 32
+ },
+ "project_records": {
+  "byte_identical": true,
+  "canonical_exists": true,
+  "canonical_tracked": false,
+  "legacy_exists": true,
+  "legacy_referenced_by_source": ".engineering-bootstrap/adoption-plan.json\n.engineering-bootstrap/commissioning-history/50b297130388d0c420b8dd6e8326c9dcdae76b69ab24ad2cce5a7b4f6db1aead.json\n.engineering-bootstrap/commissioning-receipt.json\ndocs/architecture/data/source_exclusions.json\ndocs/architecture/reference/graph_baseline_evidence-map.json\ndocs/repair/evidence/merge-2026-10-28/runtime__project_revision_succession.py.conflicted.txt\ndocs/repair/evidence/resume8-reconciliation-inventory-bounded.json\ndocs/repair/evidence/resume8-reconciliation-inventory.json\nevidence/release-runs/rel-0.6.2-0a059f670913/product-manifest.json",
+  "legacy_tracked": true
+ }
+}

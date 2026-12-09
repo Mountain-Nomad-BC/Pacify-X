@@ -1,0 +1,144 @@
+✔ manual service/model routes exact native worker and is not blocked by another service output reserve (13.1327ms)
+✔ automatic model rolls past quota exhaustion within the manually selected service (9.0388ms)
+✔ manual model quota failure preserves exact selection without silently switching (1.3466ms)
+✔ contradictory service and model selections cannot invoke any adapter (0.9861ms)
+✖ console auto sentinels stay automatic and malformed service filters are blocked (1.9299ms)
+✖ console auto sentinels stay automatic and malformed filters are blocked before provider invocation (1.6356ms)
+✔ automatic service and model routes an admitted candidate (0.8941ms)
+✖ selected mesh branches reserve only their eligible service models (1.0764ms)
+✔ selected output allowance still cannot exceed the real task token budget (0.5915ms)
+✔ mesh quota failure after visible output cannot switch providers and replay work (1.0487ms)
+✔ branch event context rejects a different branch session and tampered digest (0.4748ms)
+✔ automatic service with a manual model routes only services exposing that exact model (0.7603ms)
+✔ single rollover discards a failed provider's late callback (1.0911ms)
+✔ mesh rollover discards a failed provider's late callback (0.6474ms)
+✔ completed single turn refuses tools through a provider-retained broker reference (0.8287ms)
+✔ unknown, nonfinite and negative billable estimates fail closed (1.3377ms)
+✔ concurrent reservations enforce the cumulative ceiling (0.3741ms)
+✔ unsettled reservations survive restart and still consume the task ceiling (0.1698ms)
+✔ zero policy ceiling is preserved by the view defaults (0.1042ms)
+✔ billable work cannot be reserved without durable persistence (0.3017ms)
+✔ gateway rejects forged settlement true (0.4195ms)
+✔ gateway rejects forged settlement {} (0.1ms)
+✔ gateway rejects forged settlement {"schema_version":"failure","provider_receipt":{}} (0.0645ms)
+✔ gateway rejects forged settlement {"exact_receipt":false} (0.1098ms)
+✔ asynchronous disk acknowledgment retains settlement deduplication across owner restart (24.234ms)
+✔ unknown actual costs remain held and cannot silently become zero (0.5781ms)
+✔ failed asynchronous reservation acknowledgment prevents dispatch admission (0.3274ms)
+✔ legacy untracked task spend remains blocked after restart while new owners may reserve (0.134ms)
+✔ financial rows and returned receipts cannot be mutated to evade accumulated spend (0.2525ms)
+✔ sub-microunit task ceiling never rounds upward into extra authority (0.0913ms)
+✔ actual host registration never invokes a provider before asynchronous reservation acknowledgment (10.4718ms)
+✔ native invoker carries the reserved invocation identity across the bridge (0.5585ms)
+✔ registered host settles a typed receipt under the reserved task/run/invocation exactly once (3.6894ms)
+✖ cancelled paid attempt records its returned typed usage before rejecting late completion (2.1098ms)
+✔ actual registered host resolves native provider/model digest before strict receipt verification (15.8681ms)
+✔ absent, invalidated or declared-unavailable profiles never dispatch stale template identities (4.05ms)
+✔ failed catalog refresh disables workers instead of replaying previous routing metadata (2.4016ms)
+✔ canonical fabric host dispatches its exact native digest and clears removed profiles (3.7251ms)
+✔ canonical fabric refuses incomplete, conflicting or failed current identity before dispatch (10.1637ms)
+✔ provider boundary denies kind personal copy marker (0.8138ms)
+✔ provider boundary denies source personal copy marker (0.0932ms)
+✔ provider boundary denies provenance personal copy marker (0.0648ms)
+✔ provider boundary denies requirement personal copy marker (0.0638ms)
+✔ ordinary context remains dispatchable (0.1676ms)
+✔ normal turn refuses normalized personal copy before cache and provider effects (6.8022ms)
+✔ mesh branch refuses personal context before its adapter starts (0.9846ms)
+✔ failed synchronous save cannot publish a task mutation (3.8141ms)
+✔ cancelled task cannot return to implementation or start a run (0.3544ms)
+✔ only one live run can own a task (1.1321ms)
+✔ task and run identities cannot be rebound by an update (0.2759ms)
+✔ corrupt persisted state is refused rather than silently replaced with empty state (0.1145ms)
+✔ persistence rejection prevents further dispatch-facing reads (0.3371ms)
+✔ stale disposable cannot delete a replacement worker registration (0.9975ms)
+✔ late health response cannot overwrite replacement worker health (0.304ms)
+✔ controller does not dispatch before worker selection is durably acknowledged (14.1028ms)
+✖ cancellation settles usage but cannot publish completion or late deltas (1.593ms)
+✔ controller rejects a run belonging to another task before dispatch (0.848ms)
+✔ returned task values cannot mutate persisted ownership or constraints (0.2224ms)
+✔ restart cannot redispatch a worker-selected run with unknown previous effects (0.4519ms)
+✖ cancel request has a bound while unsettled adapter remains fenced from replacement (1.3242ms)
+ℹ tests 60
+ℹ suites 0
+ℹ pass 54
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 176.3102
+
+✖ failing tests:
+
+test at extension\tests\agent-service-model-selection.test.js:47:1
+✖ console auto sentinels stay automatic and malformed service filters are blocked (1.9299ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /worker-service-selection-invalid/. Input:
+  
+  'no-admitted-worker'
+  
+      at TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\agent-service-model-selection.test.js:51:45)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'no-admitted-worker',
+    expected: /worker-service-selection-invalid/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at extension\tests\agent-service-model-selection.test.js:54:1
+✖ console auto sentinels stay automatic and malformed filters are blocked before provider invocation (1.6356ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /worker-service-selection-invalid/. Input:
+  
+  'no-admitted-worker'
+  
+      at TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\agent-service-model-selection.test.js:58:45)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'no-admitted-worker',
+    expected: /worker-service-selection-invalid/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at extension\tests\agent-service-model-selection.test.js:65:1
+✖ selected mesh branches reserve only their eligible service models (1.0764ms)
+  Error: provider-request-reserve-exceeds-context-budget
+      at ContextCompiler.compile (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\src\agentHarness\contextCompiler.js:17:27)
+      at HarnessController.sendMeshTurn (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\src\agentHarness\harnessController.js:276:54)
+      at async TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\agent-service-model-selection.test.js:66:54)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at extension\tests\billing-settlement-audit.test.js:189:1
+✖ cancelled paid attempt records its returned typed usage before rejecting late completion (2.1098ms)
+  TypeError: active.abort is not a function
+      at HarnessController.cancelRun (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\src\agentHarness\harnessController.js:325:12)
+      at TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\billing-settlement-audit.test.js:196:28)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at extension\tests\task-state-custody.test.js:118:1
+✖ cancellation settles usage but cannot publish completion or late deltas (1.593ms)
+  TypeError: active.abort is not a function
+      at HarnessController.cancelRun (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\src\agentHarness\harnessController.js:325:12)
+      at TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\task-state-custody.test.js:126:28)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at extension\tests\task-state-custody.test.js:162:1
+✖ cancel request has a bound while unsettled adapter remains fenced from replacement (1.3242ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\task-state-custody.test.js:174:56)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /abort/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+

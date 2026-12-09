@@ -1,0 +1,28 @@
+{"snapshot": "source-evidence-full-tree-1", "enumerated_files": 395049, "directories_and_links": 84246}
+{"recorded_utc": "2026-11-16T10:00:34.681378+00:00", "manifest": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.audit-handoff\\nov16-full-tree-custody-pause\\manifest.json", "settings_restored_exact_original_bytes": true, "current_sha256": "9509248a90cca42a164dcc082562711da14ed297cee7e0b09df419f30f30e9d3", "original_sha256": "9509248a90cca42a164dcc082562711da14ed297cee7e0b09df419f30f30e9d3", "concurrent_owner_change_preserved": false, "archive_export_policy_changed": false}
+
+Traceback (most recent call last):
+  File "C:\Users\Ben\Documents\bootstrap_project\Pacify-X\.tmp\px1067-nov16-preserved-evidence.py", line 85, in <module>
+    first,p1=snapshot('source-evidence-full-tree-1');second,p2=snapshot('source-evidence-full-tree-2')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ben\Documents\bootstrap_project\Pacify-X\.tmp\px1067-nov16-preserved-evidence.py", line 77, in snapshot
+    with ThreadPoolExecutor(max_workers=16) as workers:rows.extend(workers.map(image,files,chunksize=64))
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ben\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ben\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ben\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ben\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\Ben\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ben\Documents\bootstrap_project\Pacify-X\.tmp\px1067-nov16-preserved-evidence.py", line 68, in image
+    assert (info.st_size,info.st_mtime_ns)==(opened.st_size,opened.st_mtime_ns),relative
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: .git/FETCH_HEAD

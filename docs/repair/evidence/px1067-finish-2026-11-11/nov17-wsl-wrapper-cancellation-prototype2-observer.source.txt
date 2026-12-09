@@ -1,0 +1,61 @@
+import ctypes,json,os,select,signal,sys,time
+from pathlib import Path
+p=Path(sys.argv[1]);deadline=time.monotonic()+8
+while not (p/'writer-identity.json').is_file():
+ if time.monotonic()>deadline:raise TimeoutError('writer identity missing')
+ time.sleep(.02)
+row=json.loads((p/'writer-identity.json').read_text());pid=row['pid']
+fd=os.pidfd_open(pid)
+assert row['boot']==Path('/proc/sys/kernel/random/boot_id').read_text().strip()
+assert row['start_ticks']==Path(f'/proc/{pid}/stat').read_text().rsplit(')',1)[1].split()[19]
+assert not select.select([fd],[],[],0)[0]
+libc=ctypes.CDLL(None,use_errno=True)
+libc.ioctl.argtypes=[ctypes.c_int,ctypes.c_ulong,ctypes.c_void_p];libc.ioctl.restype=ctypes.c_int
+class Info(ctypes.Structure):
+ _fields_=[('mask',ctypes.c_uint64),('cgroupid',ctypes.c_uint64)]+[(n,ctypes.c_uint32) for n in ('pid','tgid','ppid','ruid','rgid','euid','egid','suid','sgid','fsuid','fsgid')]+[('exit_code',ctypes.c_int32),('core',ctypes.c_uint32),('spare',ctypes.c_uint32)]
+assert ctypes.sizeof(Info)==72
+closed=False
+try:
+ with (p/'writer-enrolled').open('x') as f:
+  f.write('enrolled');f.flush();os.fsync(f.fileno())
+ deadline=time.monotonic()+5
+ while not (p/'writer-started').is_file():
+  if time.monotonic()>deadline:raise TimeoutError('writer not started')
+  time.sleep(.02)
+ with (p/'observer-ready.pending').open('x') as f:
+  json.dump(dict(writer=row,pidfd_enrolled=True),f);f.flush();os.fsync(f.fileno())
+ os.rename(p/'observer-ready.pending',p/'observer-ready.json')
+ deadline=time.monotonic()+8
+ while not (p/'cancel-intent.json').is_file():
+  if time.monotonic()>deadline:raise TimeoutError('cancel intent missing')
+  time.sleep(.02)
+ assert not select.select([fd],[],[],0)[0], 'writer exited before trigger'
+ with (p/'cancel-armed').open('x') as f:
+  f.write('writer-live');f.flush();os.fsync(f.fileno())
+ # Cancellation is supplied by Windows after this independently owned observer is ready.
+ observed=bool(select.select([fd],[],[],8)[0])
+ if not observed:
+  signal.pidfd_send_signal(fd,signal.SIGKILL)
+ assert select.select([fd],[],[],5)[0]
+ deadline=time.monotonic()+5
+ while True:
+  value=next(x.split()[1] for x in Path(f'/proc/self/fdinfo/{fd}').read_text().splitlines() if x.startswith('Pid:'))
+  if value=='-1':break
+  if time.monotonic()>deadline:raise TimeoutError('writer not reaped')
+  time.sleep(.02)
+ info=Info(mask=8)
+ if libc.ioctl(fd,0xC048FF0B,ctypes.byref(info))<0:raise OSError(ctypes.get_errno(),'PIDFD_GET_INFO')
+ assert info.mask&8
+ result=dict(writer_identity=row,writer_pidfd_exit_before_observer_cleanup=observed,
+  observer_cleanup_needed=not observed,writer_reaped=True,mask=info.mask,
+  raw_wait_status=info.exit_code,exit_code=os.waitstatus_to_exitcode(info.exit_code),
+  guest_scope_closed=True,production_custody_proved=False,stdin_eof_proved=False)
+ closed=True
+ with (p/'observer-result.json').open('x') as f:
+  json.dump(result,f);f.flush();os.fsync(f.fileno())
+ print(json.dumps(result),flush=True)
+finally:
+ if not closed:
+  try:signal.pidfd_send_signal(fd,signal.SIGKILL)
+  except ProcessLookupError:pass
+ os.close(fd)

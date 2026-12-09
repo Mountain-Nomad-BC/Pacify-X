@@ -1,0 +1,61 @@
+{
+ "generated_utc": "2026-11-05",
+ "head": "33edd1ec",
+ "index": {
+  "baseline_census": "px1067-pass7-final-census-2026-11-05.json",
+  "baseline_census_sha256": "8bb8af4eb276ff9e3dad83da34cde8fe946ead58aece6b0b48ca58e5acc9a354",
+  "note": "The index records its baseline census and its hash, so a later pass can detect that the packages have gone stale without re-deriving the whole set.",
+  "path": "docs/repair/evidence/px1067-pass8-review-index-2026-11-05.json"
+ },
+ "limits": [
+  "No pin refreshed, no registry published, no projection regenerated.",
+  "The gate remains invalid and is reported as invalid.",
+  "Rebuilding a package is not an approval; it only makes the package current."
+ ],
+ "reconciliation": {
+  "current": 127,
+  "method": "Each package was checked against the pass-7 census: producer still mutating, recorded source hash matches the live file, package file present. The two stale-source packages were rebuilt against current bytes with the previous hash retained as `superseded_sha256`. The four exited packages were marked `superseded` with a reason and kept for provenance.",
+  "packages_reviewed": 131,
+  "producer_exited_superseded": [
+   "runtime/declared_output_target.py",
+   "scripts/reconcile_cohesion_cards.py",
+   "runtime/member_execution.py",
+   "runtime/remote_provider_profiles.py"
+  ],
+  "stale_source_rebuilt": [
+   "scripts/audit_source_archive.py",
+   "scripts/benchmark_model_routes.py"
+  ],
+  "superseded": 4
+ },
+ "regression_test": {
+  "guarantees": [
+   "the index records a baseline census that exists and matches its hash",
+   "every current package names a live mutating producer",
+   "every current package matches live source bytes",
+   "superseded packages are retained, not deleted",
+   "no producer appears in both lists",
+   "counts reconcile",
+   "a missing baseline fails closed",
+   "a drifted hash fails closed"
+  ],
+  "path": "tests/test_review_package_freshness.py",
+  "tests": 8
+ },
+ "schema_version": "px.px1067-pass8-completion/1.0",
+ "scope": "Review-package reconciliation only. No product source changed, so the census is unchanged by design.",
+ "verification": {
+  "census": {
+   "effect_records": 1582,
+   "gate_findings": 322,
+   "gate_valid": false,
+   "mutating_producers": 359,
+   "producers_any_effect": 365,
+   "resolved": 231,
+   "unresolved": 128
+  },
+  "census_unchanged": true,
+  "tests": "234 passed, 1 failed (the gate test that must stay red)",
+  "why_unchanged": "No product source was modified in this pass."
+ }
+}

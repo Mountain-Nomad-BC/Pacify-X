@@ -1,0 +1,24 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path');
+const {registerAgentConsole}=require('../extension/src/agentHarness/registerAgentConsole');
+const {buildPxProviderGatewayInvoker}=require('../extension/src/agentHarness/pxProviderInvoker');
+const {McpModelFabricBridge}=require('../extension/src/mcpModelFabricBridge');
+const {sha256}=require('../extension/src/agentHarness/ids');
+const root=path.join(process.argv[2],'project');fs.mkdirSync(root,{recursive:true});
+const row={profile_id:'selected-profile',provider_id:'llama.cpp',adapter_id:'llama-cpp-stream',model_id:'selected-model',model_sha256:'a'.repeat(64),profile_sha256:'b'.repeat(64),context_tokens:4096,max_output_tokens:512,lane:'control',session_id:'local-model-session-fixture'};
+function canonical(v){if(v && typeof v==='object')return Array.isArray(v)?'['+v.map(canonical).join(',')+']':'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}';return JSON.stringify(v);}
+function receipt(request){const v={schema_version:'px.provider-stream-receipt/1.0',provider_id:row.provider_id,model_id:row.model_sha256,adapter_id:row.adapter_id,invocation_id:request.request_id,correlation_id:request.correlation_id,input_sha256:'1'.repeat(64),output_sha256:'2'.repeat(64),budget_receipt_sha256:'3'.repeat(64),budget_reservation_receipt_sha256:'4'.repeat(64),started_revision:1,completed_revision:2,input_tokens:3,output_tokens:1,charge_microunits:0,currency:'USD',billing_state:'local_non_billable'};v.receipt_sha256=sha256(canonical(v));return v;}
+let captured;
+const bridge=new McpModelFabricBridge({pythonPath:()=>'/controlled',engineRoot:()=>process.cwd(),projectRoot:()=>root,runner:async input=>{
+ if(input.operation==='list')return {schema_version:'px.vscode-model-list/1.0',authority_granted:false,models:[row]};
+ captured={sourceRoot:root,selectedProfile:row,payload:input.payload,state:JSON.parse(fs.readFileSync(path.join(root,'.agentic_engineering_os_px/runtime-core/agent-console/task-state.json'),'utf8'))};
+ input.onEvent({kind:'px_receipt',payload:receipt(input.payload)});return {completed:true};
+}});
+const disposable=()=>({dispose(){}});
+const owner=registerAgentConsole({window:{registerWebviewViewProvider:disposable},commands:{registerCommand:disposable}},
+ {workspaceState:{get:()=>undefined,update:async()=>{}},extensionPath:'.'},
+ {nativeTaskState:true,workspaceRootsProvider:()=>[root],workspaceRootProvider:()=>root,modelFabricLister:()=>bridge.listModels(),providerGatewayInvoker:buildPxProviderGatewayInvoker({bridge,profileIdForWorker:w=>w.profileId})});
+owner.harness.sendTurn({goal:'Native selected profile CPU diagnostic',message:'fixture',contextBudgetTokens:1200}).then(result=>{
+ if(result.run.status!=='complete'||!captured)throw new Error('controlled native capture failed');
+ process.stdout.write(JSON.stringify(captured));owner.dispose();
+}).catch(error=>{owner.dispose();throw error;});

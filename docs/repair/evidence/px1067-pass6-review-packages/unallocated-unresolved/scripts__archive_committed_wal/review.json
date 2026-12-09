@@ -1,0 +1,45 @@
+{
+  "producer": "scripts/archive_committed_wal.py",
+  "current_sha256": "61cba45563cefbe499f41af5ca0e12c41395a142ed95355b50f6d4de4f90e3ef",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "owned_ephemeral_reclamation",
+    "sha256": "61cba45563cefbe499f41af5ca0e12c41395a142ed95355b50f6d4de4f90e3ef"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from datetime import datetime, timezone",
+    "from pathlib import Path",
+    "from runtime.json_io import decode_json_object",
+    "from runtime.wal_transaction import JsonWal, _reject_nominal_link_chain",
+    "from runtime.wal_transaction import _atomic_replace, _reject_nominal_link_chain",
+    "from runtime.wal_transaction import _validate_manifest, _bounded_image",
+    "from runtime.wal_transaction import _wal_lock",
+    "from scripts.archive_project_map_history import _archive_intent_bytes, _read_archive_intent, _new_archive_intent, _canonical, _is_reparse, _sha256, _verify_archive, _write_archive, bounded_inventory, reclaim_archived_inventory",
+    "import argparse",
+    "import hashlib",
+    "import json",
+    "import os",
+    "import sys"
+  ],
+  "candidate_calls": [
+    {
+      "line": 189,
+      "expression": "archive_root.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "unallocated-unresolved/scripts__archive_committed_wal",
+  "decision_required": "Unresolved in pass-5 census but absent from the seven blocker population lists; reconcile classification before claiming exhaustive owner coverage.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

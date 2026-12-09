@@ -1,0 +1,95 @@
+{
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036760",
+  "checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036763",
+  "memberships": {
+    "writer": {
+      "parent_resource_id": "process-2868ed4dee684d64bf6ff9297498160f",
+      "job_object_id": "1069a1ea068342f1b6e1c16c3b2585c8",
+      "member_pid": 8672,
+      "member_process_start_identity": "process-start:d3351f843c0aaa5407ea1f5d5ce9bf7932e12d0ba7f9006f21c24e5da8aa2d0e",
+      "verified_at_utc": "2026-11-17T07:43:00.771071+00:00"
+    },
+    "observer": {
+      "parent_resource_id": "process-10718b10e93c4d10ae9036074b9bdceb",
+      "job_object_id": "b2eb66169de6493b9dede62b68e3858c",
+      "member_pid": 608,
+      "member_process_start_identity": "process-start:66a9b99367b43d4d744dd42b40366629704ad281550e98ecd153bcb98e329995",
+      "verified_at_utc": "2026-11-17T07:43:00.771071+00:00"
+    }
+  },
+  "orchestration_failure": null,
+  "failures": {},
+  "threads_joined": true,
+  "results": {
+    "observer": {
+      "exit_code": 0,
+      "status": "exited",
+      "tree_closed": true,
+      "shutdown_mode": "natural",
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-ea50e8458390410b947aed0c307c2026.json",
+      "stdout": "{\"passed\": true, \"observed_pidfd_exit\": {\"launcher\": true, \"namespace_init\": true, \"detached_orphan\": true}, \"launcher_reaped\": true, \"init_reaped\": true, \"orphan_reaped\": true, \"orphan_reaper\": \"namespace-init-kernel-exit\", \"orphan_pidfd_reaped_value\": -1, \"orphan_exit_info\": {\"mask\": 12, \"raw_wait_status\": 9, \"exit_code\": -9}, \"source\": \"fixed-linux-detached-orphan-controller-death-fixture\", \"host_disconnect_proved\": false, \"creation_races_proved\": false, \"restart_reconciliation_proved\": false, \"broker_isolation_proved\": false, \"production_custody_proved\": false, \"writer_identity\": {\"pid\": 439, \"start_ticks\": \"35978\", \"boot\": \"926124a6-aa8a-4212-a1b7-ffd2cfcda933\", \"namespaces\": {\"pid\": \"pid:[4026532223]\", \"user\": \"user:[4026531837]\", \"mnt\": \"mnt:[4026532220]\"}, \"proc_pid\": 439}, \"writer_exit_info\": {\"mask\": 12, \"raw_wait_status\": 1, \"exit_code\": -1}, \"writer_reaped\": true, \"observer_pid_namespace\": \"pid:[4026532223]\", \"guest_scope_closed\": true}\n",
+      "stderr": ""
+    },
+    "writer": {
+      "exit_code": 3221225786,
+      "status": "cancelled",
+      "tree_closed": true,
+      "shutdown_mode": "graceful",
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-4a7996949ce94e2db73948aca71fe0a6.json",
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-0rrxa0pf",
+  "source_sha256": {
+    "writer": "f7b8fb9eb6e0e893862d56f81ac032c11ee304110bb86887ef106b1d69b49ec6",
+    "observer": "947e9b6c27032f96d7a5a1d1c55407c55ed5c899d24be8506542fd1c2e809ec2"
+  },
+  "production_custody_proved": false,
+  "stdin_eof_proved": false,
+  "guest_observation": {
+    "passed": true,
+    "observed_pidfd_exit": {
+      "launcher": true,
+      "namespace_init": true,
+      "detached_orphan": true
+    },
+    "launcher_reaped": true,
+    "init_reaped": true,
+    "orphan_reaped": true,
+    "orphan_reaper": "namespace-init-kernel-exit",
+    "orphan_pidfd_reaped_value": -1,
+    "orphan_exit_info": {
+      "mask": 12,
+      "raw_wait_status": 9,
+      "exit_code": -9
+    },
+    "source": "fixed-linux-detached-orphan-controller-death-fixture",
+    "host_disconnect_proved": false,
+    "creation_races_proved": false,
+    "restart_reconciliation_proved": false,
+    "broker_isolation_proved": false,
+    "production_custody_proved": false,
+    "writer_identity": {
+      "pid": 439,
+      "start_ticks": "35978",
+      "boot": "926124a6-aa8a-4212-a1b7-ffd2cfcda933",
+      "namespaces": {
+        "pid": "pid:[4026532223]",
+        "user": "user:[4026531837]",
+        "mnt": "mnt:[4026532220]"
+      },
+      "proc_pid": 439
+    },
+    "writer_exit_info": {
+      "mask": 12,
+      "raw_wait_status": 1,
+      "exit_code": -1
+    },
+    "writer_reaped": true,
+    "observer_pid_namespace": "pid:[4026532223]",
+    "guest_scope_closed": true
+  },
+  "guest_fixture_scope_closed": true,
+  "wrapper_cancellation_guest_exit_observed": true
+}

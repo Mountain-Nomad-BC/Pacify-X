@@ -1,0 +1,922 @@
+[
+  {
+    "original": ".audit-handoff/20261025-reconcile/log-bootstrap-20261025-193944.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261025-reconcile/log-bootstrap-20261025-193944.txt.txt",
+    "sha256": "5acf7796df574cbad5e649826b09e66daf22623290a8200dfc4b08e106d785a7"
+  },
+  {
+    "original": ".audit-handoff/20261025-reconcile/log-rollout-20261025-193944.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261025-reconcile/log-rollout-20261025-193944.txt.txt",
+    "sha256": "0856039e538a28d55f84659be70c68c382379db646c7dc7c315b49f750b31909"
+  },
+  {
+    "original": ".audit-handoff/20261025-reconcile/status-bootstrap-20261025-193944.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261025-reconcile/status-bootstrap-20261025-193944.txt.txt",
+    "sha256": "fbb583b4c8bfb79e7c5c2b69d82ce0c7b1cd124325dc8bfecaa14db305bd0e59"
+  },
+  {
+    "original": ".audit-handoff/20261025-reconcile/status-rollout-20261025-193944.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261025-reconcile/status-rollout-20261025-193944.txt.txt",
+    "sha256": "4804e1b122924e247682f0fa5a039783364da7d080d82ae00b1e9f5be3768f3f"
+  },
+  {
+    "original": ".audit-handoff/20261025-reconcile/unstaged-bootstrap-20261025-193944.patch",
+    "retained": "docs/repair/evidence/day1-source-custody/20261025-reconcile/unstaged-bootstrap-20261025-193944.patch.txt",
+    "sha256": "1f74e80f161ef3d14d37b02c5fd8df2d00c7d8aaaa2436af777ea743a2179930"
+  },
+  {
+    "original": ".audit-handoff/20261025-reconcile/unstaged-rollout-20261025-193944.patch",
+    "retained": "docs/repair/evidence/day1-source-custody/20261025-reconcile/unstaged-rollout-20261025-193944.patch.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original": ".audit-handoff/20261025-reconcile/untracked-bootstrap.tar",
+    "retained": "docs/repair/evidence/day1-source-custody/20261025-reconcile/untracked-bootstrap.tar.txt",
+    "sha256": "7ebcb3b6e6c946ff11e4e057c27b69444833be28fdc9f2717419d465a0231c22"
+  },
+  {
+    "original": ".audit-handoff/20261025-resume3/bootstrap-staged.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261025-resume3/bootstrap-staged.txt.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original": ".audit-handoff/20261025-resume3/bootstrap-status.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261025-resume3/bootstrap-status.txt.txt",
+    "sha256": "d16a6acebdbc435e3b71ea178f62908b814d0d7c83d1fc6d58823076afe59a9a"
+  },
+  {
+    "original": ".audit-handoff/20261025-resume3/bootstrap-unstaged.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261025-resume3/bootstrap-unstaged.txt.txt",
+    "sha256": "50e1aa12babfce50ca8cd500f2a66cec69a2f7e20335e5e8a04144aa20e620f1"
+  },
+  {
+    "original": ".audit-handoff/20261025-resume3/manifest.json",
+    "retained": "docs/repair/evidence/day1-source-custody/20261025-resume3/manifest.json.txt",
+    "sha256": "d523c6bb283aafdad29e6c7b3009e1ab474c82a9815a31ce4839fa9326b4f509"
+  },
+  {
+    "original": ".audit-handoff/20261025-resume3/protected-source.zip",
+    "retained": "docs/repair/evidence/day1-source-custody/20261025-resume3/protected-source.zip.txt",
+    "sha256": "b78939e9443d1d470966b4f3df8a6cf91ae85839a0eff8121d7eaf1173afb4b4"
+  },
+  {
+    "original": ".audit-handoff/20261025-resume3/rollout-staged.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261025-resume3/rollout-staged.txt.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original": ".audit-handoff/20261025-resume3/rollout-status.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261025-resume3/rollout-status.txt.txt",
+    "sha256": "5309421d97afc7fb562ab2095a762222f6377e667110a6225c2bf5a712b2c1f5"
+  },
+  {
+    "original": ".audit-handoff/20261025-resume3/rollout-unstaged.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261025-resume3/rollout-unstaged.txt.txt",
+    "sha256": "c99aee2cb40983e5338dbd686d45429fc9f3375dc516012549bd17345cbc0529"
+  },
+  {
+    "original": ".audit-handoff/20261025-resume4/status-main-20261025-160842.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261025-resume4/status-main-20261025-160842.txt.txt",
+    "sha256": "d55b22d7f5d809679fa955b1935c17dccbd2337db89ab3aa4466e66a58329241"
+  },
+  {
+    "original": ".audit-handoff/20261025-resume4/unstaged-main-20261025-160842.patch",
+    "retained": "docs/repair/evidence/day1-source-custody/20261025-resume4/unstaged-main-20261025-160842.patch.txt",
+    "sha256": "237cc7ac4d34699752585532b9e41a6267786fc024c0eb44b9bf206874120820"
+  },
+  {
+    "original": ".audit-handoff/20261025-resume4/untracked-20261025-160842.tar",
+    "retained": "docs/repair/evidence/day1-source-custody/20261025-resume4/untracked-20261025-160842.tar.txt",
+    "sha256": "1a49214d7be33e82724c653d18fb261ed137aeefec38f58348b8049393490266"
+  },
+  {
+    "original": ".audit-handoff/20261026-resume10/manifest.json",
+    "retained": "docs/repair/evidence/day1-source-custody/20261026-resume10/manifest.json.txt",
+    "sha256": "df140b9bfdc00cf01d4750efbefc5a043409cb28c369683cac9f9361e12a27f4"
+  },
+  {
+    "original": ".audit-handoff/20261026-resume10/protected-state.zip",
+    "retained": "docs/repair/evidence/day1-source-custody/20261026-resume10/protected-state.zip.txt",
+    "sha256": "2987b908dd3d7e93e5f44e896e3a62d4633283894b4e70ebe30573b2b7f21777"
+  },
+  {
+    "original": ".audit-handoff/20261026-resume10/staged.patch",
+    "retained": "docs/repair/evidence/day1-source-custody/20261026-resume10/staged.patch.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original": ".audit-handoff/20261026-resume10/status.z",
+    "retained": "docs/repair/evidence/day1-source-custody/20261026-resume10/status.z.txt",
+    "sha256": "e41868c9d108ddc46ddc55572c3f9589f0bc93134a230214c71d3243df77b094"
+  },
+  {
+    "original": ".audit-handoff/20261026-resume10/unstaged.patch",
+    "retained": "docs/repair/evidence/day1-source-custody/20261026-resume10/unstaged.patch.txt",
+    "sha256": "b979eae07d62f0b44d962b7f889a17c2807aed4c60d65c7c1c32f2b3ad2570c7"
+  },
+  {
+    "original": ".audit-handoff/20261026-resume7/hashes-20261026-resume7.csv",
+    "retained": "docs/repair/evidence/day1-source-custody/20261026-resume7/hashes-20261026-resume7.csv.txt",
+    "sha256": "d03a4358c61a40cc247bb8c98b6d475d52863937e10b5a807d8060be49b8d5cd"
+  },
+  {
+    "original": ".audit-handoff/20261026-resume7/status-20261026-resume7.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261026-resume7/status-20261026-resume7.txt.txt",
+    "sha256": "19dde63e876b32bc827e78e92498df9077c79fd1f021ff13859d375c2117c09a"
+  },
+  {
+    "original": ".audit-handoff/20261026-resume7/unstaged-20261026-resume7.patch",
+    "retained": "docs/repair/evidence/day1-source-custody/20261026-resume7/unstaged-20261026-resume7.patch.txt",
+    "sha256": "4d83f87b03f1ac7eb812d3f900d3ec88dff13aff6ca69419425c619ba5a4e6bb"
+  },
+  {
+    "original": ".audit-handoff/20261026-resume7/untracked-20261026-resume7.tar",
+    "retained": "docs/repair/evidence/day1-source-custody/20261026-resume7/untracked-20261026-resume7.tar.txt",
+    "sha256": "067dcf4ea6178cc8f8647530a3e718f5e3672f4c08d78a85501173375a558ea4"
+  },
+  {
+    "original": ".audit-handoff/20261026-resume8/manifest.json",
+    "retained": "docs/repair/evidence/day1-source-custody/20261026-resume8/manifest.json.txt",
+    "sha256": "10de65f978861c738c23216e43f4a24b388a6f70d262192bf4d30dfbe64e1cc9"
+  },
+  {
+    "original": ".audit-handoff/20261026-resume8/protected-source.zip",
+    "retained": "docs/repair/evidence/day1-source-custody/20261026-resume8/protected-source.zip.txt",
+    "sha256": "b9b1056274d5616265b4489b0ba23c8a26af5ddf1ffff5f55717a4ea9b4dd3e9"
+  },
+  {
+    "original": ".audit-handoff/20261026-resume8/staged.patch",
+    "retained": "docs/repair/evidence/day1-source-custody/20261026-resume8/staged.patch.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original": ".audit-handoff/20261026-resume8/status.z",
+    "retained": "docs/repair/evidence/day1-source-custody/20261026-resume8/status.z.txt",
+    "sha256": "3c01d9a9c1c27787387bf2d6309e626f5191981fec79a42fa99588b67ccc3b4d"
+  },
+  {
+    "original": ".audit-handoff/20261026-resume8/unstaged.patch",
+    "retained": "docs/repair/evidence/day1-source-custody/20261026-resume8/unstaged.patch.txt",
+    "sha256": "3ea82a8e443b14af5d735d6997e5b944290397d1a2cf9587c9b63e3b0beffaed"
+  },
+  {
+    "original": ".audit-handoff/20261026-resume9-20261026-104738/head.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261026-resume9-20261026-104738/head.txt.txt",
+    "sha256": "c29c7dd572b02d1f68e8ef5901728287763aa25e329c4dc571b38e4f64320c7c"
+  },
+  {
+    "original": ".audit-handoff/20261026-resume9-20261026-104738/status.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261026-resume9-20261026-104738/status.txt.txt",
+    "sha256": "286a6d06655c65d11e4dad1fffdbd801da81b9042d035190646b17d0dedeaf61"
+  },
+  {
+    "original": ".audit-handoff/20261026-resume9-20261026-104738/unstaged.patch",
+    "retained": "docs/repair/evidence/day1-source-custody/20261026-resume9-20261026-104738/unstaged.patch.txt",
+    "sha256": "58c4f0c281b864e339e60c262bcd8b52275d310de50c64211642ceebd5c47ddd"
+  },
+  {
+    "original": ".audit-handoff/20261026-resume9-20261026-104738/unstaged.stat.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261026-resume9-20261026-104738/unstaged.stat.txt.txt",
+    "sha256": "70a79598106900933e01cd1a4ac977864f759a31d9d062673f03991d7c19825b"
+  },
+  {
+    "original": ".audit-handoff/20261026-resume9-20261026-104738/untracked-list.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261026-resume9-20261026-104738/untracked-list.txt.txt",
+    "sha256": "3ae0c0c9c96f16a0e7c53790bda7ac07b8270e47d56852332e919a5d732a2a26"
+  },
+  {
+    "original": ".audit-handoff/20261026-resume9-REPAIR_STATUS.pre-sync.json",
+    "retained": "docs/repair/evidence/day1-source-custody/20261026-resume9-REPAIR_STATUS.pre-sync.json.txt",
+    "sha256": "bc1c908ddeea6c2584d847d34c6bda5f67843595322b1655de306a0158be73fc"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/head.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/head.txt.txt",
+    "sha256": "13b6c222503cd9a5582ab34e218e930b6e8433811d2bfc9aea37eb3b4185b6d3"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/runbook.md",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/runbook.md.txt",
+    "sha256": "2368561843d3624ef28a013d58a021f90cf63a4fb678614e4f8e19f537d4960b"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/staged.patch",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/staged.patch.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/status.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/status.txt.txt",
+    "sha256": "26071865b4e02c8a57c906af042fb824df8fc656bd7440b42c2e7c0e283cbc18"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/unstaged.patch",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/unstaged.patch.txt",
+    "sha256": "d168ce87edfa78a4cd0b67b11e536584ddbab7a7a77eb4b89111b158e315d5fa"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked-list.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked-list.txt.txt",
+    "sha256": "2eb5148b8a9d74bd682124c22cd925ab4fe1d15cf6d11c3a9f97928c72bc3bfd"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-reconcile/log-bootstrap-20261025-193944.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-reconcile/log-bootstrap-20261025-193944.txt.txt",
+    "sha256": "5acf7796df574cbad5e649826b09e66daf22623290a8200dfc4b08e106d785a7"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-reconcile/log-rollout-20261025-193944.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-reconcile/log-rollout-20261025-193944.txt.txt",
+    "sha256": "0856039e538a28d55f84659be70c68c382379db646c7dc7c315b49f750b31909"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-reconcile/status-bootstrap-20261025-193944.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-reconcile/status-bootstrap-20261025-193944.txt.txt",
+    "sha256": "fbb583b4c8bfb79e7c5c2b69d82ce0c7b1cd124325dc8bfecaa14db305bd0e59"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-reconcile/status-rollout-20261025-193944.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-reconcile/status-rollout-20261025-193944.txt.txt",
+    "sha256": "4804e1b122924e247682f0fa5a039783364da7d080d82ae00b1e9f5be3768f3f"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-reconcile/unstaged-bootstrap-20261025-193944.patch",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-reconcile/unstaged-bootstrap-20261025-193944.patch.txt",
+    "sha256": "1f74e80f161ef3d14d37b02c5fd8df2d00c7d8aaaa2436af777ea743a2179930"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-reconcile/unstaged-rollout-20261025-193944.patch",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-reconcile/unstaged-rollout-20261025-193944.patch.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-reconcile/untracked-bootstrap.tar",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-reconcile/untracked-bootstrap.tar.txt",
+    "sha256": "7ebcb3b6e6c946ff11e4e057c27b69444833be28fdc9f2717419d465a0231c22"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-resume3/bootstrap-staged.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-resume3/bootstrap-staged.txt.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-resume3/bootstrap-status.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-resume3/bootstrap-status.txt.txt",
+    "sha256": "d16a6acebdbc435e3b71ea178f62908b814d0d7c83d1fc6d58823076afe59a9a"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-resume3/bootstrap-unstaged.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-resume3/bootstrap-unstaged.txt.txt",
+    "sha256": "50e1aa12babfce50ca8cd500f2a66cec69a2f7e20335e5e8a04144aa20e620f1"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-resume3/manifest.json",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-resume3/manifest.json.txt",
+    "sha256": "d523c6bb283aafdad29e6c7b3009e1ab474c82a9815a31ce4839fa9326b4f509"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-resume3/protected-source.zip",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-resume3/protected-source.zip.txt",
+    "sha256": "b78939e9443d1d470966b4f3df8a6cf91ae85839a0eff8121d7eaf1173afb4b4"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-resume3/rollout-staged.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-resume3/rollout-staged.txt.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-resume3/rollout-status.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-resume3/rollout-status.txt.txt",
+    "sha256": "5309421d97afc7fb562ab2095a762222f6377e667110a6225c2bf5a712b2c1f5"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-resume3/rollout-unstaged.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-resume3/rollout-unstaged.txt.txt",
+    "sha256": "c99aee2cb40983e5338dbd686d45429fc9f3375dc516012549bd17345cbc0529"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-resume4/status-main-20261025-160842.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-resume4/status-main-20261025-160842.txt.txt",
+    "sha256": "d55b22d7f5d809679fa955b1935c17dccbd2337db89ab3aa4466e66a58329241"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-resume4/unstaged-main-20261025-160842.patch",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-resume4/unstaged-main-20261025-160842.patch.txt",
+    "sha256": "237cc7ac4d34699752585532b9e41a6267786fc024c0eb44b9bf206874120820"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-resume4/untracked-20261025-160842.tar",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261025-resume4/untracked-20261025-160842.tar.txt",
+    "sha256": "1a49214d7be33e82724c653d18fb261ed137aeefec38f58348b8049393490266"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume10/manifest.json",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume10/manifest.json.txt",
+    "sha256": "df140b9bfdc00cf01d4750efbefc5a043409cb28c369683cac9f9361e12a27f4"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume10/protected-state.zip",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume10/protected-state.zip.txt",
+    "sha256": "2987b908dd3d7e93e5f44e896e3a62d4633283894b4e70ebe30573b2b7f21777"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume10/staged.patch",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume10/staged.patch.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume10/status.z",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume10/status.z.txt",
+    "sha256": "e41868c9d108ddc46ddc55572c3f9589f0bc93134a230214c71d3243df77b094"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume10/unstaged.patch",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume10/unstaged.patch.txt",
+    "sha256": "b979eae07d62f0b44d962b7f889a17c2807aed4c60d65c7c1c32f2b3ad2570c7"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume7/hashes-20261026-resume7.csv",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume7/hashes-20261026-resume7.csv.txt",
+    "sha256": "d03a4358c61a40cc247bb8c98b6d475d52863937e10b5a807d8060be49b8d5cd"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume7/status-20261026-resume7.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume7/status-20261026-resume7.txt.txt",
+    "sha256": "19dde63e876b32bc827e78e92498df9077c79fd1f021ff13859d375c2117c09a"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume7/unstaged-20261026-resume7.patch",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume7/unstaged-20261026-resume7.patch.txt",
+    "sha256": "4d83f87b03f1ac7eb812d3f900d3ec88dff13aff6ca69419425c619ba5a4e6bb"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume7/untracked-20261026-resume7.tar",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume7/untracked-20261026-resume7.tar.txt",
+    "sha256": "067dcf4ea6178cc8f8647530a3e718f5e3672f4c08d78a85501173375a558ea4"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume8/manifest.json",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume8/manifest.json.txt",
+    "sha256": "10de65f978861c738c23216e43f4a24b388a6f70d262192bf4d30dfbe64e1cc9"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume8/protected-source.zip",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume8/protected-source.zip.txt",
+    "sha256": "b9b1056274d5616265b4489b0ba23c8a26af5ddf1ffff5f55717a4ea9b4dd3e9"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume8/staged.patch",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume8/staged.patch.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume8/status.z",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume8/status.z.txt",
+    "sha256": "3c01d9a9c1c27787387bf2d6309e626f5191981fec79a42fa99588b67ccc3b4d"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume8/unstaged.patch",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume8/unstaged.patch.txt",
+    "sha256": "3ea82a8e443b14af5d735d6997e5b944290397d1a2cf9587c9b63e3b0beffaed"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume9-20261026-104738/head.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume9-20261026-104738/head.txt.txt",
+    "sha256": "c29c7dd572b02d1f68e8ef5901728287763aa25e329c4dc571b38e4f64320c7c"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume9-20261026-104738/status.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume9-20261026-104738/status.txt.txt",
+    "sha256": "286a6d06655c65d11e4dad1fffdbd801da81b9042d035190646b17d0dedeaf61"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume9-20261026-104738/unstaged.patch",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume9-20261026-104738/unstaged.patch.txt",
+    "sha256": "58c4f0c281b864e339e60c262bcd8b52275d310de50c64211642ceebd5c47ddd"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume9-20261026-104738/unstaged.stat.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume9-20261026-104738/unstaged.stat.txt.txt",
+    "sha256": "70a79598106900933e01cd1a4ac977864f759a31d9d062673f03991d7c19825b"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume9-20261026-104738/untracked-list.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume9-20261026-104738/untracked-list.txt.txt",
+    "sha256": "3ae0c0c9c96f16a0e7c53790bda7ac07b8270e47d56852332e919a5d732a2a26"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume9-REPAIR_STATUS.pre-sync.json",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261026-resume9-REPAIR_STATUS.pre-sync.json.txt",
+    "sha256": "bc1c908ddeea6c2584d847d34c6bda5f67843595322b1655de306a0158be73fc"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261027-runbook-20261027-102057/head.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261027-runbook-20261027-102057/head.txt.txt",
+    "sha256": "13b6c222503cd9a5582ab34e218e930b6e8433811d2bfc9aea37eb3b4185b6d3"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261027-runbook-20261027-102057/staged.patch",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261027-runbook-20261027-102057/staged.patch.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261027-runbook-20261027-102057/status.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261027-runbook-20261027-102057/status.txt.txt",
+    "sha256": "26071865b4e02c8a57c906af042fb824df8fc656bd7440b42c2e7c0e283cbc18"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261027-runbook-20261027-102057/unstaged.patch",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261027-runbook-20261027-102057/unstaged.patch.txt",
+    "sha256": "d168ce87edfa78a4cd0b67b11e536584ddbab7a7a77eb4b89111b158e315d5fa"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261027-runbook-20261027-102057/untracked-list.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/20261027-runbook-20261027-102057/untracked-list.txt.txt",
+    "sha256": "2eb5148b8a9d74bd682124c22cd925ab4fe1d15cf6d11c3a9f97928c72bc3bfd"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/STAMP.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/STAMP.txt.txt",
+    "sha256": "35c254ced4bb7f965aa5e745fe2162b1b1ef8ea30c38ca73a7811585e02b99e4"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/branches-20261025-114100.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/branches-20261025-114100.txt.txt",
+    "sha256": "dbbd88104fbb0b5684e8bc96ff01dad813aa0254fcfad409f83b6272ef99055a"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/contract_ownership.pre-resume14.json",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/contract_ownership.pre-resume14.json.txt",
+    "sha256": "77f5a73506f481e4dfc78635256de4fb778732c493ef0e8b979ed3c45b9ffeb1"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/hashes-20261025-114100.csv",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/hashes-20261025-114100.csv.txt",
+    "sha256": "b643bb2edbc358fad7a882612b4d069e9a3e1d586ac5ee2d5261862887e02d18"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/log-main-20261025-114100.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/log-main-20261025-114100.txt.txt",
+    "sha256": "4fe4ce3d991c7fb0c95c1e39af67f8427fdd93cc27d18cb28a7eb5172537018d"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/log-rollout-20261025-114100.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/log-rollout-20261025-114100.txt.txt",
+    "sha256": "11b233f5e3c5385bca7a04a297f4f7fe5df192830727fabcd13f347d49495d01"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/resume3-user-stop-20261025/bootstrap-staged.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/resume3-user-stop-20261025/bootstrap-staged.txt.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/resume3-user-stop-20261025/bootstrap-status.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/resume3-user-stop-20261025/bootstrap-status.txt.txt",
+    "sha256": "0e1caff420a7f3ba38da7d41456567449336de1fc30256d3748f81e4755ee15d"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/resume3-user-stop-20261025/bootstrap-unstaged.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/resume3-user-stop-20261025/bootstrap-unstaged.txt.txt",
+    "sha256": "1f7787d5b01f38004315297e0bb8ce04f13bd9294a516e2954870dd991ed21be"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/resume3-user-stop-20261025/manifest.json",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/resume3-user-stop-20261025/manifest.json.txt",
+    "sha256": "70e701395da7e637bb216a803bdde08b1356a82d805372bca7584ea05a9a5efd"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/resume3-user-stop-20261025/rollout-staged.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/resume3-user-stop-20261025/rollout-staged.txt.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/resume3-user-stop-20261025/rollout-status.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/resume3-user-stop-20261025/rollout-status.txt.txt",
+    "sha256": "09c9f9b4bf2d5efb323800036c2128bc2c5bcd29ce181c54c8c83a4b2850f347"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/resume3-user-stop-20261025/rollout-unstaged.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/resume3-user-stop-20261025/rollout-unstaged.txt.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/resume3-user-stop-20261025/working-source.zip",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/resume3-user-stop-20261025/working-source.zip.txt",
+    "sha256": "568667042d3402cda28d23ed191aa528aa3eaae7319c7ba21e0ceb516700d03a"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/resume6-20261025/manifest.json",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/resume6-20261025/manifest.json.txt",
+    "sha256": "ac79fccfc8e388944e49e5917f42de05986457ceee618d90e15b3e47c705dd5a"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/resume6-20261025/protected-source.zip",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/resume6-20261025/protected-source.zip.txt",
+    "sha256": "3dfc6fcb6c613b9660032d888c95b166a2fb08efcf26cf8bf2c8788bbe8fb5cd"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/resume6-20261025/staged.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/resume6-20261025/staged.txt.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/resume6-20261025/status.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/resume6-20261025/status.txt.txt",
+    "sha256": "4c29bceaaacb826a81d7bc5657a4fff5d82cde618e5dd50eabb791fad5500926"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/resume6-20261025/unstaged.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/resume6-20261025/unstaged.txt.txt",
+    "sha256": "1f43ad30ba2bfb085a9b1150935210230e8b5824272d7ddb0c469679786cd365"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/staged-main-20261025-114100.patch",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/staged-main-20261025-114100.patch.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/status-main-20261025-114100.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/status-main-20261025-114100.txt.txt",
+    "sha256": "0962bc749dd4b3043b8407d39f093eec5f3d036aac878b49570b45f93a9cd672"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/status-rollout-20261025-114100.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/status-rollout-20261025-114100.txt.txt",
+    "sha256": "f0cbeec5f4451dd6dc54d062418cdbfbf1247e62266e9bc2926511ee6666fd3d"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/unstaged-main-20261025-114100.patch",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/unstaged-main-20261025-114100.patch.txt",
+    "sha256": "d693c395bc1dd910eee66fbee991a2e9b27f85b9b9c4e4760515720336285ae9"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/unstaged-rollout-20261025-114100.patch",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/unstaged-rollout-20261025-114100.patch.txt",
+    "sha256": "2e1683f0ba30886ecaefbbbc780eb91a33d11ef39f5e26e335f787f08d3b85fa"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/untracked-main-20261025-114100.tar",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/untracked-main-20261025-114100.tar.txt",
+    "sha256": "9d849f2e0e148ce004331f24a7dc2b24aefd5d02a759c640ba5fcd772fe4ebdd"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/untracked-main-20261025-114100.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/untracked-main-20261025-114100.txt.txt",
+    "sha256": "b49b6d14b1e0717cc309876e514dbf2c6272c4fd009a05be65f783308508758a"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/untracked-rollout-20261025-114100.tar",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/untracked-rollout-20261025-114100.tar.txt",
+    "sha256": "b27515d1950d4f58233aed3040ddc5788df42bce7377b43362384392ce09b710"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/untracked-rollout-20261025-114100.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/untracked-rollout-20261025-114100.txt.txt",
+    "sha256": "e8cc2567aa731b61e2b758217d8deff949d2324a42743f4abc1360ab44a5debe"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/.audit-handoff/worktrees-20261025-114100.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/.audit-handoff/worktrees-20261025-114100.txt.txt",
+    "sha256": "54a8fd6f78fe6eb545be2abb724f36a5c9b5baf95ce0e6a94fb79f61fadd090f"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/contracts/semantic/semantic-entity.schema.json",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/contracts/semantic/semantic-entity.schema.json.txt",
+    "sha256": "1157dc845f9ae81e92ac086c359aab7b1ecbae67946ba0ab5a07bdc01817b920"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/HANDOFF_RESUME14_2026-10-27.md",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/HANDOFF_RESUME14_2026-10-27.md.txt",
+    "sha256": "2c26165a54d2035437364009048eafb754656521eca1fbf740841649d84be89b"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/STATUS_RESUME14_2026-10-27.md",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/STATUS_RESUME14_2026-10-27.md.txt",
+    "sha256": "ef87e76539867c08c72fd013f426e84ca776e29bccbcfa312e26fbe37566c2ff"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume10-actual-catalog-post-discovery.json",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume10-actual-catalog-post-discovery.json.txt",
+    "sha256": "0d38614f18eec47deca86e1a34817c202c8816b45f78badbd7313296a95b76b1"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume10-actual-catalog-post-discovery.log",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume10-actual-catalog-post-discovery.log.txt",
+    "sha256": "ccdbe672a9344268f218ec695aba08124875019f641213a457933c71c3cd2e06"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume10-catalog-timeout-green.json",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume10-catalog-timeout-green.json.txt",
+    "sha256": "c6c8fafb7ac75d01550b959b8e8bb8a6204f0c17f386dab809199499e5a408ec"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume10-catalog-timeout-green.log",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume10-catalog-timeout-green.log.txt",
+    "sha256": "e1a8e8006c320bc37ea68ecadefb2d4c70cf5d76b1706e3e0449b116b2ca29c9"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume10-catalog-timeout-red.json",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume10-catalog-timeout-red.json.txt",
+    "sha256": "57a63f30d520ebce44221c706fe1255acd3c53b3552f4a2b9e269f9afc28ed1a"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume10-catalog-timeout-red.log",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume10-catalog-timeout-red.log.txt",
+    "sha256": "ca51049fb61aefccf9eb1b8e7250f76dd2abe1aa77c43875c5a966757f3438e4"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume10-custody/process-390163361a744dedaad4266d6660cf55.json",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume10-custody/process-390163361a744dedaad4266d6660cf55.json.txt",
+    "sha256": "00a2806f2a3ecf32ac68ca063b80c1aa2dd0dee32416114157b0d414bfba70f4"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume10-custody/process-52cc583b2c3845ad9049678d9ac0bd6c.json",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume10-custody/process-52cc583b2c3845ad9049678d9ac0bd6c.json.txt",
+    "sha256": "a576b25075a3ccf16285b6f9ee80722538f83f8e492a625f66473fd2ea804f06"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume10-custody/process-5bb163cf2670499093c9bce86119fffd.json",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume10-custody/process-5bb163cf2670499093c9bce86119fffd.json.txt",
+    "sha256": "3f6be994e87c6fb27b6210f8dd74bcf356bd8edf1600790d0385c438a282a572"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume10-custody/process-6d306e56f95c4df1b1ab260005ebd5cb.json",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume10-custody/process-6d306e56f95c4df1b1ab260005ebd5cb.json.txt",
+    "sha256": "615ef821a4029bdebcea45307c8de4fd3ce5bd66710c18a44e6f0af09665826e"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume10-governed-catalog-timeout.json",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume10-governed-catalog-timeout.json.txt",
+    "sha256": "5a207aa3d94a1d58aa3fc3f0166797c38d8f83100a7a8a6bd25881f63428d6f7"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume10-governed-catalog-timeout.log",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume10-governed-catalog-timeout.log.txt",
+    "sha256": "4765d54c360fe6364ac9f6aaa68ffac4e8680256f677e73939b3e9c7e719d019"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume13-host-catalog-timeout.json",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume13-host-catalog-timeout.json.txt",
+    "sha256": "36adbbcb6e13a6bb3328784045d703a05f2cecaa6512545c29b1a48ce92b9747"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-checkpoint.json",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-checkpoint.json.txt",
+    "sha256": "23d0af8db7d3c1a349a3529333b5551d3012e868b173506c4afb81bd8835bbb7"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-checkpoint2.json",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-checkpoint2.json.txt",
+    "sha256": "aee0923b46ba1339666ed10bffa0f21e362934365c4f4ddb399554f0bfa46c88"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-checkpoint3.json",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-checkpoint3.json.txt",
+    "sha256": "075fa7d34c378b69f28cf13747f38dbbecaeb8bad144183d3c045f55d85dba7b"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-checkpoint4.json",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-checkpoint4.json.txt",
+    "sha256": "c520b9d15c1dd31bfc59df2dc360c6110680ececa6717f2e01eac3a18a60fda9"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-checkpoint5.json",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-checkpoint5.json.txt",
+    "sha256": "56b3cc4fb044e663bfe8cb8bad6cb200a7497e4d4e959f9762ebcf9ddf8fc3c0"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-contract-neighbours.log",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-contract-neighbours.log.txt",
+    "sha256": "368522918194fded8f1b453f6934543e647687d7e8deb91969860527fea4c863"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-corpus-roundtrip.log",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-corpus-roundtrip.log.txt",
+    "sha256": "35fd8b835eaae69a99befb4f5e5ebf4d927787946f8c9424689038dd165a4bc3"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-dependency-review.json",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-dependency-review.json.txt",
+    "sha256": "60d0a046d3843b384e3ac481138f306c3b853ce963bc542e4544fbbf1f1acc29"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-dependency-review.log",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-dependency-review.log.txt",
+    "sha256": "49e33c49d6e1b741069cb5a74fec62f89c6cac4e4065c3536118b770da0ce3c1"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-dependency-review.py",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-dependency-review.py.txt",
+    "sha256": "1ffb706df518c8e254e199bfd4f0fb8d503b8add5b6cd4acf012bf08f4cdac74"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-entity-durability.log",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-entity-durability.log.txt",
+    "sha256": "d290557f96b3549fa2e7e35323a893529599ead0370819ceaf29fe4c2f1412df"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-entity-durability.py",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-entity-durability.py.txt",
+    "sha256": "0f8671c39079b3523c4fa7c7b8244fd91bcdc8bb28abdb80eefe9fc5a8bd7b9c"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-entity-legacy-resolution.log",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-entity-legacy-resolution.log.txt",
+    "sha256": "0f8756148b8e10ee728ecf906af10c6b6a1f07b56b4747ee6aa9fc911df3a357"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-entity-legacy-resolution.py",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-entity-legacy-resolution.py.txt",
+    "sha256": "3b86fd230093dd3c7220ef2e27682c04f1bea07184fdc2503128c35a5ac921ec"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-entity-suite-green.log",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-entity-suite-green.log.txt",
+    "sha256": "6d3bbb92bbb7f450e119c39444aba487836184b019acac2331ad92d9057356ef"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-namespace-probe.log",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-namespace-probe.log.txt",
+    "sha256": "bd8b4c7f45c99b7abcccce5647e8382f2af96916dac242198389b75822552d88"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-namespace-probe.py",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-namespace-probe.py.txt",
+    "sha256": "09b266e98c3091f7a5f51e9e53a8f7eba790e5336bd40691de5df9b048a782fe"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-r02-attack-suites.log",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-r02-attack-suites.log.txt",
+    "sha256": "470cde73ee7c8d208a05a2d90e0065fee2f0c5bfe9b3c4b754d6380a1a370ece"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-r05-billing.log",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-r05-billing.log.txt",
+    "sha256": "0f3e904bd80ff9516649a1d6ee1b05dbb02139c95bd0c42172a5b20b4721c1c9"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-r08-memory.log",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-r08-memory.log.txt",
+    "sha256": "eb28161248d0bf1af1da00e61fbd2f0d7268363ffc943bd6489a64a17e5eed3f"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-r09-scheduling.log",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-r09-scheduling.log.txt",
+    "sha256": "2169a63cc382d1cf72db81440dc0fbe43af7a13848d354e26a048f18554efd13"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-tie-path.log",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/docs/repair/evidence/resume14-tie-path.log.txt",
+    "sha256": "3ad1cc68027cae5fedf4778e85f1b04dc5fa6c93c424426dc248f70cefa2a4c9"
+  },
+  {
+    "original": ".audit-handoff/20261027-runbook-20261027-102057/untracked/tests/test_semantic_entity_contract.py",
+    "retained": "docs/repair/evidence/day1-source-custody/20261027-runbook-20261027-102057/untracked/tests/test_semantic_entity_contract.py.txt",
+    "sha256": "de49cb4607bf7b72887563422e755998a295c1d1549c88a7e81d9edd25864b92"
+  },
+  {
+    "original": ".audit-handoff/STAMP.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/STAMP.txt.txt",
+    "sha256": "35c254ced4bb7f965aa5e745fe2162b1b1ef8ea30c38ca73a7811585e02b99e4"
+  },
+  {
+    "original": ".audit-handoff/branches-20261025-114100.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/branches-20261025-114100.txt.txt",
+    "sha256": "dbbd88104fbb0b5684e8bc96ff01dad813aa0254fcfad409f83b6272ef99055a"
+  },
+  {
+    "original": ".audit-handoff/contract_ownership.pre-resume14.json",
+    "retained": "docs/repair/evidence/day1-source-custody/contract_ownership.pre-resume14.json.txt",
+    "sha256": "77f5a73506f481e4dfc78635256de4fb778732c493ef0e8b979ed3c45b9ffeb1"
+  },
+  {
+    "original": ".audit-handoff/hashes-20261025-114100.csv",
+    "retained": "docs/repair/evidence/day1-source-custody/hashes-20261025-114100.csv.txt",
+    "sha256": "b643bb2edbc358fad7a882612b4d069e9a3e1d586ac5ee2d5261862887e02d18"
+  },
+  {
+    "original": ".audit-handoff/log-main-20261025-114100.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/log-main-20261025-114100.txt.txt",
+    "sha256": "4fe4ce3d991c7fb0c95c1e39af67f8427fdd93cc27d18cb28a7eb5172537018d"
+  },
+  {
+    "original": ".audit-handoff/log-rollout-20261025-114100.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/log-rollout-20261025-114100.txt.txt",
+    "sha256": "11b233f5e3c5385bca7a04a297f4f7fe5df192830727fabcd13f347d49495d01"
+  },
+  {
+    "original": ".audit-handoff/resume3-user-stop-20261025/bootstrap-staged.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/resume3-user-stop-20261025/bootstrap-staged.txt.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original": ".audit-handoff/resume3-user-stop-20261025/bootstrap-status.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/resume3-user-stop-20261025/bootstrap-status.txt.txt",
+    "sha256": "0e1caff420a7f3ba38da7d41456567449336de1fc30256d3748f81e4755ee15d"
+  },
+  {
+    "original": ".audit-handoff/resume3-user-stop-20261025/bootstrap-unstaged.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/resume3-user-stop-20261025/bootstrap-unstaged.txt.txt",
+    "sha256": "1f7787d5b01f38004315297e0bb8ce04f13bd9294a516e2954870dd991ed21be"
+  },
+  {
+    "original": ".audit-handoff/resume3-user-stop-20261025/manifest.json",
+    "retained": "docs/repair/evidence/day1-source-custody/resume3-user-stop-20261025/manifest.json.txt",
+    "sha256": "70e701395da7e637bb216a803bdde08b1356a82d805372bca7584ea05a9a5efd"
+  },
+  {
+    "original": ".audit-handoff/resume3-user-stop-20261025/rollout-staged.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/resume3-user-stop-20261025/rollout-staged.txt.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original": ".audit-handoff/resume3-user-stop-20261025/rollout-status.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/resume3-user-stop-20261025/rollout-status.txt.txt",
+    "sha256": "09c9f9b4bf2d5efb323800036c2128bc2c5bcd29ce181c54c8c83a4b2850f347"
+  },
+  {
+    "original": ".audit-handoff/resume3-user-stop-20261025/rollout-unstaged.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/resume3-user-stop-20261025/rollout-unstaged.txt.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original": ".audit-handoff/resume3-user-stop-20261025/working-source.zip",
+    "retained": "docs/repair/evidence/day1-source-custody/resume3-user-stop-20261025/working-source.zip.txt",
+    "sha256": "568667042d3402cda28d23ed191aa528aa3eaae7319c7ba21e0ceb516700d03a"
+  },
+  {
+    "original": ".audit-handoff/resume6-20261025/manifest.json",
+    "retained": "docs/repair/evidence/day1-source-custody/resume6-20261025/manifest.json.txt",
+    "sha256": "ac79fccfc8e388944e49e5917f42de05986457ceee618d90e15b3e47c705dd5a"
+  },
+  {
+    "original": ".audit-handoff/resume6-20261025/protected-source.zip",
+    "retained": "docs/repair/evidence/day1-source-custody/resume6-20261025/protected-source.zip.txt",
+    "sha256": "3dfc6fcb6c613b9660032d888c95b166a2fb08efcf26cf8bf2c8788bbe8fb5cd"
+  },
+  {
+    "original": ".audit-handoff/resume6-20261025/staged.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/resume6-20261025/staged.txt.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original": ".audit-handoff/resume6-20261025/status.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/resume6-20261025/status.txt.txt",
+    "sha256": "4c29bceaaacb826a81d7bc5657a4fff5d82cde618e5dd50eabb791fad5500926"
+  },
+  {
+    "original": ".audit-handoff/resume6-20261025/unstaged.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/resume6-20261025/unstaged.txt.txt",
+    "sha256": "1f43ad30ba2bfb085a9b1150935210230e8b5824272d7ddb0c469679786cd365"
+  },
+  {
+    "original": ".audit-handoff/staged-main-20261025-114100.patch",
+    "retained": "docs/repair/evidence/day1-source-custody/staged-main-20261025-114100.patch.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original": ".audit-handoff/status-main-20261025-114100.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/status-main-20261025-114100.txt.txt",
+    "sha256": "0962bc749dd4b3043b8407d39f093eec5f3d036aac878b49570b45f93a9cd672"
+  },
+  {
+    "original": ".audit-handoff/status-rollout-20261025-114100.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/status-rollout-20261025-114100.txt.txt",
+    "sha256": "f0cbeec5f4451dd6dc54d062418cdbfbf1247e62266e9bc2926511ee6666fd3d"
+  },
+  {
+    "original": ".audit-handoff/unstaged-main-20261025-114100.patch",
+    "retained": "docs/repair/evidence/day1-source-custody/unstaged-main-20261025-114100.patch.txt",
+    "sha256": "d693c395bc1dd910eee66fbee991a2e9b27f85b9b9c4e4760515720336285ae9"
+  },
+  {
+    "original": ".audit-handoff/unstaged-rollout-20261025-114100.patch",
+    "retained": "docs/repair/evidence/day1-source-custody/unstaged-rollout-20261025-114100.patch.txt",
+    "sha256": "2e1683f0ba30886ecaefbbbc780eb91a33d11ef39f5e26e335f787f08d3b85fa"
+  },
+  {
+    "original": ".audit-handoff/untracked-main-20261025-114100.tar",
+    "retained": "docs/repair/evidence/day1-source-custody/untracked-main-20261025-114100.tar.txt",
+    "sha256": "9d849f2e0e148ce004331f24a7dc2b24aefd5d02a759c640ba5fcd772fe4ebdd"
+  },
+  {
+    "original": ".audit-handoff/untracked-main-20261025-114100.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/untracked-main-20261025-114100.txt.txt",
+    "sha256": "b49b6d14b1e0717cc309876e514dbf2c6272c4fd009a05be65f783308508758a"
+  },
+  {
+    "original": ".audit-handoff/untracked-rollout-20261025-114100.tar",
+    "retained": "docs/repair/evidence/day1-source-custody/untracked-rollout-20261025-114100.tar.txt",
+    "sha256": "b27515d1950d4f58233aed3040ddc5788df42bce7377b43362384392ce09b710"
+  },
+  {
+    "original": ".audit-handoff/untracked-rollout-20261025-114100.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/untracked-rollout-20261025-114100.txt.txt",
+    "sha256": "e8cc2567aa731b61e2b758217d8deff949d2324a42743f4abc1360ab44a5debe"
+  },
+  {
+    "original": ".audit-handoff/worktrees-20261025-114100.txt",
+    "retained": "docs/repair/evidence/day1-source-custody/worktrees-20261025-114100.txt.txt",
+    "sha256": "54a8fd6f78fe6eb545be2abb724f36a5c9b5baf95ce0e6a94fb79f61fadd090f"
+  }
+]

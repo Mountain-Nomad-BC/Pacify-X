@@ -1,0 +1,35 @@
+import json, os, shutil, sys
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+sys.path.insert(0,str(Path.cwd()))
+from runtime.operational_gap_ledger import read_snapshot,guard_work_admission
+from runtime.resource_lifecycle import ResourceManager,RunState
+from runtime.process_supervisor import ProcessSupervisor
+from runtime import vscode_model_bridge as bridge
+root=Path.cwd();s=json.loads((root/'docs/repair/evidence/px1067-finish-session-2026-11-11.json').read_text())
+for row in s['scopes']:guard_work_admission(read_snapshot(root),gap_id='PX-OS-1067',effect=row['effect'],scope=row['scope'],admission_event_id=s['admission'])
+name='nov18-native-bridge-copied-state-diagnostic'
+manager=ResourceManager(root/'.tmp/px1067-native-budget-parity-resources.json')
+w=manager.create_workspace(Path(os.environ['TMPDIR']),project_id='px1067',run_id=name,lane_id='repair',creator='engineering-agent',retention_required=True)
+budget=dict(startup_timeout_seconds=60,idle_timeout_seconds=60,total_timeout_seconds=60,graceful_shutdown_seconds=2,force_shutdown_seconds=5,stdout_limit_bytes=1048576,stderr_limit_bytes=65536)
+action=dict(action_id=name,effects=['process'],allowed_effects=['process'],owned_paths=[str(root),w.path],target_paths=[str(root),w.path],budget=budget,limits=budget,approval=True,policy_override_requested=False)
+node=shutil.which('node');assert node
+p=ProcessSupervisor(manager).run([node,str(root/'.tmp/px1067-nov18-bridge-state.js'),w.path],cwd=root,action=action,project_id='px1067',run_id=name,lane_id='repair',creator='engineering-agent',environment={**os.environ,'TMP':w.path,'TEMP':w.path,'TMPDIR':w.path})
+assert p.tree_closed and not manager.ledger.get(p.resource_id).active
+manager.mark_run_ended(name,RunState.COMPLETED if p.exit_code==0 else RunState.FAILED,retain_reason='Copied-state CPU bridge diagnostic retained; no provider/network effects')
+assert p.exit_code==0,p.stderr.text
+captured=json.loads(p.stdout.text);destination=Path(w.path)/'destination/project'
+state_path=destination/'.agentic_engineering_os_px/runtime-core/agent-console/task-state.json';state_path.parent.mkdir(parents=True)
+state_path.write_text(json.dumps(captured['state']),encoding='utf-8')
+context=captured['context'];profile=SimpleNamespace(max_output_tokens=128,context_tokens=12000,profile_id='fixture',profile_sha256='a'*64,lane='fast')
+model={'model_sha256':'b'*64,'session_id':'local-model-session-fixture','model_id':'fixture'}
+runtime=SimpleNamespace(_router_origin=lambda _: 'http://127.0.0.1:19876')
+payload={'profile_id':'fixture','request_id':context['execution_id'],'client_session_id':context['session_id'],'project_id':context['project_id'],'messages':[{'role':'user','content':'fixture'}],'execution_context':context}
+with patch.object(bridge,'_model',return_value=(model,profile,runtime)) as resolver,patch.object(bridge,'_gateway',side_effect=AssertionError('provider invocation forbidden')) as gateway:
+ request,adapter=bridge._request(root,destination,payload)
+ assert request.invocation_id==context['execution_id'];assert gateway.call_count==0
+report={'copied_state_accepted_by_request':True,'source_root':captured['sourceRoot'],'destination_root':str(destination),'persisted_binding':captured['state']['projectBinding'],'destination_identity':{'device':str(destination.stat().st_dev),'inode':str(destination.stat().st_ino)},'native_context_sha256':context['context_sha256'],'model_resolution_stubbed':True,'provider_invocations':0,'network_requests':0,'tree_closed':p.tree_closed,'receipt':p.receipt_path,'workspace':w.path,'scope':'Actual registered JS host context/snapshot consumed by actual Python _request under controlled model readiness stub. Demonstrates CPU gate gap only; no model loading, actual provider admission or full end-to-end dispatch claim.'}
+out=root/'docs/repair/evidence/px1067-finish-2026-11-11/nov18-native-bridge-copied-state-diagnostic.json'
+with out.open('x',encoding='utf-8') as f:f.write(json.dumps(report,indent=2)+'\n')
+print(json.dumps(report))

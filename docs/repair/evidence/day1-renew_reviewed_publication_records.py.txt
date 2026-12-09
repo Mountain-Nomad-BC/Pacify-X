@@ -1,0 +1,97 @@
+"""Apply only the four individually source-reviewed delegation records."""
+from pathlib import Path
+import ast,hashlib,json,os,sys,datetime,importlib
+root=Path.cwd();sys.path.insert(0,str(root))
+from runtime.operational_gap_ledger import read_snapshot,append_events,guard_work_admission
+from runtime.effect_surface import discover_effect_surfaces
+import runtime.mutating_producer_registry as authority
+admission=json.loads((root/'docs/repair/evidence/day1-producer-custody-admission.json').read_text())[-1]
+snapshot=read_snapshot(root)
+for scope in admission['payload']['effect_scopes']:
+    guard_work_admission(snapshot,gap_id=admission['payload']['gap_id'],effect=scope['effect'],
+        scope=scope['scope'],admission_event_id=admission['event_id'])
+callers=['scripts/build_effect_surface_ownership.py','scripts/build_contract_ownership_registry.py',
+         'scripts/build_agency_agent_graph.py','scripts/build_semantic_capability_index.py']
+owner='runtime/guarded_registry_projection.py'
+owner_sha=hashlib.sha256((root/owner).read_bytes()).hexdigest()
+fixture=Path(os.environ['TMP'])/'reviewed-callers'
+(fixture/'scripts').mkdir(parents=True)
+(fixture/'runtime').mkdir()
+(fixture/owner).write_bytes((root/owner).read_bytes())
+policy_path=root/'runtime/mutating_producer_registry.py'
+source=policy_path.read_text()
+tree=ast.parse(source)
+assignment=next(node for node in tree.body if isinstance(node,ast.Assign)
+    and any(isinstance(target,ast.Name) and target.id=='REVIEWED_DELEGATED_PUBLICATION' for target in node.targets))
+original=ast.literal_eval(assignment.value)
+decisions={}
+for caller in callers:
+    raw=(root/caller).read_bytes();(fixture/caller).write_bytes(raw)
+    calls=[node for node in ast.walk(ast.parse(raw)) if isinstance(node,ast.Call)
+        and isinstance(node.func,ast.Name) and node.func.id=='publish_guarded_registry_projection']
+    assert len(calls)==1 and any(arg.arg=='admission_event_id' for arg in calls[0].keywords)
+    assert authority.default_classification(fixture,caller,('filesystem_mutation',)) is None
+    decisions[caller]={'prior':original[caller],'reviewed':{
+        'owner':owner,'owner_sha256':owner_sha,'source_sha256':hashlib.sha256(raw).hexdigest(),
+        'call_locations':[calls[0].lineno]}}
+effects=discover_effect_surfaces(fixture)
+by_caller={caller:[row for row in effects if row['path']==caller] for caller in callers}
+assert all(len(rows)==1 and rows[0]['effect']=='filesystem_mutation' for rows in by_caller.values())
+stable=json.loads((root/'docs/repair/evidence/resume10-day1-producer-custody-testing-governance-stable.log').read_text())
+assert stable['exit_code']==1 and not stable['timed_out']
+custody_chunks=[chunk for chunk in stable['chunks'] if 'tests/test_publication_custody_guard.py' in chunk['members']]
+assert custody_chunks and all(chunk['passed'] for chunk in custody_chunks)
+review={
+ 'schema_version':'px.individual-delegated-publication-review/1.0',
+ 'reviewed_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+ 'authority':'User-directed source repair; individual authored source-policy review, not generated registry refresh or release approval.',
+ 'owner_path_review':[
+  'Registry publisher refuses malformed/outside registry targets and absent current exact-scope admission before mutation.',
+  'Each whole custody root is explicitly required; ancestor-only and child-only substitutions are refused by genuine-ledger regressions.',
+  'Native lease and effect intent bind execution identity and scope; quarantine/expiry are rechecked before and after replacement.',
+  'Preparation uses a registered ResourceManager workspace and exact serialization; post-replacement bytes are read back and hashed.',
+  'Pre-publication failure settles failed intent; uncertain post-publication settlement stays in flight; cleanup/release failures remain explicit.',
+  'Only the registry publication path is delegated here; this does not commission Studio mirrors or any other caller.'
+ ],
+ 'caller_reviews':{
+  callers[0]:'Effect discovery constructs a payload and forwards explicit required CLI admission to one registry publication; no other direct mutation surface.',
+  callers[1]:'Reviewed diff replaces main direct write_text with required CLI admission and guarded publication. Other diff edits are ownership/provenance payload declarations and deterministic build construction, not alternate writers.',
+  callers[2]:'Agency builder --check is read-only; writing branch validates a contained registry JSON target and delegates once. Missing optional admission still fails at the guarded owner.',
+  callers[3]:'Semantic builder resolves root/output, builds metadata and delegates once with mandatory admission; guarded owner validates the registry destination.'},
+ 'decisions':decisions,'discovered_caller_effects':by_caller,
+ 'limits':['Windows symlink case remains skipped, not passed.','No production publication, installed-host verification, campaign closure or release acceptance.','Other six publisher records are not renewed by this review.'],
+ 'verification_reference':'resume10-day1-producer-custody-focused.log; valid custody and failure-settlement tests passed, with four old-fingerprint failures retained as the negative baseline.'}
+e=[{'reference':'docs/repair/evidence/day1-producer-delegation-source-review.json',
+    'claim':'Reviewed four exact caller/owner source images after repairing child-scope custody substitution. Renew only authored records, preserve exact hash matching and all generated registries.'}]
+previous=snapshot['work_checkpoints'][-1]
+(root/'docs/repair/evidence/day1-producer-delegation-source-review.json').write_text(json.dumps(review,indent=2)+'\n')
+events=append_events(root,[{'event_type':'work_checkpoint','actor':'codex','payload':{
+ 'active_gap_id':previous['active_gap_id'],'previous_checkpoint_event_id':previous['event_id'],
+ 'learned':e[0]['claim'],'next_action':previous['next_action'],'newly_discovered_gap_ids':[],
+ 'unresolved_branch_gap_ids':previous['unresolved_branch_gap_ids'],'evidence':e}}])
+lines=source.splitlines(True);offsets=[0]
+for line in lines:offsets.append(offsets[-1]+len(line))
+edits=[]
+for key,node in zip(assignment.value.keys,assignment.value.values):
+    if key.value not in decisions:continue
+    for field,value in zip(node.keys,node.values):
+        if field.value not in {'owner_sha256','source_sha256','call_locations'}:continue
+        replacement=decisions[key.value]['reviewed'][field.value]
+        if ast.literal_eval(value)==replacement:continue
+        start=offsets[value.lineno-1]+value.col_offset
+        end=offsets[value.end_lineno-1]+value.end_col_offset
+        edits.append((start,end,repr(replacement)))
+for start,end,value in sorted(edits,reverse=True):source=source[:start]+value+source[end:]
+updated=ast.literal_eval(next(node for node in ast.parse(source).body if isinstance(node,ast.Assign)
+    and any(isinstance(target,ast.Name) and target.id=='REVIEWED_DELEGATED_PUBLICATION' for target in node.targets)).value)
+assert all(updated[key]==value for key,value in original.items() if key not in callers)
+assert all(updated[key]==decisions[key]['reviewed'] for key in callers)
+assert hashlib.sha256((root/owner).read_bytes()).hexdigest()==owner_sha
+assert all(hashlib.sha256((root/key).read_bytes()).hexdigest()==decisions[key]['reviewed']['source_sha256'] for key in callers)
+policy_path.write_text(source,encoding='utf-8',newline='\n')
+importlib.reload(authority)
+for caller in callers:
+    assert authority.default_classification(fixture,caller,('filesystem_mutation',))=={
+        'classification':'leased','reason':'canonical_lease_intent_delegate'}
+print(json.dumps({'checkpoint':events[-1]['event_id'],'individually_reviewed_records':callers,
+    'unreviewed_records_unchanged':len(original)-len(callers),'comparison_logic_unchanged':True}))

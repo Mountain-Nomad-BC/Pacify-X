@@ -1,0 +1,30 @@
+{
+  "active_gap_id": "PX-OS-1067",
+  "evidence": [
+    {
+      "claim": "B1 implemented and recorded: delegated_publication is a closed vocabulary reason evaluated per caller from live source; ten producers now resolve; eleven tests cover positive and six negative cases; the seven were verified individually with zero direct filesystem mutation each.",
+      "reference": "docs/repair/evidence/day1-b1-annotation.json"
+    },
+    {
+      "claim": "A table defect was found: REVIEWED_DELEGATED_PUBLICATION carries two different owner fingerprints for one owner module, making six entries permanently unresolvable. Delegation is evaluated from source before the pinned table, which is stricter than the table rather than looser.",
+      "reference": "runtime/mutating_producer_registry.py"
+    },
+    {
+      "claim": "B2, B5 and B6 recorded: provider kinds refused under the current contract as a restriction not a prohibition; population ADR accepted ADR-only matching the existing precedent with no policy-index entry; dormant reports/ grant retired while the output-root contract and strict-descendant fix remain in force.",
+      "reference": "docs/repair/evidence/day1-b2-annotation.json"
+    },
+    {
+      "claim": "Census after B1: 373 mutating producers, 216 resolved, 157 unresolved, delegated_publication accounting for 10 resolutions.",
+      "reference": "docs/repair/evidence/day1-b1-census.json"
+    },
+    {
+      "claim": "B4 completed earlier in this pass: five stale reviews retired additively with full provenance, stale_reviews error cleared, unreviewed rising 12 to 13 for the correct reason.",
+      "reference": "docs/repair/evidence/day1-b4-executed.json"
+    }
+  ],
+  "learned": "Four of the five remaining decisions were recordable in one pass and B1 was implementable, but each exposed a defect underneath rather than confirming the plan: the delegation table held two contradictory owner fingerprints, which is the same class of evidence drift as the 103 inert custody fingerprints. The lesson is consistent - the tables in this repository are less reliable than the source they describe, and evaluating from live source is both stricter and more durable.",
+  "newly_discovered_gap_ids": [],
+  "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+  "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036485",
+  "unresolved_branch_gap_ids": []
+}

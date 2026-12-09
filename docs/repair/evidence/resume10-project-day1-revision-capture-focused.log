@@ -1,0 +1,39 @@
+F....................................................................... [ 40%]
+........................................................................ [ 80%]
+....................................                                     [100%]
+================================== FAILURES ===================================
+_ test_successor_capture_keeps_authored_test_config_and_binds_revision_policy _
+
+tmp_path = WindowsPath('C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.tmp/resume10/owned/pacifyx-nx10espw/pytest-of-Ben/pytest-0/test_successor_capture_keeps_a0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002E4EB88D5D0>
+
+    def test_successor_capture_keeps_authored_test_config_and_binds_revision_policy(tmp_path, monkeypatch):
+        from runtime import project_revision_succession as succession
+        policy = fixture(tmp_path, count=2)
+        revision = tmp_path / '.agentic_engineering_os_px/project-revisions/prj_fixture'
+        revision.mkdir(parents=True)
+        validation = revision / 'validation-policy.json'
+        validation.write_text('{"authority":"OWNER-FRESH-VALIDATION-001","campaign_id":"fixture"}')
+        pointer = tmp_path / succession.ACTIVE_REVISION_PATH
+        pointer.parent.mkdir(parents=True)
+        pointer.write_text('{"fixture_generation":1}')
+        # Isolate capture from the independently tested cryptographic selector.
+        # The actual governed CLI regression also exercises the live selector.
+        monkeypatch.setattr(succession, 'current_revision_root', lambda _root: revision)
+        capture = CapturedInputs(tmp_path)
+        capture.capture('registry/test_profiles.json')
+        assert capture.config == policy
+        first = resolve_test_section(tmp_path, 'fixture')
+        assert 'registry/test_profiles.json' in first['inputs']
+>       assert validation.relative_to(tmp_path).as_posix() in first['inputs']
+E       AssertionError: assert '.agentic_engineering_os_px/project-revisions/prj_fixture/validation-policy.json' in ['registry/test_profiles.json', 'runtime/shared.py', 'tests/test_fixture_0.py', 'tests/test_fixture_1.py']
+E        +  where '.agentic_engineering_os_px/project-revisions/prj_fixture/validation-policy.json' = as_posix()
+E        +    where as_posix = WindowsPath('.agentic_engineering_os_px/project-revisions/prj_fixture/validation-policy.json').as_posix
+E        +      where WindowsPath('.agentic_engineering_os_px/project-revisions/prj_fixture/validation-policy.json') = relative_to(WindowsPath('C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.tmp/resume10/owned/pacifyx-nx10espw/pytest-of-Ben/pytest-0/test_successor_capture_keeps_a0'))
+E        +        where relative_to = WindowsPath('C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.tmp/resume10/owned/pacifyx-nx10espw/pytest-of-Ben/pytest-0/test_successor_capture_keeps_a0/.agentic_engineering_os_px/project-revisions/prj_fixture/validation-policy.json').relative_to
+
+tests\test_verification_inputs.py:33: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_verification_inputs.py::test_successor_capture_keeps_authored_test_config_and_binds_revision_policy
+1 failed, 179 passed in 14.47s
+

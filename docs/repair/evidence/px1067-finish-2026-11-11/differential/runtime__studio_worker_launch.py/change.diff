@@ -1,0 +1,30 @@
+--- reviewed
+
++++ current
+
+@@ -227,10 +227,11 @@
+
+ ) -> tuple[str, int, str]:
+     launch_nonce = uuid4().hex
+     observer_run_id = f"studio-finalizer-{run_id}-{launch_nonce}"
+     command = (
+         sys.executable,
++        "-P",
+         "-m",
+         "runtime.studio_terminal_observer",
+         "--root",
+         str(project_root),
+         "--kind",
+@@ -278,10 +279,11 @@
+
+     if request_path.exists():
+         raise FileExistsError("Studio worker request already exists")
+     launch_nonce = uuid4().hex
+     command = (
+         sys.executable,
++        "-P",
+         "-m",
+         "runtime.studio_session_worker",
+         "--root",
+         str(project_root),
+         "--kind",

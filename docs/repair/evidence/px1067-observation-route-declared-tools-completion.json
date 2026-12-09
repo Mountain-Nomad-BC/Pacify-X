@@ -1,0 +1,27 @@
+{
+  "status": "resolved_via_existing_output_root_contract",
+  "producer": "scripts/reconcile_declared_tool_hashes.py",
+  "mode": "declared-tools",
+  "before": null,
+  "after": {
+    "classification": "exempt",
+    "reason": "authorized_output_root"
+  },
+  "positive_fixture": true,
+  "observation_removal_negative": true,
+  "producer_source_sha256": "4983b9cabef1631e1a9bac22caa93474627a2f57160dc9f9196f081ba7d929c5",
+  "observed_write_events": 3,
+  "prior_canonical": "docs/repair/evidence/px1067-observation-route-declared-tools-prior-canonical.json",
+  "prior_canonical_sha256": "c238ac413364a49baa0692e07a84419dd569ad08c86a63d9e7266f38b4cf8da3",
+  "current_canonical_sha256": "ca22cbcea829b2845580ca5131690c9701ee9863804eeffdb3a84b90488891a1",
+  "observation_proof": {
+    "exit_code": 0,
+    "tree_closed": true,
+    "resource_inactive": true,
+    "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-observation-route\\cleanup-receipts\\process-eb6fcff392474cccb3e5d3c35e537c10.json",
+    "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-a_9bccdc",
+    "log_sha256": "86dde9297df9b9c34143357171c043a0388a612ea3f18adcdb00cf37b5399a38"
+  },
+  "pin_grant_or_product_source_changes": 0,
+  "limits": "One invocation and fixture per mode. Python audit events are not an OS sandbox or proof for arbitrary inputs/native code. This record is not independent review, ownership approval, a grant or authority to refresh one."
+}

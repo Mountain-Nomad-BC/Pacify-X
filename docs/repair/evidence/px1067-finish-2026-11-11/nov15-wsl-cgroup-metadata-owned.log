@@ -1,0 +1,50 @@
+{
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036722",
+  "exit_code": 0,
+  "windows_wrapper_tree_closed": true,
+  "process_receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-068ff872bf294629a4fe2f41aa3cc73d.json",
+  "stdout": "{\"python\": \"3.14.4\", \"executable\": \"/usr/bin/python3\", \"kernel\": \"6.18.33.2-microsoft-standard-WSL2\", \"uid\": 1001, \"euid\": 1001, \"pid\": 432, \"ppid\": 429, \"probe_performs_writes\": false, \"probe_spawns_children\": false, \"process_start_ticks\": \"513\", \"cgroup_membership\": [\"0::/init.scope\"], \"cgroup2_mounts\": [\"122 113 0:25 / /sys/fs/cgroup rw,nosuid,nodev,noexec,relatime shared:23 - cgroup2 cgroup2 rw,nsdelegate\"], \"cgroup_root_exists\": true, \"root_writable\": false, \"filesystem_read_only\": false, \"controllers\": [\"cpuset\", \"cpu\", \"io\", \"memory\", \"hugetlb\", \"pids\", \"rdma\"], \"root_owner_uid\": 0, \"current_cgroup\": {\"path\": \"/sys/fs/cgroup/init.scope\", \"exists\": true, \"writable\": false, \"kill_file_present\": true, \"events_present\": true}, \"note\": \"Metadata only. No cgroup created or changed; no containment or descendant-closure proof asserted.\"}\n",
+  "stderr": "",
+  "linux_custody_proved": false,
+  "installation_performed": false,
+  "guest_metadata": {
+    "python": "3.14.4",
+    "executable": "/usr/bin/python3",
+    "kernel": "6.18.33.2-microsoft-standard-WSL2",
+    "uid": 1001,
+    "euid": 1001,
+    "pid": 432,
+    "ppid": 429,
+    "probe_performs_writes": false,
+    "probe_spawns_children": false,
+    "process_start_ticks": "513",
+    "cgroup_membership": [
+      "0::/init.scope"
+    ],
+    "cgroup2_mounts": [
+      "122 113 0:25 / /sys/fs/cgroup rw,nosuid,nodev,noexec,relatime shared:23 - cgroup2 cgroup2 rw,nsdelegate"
+    ],
+    "cgroup_root_exists": true,
+    "root_writable": false,
+    "filesystem_read_only": false,
+    "controllers": [
+      "cpuset",
+      "cpu",
+      "io",
+      "memory",
+      "hugetlb",
+      "pids",
+      "rdma"
+    ],
+    "root_owner_uid": 0,
+    "current_cgroup": {
+      "path": "/sys/fs/cgroup/init.scope",
+      "exists": true,
+      "writable": false,
+      "kill_file_present": true,
+      "events_present": true
+    },
+    "note": "Metadata only. No cgroup created or changed; no containment or descendant-closure proof asserted."
+  }
+}
+

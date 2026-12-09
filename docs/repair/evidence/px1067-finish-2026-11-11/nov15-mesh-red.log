@@ -1,0 +1,99 @@
+✔ failed synchronous save cannot publish a task mutation (4.0769ms)
+✔ cancelled task cannot return to implementation or start a run (0.3595ms)
+✔ only one live run can own a task (1.3171ms)
+✔ task and run identities cannot be rebound by an update (0.2952ms)
+✔ corrupt persisted state is refused rather than silently replaced with empty state (0.1274ms)
+✔ persistence rejection prevents further dispatch-facing reads (0.3386ms)
+✔ stale disposable cannot delete a replacement worker registration (1.0273ms)
+✔ late health response cannot overwrite replacement worker health (0.3102ms)
+✖ mesh conclusions bind the complete branch text (14.4178ms)
+✖ all-failed mesh cannot persist or emit successful completion (1.3454ms)
+✖ one successful branch out of twelve is partial with whole-mesh support (0.8632ms)
+✔ controller does not dispatch before worker selection is durably acknowledged (6.0696ms)
+✔ cancellation settles usage but cannot publish completion or late deltas (2.0876ms)
+✔ controller rejects a run belonging to another task before dispatch (0.3077ms)
+✔ returned task values cannot mutate persisted ownership or constraints (0.1782ms)
+✔ restart cannot redispatch a worker-selected run with unknown previous effects (0.3235ms)
+✔ cancel request has a bound while unsettled adapter remains fenced from replacement (28.7428ms)
+✔ mesh cancellation bounds stalled interrupts and retains active ownership (31.7934ms)
+✔ mesh cancellation records acknowledged interrupt outcome (0.5401ms)
+✔ mesh cancellation records unsupported interrupt outcome (0.2942ms)
+✔ mesh cancellation records failed interrupt outcome (0.3423ms)
+✔ legacy running snapshot retains recovery custody across repeated loads (0.7133ms)
+✔ legacy waiting snapshot retains recovery custody across repeated loads (0.3021ms)
+✔ legacy blocked snapshot retains recovery custody across repeated loads (0.4463ms)
+✔ legacy cancelled snapshot retains recovery custody across repeated loads (0.2694ms)
+✔ partially marked dispatch snapshot refuses missing dispatchMode (0.5219ms)
+✔ partially marked dispatch snapshot refuses missing dispatchPending (0.2623ms)
+✔ legacy migration durably imports validated immutable rows and preserves recovery fences (35.8457ms)
+✔ legacy import rejects a malformed later row without exposing earlier rows (0.88ms)
+✔ legacy import cannot attach a run to a conflicting native task (0.3917ms)
+✔ legacy migration awaits durable acknowledgement before publishing its receipt (13.0378ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 28
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 383.2963
+
+✖ failing tests:
+
+test at tests\task-state-custody.test.js:103:1
+✖ mesh conclusions bind the complete branch text (14.4178ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '6896d9ea3f73a4434f5832bc65714e7d066f177373f36f34dc8a6f735daa41b1'
+  - '3bbec903e2c25f3a4f22a28a57344599a97ad31c06e4f401f403a107e9058521'
+  
+      at TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\task-state-custody.test.js:110:12)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '6896d9ea3f73a4434f5832bc65714e7d066f177373f36f34dc8a6f735daa41b1',
+    expected: '3bbec903e2c25f3a4f22a28a57344599a97ad31c06e4f401f403a107e9058521',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\task-state-custody.test.js:114:1
+✖ all-failed mesh cannot persist or emit successful completion (1.3454ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'complete'
+  - 'failed'
+  
+      at TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\task-state-custody.test.js:121:12)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'complete',
+    expected: 'failed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\task-state-custody.test.js:127:1
+✖ one successful branch out of twelve is partial with whole-mesh support (0.8632ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'complete'
+  - 'failed'
+  
+      at TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\task-state-custody.test.js:136:12)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'complete',
+    expected: 'failed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+

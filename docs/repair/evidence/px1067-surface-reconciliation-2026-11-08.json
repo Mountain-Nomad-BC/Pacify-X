@@ -1,0 +1,69 @@
+{
+  "schema_version": "px.px1067.surface-reconciliation/1.0",
+  "session": "2026-11-08-surface-triage",
+  "head": "33edd1ece274cfff6ffee3cfb119bc243294cea8",
+  "staged": false,
+
+  "root_cause": {
+    "finding": "The canonical source boundary had no rule for .engineering-bootstrap/census-attribution or .engineering-bootstrap/repair-tools. Paths with no rule fall through to AUTHORED, so ~51 gitignored diagnostic scratch scripts were counted as product Python source, and the ownership map was then required to give each one a role.",
+    "why_it_mattered": "runtime/python_surface_certification._source_python_candidate delegates entirely to runtime.repository_scope.is_external_environment_relative, which delegates to runtime.source_boundary.classify_path. Fixing the filter would have created a second, divergent rule table. The fix belongs in the canonical owner.",
+    "verification_of_scratch_status": {
+      "tracked_in_git": 0,
+      "gitignored": true,
+      "path": ".engineering-bootstrap/census-attribution/"
+    }
+  },
+
+  "fix": {
+    "file": "runtime/source_boundary.py",
+    "change": "Added two BoundaryRule entries classifying .engineering-bootstrap/census-attribution and .engineering-bootstrap/repair-tools as RUNTIME_STATE derived custody, matching the 14 sibling .engineering-bootstrap rules already present.",
+    "not_done": "No scratch file was deleted, moved or rewritten. No role was invented for diagnostic debris."
+  },
+
+  "measured_effect": {
+    "unmapped_before": 278,
+    "unmapped_after": 227,
+    "scratch_scripts_removed_from_surface": 51,
+    "remaining_are_real_product_source": 227,
+    "note": "The remaining 227 are genuine authored source (tests/, runtime/, scripts/) missing from a stale registry/python_surface_ownership.json. They require governed regeneration, not a classification change."
+  },
+
+  "blocking_fact_for_regeneration": {
+    "mapper": "scripts/build_python_surface_ownership.py",
+    "requires": "publish_guarded_registry_projection(root, 'registry/...', image, admission_event_id=...)",
+    "guard": "runtime.guarded_registry_projection._admit_projection_write",
+    "required_scopes": ["registry", ".agentic_engineering_os_px/runtime-core", ".agentic_engineering_os_px/resource-lifecycle"],
+    "live_admissions_found": 8,
+    "active_checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036630",
+    "admissions_bound_to_active_checkpoint": 0,
+    "admissions_covering_all_three_exact_roots": 0,
+    "every_admission_granted": "repository root only",
+    "guard_behaviour": "Refuses a repository-root grant for these targets by design: 'publication write scope omits <root>'.",
+    "conclusion": "Registry publication is genuinely blocked on a work admission covering the three exact custody roots. Minting one is the D5 governance act reserved to the project owner. No admission was fabricated and no guard was bypassed."
+  },
+
+  "test_result": {
+    "command": "pytest tests/test_repository_scope.py tests/test_clean_source_export.py tests/test_effect_surface.py",
+    "passed": 44,
+    "failed": 1,
+    "skipped": 1,
+    "the_one_failure": "tests/test_effect_surface.py::test_every_executable_effect_surface_is_owned_and_bounded",
+    "classification": "EXPECTED-RED. This is the standing gate test the punchlist records as must-stay-red. It fails because the effect-surface ownership registry is stale, which is the same class of staleness as the python surface map and needs the same blocked admission.",
+    "no_regression": true
+  },
+
+  "other_audit_failures_are_independent": [
+    "registry-envelopes",
+    "dependency-closure",
+    "generated-projections (654 generated artifacts)",
+    "test_group_index",
+    "registry"
+  ],
+
+  "not_performed": {
+    "registry_written": false,
+    "admission_minted": false,
+    "scratch_deleted": false,
+    "files_staged": false
+  }
+}

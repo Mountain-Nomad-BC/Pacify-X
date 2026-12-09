@@ -1,0 +1,67 @@
+{
+  "producer": "scripts/inventory/build_file_inventory.py",
+  "current_sha256": "b113a4c31bc0af692ae6e24f13ecdcfbc3fa69d1f79a5be725625c4416fb2195",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "a501e904201e98dc565f41b32c48426f346d8a47a2002f1279113efbe45e3f2e"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from collections import Counter",
+    "from pathlib import Path",
+    "from pipeline_common import canonical_json, parse_roots, sanitize, sha256_file, simhash64",
+    "from runtime.archive_io import reject_path_links",
+    "from runtime.secure_publish import atomic_write_bytes, atomic_write_stream",
+    "import argparse",
+    "import hashlib",
+    "import json",
+    "import mimetypes",
+    "import os",
+    "import re",
+    "import sys"
+  ],
+  "candidate_calls": [
+    {
+      "line": 208,
+      "expression": "stream.write(encoded)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 211,
+      "expression": "atomic_write_stream(path, write_rows)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 277,
+      "expression": "path.open(\"rb\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 345,
+      "expression": "atomic_write_bytes(summary_path, (json.dumps(summary, indent=2) + \"\\n\").encode(\"utf-8\"))",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 354,
+      "expression": "atomic_write_bytes(markdown, markdown_text.encode(\"utf-8\"))",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "reachable-pins/scripts__inventory__build_file_inventory",
+  "reviewed_revision": "b6d09e69eb65fb2ba3eb71ed527abd85be2619d0",
+  "reviewed_sha256": "a501e904201e98dc565f41b32c48426f346d8a47a2002f1279113efbe45e3f2e",
+  "reviewed_blob_exact": true,
+  "diff_sha256": "6b9fee5796a466632877d4032676581b948ee07f005283340f177fa3b21a3064",
+  "lf_normalized_equal": false,
+  "in_retained_unresolved_set": true
+}

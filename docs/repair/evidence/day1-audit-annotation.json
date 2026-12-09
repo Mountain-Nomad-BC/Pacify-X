@@ -1,0 +1,33 @@
+{
+  "gap_id": "PX-OS-1067",
+  "note": "B6 DESTINATION AUDIT COMPLETE: all 84 unresolved scripts/ producers were classified from their actual source. ZERO are compatible with the pending reports/ grant; 7 are conditionally compatible (caller-supplied destination, so reports/ is possible but never guaranteed); 33 are different-root; 44 are unresolved across three distinct causes. The reports/ grant stays pending and unactivated; no producer was registered.",
+  "evidence": [
+    {
+      "claim": "The audit accounts for all 84 producers with no omissions or duplicates, asserted in the tool. Counts: compatible 0, conditionally compatible 7, different-root 33, unresolved 44.",
+      "reference": "docs/repair/evidence/day1-destination-audit.json"
+    },
+    {
+      "claim": "No producer in the family writes to a destination guaranteed beneath reports/. Compatibility requires a non-configurable destination resolved under the root; every member either takes a caller path or names its own root.",
+      "reference": "docs/repair/evidence/day1-b6-destination-matrix.md"
+    },
+    {
+      "claim": "The 44 unresolved decompose into three causes: 26 destinations untraceable through a helper, 12 with no write detected, 6 writing to both a caller path and their own root. Of the 12, NINE write only through publish_guarded_registry_projection, which quantifies the previously qualitative delegation-coverage gap.",
+      "reference": "docs/repair/evidence/day1-b6-destination-matrix.md"
+    },
+    {
+      "claim": "build_partition_campaign_report.py is not in the 84 (batch 2 resolved it) and was audited anyway: --output is not required and has no default, so the omission produces nothing durable and any destination is entirely the caller's. It does not establish a legitimate reports/ destination and was not modified.",
+      "reference": "docs/repair/evidence/day1-b6-destination-matrix.md"
+    },
+    {
+      "claim": "No grant was activated, no producer registered, no destination or default altered, no guard or policy modified, no registry published.",
+      "reference": "docs/repair/evidence/day1-destination-audit.py.txt"
+    }
+  ],
+  "patch": {
+    "completion_evidence": [
+      "B6 destination audit complete: 84 of 84 producers classified from actual source. Zero compatible candidates for the pending reports/ grant; the grant remains pending and unactivated.",
+      "Nine producers publish solely through the guarded registry projection owner, quantifying the delegated-write coverage gap.",
+      "No registration, activation, source change or registry publication was made; both prior pilot candidates remain excluded."
+    ]
+  }
+}

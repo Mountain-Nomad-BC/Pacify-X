@@ -1,0 +1,26 @@
+{
+  "active_gap_id": "PX-OS-1067",
+  "evidence": [
+    {
+      "claim": "Batch 2 closed: audited all 123 live scripts/ producers against declared_output_target/2; 34 qualified (28 previously labelled by batch 0, never evaluated; 6 newly resolved), 89 unresolved with their exact failing condition. Census 1712 records, 378 producers, 214 classified, 164 unresolved (85 under scripts/), 298 gate errors, structural policy [].",
+      "reference": "docs/repair/REV1XX_DAY1_PRODUCER_EVIDENCE_BATCH2_HANDOFF_2026-10-30.md"
+    },
+    {
+      "claim": "Exact before/after census, gate findings by cause and the per-audit provenance of all 76 reconciled entries (13 batch 0, 29 batch 1, 34 batch 2); batch 0 and batch 1 resolved producers all still resolve; no duplicate effect-surface id; no destructive site holds an output classification.",
+      "reference": "docs/repair/evidence/day1-batch2-census.json"
+    },
+    {
+      "claim": "Resolved the open reconciliation failure: it was a merge bug in the reconstruction test (batch-2's file enumerated producers it did not judge), not three unjustified precedence entries. The overlay and all 123 audit rows agree; the batch's decided population is recorded separately.",
+      "reference": "docs/repair/evidence/day1-batch2-scripts-predicate-decided.json"
+    },
+    {
+      "claim": "The required architectural decision record is written but deliberately not registered or implemented: owner, authorized root, granting authority, enforced containment, retention without deletion rights, cross-invocation state, enforcement location, and positive and negative tests.",
+      "reference": "docs/adr/ADR-REV1XX-PRODUCER-OUTPUT-ROOT-001.md"
+    }
+  ],
+  "learned": "Batch 2 closed the scripts/ family under the existing predicate only: 34 qualified, 89 unresolved, none classified for the count's sake. Ten discovery and evaluator defects were fixed, all in the fail-closed direction. The one substantive test failure was a mistake in the test's audit merge, not in the overlay; the assertion invented by the WIP session was false by construction and was replaced with the two-sided invariant. The remaining test failure is the expected gate failure (stale registry, 164 unresolved). Thirteen test_structural_integrity.py failures were attributed to an unmodified runtime module reading a project-management state path that does not exist in this tree, and were not fixed. Registry republication, a named output-root policy, and ledger-delegation discovery remain open. Next work under this card is the owner decision on ADR-REV1XX-PRODUCER-OUTPUT-ROOT-001, then the unmodified-card actions above: repair runtime/structural_integrity.py's project-management state path under its own admission, and close the discovery gap that hides ledger-delegating producers.",
+  "newly_discovered_gap_ids": [],
+  "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+  "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036425",
+  "unresolved_branch_gap_ids": []
+}

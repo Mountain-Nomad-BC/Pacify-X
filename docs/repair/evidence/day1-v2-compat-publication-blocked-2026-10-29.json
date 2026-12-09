@@ -1,0 +1,42 @@
+{
+  "schema_version": "px.day1-publication-blocked/1.0",
+  "timestamp_utc": "2026-10-29T18:50:00Z",
+  "status": "BLOCKED_BEFORE_PUBLICATION_NOT_PUBLISHED",
+  "publication_attempts": 2,
+  "publication_writes": 0,
+  "authority": "User-approved guarded publication. Sessions: day1-v2-compat-20261029 admission ...36336 (superseded); day1-v2-compat-publish-20261029 admission ...36339 (current, open).",
+  "what_was_attempted": [
+    "...36336: build_contract_ownership_registry.py --admission-event-id ...36336 -> GuardedProjectionError: publication write scope omits registry. That admission declared only repository-root paths; no custody scope.",
+    "...36339: same command after user-approved minting of the custody write scope -> GuardedProjectionError: publication write scope omits registry. Nothing was written either time."
+  ],
+  "root_cause": {
+    "location": "runtime/guarded_registry_projection.py:_admit_projection_write:48-53",
+    "code": "required = (\"registry\", \".agentic_engineering_os_px/runtime-core\", \".agentic_engineering_os_px/resource-lifecycle\")",
+    "defect": "The required entries are bare project-RELATIVE literals, while admission scopes are absolute normalized paths (the work-admission guard normalizes '\\\\' to '/' only). No absolute path entry can equal or start with 'registry', so the check can only pass when no absolute root is declared and an entry literally embeds the relative string.",
+    "measured_not_assumed": "Probe .tmp/resume10/owned/reconcile/admit_probe.py evaluated each of the three comparison branches against the stored scope: all three false, then _admit_projection_write raised. The scope was declared exactly as the user authorized: repository root, <root>/registry, <root>/.agentic_engineering_os_px/runtime-core, <root>/.agentic_engineering_os_px/resource-lifecycle, and the external temp root.",
+    "why_not_worked_around": "The only passing shapes are declaring the relative literals ('registry', ...) instead of the absolute paths, or dropping the absolute root. Both shape the admission to the guard's literal comparison rather than declaring the real custody paths, which would weaken the safeguard the user required to be preserved."
+  },
+  "preconditions_all_met": {
+    "authored_candidate": "214 records / 214 declared / 214 corpus, exact corpus match, 214 unique contract ids, no missing owner, producer, consumer or test paths, no unset enforcement, all packaged",
+    "authored_image_sha256": "ff53ca8768fe6ab6dc3fab92b19412401f321a44d68d1efee1bab4e91ed5b46e",
+    "guards": "read, write and execute guards each validated separately against ...36339",
+    "evidence": "docs/repair/evidence/day1-v2-compat-authored-registry.json"
+  },
+  "tests": {
+    "command": "pytest tests/test_contract_ownership_registry.py tests/test_guarded_projection_callers.py tests/test_context_generation.py tests/test_projection_gate.py tests/test_contract_runtime.py",
+    "result": "70 passed, 458 subtests passed, 2 failed",
+    "failed": [
+      "test_generation_contract_ownership_survives_canonical_regeneration - asserts authored == published; unpublished until the publication gate is fixed",
+      "test_every_shipped_contract_is_valid_owned_and_resolvable - same cause: the published image is still 197 records"
+    ],
+    "note": "Both acceptance-criterion tests are blocked solely by the publication gate, not by registry data."
+  },
+  "regression_found": "No test exercises the real _admit_projection_write path; tests/test_mutating_producer_registry_hardening.py monkeypatches it out (lines 62, 80, 101), which is why this unsatisfiable check went unnoticed.",
+  "recommended_fix": "In _admit_projection_write, resolve each required relative target against root before comparison, e.g. compare normalized absolute paths:\n  scope_abs = {Path(root, s).resolve() for s in scope}\n  target_abs = (root / target).resolve()\n  ordered check that target_abs lies inside an admitted scope_abs\nThis keeps the safeguard equally strict (a real custody path must still be admitted) and makes the declared absolute scopes verifiable. Requires user authorization as a change to a publication safeguard.",
+  "state": {
+    "published_image": "registry/contract_ownership.json unchanged at 197 records",
+    "files_changed": ["scripts/build_contract_ownership_registry.py", "tests/test_contract_ownership_registry.py"],
+    "untracked_evidence": ["docs/repair/evidence/day1-v2-compat-authored-registry.json", "docs/repair/evidence/day1-v2-compat-publication-blocked-2026-10-29.json"],
+    "session": "day1-v2-compat-publish-20261029 / ...36339 remains open"
+  }
+}

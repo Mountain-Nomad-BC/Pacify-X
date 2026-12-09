@@ -1,0 +1,25 @@
+{
+  "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036487",
+  "evidence": [
+    {
+      "claim": "B1 implemented: delegated_publication is a closed vocabulary reason evaluated per caller from live source with eleven tests; ten producers resolve; the seven candidates verified individually with zero direct filesystem mutation each.",
+      "reference": "tests/test_delegated_publication.py"
+    },
+    {
+      "claim": "B2, B5 and B6 recorded as governance decisions: provider refusal within the current contract, population ADR accepted ADR-only, dormant reports/ grant retired with the output-root contract preserved.",
+      "reference": "docs/repair/evidence/day1-b6-annotation.json"
+    },
+    {
+      "claim": "A table defect was found and worked around without editing fingerprints: six REVIEWED_DELEGATED_PUBLICATION entries carry a stale owner hash, so delegation is now verified from source before the pinned table.",
+      "reference": "runtime/mutating_producer_registry.py"
+    },
+    {
+      "claim": "Census after B1: 373 mutating producers, 216 resolved, 157 unresolved.",
+      "reference": "docs/repair/evidence/day1-b1-census.json"
+    }
+  ],
+  "gap_id": "PX-OS-1067",
+  "outcome": "completed",
+  "outcome_note": "Scope completed for B1, B2, B5 and B6. B4 was completed in the preceding session of this pass. Gates remain red. B7 and B8 are not started and need their own sessions.",
+  "session_id": "day1-b1-delegated-publication-20261101"
+}

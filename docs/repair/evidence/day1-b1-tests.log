@@ -1,0 +1,26 @@
+...........FF.........                                                   [100%]
+================================== FAILURES ===================================
+______________________ test_published_registry_is_valid _______________________
+
+    def test_published_registry_is_valid():
+        result = validate_registry(ROOT)
+>       assert result["valid"] is True, result["errors"]
+E       AssertionError: ['.px/skills/analyze-repository-intelligence/scripts/authoritative_agents_md_generator.py: no current source-backed cu...s/govern-operating-kernel/scripts/authoritative_claim_ledger.py: no current source-backed custody classification', ...]
+E       assert False is True
+
+tests\test_mutating_producer_registry.py:28: AssertionError
+________________ test_every_discovered_producer_is_classified _________________
+
+    def test_every_discovered_producer_is_classified():
+        built = build_registry(ROOT)
+>       assert built["unclassified"] == []
+E       AssertionError: assert ['.px/skills/...dger.py', ...] == []
+E         
+E         Left contains 157 more items, first extra item: '.px/skills/analyze-repository-intelligence/scripts/authoritative_agents_md_generator.py'
+E         Use -v to get more diff
+
+tests\test_mutating_producer_registry.py:34: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_mutating_producer_registry.py::test_published_registry_is_valid
+FAILED tests/test_mutating_producer_registry.py::test_every_discovered_producer_is_classified
+2 failed, 20 passed in 2697.25s (0:44:57)

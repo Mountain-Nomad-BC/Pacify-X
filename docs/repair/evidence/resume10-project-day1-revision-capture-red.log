@@ -1,0 +1,54 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_ test_successor_capture_keeps_authored_test_config_and_binds_revision_policy _
+
+tmp_path = WindowsPath('C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.tmp/resume10/owned/pacifyx-3375n65y/pytest-of-Ben/pytest-0/test_successor_capture_keeps_a0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000253A05A6450>
+
+    def test_successor_capture_keeps_authored_test_config_and_binds_revision_policy(tmp_path, monkeypatch):
+        from runtime import project_revision_succession as succession
+        policy = fixture(tmp_path, count=2)
+        revision = tmp_path / '.agentic_engineering_os_px/project-revisions/prj_fixture'
+        revision.mkdir(parents=True)
+        validation = revision / 'validation-policy.json'
+        validation.write_text('{"authority":"OWNER-FRESH-VALIDATION-001","campaign_id":"fixture"}')
+        pointer = tmp_path / succession.ACTIVE_REVISION_PATH
+        pointer.parent.mkdir(parents=True)
+        pointer.write_text('{"fixture_generation":1}')
+        # Isolate capture from the independently tested cryptographic selector.
+        # The actual governed CLI regression also exercises the live selector.
+        monkeypatch.setattr(succession, 'current_revision_root', lambda _root: revision)
+        capture = CapturedInputs(tmp_path)
+        capture.capture('registry/test_profiles.json')
+>       assert capture.config == policy
+E       AssertionError: assert None == {'schema_version': '1.0', 'environment': {}, 'sections': {'fixture': {'source_patterns': ['runtime/shared.py', 'tests/...', 'tests/test_fixture_1.py'], 'cwd': '.', 'chunk_size': 1, ...}}, 'certification': {'required_sections': ['fixture']}}
+E        +  where None = <runtime.verification_inputs.CapturedInputs object at 0x000002539F746BD0>.config
+
+tests\test_verification_inputs.py:30: AssertionError
+______ test_successor_capture_rejects_pointer_changes_after_acquisition _______
+
+tmp_path = WindowsPath('C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.tmp/resume10/owned/pacifyx-3375n65y/pytest-of-Ben/pytest-0/test_successor_capture_rejects0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000253A043C310>
+
+    def test_successor_capture_rejects_pointer_changes_after_acquisition(tmp_path, monkeypatch):
+        from runtime import project_revision_succession as succession
+        fixture(tmp_path, count=2)
+        revision = tmp_path / '.agentic_engineering_os_px/project-revisions/prj_fixture'
+        revision.mkdir(parents=True)
+        (revision / 'validation-policy.json').write_text('{"campaign_id":"fixture"}')
+        pointer = tmp_path / succession.ACTIVE_REVISION_PATH
+        pointer.parent.mkdir(parents=True)
+        pointer.write_text('{"fixture_generation":1}')
+        monkeypatch.setattr(succession, 'current_revision_root', lambda _root: revision)
+        capture = CapturedInputs(tmp_path)
+        capture.capture('registry/test_profiles.json')
+        pointer.write_text('{"fixture_generation":2}')
+>       with pytest.raises(ValueError, match='changed'):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_verification_inputs.py:54: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_verification_inputs.py::test_successor_capture_keeps_authored_test_config_and_binds_revision_policy
+FAILED tests/test_verification_inputs.py::test_successor_capture_rejects_pointer_changes_after_acquisition
+2 failed, 17 deselected in 0.29s
+

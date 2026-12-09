@@ -1,0 +1,37 @@
+{
+  "producer": "scripts/build_test_group_index.py",
+  "current_sha256": "3358a43e48c956f6af7570c153533969353265ed8bfb36abc71d247b2708afc4",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "3358a43e48c956f6af7570c153533969353265ed8bfb36abc71d247b2708afc4"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "from runtime.guarded_registry_projection import publish_guarded_registry_projection",
+    "from runtime.test_profiles import build_test_group_index",
+    "from typing import Sequence",
+    "import argparse",
+    "import json",
+    "import sys"
+  ],
+  "candidate_calls": [
+    {
+      "line": 25,
+      "expression": "publish_guarded_registry_projection(ROOT, \"registry/test_group_index.json\", result,\n        admission_event_id=args.admission_event_id)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "delegation-callers/scripts__build_test_group_index",
+  "in_retained_unresolved_set": true
+}

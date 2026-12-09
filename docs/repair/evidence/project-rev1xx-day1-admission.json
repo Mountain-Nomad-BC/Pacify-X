@@ -1,0 +1,100 @@
+[
+  {
+    "schema_version": "px.operational-gap-ledger-event/1.0",
+    "sequence": 36292,
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036292",
+    "event_type": "work_session_closed",
+    "timestamp": "2026-10-29T02:59:44.297738Z",
+    "actor": "codex",
+    "previous_event_sha256": "de43cdab668f638c03e25a0474f78e19a4839af092e853aacce12dacbe4d7b74",
+    "payload": {
+      "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036291",
+      "evidence": [
+        {
+          "artifact_sha256": "72073434a0629ee6daa7f5effa9725441b510ec1565f32807df3b234a0dcc74a",
+          "artifact_size": 8413,
+          "claim": "User explicitly requests newly created Rev1.xx Day1 successor rather than existing signed successor; preserve prior campaign history.",
+          "reference": "docs/repair/HANDOFF_PROJECT_REPAIR_2026-10-29.md"
+        }
+      ],
+      "gap_id": "PX-OS-1067",
+      "outcome": "superseded",
+      "session_id": "project-resume29-governance-diagnosis"
+    },
+    "event_sha256": "4c72a7326f388c293e9bb3c0bd8165530eae97a9eac7cf2f33ddb94ace56006d"
+  },
+  {
+    "schema_version": "px.operational-gap-ledger-event/1.0",
+    "sequence": 36293,
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036293",
+    "event_type": "work_checkpoint",
+    "timestamp": "2026-10-29T02:59:44.676759Z",
+    "actor": "codex",
+    "previous_event_sha256": "4c72a7326f388c293e9bb3c0bd8165530eae97a9eac7cf2f33ddb94ace56006d",
+    "payload": {
+      "active_gap_id": "PX-OS-1067",
+      "evidence": [
+        {
+          "artifact_sha256": "72073434a0629ee6daa7f5effa9725441b510ec1565f32807df3b234a0dcc74a",
+          "artifact_size": 8413,
+          "claim": "User explicitly requests newly created Rev1.xx Day1 successor rather than existing signed successor; preserve prior campaign history.",
+          "reference": "docs/repair/HANDOFF_PROJECT_REPAIR_2026-10-29.md"
+        }
+      ],
+      "learned": "User clarified that a new Rev1.xx Day1 successor must be created. Existing local 2026 key public identity matches release trust. Preserve legacy predecessor exactly and use actual signed local-only successor authority; repair only after registered owner enters repair.",
+      "newly_discovered_gap_ids": [],
+      "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+      "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036290",
+      "unresolved_branch_gap_ids": []
+    },
+    "event_sha256": "1312e50b843e708106589a37837d91b442659301abad54ddcfa8fb4f642cfa8e"
+  },
+  {
+    "schema_version": "px.operational-gap-ledger-event/1.0",
+    "sequence": 36294,
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036294",
+    "event_type": "work_admitted",
+    "timestamp": "2026-10-29T02:59:45.097263Z",
+    "actor": "codex",
+    "previous_event_sha256": "1312e50b843e708106589a37837d91b442659301abad54ddcfa8fb4f642cfa8e",
+    "payload": {
+      "authority": "User explicitly requests creating fresh Rev1.xx Day1 successor and continuing repairs. Existing trusted local signer; local-only effect boundary.",
+      "checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036293",
+      "effect_scopes": [
+        {
+          "effect": "read",
+          "scope": [
+            "C:/Users/Ben/Documents/bootstrap_project/Pacify-X"
+          ]
+        },
+        {
+          "effect": "write",
+          "scope": [
+            "C:/Users/Ben/Documents/bootstrap_project/Pacify-X",
+            "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.agentic_engineering_os_px/processing-order/repair-campaign.json"
+          ]
+        },
+        {
+          "effect": "execute",
+          "scope": [
+            "Create user-requested local Rev1.xx Day1 successor using existing trusted signer and byte-preserved legacy predecessor; canonical signed provenance, approval and succession activation, enter repair through registered owner, then bounded console/controller repairs, owned focused tests, changed-section gates and local commits; no network, service, install, generated projection refresh, full profile, package or certification"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_sha256": "72073434a0629ee6daa7f5effa9725441b510ec1565f32807df3b234a0dcc74a",
+          "artifact_size": 8413,
+          "claim": "User explicitly requests newly created Rev1.xx Day1 successor rather than existing signed successor; preserve prior campaign history.",
+          "reference": "docs/repair/HANDOFF_PROJECT_REPAIR_2026-10-29.md"
+        }
+      ],
+      "expected_effect": "Preserve legacy bytes; create and cryptographically verify narrowly scoped owner authority; activate successor and enter repair through registered owner; bounded source fixes and gates.",
+      "expires_utc": "2026-10-29T08:59:42.197806+00:00",
+      "gap_id": "PX-OS-1067",
+      "rollback": "Retain predecessor namespace, raw snapshots, inherited diff and all authority/transaction evidence. No deletion, historical campaign editing, production enrollment or fabricated acceptance.",
+      "session_id": "project-rev1xx-day1-local-20261029"
+    },
+    "event_sha256": "c3ca228beb50fa0991e13136148a929e738ecfd6fbc12df3d0547020f64c3e76"
+  }
+]

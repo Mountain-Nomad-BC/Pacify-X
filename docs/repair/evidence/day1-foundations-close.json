@@ -1,0 +1,33 @@
+{
+  "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036440",
+  "evidence": [
+    {
+      "claim": "Census reconciled and both prior figures corrected: the authoritative baseline is 378 producers / 214 resolved / 164 unresolved / 1712 records / 298 gate errors / 21 structural errors / 0 duplicate effect-surface ids. The 20-producer HEAD-vs-working delta is entirely str.replace and copy-family false positives, with open and stream.write coverage rising.",
+      "reference": "docs/repair/evidence/day1-census-reconciliation.json"
+    },
+    {
+      "claim": "D1 verified per site: one intentional exception class, eight deliberate try/except guards or fixture no-ops, one abstract base, one test double. Eight are demonstrably intentional; two remain ambiguous. No review was written because the review record cannot carry authority provenance and the review-evidence contract is not accepted.",
+      "reference": "docs/repair/evidence/day1-d1-dispositions.json"
+    },
+    {
+      "claim": "D2: both project records retained untouched, duplicate detection unchanged, migration readiness proven from source without executing any migration.",
+      "reference": "docs/repair/REV1XX_DAY1_CONTRACT_FOUNDATIONS_HANDOFF_2026-11-01.md"
+    },
+    {
+      "claim": "D3 and D4: re-review chosen; review-evidence contract validated except delegated-reviewer admissibility; population provenance proven underivable from the overlay but blocked on ADR acceptance, with no mechanism implemented.",
+      "reference": "docs/adr/ADR-REV1XX-REVIEW-EVIDENCE-001.md"
+    },
+    {
+      "claim": "D5 validated against all twelve required terms and one gap identified: revocation is not specified in the output-root contract. D6 delegated-write discovery analysed with no implementation because no mixed-write producer exists to test against.",
+      "reference": "docs/adr/ADR-REV1XX-PRODUCER-OUTPUT-ROOT-001.md"
+    },
+    {
+      "claim": "Validation: 132 passed, 1 failed (expected effect-surface gate), 0 skipped. No source or test file changed, so no newly introduced failure. Custody gate remains red by decision D7.",
+      "reference": "docs/repair/evidence/day1-foundations-tests.log"
+    }
+  ],
+  "gap_id": "PX-OS-1067",
+  "outcome": "completed",
+  "outcome_note": "The session's authorised scope was completed. The gap is NOT closed and remains blocked on B1 (review authority-provenance field), B2 (legacy project-record retention authority), B3 (delegated-reviewer admissibility), B4 (population ADR acceptance), B5 (output-root revocation), B6 (runtime state ownership contract), B7 (mixed-write producer to test discovery against) and B8 (164 unresolved producers). Ledger schema admits only completed/cancelled/superseded; partial/blocked is recorded here, in the checkpoint and in the handoff.",
+  "session_id": "day1-contract-foundations-20261101"
+}

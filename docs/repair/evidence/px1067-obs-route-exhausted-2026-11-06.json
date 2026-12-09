@@ -1,0 +1,47 @@
+{
+ "census": {
+  "effect_records": 1581,
+  "gate_findings": 323,
+  "gate_valid": false,
+  "mutating_producers": 359,
+  "producers_any_effect": 365,
+  "resolved": 239,
+  "unresolved": 120
+ },
+ "conclusion": "The observation route has closed 9 producers and cannot close more without per-producer fixture engineering. Every remaining candidate was tested and failed for a structural reason, not a fixable one.",
+ "generated_utc": "2026-11-06",
+ "head": "33edd1ec",
+ "schema_version": "px.px1067-observation-route-exhausted/1.0",
+ "tested_this_pass": {
+  "idempotent_reconcilers": {
+   "count": 8,
+   "reason": "They reconcile a tree that is already consistent. Corrupting one target file did not force a write: the reconcilers either recompute the same bytes (no change) or refuse before writing.",
+   "result": "none wrote output, even with a corrupted target"
+  },
+  "mixed_effects_ineligible": {
+   "count": 4,
+   "reason": "They have process effects as well as filesystem effects; the output-root contract does not cover them."
+  },
+  "needs_specific_input_tree": {
+   "count": 12,
+   "reason": "Each reads a registry or control tree the sandbox does not copy. Supplying it is per-producer fixture work."
+  },
+  "one_shot_historical_writers": {
+   "count": 3,
+   "producers": [
+    "scripts/close_out_gap_dispositions.py",
+    "scripts/record_custody_correction.py",
+    "scripts/record_gap_completion_evidence_2.py"
+   ],
+   "reason": "These embed hardcoded evidence for a specific historical gap. They were run once to record that event and are not re-runnable. Observing them would mean fabricating the event they record."
+  }
+ },
+ "what_remains": {
+  "blocked_by": "69 + 6 need a reviewer identity that no contract can verify. 45 need a durable-state ownership decision.",
+  "custody_cases": 45,
+  "stale_delegation_pins": 6,
+  "stale_reviewed_pins": 69,
+  "total": 120
+ },
+ "why_this_is_the_end_of_the_route": "The route works by observing a producer write inside a disposable copy. A producer that writes nothing cannot be observed writing. Making it write requires either an inconsistent fixture (which the reconcilers ignore) or a fabricated historical event (which would be inventing evidence). Neither is lawful."
+}

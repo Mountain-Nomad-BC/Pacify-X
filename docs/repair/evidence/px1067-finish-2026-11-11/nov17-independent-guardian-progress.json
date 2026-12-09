@@ -1,0 +1,150 @@
+{
+  "recorded_utc": "2026-11-17T07:53:54.042460+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036760",
+  "predecessor_checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036764",
+  "runs": {
+    "nov17-wsl-independent-guardian-prototype": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-wsl-independent-guardian-prototype.json",
+      "sha256": "7c3509108f61f6bb868bfb791eb93d100ccc94e82fdc83f8db7f35f1b61f5396",
+      "source_sha256": {
+        "writer": "f7b8fb9eb6e0e893862d56f81ac032c11ee304110bb86887ef106b1d69b49ec6",
+        "observer": "4741352baf881699665d78eb68d8eb7a5be22f462f7290ff054a9a925c380e75",
+        "guardian": "32609507495260f60488b1f064689443fdb9def98bdc56077c88f22870512836"
+      },
+      "scope_closed": false,
+      "experiment_passed": false
+    },
+    "nov17-wsl-independent-guardian-prototype2": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-wsl-independent-guardian-prototype2.json",
+      "sha256": "e21f705a95652a4f5aaa398fbce6687d96b2b94cc2759801f6a4b02399638cda",
+      "source_sha256": {
+        "writer": "f7b8fb9eb6e0e893862d56f81ac032c11ee304110bb86887ef106b1d69b49ec6",
+        "observer": "4f96d147328c0455a50300a8aecfeb5f24ac7cc472ee0f7f49fb3785136109fa",
+        "guardian": "1acb72e75a955e1de2498333aecfd1ce3ba14f7ce325bc9a0d834fce11363fc1"
+      },
+      "scope_closed": false,
+      "experiment_passed": false
+    },
+    "nov17-wsl-independent-guardian-prototype3": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-wsl-independent-guardian-prototype3.json",
+      "sha256": "790253f625091710b81b3fd8660e14169fbbf4373e25080c873924632e67aca9",
+      "source_sha256": {
+        "writer": "f7b8fb9eb6e0e893862d56f81ac032c11ee304110bb86887ef106b1d69b49ec6",
+        "observer": "2f637efaaa160cb1799f2ca6baaaccf2187dc5c34b501f60e53badb51b0503d1",
+        "guardian": "fb7d2e633db8875039f0c4d3098a70ae0b4f844c308436e3a1a4894095fc13d8"
+      },
+      "scope_closed": true,
+      "experiment_passed": true
+    },
+    "nov17-wsl-provisional-pidfd-safety": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-wsl-provisional-pidfd-safety.json",
+      "sha256": "f158e5edbba390914f715c0f1ea2e3997cd7322878d6df629330f47a32f26a32",
+      "source_sha256": "1482c7901d3ec901425e682cad1d66e0bb49a46cc01669a5d74fa0695b7c8ec7",
+      "scope_closed": true,
+      "experiment_passed": true
+    },
+    "nov17-wsl-independent-guardian-prototype4": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-wsl-independent-guardian-prototype4.json",
+      "sha256": "95d396fb783fdd870b0007d26b92a5fa2f9f08616ac55863ff7f71eb834e7316",
+      "source_sha256": {
+        "writer": "f7b8fb9eb6e0e893862d56f81ac032c11ee304110bb86887ef106b1d69b49ec6",
+        "observer": "f0aa3a5319b462dc273bcc54c6d553f92e377716ebd7cbdda585edc2b32a6191",
+        "guardian": "fe15390d9ba15701eba00d4d3fb2892d1b89ef1103adfefc2366d531bbc80d3b"
+      },
+      "scope_closed": true,
+      "experiment_passed": true
+    }
+  },
+  "final_live_guest_artifacts": {
+    "writer-identity.json": {
+      "path": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-7e5m9cic\\writer-identity.json",
+      "sha256": "6e364aad4a04ff7c1d3dc7e8556e28497fb997aef953a49fb5a7cdcc79e7669d"
+    },
+    "observer-ready.json": {
+      "path": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-7e5m9cic\\observer-ready.json",
+      "sha256": "8bd11483ab91bdeab47d30a2361ad956537ef3825b9545387d77cc69aa618053"
+    },
+    "guardian-ready.json": {
+      "path": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-7e5m9cic\\guardian-ready.json",
+      "sha256": "314688e490189098f237ed292c1b25ed980480e3470ca8eed5f0ab5afc651ce4"
+    },
+    "guardian-result.json": {
+      "path": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-7e5m9cic\\guardian-result.json",
+      "sha256": "30f5bb9a0addd0867a76c1d29bf4369fb3100b28cf98223202ee58ec375040e4"
+    },
+    "kernel-events.jsonl": {
+      "path": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-7e5m9cic\\kernel-events.jsonl",
+      "sha256": "23f236a196e845bde0bc351abfd04a73db7066e21bed75c980561d2898341aa8"
+    }
+  },
+  "actual_subject_function_ast_sha256": {
+    "identity": "ffe211aeecf0c0f13b2d6f64334539bc62e8ef6e561c81b74df50b075e14b775",
+    "enroll_verified": "a09a943aa377869a4bd245009b03a4d9c5283b3e86ae47c4e48971148bb5c739"
+  },
+  "verified_claims": [
+    "Three distinct owned Windows Jobs and guest guardian retained five verified pidfds before cancellation.",
+    "Target B disabled all descendant-signal cleanup in finally and alarm after durable guardian handoff; launcher session separated and independently checked.",
+    "B Windows cancellation: guest observer SIGHUP; detached launcher/init/orphan SIGKILL, all retained pidfds reaped. Guardian sent no cleanup signals on success.",
+    "Writer remained alive after phase one, then separate cancellation produced SIGHUP/reaping. All Windows Jobs closed and root threads joined.",
+    "Provisional pidfds stay outside signal-eligible map until verified; rejection closes descriptor without signalling. Real owned-child negative test passed using exact actual helper AST; verified child then closed/reaped."
+  ],
+  "independent_review": {
+    "reviewer": "/root/review_memory_query",
+    "result": "Final C4 narrow chain and provisional-handle safety approved; no further runs required for review. No production custody or restart approval."
+  },
+  "failed_attempts": [
+    "Guardian1 expected launcherSIGKILL but observed directSIGHUP; all four phase-one roles reaped, writer killed by fallback without final retained closure. Active fence preserved.",
+    "Guardian2 diagnostic used syscall getsid with outer proc PID from inside child namespace, causing ESRCH before orphan enrollment. Corrected to read SID from matching proc-stat view. Original active fence preserved."
+  ],
+  "active_retained_fences": {
+    "px1067-finish-resources.json": [],
+    "px1067-native-prerequisites-resources.json": [],
+    "px1067-wrapper-writer-resources.json": [
+      {
+        "resource_id": "path-b2ffec8d7d144ff9980a103ecf65baea",
+        "run_id": "nov17-wsl-independent-guardian-prototype2",
+        "path": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-ksmncqre",
+        "run_state": "recoverable",
+        "retained_reason": "UNRESOLVED guest writer custody; Windows wrapper closure insufficient"
+      },
+      {
+        "resource_id": "path-cd1685247e89486caf511ab35751e605",
+        "run_id": "nov17-wsl-wrapper-namespace-cancellation-prototype",
+        "path": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-9pblkhzh",
+        "run_state": "recoverable",
+        "retained_reason": "UNRESOLVED guest writer custody; Windows wrapper closure insufficient"
+      },
+      {
+        "resource_id": "path-de4623a1e28645c28a11719a8c99ac2d",
+        "run_id": "nov17-wsl-independent-guardian-prototype",
+        "path": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-v_c3eid6",
+        "run_state": "recoverable",
+        "retained_reason": "UNRESOLVED guest writer custody; Windows wrapper closure insufficient"
+      }
+    ],
+    "px1067-wrapper-observer-resources.json": [],
+    "px1067-wrapper-guardian-resources.json": []
+  },
+  "kernel_epoch_observations": {
+    "old_combined_v1": "926124a6-aa8a-4212-a1b7-ffd2cfcda933",
+    "old_guardian_v1_v2": "59141b0b-016a-4446-8b45-00cb0fbbd63c",
+    "current_verified_c4": "3c5bd442-086b-49c3-b83f-8c55e2be1502",
+    "old_fences_settled": false,
+    "reason": "Different observed boots; native Windows-host/Ubuntu-registration continuity sufficient to prove prior instance termination has not been established. Do not infer closure from PID/namespace numbers."
+  },
+  "limitations": [
+    "Fixed trusted fixtures only, with file handshakes not authenticated production protocol",
+    "No complete host death, guardian loss, restart-safe physical recovery, broker/root/network enforcement or arbitrary payload containment",
+    "Three prior guest physical-closure fences remain unresolved and prevent complete closure/certification"
+  ],
+  "next_action": "Establish restart-safe guardian/host/Ubuntu-instance custody and safely settle old physical-closure fences; then confinement and production integration. Preserve owner and intake decisions.",
+  "root_owned_native_processes_active": false,
+  "production_source_changed": false,
+  "generated_reconciliation": false,
+  "source_pins_renewed": false,
+  "unresolved": 112,
+  "intake_open": true,
+  "owner_packet_unsigned_unapplied": true,
+  "deployed": false,
+  "certified": false
+}

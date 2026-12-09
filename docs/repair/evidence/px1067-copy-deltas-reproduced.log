@@ -1,0 +1,210 @@
+FFFFFFF.F                                                                [100%]
+================================== FAILURES ===================================
+_______________ test_clean_copy_retains_chain_dependencies_only _______________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-q9oau4o8/pytest-of-Ben/pytest-0/test_clean_copy_retains_chain_0')
+
+    def test_clean_copy_retains_chain_dependencies_only(tmp_path):
+        source, destination = tmp_path / "source", tmp_path / "copy"
+        deltas = source / "registry/operational_gap_ledger.deltas"
+        deltas.mkdir(parents=True)
+        for name in ["one.jsonl", "two.jsonl", "unused.jsonl"]:
+            (deltas / name).write_bytes(name.encode())
+        head = {"delta_chain": {"segments": [{"path": f"registry/operational_gap_ledger.deltas/{name}"} for name in ["one.jsonl", "two.jsonl"]]}}
+        (source / "registry/operational_gap_ledger.head.json").write_text(json.dumps(head))
+        copy_clean_product(source, destination)
+        for name in ["one.jsonl", "two.jsonl"]:
+>           assert (destination / "registry/operational_gap_ledger.deltas" / name).read_bytes() == name.encode()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_operational_gap_ledger_delta_persistence.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1050: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-q9oau4o8/pytest-of-Ben/pytest-0/test_clean_copy_retains_chain_0/copy/registry/operational_gap_ledger.deltas/one.jsonl')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-q9oau4o8\\pytest-of-Ben\\pytest-0\\test_clean_copy_retains_chain_0\\copy\\registry\\operational_gap_ledger.deltas\\one.jsonl'
+
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1044: FileNotFoundError
+__ test_checkpoint_reference_cannot_override_unrelated_custody[.git/config] ___
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-q9oau4o8/pytest-of-Ben/pytest-0/test_checkpoint_reference_cann0')
+reference = '.git/config'
+
+    @pytest.mark.parametrize("reference", [".git/config", "registry/operational_gap_ledger.deltas/../../secret.jsonl"])
+    def test_checkpoint_reference_cannot_override_unrelated_custody(tmp_path, reference):
+        source, destination = tmp_path / "source", tmp_path / "copy"
+        (source / "registry").mkdir(parents=True)
+        head = {"delta_projection": {"path": reference}}
+        (source / "registry/operational_gap_ledger.head.json").write_text(json.dumps(head))
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_operational_gap_ledger_delta_persistence.py:38: Failed
+_ test_checkpoint_reference_cannot_override_unrelated_custody[registry/operational_gap_ledger.deltas/../../secret.jsonl] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-q9oau4o8/pytest-of-Ben/pytest-0/test_checkpoint_reference_cann1')
+reference = 'registry/operational_gap_ledger.deltas/../../secret.jsonl'
+
+    @pytest.mark.parametrize("reference", [".git/config", "registry/operational_gap_ledger.deltas/../../secret.jsonl"])
+    def test_checkpoint_reference_cannot_override_unrelated_custody(tmp_path, reference):
+        source, destination = tmp_path / "source", tmp_path / "copy"
+        (source / "registry").mkdir(parents=True)
+        head = {"delta_projection": {"path": reference}}
+        (source / "registry/operational_gap_ledger.head.json").write_text(json.dumps(head))
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_operational_gap_ledger_delta_persistence.py:38: Failed
+_____ test_bad_or_missing_checkpoint_dependency_refuses_copy[{malformed] ______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-q9oau4o8/pytest-of-Ben/pytest-0/test_bad_or_missing_checkpoint0')
+head_text = '{malformed'
+
+    @pytest.mark.parametrize("head_text", ["{malformed", "[]", json.dumps({"delta_projection": {"path": "registry/operational_gap_ledger.deltas/missing.jsonl"}})])
+    def test_bad_or_missing_checkpoint_dependency_refuses_copy(tmp_path, head_text):
+        source, destination = tmp_path / "source", tmp_path / "copy"
+        (source / "registry").mkdir(parents=True)
+        (source / "registry/operational_gap_ledger.head.json").write_text(head_text)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_operational_gap_ledger_delta_persistence.py:48: Failed
+_________ test_bad_or_missing_checkpoint_dependency_refuses_copy[[]] __________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-q9oau4o8/pytest-of-Ben/pytest-0/test_bad_or_missing_checkpoint1')
+head_text = '[]'
+
+    @pytest.mark.parametrize("head_text", ["{malformed", "[]", json.dumps({"delta_projection": {"path": "registry/operational_gap_ledger.deltas/missing.jsonl"}})])
+    def test_bad_or_missing_checkpoint_dependency_refuses_copy(tmp_path, head_text):
+        source, destination = tmp_path / "source", tmp_path / "copy"
+        (source / "registry").mkdir(parents=True)
+        (source / "registry/operational_gap_ledger.head.json").write_text(head_text)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_operational_gap_ledger_delta_persistence.py:48: Failed
+_ test_bad_or_missing_checkpoint_dependency_refuses_copy[{"delta_projection": {"path": "registry/operational_gap_ledger.deltas/missing.jsonl"}}] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-q9oau4o8/pytest-of-Ben/pytest-0/test_bad_or_missing_checkpoint2')
+head_text = '{"delta_projection": {"path": "registry/operational_gap_ledger.deltas/missing.jsonl"}}'
+
+    @pytest.mark.parametrize("head_text", ["{malformed", "[]", json.dumps({"delta_projection": {"path": "registry/operational_gap_ledger.deltas/missing.jsonl"}})])
+    def test_bad_or_missing_checkpoint_dependency_refuses_copy(tmp_path, head_text):
+        source, destination = tmp_path / "source", tmp_path / "copy"
+        (source / "registry").mkdir(parents=True)
+        (source / "registry/operational_gap_ledger.head.json").write_text(head_text)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_operational_gap_ledger_delta_persistence.py:48: Failed
+_ TestDeltaPersistenceInvariant.test_retained_delta_dependent_head_survives_copy_clean_product _
+
+self = <tests.test_operational_gap_ledger_delta_persistence.TestDeltaPersistenceInvariant object at 0x00000233A0761410>
+
+    def test_retained_delta_dependent_head_survives_copy_clean_product(self):
+        """Delta-dependent head and its delta both survive copy_clean_product."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            source = Path(tmpdir) / "source"
+            dest = Path(tmpdir) / "dest"
+            source.mkdir()
+    
+            # Create minimal structure
+            (source / "registry").mkdir()
+            (source / "registry" / "operational_gap_ledger.deltas").mkdir()
+    
+            # Create a delta
+            delta_name = "700a998908a6e3eb724af0b593c0f6ea7ef6a763f9b476a29230f8cf08b183b7.jsonl"
+            delta_path = source / "registry" / "operational_gap_ledger.deltas" / delta_name
+            delta_path.write_text("[{\"type\": \"test_event\"}]\n")
+    
+            # Create a head that references this delta
+            head = {
+                "schema_version": "px.operational-gap-ledger/1.0",
+                "checkpoint_id": "test-checkpoint",
+                "delta_projection": {
+                    "path": f"registry/operational_gap_ledger.deltas/{delta_name}",
+                    "event_count": 1,
+                    "size_bytes": delta_path.stat().st_size,
+                    "sha256": "test-hash"
+                }
+            }
+            head_path = source / "registry" / "operational_gap_ledger.head.json"
+            head_path.write_text(json.dumps(head, indent=2))
+    
+            # Copy the product
+            copy_clean_product(source, dest)
+    
+            # Verify both head and delta exist in destination
+>           assert (dest / "registry" / "operational_gap_ledger.head.json").exists()
+E           AssertionError: assert False
+E            +  where False = exists()
+E            +    where exists = ((WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-q9oau4o8/tmp7b5hq84o/dest') / 'registry') / 'operational_gap_ledger.head.json').exists
+
+tests\test_operational_gap_ledger_delta_persistence.py:90: AssertionError
+_ TestDeltaPersistenceInvariant.test_exact_delta_referenced_by_head_is_preserved _
+
+self = <tests.test_operational_gap_ledger_delta_persistence.TestDeltaPersistenceInvariant object at 0x00000233A0762210>
+
+    def test_exact_delta_referenced_by_head_is_preserved(self):
+        """Only the exact delta referenced by head is required; others may be omitted."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            source = Path(tmpdir) / "source"
+            dest = Path(tmpdir) / "dest"
+            source.mkdir()
+    
+            (source / "registry").mkdir()
+            (source / "registry" / "operational_gap_ledger.deltas").mkdir()
+    
+            # Create two deltas
+            delta1 = "delta_aaa.jsonl"
+            delta2 = "delta_bbb.jsonl"
+            (source / "registry" / "operational_gap_ledger.deltas" / delta1).write_text("[]")
+            (source / "registry" / "operational_gap_ledger.deltas" / delta2).write_text("[]")
+    
+            # Head references only delta1
+            head = {
+                "schema_version": "px.operational-gap-ledger/1.0",
+                "delta_projection": {
+                    "path": f"registry/operational_gap_ledger.deltas/{delta1}",
+                    "event_count": 0
+                }
+            }
+            (source / "registry" / "operational_gap_ledger.head.json").write_text(
+                json.dumps(head)
+            )
+    
+            copy_clean_product(source, dest)
+    
+            # The referenced delta must exist
+>           assert (dest / "registry" / "operational_gap_ledger.deltas" / delta1).exists()
+E           AssertionError: assert False
+E            +  where False = exists()
+E            +    where exists = (((WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-q9oau4o8/tmpbd91o3oj/dest') / 'registry') / 'operational_gap_ledger.deltas') / 'delta_aaa.jsonl').exists
+
+tests\test_operational_gap_ledger_delta_persistence.py:150: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_operational_gap_ledger_delta_persistence.py::test_clean_copy_retains_chain_dependencies_only
+FAILED tests/test_operational_gap_ledger_delta_persistence.py::test_checkpoint_reference_cannot_override_unrelated_custody[.git/config]
+FAILED tests/test_operational_gap_ledger_delta_persistence.py::test_checkpoint_reference_cannot_override_unrelated_custody[registry/operational_gap_ledger.deltas/../../secret.jsonl]
+FAILED tests/test_operational_gap_ledger_delta_persistence.py::test_bad_or_missing_checkpoint_dependency_refuses_copy[{malformed]
+FAILED tests/test_operational_gap_ledger_delta_persistence.py::test_bad_or_missing_checkpoint_dependency_refuses_copy[[]]
+FAILED tests/test_operational_gap_ledger_delta_persistence.py::test_bad_or_missing_checkpoint_dependency_refuses_copy[{"delta_projection": {"path": "registry/operational_gap_ledger.deltas/missing.jsonl"}}]
+FAILED tests/test_operational_gap_ledger_delta_persistence.py::TestDeltaPersistenceInvariant::test_retained_delta_dependent_head_survives_copy_clean_product
+FAILED tests/test_operational_gap_ledger_delta_persistence.py::TestDeltaPersistenceInvariant::test_exact_delta_referenced_by_head_is_preserved
+8 failed, 1 passed in 0.29s
+

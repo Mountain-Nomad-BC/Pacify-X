@@ -1,0 +1,248 @@
+"""Destination compatibility audit for the 84 unresolved scripts/ producers.
+
+For each producer: every filesystem write, its AST destination expression, the provenance of that
+destination (CLI option / defaulted option / module constant / function parameter / helper), and
+whether it can be *guaranteed* beneath `reports/`.
+
+The distinction the audit must preserve:
+
+* **Compatible** — every write is provably under `reports/` for every invocation. Requires the
+   destination to be non-configurable AND under reports, or provably resolved under it.
+* **Conditionally compatible** — the destination is caller-supplied, so it *could* be under
+  reports but nothing guarantees it. This is the normal case for a CLI `--out`, and it is NOT
+  registration authority.
+* **Different-root** — the producer names its own durable root elsewhere.
+* **Unresolved** — the destination cannot be traced.
+
+Read-only: writes nothing but its own JSON report.
+
+Run:  .venv-repair\\Scripts\\python.exe docs/repair/evidence/day1-destination-audit.py.txt
+"""
+from __future__ import annotations
+
+import ast
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd().resolve()
+sys.path.insert(0, str(ROOT))
+EVIDENCE = ROOT / "docs/repair/evidence"
+
+from runtime.mutating_producer_registry import build_registry  # noqa: E402
+
+WRITE_ATTRS = {
+    "write_text", "write_bytes", "writelines", "dump", "copy2", "copyfile", "copytree",
+    "move", "mkdir", "makedirs", "touch", "replace", "rename",
+}
+WRITE_NAMES = {"open", "write"}
+DESTRUCTIVE = {"unlink", "rmtree", "rmdir"}
+REPORTS_PREFIX = "reports"
+
+
+def _leaf(node: ast.AST) -> str:
+    if isinstance(node, ast.Call):
+        return _leaf(node.func)
+    if isinstance(node, ast.Attribute):
+        return node.attr
+    if isinstance(node, ast.Name):
+        return node.id
+    return ""
+
+
+def _assignments(tree: ast.AST) -> dict[str, list[ast.AST]]:
+    found: dict[str, list[ast.AST]] = {}
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Assign, ast.AnnAssign)):
+            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+            for target in targets:
+                if isinstance(target, ast.Name):
+                    found.setdefault(target.id, []).append(node.value)
+    return found
+
+
+def _cli_options(tree: ast.AST) -> dict[str, dict]:
+    """Map `dest` -> {option, required, default} for argparse options."""
+    options: dict[str, dict] = {}
+    for node in ast.walk(tree):
+        if not (isinstance(node, ast.Call) and _leaf(node) == "add_argument"):
+            continue
+        flags = [arg.value for arg in node.args
+                 if isinstance(arg, ast.Constant) and isinstance(arg.value, str)]
+        dest = None
+        for flag in flags:
+            if flag.startswith("--"):
+                dest = flag.lstrip("-").replace("-", "_")
+        keywords = {keyword.arg: keyword.value for keyword in node.keywords}
+        if keywords.get("dest") is not None:
+            dest = getattr(keywords["dest"], "value", dest)
+        if dest:
+            options[dest] = {
+                "option": next((f for f in flags if f.startswith("--")), None),
+                "required": bool(getattr(keywords.get("required"), "value", False)),
+                "default": (ast.unparse(keywords["default"])
+                            if "default" in keywords else None),
+            }
+    return options
+
+
+def _provenance(expr: str, options: dict[str, dict], assigns: dict[str, list]) -> tuple[str, str]:
+    """(origin, constraint) for a destination expression."""
+    name = expr.strip()
+    for option, info in options.items():
+        if f"args.{option}" == name:
+            if info["default"] is not None:
+                return (f"cli_option_with_default:{info['option']}"
+                        f"(={info['default']})", "caller_may_override")
+            return f"cli_option:{info['option']}", "caller_supplied"
+    if name in options:
+        return f"cli_option:{options[name]['option']}", "caller_supplied"
+    if name.startswith(PATH_CONSTANTS_MARK):
+        return "module_constant", "self_resolved"
+    if name in assigns:
+        return "local_from_" + (ast.unparse(assigns[name][-1])[:60]
+                                if assigns[name] else "unknown"), "derived"
+    if "." in name:
+        return "attribute_or_expression", "derived"
+    return "module_constant", "self_resolved"
+
+
+PATH_CONSTANTS_MARK = "__module_constant__"
+
+
+def audit(path: str) -> dict:
+    source = (ROOT / path).read_text(encoding="utf-8-sig")
+    tree = ast.parse(source)
+    options = _cli_options(tree)
+    assigns = _assignments(tree)
+    # Names bound at module scope to a path expression are "self-resolved roots".
+    module_names = {
+        target.id for node in tree.body if isinstance(node, ast.Assign)
+        for target in node.targets if isinstance(target, ast.Name)
+    }
+
+    writes = []
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
+            continue
+        leaf = _leaf(node)
+        if leaf in DESTRUCTIVE:
+            kind = "destructive"
+        elif leaf in {"write_text", "write_bytes", "writelines", "dump"}:
+            kind = "content_write"
+        elif leaf in {"copy2", "copyfile", "copytree", "move"}:
+            kind = "transfer_or_replace"
+        elif leaf in {"replace", "rename"}:
+            # `str.replace` and `datetime...replace` are not filesystem operations. Only an
+            # `os.replace`/`Path.replace`/`shutil.move` shape is. Repeating the effect-surface
+            # defect here would inflate the audit with string transformations.
+            receiver = node.func.value if isinstance(node.func, ast.Attribute) else None
+            receiver_expr = ast.unparse(receiver) if receiver is not None else ""
+            if receiver_expr.startswith(("os", "shutil")) or leaf == "rename":
+                kind = "transfer_or_replace"
+            else:
+                continue
+        elif leaf in {"mkdir", "makedirs", "touch"}:
+            kind = "directory_create"
+        elif leaf == "open":
+            mode = None
+            if len(node.args) > 1 and isinstance(node.args[1], ast.Constant):
+                mode = node.args[1].value
+            elif isinstance(node.func, ast.Attribute) and node.args:
+                # A bound `path.open("rb")` takes the mode as its FIRST argument. Reading
+                # args[1] here left mode=None and turned every read into a write candidate.
+                first = node.args[0]
+                if isinstance(first, ast.Constant):
+                    mode = first.value
+            keywords = {k.arg: k.value for k in node.keywords}
+            if "mode" in keywords and isinstance(keywords["mode"], ast.Constant):
+                mode = keywords["mode"].value
+            if isinstance(mode, str) and not any(c in mode for c in "wax+"):
+                continue
+            if mode is None:
+                kind = "open_uncertain"
+            else:
+                kind = "content_write"
+        else:
+            continue
+
+        receiver = node.func.value if isinstance(node.func, ast.Attribute) else None
+        expr = ast.unparse(receiver)[:70] if receiver is not None else ast.unparse(node)[:70]
+        if expr in module_names or expr.split(".")[0] in module_names and "." not in expr:
+            origin, constraint = "module_constant", "self_resolved"
+        else:
+            origin, constraint = _provenance(expr, options, assigns)
+        writes.append({
+            "line": node.lineno, "kind": kind, "destination_expr": expr,
+            "origin": origin, "constraint": constraint,
+        })
+
+    if not writes:
+        return {"path": path, "writes": [], "classification": "unresolved",
+                "reason": "no write detected by this audit"}
+
+    # Guaranteed-under-reports requires: every content write is non-configurable AND resolved
+    # beneath reports. A caller-supplied destination is never guaranteed, by construction.
+    content = [w for w in writes if w["kind"] in {"content_write", "open_uncertain",
+                                                  "transfer_or_replace"}]
+    self_resolved = [w for w in content if w["constraint"] == "self_resolved"]
+    caller = [w for w in content if w["constraint"] in {"caller_supplied",
+                                                        "caller_may_override"}]
+    destructive = [w for w in writes if w["kind"] == "destructive"]
+
+    if destructive:
+        classification, reason = "different-root", "destructive site; output contract cannot cover"
+    elif caller and self_resolved:
+        classification, reason = "unresolved", "mixed caller and self-resolved destinations"
+    elif caller:
+        classification = "conditionally_compatible"
+        reason = "destination is caller-supplied; reports/ is possible but not guaranteed"
+    elif self_resolved:
+        classification = "different-root"
+        reason = "producer resolves its own durable root"
+    else:
+        classification, reason = "unresolved", "destination could not be traced"
+
+    return {
+        "path": path, "writes": writes, "classification": classification,
+        "reason": reason,
+        "options": {k: v for k, v in options.items() if v["option"]},
+        "requires_reports_root": any(REPORTS_PREFIX in w["destination_expr"]
+                                     for w in writes),
+    }
+
+
+def main() -> int:
+    built = build_registry(ROOT)
+    population = sorted(p for p in built["unclassified"] if p.startswith("scripts/"))
+    rows = [audit(path) for path in population]
+    assert len(rows) == len(population), "audit dropped a producer"
+    assert len({row["path"] for row in rows}) == len(rows), "duplicate producer"
+
+    counts: dict[str, int] = {}
+    for row in rows:
+        counts[row["classification"]] = counts.get(row["classification"], 0) + 1
+
+    report = {
+        "population": len(population),
+        "counts": counts,
+        "compatible": [row["path"] for row in rows
+                       if row["classification"] == "compatible"],
+        "conditionally_compatible": [row["path"] for row in rows
+                                     if row["classification"] == "conditionally_compatible"],
+        "different_root": [row["path"] for row in rows
+                           if row["classification"] == "different-root"],
+        "unresolved": [row["path"] for row in rows if row["classification"] == "unresolved"],
+        "rows": rows,
+    }
+    (EVIDENCE / "day1-destination-audit.json").write_text(
+        json.dumps(report, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    print("population:", report["population"])
+    print("counts:", json.dumps(counts, sort_keys=True))
+    print("COMPATIBLE:", report["compatible"] or "none")
+    print("conditionally compatible:", len(report["conditionally_compatible"]))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,11 @@
+import json, subprocess
+from pathlib import Path
+recs=json.load(open("registry/incomplete_finding_reviews.json"))["records"]
+ids={"6ab059c47ec859a87ce6","6f12652da28305cf3d12","8d51001e7fb188a71f61","e356fa8e9a2aeb263e98","ec4f7e301e5cc6ad0fdf"}
+for r in recs:
+    if r["id"] in ids:
+        print(r["id"], "|", r["path"], r["line"], "|", r["rule"], "|", r.get("symbol"), "|", r.get("classification"))
+print()
+for p in ["scripts/run_release_stage_owner.py","px/py_cert/scripts/run_release_stage_owner.py","runtime/model_protocol_translate.py","px/py_cert/scripts/validate_certification_pipeline.py"]:
+    q=Path(p)
+    print(p, "exists:", q.is_file(), "| tracked:", bool(subprocess.run(["git","ls-files",p],capture_output=True).stdout.strip()))

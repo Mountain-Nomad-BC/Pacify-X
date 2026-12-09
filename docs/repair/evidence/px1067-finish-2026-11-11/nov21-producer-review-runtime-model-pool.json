@@ -1,0 +1,22 @@
+{
+  "schema_version": "px.producer-source-review/1.0",
+  "recorded_utc": "2026-11-21T05:10:53.1018466Z",
+  "path": "runtime/model_pool.py",
+  "reviewer": "engineering-agent",
+  "review_kind": "exact_historical_differential",
+  "historical_revision": "72d0ee70f3773a73f999656fdbff88a10144f42a",
+  "historical_sha256": "ac8148465bcede9904367cbdd0aca479548b5ed4f32170950e7111f226068c03",
+  "source_sha256": "e1838bb17711600d743ec35e118dcfbfed51d4e2105f35c2c6c58fbc7f65a581",
+  "change_summary": "Reviewed the complete 46-line addition and 11-line removal. Router state \"unknown\" is no longer accepted as unloaded; event-publication failures before host callbacks restore prior state unless reentrant changes require marking it uncertain; active leases are capped at 1024 and identity collisions are rejected. Releasing the last lease from a draining model still attempts unload if release-event publication fails, then propagates the publication failure.",
+  "classification_assessment": "The module coordinates in-memory leases and delegates model operations and event publication to supplied callbacks; the change preserves conservative uncertainty when observations or publication fail. This is cooperative lifecycle coordination, not independent authorization or process custody.",
+  "validation": {
+    "python": "3.14.10",
+    "commands": [
+      "python -m pytest tests/test_local_model_runtime.py tests/test_model_pool.py -q"
+    ],
+    "result": "52 passed"
+  },
+  "status": "differential_review_complete_owner_acceptance_pending",
+  "owner_approval": false,
+  "pin_updated": false
+}

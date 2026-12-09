@@ -1,0 +1,10 @@
+from pathlib import Path
+for f,a,b in [("runtime/group_provider_adapters.py",108,118),
+              ("runtime/semantic_powershell_source.py",28,38),
+              ("runtime/usage_memory.py",58,66),
+              ("tests/test_gemini_protocol.py",63,73),
+              ("tests/test_tie_fusion.py",133,143),
+              ("scripts/regenerate_projections.py",236,244)]:
+    s=Path(f).read_text(encoding="utf-8").splitlines()
+    print("="*90); print(f)
+    for n in range(a,min(b,len(s))+1): print(f"{n:5d}| {s[n-1][:112]}")

@@ -1,0 +1,31 @@
+...F                                                                     [100%]
+================================== FAILURES ===================================
+______ test_current_source_archive_is_bounded_and_excludes_local_custody ______
+
+    def test_current_source_archive_is_bounded_and_excludes_local_custody() -> None:
+        root = Path(__file__).resolve().parents[1]
+        result = scripts.audit_source_archive.audit_source_archive(
+            root, worktree_attributes=True
+        )
+>       assert result["valid"], json.dumps(result, indent=2, sort_keys=True)
+E       AssertionError: {
+E           "errors": [
+E             "current archive capture exceeded its deadline"
+E           ],
+E           "schema_version": "px.source-archive-audit/1.0",
+E           "valid": false,
+E           "validation_basis": "current_implementation",
+E           "workspace_cleanup": {
+E             "cleanup_id": "cleanup-cf161b97dd4a4cb2a244f913bf4c5909",
+E             "errors": [],
+E             "resources_failed": 0,
+E             "resources_reclaimed": 1
+E           }
+E         }
+E       assert False
+
+tests\test_clean_source_export.py:141: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_clean_source_export.py::test_current_source_archive_is_bounded_and_excludes_local_custody
+1 failed, 3 passed in 187.12s (0:03:07)
+

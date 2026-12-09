@@ -1,0 +1,12 @@
+{
+  "schema_version": "px.repair-session-renewal/1.0",
+  "closed": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036703",
+  "admitted": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036704",
+  "checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036695",
+  "incident": "Expired write guard returned failure; PowerShell continued two Copy-Item preimage writes because native exit code was not checked. No production source or tests edited in that command. Preimages retained; subsequent writes paused until fresh admission.",
+  "affected_paths": [
+    "docs/repair/evidence/px1067-finish-2026-11-11/pre_candidate_hygiene.py.before.txt",
+    "docs/repair/evidence/px1067-finish-2026-11-11/test_pre_candidate_hygiene.py.before.txt"
+  ],
+  "correction": "Future guarded native command sequences check LASTEXITCODE and stop before dependent filesystem effects."
+}

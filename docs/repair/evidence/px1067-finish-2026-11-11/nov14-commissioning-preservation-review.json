@@ -1,0 +1,33 @@
+{
+  "settled_at": "2026-11-15T04:54:59.775875+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036720",
+  "source_images": {
+    "runtime/cli.py": "dfc446e824907a69da5e2b37ff175cc6f55e46a0dd92643b12d6cd127833fef1",
+    "tests/test_gremlin_composition.py": "c82cb4e39794cc20af308f1688596999e71761565ae320a8b148e7c1eed125f4"
+  },
+  "causal_failures": "Three preservation regressions reproduced plus four invalid recovery identity cases.",
+  "repairs": "Existing Studio verification material opened without initialization; legacy key migration refused before allocation. New Studio initialization limited to genuinely absent project identity. Commissioning serialized by native FileLock. Both authority identifiers validated before effects. Signed JSON serialized/bounded before exclusive binary host-file creation and fsync; concurrent foreign configuration preserved, newly owned credential revoked on failed publication. No removal or rotation of inherited material.",
+  "focused_passed": 26,
+  "host_gate": {
+    "passed_chunks": 4,
+    "total_chunks": 4,
+    "receipt_sha256": "6f4d0b33e39479e88f2c77e0f148aa92dd02e7e2e888866753521c2ea5038fff",
+    "process": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-df8f1621dc1c4b0fbf4060f3c90333b5.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-t_rr5rlw"
+    }
+  },
+  "live_preflight": {
+    "studio_project_identity_present": false,
+    "legacy_receipt_key_present": false,
+    "host_configuration_present": false,
+    "sandbox_policy_present": false
+  },
+  "owner_approval": false,
+  "pins_updated": false,
+  "deployed": false,
+  "certified": false,
+  "remaining": "Machine host identity and sandbox commissioning; native installed operational custody including WSL closure; owner acceptance and registrations; authentic historical receipt; open intake and 112 findings."
+}

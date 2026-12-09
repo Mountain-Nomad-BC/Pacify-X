@@ -1,0 +1,22 @@
+{
+  "schema_version": "px.day1-resume-misinvocation/1.0",
+  "timestamp_utc": "2026-10-29T04:14:00Z",
+  "status": "FAILED_MISINVOCATION_NOT_A_GATE_RESULT",
+  "claim": "The owned Python helper was deliberately invoked with the --node flag against a Node test file; this is a helper-parser misuse probe that failed closed, not a test-section or test-file result.",
+  "command": [
+    "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.venv-repair\\Scripts\\python.exe",
+    ".tmp/resume10/run_project_gate.py",
+    "day1-resume-verification-inputs",
+    "--node",
+    "--test",
+    "extension/tests/px-language-model-provider.test.js"
+  ],
+  "exit_code": 1,
+  "tree_closed": true,
+  "resource_inactive": true,
+  "process_resource_id": "process-8df9d604cc8c460ba9b2d365424b8766",
+  "workspace_resource_id": "path-f2a3aba2f02445acb46e819ce15099cb",
+  "log": "docs/repair/evidence/day1-resume-verification-inputs-parser-misuse.log",
+  "supersedes": "No test file, section receipt or verification claim is superseded; the successful testing-governance section run is independent.",
+  "note": "Retained as failed evidence. It must not be presented as a testing-governance failure or as proof about tests/test_verification_inputs.py."
+}

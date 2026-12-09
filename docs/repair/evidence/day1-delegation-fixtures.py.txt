@@ -1,0 +1,99 @@
+"""Does discovery distinguish ledger delegation from a direct write?
+
+The claim under test: a producer that writes only through `append_events` is correctly not a
+producer, but a producer that does **both** must be discovered. Today discovery keys on call names
+(`write_text`, `replace`, `open`, …) and the ledger's `append_events` is not one of them, so the
+mixed case should be *invisible* — a defect.
+
+These fixtures are synthetic temp files. Nothing under the repository is written, and production
+discovery is not modified by this script.
+
+Run:  .venv-repair\\Scripts\\python.exe docs/repair/evidence/day1-delegation-fixtures.py.txt
+"""
+from __future__ import annotations
+
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path.cwd().resolve()
+sys.path.insert(0, str(ROOT))
+
+from runtime.effect_surface import discover_effect_surfaces  # noqa: E402
+
+FIXTURES = {
+    "pure_delegated": '''
+from runtime.operational_gap_ledger import append_events
+
+def publish(ledger, events):
+    append_events(ledger, events)
+''',
+    "direct_write": '''
+from pathlib import Path
+
+def publish(out: Path):
+    out.write_text("x", encoding="utf-8")
+''',
+    "mixed_direct_and_delegated": '''
+from pathlib import Path
+from runtime.operational_gap_ledger import append_events
+
+def publish(ledger, out: Path, events):
+    append_events(ledger, events)
+    out.write_text("x", encoding="utf-8")
+''',
+    "unknown_delegation": '''
+def publish(delegate, events):
+    delegate(events)
+''',
+    "failed_delegation": '''
+def publish(ledger, events):
+    try:
+        ledger.append_events(events)
+    except OSError:
+        pass
+''',
+    "delegated_then_direct_mutation": '''
+import os
+from runtime.operational_gap_ledger import append_chained_event
+
+def publish(ledger, target, events):
+    append_chained_event(ledger, events)
+    os.replace(target + ".tmp", target)
+''',
+}
+
+
+def main() -> int:
+    with tempfile.TemporaryDirectory(prefix="px-delegation-fixtures-") as temp:
+        root = Path(temp)
+        (root / "runtime").mkdir()
+        # A minimal package marker is not needed: discovery is purely syntactic.
+        for name, source in FIXTURES.items():
+            (root / f"{name}.py").write_text(source, encoding="utf-8")
+        records = discover_effect_surfaces(root)
+        by_file: dict[str, list[str]] = {}
+        for record in records:
+            by_file.setdefault(str(record["path"]), []).append(str(record["call"]))
+
+        print(f"{'fixture':34s} {'discovered as producer':23s} calls")
+        for name in FIXTURES:
+            calls = by_file.get(f"{name}.py", [])
+            print(f"{name:34s} {'YES' if calls else 'no':23s} {sorted(set(calls))}")
+        print()
+        print("EXPECTATION (documented contract):")
+        print("  pure_delegated              -> no  (owner writes; producer owns nothing)")
+        print("  direct_write                -> YES")
+        print("  mixed_direct_and_delegated  -> YES  <- the case under test")
+        print("  unknown_delegation          -> YES (conservative: unknown callee)")
+        print("  failed_delegation           -> no  (still only delegation)")
+        print("  delegated_then_direct_...   -> YES (os.replace)")
+        results = {name: bool(by_file.get(f"{name}.py")) for name in FIXTURES}
+        defect = results.get("mixed_direct_and_delegated") is False
+        print()
+        print("mixed-write producer invisible to discovery:", defect)
+        return 0 if not defect else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

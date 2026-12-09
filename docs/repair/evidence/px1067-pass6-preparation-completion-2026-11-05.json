@@ -1,0 +1,69 @@
+{
+  "claim": "Pass-6 preparation complete: 15 exact historical pin diffs, 53 fresh-review packages, current 55-case custody coverage, shared delegation owner/six callers, index admission draft and graph acceptance draft. 295 files verified; seven owner decisions remain pending. Corrected the retained 131-producer partition without changing classification or approvals.",
+  "counts": {
+    "reachable_pins": 15,
+    "fresh_pins": 53,
+    "custody_cases": 53,
+    "delegation_owner": 1,
+    "delegation_callers": 6,
+    "unallocated_unresolved": 3,
+    "admission_drafts": 1,
+    "graph_acceptance_drafts": 1,
+    "current_custody_cases": 55
+  },
+  "population_correction": {
+    "historical_custody_list": 53,
+    "remove_nonproducer": [
+      "runtime/declared_output_target.py"
+    ],
+    "add_previously_unallocated": [
+      "scripts/archive_committed_wal.py",
+      "scripts/audit_source_archive.py",
+      "scripts/benchmark_model_routes.py"
+    ],
+    "current_custody_cases": 55,
+    "proof": "53 - 1 + 3 = 55; 68 + 6 + 2 + 55 = 131, disjoint and exhaustive against retained pass-5 census. No fresh census or classification change."
+  },
+  "package_index": "docs/repair/evidence/px1067-pass6-review-packages/index.json",
+  "review_guide": "docs/repair/evidence/px1067-pass6-review-packages/REVIEW_GUIDE.md",
+  "index_sha256": "e8f37429facce2ed623d7c4954e20c4d132692922b131625e12c7d33fd6df507",
+  "proofs": {
+    "build": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-review-packages\\cleanup-receipts\\process-dd19c6b1b46c41df8cf6afd1182f3277.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-gjkiyhxx",
+      "log_sha256": "745f68dd1c50966fe72391f7dc3ec3cf80858bc3c7d090a858a08564b19aeccb"
+    },
+    "finalize": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-review-packages\\cleanup-receipts\\process-63c5214c82504fc994a64a2ef7d54e79.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-m2howe9k",
+      "log_sha256": "00f599b05826271ca57b303e8be4a1d8039ca3e951ce9dd203873b126c8604c9"
+    },
+    "verify": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-review-packages\\cleanup-receipts\\process-eba1af4fea42411bb474d991161122fe.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-8n7jpjlc",
+      "log_sha256": "10cd2473db5e052f4b010065383eac38ce1e154f852bc7cae80a3f565ecc1462"
+    }
+  },
+  "product_source_edits": 0,
+  "authority_pin_updates": 0,
+  "approvals_created": 0,
+  "projections_published": 0,
+  "fresh_census_run": false,
+  "baseline": "Retained pass-5: 1644 effects, 375 producers, 371 mutating, 240 resolved, 131 unresolved, 315 findings, gate false. Not remeasured in pass 6.",
+  "remaining": [
+    "D1 review standard and actual accountable source reviews/acceptance",
+    "D2 custody decisions for current 55 producers",
+    "Stage-authorized index admission/publication",
+    "103 inert fingerprint dispositions requiring policy/artifacts/review",
+    "Graph route acceptance"
+  ]
+}

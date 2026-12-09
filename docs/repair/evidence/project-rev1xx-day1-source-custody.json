@@ -1,0 +1,153 @@
+{
+  "schema_version": "px.rev1xx-day1-source-custody/1.0",
+  "two_full_snapshots_equal": true,
+  "immediate_pre_move_equal": true,
+  "bytes_preserved": true,
+  "original_snapshot_rows": 11536,
+  "workspace": ".tmp/resume10/owned/pacifyx-w_x78rm3",
+  "mapping": [
+    {
+      "original": ".audit-handoff",
+      "retained": ".tmp/resume10/owned/pacifyx-w_x78rm3/audit-handoff",
+      "kind": "directory"
+    },
+    {
+      "original": "docs/repair/evidence/merge-2026-10-28/focused.ini",
+      "retained": "docs/repair/evidence/merge-2026-10-28/focused.ini.txt",
+      "sha256": "578fc1cd12d8d642df8eff41d71d5119626e9f88f21fafadba6b1092ac840a93",
+      "kind": "inert-evidence"
+    },
+    {
+      "original": "docs/repair/evidence/merge-2026-10-28/reconcile_published_baselines.py",
+      "retained": "docs/repair/evidence/merge-2026-10-28/reconcile_published_baselines.py.txt",
+      "sha256": "3efde1989ba5211466ffe89fed5541e6392539beb7bdadafd2661b9b79e0e72b",
+      "kind": "inert-evidence"
+    },
+    {
+      "original": "docs/repair/evidence/owned-runner-stable-runtime-2026-10-27.py",
+      "retained": "docs/repair/evidence/owned-runner-stable-runtime-2026-10-27.py.txt",
+      "sha256": "5bcd3c18d8951186637c74f5a211d63b08344f685c672f7659d5fbcb0a3e6d47",
+      "kind": "inert-evidence"
+    },
+    {
+      "original": "docs/repair/evidence/resume10-owned-runner.py",
+      "retained": "docs/repair/evidence/resume10-owned-runner.py.txt",
+      "sha256": "9254480491f23ce8a575d7d85bb1e6e32018dcf8dc0b70547fe83fc1209776e3",
+      "kind": "inert-evidence"
+    },
+    {
+      "original": "docs/repair/evidence/resume12-owned-runner.py",
+      "retained": "docs/repair/evidence/resume12-owned-runner.py.txt",
+      "sha256": "8fd5643a48ece1aff5b8732c8ec56b593897662b4624c97035777f64a3796e76",
+      "kind": "inert-evidence"
+    },
+    {
+      "original": "docs/repair/evidence/resume14-dependency-review.py",
+      "retained": "docs/repair/evidence/resume14-dependency-review.py.txt",
+      "sha256": "1ffb706df518c8e254e199bfd4f0fb8d503b8add5b6cd4acf012bf08f4cdac74",
+      "kind": "inert-evidence"
+    },
+    {
+      "original": "docs/repair/evidence/resume14-entity-durability.py",
+      "retained": "docs/repair/evidence/resume14-entity-durability.py.txt",
+      "sha256": "0f8671c39079b3523c4fa7c7b8244fd91bcdc8bb28abdb80eefe9fc5a8bd7b9c",
+      "kind": "inert-evidence"
+    },
+    {
+      "original": "docs/repair/evidence/resume14-entity-legacy-resolution.py",
+      "retained": "docs/repair/evidence/resume14-entity-legacy-resolution.py.txt",
+      "sha256": "3b86fd230093dd3c7220ef2e27682c04f1bea07184fdc2503128c35a5ac921ec",
+      "kind": "inert-evidence"
+    },
+    {
+      "original": "docs/repair/evidence/resume14-namespace-probe.py",
+      "retained": "docs/repair/evidence/resume14-namespace-probe.py.txt",
+      "sha256": "09b266e98c3091f7a5f51e9e53a8f7eba790e5336bd40691de5df9b048a782fe",
+      "kind": "inert-evidence"
+    },
+    {
+      "original": "docs/repair/evidence/resume15-baseline-probe.py",
+      "retained": "docs/repair/evidence/resume15-baseline-probe.py.txt",
+      "sha256": "d150cd7101e489983a0fdcfe898f1f0ab6ce44641cc796803727df3dea93f5a0",
+      "kind": "inert-evidence"
+    },
+    {
+      "original": "docs/repair/evidence/resume8-stop-status.z",
+      "retained": "docs/repair/evidence/resume8-stop-status.z.txt",
+      "sha256": "5f056478dc556fa59309f5458d4c91f524567014b6c401b317255c72d28aa79e",
+      "kind": "inert-evidence"
+    },
+    {
+      "original": "docs/repair/evidence/resume9-contract-roundtrip.py",
+      "retained": "docs/repair/evidence/resume9-contract-roundtrip.py.txt",
+      "sha256": "b47fa061053fb7b53e8195e070a6f8681c84209df870e408cd6651d2826836b2",
+      "kind": "inert-evidence"
+    },
+    {
+      "original": "docs/repair/evidence/resume9-lock-timing-probe.py",
+      "retained": "docs/repair/evidence/resume9-lock-timing-probe.py.txt",
+      "sha256": "fb8e2099ebab756ad90b2706026e5b9c702c201444125069169153e6711a836a",
+      "kind": "inert-evidence"
+    },
+    {
+      "original": "docs/repair/evidence/resume9-status-sync.py",
+      "retained": "docs/repair/evidence/resume9-status-sync.py.txt",
+      "sha256": "2682a510c1d5daa8ae658673dd1245010a26c73e10254e53cdcf88f52821cad9",
+      "kind": "inert-evidence"
+    },
+    {
+      "original": "docs/repair/evidence/runbook-dir-rules.py",
+      "retained": "docs/repair/evidence/runbook-dir-rules.py.txt",
+      "sha256": "f78ce96c21ba88e7bd52c72aca89d1f7cc7b56cac6c48fb89f71e246a9e868a8",
+      "kind": "inert-evidence"
+    },
+    {
+      "original": "docs/repair/evidence/runbook-pending7-owners.py",
+      "retained": "docs/repair/evidence/runbook-pending7-owners.py.txt",
+      "sha256": "d4080cddb39184e9bf027ecd210da9ab1157e0d3032399ed0d80641da5f16561",
+      "kind": "inert-evidence"
+    },
+    {
+      "original": "docs/repair/evidence/runbook-pending9-review.py",
+      "retained": "docs/repair/evidence/runbook-pending9-review.py.txt",
+      "sha256": "9a21620696cced83b622476afe10165759da09bb43b4c5ddd50cfebd1450266b",
+      "kind": "inert-evidence"
+    },
+    {
+      "original": "docs/repair/evidence/runbook-tie-fusion-e2e.py",
+      "retained": "docs/repair/evidence/runbook-tie-fusion-e2e.py.txt",
+      "sha256": "3dbc5e480fa27e3c4cfd023d8756dccddfbe838627e237c4b11eeef3670502c5",
+      "kind": "inert-evidence"
+    },
+    {
+      "original": "docs/repair/evidence/treescan-inventory.py",
+      "retained": "docs/repair/evidence/treescan-inventory.py.txt",
+      "sha256": "0836e1b2cedce7e4280568d78e74f63394cfb0699a4693613a56de0e977fa62c",
+      "kind": "inert-evidence"
+    },
+    {
+      "original": "docs/repair/evidence/treescan-old-contract-qualifier.py",
+      "retained": "docs/repair/evidence/treescan-old-contract-qualifier.py.txt",
+      "sha256": "230e4c1bb6c60cb5bbb6213db6ba87e9d9de02baabfc8fc8ba679fcea1c55f68",
+      "kind": "inert-evidence"
+    },
+    {
+      "original": "docs/repair/evidence/treescan-store-mismatch.py",
+      "retained": "docs/repair/evidence/treescan-store-mismatch.py.txt",
+      "sha256": "6d643c7faca53b89c88847290d235207ae7c247242c5334693a863c5c86dd1e7",
+      "kind": "inert-evidence"
+    },
+    {
+      "original": "docs/repair/evidence/worktree-reconciliation-resume3.csv",
+      "retained": "docs/repair/evidence/worktree-reconciliation-resume3.csv.txt",
+      "sha256": "7084068db68e621451d8033fd427746a3414abdc67d4f388aaac398397a95c1e",
+      "kind": "inert-evidence"
+    },
+    {
+      "original": "REPAIR_HANDOFF.md",
+      "retained": "docs/repair/REPAIR_HANDOFF_LEGACY.md",
+      "sha256": "ed414708984dcf00ea1055e51679d87cc31ab0325c879431dd4aa2490482335d",
+      "kind": "historical-handoff"
+    }
+  ]
+}

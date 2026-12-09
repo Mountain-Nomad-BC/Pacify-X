@@ -1,0 +1,10 @@
+from pathlib import Path
+sites=[("runtime/usage_memory.py",63),("runtime/yaml_subject_files.py",251),
+("scripts/inventory_repair_reconciliation.py",73),("tests/test_file_lock_thread_custody.py",43),
+("tests/test_gremlin_composition.py",145),("tests/test_workflow_worker.py",141),
+("runtime/semantic_powershell_source.py",31),("tests/test_gemini_protocol.py",66)]
+for f,ln in sites:
+    s=Path(f).read_text(encoding="utf-8").splitlines()
+    print("="*92); print(f"{f}:{ln}")
+    for i in range(max(1,ln-7),min(len(s),ln+3)+1):
+        print(f"{'>>' if i==ln else '  '}{i:5d}| {s[i-1][:112]}")

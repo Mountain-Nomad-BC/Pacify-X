@@ -1,0 +1,104 @@
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+_ test_package_audit_refuses_unbounded_or_nonportable_archive[portable-alias] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-aw6e5brn/pytest-of-Ben/pytest-0/test_package_audit_refuses_unb0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000021A3C57C9D0>
+kind = 'portable-alias'
+
+    @pytest.mark.parametrize("kind", ["portable-alias", "oversized-member", "unsupported-compression"])
+    def test_package_audit_refuses_unbounded_or_nonportable_archive(tmp_path, monkeypatch, kind):
+        from dataclasses import replace
+        import zipfile
+        config = fixture(tmp_path, "package")
+        with zipfile.ZipFile(config.artifact, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+            if kind == "portable-alias":
+                archive.writestr("extension/Foo.js", b"a")
+                archive.writestr("extension/foo.js", b"b")
+            elif kind == "oversized-member":
+                archive.writestr("extension/large.bin", b"x" * (32 * 1024 * 1024 + 1))
+            else:
+                archive.writestr("extension/file.js", b"a", compress_type=zipfile.ZIP_BZIP2)
+        image = config.artifact.read_bytes()
+        with zipfile.ZipFile(config.artifact) as archive:
+            count = len(archive.infolist())
+        config = replace(config, artifact_sha256=hashlib.sha256(image).hexdigest(),
+                         artifact_size=len(image), artifact_mtime_ns=config.artifact.stat().st_mtime_ns,
+                         zip_entry_count=count)
+        monkeypatch.setattr("scripts.run_release_stage_owner.release", lambda config: {"identity": {
+            "release_identity_sha256": "a" * 64, "source_product_digest": "b" * 64,
+            "source_harness_digest": "c" * 64}})
+>       with pytest.raises(ValueError, match="alias|budget|unsupported"):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_release_stage_owner.py:1165: Failed
+_ test_package_audit_refuses_unbounded_or_nonportable_archive[oversized-member] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-aw6e5brn/pytest-of-Ben/pytest-0/test_package_audit_refuses_unb1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000021A3C5AE210>
+kind = 'oversized-member'
+
+    @pytest.mark.parametrize("kind", ["portable-alias", "oversized-member", "unsupported-compression"])
+    def test_package_audit_refuses_unbounded_or_nonportable_archive(tmp_path, monkeypatch, kind):
+        from dataclasses import replace
+        import zipfile
+        config = fixture(tmp_path, "package")
+        with zipfile.ZipFile(config.artifact, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+            if kind == "portable-alias":
+                archive.writestr("extension/Foo.js", b"a")
+                archive.writestr("extension/foo.js", b"b")
+            elif kind == "oversized-member":
+                archive.writestr("extension/large.bin", b"x" * (32 * 1024 * 1024 + 1))
+            else:
+                archive.writestr("extension/file.js", b"a", compress_type=zipfile.ZIP_BZIP2)
+        image = config.artifact.read_bytes()
+        with zipfile.ZipFile(config.artifact) as archive:
+            count = len(archive.infolist())
+        config = replace(config, artifact_sha256=hashlib.sha256(image).hexdigest(),
+                         artifact_size=len(image), artifact_mtime_ns=config.artifact.stat().st_mtime_ns,
+                         zip_entry_count=count)
+        monkeypatch.setattr("scripts.run_release_stage_owner.release", lambda config: {"identity": {
+            "release_identity_sha256": "a" * 64, "source_product_digest": "b" * 64,
+            "source_harness_digest": "c" * 64}})
+>       with pytest.raises(ValueError, match="alias|budget|unsupported"):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_release_stage_owner.py:1165: Failed
+_ test_package_audit_refuses_unbounded_or_nonportable_archive[unsupported-compression] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-aw6e5brn/pytest-of-Ben/pytest-0/test_package_audit_refuses_unb2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000021A3C4BC5D0>
+kind = 'unsupported-compression'
+
+    @pytest.mark.parametrize("kind", ["portable-alias", "oversized-member", "unsupported-compression"])
+    def test_package_audit_refuses_unbounded_or_nonportable_archive(tmp_path, monkeypatch, kind):
+        from dataclasses import replace
+        import zipfile
+        config = fixture(tmp_path, "package")
+        with zipfile.ZipFile(config.artifact, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+            if kind == "portable-alias":
+                archive.writestr("extension/Foo.js", b"a")
+                archive.writestr("extension/foo.js", b"b")
+            elif kind == "oversized-member":
+                archive.writestr("extension/large.bin", b"x" * (32 * 1024 * 1024 + 1))
+            else:
+                archive.writestr("extension/file.js", b"a", compress_type=zipfile.ZIP_BZIP2)
+        image = config.artifact.read_bytes()
+        with zipfile.ZipFile(config.artifact) as archive:
+            count = len(archive.infolist())
+        config = replace(config, artifact_sha256=hashlib.sha256(image).hexdigest(),
+                         artifact_size=len(image), artifact_mtime_ns=config.artifact.stat().st_mtime_ns,
+                         zip_entry_count=count)
+        monkeypatch.setattr("scripts.run_release_stage_owner.release", lambda config: {"identity": {
+            "release_identity_sha256": "a" * 64, "source_product_digest": "b" * 64,
+            "source_harness_digest": "c" * 64}})
+>       with pytest.raises(ValueError, match="alias|budget|unsupported"):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_release_stage_owner.py:1165: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_release_stage_owner.py::test_package_audit_refuses_unbounded_or_nonportable_archive[portable-alias]
+FAILED tests/test_release_stage_owner.py::test_package_audit_refuses_unbounded_or_nonportable_archive[oversized-member]
+FAILED tests/test_release_stage_owner.py::test_package_audit_refuses_unbounded_or_nonportable_archive[unsupported-compression]
+3 failed, 50 deselected in 0.51s
+

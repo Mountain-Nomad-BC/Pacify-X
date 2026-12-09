@@ -1,0 +1,114 @@
+FFF.                                                                     [100%]
+================================== FAILURES ===================================
+__________ test_current_product_tree_identity_apply_is_a_fixed_point __________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-_o75p76j/pytest-of-Ben/pytest-0/test_current_product_tree_iden0')
+
+    def test_current_product_tree_identity_apply_is_a_fixed_point(tmp_path: Path) -> None:
+        root = tmp_path / "current-product-source"
+>       receipt = materialize_release_source(ROOT, root)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_release_artifacts.py:498: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+source_root = WindowsPath('C:/Users/Ben/Documents/bootstrap_project/Pacify-X')
+destination = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-_o75p76j/pytest-of-Ben/pytest-0/test_current_product_tree_iden0/current-product-source')
+extra_paths = ()
+
+    def materialize_release_source(
+        source_root: Path,
+        destination: Path,
+        *,
+        extra_paths: Iterable[str] = (),
+    ) -> dict[str, object]:
+        """Materialize product inputs and declared packaged evidence for release tests."""
+    
+        from .input_files import directory_root
+        from .archive_io import reject_path_links
+    
+        root = directory_root(source_root)
+        reject_path_links(destination)
+        target = destination.resolve(strict=False)
+        if target.exists():
+            raise FileExistsError(f"release fixture destination already exists: {target}")
+        try:
+            target.relative_to(root)
+        except ValueError:
+            pass
+        else:
+            raise ValueError("release fixture destination must be outside the source root")
+    
+        classification = classify_tree(root)
+        if not classification["valid"] or not classification["product_valid"]:
+>           raise ValueError(
+                f"release source is not classifiable: {classification['errors']}"
+            )
+E           ValueError: release source is not classifiable: ['executable or unapproved evidence payload: docs/repair/evidence/px1067-finish-2026-11-11/historical-receipt-original-directory.zip']
+
+runtime\release_artifacts.py:800: ValueError
+__________ test_materialized_release_source_is_bounded_and_complete ___________
+
+    def test_materialized_release_source_is_bounded_and_complete() -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            destination = Path(directory) / "source"
+>           receipt = materialize_release_source(
+                ROOT,
+                destination,
+                extra_paths=("policies/rev1xx-validation.json",),
+            )
+
+tests\test_release_artifacts.py:772: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+source_root = WindowsPath('C:/Users/Ben/Documents/bootstrap_project/Pacify-X')
+destination = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-_o75p76j/tmpn3qn_jvf/source')
+extra_paths = ('policies/rev1xx-validation.json',)
+
+    def materialize_release_source(
+        source_root: Path,
+        destination: Path,
+        *,
+        extra_paths: Iterable[str] = (),
+    ) -> dict[str, object]:
+        """Materialize product inputs and declared packaged evidence for release tests."""
+    
+        from .input_files import directory_root
+        from .archive_io import reject_path_links
+    
+        root = directory_root(source_root)
+        reject_path_links(destination)
+        target = destination.resolve(strict=False)
+        if target.exists():
+            raise FileExistsError(f"release fixture destination already exists: {target}")
+        try:
+            target.relative_to(root)
+        except ValueError:
+            pass
+        else:
+            raise ValueError("release fixture destination must be outside the source root")
+    
+        classification = classify_tree(root)
+        if not classification["valid"] or not classification["product_valid"]:
+>           raise ValueError(
+                f"release source is not classifiable: {classification['errors']}"
+            )
+E           ValueError: release source is not classifiable: ['executable or unapproved evidence payload: docs/repair/evidence/px1067-finish-2026-11-11/historical-receipt-original-directory.zip']
+
+runtime\release_artifacts.py:800: ValueError
+___________ test_materialized_release_source_rejects_path_traversal ___________
+
+    def test_materialized_release_source_rejects_path_traversal() -> None:
+        with tempfile.TemporaryDirectory() as directory:
+>           with pytest.raises(ValueError, match="unsafe release fixture path"):
+E           AssertionError: Regex pattern did not match.
+E             Expected regex: 'unsafe release fixture path'
+E             Actual message: "release source is not classifiable: ['executable or unapproved evidence payload: docs/repair/evidence/px1067-finish-2026-11-11/historical-receipt-original-directory.zip']"
+
+tests\test_release_artifacts.py:815: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_release_artifacts.py::test_current_product_tree_identity_apply_is_a_fixed_point
+FAILED tests/test_release_artifacts.py::test_materialized_release_source_is_bounded_and_complete
+FAILED tests/test_release_artifacts.py::test_materialized_release_source_rejects_path_traversal
+3 failed, 1 passed, 78 deselected in 31.60s
+

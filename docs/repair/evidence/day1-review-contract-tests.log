@@ -1,0 +1,14 @@
+.....................................F..............                     [100%]
+================================== FAILURES ===================================
+__________ test_every_executable_effect_surface_is_owned_and_bounded __________
+
+    def test_every_executable_effect_surface_is_owned_and_bounded() -> None:
+        result = validate_effect_surfaces(ROOT)
+>       assert result["valid"], result["errors"]
+E       AssertionError: ['effect-surface ownership registry is stale', 'mutating-producer: .px/skills/analyze-repository-intelligence/scripts/...rce-capabilities/scripts/build_declared_suite_reconstruction.py: no current source-backed custody classification', ...]
+E       assert False
+
+tests\test_effect_surface.py:54: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_effect_surface.py::test_every_executable_effect_surface_is_owned_and_bounded
+1 failed, 51 passed in 157.22s (0:02:37)

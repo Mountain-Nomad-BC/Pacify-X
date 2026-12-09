@@ -1,0 +1,26 @@
+{
+  "schema_version": "px.producer-source-review/1.0",
+  "recorded_utc": "2026-11-21T05:17:47.5261561Z",
+  "path": "scripts/build_python_dependency_ownership.py",
+  "reviewer": "engineering-agent",
+  "review_kind": "exact_historical_differential",
+  "historical_revision": "9e4f7d2b2b85b46c3db666d837f0a959ad3b237b",
+  "historical_sha256": "cdfa56c3875243c6a3b2e2a703483e780370a838b5762d26669184710a8d9eba",
+  "source_sha256": "e49acddec8096874774839ccebd41f481189979708f134ce40c469d4693ad15f",
+  "change_summary": "Reviewed the complete 1-line policy change: the generated dependency ownership inventory now declares Python 3.14 as its minimum instead of 3.11; its maximum tested version remains 3.14. No builder behavior or output scope changed.",
+  "classification_assessment": "The existing exempt/declared_output_target classification remains consistent with the guarded generated-registry owner. The validation used --check and did not publish or refresh the registry.",
+  "validation": {
+    "python": "3.14.10",
+    "commands": [
+      "python scripts/build_python_dependency_ownership.py --check",
+      "python -m pytest tests/test_dependency_contracts.py -q"
+    ],
+    "results": [
+      "valid=true, modules=102, check=true",
+      "57 passed"
+    ]
+  },
+  "status": "differential_review_complete_owner_acceptance_pending",
+  "owner_approval": false,
+  "pin_updated": false
+}

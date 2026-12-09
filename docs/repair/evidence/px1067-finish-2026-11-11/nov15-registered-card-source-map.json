@@ -1,0 +1,995 @@
+{
+  "recorded_utc": "2026-11-15T14:56:02.503265+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036730",
+  "authoritative_registered_campaign": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.agentic_engineering_os_px\\project-revisions\\prj_pacify_x_rev1xx_day1_20261029\\repair-campaign.json",
+  "status_source": "docs/repair/REPAIR_STATUS.json",
+  "status_source_sha256": "b9d54c222584334ba500c86afa2a9c5c269bfd5ec1c9f04b8ae788711a8b2d8a",
+  "acceptance_source_root": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS",
+  "registered_card_count": 105,
+  "additional_day1_findings": 7,
+  "reviewed_closed": 0,
+  "not_a_generated_registry": true,
+  "reference_id_collision_warning": {
+    "path": "docs/architecture/reference/current_findings.json",
+    "different_titles_for_same_ids": [
+      "PX-AUD-001",
+      "PX-AUD-002",
+      "PX-AUD-003",
+      "PX-AUD-004",
+      "PX-AUD-005",
+      "PX-AUD-006",
+      "PX-AUD-007",
+      "PX-AUD-008",
+      "PX-AUD-009",
+      "PX-AUD-010",
+      "PX-AUD-011",
+      "PX-AUD-012",
+      "PX-AUD-013",
+      "PX-AUD-014",
+      "PX-AUD-015",
+      "PX-AUD-016",
+      "PX-AUD-017",
+      "PX-AUD-018",
+      "PX-AUD-019",
+      "PX-AUD-020",
+      "PX-AUD-021",
+      "PX-AUD-022",
+      "PX-AUD-023",
+      "PX-AUD-024",
+      "PX-AUD-025",
+      "PX-AUD-026",
+      "PX-AUD-027",
+      "PX-AUD-028",
+      "PX-AUD-029",
+      "PX-AUD-030"
+    ],
+    "instruction": "Use exact campaign-linked repair kit cards, never the unrelated architecture reference finding IDs, for closure."
+  },
+  "cards": [
+    {
+      "id": "PX-AUD-005",
+      "title": "Working ZIP is incomplete relative to its own engine identity",
+      "group": "G01_source_authority",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G01_source_authority\\PX-AUD-005.md",
+      "source_sha256": "72ee7379bf137efb18e9b854bb470739413957a3d57cd27c72312c8b7169cc31",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-006",
+      "title": "Provider route index stale; current reachability gate fails",
+      "group": "G01_source_authority",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G01_source_authority\\PX-AUD-006.md",
+      "source_sha256": "ba6f579b316d48a99aedbe340fce6337e6ed2555828cf454801ba525794bf394",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-007",
+      "title": "Effect ownership and mutating-producer custody drift",
+      "group": "G01_source_authority",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G01_source_authority\\PX-AUD-007.md",
+      "source_sha256": "414f6352f3c790f128c1f1ed150656dbb710eef56c42bb431946c346ebb8ac8a",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-008",
+      "title": "New revision-succession contracts use unsupported schema keywords and IDs",
+      "group": "G01_source_authority",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G01_source_authority\\PX-AUD-008.md",
+      "source_sha256": "6d2e75981b8d27502e627990d965cd444c465e34f53e4738e5d01bd2cafebfdf",
+      "inherited_state": "IMPLEMENTED_UNVERIFIED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-009",
+      "title": "Revision-succession schema ownership generator incomplete",
+      "group": "G01_source_authority",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G01_source_authority\\PX-AUD-009.md",
+      "source_sha256": "844a7aff922df060984b0df5a4a1563036d13f68023aad7165ec5b549242fd21",
+      "inherited_state": "IMPLEMENTED_UNVERIFIED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-010",
+      "title": "Generated valid active-revision fixture violates its own pattern",
+      "group": "G01_source_authority",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G01_source_authority\\PX-AUD-010.md",
+      "source_sha256": "b2779715b1691fa920df9b893e16632ff79ebd7262e7e599827643594768c919",
+      "inherited_state": "IMPLEMENTED_UNVERIFIED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-011",
+      "title": "Test-group index binds stale parser identity and code",
+      "group": "G01_source_authority",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G01_source_authority\\PX-AUD-011.md",
+      "source_sha256": "bc2c9c25aa3250dafee1b61ac988d97a22467bb54a179398484380a9d878fa8d",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-012",
+      "title": "Semantic capability index does not match generated inventory",
+      "group": "G01_source_authority",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G01_source_authority\\PX-AUD-012.md",
+      "source_sha256": "a89834931526c305a228d7670e8e6d64e983b99b79af70891110c81722756630",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-016",
+      "title": "Release scripts hardcode interpreter plus wrong VSIX checksum/size",
+      "group": "G01_source_authority",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G01_source_authority\\PX-AUD-016.md",
+      "source_sha256": "3851c49e0553cb577f3b66974b1e0992330b23d328dc00c54882d56a51dfc494",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-017",
+      "title": "r103 automation points to r102 stage and receipt directories",
+      "group": "G01_source_authority",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G01_source_authority\\PX-AUD-017.md",
+      "source_sha256": "83bcf54c884e918215bad2653538a01b5cf3cd0463f4ba614c50c866bc5571b0",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-018",
+      "title": "October 11 release status describes succession as absent, yet source now implements it",
+      "group": "G01_source_authority",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G01_source_authority\\PX-AUD-018.md",
+      "source_sha256": "55dd3f08c0a9674889437a6b302b828a96b233da08e9bba064a570ca74067193",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-022",
+      "title": "This ZIP cannot independently establish current certification or installed operation",
+      "group": "G01_source_authority",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G01_source_authority\\PX-AUD-022.md",
+      "source_sha256": "9beb39bc952883626a34bf77519088a26ed041efb4f7c9b8620e1fb09038528e",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-031",
+      "title": "Sandbox policy staging follows external symlink and overwrites its target",
+      "group": "G02_secure_atomic_writes",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G02_secure_atomic_writes\\PX-AUD-031.md",
+      "source_sha256": "3aedaa7224f5dd89dd034414c69e1dc5c42e7f88fbd4c2b0be3e7806637393fe",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-032",
+      "title": "NSAI index staging filename follows external symlink",
+      "group": "G02_secure_atomic_writes",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G02_secure_atomic_writes\\PX-AUD-032.md",
+      "source_sha256": "05c361dff73de70abf83dc80daad60a69def4ac946c301a09b0a49366c265c09",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-033",
+      "title": "Plan registry digest-bound staging filename follows external symlink",
+      "group": "G02_secure_atomic_writes",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G02_secure_atomic_writes\\PX-AUD-033.md",
+      "source_sha256": "73e75533e12806752ea6ac5c85547a7da054699844031f8199246a59fa6faa0d",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-034",
+      "title": "Effect intent ledger PID-named staging follows external symlink",
+      "group": "G02_secure_atomic_writes",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G02_secure_atomic_writes\\PX-AUD-034.md",
+      "source_sha256": "3e3d6370df9d4de54970a753d549fec1e698ee6f25a0351921fa7b023dcb0709",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-035",
+      "title": "Scope lease ledger PID-named staging follows external symlink",
+      "group": "G02_secure_atomic_writes",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G02_secure_atomic_writes\\PX-AUD-035.md",
+      "source_sha256": "fbe4c01df130e5cffcb1ef50713d89ae936c8cb0ba0cbb5c0a23dcc7a2023dfa",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-036",
+      "title": "Mutation queue PID-named staging follows external symlink",
+      "group": "G02_secure_atomic_writes",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G02_secure_atomic_writes\\PX-AUD-036.md",
+      "source_sha256": "fbb34c4f8df288d6d3e61169726259a8c348b92859f1bd3f2d3912c0ea7fbedd",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-046",
+      "title": "Tool-intake and lifecycle state staging follow attacker-planted symlinks",
+      "group": "G02_secure_atomic_writes",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G02_secure_atomic_writes\\PX-AUD-046.md",
+      "source_sha256": "f9bf2f8a9026fe93d385aac6ed4e0970bd291623285c40776914d690d198da0c",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-048",
+      "title": "Source-freeze receipt staging follows external symlink",
+      "group": "G02_secure_atomic_writes",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G02_secure_atomic_writes\\PX-AUD-048.md",
+      "source_sha256": "3da06738bcf46975db38361a4d7927bf1d54e0e048afbc65f1fa4fb61289b2ba",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-059",
+      "title": "Source-boundary and semantic entity publishers write through predictable symlinked staging paths",
+      "group": "G02_secure_atomic_writes",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G02_secure_atomic_writes\\PX-AUD-059.md",
+      "source_sha256": "861e57436c8f6aee9228e74880ed095957cc09ff764211d0eb0e28c7978102bf",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-001",
+      "title": "ON activation request cannot satisfy runtime acknowledgment contract",
+      "group": "G03_sandbox_enforcement",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G03_sandbox_enforcement\\PX-AUD-001.md",
+      "source_sha256": "9d76ea6121746269f56109b8afe8a2debcc412428687c5845a36dc0843294d3f",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-002",
+      "title": "Caller-supplied booleans impersonate sandbox readiness",
+      "group": "G03_sandbox_enforcement",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G03_sandbox_enforcement\\PX-AUD-002.md",
+      "source_sha256": "5cdd0dc93ae6d6003c11410ceb2ccd7123fd31b19686709fbc17678c50da94a5",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-003",
+      "title": "Partial freeze falsely reported as fully frozen",
+      "group": "G03_sandbox_enforcement",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G03_sandbox_enforcement\\PX-AUD-003.md",
+      "source_sha256": "3496e1c36386e184a92645aaa66654b3c9eb59711c58ea140a6c824f40883af8",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-004",
+      "title": "Fixed 64-member job query prevents complete freeze verification",
+      "group": "G03_sandbox_enforcement",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G03_sandbox_enforcement\\PX-AUD-004.md",
+      "source_sha256": "7252706de77e726493dc9c04fa2702e6348d415221fd77cbd05b0ed735b43b56",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-013",
+      "title": "Proxy variables do not enforce external network isolation",
+      "group": "G03_sandbox_enforcement",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G03_sandbox_enforcement\\PX-AUD-013.md",
+      "source_sha256": "2c18c63dbf0e6b2794e54a2494ce35a1a307f990772cbd4f73df982467a39916",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-019",
+      "title": "Host process observer only polls immediate children",
+      "group": "G03_sandbox_enforcement",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G03_sandbox_enforcement\\PX-AUD-019.md",
+      "source_sha256": "bcb658eaaf7e86cfc8e46c308f9fb40ddf3a4ef7fb6c0cfbcb8b0d9e7502de7c",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-020",
+      "title": "TerminateJobObject invocation is accepted without independent postcondition probe",
+      "group": "G03_sandbox_enforcement",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G03_sandbox_enforcement\\PX-AUD-020.md",
+      "source_sha256": "1f715e96dde0061d982863393bd3d0f2a2115b46fdfbfcf4874af8fceb3edbbb",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-047",
+      "title": "Scanner network-denial receipt relies on unverified caller assertion",
+      "group": "G03_sandbox_enforcement",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G03_sandbox_enforcement\\PX-AUD-047.md",
+      "source_sha256": "0e3c6fe1875d8b69ad0f267b39df627f4626d34f17dc333fd0e3ed9a5395c021",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-044",
+      "title": "Snapshot event payload redaction is shallow",
+      "group": "G04_event_evidence_integrity",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G04_event_evidence_integrity\\PX-AUD-044.md",
+      "source_sha256": "93bacd35093fcc24d92c84be0d8f87db4c15dee2a9b1d77c019cb40eb4db6e06",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-045",
+      "title": "Live event transport bypasses snapshot redaction entirely",
+      "group": "G04_event_evidence_integrity",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G04_event_evidence_integrity\\PX-AUD-045.md",
+      "source_sha256": "d3e18469814399527396c58ac073fe910b12ecd3ab6bf42d0522ba5c675ab95e",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-049",
+      "title": "Tool intake publication and lifecycle checkpoint are not transactional",
+      "group": "G04_event_evidence_integrity",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G04_event_evidence_integrity\\PX-AUD-049.md",
+      "source_sha256": "a662e9364184f632031e817b08b254a3e3fc3d96209a7bdc08f6bd9ff45608bb",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-066",
+      "title": "Oversize accepted events block both live-event and snapshot UI delivery",
+      "group": "G04_event_evidence_integrity",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G04_event_evidence_integrity\\PX-AUD-066.md",
+      "source_sha256": "d7230cfec0d39773b9d9636fcc3b3fc3dfaf37d1559099dc1b5d502669694de1",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-068",
+      "title": "Event-subscriber exception can turn completed provider work into failed run",
+      "group": "G04_event_evidence_integrity",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G04_event_evidence_integrity\\PX-AUD-068.md",
+      "source_sha256": "b0dc3f9660e0adbc23a97f16f3778384d3f787b67ac57368d267574967ce8654",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-084",
+      "title": "Duplicate operational event_id overwrites earlier receipt",
+      "group": "G04_event_evidence_integrity",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G04_event_evidence_integrity\\PX-AUD-084.md",
+      "source_sha256": "7731a175e44311cf9d73ab1accfbdffeb351d98165e18809b14b2eeb392186d1",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-085",
+      "title": "Event-bus batch publishing commits partial input on later failure",
+      "group": "G04_event_evidence_integrity",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G04_event_evidence_integrity\\PX-AUD-085.md",
+      "source_sha256": "b59ea436cb3277804047ce8a3998f653e1bf8714448e8308ca7df196aa90e9a7",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-086",
+      "title": "Empty event file set bypasses protected-ledger head consistency check",
+      "group": "G04_event_evidence_integrity",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G04_event_evidence_integrity\\PX-AUD-086.md",
+      "source_sha256": "86f284525c3464341d283815e595abf635748614563b0c4e301775549e98076c",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-087",
+      "title": "Event-ledger recovery heals tampered protected head without classifying incident",
+      "group": "G04_event_evidence_integrity",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G04_event_evidence_integrity\\PX-AUD-087.md",
+      "source_sha256": "bc4a2d19bb8a45a3cba3938421c51c7b8a7a860b9bcfd22a52eea7b9a44d401f",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-088",
+      "title": "Operational bus replay treats missing state as valid empty history",
+      "group": "G04_event_evidence_integrity",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G04_event_evidence_integrity\\PX-AUD-088.md",
+      "source_sha256": "90d98a212b88e68fb38231232218576c17e20cfe02007ea169a6e85489d9ef3c",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-089",
+      "title": "Event ledger persists non-standard JSON nonfinite numeric payloads",
+      "group": "G04_event_evidence_integrity",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G04_event_evidence_integrity\\PX-AUD-089.md",
+      "source_sha256": "c9ab643bb45f475d2c65743bb948f6b4cc29f4f65ee67bb4ee3d54e37b3cfebf",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-024",
+      "title": "Task spending ceiling is not cumulative and missing estimates are admitted",
+      "group": "G05_billing_settlement",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G05_billing_settlement\\PX-AUD-024.md",
+      "source_sha256": "be1fffd400d52dcaf5ceb23d088fe87be77bccc629f7d13bafd9ec947a450253",
+      "inherited_state": "IMPLEMENTED_UNVERIFIED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-026",
+      "title": "Mesh branch usage receipts are never recorded by harness ledger",
+      "group": "G05_billing_settlement",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G05_billing_settlement\\PX-AUD-026.md",
+      "source_sha256": "66f67feee23417f438d596253da5e95e8f0d8ea072e292d8115b9a9f4e42123f",
+      "inherited_state": "IMPLEMENTED_UNVERIFIED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-050",
+      "title": "Zero-dollar task ceiling is silently transformed into unlimited/null",
+      "group": "G05_billing_settlement",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G05_billing_settlement\\PX-AUD-050.md",
+      "source_sha256": "e699586fe77b1e50294dbca9a8504cc6c8d1573e2f8a753ab717db5d1a90760b",
+      "inherited_state": "IMPLEMENTED_UNVERIFIED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-056",
+      "title": "Usage returned after run cancellation is dropped from the Agent Console ledger",
+      "group": "G05_billing_settlement",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G05_billing_settlement\\PX-AUD-056.md",
+      "source_sha256": "57772d05043765b9626a869ffbee7aa77d37aeebeb203c5d27f6afd9ff8574b9",
+      "inherited_state": "IMPLEMENTED_UNVERIFIED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-063",
+      "title": "JS gateway treats any truthy settlement object as an authoritative receipt",
+      "group": "G05_billing_settlement",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G05_billing_settlement\\PX-AUD-063.md",
+      "source_sha256": "bfbe02a7752cb95639e8af73c6dc0b7da675c8ea40d894c0af9496e7cbe80be9",
+      "inherited_state": "IMPLEMENTED_UNVERIFIED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-067",
+      "title": "Agent Console usage ledger is volatile and has no task/run settlement identity",
+      "group": "G05_billing_settlement",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G05_billing_settlement\\PX-AUD-067.md",
+      "source_sha256": "ed39db83a949d4a94d5524c6be7126e189b5a43108592e1d8d89ab30fbdad492",
+      "inherited_state": "IMPLEMENTED_UNVERIFIED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-078",
+      "title": "Nonfinite task charge bypasses simulated budget ceiling",
+      "group": "G05_billing_settlement",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G05_billing_settlement\\PX-AUD-078.md",
+      "source_sha256": "c603ff73909ec4b59823ed21e286deede2ae05d3a08dfd43903c3c6d145ea08c",
+      "inherited_state": "IMPLEMENTED_UNVERIFIED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-023",
+      "title": "Agent Console mesh marks completely failed run complete",
+      "group": "G06_agent_task_lifecycle",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G06_agent_task_lifecycle\\PX-AUD-023.md",
+      "source_sha256": "6b0914d2d3084480eacfcf17c05f7f789b4babf1a3ac4a70d9ad92150a2762f7",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-025",
+      "title": "Mesh executes recovered waiting run without explicit resume",
+      "group": "G06_agent_task_lifecycle",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G06_agent_task_lifecycle\\PX-AUD-025.md",
+      "source_sha256": "f215c505bb9c2af1106ecdb08881de53a81b1a6a4c3fe24a6500ff45b067f962",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-037",
+      "title": "Mesh supportRatio omits failed and cancelled branches",
+      "group": "G06_agent_task_lifecycle",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G06_agent_task_lifecycle\\PX-AUD-037.md",
+      "source_sha256": "222eee22180a9ef2c31d5240b7a7131f93823a53ec21a56b51a9796f127cf1f8",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-038",
+      "title": "Mesh conclusionSha256 binds only first 4096 chars",
+      "group": "G06_agent_task_lifecycle",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G06_agent_task_lifecycle\\PX-AUD-038.md",
+      "source_sha256": "73b3ab1412bdaed6b2f97e84c7990d5bf6cd58ba9ad611861028370c91a5e513",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-039",
+      "title": "Stale worker disposable can remove newer registration",
+      "group": "G06_agent_task_lifecycle",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G06_agent_task_lifecycle\\PX-AUD-039.md",
+      "source_sha256": "61ce345074f139d69f620e9a4abd5fd56643ec3ab47572daee6a83a0021c1f31",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-041",
+      "title": "Synchronous task persistence failure changes in-memory task despite failed commit",
+      "group": "G06_agent_task_lifecycle",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G06_agent_task_lifecycle\\PX-AUD-041.md",
+      "source_sha256": "193c9ef30d2d853040dfd74c328064aeb96bfd9c7941e6f05abd26051e553411",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-042",
+      "title": "Cancelled task can be put back into IMPLEMENT stage without status resurrection",
+      "group": "G06_agent_task_lifecycle",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G06_agent_task_lifecycle\\PX-AUD-042.md",
+      "source_sha256": "d26a1098e59c904924f2ce93243723d371ead07f762e63142ebc5e3f17f625a2",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-043",
+      "title": "TaskStore permits multiple simultaneous running runs on the same task",
+      "group": "G06_agent_task_lifecycle",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G06_agent_task_lifecycle\\PX-AUD-043.md",
+      "source_sha256": "8540f6269488f3163505028f1b1d99513d27a8381ec7573c4563a474fd4256f3",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-060",
+      "title": "Required completion evidence has no normal ingestion path",
+      "group": "G06_agent_task_lifecycle",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G06_agent_task_lifecycle\\PX-AUD-060.md",
+      "source_sha256": "5739cc8c0460bc1bf4e3a1f616f4016858d9c4c00966f6c9c2ad83fd1beb4bad",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-061",
+      "title": "Completed run and verdict do not reconcile task terminal state",
+      "group": "G06_agent_task_lifecycle",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G06_agent_task_lifecycle\\PX-AUD-061.md",
+      "source_sha256": "b4a54a2c3379728812ec614c7e284204cfc463ebbec168cc9fe27e042bfc1253",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-062",
+      "title": "Mesh branch generation identity is dropped from canonical context and events",
+      "group": "G06_agent_task_lifecycle",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G06_agent_task_lifecycle\\PX-AUD-062.md",
+      "source_sha256": "f1662dfd94f7355a3587aed1170b5a31596c45a79c17ed562b0b867ce88584c2",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-065",
+      "title": "Asynchronous health response can poison replacement worker state",
+      "group": "G06_agent_task_lifecycle",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G06_agent_task_lifecycle\\PX-AUD-065.md",
+      "source_sha256": "1cb615965dd3505dab7ab4ed5e4064b23935a8a5df67bccb2b6a4473dd4d6756",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-095",
+      "title": "Already-cancelled and already-paused child states are not propagated to running group root",
+      "group": "G06_agent_task_lifecycle",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G06_agent_task_lifecycle\\PX-AUD-095.md",
+      "source_sha256": "eeb682d9d008310cf28480f727a28dd278de870af9ff40b1daeafb872e2dc2c8",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-027",
+      "title": "Context reference accepts claimed SHA-256 inconsistent with its content",
+      "group": "G07_provider_streaming_voice_gateway",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G07_provider_streaming_voice_gateway\\PX-AUD-027.md",
+      "source_sha256": "e010de58e8343e7d05f7baf5cafd06ac07a60666c3988a08f7ec8d68c4e3715b",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-028",
+      "title": "Untrusted retrieval material is promoted to provider system-role messages",
+      "group": "G07_provider_streaming_voice_gateway",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G07_provider_streaming_voice_gateway\\PX-AUD-028.md",
+      "source_sha256": "af10900e26f9124ae504b583f70585495887b88889538ca74a12a9cd9c80a675",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-052",
+      "title": "OpenAI-compatible SSE parser ignores CRLF-delimited frames",
+      "group": "G07_provider_streaming_voice_gateway",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G07_provider_streaming_voice_gateway\\PX-AUD-052.md",
+      "source_sha256": "79fb7e701084ae1d1a5dbd7111d6c1d3398c95f070e4e495938697bd00f594ae",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-053",
+      "title": "OpenAI-compatible adapter treats truncated stream as successful answer",
+      "group": "G07_provider_streaming_voice_gateway",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G07_provider_streaming_voice_gateway\\PX-AUD-053.md",
+      "source_sha256": "2a90ded654bd0eb80196d0d0b7ba0e3684856c7ff5106a3ea60a97b584c87a8b",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-054",
+      "title": "Ollama adapter discards final record without newline",
+      "group": "G07_provider_streaming_voice_gateway",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G07_provider_streaming_voice_gateway\\PX-AUD-054.md",
+      "source_sha256": "d3885d9aadd76af1fb903604f515dfae9e2e9c3921c80290b04ad5a82f6b23cc",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-055",
+      "title": "Ollama adapter treats no-done early EOF as successful partial response",
+      "group": "G07_provider_streaming_voice_gateway",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G07_provider_streaming_voice_gateway\\PX-AUD-055.md",
+      "source_sha256": "a6c52fbc6fbf0b7bcd27603d4c1d602aafebd0153f6e6fb3aee7174d5e184734",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-057",
+      "title": "Copilot SDK adapter mixes concurrent turn outputs through one shared session",
+      "group": "G07_provider_streaming_voice_gateway",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G07_provider_streaming_voice_gateway\\PX-AUD-057.md",
+      "source_sha256": "0ca53e60a8b55d5d4d5dceb415e64ee489d76b9df04f9dae61958c4df65c8266",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-058",
+      "title": "Worker-level interruption lacks per-execution identity and confirmation",
+      "group": "G07_provider_streaming_voice_gateway",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G07_provider_streaming_voice_gateway\\PX-AUD-058.md",
+      "source_sha256": "91ed4821bcf00334399d13d0222cab604a14c0b9efb61083005ed1b204644227",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-064",
+      "title": "Model bridge trailing JSONL frame bypasses receipt/failure protocol handler",
+      "group": "G07_provider_streaming_voice_gateway",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G07_provider_streaming_voice_gateway\\PX-AUD-064.md",
+      "source_sha256": "24a581f95daa55595d3369e4533209846d1da772aa848b48f3cbac968f683283",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-090",
+      "title": "SSE bytes are decoded independently per chunk, rejecting valid split UTF-8",
+      "group": "G07_provider_streaming_voice_gateway",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G07_provider_streaming_voice_gateway\\PX-AUD-090.md",
+      "source_sha256": "d1a0affc4f3fa575ff8b8c4827df87194fc3979aa1f26d74a5798bc0a50aa089",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-091",
+      "title": "Whitespace-only OpenAI chat content deltas are silently dropped",
+      "group": "G07_provider_streaming_voice_gateway",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G07_provider_streaming_voice_gateway\\PX-AUD-091.md",
+      "source_sha256": "e39ed0ff8adf7fef8812c56052408f27109aa985247e849d82baa78824e44665",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-092",
+      "title": "An explicitly failed Responses completion is settled as a successful Python provider operation",
+      "group": "G07_provider_streaming_voice_gateway",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G07_provider_streaming_voice_gateway\\PX-AUD-092.md",
+      "source_sha256": "e5c426c81f6a631bddd913cc8e81b2985c734c8517ee55eaa646523380cb8dfd",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-093",
+      "title": "Anthropic max_tokens and tool_use stop reasons collapse to generic stop",
+      "group": "G07_provider_streaming_voice_gateway",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G07_provider_streaming_voice_gateway\\PX-AUD-093.md",
+      "source_sha256": "77c39c10edcbb63797e195d5edc11666fbd9b045e3784dafb62b093c576cd2e9",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-094",
+      "title": "SSE frame parser does not support CR-only line endings",
+      "group": "G07_provider_streaming_voice_gateway",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G07_provider_streaming_voice_gateway\\PX-AUD-094.md",
+      "source_sha256": "5e09ba55fe17f88a6c5baaf21fa225b061c4d9de98c2294984f55ee031bde603",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-040",
+      "title": "Tiny model timeout is advisory at operator wrapper boundary",
+      "group": "G08_memory_nsai",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G08_memory_nsai\\PX-AUD-040.md",
+      "source_sha256": "613c6573543fdbfa7e579e12d2196f4dcc8a1b7bee4cfd7aa188e0c047fae543",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-069",
+      "title": "Non-finite memory query limits admit stale records and invalid budgets",
+      "group": "G08_memory_nsai",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G08_memory_nsai\\PX-AUD-069.md",
+      "source_sha256": "f0fa75ee06368a5e21118ebad14540d759be4ca2942f1048f413d4c05ff60911",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-070",
+      "title": "Broker admits invalid non-finite MemoryRecord confidence while record validator rejects",
+      "group": "G08_memory_nsai",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G08_memory_nsai\\PX-AUD-070.md",
+      "source_sha256": "bafc62ab8b8684bd4f34a1a10749e3b0d41f4d190678b77718e94db4aece2d15",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-071",
+      "title": "Secret sanitizer accepts common Authorization Bearer and AWS access-key forms",
+      "group": "G08_memory_nsai",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G08_memory_nsai\\PX-AUD-071.md",
+      "source_sha256": "fe49de2c63eb285c5eb6586a9d8e17aac2483b7e5c957a00726ae02f39c30676",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-072",
+      "title": "Governed agent preview omits current memory source and dependency revisions",
+      "group": "G08_memory_nsai",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G08_memory_nsai\\PX-AUD-072.md",
+      "source_sha256": "8d66447af9b6c63689872a21a44f36a693e514c5885ba697bb8f7ca4971c0a25",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-073",
+      "title": "MemoryVault.search negative result limit bypasses intended cap",
+      "group": "G08_memory_nsai",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G08_memory_nsai\\PX-AUD-073.md",
+      "source_sha256": "7734940a64223935b69a826f5a851189e8f0fc4afef09f1165e0f7ee7ff8995b",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-100",
+      "title": "Retrieval accepts forged typed QueryPlan digest and unverified exact identifiers",
+      "group": "G08_memory_nsai",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G08_memory_nsai\\PX-AUD-100.md",
+      "source_sha256": "8b7605ae502febed85ca70eb40a081178d08740993078f1a56dc1df3b7b9d419",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-030",
+      "title": "Workflow timeout can be labeled generic failure in receipt",
+      "group": "G09_scheduling_recovery",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G09_scheduling_recovery\\PX-AUD-030.md",
+      "source_sha256": "1d62edc4a010fc928d7ebf2935ac2ac5762804f78a2ece9f74d3fdf1d6fcfd16",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-074",
+      "title": "Resource scheduler admits nonfinite/absent pressure telemetry",
+      "group": "G09_scheduling_recovery",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G09_scheduling_recovery\\PX-AUD-074.md",
+      "source_sha256": "e0a6ebf8eb90250a46f7e3cdf6cdcc9c22c4ee9d321cf964ea04a84e2317753a",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-075",
+      "title": "Lost-worker recovery releases jobs still owned by live workers",
+      "group": "G09_scheduling_recovery",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G09_scheduling_recovery\\PX-AUD-075.md",
+      "source_sha256": "d142b3b943def5d59d62cfd3ab3de95e7660ae484f6d1d1cbd98c1aa416816ec",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-076",
+      "title": "String-based path ownership misses normalized path aliases",
+      "group": "G09_scheduling_recovery",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G09_scheduling_recovery\\PX-AUD-076.md",
+      "source_sha256": "6575f81687497b7f231550e9cc151039c680f9959f0b5c4349e1a71edc9499e8",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-077",
+      "title": "Capability scheduler accepts negative resource needs",
+      "group": "G09_scheduling_recovery",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G09_scheduling_recovery\\PX-AUD-077.md",
+      "source_sha256": "46d48b8971b992e2973a7ffc9957e1422beb48d22d176348d47e001238e66798",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-079",
+      "title": "Context checkpoint permits compaction after explicitly failed receipts",
+      "group": "G09_scheduling_recovery",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G09_scheduling_recovery\\PX-AUD-079.md",
+      "source_sha256": "3091005b76b923fdc9004a07c702eeb6f0d1ff869cbff1993c4b9af7052d6ff9",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-080",
+      "title": "Recovery doctor can report failed or malformed callbacks healthy",
+      "group": "G09_scheduling_recovery",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G09_scheduling_recovery\\PX-AUD-080.md",
+      "source_sha256": "876439b91f6cc2eafdde2c44d97c13f262ee36b7bcb83f6acaf2e332321e6a60",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-081",
+      "title": "High-pressure hydration accepts forged checkpoint-publication receipt",
+      "group": "G09_scheduling_recovery",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G09_scheduling_recovery\\PX-AUD-081.md",
+      "source_sha256": "9e8fac5a92b59751a33caa01e02e0b767d4d68ab8697baeb99aad76b6a513a17",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-082",
+      "title": "Deep legal-shaped scheduling DAG raises uncaught RecursionError",
+      "group": "G09_scheduling_recovery",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G09_scheduling_recovery\\PX-AUD-082.md",
+      "source_sha256": "59b2cc126a63c78b833899436a4cff2a88b2ce427a03355b5ec282b6a66e2452",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-083",
+      "title": "Simulated scheduler shows steep superlinear scaling",
+      "group": "G09_scheduling_recovery",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G09_scheduling_recovery\\PX-AUD-083.md",
+      "source_sha256": "f22f6e4267b4896e6ab30f010cf8c98cc7d3f178492d53b13760ce580c4ac96e",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-096",
+      "title": "Unknown router observation is treated as confirmed unload, violating exclusive model group",
+      "group": "G11_model_resource_custody",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G11_model_resource_custody\\PX-AUD-096.md",
+      "source_sha256": "0c234507126a5b41134fe7a24e590746e7a3923961f985987f836bce10a0adef",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-097",
+      "title": "Event-sink exception during load-request publication strands pool model in loading",
+      "group": "G11_model_resource_custody",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G11_model_resource_custody\\PX-AUD-097.md",
+      "source_sha256": "702d7394bdb1507cb83011aec6f6879039e6a0e7d404aa1af1e4fe006e7035bb",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-098",
+      "title": "Lease-released event failure prevents mandatory unload after draining final lease",
+      "group": "G11_model_resource_custody",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G11_model_resource_custody\\PX-AUD-098.md",
+      "source_sha256": "2b72abdcb6a957c1c1520d7d986e849e465daf659e87f961ee501df5449d7714",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-099",
+      "title": "Rejected 1025th model lease is retained in internal lease map",
+      "group": "G11_model_resource_custody",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G11_model_resource_custody\\PX-AUD-099.md",
+      "source_sha256": "0f5b84f012bc8c97c881e4b379cba2f77c384721d5dccfd7f253d260b630a5b3",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-101",
+      "title": "Docker prewarm timeout is validated after resource lease acquisition",
+      "group": "G11_model_resource_custody",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G11_model_resource_custody\\PX-AUD-101.md",
+      "source_sha256": "ab6a0146600f441071be580aaf380b48b29a59078a6e2883c05dd3d47c710687",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-102",
+      "title": "Concurrent Docker prewarm overwrites the plan-to-lease index, orphaning one of two leases",
+      "group": "G11_model_resource_custody",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G11_model_resource_custody\\PX-AUD-102.md",
+      "source_sha256": "c9f857ff3127ef96d2b480920239dca41c47fea7c53fe32fd039c02653276920",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-103",
+      "title": "AirLLM retains resource capacity after pre-spawn rejection with no worker created",
+      "group": "G11_model_resource_custody",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G11_model_resource_custody\\PX-AUD-103.md",
+      "source_sha256": "ef07b35a64ce3085785dc91fe38a08d106000672df400cf87bae20936128bdee",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-104",
+      "title": "Forged AirLLM worker plan can substitute arbitrary startup argv despite verified executable digests",
+      "group": "G11_model_resource_custody",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G11_model_resource_custody\\PX-AUD-104.md",
+      "source_sha256": "f272ca96993d8df88364d34e57f3f08f58a0ffe91a0ccc167cf10f0e32a14176",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-105",
+      "title": "Docker cached-model digest verification accepts an unrelated JSON digest as model identity",
+      "group": "G11_model_resource_custody",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G11_model_resource_custody\\PX-AUD-105.md",
+      "source_sha256": "f08c8abc95262ac94e3128c1a065196de5b06953e7e7909b8e335efa6298b7a6",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-014",
+      "title": "Windows path containment simulation uses Linux path rules",
+      "group": "G10_path_and_test_quality",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G10_path_and_test_quality\\PX-AUD-014.md",
+      "source_sha256": "0d2b32a06f7814885ce86091d7835d87581bc09466b06299359815bd1e5381cd",
+      "inherited_state": "TARGETED_TESTED",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-015",
+      "title": "Three cache-owner tests depend on host platform/global cache state",
+      "group": "G10_path_and_test_quality",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G10_path_and_test_quality\\PX-AUD-015.md",
+      "source_sha256": "e1140adb40510b884bbd92de2325ab825f75f3d0a49f1ab773258973158504aa",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-021",
+      "title": "High-complexity modules and duplicate CSS selectors raise change cost",
+      "group": "G10_path_and_test_quality",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G10_path_and_test_quality\\PX-AUD-021.md",
+      "source_sha256": "e153506badcbe0eb554b11576c46027fc6e456df44ef39c47ecf35011ab73a15",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-029",
+      "title": "Tool broker does not revalidate effect authorization after asynchronous approval",
+      "group": "G10_path_and_test_quality",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G10_path_and_test_quality\\PX-AUD-029.md",
+      "source_sha256": "eb0da9f58799a33f4bfb986712e80ad4199c5455f3a277fc4460c5533e333159",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    },
+    {
+      "id": "PX-AUD-051",
+      "title": "Source freeze equality check does not validate rollback artifact availability",
+      "group": "G10_path_and_test_quality",
+      "acceptance_source": "C:\\Users\\Ben\\Documents\\bootstrap_project\\kit-import-20261026\\02_PUNCH_CARDS\\G10_path_and_test_quality\\PX-AUD-051.md",
+      "source_sha256": "452e0ecc219a61b497b8c6b666c36026f8d52f2ed7bd2400be0cd6a7846c7794",
+      "inherited_state": "OPEN",
+      "reviewed_closed": false
+    }
+  ]
+}

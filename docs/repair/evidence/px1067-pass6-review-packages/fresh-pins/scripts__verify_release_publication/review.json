@@ -1,0 +1,73 @@
+{
+  "producer": "scripts/verify_release_publication.py",
+  "current_sha256": "75983d02c4e50862aa5f86e83a9be44d07a9f055af1f708fd1e7bdb2b054bc60",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "owned_ephemeral_reclamation",
+    "sha256": "b4e27c95263902394634874bab7e9ba01ca1f16a44cc8b4e859f77e6ff504c80"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "from runtime.evidence_custody import reconstruct_evidence_custody",
+    "from runtime.hash_utils import file_sha256",
+    "from runtime.release_signing import verify_certificate_signature",
+    "from typing import Any",
+    "from uuid import uuid4",
+    "import argparse",
+    "import hashlib",
+    "import json",
+    "import os",
+    "import re",
+    "import shutil"
+  ],
+  "candidate_calls": [
+    {
+      "line": 74,
+      "expression": "parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 79,
+      "expression": "shutil.copytree(source, prepared)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 83,
+      "expression": "os.replace(target, backup)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 85,
+      "expression": "os.replace(prepared, target)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 87,
+      "expression": "shutil.rmtree(backup)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 90,
+      "expression": "os.replace(backup, target)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 94,
+      "expression": "shutil.rmtree(prepared)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/scripts__verify_release_publication",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

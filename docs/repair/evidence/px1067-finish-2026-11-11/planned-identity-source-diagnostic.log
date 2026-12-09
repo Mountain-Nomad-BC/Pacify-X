@@ -1,0 +1,24 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+________ test_current_identity_owner_verifies_its_real_planned_receipt ________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-4oeke9xn/pytest-of-Ben/pytest-0/test_current_identity_owner_ve0')
+
+    def test_current_identity_owner_verifies_its_real_planned_receipt(tmp_path):
+        from scripts.run_release_stage_owner import ProductionEffects, OwnerBlocked
+        config, raw, path = planned_stage_config(tmp_path)
+        effects = ProductionEffects()
+        reference = effects.identity(config)
+        receipt_path = config.root / reference["path"]
+        original = receipt_path.read_bytes()
+        from runtime.release_source_identity import verify_release_source_identity, capture_release_source_identity
+        observed = capture_release_source_identity(config.root, version="0.9.0")
+>       assert verify_release_source_identity(config.root, json.loads(original)["source_identity"])["valid"], observed
+E       AssertionError: {'valid': False, 'errors': ['release source identity: current source requires its genuine applied release identity'], 'git_acceptance': {'state': 'deferred_by_owner', 'satisfied': False}}
+E       assert False
+
+tests\test_release_source_identity.py:225: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_release_source_identity.py::test_current_identity_owner_verifies_its_real_planned_receipt
+1 failed, 15 deselected in 0.51s
+

@@ -1,0 +1,84 @@
+{
+  "schema_version": "px.os1067.c0-baseline/1.0",
+  "recorded_utc": "2026-11-21T19:20:00Z",
+  "session": "px1067-completion-20261121-c0-baseline",
+  "tool_paths": {
+    "python": "C:\\Users\\Ben\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+    "python_version": "3.14.10",
+    "node": "v24.16.0",
+    "npm": "11.13.0"
+  },
+  "git_observation": {
+    "head": "dbc6066281f43f2ad67ec3daaec1ee0b37ae398b",
+    "branch": "work/px-os-1067-b7-runtime-state",
+    "status_short_lines": 1260,
+    "staged_paths": 0,
+    "action": "read-only; no staging, commits, resets, or cleanup performed"
+  },
+  "processing_order_repair": {
+    "valid": true,
+    "phase": "repair",
+    "intake_open": true,
+    "unresolved_count": 112,
+    "blocked_stages": [
+      "operational_verification",
+      "revision_reconciliation",
+      "full_profile",
+      "validate",
+      "package",
+      "install",
+      "installed_operational_test",
+      "certify"
+    ],
+    "exit_code": 0
+  },
+  "doctor_certification_ready": {
+    "exit_code": 2,
+    "certification_ready": false,
+    "coverage_blockers": 17,
+    "integrity_errors": 23,
+    "stale_sections": 20,
+    "stale_release_gates": ["release-audit", "structural-adversarial", "derived-integrity"],
+    "other_blockers": [
+      "acceptance evidence directory absent/outside project",
+      "environment map unreadable",
+      "coordination handoff unreadable",
+      "no current extension-host health claim"
+    ],
+    "report_sha256": "a7b6b7f37161180c3c79961ddb9ad28a1185356d0dedaceb5fc6d9fc6a9059b9"
+  },
+  "test_section_status": {
+    "valid": false,
+    "total_sections": 29,
+    "current_sections": [
+      "agent-task-lifecycle",
+      "agent-tool-authority",
+      "billing-accounting",
+      "billing-budget",
+      "billing-settlement",
+      "context-provenance",
+      "learning-promotion",
+      "native-runtime-integration",
+      "provider-stream-custody"
+    ],
+    "stale_passed_sections": 19,
+    "failed_sections": ["testing-governance"],
+    "note": "runtime-domain-contracts passed per section status but is listed stale by doctor integrity; treated as requiring rerun after producer-registry repair."
+  },
+  "operational_gap_ledger": {
+    "validate_valid": true,
+    "event_count": 36820,
+    "head_event_sha256": "3f52df3e9833247c8e9dcc5f047d733eded1d1baf3fbcce3bea5997768469ad2",
+    "closed_gaps": 71,
+    "gaps_discovered_total": 1075,
+    "operationally_verified": 981
+  },
+  "active_campaign_id": "pacify-x-rev1xx-day1-20261029",
+  "blockers_restated": [
+    "testing-governance red: mutating-producer registry (326 validation errors, 129 unclassified producers, classification drift on runtime/mutating_producer_registry.py)",
+    "runtime-state ownership reconciliation: 12 registered / 17 pending_registration / 3 pending_decision",
+    "112 unresolved repair findings; intake open",
+    "20 stale section gates + 3 stale release gates",
+    "missing acceptance/health, environment/handoff, extension-host evidence"
+  ]
+}

@@ -1,0 +1,104 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_____ test_current_release_command_uses_real_job_observer_and_enforcement _____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-qvyomff0/pytest-of-Ben/pytest-0/test_current_release_command_u0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000197ED4FEC50>
+
+    @pytest.mark.skipif(__import__('os').name != 'nt',reason='real pre-release Windows Job custody')
+    def test_current_release_command_uses_real_job_observer_and_enforcement(tmp_path, monkeypatch):
+        import sys
+        from types import SimpleNamespace
+        from runtime import release_process_custody as native
+        from runtime.gremlin.composition import compose_gremlin_runtime
+        from tests.test_gremlin_composition import _identity_store
+        from scripts.run_release_candidate import LedgerCampaignGovernance
+        original=native.require_release_host
+        stage, automation, path, effects, calls, authority, gap = _current_realization_fixture(tmp_path,monkeypatch)
+        monkeypatch.setattr(native,'require_release_host',original)
+        store,identity=_identity_store(); hosts=[]
+        def no_recovery(*args):pytest.fail('fixture must never request or claim human recovery approval')
+        verifier=SimpleNamespace(verify=no_recovery)
+        monkeypatch.setattr(native,'resolve_recovery_verifier_from_environment',lambda:verifier)
+        def configured(root,**kwargs):
+            # Only protected credential/configuration resolution is replaced.
+            # Observation, enforcement, enrollment, Job custody and closure are real.
+            host=compose_gremlin_runtime(project_root=root,nanny_authority_id='nanny',
+                recovery_authority_id='fixture-independent-recovery',identity_store=store,runtime_identity=identity,
+                recovery_verifier=kwargs['recovery_verifier'],observers=kwargs['observers'],
+                supervisor_backend=kwargs['supervisor_backend'])
+            hosts.append(host);return host
+        monkeypatch.setattr(native,'load_configured_gremlin_runtime',configured)
+        admitted=LedgerCampaignGovernance(automation,gap).admit('validate')
+        monkeypatch.setenv('PX_RELEASE_ADMISSION_EVENT_ID',admitted['event_id'])
+        try:
+>           result=native.run_release_command(stage,'validate',[sys.executable,'-B','-m','runtime.cli','validate'],timeout_seconds=60)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_release_stage_owner.py:1442: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+runtime\release_process_custody.py:267: in run_release_command
+    current(context)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+ctx = ExecutionContext(execution_id='release-command-4dcb507e6f2f3cc55b84df9056c7e94b6e750d6f732e199ff4c217c63075a7bc', pare...c53220683020ab485', network_policy_revision=None, workflow_adapter_revision=None, lease_id=None, effect_intent_id=None)
+
+    def current(ctx):
+        admit()
+        try:
+            host.nanny.observers.observers["process_tree"]()
+        except Exception as error:
+            host.nanny.observers.health.process_tree = False
+            raise PermissionError("native release process observer is unavailable") from error
+        host.nanny.observers.health.process_tree = True
+        observed_source = capture_release_source_identity(root, version=version)
+        if ctx != context or datetime.now(timezone.utc) >= datetime.fromisoformat(expiry) or observed_source != source:
+            detail = observed_source.get("errors", ["identity or authority differs"])
+>           raise PermissionError("release command source/authority changed: " + str(detail))
+E           PermissionError: release command source/authority changed: ['release source identity: final authored source differs from its retained freeze']
+
+runtime\release_process_custody.py:208: PermissionError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-qvyomff0/pytest-of-Ben/pytest-0/test_current_release_command_u0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000197ED4FEC50>
+
+    @pytest.mark.skipif(__import__('os').name != 'nt',reason='real pre-release Windows Job custody')
+    def test_current_release_command_uses_real_job_observer_and_enforcement(tmp_path, monkeypatch):
+        import sys
+        from types import SimpleNamespace
+        from runtime import release_process_custody as native
+        from runtime.gremlin.composition import compose_gremlin_runtime
+        from tests.test_gremlin_composition import _identity_store
+        from scripts.run_release_candidate import LedgerCampaignGovernance
+        original=native.require_release_host
+        stage, automation, path, effects, calls, authority, gap = _current_realization_fixture(tmp_path,monkeypatch)
+        monkeypatch.setattr(native,'require_release_host',original)
+        store,identity=_identity_store(); hosts=[]
+        def no_recovery(*args):pytest.fail('fixture must never request or claim human recovery approval')
+        verifier=SimpleNamespace(verify=no_recovery)
+        monkeypatch.setattr(native,'resolve_recovery_verifier_from_environment',lambda:verifier)
+        def configured(root,**kwargs):
+            # Only protected credential/configuration resolution is replaced.
+            # Observation, enforcement, enrollment, Job custody and closure are real.
+            host=compose_gremlin_runtime(project_root=root,nanny_authority_id='nanny',
+                recovery_authority_id='fixture-independent-recovery',identity_store=store,runtime_identity=identity,
+                recovery_verifier=kwargs['recovery_verifier'],observers=kwargs['observers'],
+                supervisor_backend=kwargs['supervisor_backend'])
+            hosts.append(host);return host
+        monkeypatch.setattr(native,'load_configured_gremlin_runtime',configured)
+        admitted=LedgerCampaignGovernance(automation,gap).admit('validate')
+        monkeypatch.setenv('PX_RELEASE_ADMISSION_EVENT_ID',admitted['event_id'])
+        try:
+            result=native.run_release_command(stage,'validate',[sys.executable,'-B','-m','runtime.cli','validate'],timeout_seconds=60)
+        except PermissionError as error:
+            from runtime.source_freeze import verify_freeze
+>           raise AssertionError(verify_freeze(stage.root,relative=Path(stage.source_freeze_reference['path']))) from error
+E           AssertionError: {'valid': False, 'frozen_tree_sha256': 'a1353ab1d82b01c40cbff6652f0ab53f69072bfa61b8cf26a0147504defee0aa', 'frozen_file_count': 10, 'changed': [], 'missing': [], 'added': ['.agentic_engineering_os_px/unit-release-logs/disposable-unit-release-validate.log'], 'drift_count': 1, 'note': 'The live tree has drifted from the freeze.'}
+
+tests\test_release_stage_owner.py:1445: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_release_stage_owner.py::test_current_release_command_uses_real_job_observer_and_enforcement
+1 failed, 61 deselected in 5.20s
+

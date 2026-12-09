@@ -1,0 +1,198 @@
+.................F..............F.F..................................... [ 67%]
+....F.F............................                                      [100%]
+================================== FAILURES ===================================
+__________ test_current_product_tree_identity_apply_is_a_fixed_point __________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-gc25n0tr/pytest-of-Ben/pytest-0/test_current_product_tree_iden0')
+
+    def test_current_product_tree_identity_apply_is_a_fixed_point(tmp_path: Path) -> None:
+        root = tmp_path / "current-product-source"
+>       receipt = materialize_release_source(ROOT, root)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_release_artifacts.py:498: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+source_root = WindowsPath('C:/Users/Ben/Documents/bootstrap_project/Pacify-X')
+destination = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-gc25n0tr/pytest-of-Ben/pytest-0/test_current_product_tree_iden0/current-product-source')
+extra_paths = ()
+
+    def materialize_release_source(
+        source_root: Path,
+        destination: Path,
+        *,
+        extra_paths: Iterable[str] = (),
+    ) -> dict[str, object]:
+        """Materialize product inputs and declared packaged evidence for release tests."""
+    
+        from .input_files import directory_root
+        from .archive_io import reject_path_links
+    
+        root = directory_root(source_root)
+        reject_path_links(destination)
+        target = destination.resolve(strict=False)
+        if target.exists():
+            raise FileExistsError(f"release fixture destination already exists: {target}")
+        try:
+            target.relative_to(root)
+        except ValueError:
+            pass
+        else:
+            raise ValueError("release fixture destination must be outside the source root")
+    
+        classification = classify_tree(root)
+        if not classification["valid"] or not classification["product_valid"]:
+>           raise ValueError(
+                f"release source is not classifiable: {classification['errors']}"
+            )
+E           ValueError: release source is not classifiable: ['executable or unapproved evidence payload: docs/repair/evidence/_pending.py', 'executable or unapproved evidence payload: docs/repair/evidence/_trace.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-accept-owners.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-attach-custody.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-attribute-effect-delta.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-break-ties.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-build-registries.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-census-detached.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-checkpoint-pass.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-close-session.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-close-session6.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-fingerprint-reachability.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-grant-confined-outputs.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-lawful-route-audit.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-open-session6.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-open-session7.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-output-guarantee-audit.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-probe-destinations.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-probe-px-verdicts.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-probe-verdict.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-publish-registry.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-px-skills-owner-audit.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-px-skills-packaging.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-record-progress.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-register-custodians.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-repin-grants.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-repin-sanitize-grant.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-residual-measure.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-run-census.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-run-tests-detached.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-sandbox-evidence.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-sandbox-run.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-scripts-confinement.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-scripts-coverage.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-simulate-grant.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-validate-registries.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-wrapper-probe.py']
+
+runtime\release_artifacts.py:800: ValueError
+__________ test_materialized_release_source_is_bounded_and_complete ___________
+
+    def test_materialized_release_source_is_bounded_and_complete() -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            destination = Path(directory) / "source"
+>           receipt = materialize_release_source(
+                ROOT,
+                destination,
+                extra_paths=("policies/rev1xx-validation.json",),
+            )
+
+tests\test_release_artifacts.py:772: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+source_root = WindowsPath('C:/Users/Ben/Documents/bootstrap_project/Pacify-X')
+destination = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-gc25n0tr/tmp1pf4z6_h/source')
+extra_paths = ('policies/rev1xx-validation.json',)
+
+    def materialize_release_source(
+        source_root: Path,
+        destination: Path,
+        *,
+        extra_paths: Iterable[str] = (),
+    ) -> dict[str, object]:
+        """Materialize product inputs and declared packaged evidence for release tests."""
+    
+        from .input_files import directory_root
+        from .archive_io import reject_path_links
+    
+        root = directory_root(source_root)
+        reject_path_links(destination)
+        target = destination.resolve(strict=False)
+        if target.exists():
+            raise FileExistsError(f"release fixture destination already exists: {target}")
+        try:
+            target.relative_to(root)
+        except ValueError:
+            pass
+        else:
+            raise ValueError("release fixture destination must be outside the source root")
+    
+        classification = classify_tree(root)
+        if not classification["valid"] or not classification["product_valid"]:
+>           raise ValueError(
+                f"release source is not classifiable: {classification['errors']}"
+            )
+E           ValueError: release source is not classifiable: ['executable or unapproved evidence payload: docs/repair/evidence/_pending.py', 'executable or unapproved evidence payload: docs/repair/evidence/_trace.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-accept-owners.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-attach-custody.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-attribute-effect-delta.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-break-ties.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-build-registries.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-census-detached.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-checkpoint-pass.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-close-session.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-close-session6.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-fingerprint-reachability.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-grant-confined-outputs.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-lawful-route-audit.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-open-session6.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-open-session7.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-output-guarantee-audit.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-probe-destinations.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-probe-px-verdicts.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-probe-verdict.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-publish-registry.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-px-skills-owner-audit.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-px-skills-packaging.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-record-progress.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-register-custodians.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-repin-grants.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-repin-sanitize-grant.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-residual-measure.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-run-census.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-run-tests-detached.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-sandbox-evidence.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-sandbox-run.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-scripts-confinement.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-scripts-coverage.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-simulate-grant.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-validate-registries.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-wrapper-probe.py']
+
+runtime\release_artifacts.py:800: ValueError
+___________ test_materialized_release_source_rejects_path_traversal ___________
+
+    def test_materialized_release_source_rejects_path_traversal() -> None:
+        with tempfile.TemporaryDirectory() as directory:
+>           with pytest.raises(ValueError, match="unsafe release fixture path"):
+E           AssertionError: Regex pattern did not match.
+E             Expected regex: 'unsafe release fixture path'
+E             Actual message: "release source is not classifiable: ['executable or unapproved evidence payload: docs/repair/evidence/_pending.py', 'executable or unapproved evidence payload: docs/repair/evidence/_trace.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-accept-owners.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-attach-custody.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-attribute-effect-delta.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-break-ties.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-build-registries.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-census-detached.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-checkpoint-pass.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-close-session.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-close-session6.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-fingerprint-reachability.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-grant-confined-outputs.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-lawful-route-audit.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-open-session6.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-open-session7.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-output-guarantee-audit.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-probe-destinations.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-probe-px-verdicts.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-probe-verdict.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-publish-registry.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-px-skills-owner-audit.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-px-skills-packaging.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-record-progress.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-register-custodians.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-repin-grants.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-repin-sanitize-grant.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-residual-measure.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-run-census.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-run-tests-detached.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-sandbox-evidence.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-sandbox-run.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-scripts-confinement.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-scripts-coverage.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-simulate-grant.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-validate-registries.py', 'executable or unapproved evidence payload: docs/repair/evidence/px-os-1067-wrapper-probe.py']"
+
+tests\test_release_artifacts.py:815: AssertionError
+_______ test_certification_groups_are_exhaustive_exclusive_and_bounded ________
+
+    def test_certification_groups_are_exhaustive_exclusive_and_bounded():
+>       groups = resolve_test_groups(ROOT)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_test_profiles.py:659: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+runtime\test_profiles.py:1323: in resolve_test_groups
+    return resolve_groups(root)
+           ^^^^^^^^^^^^^^^^^^^^
+runtime\verification_status.py:213: in resolve_groups
+    groups, tests = _group_rows(capture)
+                    ^^^^^^^^^^^^^^^^^^^^
+runtime\verification_status.py:137: in _group_rows
+    capture.capture(relative)
+runtime\verification_inputs.py:555: in capture
+    self._imports(relative, raw) if relative.endswith(".py") else set()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+runtime\verification_inputs.py:492: in _imports
+    found.update(self._module(name))
+                 ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <runtime.verification_inputs.CapturedInputs object at 0x000001736D35BD10>
+name = '.engineering-bootstrap.census-attribution.bounded_walk'
+
+    def _module(self, name):
+        # Probe exact local paths; never import modules to discover dependencies.
+        if type(name) is not str or len(name) > 4096:
+            raise ValueError("invalid local import name")
+        if name in self.module_cache:
+            return self.module_cache[name]
+        parts = name.split(".")
+        if len(parts) > 128 or any(not p.isidentifier() for p in parts):
+>           raise ValueError("invalid local import path")
+E           ValueError: invalid local import path
+
+runtime\verification_inputs.py:375: ValueError
+_______ test_group_status_is_receipt_driven_and_covers_every_test_file ________
+
+    def test_group_status_is_receipt_driven_and_covers_every_test_file():
+>       status = group_status(ROOT)
+                 ^^^^^^^^^^^^^^^^^^
+
+tests\test_test_profiles.py:777: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+runtime\test_profiles.py:1344: in group_status
+    return status(root)
+           ^^^^^^^^^^^^
+runtime\verification_status.py:257: in group_status
+    groups = resolve_groups(root, capture=capture, historical_index=historical_index)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+runtime\verification_status.py:213: in resolve_groups
+    groups, tests = _group_rows(capture)
+                    ^^^^^^^^^^^^^^^^^^^^
+runtime\verification_status.py:137: in _group_rows
+    capture.capture(relative)
+runtime\verification_inputs.py:555: in capture
+    self._imports(relative, raw) if relative.endswith(".py") else set()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+runtime\verification_inputs.py:492: in _imports
+    found.update(self._module(name))
+                 ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <runtime.verification_inputs.CapturedInputs object at 0x00000173722AAE50>
+name = '.engineering-bootstrap.census-attribution.bounded_walk'
+
+    def _module(self, name):
+        # Probe exact local paths; never import modules to discover dependencies.
+        if type(name) is not str or len(name) > 4096:
+            raise ValueError("invalid local import name")
+        if name in self.module_cache:
+            return self.module_cache[name]
+        parts = name.split(".")
+        if len(parts) > 128 or any(not p.isidentifier() for p in parts):
+>           raise ValueError("invalid local import path")
+E           ValueError: invalid local import path
+
+runtime\verification_inputs.py:375: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_release_artifacts.py::test_current_product_tree_identity_apply_is_a_fixed_point
+FAILED tests/test_release_artifacts.py::test_materialized_release_source_is_bounded_and_complete
+FAILED tests/test_release_artifacts.py::test_materialized_release_source_rejects_path_traversal
+FAILED tests/test_test_profiles.py::test_certification_groups_are_exhaustive_exclusive_and_bounded
+FAILED tests/test_test_profiles.py::test_group_status_is_receipt_driven_and_covers_every_test_file
+5 failed, 102 passed in 71.23s (0:01:11)
+

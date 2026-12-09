@@ -1,0 +1,20 @@
+.....F..................                                                 [100%]
+================================== FAILURES ===================================
+__________ test_graph_producer_resolves_through_existing_delegation ___________
+
+    def test_graph_producer_resolves_through_existing_delegation():
+        from pathlib import Path
+        from runtime.effect_surface import classify_source_file
+        from runtime.mutating_producer_registry import default_classification
+        root = Path(__file__).resolve().parents[1]
+        relative = 'scripts/generated_dependency_graph.py'
+        records = classify_source_file((root / relative).read_text(), relative)
+        verdict = default_classification(root, relative, ('filesystem_mutation',), records=records)
+>       assert verdict == {'classification': 'exempt', 'reason': 'delegated_publication'}
+E       AssertionError: assert None == {'classification': 'exempt', 'reason': 'delegated_publication'}
+
+tests\test_generated_dependency_graph.py:64: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_generated_dependency_graph.py::test_graph_producer_resolves_through_existing_delegation
+1 failed, 23 passed in 0.48s
+

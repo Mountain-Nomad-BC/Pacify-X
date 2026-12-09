@@ -1,0 +1,523 @@
+{
+ "runtime/agent_fleet_controls.py": {
+  "classes": 1,
+  "classes_with_root_bound_from_param": 1,
+  "classes_with_containment_guard": [
+   "AgentSessionCoordinator"
+  ]
+ },
+ "runtime/agent_handoff.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/agent_runtime.py": {
+  "classes": 1,
+  "classes_with_root_bound_from_param": 1,
+  "classes_with_containment_guard": []
+ },
+ "runtime/airllm_runtime.py": {
+  "classes": 1,
+  "classes_with_root_bound_from_param": 1,
+  "classes_with_containment_guard": [
+   "AirLlmRuntime"
+  ]
+ },
+ "runtime/capability_routing.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/capability_scheduler.py": {
+  "classes": 1,
+  "classes_with_root_bound_from_param": 1,
+  "classes_with_containment_guard": []
+ },
+ "runtime/cli.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/cognitive_assurance.py": {
+  "classes": 1,
+  "classes_with_root_bound_from_param": 1,
+  "classes_with_containment_guard": []
+ },
+ "runtime/completion_controls.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/contracts.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/coverage_assurance.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/event_ledger.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/evidence_custody.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/execution_placement.py": {
+  "classes": 1,
+  "classes_with_root_bound_from_param": 1,
+  "classes_with_containment_guard": []
+ },
+ "runtime/gremlin/admin.py": {
+  "classes": 1,
+  "classes_with_root_bound_from_param": 1,
+  "classes_with_containment_guard": []
+ },
+ "runtime/gremlin/containment.py": {
+  "classes": 1,
+  "classes_with_root_bound_from_param": 1,
+  "classes_with_containment_guard": []
+ },
+ "runtime/gremlin/recovery_verifier_console.py": {
+  "classes": 1,
+  "classes_with_root_bound_from_param": 1,
+  "classes_with_containment_guard": []
+ },
+ "runtime/isolated_sandbox.py": {
+  "classes": 1,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/knowledge_foundry.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/knowledge_refinery.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/librarian_answer.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/llama_cpp_capabilities.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/member_execution.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/memory_broker.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/memory_intelligence.py": {
+  "classes": 1,
+  "classes_with_root_bound_from_param": 1,
+  "classes_with_containment_guard": []
+ },
+ "runtime/memory_vault.py": {
+  "classes": 1,
+  "classes_with_root_bound_from_param": 1,
+  "classes_with_containment_guard": []
+ },
+ "runtime/model_protocol_translate.py": {
+  "classes": 1,
+  "classes_with_root_bound_from_param": 1,
+  "classes_with_containment_guard": []
+ },
+ "runtime/nsai_knowledge.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/operational_event_bus.py": {
+  "classes": 1,
+  "classes_with_root_bound_from_param": 1,
+  "classes_with_containment_guard": [
+   "OperationalEventBus"
+  ]
+ },
+ "runtime/operational_gap_ledger.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/personal_record_store.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/plan_registry.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/process_supervisor.py": {
+  "classes": 5,
+  "classes_with_root_bound_from_param": 5,
+  "classes_with_containment_guard": []
+ },
+ "runtime/project_control_plane.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/project_intelligence.py": {
+  "classes": 1,
+  "classes_with_root_bound_from_param": 1,
+  "classes_with_containment_guard": []
+ },
+ "runtime/project_revision_succession.py": {
+  "classes": 1,
+  "classes_with_root_bound_from_param": 1,
+  "classes_with_containment_guard": []
+ },
+ "runtime/provider_certification.py": {
+  "classes": 1,
+  "classes_with_root_bound_from_param": 1,
+  "classes_with_containment_guard": []
+ },
+ "runtime/provider_gateway.py": {
+  "classes": 8,
+  "classes_with_root_bound_from_param": 8,
+  "classes_with_containment_guard": []
+ },
+ "runtime/recovery.py": {
+  "classes": 1,
+  "classes_with_root_bound_from_param": 1,
+  "classes_with_containment_guard": []
+ },
+ "runtime/release_artifacts.py": {
+  "classes": 1,
+  "classes_with_root_bound_from_param": 1,
+  "classes_with_containment_guard": []
+ },
+ "runtime/release_campaign.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/release_certification.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/release_preflight.py": {
+  "classes": 1,
+  "classes_with_root_bound_from_param": 1,
+  "classes_with_containment_guard": []
+ },
+ "runtime/release_repository_context.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/remote_provider_profiles.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/remote_service_protocols.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/retrieval_generation.py": {
+  "classes": 1,
+  "classes_with_root_bound_from_param": 1,
+  "classes_with_containment_guard": []
+ },
+ "runtime/secure_publish.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/semantic_authored_sources.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/semantic_entity.py": {
+  "classes": 1,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/semantic_prefreeze_census.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/semantic_surfaces.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/session_context_guard.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/skill_studio.py": {
+  "classes": 1,
+  "classes_with_root_bound_from_param": 1,
+  "classes_with_containment_guard": []
+ },
+ "runtime/source_boundary.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/source_freeze.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/studio_api.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/studio_models.py": {
+  "classes": 1,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/studio_worker_launch.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/test_profiles.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/test_runner.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/tie_experience.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/tool_intake.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/transcript_analysis.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/trusted_evidence.py": {
+  "classes": 1,
+  "classes_with_root_bound_from_param": 1,
+  "classes_with_containment_guard": []
+ },
+ "runtime/usage_memory.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/verification_inputs.py": {
+  "classes": 1,
+  "classes_with_root_bound_from_param": 1,
+  "classes_with_containment_guard": []
+ },
+ "runtime/vscode_model_bridge.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/workflow_studio.py": {
+  "classes": 3,
+  "classes_with_root_bound_from_param": 3,
+  "classes_with_containment_guard": []
+ },
+ "runtime/workspace_manager.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/world_state.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "runtime/yaml_subject_files.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "scripts/archive_project_map_history.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "scripts/benchmark_local_models.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "scripts/bootstrap_usage_memory.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "scripts/build_artifact_reachability.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "scripts/build_cognitive_index.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "scripts/build_historical_external_references.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "scripts/build_provider_route_index.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "scripts/build_python_surface_ownership.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "scripts/build_registry_envelope_inventory.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "scripts/build_release_successor_configs.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "scripts/build_test_group_index.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "scripts/certify_local_model_profiles.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "scripts/clean_source_export.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "scripts/close_out_gap_dispositions.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "scripts/inventory_repair_reconciliation.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "scripts/pre_candidate_hygiene.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "scripts/probe_native_job_containment.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "scripts/record_custody_correction.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "scripts/record_gap_0008_provenance.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "scripts/record_gap_completion_evidence.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "scripts/record_gap_completion_evidence_2.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "scripts/record_gap_dispositions.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "scripts/regenerate_projections.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "scripts/rollout/compare_trees.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "scripts/rollout/integration_plan.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "scripts/run_installed_operational_owner.py": {
+  "classes": 1,
+  "classes_with_root_bound_from_param": 1,
+  "classes_with_containment_guard": []
+ },
+ "scripts/run_release_candidate.py": {
+  "classes": 4,
+  "classes_with_root_bound_from_param": 4,
+  "classes_with_containment_guard": []
+ },
+ "scripts/run_release_stage_owner.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "scripts/split_gap_0010.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "scripts/validate_certification_pipeline.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ },
+ "scripts/verify_release_publication.py": {
+  "classes": 0,
+  "classes_with_root_bound_from_param": 0,
+  "classes_with_containment_guard": []
+ }
+}

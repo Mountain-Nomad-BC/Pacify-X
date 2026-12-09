@@ -1,0 +1,43 @@
+..FF....................................                                 [100%]
+================================== FAILURES ===================================
+___ test_remote_profile_has_actual_runtime_owner_and_packaged_dependencies ____
+
+    def test_remote_profile_has_actual_runtime_owner_and_packaged_dependencies() -> None:
+        import tomllib
+    
+        result = build(ROOT)
+        record = next(item for item in result["records"]
+                      if item["path"] == "contracts/operations/remote-provider-profile.schema.json")
+        assert record["owner"] == "runtime/remote_provider_profiles.py"
+>       assert record["enforcement"] == "signed_remote_profile_runtime_boundary"
+E       AssertionError: assert 'signed_remot...tion_boundary' == 'signed_remot...time_boundary'
+E         
+E         - signed_remote_profile_runtime_boundary
+E         ?                        ^^  ^^
+E         + signed_remote_profile_configuration_boundary
+E         ?                       +++++++ ^  ^^
+
+tests\test_contract_ownership_registry.py:53: AssertionError
+_____ test_generation_contract_ownership_survives_canonical_regeneration ______
+
+    def test_generation_contract_ownership_survives_canonical_regeneration() -> None:
+        import json
+    
+        generated = build(ROOT)
+        published = json.loads((ROOT / "registry/contract_ownership.json").read_text(encoding="utf-8"))
+        for name, owner, consumer in (
+            ("context-generation-vector", "runtime/context_generation.py", "runtime/projection_gate.py"),
+            ("projection-status", "runtime/projection_gate.py", "runtime/librarian_semantic_map.py"),
+        ):
+            path = f"contracts/{name}.schema.json"
+            record = next(item for item in generated["records"] if item["path"] == path)
+            assert record["owner"] == owner
+>           assert consumer in record["consumers"]
+E           AssertionError: assert 'runtime/projection_gate.py' in ['runtime/contracts.py']
+
+tests\test_contract_ownership_registry.py:76: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_contract_ownership_registry.py::test_remote_profile_has_actual_runtime_owner_and_packaged_dependencies
+FAILED tests/test_contract_ownership_registry.py::test_generation_contract_ownership_survives_canonical_regeneration
+2 failed, 38 passed in 3.59s
+

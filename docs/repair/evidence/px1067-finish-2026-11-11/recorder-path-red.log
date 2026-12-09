@@ -1,0 +1,18 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ CognitiveAssuranceTests.test_black_box_event_name_cannot_escape_its_output_directory _
+
+self = <tests.test_cognitive_assurance.CognitiveAssuranceTests testMethod=test_black_box_event_name_cannot_escape_its_output_directory>
+
+    def test_black_box_event_name_cannot_escape_its_output_directory(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            recorder = BlackBoxRecorder(base / "records", runtime_id="runtime")
+>           with self.assertRaisesRegex(ValueError, "event_type"):
+E           AssertionError: ValueError not raised
+
+tests\test_cognitive_assurance.py:36: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cognitive_assurance.py::CognitiveAssuranceTests::test_black_box_event_name_cannot_escape_its_output_directory
+1 failed, 4 deselected in 0.20s
+

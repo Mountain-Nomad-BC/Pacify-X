@@ -1,0 +1,79 @@
+{
+  "producer": "scripts/px_install.py",
+  "current_sha256": "9343d7efba2ca11b6b316abb21c64a0f203ee1031c7fd922f5de6cf3926f46fd",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "9343d7efba2ca11b6b316abb21c64a0f203ee1031c7fd922f5de6cf3926f46fd"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from dataclasses import dataclass, field",
+    "from datetime import datetime, timezone",
+    "from pathlib import Path",
+    "import argparse",
+    "import ctypes",
+    "import json",
+    "import os",
+    "import platform",
+    "import shutil",
+    "import subprocess",
+    "import sys"
+  ],
+  "candidate_calls": [
+    {
+      "line": 413,
+      "expression": "COMMISSIONING_DIR.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 415,
+      "expression": "target.write_text(json.dumps(plan, indent=2, ensure_ascii=False) + \"\\n\", encoding=\"utf-8\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [
+      "CONFINED_REPOSITORY_ROOT_DESTINATION"
+    ],
+    "effects": [
+      "filesystem_mutation",
+      "process"
+    ],
+    "failing_conditions": [
+      "target_provenance",
+      "evidence"
+    ],
+    "producer": "scripts/px_install.py",
+    "unresolved_targets": [
+      {
+        "call": "target.write_text",
+        "line": 415,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "target"
+      }
+    ],
+    "write_calls": [
+      [
+        413,
+        "COMMISSIONING_DIR.mkdir(parents=True, exist_ok=True)"
+      ],
+      [
+        415,
+        "target.write_text(json.dumps(plan, indent=2, ensure_ascii=False) + '\\n', encoding='utf-8')"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__px_install",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

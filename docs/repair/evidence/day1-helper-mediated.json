@@ -1,0 +1,585 @@
+{
+ "distinct_helpers": 28,
+ "helpers": {
+  "(ROOT / 'orchestration' / 'workflows').mkdir": 1,
+  "(base / subject_id).mkdir": 1,
+  "(destination / 'behavior-index.jsonl').open": 1,
+  "(destination / 'exact-duplicates.json').write_text": 1,
+  "(destination / 'skill-candidates.json').write_text": 1,
+  "(destination / 'summary.json').write_text": 1,
+  "COMMISSIONING_DIR.mkdir": 1,
+  "archive_root.mkdir": 1,
+  "base.mkdir": 1,
+  "bindings_path.write_text": 1,
+  "catalog_path.write_text": 2,
+  "destination.mkdir": 1,
+  "generation.mkdir": 2,
+  "ledger_path.write_text": 1,
+  "manifest.open": 1,
+  "orchestrations_path.write_text": 1,
+  "out.parent.mkdir": 1,
+  "out.write_text": 1,
+  "path.parent.mkdir": 2,
+  "path.write_bytes": 1,
+  "path.write_text": 12,
+  "prepared.write_text": 1,
+  "storage_root.mkdir": 1,
+  "summary_path.open('x', encoding='utf-8').write": 1,
+  "target.parent.mkdir": 1,
+  "target.write_bytes": 3,
+  "target.write_text": 3,
+  "workspace_parent.mkdir": 1
+ },
+ "producers": 26,
+ "rows": [
+  {
+   "helpers": [
+    "archive_root.mkdir"
+   ],
+   "path": "scripts/archive_committed_wal.py",
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "archive_root",
+     "kind": "directory_create",
+     "line": 189,
+     "origin": "local_from_wal.journal_root / 'archives'"
+    }
+   ]
+  },
+  {
+   "helpers": [
+    "manifest.open",
+    "summary_path.open('x', encoding='utf-8').write"
+   ],
+   "path": "scripts/audit_validations_tree.py",
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "manifest",
+     "kind": "content_write",
+     "line": 64,
+     "origin": "local_from_report / 'validations-file-manifest-20260926.csv'"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "summary_path",
+     "kind": "content_write",
+     "line": 101,
+     "origin": "local_from_report / 'validations-file-manifest-summary-20260926.json'"
+    }
+   ]
+  },
+  {
+   "helpers": [
+    "(base / subject_id).mkdir",
+    "base.mkdir"
+   ],
+   "path": "scripts/bootstrap_usage_memory.py",
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "base",
+     "kind": "directory_create",
+     "line": 99,
+     "origin": "local_from_root / KIND_ROOT[kind]"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "base / subject_id",
+     "kind": "directory_create",
+     "line": 103,
+     "origin": "module_constant"
+    }
+   ]
+  },
+  {
+   "helpers": [
+    "bindings_path.write_text",
+    "catalog_path.write_text",
+    "ledger_path.write_text",
+    "orchestrations_path.write_text",
+    "path.parent.mkdir",
+    "path.write_bytes"
+   ],
+   "path": "scripts/build_cybersecurity_provider_registry.py",
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path.parent",
+     "kind": "directory_create",
+     "line": 298,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 299,
+     "origin": "local_from_str(row['path'])"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "ledger_path",
+     "kind": "content_write",
+     "line": 582,
+     "origin": "local_from_root / 'registry/admission_ledger.json'"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "catalog_path",
+     "kind": "content_write",
+     "line": 596,
+     "origin": "local_from_root / 'registry/skill_catalog.toml'"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "bindings_path",
+     "kind": "content_write",
+     "line": 616,
+     "origin": "local_from_root / 'registry/workflow_execution_bindings.json'"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "orchestrations_path",
+     "kind": "content_write",
+     "line": 637,
+     "origin": "local_from_root / 'registry/skill_orchestrations.json'"
+    }
+   ]
+  },
+  {
+   "helpers": [
+    "target.write_bytes"
+   ],
+   "path": "scripts/build_operational_control_proof_matrix.py",
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "target",
+     "kind": "content_write",
+     "line": 207,
+     "origin": "local_from_args.root.resolve(strict=True) / TARGET"
+    }
+   ]
+  },
+  {
+   "helpers": [
+    "target.parent.mkdir",
+    "target.write_bytes"
+   ],
+   "path": "scripts/build_profile_projections.py",
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "target.parent",
+     "kind": "directory_create",
+     "line": 30,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "target",
+     "kind": "content_write",
+     "line": 31,
+     "origin": "local_from_projection / source.name"
+    }
+   ]
+  },
+  {
+   "helpers": [
+    "path.write_text"
+   ],
+   "path": "scripts/build_python_dependency_ownership.py",
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 193,
+     "origin": "local_from_root / relative"
+    }
+   ]
+  },
+  {
+   "helpers": [
+    "target.write_bytes"
+   ],
+   "path": "scripts/build_typed_operational_surface_inventory.py",
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "target",
+     "kind": "content_write",
+     "line": 389,
+     "origin": "local_from_args.root.resolve(strict=True) / TARGET"
+    }
+   ]
+  },
+  {
+   "helpers": [
+    "path.write_text"
+   ],
+   "path": "scripts/close_out_gap_dispositions.py",
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 174,
+     "origin": "local_from_WORK / f'{gap_id}.json'"
+    }
+   ]
+  },
+  {
+   "helpers": [
+    "target.write_text"
+   ],
+   "path": "scripts/generated_dependency_graph.py",
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "target",
+     "kind": "content_write",
+     "line": 29,
+     "origin": "local_from_root / 'registry/generated_dependency_graph.json'"
+    }
+   ]
+  },
+  {
+   "helpers": [
+    "generation.mkdir",
+    "storage_root.mkdir"
+   ],
+   "path": "scripts/migrate_resource_ledger.py",
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "storage_root",
+     "kind": "directory_create",
+     "line": 98,
+     "origin": "local_from_owner.path.parent / 'ledger-storage'"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "generation",
+     "kind": "directory_create",
+     "line": 99,
+     "origin": "local_from_storage_root / epoch"
+    }
+   ]
+  },
+  {
+   "helpers": [
+    "generation.mkdir"
+   ],
+   "path": "scripts/migrate_resource_storage_v3.py",
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "generation",
+     "kind": "directory_create",
+     "line": 103,
+     "origin": "local_from_storage_root / epoch"
+    }
+   ]
+  },
+  {
+   "helpers": [
+    "(ROOT / 'orchestration' / 'workflows').mkdir",
+    "path.parent.mkdir",
+    "path.write_text"
+   ],
+   "path": "scripts/migration/admit_capability_mining_skills.py",
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path.parent",
+     "kind": "directory_create",
+     "line": 387,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 388,
+     "origin": "local_from_ROOT / 'registry' / 'skill_catalog.toml'"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 412,
+     "origin": "local_from_ROOT / 'registry' / 'skill_catalog.toml'"
+    },
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "ROOT / 'orchestration' / 'workflows'",
+     "kind": "directory_create",
+     "line": 497,
+     "origin": "module_constant"
+    }
+   ]
+  },
+  {
+   "helpers": [
+    "(destination / 'behavior-index.jsonl').open",
+    "(destination / 'exact-duplicates.json').write_text",
+    "(destination / 'skill-candidates.json').write_text",
+    "(destination / 'summary.json').write_text",
+    "destination.mkdir"
+   ],
+   "path": "scripts/migration/extract_behavior_contracts.py",
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "destination",
+     "kind": "directory_create",
+     "line": 264,
+     "origin": "local_from_args.output_root.resolve() / tree_hash"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "destination / 'summary.json'",
+     "kind": "content_write",
+     "line": 307,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "destination / 'skill-candidates.json'",
+     "kind": "content_write",
+     "line": 310,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "destination / 'exact-duplicates.json'",
+     "kind": "content_write",
+     "line": 317,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "destination / 'behavior-index.jsonl'",
+     "kind": "content_write",
+     "line": 265,
+     "origin": "attribute_or_expression"
+    }
+   ]
+  },
+  {
+   "helpers": [
+    "prepared.write_text"
+   ],
+   "path": "scripts/migration/sync_skill_packaging.py",
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "prepared",
+     "kind": "content_write",
+     "line": 142,
+     "origin": "local_from_PYPROJECT.with_name(f'.{PYPROJECT.name}.{uuid4().hex}.prepar"
+    }
+   ]
+  },
+  {
+   "helpers": [
+    "out.parent.mkdir",
+    "out.write_text"
+   ],
+   "path": "scripts/phase0_inventory.py",
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "out.parent",
+     "kind": "directory_create",
+     "line": 109,
+     "origin": "attribute_or_expression"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "out",
+     "kind": "content_write",
+     "line": 110,
+     "origin": "local_from_ROOT / '.agentic_engineering_os_px/test-evidence/implementat"
+    }
+   ]
+  },
+  {
+   "helpers": [
+    "COMMISSIONING_DIR.mkdir",
+    "target.write_text"
+   ],
+   "path": "scripts/px_install.py",
+   "writes": [
+    {
+     "constraint": "self_resolved",
+     "destination_expr": "COMMISSIONING_DIR",
+     "kind": "directory_create",
+     "line": 413,
+     "origin": "module_constant"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "target",
+     "kind": "content_write",
+     "line": 415,
+     "origin": "local_from_COMMISSIONING_DIR / 'commissioning-plan.json'"
+    }
+   ]
+  },
+  {
+   "helpers": [
+    "path.write_text"
+   ],
+   "path": "scripts/reconcile_reference_candidate_admission.py",
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 108,
+     "origin": "local_from_root / 'registry/reference_candidate_admission.json'"
+    }
+   ]
+  },
+  {
+   "helpers": [
+    "catalog_path.write_text",
+    "path.write_text"
+   ],
+   "path": "scripts/reconcile_skill_lifecycle_states.py",
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 15,
+     "origin": "local_from_resolved / 'registry' / 'skill_packages' / f'{skill_id}.json"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "catalog_path",
+     "kind": "content_write",
+     "line": 88,
+     "origin": "local_from_resolved / 'registry' / 'skill_catalog.toml'"
+    }
+   ]
+  },
+  {
+   "helpers": [
+    "path.write_text",
+    "target.write_text"
+   ],
+   "path": "scripts/record_custody_correction.py",
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "target",
+     "kind": "content_write",
+     "line": 156,
+     "origin": "local_from_Path(__file__).resolve().parents[1] / '.agentic_engineering_"
+    },
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 145,
+     "origin": "local_from_WORK / f'{gap_id}.json'"
+    }
+   ]
+  },
+  {
+   "helpers": [
+    "path.write_text"
+   ],
+   "path": "scripts/record_gap_0008_provenance.py",
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 111,
+     "origin": "local_from_WORK / 'PX-GAP-0008.json'"
+    }
+   ]
+  },
+  {
+   "helpers": [
+    "path.write_text"
+   ],
+   "path": "scripts/record_gap_completion_evidence.py",
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 201,
+     "origin": "local_from_WORK / f'{gap_id}.json'"
+    }
+   ]
+  },
+  {
+   "helpers": [
+    "path.write_text"
+   ],
+   "path": "scripts/record_gap_completion_evidence_2.py",
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 113,
+     "origin": "local_from_WORK / f'{gap_id}.json'"
+    }
+   ]
+  },
+  {
+   "helpers": [
+    "path.write_text"
+   ],
+   "path": "scripts/record_gap_dispositions.py",
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 200,
+     "origin": "local_from_WORK / f'{gap_id}.json'"
+    }
+   ]
+  },
+  {
+   "helpers": [
+    "workspace_parent.mkdir"
+   ],
+   "path": "scripts/regenerate_projections.py",
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "workspace_parent",
+     "kind": "directory_create",
+     "line": 177,
+     "origin": "local_from_control_root / 'projection-workspaces'"
+    }
+   ]
+  },
+  {
+   "helpers": [
+    "path.write_text"
+   ],
+   "path": "scripts/split_gap_0010.py",
+   "writes": [
+    {
+     "constraint": "derived",
+     "destination_expr": "path",
+     "kind": "content_write",
+     "line": 127,
+     "origin": "local_from_WORK / 'PX-GAP-0010.json'"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Ben\Documents\bootstrap_project\Pacify-X\runtime\cli.py", line 3638, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "C:\Users\Ben\Documents\bootstrap_project\Pacify-X\runtime\cli.py", line 2345, in main
+    output = resolve_test_section(root, args.name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ben\Documents\bootstrap_project\Pacify-X\runtime\test_profiles.py", line 939, in resolve_test_section
+    return resolve(root, name)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ben\Documents\bootstrap_project\Pacify-X\runtime\verification_inputs.py", line 764, in resolve_test_section
+    sections = config.get("sections")
+               ^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'

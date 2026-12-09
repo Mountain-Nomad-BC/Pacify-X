@@ -1,0 +1,30 @@
+{
+  "recorded_utc": "2026-11-20T18:33:08.317050+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036785",
+  "check_only_result": {
+    "provider_route_index_stale": true,
+    "build_claims_stale": true,
+    "other_stale_generated_projections": [
+      "artifact_reachability",
+      "contract_ownership",
+      "dependency_ownership",
+      "effect_surface_ownership",
+      "python_surface_ownership",
+      "test_group_index"
+    ],
+    "changed_source_paths_vs_provider_index": 44
+  },
+  "causal_history": [
+    "The November 16 settlement reported provider-route index staleness after pool source changes; repair since then (bridge/context/harness/selection edits) added further drift.",
+    "The runtime-domain-contracts registry chunk fails only through validate_registry reading scan_direct_provider_routes, which reports the retained stale index.",
+    "The six runtime-domain orchestrator failures are the same single stale-index refusal surfacing before each test-specific assertion; no orchestrator logic defect is indicated."
+  ],
+  "regeneration_blocker": {
+    "fact": "publish_guarded_registry_projection requires exact custody-root write scopes: registry, .agentic_engineering_os_px/runtime-core, .agentic_engineering_os_px/resource-lifecycle.",
+    "current_admission": "Repository-root write grant plus external roots; the exact custody test does not accept an ancestor grant.",
+    "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov20-projection-admission-gap.json",
+    "resolution": "Renew the session with exact custody-root write scopes enumerated, then run the admitted projection driver once."
+  },
+  "discipline_note": "Regeneration is a reconciliation of generated projections to already-authored source after real repairs; it is not pin refresh or registry gaming to make gates green. The underlying repairs are real and retained.",
+  "no_effect_taken": true
+}

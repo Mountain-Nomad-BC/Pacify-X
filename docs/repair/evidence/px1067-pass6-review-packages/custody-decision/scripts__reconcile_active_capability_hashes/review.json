@@ -1,0 +1,78 @@
+{
+  "producer": "scripts/reconcile_active_capability_hashes.py",
+  "current_sha256": "9d2341ca2f93b2165a77c12d8c1df6f93a3b2a84afad6f636a1d1af80349de57",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "9d2341ca2f93b2165a77c12d8c1df6f93a3b2a84afad6f636a1d1af80349de57"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "from uuid import uuid4",
+    "import hashlib",
+    "import json",
+    "import os"
+  ],
+  "candidate_calls": [
+    {
+      "line": 38,
+      "expression": "prepared.write_bytes(payload)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 39,
+      "expression": "os.replace(prepared, path)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [
+      "CONFINED_REPOSITORY_ROOT_DESTINATION"
+    ],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance",
+      "evidence"
+    ],
+    "producer": "scripts/reconcile_active_capability_hashes.py",
+    "unresolved_targets": [
+      {
+        "call": "prepared.write_bytes",
+        "line": 38,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "prepared"
+      },
+      {
+        "call": "os.replace",
+        "line": 39,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "os"
+      }
+    ],
+    "write_calls": [
+      [
+        38,
+        "prepared.write_bytes(payload)"
+      ],
+      [
+        39,
+        "os.replace(prepared, path)"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__reconcile_active_capability_hashes",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

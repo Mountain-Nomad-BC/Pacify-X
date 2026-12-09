@@ -1,0 +1,57 @@
+{
+  "commit": "4c4dc4ec1363bad77e848427815c5a3c06a0b5a4",
+  "staged_empty": true,
+  "inherited_dirty_entries_before_final_receipt": 342,
+  "events": [
+    {
+      "schema_version": "px.operational-gap-ledger-event/1.0",
+      "sequence": 36309,
+      "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036309",
+      "event_type": "work_checkpoint",
+      "timestamp": "2026-10-29T13:31:44.683052Z",
+      "actor": "codex",
+      "previous_event_sha256": "4f40f3c10b60fdd139d52857f170f91f63029e78fc664c650efde0e11ee2ba9c",
+      "payload": {
+        "active_gap_id": "PX-OS-1067",
+        "evidence": [
+          {
+            "artifact_sha256": "bd6958598f50e7dad4231a82c054c91d81d69a57b3ff02b0ecc5f3b5f916e521",
+            "artifact_size": 10342,
+            "claim": "Focused repair commit 4c4dc4ec1363bad77e848427815c5a3c06a0b5a4; source-inventory25pass,event-integrity118pass,testing-governance6failed1010passed1skipped. Raw11stagedlogsverifiedbyte-exact. Inherited worktree remains dirty; no push or generated reconciliation. Bounded segment complete, campaign remains open.",
+            "reference": "docs/repair/REV1XX_DAY1_GOVERNANCE_REPAIR_HANDOFF_2026-10-29.md"
+          }
+        ],
+        "learned": "Focused repair commit 4c4dc4ec1363bad77e848427815c5a3c06a0b5a4; source-inventory25pass,event-integrity118pass,testing-governance6failed1010passed1skipped. Raw11stagedlogsverifiedbyte-exact. Inherited worktree remains dirty; no push or generated reconciliation. Bounded segment complete, campaign remains open.",
+        "newly_discovered_gap_ids": [],
+        "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+        "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036308",
+        "unresolved_branch_gap_ids": []
+      },
+      "event_sha256": "a4cecdf7a9ab05ad27dd96ef9d9f790211c514e5945ecf911ccbe8462929c091"
+    },
+    {
+      "schema_version": "px.operational-gap-ledger-event/1.0",
+      "sequence": 36310,
+      "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036310",
+      "event_type": "work_session_closed",
+      "timestamp": "2026-10-29T13:31:45.852427Z",
+      "actor": "codex",
+      "previous_event_sha256": "a4cecdf7a9ab05ad27dd96ef9d9f790211c514e5945ecf911ccbe8462929c091",
+      "payload": {
+        "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036307",
+        "evidence": [
+          {
+            "artifact_sha256": "bd6958598f50e7dad4231a82c054c91d81d69a57b3ff02b0ecc5f3b5f916e521",
+            "artifact_size": 10342,
+            "claim": "Focused repair commit 4c4dc4ec1363bad77e848427815c5a3c06a0b5a4; source-inventory25pass,event-integrity118pass,testing-governance6failed1010passed1skipped. Raw11stagedlogsverifiedbyte-exact. Inherited worktree remains dirty; no push or generated reconciliation. Bounded segment complete, campaign remains open.",
+            "reference": "docs/repair/REV1XX_DAY1_GOVERNANCE_REPAIR_HANDOFF_2026-10-29.md"
+          }
+        ],
+        "gap_id": "PX-OS-1067",
+        "outcome": "completed",
+        "session_id": "project-day1-governance-external-fixtures"
+      },
+      "event_sha256": "0f10b80156682c00957040200baf02dc152f548c98b698778c01123e3b358486"
+    }
+  ]
+}

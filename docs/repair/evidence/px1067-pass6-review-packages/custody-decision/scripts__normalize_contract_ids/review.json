@@ -1,0 +1,74 @@
+{
+  "producer": "scripts/normalize_contract_ids.py",
+  "current_sha256": "e3e3c0d02515bdfb14197c31c9e043b4408b2dc9c1126dac8e50597db2f29d18",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "e3e3c0d02515bdfb14197c31c9e043b4408b2dc9c1126dac8e50597db2f29d18"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "import argparse",
+    "import json"
+  ],
+  "candidate_calls": [
+    {
+      "line": 14,
+      "expression": "relative.removeprefix('contracts/').removesuffix('.schema.json').replace('/', ':')",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 21,
+      "expression": "path.write_text(\n            json.dumps(normalized, indent=2, ensure_ascii=False) + \"\\n\",\n            encoding=\"utf-8\",\n        )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [
+      "CONFINED_REPOSITORY_ROOT_DESTINATION"
+    ],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance",
+      "evidence"
+    ],
+    "producer": "scripts/normalize_contract_ids.py",
+    "unresolved_targets": [
+      {
+        "call": "path.write_text",
+        "line": 21,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "path"
+      },
+      {
+        "line": 14,
+        "reason": "call_not_resolved"
+      }
+    ],
+    "write_calls": [
+      [
+        21,
+        "path.write_text(json.dumps(normalized, indent=2, ensure_ascii=False) + '\\n', encoding='utf"
+      ],
+      [
+        14,
+        "relative.removeprefix('contracts/').removesuffix('.schema.json').replace('/', ':')"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__normalize_contract_ids",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

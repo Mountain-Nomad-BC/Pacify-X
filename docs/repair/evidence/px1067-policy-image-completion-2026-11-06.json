@@ -1,0 +1,44 @@
+{
+  "status": "technical_repair_validated_not_review_approval",
+  "source": "scripts/benchmark_model_routes.py",
+  "source_sha256": "08abf076beebfae7e62af9245d3ea0518a4f4e28d4cd4eac5618e020e68476a1",
+  "test_sha256": "973cff764e3b792cb669b205ef8a7fec13e27b01abaf05339db4860aa2ef1c02",
+  "reproduced": "px1067-policy-image-reproduced.json",
+  "validated": "px1067-policy-image-repaired.json",
+  "focused_passed": 22,
+  "producer_resolution_claimed": false,
+  "review_package_note": "Earlier benchmark source snapshots are historical; this full source image supersedes them for review. No pin refresh or approval.",
+  "required_section": {
+    "passed": false,
+    "execution_valid": false,
+    "failures": [
+      {
+        "chunk_id": "chunk-01",
+        "output_evidence": {
+          "stdout_sha256": "876125e40657344c5f14bf14024cc18ce4a372b0ce85d45036ab775286dcbeed",
+          "stdout_bytes": 6233,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 0,
+          "failure_nodes": [
+            "tests/test_test_profiles.py::test_certification_groups_are_exhaustive_exclusive_and_bounded",
+            "tests/test_test_profiles.py::test_group_status_is_receipt_driven_and_covers_every_test_file"
+          ]
+        },
+        "exit_code": 1
+      },
+      {
+        "chunk_id": "chunk-02",
+        "output_evidence": {
+          "stdout_sha256": "da683de073c49585184221d7ec18b9b63a7b4be3b19188b88a83a0fd90c97694",
+          "stdout_bytes": 86006,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 0,
+          "failure_nodes": [
+            "diagnostics:attribution-truncated"
+          ]
+        },
+        "exit_code": 1
+      }
+    ]
+  }
+}

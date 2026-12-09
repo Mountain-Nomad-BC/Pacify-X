@@ -1,0 +1,156 @@
+..FFF                                                                    [100%]
+================================== FAILURES ===================================
+_ test_profile_candidate_publication_never_reuses_or_reclaims_foreign_staging[benchmark_local_models-False] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-hfbvgblk/pytest-of-Ben/pytest-0/test_profile_candidate_publica2')
+invalid_payload = False, writer_module = 'benchmark_local_models'
+
+    @pytest.mark.parametrize("invalid_payload", [False, True])
+    @pytest.mark.parametrize("writer_module", ["certify_local_model_profiles", "benchmark_local_models"])
+    def test_profile_candidate_publication_never_reuses_or_reclaims_foreign_staging(tmp_path, invalid_payload, writer_module):
+        import os
+        import importlib
+        _write_json_atomic = importlib.import_module("scripts." + writer_module)._write_json_atomic
+        target = tmp_path / "candidate.json"
+        target.write_text('{"previous":true}', encoding="utf-8")
+        foreign = target.with_name(target.name + f".{os.getpid()}.tmp")
+        foreign.write_bytes(b"unrelated retained image")
+        if invalid_payload:
+            with pytest.raises(TypeError):
+                _write_json_atomic(target, {"bad": object()})
+            assert target.read_text(encoding="utf-8") == '{"previous":true}'
+        else:
+            _write_json_atomic(target, {"passed": True})
+            import json
+            assert json.loads(target.read_text(encoding="utf-8")) == {"passed": True}
+>       assert foreign.read_bytes() == b"unrelated retained image"
+               ^^^^^^^^^^^^^^^^^^^^
+
+tests\test_model_profile.py:193: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1050: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-hfbvgblk/pytest-of-Ben/pytest-0/test_profile_candidate_publica2/candidate.json.25832.tmp')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-hfbvgblk\\pytest-of-Ben\\pytest-0\\test_profile_candidate_publica2\\candidate.json.25832.tmp'
+
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1044: FileNotFoundError
+_ test_profile_candidate_publication_never_reuses_or_reclaims_foreign_staging[benchmark_local_models-True] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-hfbvgblk/pytest-of-Ben/pytest-0/test_profile_candidate_publica3')
+invalid_payload = True, writer_module = 'benchmark_local_models'
+
+    @pytest.mark.parametrize("invalid_payload", [False, True])
+    @pytest.mark.parametrize("writer_module", ["certify_local_model_profiles", "benchmark_local_models"])
+    def test_profile_candidate_publication_never_reuses_or_reclaims_foreign_staging(tmp_path, invalid_payload, writer_module):
+        import os
+        import importlib
+        _write_json_atomic = importlib.import_module("scripts." + writer_module)._write_json_atomic
+        target = tmp_path / "candidate.json"
+        target.write_text('{"previous":true}', encoding="utf-8")
+        foreign = target.with_name(target.name + f".{os.getpid()}.tmp")
+        foreign.write_bytes(b"unrelated retained image")
+        if invalid_payload:
+            with pytest.raises(TypeError):
+                _write_json_atomic(target, {"bad": object()})
+            assert target.read_text(encoding="utf-8") == '{"previous":true}'
+        else:
+            _write_json_atomic(target, {"passed": True})
+            import json
+            assert json.loads(target.read_text(encoding="utf-8")) == {"passed": True}
+>       assert foreign.read_bytes() == b"unrelated retained image"
+               ^^^^^^^^^^^^^^^^^^^^
+
+tests\test_model_profile.py:193: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1050: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-hfbvgblk/pytest-of-Ben/pytest-0/test_profile_candidate_publica3/candidate.json.25832.tmp')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-hfbvgblk\\pytest-of-Ben\\pytest-0\\test_profile_candidate_publica3\\candidate.json.25832.tmp'
+
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1044: FileNotFoundError
+__________ test_benchmark_output_is_confined_before_profile_loading ___________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-hfbvgblk/pytest-of-Ben/pytest-0/test_benchmark_output_is_confi0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001C966CFE390>
+
+    def test_benchmark_output_is_confined_before_profile_loading(tmp_path, monkeypatch):
+        from scripts.benchmark_local_models import main
+        from runtime.confined_output import ConfinementError
+        import sys
+        root = tmp_path / "project"
+        root.mkdir()
+        output = tmp_path / "outside.json"
+        monkeypatch.setattr(sys, "argv", ["benchmark-local", "--root", str(root),
+            "--profile", "unloaded", "--model", str(root / "missing.gguf"),
+            "--llama-bench", str(root / "missing.exe"), "--output", str(output)])
+        with pytest.raises(ConfinementError):
+>           main()
+
+tests\test_model_profile.py:222: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\benchmark_local_models.py:190: in main
+    profiles = {item.profile_id: item for item in load_runtime_profiles(root)}
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+runtime\model_profile.py:221: in load_runtime_profiles
+    payload = load_json_object(path, max_bytes=262_144)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+runtime\json_io.py:323: in load_json_object
+    raw = read_bounded_bytes(path, max_bytes=max_bytes)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+runtime\json_io.py:169: in read_bounded_bytes
+    with path.open("rb") as stream:
+         ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-hfbvgblk/pytest-of-Ben/pytest-0/test_benchmark_output_is_confi0/project/models/runtime-profiles.json')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-hfbvgblk\\pytest-of-Ben\\pytest-0\\test_benchmark_output_is_confi0\\project\\models\\runtime-profiles.json'
+
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1044: FileNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/test_model_profile.py::test_profile_candidate_publication_never_reuses_or_reclaims_foreign_staging[benchmark_local_models-False]
+FAILED tests/test_model_profile.py::test_profile_candidate_publication_never_reuses_or_reclaims_foreign_staging[benchmark_local_models-True]
+FAILED tests/test_model_profile.py::test_benchmark_output_is_confined_before_profile_loading
+3 failed, 2 passed, 8 deselected in 0.39s
+

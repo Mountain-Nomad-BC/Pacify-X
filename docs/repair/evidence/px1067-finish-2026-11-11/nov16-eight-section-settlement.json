@@ -1,0 +1,106 @@
+{
+  "recorded_utc": "2026-11-16T20:22:20.275967+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036754",
+  "gates": {
+    "model-group-execution": {
+      "passed": true,
+      "input_current": true,
+      "input_sha256": "a4cd8f9d1d33edc6942d10d9c3d002e8e38df6929ac4bfb208cdb19438ad0a74",
+      "receipt_sha256": "1cb75c6d15f8082a9565bae5b5c1a8c238fab5058017625cd038db1641bfc6c3",
+      "passed_chunks": 0,
+      "total_chunks": 0,
+      "failure_nodes": []
+    },
+    "secure-persistence": {
+      "passed": true,
+      "input_current": true,
+      "input_sha256": "07216f2d696243d6e48040528f8b7be83d315b663b231980de564189e2504304",
+      "receipt_sha256": "dc506bf959d01d4cfb0fd514abbe2138aed10cdd39be97a9fd7e8984f2da3d79",
+      "passed_chunks": 0,
+      "total_chunks": 0,
+      "failure_nodes": []
+    },
+    "event-integrity": {
+      "passed": true,
+      "input_current": true,
+      "input_sha256": "006d7042ca335fd9102ae4120b84cfdc99f71c462d96d6ae3b5d871196db1890",
+      "receipt_sha256": "a1553d621610fae8ebf924246037fc1c3d6ab1b6418e837c9d944166acb9440d",
+      "passed_chunks": 8,
+      "total_chunks": 8,
+      "failure_nodes": []
+    },
+    "hardware-routing": {
+      "passed": true,
+      "input_current": true,
+      "input_sha256": "96b1bbb12afdb998098aac7bac1a81abb06edfe10bdf5497ae4608c6a536e595",
+      "receipt_sha256": "889077bfe6d8e58897b52c2909e97ba5f6d3afd3a8f4dfc5eb9712839d7477a5",
+      "passed_chunks": 0,
+      "total_chunks": 0,
+      "failure_nodes": []
+    },
+    "host-containment": {
+      "passed": true,
+      "input_current": true,
+      "input_sha256": "22763b2c56ed660593b9f65c17dde8c03afaa2d3bc482365aabf4d3a16658d72",
+      "receipt_sha256": "850c24875409a2f1e260e412c00a1e5b299735f83ee5f467cbbd4e69dece4d94",
+      "passed_chunks": 4,
+      "total_chunks": 4,
+      "failure_nodes": []
+    },
+    "release-lifecycle": {
+      "passed": true,
+      "input_current": true,
+      "input_sha256": "e5395b67da1dfb5e4b8c099f5760fd8d5ff0b1416e4f6373e76b490a0e882c32",
+      "receipt_sha256": "22d266c02a45c7e16dcd10177906ef335523b18679b8bdca7093f0a3e3e24616",
+      "passed_chunks": 10,
+      "total_chunks": 10,
+      "failure_nodes": []
+    },
+    "testing-governance": {
+      "passed": false,
+      "input_current": true,
+      "input_sha256": "d1660b27fe169a376836b818dfc02f4e59bfb9597c2d63064cfd121ab5ea5341",
+      "receipt_sha256": "b320d66f800b7da3cea788652195de15c39ce8c9599987ce4fc9aa2094d860ec",
+      "passed_chunks": 4,
+      "total_chunks": 7,
+      "failure_nodes": [
+        "tests/test_test_profiles.py::test_certification_groups_are_exhaustive_exclusive_and_bounded",
+        "tests/test_test_profiles.py::test_group_status_is_receipt_driven_and_covers_every_test_file",
+        "tests/test_effect_surface.py::test_every_executable_effect_surface_is_owned_and_bounded",
+        "tests/test_mutating_producer_registry_hardening.py::test_reviewed_publication_delegation_requires_exact_caller_and_owner[parameters-redacted]"
+      ]
+    },
+    "studio-memory-graph": {
+      "passed": true,
+      "input_current": true,
+      "input_sha256": "adee73ef24ad1407d1145964530c3bed78bbbc12d820930a55c4c6ece93d8148",
+      "receipt_sha256": "97771b7305f57eceae5a043b338cdf31e8068170e8f63bd98317239e7f7b8dd7",
+      "passed_chunks": 12,
+      "total_chunks": 12,
+      "failure_nodes": []
+    }
+  },
+  "green_sections": 7,
+  "runtime_domain_pending": "Initial launch refused expired admission before workspace/process creation. Scope renewed unchanged after all owned gates closed.",
+  "other_retained_attempts": {
+    "nov16-hardware-routing-section": "Refused live orchestration lock; corrected sequential run passed.",
+    "nov16-source-archive-timing": "Concurrent gate evidence changed inventory; correctly refused.",
+    "nov16-source-archive-timing-isolated": "Valid archive,15.141 seconds, original120s and all alias/inventory/hash checks unchanged."
+  },
+  "governance_failure_classes": [
+    "Two stale test-group membership assertions; reconciliation deferred until repair freeze.",
+    "Executable effect ownership not accepted/current.",
+    "Exact caller/owner publication delegation binding not accepted/current."
+  ],
+  "integration_review": "nov16-deployment-integration-review.json",
+  "campaign": {
+    "phase": "repair",
+    "intake_open": true,
+    "unresolved": 112
+  },
+  "owner_packet_unsigned_unapplied": true,
+  "findings_closed": false,
+  "generated_reconciliation": false,
+  "deployed": false,
+  "certified": false
+}

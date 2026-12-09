@@ -1,0 +1,83 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_______ test_expanded_budget_is_checked_before_payload_read[payloads0] ________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-flt05tp7/pytest-of-Ben/pytest-0/test_expanded_budget_is_checke0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000172C0EB8A10>
+payloads = [b'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx']
+
+    @pytest.mark.parametrize('payloads', [[b'x' * 2048], [b'x' * 512, b'y' * 512]])
+    def test_expanded_budget_is_checked_before_payload_read(tmp_path, monkeypatch, payloads):
+        path = tmp_path / 'fixture.tar.gz'
+        names = [f'payload-{i}.bin' for i in range(len(payloads))]
+        manifest = _archive(path, list(zip(names, payloads)), current=True)
+        monkeypatch.setattr(auditor, 'MAX_SOURCE_ARCHIVE_BYTES', 1024)
+        assert path.stat().st_size < 1024
+        original = tarfile.TarFile.extractfile
+        def checked(archive, member):
+            assert member.name != names[-1], 'over-budget payload must not be read'
+            return original(archive, member)
+        monkeypatch.setattr(tarfile.TarFile, 'extractfile', checked)
+>       result = auditor._inspect_archive(path, revision='disposable', worktree_attributes=False, current_manifest=manifest)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_source_archive_member_safety.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\audit_source_archive.py:80: in _inspect_archive
+    image = archive.extractfile(member)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+archive = <tarfile.TarFile object at 0x00000172C01D8DD0>
+member = <TarInfo 'payload-0.bin' at 0x172c0511c00>
+
+    def checked(archive, member):
+>       assert member.name != names[-1], 'over-budget payload must not be read'
+E       AssertionError: over-budget payload must not be read
+E       assert 'payload-0.bin' != 'payload-0.bin'
+E        +  where 'payload-0.bin' = <TarInfo 'payload-0.bin' at 0x172c0511c00>.name
+
+tests\test_source_archive_member_safety.py:33: AssertionError
+_______ test_expanded_budget_is_checked_before_payload_read[payloads1] ________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-flt05tp7/pytest-of-Ben/pytest-0/test_expanded_budget_is_checke1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000172BDF38650>
+payloads = [b'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy']
+
+    @pytest.mark.parametrize('payloads', [[b'x' * 2048], [b'x' * 512, b'y' * 512]])
+    def test_expanded_budget_is_checked_before_payload_read(tmp_path, monkeypatch, payloads):
+        path = tmp_path / 'fixture.tar.gz'
+        names = [f'payload-{i}.bin' for i in range(len(payloads))]
+        manifest = _archive(path, list(zip(names, payloads)), current=True)
+        monkeypatch.setattr(auditor, 'MAX_SOURCE_ARCHIVE_BYTES', 1024)
+        assert path.stat().st_size < 1024
+        original = tarfile.TarFile.extractfile
+        def checked(archive, member):
+            assert member.name != names[-1], 'over-budget payload must not be read'
+            return original(archive, member)
+        monkeypatch.setattr(tarfile.TarFile, 'extractfile', checked)
+>       result = auditor._inspect_archive(path, revision='disposable', worktree_attributes=False, current_manifest=manifest)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_source_archive_member_safety.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\audit_source_archive.py:80: in _inspect_archive
+    image = archive.extractfile(member)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+archive = <tarfile.TarFile object at 0x00000172C028DA50>
+member = <TarInfo 'payload-1.bin' at 0x172c05125c0>
+
+    def checked(archive, member):
+>       assert member.name != names[-1], 'over-budget payload must not be read'
+E       AssertionError: over-budget payload must not be read
+E       assert 'payload-1.bin' != 'payload-1.bin'
+E        +  where 'payload-1.bin' = <TarInfo 'payload-1.bin' at 0x172c05125c0>.name
+
+tests\test_source_archive_member_safety.py:33: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_source_archive_member_safety.py::test_expanded_budget_is_checked_before_payload_read[payloads0]
+FAILED tests/test_source_archive_member_safety.py::test_expanded_budget_is_checked_before_payload_read[payloads1]
+2 failed in 0.24s
+

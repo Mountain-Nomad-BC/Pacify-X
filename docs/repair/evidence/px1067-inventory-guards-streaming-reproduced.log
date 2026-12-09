@@ -1,0 +1,123 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+___________________ test_inventory_hash_reads_are_bounded[] ___________________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-m_9zgb7z/pytest-of-Ben/pytest-0/test_inventory_hash_reads_are_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000023C021798D0>
+payload = b''
+
+    @pytest.mark.parametrize("payload", [b"", b"inventory-record\n" * 150_000])
+    def test_inventory_hash_reads_are_bounded(tmp_path, monkeypatch, payload):
+        root = tmp_path / "project"
+        summary = _inventory_fixture(root, monkeypatch)
+        source = summary.with_name("inventory.jsonl")
+        source.write_bytes(payload)
+        expected = hashlib.sha256(payload).hexdigest()
+        original_open = type(source).open
+        reads = []
+    
+        class BoundedReader:
+            def __init__(self, stream):
+                self.stream = stream
+    
+            def __enter__(self):
+                return self
+    
+            def __exit__(self, *args):
+                self.stream.close()
+    
+            def read(self, size=-1):
+                assert 0 < size <= 1024 * 1024, "inventory reads must be bounded"
+                reads.append(size)
+                return self.stream.read(size)
+    
+        def tracked_open(path, *args, **kwargs):
+            stream = original_open(path, *args, **kwargs)
+            return BoundedReader(stream) if path == source else stream
+    
+        monkeypatch.setattr(type(source), "open", tracked_open)
+>       result = inventory.rehash(root / "parts")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_utility_secure_publication.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\inventory\rehash_inventory_partitions.py:75: in rehash
+    digest = hashlib.sha256(inventory.read_bytes()).hexdigest()
+                            ^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1051: in read_bytes
+    return f.read()
+           ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <tests.test_utility_secure_publication.test_inventory_hash_reads_are_bounded.<locals>.BoundedReader object at 0x0000023C02C64C10>
+size = -1
+
+    def read(self, size=-1):
+>       assert 0 < size <= 1024 * 1024, "inventory reads must be bounded"
+E       AssertionError: inventory reads must be bounded
+E       assert 0 < -1
+
+tests\test_utility_secure_publication.py:137: AssertionError
+_______________ test_inventory_hash_reads_are_bounded[payload1] _______________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-m_9zgb7z/pytest-of-Ben/pytest-0/test_inventory_hash_reads_are_1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000023C02009210>
+payload = b'inventory-record\ninventory-record\ninventory-record\ninventory-record\ninventory-record\ninventory-record\ninventor...y-record\ninventory-record\ninventory-record\ninventory-record\ninventory-record\ninventory-record\ninventory-record\n'
+
+    @pytest.mark.parametrize("payload", [b"", b"inventory-record\n" * 150_000])
+    def test_inventory_hash_reads_are_bounded(tmp_path, monkeypatch, payload):
+        root = tmp_path / "project"
+        summary = _inventory_fixture(root, monkeypatch)
+        source = summary.with_name("inventory.jsonl")
+        source.write_bytes(payload)
+        expected = hashlib.sha256(payload).hexdigest()
+        original_open = type(source).open
+        reads = []
+    
+        class BoundedReader:
+            def __init__(self, stream):
+                self.stream = stream
+    
+            def __enter__(self):
+                return self
+    
+            def __exit__(self, *args):
+                self.stream.close()
+    
+            def read(self, size=-1):
+                assert 0 < size <= 1024 * 1024, "inventory reads must be bounded"
+                reads.append(size)
+                return self.stream.read(size)
+    
+        def tracked_open(path, *args, **kwargs):
+            stream = original_open(path, *args, **kwargs)
+            return BoundedReader(stream) if path == source else stream
+    
+        monkeypatch.setattr(type(source), "open", tracked_open)
+>       result = inventory.rehash(root / "parts")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_utility_secure_publication.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\inventory\rehash_inventory_partitions.py:75: in rehash
+    digest = hashlib.sha256(inventory.read_bytes()).hexdigest()
+                            ^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1051: in read_bytes
+    return f.read()
+           ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <tests.test_utility_secure_publication.test_inventory_hash_reads_are_bounded.<locals>.BoundedReader object at 0x0000023C7FDF8390>
+size = -1
+
+    def read(self, size=-1):
+>       assert 0 < size <= 1024 * 1024, "inventory reads must be bounded"
+E       AssertionError: inventory reads must be bounded
+E       assert 0 < -1
+
+tests\test_utility_secure_publication.py:137: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_utility_secure_publication.py::test_inventory_hash_reads_are_bounded[]
+FAILED tests/test_utility_secure_publication.py::test_inventory_hash_reads_are_bounded[payload1]
+2 failed, 28 deselected in 0.23s
+

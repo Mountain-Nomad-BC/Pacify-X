@@ -1,0 +1,1751 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+________________ test_input_commands_load_json_before_dispatch ________________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-6kjryawm/pytest-of-Ben/pytest-0/test_input_commands_load_json_0')
+
+    def test_input_commands_load_json_before_dispatch(tmp_path):
+        payload = {"fixture": [1, "unchanged"]}
+        source = tmp_path / "input.json"
+        source.write_text(json.dumps(payload), encoding="utf-8")
+        cases = [
+            (["declared-suite", "plan", "--kind", "skill", "--id", "fixture"], "runtime.declared_suite.plan_outcome"),
+            (["declared-suite", "run-script", "--id", "fixture"], "runtime.declared_suite.run_script_outcome"),
+            (["metacognitive", "run", "--operation", "fixture"], "runtime.metacognitive_evolution.facade.run_operation"),
+            (["scheduling", "simulate"], "runtime.capability_scheduler.simulate_schedule"),
+        ]
+        for command, operation in cases:
+            with patch(operation, return_value={"valid": True}) as dispatched:
+                with redirect_stdout(StringIO()):
+>                   status = main(["--root", str(tmp_path), *command, "--input", str(source)])
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_cli_commands.py:1307: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+argv = ['--root', 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-6kjryawm\\pytest-of-Ben\\pytest-0\\test_input_commands_load_json_0', 'declared-suite', 'plan', '--kind', 'skill', ...]
+
+    def main(argv: list[str] | None = None) -> int:
+        from time import monotonic
+        args = parser().parse_args(argv)
+        orchestration_lock: object | None = None
+        previous_orchestration_owner: str | None = None
+        release_stage_claim: dict[str, object] | None = None
+        release_stage_finish_deferred = False
+        try:
+            from .paths import framework_root
+    
+            root = args.root or framework_root()
+            orchestration_lock, previous_orchestration_owner = (
+                _claim_test_orchestration_single_flight(root, args)
+            )
+            if args.command == "plan-readiness":
+                from .plan_registry import readiness_report
+    
+                output = readiness_report(root)
+            elif args.command == "plan-waves":
+                from .plan_registry import wave_report
+    
+                output = wave_report(root)
+            elif args.command == "plan-start":
+                from .plan_registry import begin_plan_campaign
+    
+                output = begin_plan_campaign(root)
+            elif args.command == "plan-foundation":
+                from .plan_registry import foundation_report, register_foundation_readiness
+    
+                output = (register_foundation_readiness(root, reference_root=args.reference_root,
+                    git_deferral_authority=args.git_deferral_authority)
+                    if args.register_readiness else foundation_report(root, reference_root=args.reference_root))
+            elif args.command == "plan-corpus":
+                from .plan_registry import admit_current_corpus, inventory_current_corpus
+    
+                output = (admit_current_corpus(args.reference_root, root) if args.admit
+                          else inventory_current_corpus(args.reference_root))
+            elif args.command == "plan-requirements":
+                from .plan_registry import admit_current_requirement_trace, requirement_report
+    
+                if args.admit:
+                    if not all([args.trace, args.candidate_matrix, args.routing, args.trace_sha256, args.matrix_sha256]):
+                        raise ValueError("requirement admission needs exact trace, candidate matrix, routing and source hashes")
+                    output = admit_current_requirement_trace(root, trace_path=args.trace,
+                        candidate_path=args.candidate_matrix, routing_path=args.routing,
+                        trace_sha256=args.trace_sha256, candidate_sha256=args.matrix_sha256)
+                else:
+                    output = requirement_report(root)
+            elif args.command == "processing-order":
+                from .release_campaign import (
+                    apply_release_identity,
+                    claim_release_stage,
+                    clear_release_identity,
+                    finish_release_stage,
+                    release_campaign_status,
+                )
+                from .test_profiles import (
+                    begin_repair_phase,
+                    initialize_project_repair_campaign,
+                    reopen_invalid_repair_campaign,
+                    reopen_pre_freeze_repair_campaign,
+                    register_repair_findings,
+                    resolve_repair_findings,
+                    close_repair_intake,
+                    freeze_repair_campaign,
+                    repair_campaign_status,
+                    require_processing_stage,
+                )
+    
+                processing_root = args.project or root
+                if args.action in {"succession-status", "succession-recover"}:
+                    from .project_revision_succession import SuccessionLedger
+                    ledger = SuccessionLedger(processing_root)
+                    if args.action == "succession-status":
+                        output = ledger.status()
+                    else:
+                        if not args.admission_event_id:
+                            raise ValueError("succession-recover requires --admission-event-id")
+                        output = ledger.recover(admission_event_id=args.admission_event_id)
+                elif args.action == "initialize":
+                    if args.project is None:
+                        raise ValueError("processing-order initialize requires --project")
+                    output = initialize_project_repair_campaign(processing_root)
+                elif args.action == "begin-repair":
+                    if args.project is None or not args.admission_event_id:
+                        raise ValueError(
+                            "processing-order begin-repair requires --project and --admission-event-id"
+                        )
+                    output = begin_repair_phase(
+                        processing_root, admission_event_id=args.admission_event_id
+                    )
+                elif args.action == "reopen":
+                    if args.project is None or not args.admission_event_id or not args.finding:
+                        raise ValueError(
+                            "processing-order reopen requires --project, --admission-event-id, and --finding"
+                        )
+                    output = reopen_invalid_repair_campaign(
+                        processing_root,
+                        finding_ids=args.finding,
+                        admission_event_id=args.admission_event_id,
+                    )
+                elif args.action == "reopen-pre-freeze":
+                    if args.project is None or not args.admission_event_id or not args.finding:
+                        raise ValueError(
+                            "processing-order reopen-pre-freeze requires --project, --admission-event-id, and --finding"
+                        )
+                    output = reopen_pre_freeze_repair_campaign(
+                        processing_root,
+                        finding_ids=args.finding,
+                        admission_event_id=args.admission_event_id,
+                    )
+                elif args.action == "resolve-findings":
+                    if args.project is None or not args.admission_event_id or not args.resolution:
+                        raise ValueError("processing-order resolve-findings requires --project, --admission-event-id, and --resolution FINDING=EVIDENCE")
+                    resolutions = {}
+                    for item in args.resolution:
+                        finding, separator, evidence = item.partition("=")
+                        if not separator or not finding or not evidence or finding in resolutions:
+                            raise ValueError("each --resolution must be a unique FINDING=EVIDENCE pair")
+                        resolutions[finding] = evidence
+                    output = resolve_repair_findings(
+                        processing_root, evidence_by_finding=resolutions,
+                        admission_event_id=args.admission_event_id,
+                    )
+                elif args.action == "register-findings":
+                    if args.project is None or not args.admission_event_id or not args.finding:
+                        raise ValueError(
+                            "processing-order register-findings requires --project, --admission-event-id, and --finding"
+                        )
+                    output = register_repair_findings(
+                        processing_root,
+                        finding_ids=args.finding,
+                        admission_event_id=args.admission_event_id,
+                    )
+                elif args.action == "close-intake":
+                    if args.project is None or not args.admission_event_id or not args.authority:
+                        raise ValueError(
+                            "processing-order close-intake requires --project, --admission-event-id, and --authority"
+                        )
+                    output = close_repair_intake(
+                        processing_root,
+                        admission_event_id=args.admission_event_id,
+                        closure_authority=args.authority,
+                    )
+                elif args.action == "freeze-repair":
+                    if args.project is None or not args.admission_event_id or not args.evidence:
+                        raise ValueError(
+                            "processing-order freeze-repair requires --project, --admission-event-id, and --evidence"
+                        )
+                    output = freeze_repair_campaign(
+                        processing_root,
+                        admission_event_id=args.admission_event_id,
+                        evidence_path=args.evidence,
+                    )
+                elif args.action == "check":
+                    if not args.stage:
+                        raise ValueError("processing-order check requires --stage")
+                    output = require_processing_stage(processing_root, args.stage)
+                elif args.action == "release-status":
+                    output = release_campaign_status(processing_root, verify_source=True)
+                elif args.action == "clear-release-identity":
+                    if not args.campaign_id:
+                        raise ValueError("clear-release-identity requires --campaign-id")
+                    output = clear_release_identity(
+                        processing_root, campaign_id=args.campaign_id
+                    )
+                elif args.action == "apply-release-identity":
+                    output = apply_release_identity(processing_root, source_freeze_reference=json.loads(args.source_freeze_reference) if args.source_freeze_reference else None)
+                elif args.action == "claim-release-stage":
+                    if not args.release_stage:
+                        raise ValueError("claim-release-stage requires --release-stage")
+                    output = claim_release_stage(processing_root, args.release_stage)
+                elif args.action == "finish-release-stage":
+                    if not args.release_stage or not args.claim_id or not args.result:
+                        raise ValueError(
+                            "finish-release-stage requires --release-stage, --claim-id, and --result"
+                        )
+                    output = finish_release_stage(
+                        processing_root,
+                        stage=args.release_stage,
+                        claim_id=args.claim_id,
+                        passed=args.result == "passed",
+                    )
+                else:
+                    output = repair_campaign_status(processing_root)
+            elif args.command == "validate":
+                from .release_campaign import claim_release_stage
+                from .test_profiles import require_processing_stage
+                from .registry import validate_registry
+    
+                from .release_campaign import release_state_relative
+    
+                release_state = root / release_state_relative(root)
+                # Source certification owns an ordered, one-shot validate stage.
+                # An installed wheel has no source campaign pointer and its public
+                # ``validate`` command must remain a read-only registry check.
+                if release_state.is_file():
+                    require_processing_stage(root, "validate")
+                    release_stage_claim = claim_release_stage(root, "validate")
+                output = validate_registry(root)
+                try:
+                    from scripts.build_completion_status import build as build_completion_status
+    
+                    completion = build_completion_status(root)
+                    operational_state = {
+                        "known": True,
+                        "operationally_complete": completion.get("operationally_complete") is True,
+                        "certified": completion.get("certified") is True,
+                        "blocking_reasons": list(completion.get("blocking_reasons", ())),
+                    }
+                except (
+                    ImportError,
+                    OSError,
+                    ValueError,
+                    PermissionError,
+                    json.JSONDecodeError,
+                ) as error:
+                    operational_state = {
+                        "known": False,
+                        "operationally_complete": False,
+                        "certified": False,
+                        "blocking_reasons": [
+                            f"completion projection unavailable: {type(error).__name__}: {error}"
+                        ],
+                    }
+                output = {
+                    **output,
+                    "validation_scope": "registry structure and declared contracts only",
+                    "operational_state": operational_state,
+                    "certification_claim": False,
+                    "limitations": [
+                        "valid=true does not mean the product is operationally complete, release-ready, or certified",
+                        "use doctor --require operable/ready/certification-ready for the corresponding host contract",
+                    ],
+                }
+            elif args.command == "visibility":
+                if args.action == "routes":
+                    from .operational_visibility import validate_route_registry
+    
+                    output = validate_route_registry(root)
+                elif args.action == "coverage":
+                    from .operation_coverage import reconcile_operation_coverage
+    
+                    health = args.health
+                    if health is not None and not health.is_absolute():
+                        health = root / health
+                    output = reconcile_operation_coverage(
+                        root,
+                        health_snapshot=health,
+                        evidence_dir=args.evidence_dir,
+                        max_age_seconds=args.max_age_seconds,
+                    )
+                else:
+                    from .operational_event_bus import OperationalEventBus
+    
+                    if args.bus_root is None:
+                        raise ValueError("visibility publish requires --bus-root")
+                    raw = sys.stdin.buffer.read(4 * 1024 * 1024 + 1)
+                    if len(raw) > 4 * 1024 * 1024:
+                        raise ValueError("operation ingress exceeds 4 MiB")
+                    document = json.loads(raw.decode("utf-8"))
+                    if (
+                        not isinstance(document, dict)
+                        or document.get("schema_version") != "px.operation-batch/1.0"
+                        or not isinstance(document.get("events"), list)
+                        or not all(isinstance(event, dict) for event in document["events"])
+                    ):
+                        raise ValueError("operation ingress batch is invalid")
+                    bus_root = args.bus_root
+                    if not bus_root.is_absolute():
+                        bus_root = root / bus_root
+                    bus_root = bus_root.resolve()
+                    allowed_root = bus_root.parent
+                    allowed_root.mkdir(parents=True, exist_ok=True)
+                    receipts = OperationalEventBus(
+                        root, bus_root, allowed_root
+                    ).publish_batch(document["events"], link_current_head=True)
+                    output = {
+                        "valid": True,
+                        "schema_version": "px.operation-ingress-result/1.0",
+                        "published": len(receipts),
+                        "receipts": receipts,
+                    }
+            elif args.command == "health":
+                from .health_model import (
+                    assess_health_report,
+                    health_catalog,
+                    project_health_for_extension,
+                )
+    
+                if args.health_action == "catalog":
+                    output = health_catalog(root)
+                else:
+                    claims_path = args.claims
+                    if not claims_path.is_absolute():
+                        claims_path = root / claims_path
+                    document = json.loads(claims_path.read_text(encoding="utf-8"))
+                    if isinstance(document, dict) and set(document) == {"claims"}:
+                        claims = document["claims"]
+                    else:
+                        claims = document
+                    if not isinstance(claims, list) or not all(
+                        isinstance(claim, dict) for claim in claims
+                    ):
+                        raise ValueError("health claims must be an array of objects")
+                    output = assess_health_report(root, claims, evaluated_at=args.at)
+                    if args.extension_projection:
+                        output = project_health_for_extension(root, output)
+            elif args.command == "doctor":
+                from .px_doctor import render_doctor_human, run_px_doctor
+    
+                health = args.health
+                if health is not None and not health.is_absolute():
+                    health = root / health
+                claims = None
+                if args.health_claims is not None:
+                    claims_path = args.health_claims
+                    if not claims_path.is_absolute():
+                        claims_path = root / claims_path
+                    claims_document = json.loads(claims_path.read_text(encoding="utf-8"))
+                    claims = (
+                        claims_document.get("claims")
+                        if isinstance(claims_document, dict)
+                        else claims_document
+                    )
+                    if not isinstance(claims, list) or not all(
+                        isinstance(claim, dict) for claim in claims
+                    ):
+                        raise ValueError("doctor health claims must be an array of objects")
+                output = run_px_doctor(
+                    root,
+                    health_snapshot=health,
+                    health_claims=claims,
+                    max_age_seconds=args.max_age_seconds,
+                    receipt_dir=args.write_receipt,
+                )
+                requirements = {
+                    "syntax": bool(output["valid"]),
+                    "operable": bool(output["operable"]),
+                    "ready": bool(output["ready"]),
+                    "certification-ready": bool(output["certification_ready"]),
+                }
+                output["requested_contract"] = args.require
+                output["contract_satisfied"] = requirements[args.require]
+                output["_exit_code"] = 0 if requirements[args.require] else 2
+                if args.format == "human":
+                    output["_human_output"] = render_doctor_human(output)
+            elif args.command == "lifecycle":
+                from .engineering_lifecycle import lifecycle_status
+    
+                status = lifecycle_status(root, args.project)
+                if args.action == "status":
+                    output = status
+                else:
+                    output = {
+                        "valid": status["valid"],
+                        "complete": status["complete"],
+                        "next_stage": status["next_stage"],
+                        "next_stage_contract": status["next_stage_contract"],
+                        "remaining": [
+                            item for item in status["checks"] if not item["complete"]
+                        ],
+                        "metadata_only": True,
+                    }
+            elif args.command == "resources":
+                from .resource_lifecycle import ResourceManager, resource_status
+    
+                ledger = args.ledger if args.ledger.is_absolute() else root / args.ledger
+                if args.resources_action == "status":
+                    storage_path = args.storage_path
+                    if storage_path is not None and not storage_path.is_absolute():
+                        storage_path = root / storage_path
+                    output = resource_status(ledger, storage_path=storage_path)
+                else:
+                    output = ResourceManager(ledger).reconcile(apply=args.apply)
+            elif args.command == "gremlin":
+                output = _gremlin_command(args)
+            elif args.command == "recovery":
+                from .recovery import RecoveryConfiguration, RecoveryCoordinator
+                from .resource_lifecycle import ResourceManager
+    
+                project = (
+                    args.project if args.project.is_absolute() else root / args.project
+                )
+                states = tuple(
+                    path if path.is_absolute() else project / path for path in args.state
+                )
+                wal_targets = tuple(
+                    (path if path.is_absolute() else project / path, project)
+                    for path in args.wal
+                )
+                resource_reconcilers = ()
+                if args.ledger is not None:
+                    ledger = (
+                        args.ledger if args.ledger.is_absolute() else project / args.ledger
+                    )
+                    manager = ResourceManager(ledger)
+                    resource_reconcilers = (lambda apply: manager.reconcile(apply=apply),)
+                output = RecoveryCoordinator(
+                    RecoveryConfiguration(
+                        project.resolve(),
+                        wal_targets=wal_targets,
+                        durable_state_paths=states,
+                        resource_reconcilers=resource_reconcilers,
+                    )
+                ).reconcile(apply=args.apply)
+            elif args.command == "hardware":
+                from .hardware_routing import (
+                    BenchmarkEvidence,
+                    WorkloadKind,
+                    WorkloadProfile,
+                    discover_hardware,
+                    hardware_report,
+                    route_workload,
+                )
+                from .work_admission import RuntimeWorkPlane
+    
+                probe_external = not args.no_external_probe
+                probe_libraries = not args.no_library_probe
+                def hardware_operation():
+                    if args.hardware_action == "report":
+                        return hardware_report(
+                            probe_external=probe_external,
+                            probe_libraries=probe_libraries,
+                        )
+                    profile = discover_hardware(
+                        probe_external=probe_external,
+                        probe_libraries=probe_libraries,
+                    )
+                    benchmark = (
+                        BenchmarkEvidence(
+                            **json.loads(args.benchmark.read_text(encoding="utf-8"))
+                        )
+                        if args.benchmark
+                        else None
+                    )
+                    decision = route_workload(
+                        WorkloadProfile(
+                            kind=WorkloadKind(args.kind),
+                            item_count=args.items,
+                            total_bytes=args.bytes,
+                            batchable=args.batchable,
+                            estimated_device_bytes=args.estimated_device_bytes,
+                            operation_id=args.operation_id,
+                        ),
+                        profile,
+                        benchmark=benchmark,
+                        requested_device=args.device,
+                    )
+                    return {
+                        "valid": True,
+                        "hardware_fingerprint": profile.fingerprint,
+                        "routing_decision": asdict(decision),
+                        "probe_errors": profile.probe_errors,
+                    }
+                hardware_input = {
+                    "action": args.hardware_action,
+                    "external": probe_external,
+                    "libraries": probe_libraries,
+                    "kind": getattr(args, "kind", None),
+                    "items": getattr(args, "items", None),
+                    "bytes": getattr(args, "bytes", None),
+                    "device": getattr(args, "device", None),
+                    "benchmark_sha256": hashlib.sha256(args.benchmark.read_bytes()).hexdigest()
+                    if getattr(args, "benchmark", None)
+                    else None,
+                }
+                hardware_work = RuntimeWorkPlane(root).execute(
+                    f"hardware.cli.{args.hardware_action}",
+                    hardware_operation,
+                    reason="explicit hardware CLI request",
+                    input_fingerprint=hardware_input,
+                    domains=("hardware", "runtime"),
+                    lane="light",
+                    cache_seconds=60 if args.hardware_action == "report" else 0,
+                    timeout_seconds=10,
+                )
+                output = {**hardware_work["result"], "work_admission": hardware_work["admission"]}
+            elif args.command == "benchmark":
+                from .benchmark_operations import (
+                    evaluate_preflight,
+                    freeze_execution_profile,
+                    matched_control_comparison,
+                    verify_frozen_profile,
+                )
+    
+                if args.benchmark_action == "freeze":
+                    profile = json.loads(args.profile.read_text(encoding="utf-8"))
+                    frozen = freeze_execution_profile(profile)
+                    valid, reasons = verify_frozen_profile(frozen)
+                    output = {"valid": valid, "profile": frozen, "errors": reasons}
+                elif args.benchmark_action == "preflight":
+                    profile = json.loads(args.profile.read_text(encoding="utf-8"))
+                    checks = json.loads(args.checks.read_text(encoding="utf-8"))
+                    decision = evaluate_preflight(profile, checks)
+                    output = {"valid": decision.scoreable, **asdict(decision)}
+                else:
+                    on_profile = json.loads(args.on_profile.read_text(encoding="utf-8"))
+                    off_profile = json.loads(args.off_profile.read_text(encoding="utf-8"))
+                    output = matched_control_comparison(on_profile, off_profile)
+            elif args.command == "placement":
+                from .execution_placement import (
+                    decide_observed_placement,
+                    decide_placement,
+                    observe_workload,
+                    observed_promotion_gate,
+                    production_promotion_gate,
+                    promotion_gate,
+                    publish_placement_artifact,
+                    reusable_pattern_gate,
+                )
+    
+                payload = json.loads(args.input.read_text(encoding="utf-8"))
+                if args.placement_action == "observe":
+                    output = observe_workload(**payload)
+                elif args.placement_action == "decide":
+                    output = (
+                        decide_observed_placement(**payload)
+                        if "observation" in payload
+                        else decide_placement(**payload)
+                    )
+                    if "observation" not in payload:
+                        output["integration_status"] = "unobserved-advisory-only"
+                elif args.placement_action == "promote":
+                    decision = payload.pop("decision")
+                    output = (
+                        observed_promotion_gate(decision, **payload)
+                        if decision.get("observed_workload") is True
+                        else promotion_gate(decision, **payload)
+                    )
+                elif args.placement_action == "production":
+                    tier3 = payload.pop("tier3")
+                    output = production_promotion_gate(tier3, **payload)
+                else:
+                    tier4 = payload.pop("tier4")
+                    output = reusable_pattern_gate(tier4, **payload)
+                output["artifact"] = publish_placement_artifact(root, output)
+            elif args.command == "assurance":
+                from .behavioral_assurance import (
+                    FailureSignals,
+                    assurance_score,
+                    attribute_failure,
+                )
+    
+                if args.assurance_action == "attribute":
+                    signals = json.loads(args.signals.read_text(encoding="utf-8"))
+                    output = {
+                        "valid": True,
+                        **attribute_failure(FailureSignals(**signals)),
+                    }
+                else:
+                    axes = json.loads(args.axes.read_text(encoding="utf-8"))
+                    result = assurance_score(axes, minimum_axis=args.minimum_axis)
+                    output = {"valid": result["admissible"], **result}
+            elif args.command == "contracts":
+                from .contracts import validate_contract_corpus, validate_instance
+    
+                if args.contracts_action == "status":
+                    output = validate_contract_corpus(root)
+                else:
+                    schema = (
+                        args.schema if args.schema.is_absolute() else root / args.schema
+                    )
+                    instance = json.loads(args.instance.read_text(encoding="utf-8"))
+                    validate_instance(instance, schema)
+                    output = {
+                        "valid": True,
+                        "schema": schema.resolve().as_posix(),
+                        "instance": args.instance.resolve().as_posix(),
+                    }
+            elif args.command == "integrations":
+                from .integration_registry import validate_integrations
+    
+                output = validate_integrations(root, smoke=args.action == "smoke")
+            elif args.command == "graphs":
+                from .graph_registry import validate_graph_artifacts
+    
+                output = validate_graph_artifacts(root)
+            elif args.command == "audit":
+                audit_hygiene = _prepare_certification_hygiene(
+                    root, apply=args.apply_hygiene
+                )
+                if args.scope == "structure":
+                    from .structural_integrity import audit_structural_integrity
+    
+                    output = audit_structural_integrity(root)
+                elif args.scope == "licensing":
+                    from .licensing import validate_licensing, write_licensing_report
+    
+                    output = (
+                        write_licensing_report(root)
+                        if args.write_report
+                        else validate_licensing(root)
+                    )
+                else:
+                    from .release_audit import audit_framework
+    
+                    output = audit_framework(
+                        root, require_external_manifests=args.strict_external_evidence
+                    )
+                output["audit_hygiene"] = audit_hygiene
+                if args.summary:
+                    output = _summarize_audit(args.scope, output)
+            elif args.command == "gates":
+                from .gate_runner import finalize_gates, run_gates
+    
+                if args.gates_action == "run":
+                    output = run_gates(
+                        root, args.receipt_dir, args.gate or None, force=args.force
+                    )
+                else:
+                    output = finalize_gates(root, args.receipt_dir)
+            elif args.command == "process":
+                from .process_memory import record_process_candidate
+    
+                record = json.loads(args.record.read_text(encoding="utf-8"))
+                output = record_process_candidate(
+                    root, args.project, record, apply=args.apply
+                )
+            elif args.command == "research":
+                from .research_assimilation import validate_research_candidate
+    
+                record = json.loads(args.record.read_text(encoding="utf-8"))
+                output = validate_research_candidate(root, args.kind, record)
+            elif args.command == "startup":
+                from .startup import bounded_startup
+    
+                snapshot = bounded_startup(root, args.project)
+                output = {
+                    "valid": True,
+                    "capability_metadata_count": len(snapshot.capabilities),
+                    "policy_summary_count": len(snapshot.policy_summaries),
+                    "tools": dict(snapshot.tools),
+                    "models": list(snapshot.models),
+                    "project_profile": snapshot.project_profile,
+                    "skill_catalog_metadata_count": len(snapshot.skill_catalog_metadata),
+                    "hydrated_skill_bodies": list(snapshot.hydrated_skill_bodies),
+                    "tooling_assessment": {
+                        "schema_version": "1.0",
+                        "valid": True,
+                        "deferred": True,
+                        "reason": "project inventory is excluded from bounded startup",
+                        "command": "python -m runtime.cli tooling assess --project <path>",
+                        "read_only": True,
+                        "executed_changes": False,
+                    },
+                }
+            elif args.command == "tooling":
+                from .tool_recommendations import assess_project_tooling
+    
+                output = assess_project_tooling(root, args.project)
+            elif args.command == "classify":
+                from .classifier import classify_task
+    
+                output = {"valid": True, **asdict(classify_task(args.task))}
+            elif args.command == "select":
+                from .registry import skill_navigation_index
+                from .skill_navigator import navigate
+    
+                selected = navigate(
+                    args.goal,
+                    skill_navigation_index(root),
+                    {name: True for name in args.input},
+                    max_candidates=args.max_candidates,
+                    constraints={"max_risk": args.max_risk, "available_tools": args.tool}
+                    if args.tool
+                    else {"max_risk": args.max_risk},
+                    include_kinds=args.kind,
+                )
+                output = {
+                    "valid": True,
+                    "examined": selected.examined,
+                    "truncated": selected.truncated,
+                    "reason": selected.reason,
+                    "index_revision": selected.index_revision,
+                    "candidates": [asdict(item) for item in selected.candidates],
+                    "excluded": [
+                        {"capability_id": capability_id, "reason": reason}
+                        for capability_id, reason in selected.excluded
+                    ],
+                }
+            elif args.command == "working-set":
+                from .registry import skill_navigation_index
+                from .skill_navigator import select_working_set
+    
+                selected = select_working_set(args.goal, skill_navigation_index(root))
+                output = {"valid": bool(selected.capability_ids), **asdict(selected)}
+            elif args.command == "route":
+                from .capability_routing import as_jsonable, route_task
+                from .registry import skill_discovery_sources, skill_navigation_index
+    
+                canonical = {
+                    item.capability_id: item for item in skill_navigation_index(root)
+                }
+                routed = route_task(
+                    args.task,
+                    skill_discovery_sources(root),
+                    project=args.project,
+                    constraints=args.constraint,
+                    max_risk=args.max_risk,
+                    canonical_records=canonical,
+                )
+                output = {"valid": routed.package.complete, **as_jsonable(routed)}
+            elif args.command == "hydrate":
+                from .lazy_loader import LazySkillLoader
+    
+                loader = LazySkillLoader.from_catalog(root)
+                selected = loader.hydrate(
+                    args.skill, include_references=args.include_references
+                )
+                output = {
+                    "valid": True,
+                    "skill": selected.capability_id,
+                    "body": selected.body,
+                    "references": [
+                        {"path": path, "content": content}
+                        for path, content in selected.references
+                    ],
+                    "bytes_loaded": selected.bytes_loaded,
+                    "active_ids": list(loader.active_ids),
+                    "release": "process_exit_releases_hydrated_context",
+                }
+            elif args.command == "skill-query":
+                from .native_skills import query_skills
+    
+                output = {
+                    "valid": True,
+                    **query_skills(
+                        root,
+                        args.goal,
+                        skill_id=args.skill_id,
+                        domains=args.domain or ("px-standard",),
+                        grants=args.grant,
+                        limit=args.limit,
+                    ),
+                }
+            elif args.command == "skill-hydrate":
+                from .native_skills import hydrate_skill
+    
+                output = {
+                    "valid": True,
+                    **hydrate_skill(
+                        root,
+                        args.skill,
+                        domains=args.domain or ("px-standard",),
+                        grants=args.grant,
+                    ),
+                }
+            elif args.command == "skill-compare":
+                from .native_skills import compare_skill
+    
+                output = {"valid": True, **compare_skill(root, args.skill)}
+            elif args.command == "skill-backup":
+                from .native_skills import restore_backup, verify_backup
+    
+                snapshot = root / ".px" / "preserved-skills" / "initial"
+                if args.restore_source:
+                    if args.destination is None:
+                        raise ValueError("--destination is required with --restore-source")
+                    output = {
+                        "valid": True,
+                        **restore_backup(snapshot, args.restore_source, args.destination),
+                    }
+                else:
+                    output = verify_backup(snapshot)
+            elif args.command == "skill-host-isolation":
+                from .global_skill_isolation import (
+                    isolate_global_skills,
+                    restore_global_skills,
+                )
+    
+                if args.action in {"restore-preview", "restore"}:
+                    output = restore_global_skills(
+                        root, apply=args.action == "restore"
+                    )
+                else:
+                    output = isolate_global_skills(
+                        root,
+                        source=args.source,
+                        relocation_root=args.relocation_root,
+                        apply=args.action == "apply",
+                    )
+            elif args.command == "commission":
+                from .commissioning import commission
+    
+                result = commission(
+                    args.project,
+                    args.mode,
+                    apply=args.apply,
+                    source_root=root,
+                    questionnaire=args.questionnaire,
+                )
+                output = result
+            elif args.command == "intake":
+                from .intake import inspect_existing_project
+    
+                output = {"valid": True, **inspect_existing_project(args.project)}
+            elif args.command == "source-intake":
+                from .intake_lifecycle import (
+                    close_intake,
+                    intake_status,
+                    open_intake,
+                    record_snapshot,
+                    require_closed_stable,
+                )
+    
+                if args.action == "status":
+                    output = {"valid": True, **intake_status(args.state_dir)}
+                elif args.action == "open":
+                    event = open_intake(
+                        args.state_dir,
+                        source_alias=args.source_alias,
+                        opened_by=args.actor or "",
+                    )
+                    output = {
+                        "valid": True,
+                        "event": event["event"],
+                        "sequence": event["sequence"],
+                        "status": "open",
+                    }
+                elif args.action == "snapshot":
+                    event = record_snapshot(
+                        args.source, args.state_dir, source_alias=args.source_alias
+                    )
+                    snapshot = event["snapshot"]
+                    output = {
+                        "valid": True,
+                        "event": "snapshot",
+                        "sequence": event["sequence"],
+                        **{
+                            key: snapshot[key]
+                            for key in ("file_count", "byte_count", "tree_sha256")
+                        },
+                    }
+                elif args.action == "close":
+                    event = close_intake(
+                        args.source,
+                        args.state_dir,
+                        source_alias=args.source_alias,
+                        approved_by=args.actor or "",
+                        minimum_stability_seconds=args.minimum_stability_seconds,
+                    )
+                    snapshot = event["accepted_snapshot"]
+                    output = {
+                        "valid": True,
+                        "event": "close",
+                        "sequence": event["sequence"],
+                        "status": "closed",
+                        **{
+                            key: snapshot[key]
+                            for key in ("file_count", "byte_count", "tree_sha256")
+                        },
+                    }
+                else:
+                    snapshot = require_closed_stable(
+                        args.source, args.state_dir, source_alias=args.source_alias
+                    )
+                    output = {
+                        "valid": True,
+                        "status": "closed_stable",
+                        **{
+                            key: snapshot[key]
+                            for key in ("file_count", "byte_count", "tree_sha256")
+                        },
+                    }
+            elif args.command == "project-map":
+                from .project_intelligence import (
+                    build_project_map,
+                    diff_project_maps,
+                    project_map_status,
+                    validate_project_map,
+                )
+                from .project_map_retrieval import query_project_map
+    
+                if args.project_map_action == "build":
+                    output = build_project_map(
+                        args.project,
+                        output_dir=args.output_dir,
+                        max_files=args.max_files,
+                        max_depth=args.max_depth,
+                        max_bytes=args.max_bytes,
+                        max_text_bytes=args.max_text_bytes,
+                        incremental=not args.no_incremental,
+                    )
+                elif args.project_map_action == "validate":
+                    output = validate_project_map(args.project, check_freshness=args.fresh)
+                elif args.project_map_action == "status":
+                    output = project_map_status(args.project)
+                elif args.project_map_action == "query":
+                    output = query_project_map(
+                        args.project,
+                        args.query,
+                        top_k=args.top_k,
+                        kinds=args.kind,
+                        languages=args.language,
+                        path_prefix=args.path_prefix,
+                        relation_depth=args.relation_depth,
+                        max_hydration_files=args.max_hydration_files,
+                    )
+                elif args.project_map_action == "impact":
+                    from .project_impact import analyze_project_impact
+    
+                    output = analyze_project_impact(
+                        args.project,
+                        args.target,
+                        direction=args.direction,
+                        max_depth=args.max_depth,
+                        max_nodes=args.max_nodes,
+                        require_fresh=not args.allow_stale,
+                    )
+                else:
+                    output = diff_project_maps(args.left, args.right)
+            elif args.command == "profiles":
+                from .profiles import validate_profile_set
+    
+                output = validate_profile_set(root / "bootstrap" / "profiles")
+            elif args.command == "test-section":
+                from .test_profiles import resolve_test_section, section_status
+    
+                if args.action == "status":
+                    output = section_status(root)
+                else:
+                    if not args.name:
+                        raise ValueError("test section name is required for show or run")
+                    section_started = monotonic() if args.action == "run" else None
+                    output = resolve_test_section(root, args.name)
+                    if args.action == "run":
+                        from .section_scheduler import run_section
+                        output = run_section(root, output, args.name, section_started)
+            elif args.command == "test-profile":
+                from uuid import uuid4
+    
+                from .resource_lifecycle import ResourceManager
+                from .test_profiles import resolve_test_profile
+                from .test_runner import run_test_command
+    
+                output = resolve_test_profile(root, args.name)
+                if args.action == "run":
+                    import os
+    
+                    if args.name in {"full", "release"}:
+                        from .release_campaign import claim_release_stage
+                        from .test_profiles import require_processing_stage
+                        from .test_profiles import (
+                            cross_group_certification,
+                            group_status,
+                            section_status,
+                        )
+    
+                        require_processing_stage(root, "full_profile")
+                        release_stage_claim = claim_release_stage(root, "full_profile")
+                        gate = section_status(root)
+                        if not gate["valid"]:
+                            stale = [
+                                row["section"]
+                                for row in gate["sections"]
+                                if not row["current"]
+                            ]
+                            raise ValueError(
+                                "whole certification requires current section receipts: "
+                                + ", ".join(stale)
+                            )
+                        groups = group_status(root)
+                        if not groups["valid"]:
+                            group_refresh = _refresh_stale_groups_for_full_profile(
+                                root, timeout_seconds=output["timeout_seconds"]
+                            )
+                            groups = group_refresh["status"]
+                            output["group_refresh"] = group_refresh
+                        coexistence = cross_group_certification(root)
+                        output["certification_mode"] = (
+                            "current_group_receipts_plus_cross_group"
+                        )
+                        output["group_status"] = groups
+                        output["command"] = coexistence["command"]
+                        output["timeout_seconds"] = coexistence["timeout_seconds"]
+                        output["environment"].update(coexistence["environment"])
+    
+                        output["certification_hygiene"] = _prepare_certification_hygiene(
+                            root, apply=True
+                        )
+    
+                    environment = dict(os.environ)
+                    environment.update(output["environment"])
+                    run_id = f"test-profile-{args.name}-{uuid4().hex}"
+                    resource_manager = ResourceManager(
+                        root
+                        / ".agentic_engineering_os_px"
+                        / "resource-lifecycle"
+                        / "ledger.json"
+                    )
+                    execution = run_test_command(
+                        output["command"],
+                        cwd=root,
+                        environment=environment,
+                        timeout_seconds=output["timeout_seconds"],
+                        resource_manager=resource_manager,
+                        run_id=run_id,
+                        lane_id=args.name,
+                        manage_process_temp=True,
+                    )
+                    output = {
+                        **output,
+                        **execution,
+                        "profile_budget_seconds": output["timeout_seconds"],
+                    }
+                    if args.name in {"full", "release"}:
+                        failed_groups = list(
+                            output.get("group_refresh", {}).get("failed_groups", [])
+                        )
+                        if failed_groups:
+                            output["valid"] = False
+                            output.setdefault("errors", []).append(
+                                "complete stale-group failure denominator: "
+                                + ", ".join(failed_groups)
+                            )
+            elif args.command == "test-group":
+                from concurrent.futures import ThreadPoolExecutor, as_completed
+                from uuid import uuid4
+                import os
+    
+                from .resource_lifecycle import ResourceManager
+                from .test_profiles import (
+                    group_receipt,
+                    group_status,
+                    resolve_test_group,
+                    resolve_test_groups,
+                    write_group_receipt,
+                )
+                from .test_runner import run_test_command
+    
+                if args.workers < 1 or args.workers > 3:
+                    raise ValueError("test-group workers must be between 1 and 3")
+                if args.action == "status":
+                    output = group_status(root)
+                elif args.action == "show":
+                    if not args.name:
+                        output = {
+                            "schema_version": "px.test-groups/1.0",
+                            "groups": resolve_test_groups(root),
+                        }
+                    else:
+                        output = resolve_test_group(root, args.name)
+                else:
+                    from .test_profiles import MANAGED_PROJECT_MARKER
+    
+                    if (root / MANAGED_PROJECT_MARKER).is_file():
+                        _require_claimed_full_profile_campaign(root)
+                    if args.action == "run":
+                        if not args.name:
+                            raise ValueError("test group name is required for run")
+                        selected = [resolve_test_group(root, args.name)]
+                    else:
+                        current = {
+                            row["group"]: row for row in group_status(root)["groups"]
+                        }
+                        selected = [
+                            group
+                            for group in resolve_test_groups(root)
+                            if current[group["group"]]["current"] is not True
+                        ]
+    
+                    certification_hygiene = None
+                    if any(group["group"] == "release-audit" for group in selected):
+                        certification_hygiene = _prepare_certification_hygiene(
+                            root, apply=True
+                        )
+    
+                    manager = ResourceManager(
+                        root / ".agentic_engineering_os_px/resource-lifecycle/ledger.json"
+                    )
+    
+                    def execute_group(group):
+                        if group.get("index_current") is not True:
+                            raise ValueError(
+                                f"test group index is stale for {group['group']}; run python scripts/build_test_group_index.py --admission-event-id <current-admission-event-id>"
+                            )
+                        environment = dict(os.environ)
+                        environment.update(group["environment"])
+                        execution = run_test_command(
+                            group["command"],
+                            cwd=root,
+                            environment=environment,
+                            timeout_seconds=group["timeout_seconds"],
+                            resource_manager=manager,
+                            run_id=f"test-group-{group['group']}-{uuid4().hex}",
+                            lane_id=f"group:{group['group']}",
+                            disk_consumption_limit_bytes=int(
+                                group["disk_consumption_limit_bytes"]
+                            ),
+                            manage_process_temp=True,
+                        )
+                        receipt = group_receipt(group, execution)
+                        path = write_group_receipt(root, receipt)
+                        return {
+                            **group,
+                            **execution,
+                            "group_receipt": receipt,
+                            "receipt_path": path.as_posix(),
+                        }
+    
+                    def refresh_completion_projection() -> dict[str, object]:
+                        # The completion projection summarizes gate receipts.  Refresh it
+                        # immediately before the group that verifies it, after all earlier
+                        # serial receipts are settled, and once more after that group's own
+                        # receipt is published.  This avoids a self-referential stale
+                        # snapshot without weakening the equality assertion.
+                        from scripts.build_completion_status import write
+    
+                        projection = write(root)
+                        return {
+                            "path": "registry/completion_status.json",
+                            "complete": bool(projection.get("complete")),
+                            "certified": bool(projection.get("certified")),
+                            "blocking_reason_count": len(
+                                projection.get("blocking_reasons", ())
+                            ),
+                        }
+    
+                    safe = [group for group in selected if group["parallel_safe"]]
+                    serial = [group for group in selected if not group["parallel_safe"]]
+                    results = []
+                    if safe:
+                        with ThreadPoolExecutor(
+                            max_workers=min(args.workers, len(safe)),
+                            thread_name_prefix="px-test-group",
+                        ) as pool:
+                            futures = {
+                                pool.submit(execute_group, group): group["group"]
+                                for group in safe
+                            }
+                            for future in as_completed(futures):
+                                results.append(future.result())
+                    completion_projection_refreshes = []
+                    for group in serial:
+                        if "tests/test_completion_status.py" in group["members"]:
+                            completion_projection_refreshes.append(
+                                {
+                                    "phase": "before-derived-integrity",
+                                    **refresh_completion_projection(),
+                                }
+                            )
+                        results.append(execute_group(group))
+                    if any(
+                        "tests/test_completion_status.py" in group["members"]
+                        for group in selected
+                    ):
+                        completion_projection_refreshes.append(
+                            {
+                                "phase": "after-derived-integrity-receipt",
+                                **refresh_completion_projection(),
+                            }
+                        )
+                    results.sort(key=lambda item: item["group"])
+                    output = {
+                        "schema_version": "px.test-group-run/1.0",
+                        "valid": all(item["valid"] for item in results),
+                        "workers": args.workers,
+                        "selected_count": len(selected),
+                        "parallel_count": len(safe),
+                        "serial_count": len(serial),
+                        "results": results,
+                        "status": group_status(root),
+                        "completion_projection_refreshes": completion_projection_refreshes,
+                    }
+                    if certification_hygiene is not None:
+                        output["certification_hygiene"] = certification_hygiene
+            elif args.command == "release":
+                from .release_artifacts import classify_tree
+                from .release_certification import (
+                    finalize_release,
+                    verify_release_certificate,
+                )
+                from .release_environment import validate_release_environment
+    
+                if args.release_action == "verify":
+                    output = verify_release_certificate(
+                        root, release=args.release, artifact_dir=args.artifact_dir
+                    )
+                elif args.release_action == "manifest":
+                    output = classify_tree(root)
+                elif args.release_action == "environment":
+                    output = validate_release_environment(root)
+                elif args.release_action == "readiness":
+                    from .certification_readiness import assess_certification_readiness
+    
+                    output = assess_certification_readiness(
+                        root,
+                        args.extension_root,
+                        python=args.python,
+                        node=args.node,
+                        npm=args.npm,
+                        browser=args.browser,
+                        vscode=args.vscode,
+                    )
+                elif args.release_action in {"preflight", "dry-run", "discover"}:
+                    from .release_preflight import (
+                        run_discovery,
+                        run_dry_run,
+                        run_preflight,
+                    )
+    
+                    if args.release_action == "preflight":
+                        from .release_campaign import claim_release_stage
+                        from .test_profiles import require_processing_stage
+    
+                        # Installed equivalence is a certification prerequisite, so
+                        # authoritative preflight cannot consume package before the
+                        # later install and installed-operational stages.  Claim the
+                        # one certify attempt here and retain a successful claim for
+                        # crash-resumable finalization below.
+                        require_processing_stage(root, "certify")
+                        release_stage_claim = claim_release_stage(root, "certify")
+                    if args.release_action == "preflight":
+                        output = run_preflight(
+                            root,
+                            release=args.release,
+                            artifact=args.artifact,
+                            deep=args.deep,
+                        )
+                        release_stage_finish_deferred = output.get("valid") is True
+                    elif args.release_action == "dry-run":
+                        output = run_dry_run(
+                            root, release=args.release, artifact=args.artifact
+                        )
+                    else:
+                        output = run_discovery(
+                            root, release=args.release, artifact=args.artifact
+                        )
+                else:
+                    from .release_campaign import (
+                        claim_release_stage,
+                        release_campaign_status,
+                    )
+                    from .test_profiles import require_processing_stage
+    
+                    require_processing_stage(root, "certify")
+                    release_status = release_campaign_status(root, verify_source=True)
+                    active_claim = release_status.get("active_claim")
+                    if (
+                        isinstance(active_claim, dict)
+                        and active_claim.get("stage") == "certify"
+                        and active_claim.get("claim_id")
+                        == release_status.get("stages", {})
+                        .get("certify", {})
+                        .get("claim_id")
+                    ):
+                        release_stage_claim = active_claim
+                    else:
+                        release_stage_claim = claim_release_stage(root, "certify")
+                    output = finalize_release(
+                        root,
+                        args.release,
+                        artifact_dir=args.artifact_dir,
+                        wheelhouse=args.wheelhouse,
+                        signing_key=args.signing_key,
+                    )
+            elif args.command == "brief":
+                from .commissioning import apply_project_brief
+    
+                output = apply_project_brief(
+                    args.project, args.questionnaire, source_root=root, apply=args.apply
+                )
+            elif args.command == "tool-intake":
+                from .tool_intake import record_tool_intake
+    
+                output = record_tool_intake(
+                    args.project,
+                    root,
+                    apply=args.apply if args.action == "record" else False,
+                    execute_scanners=args.execute_scanners,
+                    scanner_approval=args.approve_scanners,
+                    component_approval=args.approve_components,
+                    allowed_licenses=args.allow_license,
+                )
+            elif args.command == "project-check":
+                from .commissioning import project_check, rebind_commissioning_framework
+    
+                if args.rebind_framework:
+                    output = rebind_commissioning_framework(
+                        args.project, source_root=root, apply=args.apply
+                    )
+                elif args.apply:
+                    output = {
+                        "valid": False,
+                        "errors": ["--apply requires --rebind-framework"],
+                    }
+                else:
+                    output = project_check(args.project, source_root=root)
+            elif args.command == "specialties":
+                from .registry import load_json
+    
+                specialty_map = load_json(root / "registry" / "specialty_map.json")
+                categories = specialty_map["categories"]
+                if args.category:
+                    categories = [
+                        item for item in categories if item["id"] == args.category
+                    ]
+                output = {
+                    "valid": bool(categories),
+                    **{
+                        key: specialty_map[key]
+                        for key in (
+                            "loading_rule",
+                            "candidate_count",
+                            "active_candidate_count",
+                            "deferred_candidate_count",
+                            "framework_only_active",
+                        )
+                    },
+                    "categories": categories,
+                }
+                if not categories:
+                    output["errors"] = [f"unknown specialty category: {args.category}"]
+            elif args.command == "plan":
+                from .registry import skill_navigation_index
+                from .skill_navigator import navigate
+    
+                selected = navigate(
+                    args.goal,
+                    skill_navigation_index(root),
+                    {name: True for name in args.input},
+                )
+                output = {
+                    "valid": bool(selected.candidates),
+                    "goal": args.goal,
+                    "declared_effects": sorted(set(args.effect)),
+                    "candidate_bundle": [asdict(item) for item in selected.candidates],
+                    "activation_limit": 1,
+                    "unload_plan": "release the selected handler and task context after its checkpointed step",
+                    "errors": [] if selected.candidates else [selected.reason],
+                }
+            elif args.command == "review-candidate":
+                from .admission_controller import review_authoritative
+                from .exit_codes import decision_exit_code
+                from .trusted_evidence import load_evidence_request_file as load_json
+    
+                decision = review_authoritative(
+                    root, load_json(args.manifest), load_json(args.evidence)
+                )
+                output = {
+                    "valid": decision.accepted,
+                    **asdict(decision),
+                    "_exit_code": decision_exit_code(decision.disposition),
+                }
+            elif args.command == "evaluate-admission-claims":
+                from .admission_controller import (
+                    evaluate_claims as evaluate_admission_claims,
+                )
+                from .registry import load_json
+    
+                decision = evaluate_admission_claims(
+                    load_json(args.manifest), load_json(args.evidence)
+                )
+                output = {"valid": True, **asdict(decision)}
+            elif args.command == "authorize":
+                from .execution_contract import authorize_with_policy_evidence
+                from .registry import load_json
+    
+                active = load_json(root / "registry" / "capability_map.json")[
+                    "active_capabilities"
+                ]
+                request = load_json(args.request)
+                item = next(
+                    (
+                        record
+                        for record in active
+                        if record["id"] == request.get("capability_id")
+                    ),
+                    None,
+                )
+                if item is None:
+                    output = {
+                        "valid": False,
+                        "approved": False,
+                        "authoritative": False,
+                        "errors": ["capability is not active"],
+                    }
+                else:
+                    manifest = load_json(root / item["contract"])
+                    output = authorize_with_policy_evidence(root, manifest, request)
+                    output["valid"] = output["approved"]
+            elif args.command == "simulate-authorization":
+                from .execution_contract import (
+                    ExecutionRequest,
+                    PolicyDecision,
+                    simulate_authorization,
+                )
+                from .registry import load_json
+    
+                active = load_json(root / "registry" / "capability_map.json")[
+                    "active_capabilities"
+                ]
+                item = next(
+                    (record for record in active if record["id"] == args.capability), None
+                )
+                if item is None:
+                    output = {
+                        "valid": False,
+                        "approved": False,
+                        "authoritative": False,
+                        "errors": ["capability is not active"],
+                    }
+                else:
+                    manifest = load_json(root / item["contract"])
+                    effects = tuple(args.effect or ["read_local"])
+                    output = simulate_authorization(
+                        ExecutionRequest(
+                            args.capability,
+                            effects,
+                            args.timeout,
+                            args.max_tool_calls,
+                            args.idempotency_key,
+                        ),
+                        PolicyDecision(
+                            args.policy_allowed,
+                            effects if args.policy_allowed else (),
+                            args.approval_id,
+                        ),
+                        manifest,
+                    )
+                    output["valid"] = True
+            elif args.command == "verify-outcome":
+                from .exit_codes import decision_exit_code
+                from .outcome_verifier import verify_authoritative
+                from .trusted_evidence import load_evidence_request_file as load_json
+    
+                request = load_json(args.request)
+                output = verify_authoritative(root, request)
+                output["valid"] = output["verified"]
+                output["_exit_code"] = decision_exit_code(output["decision"])
+            elif args.command == "evaluate-outcome-claims":
+                from .outcome_verifier import evaluate_claims as evaluate_outcome_claims
+                from .registry import load_json
+    
+                request = load_json(args.request)
+                decision = evaluate_outcome_claims(
+                    request.get("postconditions", {}),
+                    request.get("evidence", []),
+                    policy_allowed=request.get("policy_allowed") is True,
+                    executor_claimed_complete=request.get("executor_claimed_complete")
+                    is True,
+                )
+                output = {"valid": True, **asdict(decision)}
+            elif args.command == "retry-decision":
+                from .config import load_startup_config
+                from .lifecycle import FailureRecord, decide_retry
+                from .registry import load_json
+    
+                data = load_json(args.failure)
+                previous = FailureRecord(
+                    data["task_id"],
+                    data.get("capability_id"),
+                    data["fingerprint"],
+                    int(data["attempt"]),
+                    tuple(data.get("evidence_ids", ())),
+                    data["message"],
+                )
+                config = load_startup_config(root / "bootstrap" / "startup.toml")
+                decision = decide_retry(
+                    previous,
+                    candidate_attempt=args.attempt,
+                    evidence_ids=args.evidence_id,
+                    max_retries=config.lifecycle.max_retries
+                    if args.max_retries is None
+                    else args.max_retries,
+                    require_new_evidence=config.lifecycle.retry_requires_new_evidence,
+                )
+                output = {"valid": decision.allowed, **asdict(decision)}
+            elif args.command == "workspace":
+                from .workspace_manager import (
+                    create_project,
+                    discover_projects,
+                    initialize_workspace,
+                    rebuild_workspace_projections,
+                    workspace_monitor,
+                    workspace_status,
+                )
+    
+                if args.workspace_action == "init":
+                    output = initialize_workspace(
+                        args.workspace, workspace_id=args.workspace_id, apply=args.apply
+                    )
+                elif args.workspace_action == "discover":
+                    output = discover_projects(
+                        args.workspace,
+                        source_root=root,
+                        apply=args.apply,
+                        max_files=args.max_files,
+                    )
+                elif args.workspace_action == "create-project":
+                    output = create_project(
+                        args.workspace, args.name, source_root=root, apply=args.apply
+                    )
+                elif args.workspace_action == "rebuild":
+                    output = rebuild_workspace_projections(args.workspace, apply=args.apply)
+                elif args.workspace_action == "monitor":
+                    output = workspace_monitor(args.workspace, source_root=root)
+                else:
+                    output = workspace_status(args.workspace, source_root=root)
+            elif args.command == "project":
+                from .workspace_manager import (
+                    activate_project,
+                    current_project,
+                    list_projects,
+                    release_project,
+                    renew_project,
+                    show_project,
+                    transition_project,
+                )
+    
+                if args.project_action == "activate":
+                    output = activate_project(
+                        args.workspace,
+                        args.project_id,
+                        agent_id=args.agent_id,
+                        session_id=args.session_id,
+                        context_reset_confirmed=args.context_reset_confirmed,
+                    )
+                elif args.project_action == "release":
+                    output = release_project(
+                        args.workspace,
+                        session_id=args.session_id,
+                        context_reset_confirmed=args.context_reset_confirmed,
+                    )
+                elif args.project_action == "list":
+                    output = list_projects(args.workspace)
+                elif args.project_action == "show":
+                    output = show_project(args.workspace, args.project_id)
+                elif args.project_action == "renew":
+                    output = renew_project(
+                        args.workspace, session_id=args.session_id, minutes=args.minutes
+                    )
+                elif args.project_action == "transition":
+                    output = transition_project(
+                        args.workspace,
+                        args.project_id,
+                        args.action,
+                        args.evidence,
+                        apply=args.apply,
+                    )
+                else:
+                    output = current_project(args.workspace, session_id=args.session_id)
+            elif args.command == "memory":
+                from .workspace_manager import (
+                    correct_memory,
+                    capture_memory_source,
+                    ingest_memory,
+                    maintain_memory,
+                    memory_status,
+                    reconcile_memory,
+                    search_memory,
+                    transition_memory,
+                )
+    
+                if args.memory_action == "capture":
+                    output = capture_memory_source(
+                        args.workspace,
+                        args.project_id,
+                        args.source,
+                        source_kind=args.source_kind,
+                        session_id=args.session_id,
+                        actor_id=args.actor_id,
+                        apply=args.apply,
+                    )
+                elif args.memory_action == "ingest":
+                    output = ingest_memory(
+                        args.workspace,
+                        args.project_id,
+                        args.source,
+                        source_root=root,
+                        session_id=args.session_id,
+                        actor_id=args.actor_id,
+                        apply=args.apply,
+                    )
+                elif args.memory_action == "transition":
+                    output = transition_memory(
+                        args.workspace,
+                        args.project_id,
+                        args.memory_id,
+                        args.target,
+                        args.evidence,
+                        session_id=args.session_id,
+                        actor_id=args.actor_id,
+                        apply=args.apply,
+                    )
+                elif args.memory_action == "correct":
+                    output = correct_memory(
+                        args.workspace,
+                        args.project_id,
+                        args.previous_memory_id,
+                        args.memory_id,
+                        args.source,
+                        title=args.title,
+                        summary=args.summary,
+                        memory_type=args.memory_type,
+                        confidence=args.confidence,
+                        session_id=args.session_id,
+                        actor_id=args.actor_id,
+                        apply=args.apply,
+                    )
+                elif args.memory_action == "search":
+                    output = search_memory(
+                        args.workspace,
+                        args.project_id,
+                        args.query,
+                        actor_id=args.actor_id,
+                        session_id=args.session_id,
+                        limit=args.limit,
+                    )
+                elif args.memory_action == "maintain":
+                    output = maintain_memory(
+                        args.workspace,
+                        args.project_id,
+                        source_root=root,
+                        session_id=args.session_id,
+                        actor_id=args.actor_id,
+                        apply=args.apply,
+                    )
+                elif args.memory_action == "reconcile":
+                    output = reconcile_memory(
+                        args.workspace,
+                        args.project_id,
+                        session_id=args.session_id,
+                        actor_id=args.actor_id,
+                        apply=args.apply,
+                    )
+                else:
+                    output = memory_status(
+                        args.workspace,
+                        args.project_id,
+                        actor_id=args.actor_id,
+                        session_id=args.session_id,
+                    )
+            elif args.command == "workflow":
+                from .workspace_manager import list_workflows, run_workflow_request
+    
+                if args.workflow_action == "list":
+                    output = list_workflows(root)
+                else:
+                    output = run_workflow_request(
+                        args.workspace, args.request, source_root=root, apply=args.apply
+                    )
+            elif args.command == "tools":
+                from .exact_tool_certification import certify_exact_tools
+                from .python_surface_certification import certify_python_surfaces
+    
+                output = certify_exact_tools(root)
+                output["python_surfaces"] = certify_python_surfaces(root, output)
+                output["errors"] = [
+                    *output.get("errors", []),
+                    *output["python_surfaces"].get("errors", []),
+                ]
+                output["valid"] = output["valid"] and output["python_surfaces"]["valid"]
+            elif args.command == "declared-suite":
+                from .declared_suite import (
+                    describe_outcome,
+                    list_outcomes,
+                    plan_outcome,
+                    run_script_outcome,
+                    validate_declared_suite,
+                )
+    
+                if args.declared_action == "list":
+                    output = list_outcomes(root, kind=args.kind, owner=args.owner)
+                elif args.declared_action == "describe":
+                    output = describe_outcome(root, args.kind, args.id)
+                elif args.declared_action == "plan":
+>                   output = plan_outcome(root, args.kind, args.id, load_json(args.input))
+                                                                    ^^^^^^^^^
+E                   UnboundLocalError: cannot access local variable 'load_json' where it is not associated with a value
+
+runtime\cli.py:3088: UnboundLocalError
+________ test_reseal_changed_config_preserves_config_and_is_idempotent ________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-6kjryawm/pytest-of-Ben/pytest-0/test_reseal_changed_config_pre0')
+
+    def test_reseal_changed_config_preserves_config_and_is_idempotent(tmp_path):
+        root = tmp_path / "workspace"
+        initialize_workspace(root, workspace_id="wsp_reseal", apply=True)
+        paths = workspace_runtime.workspace_paths(root)
+        seal = paths.tracking / workspace_runtime.CONFIG_SEAL_NAME
+        prior = seal.read_text(encoding="utf-8").strip()
+        config = root / workspace_runtime.WORKSPACE_CONFIG
+        original = config.read_bytes()
+        changed = original.replace(b"default_minutes = 60", b"default_minutes = 45")
+        assert changed != original
+        config.write_bytes(changed)
+        preview = workspace_runtime.reseal_workspace(root, expected_prior_seal=prior)
+        assert preview["valid"] and not preview["applied"]
+        assert seal.read_text(encoding="utf-8").strip() == prior
+        try:
+            workspace_runtime.reseal_workspace(root, expected_prior_seal="0" * 64, apply=True)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("wrong prior seal was accepted")
+>       applied = workspace_runtime.reseal_workspace(root, expected_prior_seal=prior, apply=True)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_workspace_manager.py:1156: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+runtime\workspace_manager.py:153: in wrapped
+    result = function(root, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+runtime\workspace_manager.py:714: in reseal_workspace
+    _replace_seal(seal, current_digest)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+seal = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-6kjryawm/pytest-of-Ben/pytest-0/test_reseal_changed_config_pre0/workspace/projects_tracking/workspace-config.sha256')
+digest = '1e14c2f9f03f0fd6e6faec6f0ea6d3c691629059d5a537da9273d9e3686e0365'
+
+    def _replace_seal(seal: Path, digest: str) -> None:
+        """Atomically, fsync-safely replace an existing seal with a new digest."""
+>       prepared = seal.with_name(f".{seal.name}.{uuid4().hex}.prepared")
+                                                  ^^^^^
+E       NameError: name 'uuid4' is not defined
+
+runtime\workspace_manager.py:621: NameError
+=========================== short test summary info ===========================
+FAILED tests/test_cli_commands.py::test_input_commands_load_json_before_dispatch
+FAILED tests/test_workspace_manager.py::test_reseal_changed_config_preserves_config_and_is_idempotent
+2 failed in 0.88s
+

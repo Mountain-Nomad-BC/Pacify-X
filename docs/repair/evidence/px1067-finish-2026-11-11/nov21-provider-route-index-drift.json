@@ -1,0 +1,19 @@
+{
+  "schema_version": "px.provider-route-index-drift/1.0",
+  "observed_date_utc": "2026-11-21",
+  "index_path": "registry/provider_route_scan.json",
+  "index_records": 645,
+  "current_source_records": 645,
+  "added_sources": [],
+  "removed_sources": [],
+  "changed_sources": [
+    "scripts/build_python_dependency_ownership.py"
+  ],
+  "current_source_scan": {
+    "valid": true,
+    "verified_files": 645,
+    "violations": 0
+  },
+  "cause": "The provider-route source index contains a stale byte hash for the Python dependency ownership builder after the 3.14 minimum-version update. No other source paths differ.",
+  "repair_boundary": "If renewed scope allows, regenerate only this generated index through scripts/build_provider_route_index.py with the active admission-event-id. Do not edit the index directly or republish unrelated registries."
+}

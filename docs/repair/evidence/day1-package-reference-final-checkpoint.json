@@ -1,0 +1,55 @@
+{
+  "head": "a4bddfdeec0e0d47a95546ebf1aba443e58be96b",
+  "events": [
+    {
+      "schema_version": "px.operational-gap-ledger-event/1.0",
+      "sequence": 36360,
+      "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036360",
+      "event_type": "work_checkpoint",
+      "timestamp": "2026-10-29T19:47:58.243836Z",
+      "actor": "codex",
+      "previous_event_sha256": "d797ed5b92198720cea48982533d4498432bc08cf8ae82395a0959de9762fe0b",
+      "payload": {
+        "active_gap_id": "PX-OS-1067",
+        "evidence": [
+          {
+            "artifact_sha256": "e82f7a938a04ac00287359b049b9e2e22fda540217cef9a0afc64fd036546a8a",
+            "artifact_size": 29729,
+            "claim": "Packaged-reference fixture reconciled with unchanged manifest and reference-only policy. Focused3pass; governed testing-governance {'passed': 1071, 'failed': 4, 'skipped': 2}, still failed. Raw proof hashes verified, both owned runs closed. No source materializer/policy change, stage/commit or generated/release action; persisted mesh recovery and secure-publish custody remain open.",
+            "reference": "docs/repair/REV1XX_DAY1_FULL_HANDOFF_2026-10-29.md"
+          }
+        ],
+        "learned": "Packaged-reference fixture reconciled with unchanged manifest and reference-only policy. Focused3pass; governed testing-governance {'passed': 1071, 'failed': 4, 'skipped': 2}, still failed. Raw proof hashes verified, both owned runs closed. No source materializer/policy change, stage/commit or generated/release action; persisted mesh recovery and secure-publish custody remain open.",
+        "newly_discovered_gap_ids": [],
+        "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+        "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036358",
+        "unresolved_branch_gap_ids": []
+      },
+      "event_sha256": "43415a8e728b46717cbe0f41870d16eaffcbccea43c0193231cacc0ca95460ca"
+    },
+    {
+      "schema_version": "px.operational-gap-ledger-event/1.0",
+      "sequence": 36361,
+      "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036361",
+      "event_type": "work_session_closed",
+      "timestamp": "2026-10-29T19:47:58.595224Z",
+      "actor": "codex",
+      "previous_event_sha256": "43415a8e728b46717cbe0f41870d16eaffcbccea43c0193231cacc0ca95460ca",
+      "payload": {
+        "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036359",
+        "evidence": [
+          {
+            "artifact_sha256": "e82f7a938a04ac00287359b049b9e2e22fda540217cef9a0afc64fd036546a8a",
+            "artifact_size": 29729,
+            "claim": "Packaged-reference fixture reconciled with unchanged manifest and reference-only policy. Focused3pass; governed testing-governance {'passed': 1071, 'failed': 4, 'skipped': 2}, still failed. Raw proof hashes verified, both owned runs closed. No source materializer/policy change, stage/commit or generated/release action; persisted mesh recovery and secure-publish custody remain open.",
+            "reference": "docs/repair/REV1XX_DAY1_FULL_HANDOFF_2026-10-29.md"
+          }
+        ],
+        "gap_id": "PX-OS-1067",
+        "outcome": "completed",
+        "session_id": "day1-package-reference-20261029"
+      },
+      "event_sha256": "65eef35a38cdf7e4db050cbd53f26f34d993cf698dfb74c9ee46afe6f1e87e11"
+    }
+  ]
+}

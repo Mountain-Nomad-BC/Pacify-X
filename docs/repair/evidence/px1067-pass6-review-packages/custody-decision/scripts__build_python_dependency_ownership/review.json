@@ -1,0 +1,75 @@
+{
+  "producer": "scripts/build_python_dependency_ownership.py",
+  "current_sha256": "cdfa56c3875243c6a3b2e2a703483e780370a838b5762d26669184710a8d9eba",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "cdfa56c3875243c6a3b2e2a703483e780370a838b5762d26669184710a8d9eba"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "from runtime.archive_io import member_identity, portable_member_name, read_stream_bytes, reject_path_links",
+    "from runtime.json_io import bounded_json_text, load_json_object",
+    "import argparse",
+    "import ast",
+    "import io",
+    "import json",
+    "import sys",
+    "import tokenize"
+  ],
+  "candidate_calls": [
+    {
+      "line": 102,
+      "expression": "path.open(\"rb\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 193,
+      "expression": "path.write_text(rendered, encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [
+      "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+    ],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance"
+    ],
+    "producer": "scripts/build_python_dependency_ownership.py",
+    "unresolved_targets": [
+      {
+        "call": "path.write_text",
+        "line": 193,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "path"
+      }
+    ],
+    "write_calls": [
+      [
+        193,
+        "path.write_text(rendered, encoding='utf-8', newline='\\n')"
+      ],
+      [
+        102,
+        "path.open('rb')"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__build_python_dependency_ownership",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

@@ -1,0 +1,11 @@
+import json
+from pathlib import Path
+E=Path("docs/repair/evidence")
+b0=json.loads((E/"day1-declared-output-target-reconciliation.json").read_text(encoding="utf-8"))["producers"]
+b1=json.loads((E/"day1-batch1-skills-predicate.json").read_text(encoding="utf-8"))
+b1=b1.get("producers",b1)
+b2=json.loads((E/"day1-batch2-scripts-predicate.json").read_text(encoding="utf-8"))
+d={p for p,v in b0.items() if v["verdict"]!="qualified"}
+for p in sorted(d):
+    print(f"{p:52s} b0={b0[p]['verdict']:10s} b2={b2.get(p,{}).get('verdict')} reasons_b0={b0[p]['reasons']}")
+print("---- b0 rejected count",len(d),"of",len(b0))

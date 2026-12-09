@@ -1,0 +1,18 @@
+{
+  "kind": "independent-PX-AUD-095-component-bug-confirmation",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036748",
+  "checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036749",
+  "exit_code": 1,
+  "tree_closed": true,
+  "receipt": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\review-cancellation-scope-receipts\\process-001fe88222214231951a86830a409a05.json",
+  "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-1wvjgcsl",
+  "resource_ledger": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\review-cancellation-scope-resources.json",
+  "source": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-1wvjgcsl\\test_stable_child_control.py",
+  "source_sha256": "7f18d8b7daf83781e23537d7b03b038e1654049532f248fc38fe8f3bbcdabfe1",
+  "log_sha256": "b5e3e7c795321fbde82ca2ceddf2003173f4afeff73a2766480a708af55f2d90",
+  "production_source_sha256": {
+    "runtime/cancellation_scope.py": "83674bcdb52d0eb4dc632ac2f2aed53bc9380536eab1013dd12e67d7aa17d958",
+    "runtime/agent_runtime.py": "f6863f509084216a9bbd9f556fa5e9102f89a2f6ada6d8ac0e022a129f8db2ea"
+  },
+  "limits": "Canonical resolver component exercised; live nested agent caller source reviewed, not full governed group execution. No actual agent/model/keys/network."
+}

@@ -1,0 +1,63 @@
+.FF........                                                              [100%]
+================================== FAILURES ===================================
+_ test_real_reconcile_uses_native_two_mirror_owner_and_exact_bytes[absolute] __
+
+native = (WindowsPath('C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.tmp/px1067-finish-workspaces/pacifyx-2bf1nt3g/pytest-of-Ben/pytest-0/test_real_reconcile_uses_nativ1'), 'gap-event:test-ledger:000000000004')
+
+    @pytest.mark.parametrize("native", ["relative", "absolute", "mixed"], indirect=True)
+    def test_real_reconcile_uses_native_two_mirror_owner_and_exact_bytes(native):
+        root,event=native
+>       result=reconcile(root,check=False,admission_event_id=event)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_studio_operation_mirror_custody.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\reconcile_studio_operation_projections.py:29: in reconcile
+    publish_guarded_studio_operation_mirror(root, relative.as_posix(), admission_event_id=admission_event_id)
+runtime\guarded_registry_projection.py:126: in publish_guarded_studio_operation_mirror
+    admitted()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def admitted():
+        _admit_projection_write(root,admission_event_id)
+        snapshot=read_snapshot(root)
+        admission=next(row for row in snapshot["work_admissions"] if row["event_id"]==admission_event_id)
+        scope=next(row["scope"] for row in admission["effect_scopes"] if row["effect"]=="write")
+        if not any(relative==x.rstrip("/") or relative.startswith(x.rstrip("/")+"/") for x in scope):
+>           raise GuardedProjectionError("Studio mirror target lacks exact write admission")
+E           runtime.guarded_registry_projection.GuardedProjectionError: Studio mirror target lacks exact write admission
+
+runtime\guarded_registry_projection.py:121: GuardedProjectionError
+___ test_real_reconcile_uses_native_two_mirror_owner_and_exact_bytes[mixed] ___
+
+native = (WindowsPath('C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.tmp/px1067-finish-workspaces/pacifyx-2bf1nt3g/pytest-of-Ben/pytest-0/test_real_reconcile_uses_nativ2'), 'gap-event:test-ledger:000000000004')
+
+    @pytest.mark.parametrize("native", ["relative", "absolute", "mixed"], indirect=True)
+    def test_real_reconcile_uses_native_two_mirror_owner_and_exact_bytes(native):
+        root,event=native
+>       result=reconcile(root,check=False,admission_event_id=event)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_studio_operation_mirror_custody.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\reconcile_studio_operation_projections.py:29: in reconcile
+    publish_guarded_studio_operation_mirror(root, relative.as_posix(), admission_event_id=admission_event_id)
+runtime\guarded_registry_projection.py:126: in publish_guarded_studio_operation_mirror
+    admitted()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def admitted():
+        _admit_projection_write(root,admission_event_id)
+        snapshot=read_snapshot(root)
+        admission=next(row for row in snapshot["work_admissions"] if row["event_id"]==admission_event_id)
+        scope=next(row["scope"] for row in admission["effect_scopes"] if row["effect"]=="write")
+        if not any(relative==x.rstrip("/") or relative.startswith(x.rstrip("/")+"/") for x in scope):
+>           raise GuardedProjectionError("Studio mirror target lacks exact write admission")
+E           runtime.guarded_registry_projection.GuardedProjectionError: Studio mirror target lacks exact write admission
+
+runtime\guarded_registry_projection.py:121: GuardedProjectionError
+=========================== short test summary info ===========================
+FAILED tests/test_studio_operation_mirror_custody.py::test_real_reconcile_uses_native_two_mirror_owner_and_exact_bytes[absolute]
+FAILED tests/test_studio_operation_mirror_custody.py::test_real_reconcile_uses_native_two_mirror_owner_and_exact_bytes[mixed]
+2 failed, 9 passed in 14.85s
+

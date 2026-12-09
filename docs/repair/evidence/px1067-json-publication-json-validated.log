@@ -1,0 +1,738 @@
+........................................................................ [ 62%]
+....................................FFFFF.F                              [100%]
+================================== FAILURES ===================================
+_ SanitizeTreeTests.test_apply_fails_closed_and_reports_preservation_scan_read_error _
+
+    def sanitize_tree(
+        root: Path,
+        *,
+        apply: bool = False,
+        excluded_names: frozenset[str] = frozenset(),
+        preservation_root: Path | None = None,
+    ) -> dict[str, object]:
+        resolved = root.resolve()
+        if not resolved.is_dir() or resolved == Path(resolved.anchor):
+            raise ValueError("root must be an explicit non-filesystem-root directory")
+        preserved: list[dict[str, object]] = []
+        preservation = preservation_root.resolve() if preservation_root else None
+        if apply:
+            if preservation is None:
+                raise ValueError("apply requires a recoverable preservation root")
+            # PX-OS-1067: the preservation root is a destination this producer writes, so it must
+            # be confined to the repository. Combined with the existing rule below that it must not
+            # nest inside the sanitized tree, this makes every preserved copy land in a location
+            # the repository owns rather than an arbitrary caller directory.
+            repository_root = Path(__file__).resolve().parents[1]
+            try:
+>               preservation.relative_to(repository_root)
+
+scripts\sanitize_tree.py:195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-k121fua7/tmpd0o1f9ay-quarantine')
+other = (WindowsPath('C:/Users/Ben/Documents/bootstrap_project/Pacify-X'),)
+
+    def relative_to(self, *other):
+        """Return the relative path to another path identified by the passed
+        arguments.  If the operation is not possible (because this is not
+        a subpath of the other path), raise ValueError.
+        """
+        # For the purpose of this method, drive and root are considered
+        # separate parts, i.e.:
+        #   Path('c:/').relative_to('c:')  gives Path('/')
+        #   Path('c:/').relative_to('/')   raise ValueError
+        if not other:
+            raise TypeError("need at least one argument")
+        parts = self._parts
+        drv = self._drv
+        root = self._root
+        if root:
+            abs_parts = [drv, root] + parts[1:]
+        else:
+            abs_parts = parts
+        to_drv, to_root, to_parts = self._parse_args(other)
+        if to_root:
+            to_abs_parts = [to_drv, to_root] + to_parts[1:]
+        else:
+            to_abs_parts = to_parts
+        n = len(to_abs_parts)
+        cf = self._flavour.casefold_parts
+        if (root or drv) if n == 0 else cf(abs_parts[:n]) != cf(to_abs_parts):
+            formatted = self._format_parsed_parts(to_drv, to_root, to_parts)
+>           raise ValueError("{!r} is not in the subpath of {!r}"
+                    " OR one path is relative and the other is absolute."
+                             .format(str(self), str(formatted)))
+E           ValueError: 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-k121fua7\\tmpd0o1f9ay-quarantine' is not in the subpath of 'C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X' OR one path is relative and the other is absolute.
+
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:730: ValueError
+
+The above exception was the direct cause of the following exception:
+
+self = <tests.test_sanitize_tree.SanitizeTreeTests testMethod=test_apply_fails_closed_and_reports_preservation_scan_read_error>
+
+    def test_apply_fails_closed_and_reports_preservation_scan_read_error(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "source.txt"
+            source.write_text("ordinary text", encoding="utf-8")
+            preservation = root.parent / f"{root.name}-quarantine"
+            with mock.patch(
+                "scripts.sanitize_tree._text_requires_change",
+                side_effect=OSError("denied"),
+            ):
+                with self.assertRaises(SanitizationPreflightError) as raised:
+>                   sanitize_tree(root, apply=True, preservation_root=preservation)
+
+tests\test_sanitize_tree.py:125: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def sanitize_tree(
+        root: Path,
+        *,
+        apply: bool = False,
+        excluded_names: frozenset[str] = frozenset(),
+        preservation_root: Path | None = None,
+    ) -> dict[str, object]:
+        resolved = root.resolve()
+        if not resolved.is_dir() or resolved == Path(resolved.anchor):
+            raise ValueError("root must be an explicit non-filesystem-root directory")
+        preserved: list[dict[str, object]] = []
+        preservation = preservation_root.resolve() if preservation_root else None
+        if apply:
+            if preservation is None:
+                raise ValueError("apply requires a recoverable preservation root")
+            # PX-OS-1067: the preservation root is a destination this producer writes, so it must
+            # be confined to the repository. Combined with the existing rule below that it must not
+            # nest inside the sanitized tree, this makes every preserved copy land in a location
+            # the repository owns rather than an arbitrary caller directory.
+            repository_root = Path(__file__).resolve().parents[1]
+            try:
+                preservation.relative_to(repository_root)
+            except ValueError as error:
+>               raise ValueError(
+                    "apply requires a preservation root inside the repository"
+                ) from error
+E               ValueError: apply requires a preservation root inside the repository
+
+scripts\sanitize_tree.py:197: ValueError
+_ SanitizeTreeTests.test_brand_token_is_removed_even_when_attached_to_a_domain_name _
+
+root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-k121fua7/tmpili1qnxo')
+apply = True, excluded_names = frozenset()
+preservation_root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-k121fua7/tmpili1qnxo-quarantine')
+
+    def sanitize_tree(
+        root: Path,
+        *,
+        apply: bool = False,
+        excluded_names: frozenset[str] = frozenset(),
+        preservation_root: Path | None = None,
+    ) -> dict[str, object]:
+        resolved = root.resolve()
+        if not resolved.is_dir() or resolved == Path(resolved.anchor):
+            raise ValueError("root must be an explicit non-filesystem-root directory")
+        preserved: list[dict[str, object]] = []
+        preservation = preservation_root.resolve() if preservation_root else None
+        if apply:
+            if preservation is None:
+                raise ValueError("apply requires a recoverable preservation root")
+            # PX-OS-1067: the preservation root is a destination this producer writes, so it must
+            # be confined to the repository. Combined with the existing rule below that it must not
+            # nest inside the sanitized tree, this makes every preserved copy land in a location
+            # the repository owns rather than an arbitrary caller directory.
+            repository_root = Path(__file__).resolve().parents[1]
+            try:
+>               preservation.relative_to(repository_root)
+
+scripts\sanitize_tree.py:195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-k121fua7/tmpili1qnxo-quarantine')
+other = (WindowsPath('C:/Users/Ben/Documents/bootstrap_project/Pacify-X'),)
+
+    def relative_to(self, *other):
+        """Return the relative path to another path identified by the passed
+        arguments.  If the operation is not possible (because this is not
+        a subpath of the other path), raise ValueError.
+        """
+        # For the purpose of this method, drive and root are considered
+        # separate parts, i.e.:
+        #   Path('c:/').relative_to('c:')  gives Path('/')
+        #   Path('c:/').relative_to('/')   raise ValueError
+        if not other:
+            raise TypeError("need at least one argument")
+        parts = self._parts
+        drv = self._drv
+        root = self._root
+        if root:
+            abs_parts = [drv, root] + parts[1:]
+        else:
+            abs_parts = parts
+        to_drv, to_root, to_parts = self._parse_args(other)
+        if to_root:
+            to_abs_parts = [to_drv, to_root] + to_parts[1:]
+        else:
+            to_abs_parts = to_parts
+        n = len(to_abs_parts)
+        cf = self._flavour.casefold_parts
+        if (root or drv) if n == 0 else cf(abs_parts[:n]) != cf(to_abs_parts):
+            formatted = self._format_parsed_parts(to_drv, to_root, to_parts)
+>           raise ValueError("{!r} is not in the subpath of {!r}"
+                    " OR one path is relative and the other is absolute."
+                             .format(str(self), str(formatted)))
+E           ValueError: 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-k121fua7\\tmpili1qnxo-quarantine' is not in the subpath of 'C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X' OR one path is relative and the other is absolute.
+
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:730: ValueError
+
+The above exception was the direct cause of the following exception:
+
+self = <tests.test_sanitize_tree.SanitizeTreeTests testMethod=test_brand_token_is_removed_even_when_attached_to_a_domain_name>
+
+    def test_brand_token_is_removed_even_when_attached_to_a_domain_name(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            token = "rh" + "eem" + "global.example"
+            path = root / "url.txt"
+            path.write_text(token, encoding="utf-8")
+>           sanitize_tree(
+                root,
+                apply=True,
+                preservation_root=root.parent / f"{root.name}-quarantine",
+            )
+
+tests\test_sanitize_tree.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-k121fua7/tmpili1qnxo')
+apply = True, excluded_names = frozenset()
+preservation_root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-k121fua7/tmpili1qnxo-quarantine')
+
+    def sanitize_tree(
+        root: Path,
+        *,
+        apply: bool = False,
+        excluded_names: frozenset[str] = frozenset(),
+        preservation_root: Path | None = None,
+    ) -> dict[str, object]:
+        resolved = root.resolve()
+        if not resolved.is_dir() or resolved == Path(resolved.anchor):
+            raise ValueError("root must be an explicit non-filesystem-root directory")
+        preserved: list[dict[str, object]] = []
+        preservation = preservation_root.resolve() if preservation_root else None
+        if apply:
+            if preservation is None:
+                raise ValueError("apply requires a recoverable preservation root")
+            # PX-OS-1067: the preservation root is a destination this producer writes, so it must
+            # be confined to the repository. Combined with the existing rule below that it must not
+            # nest inside the sanitized tree, this makes every preserved copy land in a location
+            # the repository owns rather than an arbitrary caller directory.
+            repository_root = Path(__file__).resolve().parents[1]
+            try:
+                preservation.relative_to(repository_root)
+            except ValueError as error:
+>               raise ValueError(
+                    "apply requires a preservation root inside the repository"
+                ) from error
+E               ValueError: apply requires a preservation root inside the repository
+
+scripts\sanitize_tree.py:197: ValueError
+____ SanitizeTreeTests.test_colliding_sanitized_paths_preserve_both_files _____
+
+root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-k121fua7/tmpmk3ng649')
+apply = True, excluded_names = frozenset()
+preservation_root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-k121fua7/tmpmk3ng649-quarantine')
+
+    def sanitize_tree(
+        root: Path,
+        *,
+        apply: bool = False,
+        excluded_names: frozenset[str] = frozenset(),
+        preservation_root: Path | None = None,
+    ) -> dict[str, object]:
+        resolved = root.resolve()
+        if not resolved.is_dir() or resolved == Path(resolved.anchor):
+            raise ValueError("root must be an explicit non-filesystem-root directory")
+        preserved: list[dict[str, object]] = []
+        preservation = preservation_root.resolve() if preservation_root else None
+        if apply:
+            if preservation is None:
+                raise ValueError("apply requires a recoverable preservation root")
+            # PX-OS-1067: the preservation root is a destination this producer writes, so it must
+            # be confined to the repository. Combined with the existing rule below that it must not
+            # nest inside the sanitized tree, this makes every preserved copy land in a location
+            # the repository owns rather than an arbitrary caller directory.
+            repository_root = Path(__file__).resolve().parents[1]
+            try:
+>               preservation.relative_to(repository_root)
+
+scripts\sanitize_tree.py:195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-k121fua7/tmpmk3ng649-quarantine')
+other = (WindowsPath('C:/Users/Ben/Documents/bootstrap_project/Pacify-X'),)
+
+    def relative_to(self, *other):
+        """Return the relative path to another path identified by the passed
+        arguments.  If the operation is not possible (because this is not
+        a subpath of the other path), raise ValueError.
+        """
+        # For the purpose of this method, drive and root are considered
+        # separate parts, i.e.:
+        #   Path('c:/').relative_to('c:')  gives Path('/')
+        #   Path('c:/').relative_to('/')   raise ValueError
+        if not other:
+            raise TypeError("need at least one argument")
+        parts = self._parts
+        drv = self._drv
+        root = self._root
+        if root:
+            abs_parts = [drv, root] + parts[1:]
+        else:
+            abs_parts = parts
+        to_drv, to_root, to_parts = self._parse_args(other)
+        if to_root:
+            to_abs_parts = [to_drv, to_root] + to_parts[1:]
+        else:
+            to_abs_parts = to_parts
+        n = len(to_abs_parts)
+        cf = self._flavour.casefold_parts
+        if (root or drv) if n == 0 else cf(abs_parts[:n]) != cf(to_abs_parts):
+            formatted = self._format_parsed_parts(to_drv, to_root, to_parts)
+>           raise ValueError("{!r} is not in the subpath of {!r}"
+                    " OR one path is relative and the other is absolute."
+                             .format(str(self), str(formatted)))
+E           ValueError: 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-k121fua7\\tmpmk3ng649-quarantine' is not in the subpath of 'C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X' OR one path is relative and the other is absolute.
+
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:730: ValueError
+
+The above exception was the direct cause of the following exception:
+
+self = <tests.test_sanitize_tree.SanitizeTreeTests testMethod=test_colliding_sanitized_paths_preserve_both_files>
+
+    def test_colliding_sanitized_paths_preserve_both_files(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            legacy = "governed" + "_" + "retrieval"
+            canonical = legacy + "_system_with_deterministic_rails"
+            (root / f"{legacy}.txt").write_text("legacy source", encoding="utf-8")
+            (root / f"{canonical}.txt").write_text("canonical source", encoding="utf-8")
+>           result = sanitize_tree(
+                root,
+                apply=True,
+                preservation_root=root.parent / f"{root.name}-quarantine",
+            )
+
+tests\test_sanitize_tree.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-k121fua7/tmpmk3ng649')
+apply = True, excluded_names = frozenset()
+preservation_root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-k121fua7/tmpmk3ng649-quarantine')
+
+    def sanitize_tree(
+        root: Path,
+        *,
+        apply: bool = False,
+        excluded_names: frozenset[str] = frozenset(),
+        preservation_root: Path | None = None,
+    ) -> dict[str, object]:
+        resolved = root.resolve()
+        if not resolved.is_dir() or resolved == Path(resolved.anchor):
+            raise ValueError("root must be an explicit non-filesystem-root directory")
+        preserved: list[dict[str, object]] = []
+        preservation = preservation_root.resolve() if preservation_root else None
+        if apply:
+            if preservation is None:
+                raise ValueError("apply requires a recoverable preservation root")
+            # PX-OS-1067: the preservation root is a destination this producer writes, so it must
+            # be confined to the repository. Combined with the existing rule below that it must not
+            # nest inside the sanitized tree, this makes every preserved copy land in a location
+            # the repository owns rather than an arbitrary caller directory.
+            repository_root = Path(__file__).resolve().parents[1]
+            try:
+                preservation.relative_to(repository_root)
+            except ValueError as error:
+>               raise ValueError(
+                    "apply requires a preservation root inside the repository"
+                ) from error
+E               ValueError: apply requires a preservation root inside the repository
+
+scripts\sanitize_tree.py:197: ValueError
+_ SanitizeTreeTests.test_explicit_exclusion_keeps_bounded_run_out_of_named_subtree _
+
+root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-k121fua7/tmpz9y90wcr')
+apply = True, excluded_names = frozenset({'large-target'})
+preservation_root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-k121fua7/tmpz9y90wcr-quarantine')
+
+    def sanitize_tree(
+        root: Path,
+        *,
+        apply: bool = False,
+        excluded_names: frozenset[str] = frozenset(),
+        preservation_root: Path | None = None,
+    ) -> dict[str, object]:
+        resolved = root.resolve()
+        if not resolved.is_dir() or resolved == Path(resolved.anchor):
+            raise ValueError("root must be an explicit non-filesystem-root directory")
+        preserved: list[dict[str, object]] = []
+        preservation = preservation_root.resolve() if preservation_root else None
+        if apply:
+            if preservation is None:
+                raise ValueError("apply requires a recoverable preservation root")
+            # PX-OS-1067: the preservation root is a destination this producer writes, so it must
+            # be confined to the repository. Combined with the existing rule below that it must not
+            # nest inside the sanitized tree, this makes every preserved copy land in a location
+            # the repository owns rather than an arbitrary caller directory.
+            repository_root = Path(__file__).resolve().parents[1]
+            try:
+>               preservation.relative_to(repository_root)
+
+scripts\sanitize_tree.py:195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-k121fua7/tmpz9y90wcr-quarantine')
+other = (WindowsPath('C:/Users/Ben/Documents/bootstrap_project/Pacify-X'),)
+
+    def relative_to(self, *other):
+        """Return the relative path to another path identified by the passed
+        arguments.  If the operation is not possible (because this is not
+        a subpath of the other path), raise ValueError.
+        """
+        # For the purpose of this method, drive and root are considered
+        # separate parts, i.e.:
+        #   Path('c:/').relative_to('c:')  gives Path('/')
+        #   Path('c:/').relative_to('/')   raise ValueError
+        if not other:
+            raise TypeError("need at least one argument")
+        parts = self._parts
+        drv = self._drv
+        root = self._root
+        if root:
+            abs_parts = [drv, root] + parts[1:]
+        else:
+            abs_parts = parts
+        to_drv, to_root, to_parts = self._parse_args(other)
+        if to_root:
+            to_abs_parts = [to_drv, to_root] + to_parts[1:]
+        else:
+            to_abs_parts = to_parts
+        n = len(to_abs_parts)
+        cf = self._flavour.casefold_parts
+        if (root or drv) if n == 0 else cf(abs_parts[:n]) != cf(to_abs_parts):
+            formatted = self._format_parsed_parts(to_drv, to_root, to_parts)
+>           raise ValueError("{!r} is not in the subpath of {!r}"
+                    " OR one path is relative and the other is absolute."
+                             .format(str(self), str(formatted)))
+E           ValueError: 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-k121fua7\\tmpz9y90wcr-quarantine' is not in the subpath of 'C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X' OR one path is relative and the other is absolute.
+
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:730: ValueError
+
+The above exception was the direct cause of the following exception:
+
+self = <tests.test_sanitize_tree.SanitizeTreeTests testMethod=test_explicit_exclusion_keeps_bounded_run_out_of_named_subtree>
+
+    def test_explicit_exclusion_keeps_bounded_run_out_of_named_subtree(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            excluded = root / "large-target"
+            excluded.mkdir()
+            token = "re" + "my"
+            (excluded / "source.txt").write_text(token, encoding="utf-8")
+>           result = sanitize_tree(
+                root,
+                apply=True,
+                excluded_names=frozenset({excluded.name}),
+                preservation_root=root.parent / f"{root.name}-quarantine",
+            )
+
+tests\test_sanitize_tree.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-k121fua7/tmpz9y90wcr')
+apply = True, excluded_names = frozenset({'large-target'})
+preservation_root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-k121fua7/tmpz9y90wcr-quarantine')
+
+    def sanitize_tree(
+        root: Path,
+        *,
+        apply: bool = False,
+        excluded_names: frozenset[str] = frozenset(),
+        preservation_root: Path | None = None,
+    ) -> dict[str, object]:
+        resolved = root.resolve()
+        if not resolved.is_dir() or resolved == Path(resolved.anchor):
+            raise ValueError("root must be an explicit non-filesystem-root directory")
+        preserved: list[dict[str, object]] = []
+        preservation = preservation_root.resolve() if preservation_root else None
+        if apply:
+            if preservation is None:
+                raise ValueError("apply requires a recoverable preservation root")
+            # PX-OS-1067: the preservation root is a destination this producer writes, so it must
+            # be confined to the repository. Combined with the existing rule below that it must not
+            # nest inside the sanitized tree, this makes every preserved copy land in a location
+            # the repository owns rather than an arbitrary caller directory.
+            repository_root = Path(__file__).resolve().parents[1]
+            try:
+                preservation.relative_to(repository_root)
+            except ValueError as error:
+>               raise ValueError(
+                    "apply requires a preservation root inside the repository"
+                ) from error
+E               ValueError: apply requires a preservation root inside the repository
+
+scripts\sanitize_tree.py:197: ValueError
+_ SanitizeTreeTests.test_legacy_alias_inside_longer_identifier_is_expanded_once _
+
+root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-k121fua7/tmpki7_9z36')
+apply = True, excluded_names = frozenset()
+preservation_root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-k121fua7/tmpki7_9z36-quarantine')
+
+    def sanitize_tree(
+        root: Path,
+        *,
+        apply: bool = False,
+        excluded_names: frozenset[str] = frozenset(),
+        preservation_root: Path | None = None,
+    ) -> dict[str, object]:
+        resolved = root.resolve()
+        if not resolved.is_dir() or resolved == Path(resolved.anchor):
+            raise ValueError("root must be an explicit non-filesystem-root directory")
+        preserved: list[dict[str, object]] = []
+        preservation = preservation_root.resolve() if preservation_root else None
+        if apply:
+            if preservation is None:
+                raise ValueError("apply requires a recoverable preservation root")
+            # PX-OS-1067: the preservation root is a destination this producer writes, so it must
+            # be confined to the repository. Combined with the existing rule below that it must not
+            # nest inside the sanitized tree, this makes every preserved copy land in a location
+            # the repository owns rather than an arbitrary caller directory.
+            repository_root = Path(__file__).resolve().parents[1]
+            try:
+>               preservation.relative_to(repository_root)
+
+scripts\sanitize_tree.py:195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-k121fua7/tmpki7_9z36-quarantine')
+other = (WindowsPath('C:/Users/Ben/Documents/bootstrap_project/Pacify-X'),)
+
+    def relative_to(self, *other):
+        """Return the relative path to another path identified by the passed
+        arguments.  If the operation is not possible (because this is not
+        a subpath of the other path), raise ValueError.
+        """
+        # For the purpose of this method, drive and root are considered
+        # separate parts, i.e.:
+        #   Path('c:/').relative_to('c:')  gives Path('/')
+        #   Path('c:/').relative_to('/')   raise ValueError
+        if not other:
+            raise TypeError("need at least one argument")
+        parts = self._parts
+        drv = self._drv
+        root = self._root
+        if root:
+            abs_parts = [drv, root] + parts[1:]
+        else:
+            abs_parts = parts
+        to_drv, to_root, to_parts = self._parse_args(other)
+        if to_root:
+            to_abs_parts = [to_drv, to_root] + to_parts[1:]
+        else:
+            to_abs_parts = to_parts
+        n = len(to_abs_parts)
+        cf = self._flavour.casefold_parts
+        if (root or drv) if n == 0 else cf(abs_parts[:n]) != cf(to_abs_parts):
+            formatted = self._format_parsed_parts(to_drv, to_root, to_parts)
+>           raise ValueError("{!r} is not in the subpath of {!r}"
+                    " OR one path is relative and the other is absolute."
+                             .format(str(self), str(formatted)))
+E           ValueError: 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-k121fua7\\tmpki7_9z36-quarantine' is not in the subpath of 'C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X' OR one path is relative and the other is absolute.
+
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:730: ValueError
+
+The above exception was the direct cause of the following exception:
+
+self = <tests.test_sanitize_tree.SanitizeTreeTests testMethod=test_legacy_alias_inside_longer_identifier_is_expanded_once>
+
+    def test_legacy_alias_inside_longer_identifier_is_expanded_once(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            legacy = "governed" + "_" + "retrieval"
+            canonical = legacy + "_system_with_deterministic_rails"
+            path = root / "identifier.txt"
+            path.write_text(legacy + "_rebuild\n" + canonical, encoding="utf-8")
+>           sanitize_tree(
+                root,
+                apply=True,
+                preservation_root=root.parent / f"{root.name}-quarantine",
+            )
+
+tests\test_sanitize_tree.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-k121fua7/tmpki7_9z36')
+apply = True, excluded_names = frozenset()
+preservation_root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-k121fua7/tmpki7_9z36-quarantine')
+
+    def sanitize_tree(
+        root: Path,
+        *,
+        apply: bool = False,
+        excluded_names: frozenset[str] = frozenset(),
+        preservation_root: Path | None = None,
+    ) -> dict[str, object]:
+        resolved = root.resolve()
+        if not resolved.is_dir() or resolved == Path(resolved.anchor):
+            raise ValueError("root must be an explicit non-filesystem-root directory")
+        preserved: list[dict[str, object]] = []
+        preservation = preservation_root.resolve() if preservation_root else None
+        if apply:
+            if preservation is None:
+                raise ValueError("apply requires a recoverable preservation root")
+            # PX-OS-1067: the preservation root is a destination this producer writes, so it must
+            # be confined to the repository. Combined with the existing rule below that it must not
+            # nest inside the sanitized tree, this makes every preserved copy land in a location
+            # the repository owns rather than an arbitrary caller directory.
+            repository_root = Path(__file__).resolve().parents[1]
+            try:
+                preservation.relative_to(repository_root)
+            except ValueError as error:
+>               raise ValueError(
+                    "apply requires a preservation root inside the repository"
+                ) from error
+E               ValueError: apply requires a preservation root inside the repository
+
+scripts\sanitize_tree.py:197: ValueError
+_____ SanitizeTreeTests.test_preview_and_apply_sanitize_content_and_path ______
+
+root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-k121fua7/tmp80qz82a_')
+apply = True, excluded_names = frozenset()
+preservation_root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-k121fua7/tmp80qz82a_-quarantine')
+
+    def sanitize_tree(
+        root: Path,
+        *,
+        apply: bool = False,
+        excluded_names: frozenset[str] = frozenset(),
+        preservation_root: Path | None = None,
+    ) -> dict[str, object]:
+        resolved = root.resolve()
+        if not resolved.is_dir() or resolved == Path(resolved.anchor):
+            raise ValueError("root must be an explicit non-filesystem-root directory")
+        preserved: list[dict[str, object]] = []
+        preservation = preservation_root.resolve() if preservation_root else None
+        if apply:
+            if preservation is None:
+                raise ValueError("apply requires a recoverable preservation root")
+            # PX-OS-1067: the preservation root is a destination this producer writes, so it must
+            # be confined to the repository. Combined with the existing rule below that it must not
+            # nest inside the sanitized tree, this makes every preserved copy land in a location
+            # the repository owns rather than an arbitrary caller directory.
+            repository_root = Path(__file__).resolve().parents[1]
+            try:
+>               preservation.relative_to(repository_root)
+
+scripts\sanitize_tree.py:195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-k121fua7/tmp80qz82a_-quarantine')
+other = (WindowsPath('C:/Users/Ben/Documents/bootstrap_project/Pacify-X'),)
+
+    def relative_to(self, *other):
+        """Return the relative path to another path identified by the passed
+        arguments.  If the operation is not possible (because this is not
+        a subpath of the other path), raise ValueError.
+        """
+        # For the purpose of this method, drive and root are considered
+        # separate parts, i.e.:
+        #   Path('c:/').relative_to('c:')  gives Path('/')
+        #   Path('c:/').relative_to('/')   raise ValueError
+        if not other:
+            raise TypeError("need at least one argument")
+        parts = self._parts
+        drv = self._drv
+        root = self._root
+        if root:
+            abs_parts = [drv, root] + parts[1:]
+        else:
+            abs_parts = parts
+        to_drv, to_root, to_parts = self._parse_args(other)
+        if to_root:
+            to_abs_parts = [to_drv, to_root] + to_parts[1:]
+        else:
+            to_abs_parts = to_parts
+        n = len(to_abs_parts)
+        cf = self._flavour.casefold_parts
+        if (root or drv) if n == 0 else cf(abs_parts[:n]) != cf(to_abs_parts):
+            formatted = self._format_parsed_parts(to_drv, to_root, to_parts)
+>           raise ValueError("{!r} is not in the subpath of {!r}"
+                    " OR one path is relative and the other is absolute."
+                             .format(str(self), str(formatted)))
+E           ValueError: 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-k121fua7\\tmp80qz82a_-quarantine' is not in the subpath of 'C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X' OR one path is relative and the other is absolute.
+
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:730: ValueError
+
+The above exception was the direct cause of the following exception:
+
+self = <tests.test_sanitize_tree.SanitizeTreeTests testMethod=test_preview_and_apply_sanitize_content_and_path>
+
+    def test_preview_and_apply_sanitize_content_and_path(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            token = "re" + "my"
+            path = root / f"{token}.txt"
+            path.write_text(f"about {token}", encoding="utf-8")
+            preview = sanitize_tree(root)
+            self.assertEqual(preview["content_change_count"], 1)
+            self.assertEqual(preview["path_change_count"], 1)
+>           applied = sanitize_tree(
+                root,
+                apply=True,
+                preservation_root=root.parent / f"{root.name}-quarantine",
+            )
+
+tests\test_sanitize_tree.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-k121fua7/tmp80qz82a_')
+apply = True, excluded_names = frozenset()
+preservation_root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-k121fua7/tmp80qz82a_-quarantine')
+
+    def sanitize_tree(
+        root: Path,
+        *,
+        apply: bool = False,
+        excluded_names: frozenset[str] = frozenset(),
+        preservation_root: Path | None = None,
+    ) -> dict[str, object]:
+        resolved = root.resolve()
+        if not resolved.is_dir() or resolved == Path(resolved.anchor):
+            raise ValueError("root must be an explicit non-filesystem-root directory")
+        preserved: list[dict[str, object]] = []
+        preservation = preservation_root.resolve() if preservation_root else None
+        if apply:
+            if preservation is None:
+                raise ValueError("apply requires a recoverable preservation root")
+            # PX-OS-1067: the preservation root is a destination this producer writes, so it must
+            # be confined to the repository. Combined with the existing rule below that it must not
+            # nest inside the sanitized tree, this makes every preserved copy land in a location
+            # the repository owns rather than an arbitrary caller directory.
+            repository_root = Path(__file__).resolve().parents[1]
+            try:
+                preservation.relative_to(repository_root)
+            except ValueError as error:
+>               raise ValueError(
+                    "apply requires a preservation root inside the repository"
+                ) from error
+E               ValueError: apply requires a preservation root inside the repository
+
+scripts\sanitize_tree.py:197: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_sanitize_tree.py::SanitizeTreeTests::test_apply_fails_closed_and_reports_preservation_scan_read_error
+FAILED tests/test_sanitize_tree.py::SanitizeTreeTests::test_brand_token_is_removed_even_when_attached_to_a_domain_name
+FAILED tests/test_sanitize_tree.py::SanitizeTreeTests::test_colliding_sanitized_paths_preserve_both_files
+FAILED tests/test_sanitize_tree.py::SanitizeTreeTests::test_explicit_exclusion_keeps_bounded_run_out_of_named_subtree
+FAILED tests/test_sanitize_tree.py::SanitizeTreeTests::test_legacy_alias_inside_longer_identifier_is_expanded_once
+FAILED tests/test_sanitize_tree.py::SanitizeTreeTests::test_preview_and_apply_sanitize_content_and_path
+6 failed, 109 passed in 9.12s
+

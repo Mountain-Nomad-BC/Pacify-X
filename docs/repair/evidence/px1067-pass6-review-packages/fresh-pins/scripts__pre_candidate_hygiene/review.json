@@ -1,0 +1,95 @@
+{
+  "producer": "scripts/pre_candidate_hygiene.py",
+  "current_sha256": "157dd101ff79040ed68d5f41f6fc436c8691fdcd1c78545f47bc16baf0205ec7",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "ecb667cde457a31932a276e7b4dedb9dc7d10ca0150586f18a1cf17598fd434d"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from datetime import datetime, timezone",
+    "from pathlib import Path",
+    "from runtime.bounded_walk import WalkLimits, bounded_walk",
+    "from runtime.hash_utils import file_sha256",
+    "from runtime.release_artifacts import classify_tree",
+    "from runtime.release_audit import audit_generated_artifact_hygiene",
+    "from runtime.release_campaign import STAGES",
+    "from runtime.release_campaign import cleared_campaign_can_be_superseded",
+    "from runtime.release_campaign import release_campaign_status",
+    "from runtime.repository_scope import is_external_environment_relative",
+    "from runtime.resource_lifecycle import resource_status",
+    "from runtime.test_profiles import section_status",
+    "from runtime.verification_status import group_status",
+    "from scripts.run_release_stage_owner import already_established_successor as _already_established",
+    "from types import SimpleNamespace",
+    "from typing import Any, Iterable",
+    "from uuid import uuid4",
+    "import argparse",
+    "import hashlib",
+    "import json",
+    "import os",
+    "import shutil",
+    "import subprocess",
+    "import sys"
+  ],
+  "candidate_calls": [
+    {
+      "line": 123,
+      "expression": "datetime.now(timezone.utc).isoformat().replace(\"+00:00\", \"Z\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 132,
+      "expression": "path.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 134,
+      "expression": "temporary.open(\"x\", encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 135,
+      "expression": "json.dump(value, stream, indent=2, ensure_ascii=False)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 136,
+      "expression": "stream.write(\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 139,
+      "expression": "os.replace(temporary, path)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 554,
+      "expression": "quarantine_root.mkdir(parents=True, exist_ok=False)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 620,
+      "expression": "destination.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1066,
+      "expression": "(root / REPORT_MD).write_text(_markdown(result), encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/scripts__pre_candidate_hygiene",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

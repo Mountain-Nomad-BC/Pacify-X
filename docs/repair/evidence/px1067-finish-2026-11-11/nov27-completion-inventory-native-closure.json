@@ -1,0 +1,47 @@
+{
+  "schema_version": "px.causal-repair-review/1.0",
+  "candidate_failed": "pacify-x-private-20261122-093o",
+  "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000037079",
+  "cause": [
+    "release classifier pruned exact completion projection after authored source-boundary repair; existing control-output identity regression failed KeyError",
+    "terminal command failure settlement checked nonexistent valid/tree_closed fields on authenticated native proof body and attempted releasing unresolved quarantine"
+  ],
+  "repair": [
+    "Keep exact completion_status.json visible to release classification, retaining policy control_output disposition without hashing mutable bytes; authored source remains excluded",
+    "After authenticated native physical closure read, always invoke native resolve_quarantine, which reauthenticates identity and kernel proof; ambiguity raises before lease release"
+  ],
+  "changed_files": {
+    "runtime/release_artifacts.py": "ec943c4f412a5390a849f145f146b953d39a1dc90f2b891ab77ba2dfdda58fda",
+    "runtime/release_process_custody.py": "afc0e879f54afb4dfdb007b28f324afd559f9b548b68f2572a226d234a169f23",
+    "tests/test_scope_quarantine.py": "49dddab803e7c8dc93bcbcec9592bca9130ac4d6a3d5a666c5855a13c7adc9ba"
+  },
+  "retained_evidence": [
+    ".tmp/093o-campaign-report.json",
+    ".tmp/093p-o-quarantine-closure.json"
+  ],
+  "custody_review": "No new output destinations or authority; classifier visibility only, lease and intent owner unchanged. No release claim is made.",
+  "fixture_repairs": {
+    "tests/test_scope_quarantine.py": [
+      "Native pure increment with granted write permission must return correct arithmetic result, physical tree closure and no mutating intents/leases, rather than expecting invented write custody.",
+      "Unsupported mutating prelaunch uses existing controlled non-pure executor fixture; pure increment would legitimately skip mutating admission."
+    ]
+  },
+  "retained_failed_focused_result": ".tmp/093p-terminal-custody-tests.json",
+  "next_focused_result": ".tmp/093p-terminal-custody-recheck.json",
+  "verified_focused_results": {
+    ".tmp/093p-source-custody-tests.json": {
+      "sha256": "84e3c29730437eb034925fa648b967646b22f9372247ba020a6d5476dd5dacf4",
+      "stdout": "........................................................................ [ 51%]\r\n....................................................................     [100%]\r\n140 passed in 850.12s (0:14:10)\r\n",
+      "native_receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.agentic_engineering_os_px\\resource-lifecycle\\cleanup-receipts\\process-b8d3feac7f9843418d0a8a9e6f72536d.json"
+    },
+    ".tmp/093p-terminal-custody-final.json": {
+      "sha256": "cacfba245f9375b1d817aa4fa97df0238bb7fe5f588e1c9dc21ed124a61599c5",
+      "stdout": ".....................                                                    [100%]\r\n21 passed in 49.64s\r\n",
+      "native_receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.agentic_engineering_os_px\\resource-lifecycle\\cleanup-receipts\\process-3a61ae53994842c09cf8110244671ea1.json"
+    }
+  },
+  "failed_intermediate_results": [
+    ".tmp/093p-terminal-custody-tests.json",
+    ".tmp/093p-terminal-custody-recheck.json"
+  ]
+}

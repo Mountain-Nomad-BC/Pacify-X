@@ -1,0 +1,53 @@
+{
+  "producer": "runtime/studio_worker_launch.py",
+  "current_sha256": "248f8611751fbb71603a82aa24accac4667c410ed3097e176e3d424337879001",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "leased",
+    "reason": "canonical_lease_intent_owner",
+    "sha256": "191541ea23612cb68be9d9a979acced12c5a1c7e1345067fde7225d55a35cb2f"
+  },
+  "imports": [
+    "from .resource_lifecycle import ResourceManager, RunState",
+    "from .studio_authority import StudioAuthorityStore",
+    "from .studio_models import digest, write_json_atomic",
+    "from .studio_run_control import DurableRunControl, TERMINAL_STATES",
+    "from __future__ import annotations",
+    "from datetime import datetime, timezone",
+    "from pathlib import Path",
+    "from typing import Mapping",
+    "from uuid import uuid4",
+    "import json",
+    "import os",
+    "import subprocess",
+    "import sys",
+    "import time"
+  ],
+  "candidate_calls": [
+    {
+      "line": 22,
+      "expression": "datetime.now(timezone.utc).isoformat(timespec=\"milliseconds\").replace(\"+00:00\", \"Z\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 277,
+      "expression": "request_root.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "reachable-pins/runtime__studio_worker_launch",
+  "reviewed_revision": "b6d09e69eb65fb2ba3eb71ed527abd85be2619d0",
+  "reviewed_sha256": "191541ea23612cb68be9d9a979acced12c5a1c7e1345067fde7225d55a35cb2f",
+  "reviewed_blob_exact": true,
+  "diff_sha256": "af6017c8fce9f5d63dfbace08c6c178c92103f5b325fdc1789db489b2adef1c7",
+  "lf_normalized_equal": false,
+  "in_retained_unresolved_set": true
+}

@@ -1,0 +1,84 @@
+{
+ "census": {
+  "note": "The punchlist correctly warned that 132/316 were stale. The current measurement is 135 unresolved / 318 findings. Resolved fell 241 -> 238 because three producers were edited by the continuation repairs and their reviewed pins no longer match.",
+  "now": {
+   "effect_records": 1652,
+   "gate_findings": 318,
+   "gate_valid": false,
+   "mutating_producers": 373,
+   "producers_any_effect": 377,
+   "resolved": 238,
+   "unresolved": 135
+  },
+  "pass2": {
+   "effect_records": 1673,
+   "gate_findings": 316,
+   "gate_valid": false,
+   "mutating_producers": 373,
+   "producers_any_effect": 377,
+   "resolved": 241,
+   "unresolved": 132
+  }
+ },
+ "continuation_repairs_verified": {
+  "claim": "16 source repairs completed; 98 passed final utility/corpus suite",
+  "independent_check": "84 passed across release-boundary, inventory, confinement and secure-publication suites",
+  "verdict": "repairs are real and their tests pass"
+ },
+ "gate_findings": {
+  "by_cause": {
+   "declared effect denominator differs from discovery": 2,
+   "no current source-backed custody classification": 126,
+   "published classification differs from current source authority": 37,
+   "source custody evidence is missing or stale": 107,
+   "stale producer entry": 29,
+   "unclassified mutating producer": 16
+  },
+  "improvement": "Non-producer findings fell 4 -> 1. The three hard-delete findings are gone because the continuation repairs delegated those writes to the already-registered secure publisher. Only the stale effect-surface ownership registry remains.",
+  "non_producer": [
+   "effect-surface ownership registry is stale"
+  ],
+  "total": 318,
+  "valid": false
+ },
+ "generated_utc": "2026-11-05",
+ "limits": [
+  "No pin was refreshed, no registry published, no projection regenerated.",
+  "The gate remains invalid and is reported as invalid."
+ ],
+ "newly_stale_pin_analysis": "All three are pin-table staleness caused by legitimate source repairs, not custody defects. runtime/release_boundary.py pins a hash matching neither HEAD nor the working tree (an unreachable version, same class as the six delegations). The two inventory producers are declared_output_target entries whose writes are still caller-directed, so their reason remains valid; only the pinned bytes moved.",
+ "newly_stale_pins": [
+  {
+   "current_sha256": "eade364b6572b0076abe8263cfc39f74f90c1cc667c4077f8699f500b6fa79f9",
+   "current_verdict": null,
+   "pin_matches_current": false,
+   "producer": "runtime/release_boundary.py",
+   "reviewed_pin": "072247d48f089ccbabb25fbce620550d72b0c61ce4bdb9bd077bdac9c0a194b6",
+   "reviewed_reason": "read_only_classifier"
+  },
+  {
+   "current_sha256": "29808e90511cb67c7e6ef8ac34f5f075e6f38b781b8776d9505849e256283f7f",
+   "current_verdict": null,
+   "pin_matches_current": false,
+   "producer": "scripts/inventory/merge_inventory_partitions.py",
+   "reviewed_pin": "5a4d1f077bf1c507a9d2097838520facb51f65a15debea088b8e5213c01632af",
+   "reviewed_reason": "declared_output_target"
+  },
+  {
+   "current_sha256": "a01dc6b91a8dcd3f88ccfbf68f0dc72e49afab3db2ca08efc4020c1c569246b7",
+   "current_verdict": null,
+   "pin_matches_current": false,
+   "producer": "scripts/inventory/rehash_inventory_partitions.py",
+   "reviewed_pin": "53ea299b6e4eb8f44b96731307f547c729e9748eaeaeb0660ede00ecd5e13763",
+   "reviewed_reason": "declared_output_target"
+  }
+ ],
+ "purpose": "Review of the continuation repairs recorded in the punchlist, and of the three producers that lost resolution as a consequence of those repairs.",
+ "release_boundary_classification_defect": {
+  "action": "NOT corrected. Reclassifying a producer is a reviewed custody decision, not a mechanical edit. Recorded as a defect for the owner.",
+  "finding": "The reviewed entry classifies this module as a read-only classifier, but it calls shutil.copytree at line 84. That call is present in HEAD, so the classification was already wrong before this campaign; the continuation repair did not introduce it.",
+  "producer": "runtime/release_boundary.py",
+  "reviewed_reason": "read_only_classifier"
+ },
+ "schema_version": "px.px1067-review/1.0"
+}

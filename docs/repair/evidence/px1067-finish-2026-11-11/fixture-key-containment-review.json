@@ -1,0 +1,17 @@
+{
+  "runner": ".tmp/px1067-finish-run.py",
+  "inherited_PX_STUDIO_KEY_ROOT": null,
+  "finding": "Prior runner did not override Studio authority host-key location; fixture constructors could create host keys outside admitted test workspaces. Past fixture attribution is not established. No host key deletion or private-key reading performed.",
+  "repair": "Every future child receives PX_STUDIO_KEY_ROOT inside its registered retained external workspace.",
+  "proof": "fixture-key-containment.json",
+  "focused_tests_passed": 73,
+  "fixture_workspace_key_count": 9,
+  "host_key_bytes_read": false,
+  "host_state_modified": false,
+  "host_metadata": {
+    "root_exists": true,
+    "top_level_key_count": 12464,
+    "observed_at": "2026-11-13T20:33:33.781081+00:00",
+    "attribution": "Not inferred from count or timestamps; existing files preserved."
+  }
+}

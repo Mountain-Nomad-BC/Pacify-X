@@ -1,0 +1,69 @@
+{
+  "schema_version": "px.day1-ownership-classification/1.0",
+  "timestamp_utc": "2026-10-29T15:20:00Z",
+  "status": "CLASSIFICATION_ONLY_NO_IMAGE_CHANGED",
+  "authority": "User Option 1 requirement 6: classify the 16 stale ownership records individually, preserving evidence and identifying actual runtime relationships, without rewriting them.",
+  "scope_note": "registry/contract_ownership.json was NOT regenerated. This document records what a reconciliation would need to say and which parts are not yet provable.",
+  "corpus": {
+    "schemas_on_disk": 214,
+    "published_records": 197,
+    "stale_records": 17,
+    "builder_result_without_orphan_rule": "ValueError: contract has no ownership rule: contracts/workflow-model-group-node-config.schema.json"
+  },
+  "method": [
+    "Published image read directly from registry/contract_ownership.json.",
+    "Authored rule for each stale path derived by running scripts/build_contract_ownership_registry.py's own build() over that single path, so no rule is invented.",
+    "Runtime readers found by exact surface-name search across runtime/*.py and scripts/*.py, excluding the builder itself.",
+    "Owner module existence and its own mention of the surface recorded separately, so a rule is not trusted merely because it names a file."
+  ],
+  "classes": {
+    "A_verified_owner": {
+      "meaning": "The authored owner module exists and itself references the surface; runtime readers corroborate it.",
+      "records": [
+        "contracts/models/generation-bound-verdict.schema.json",
+        "contracts/models/governed-exception.schema.json",
+        "contracts/models/member-execution-input.schema.json",
+        "contracts/models/model-branch-artifact.schema.json",
+        "contracts/models/model-execution-group.schema.json",
+        "contracts/models/model-group-preparation.schema.json",
+        "contracts/models/model-router-preset-format.schema.json",
+        "contracts/models/model-router-preset.schema.json",
+        "contracts/models/work-disposition.schema.json",
+        "contracts/operations/remote-provider-profile.schema.json",
+        "contracts/remote_model_attachment.schema.json",
+        "contracts/semantic/compact-address-record.schema.json",
+        "contracts/semantic/locator-record.schema.json",
+        "contracts/semantic/relation-record.schema.json",
+        "contracts/semantic/source-census-binding.schema.json"
+      ],
+      "evidence": "tmp_facts_in_classification_json",
+      "note": "For these the published image is simply stale; reconciliation would copy the authored rule. No record was rewritten under this session."
+    },
+    "B_owner_does_not_reference_surface": {
+      "meaning": "Authored rule names an owner module, but that module never mentions the surface and no runtime module reads it. Ownership is asserted, not demonstrated.",
+      "records": [
+        "contracts/models/execution-generation-vector.schema.json"
+      ],
+      "findings": {
+        "schema_id": "urn:engineering-loop-bootstrap:contract:models:execution-generation-vector",
+        "schema_title": "PX Execution Generation Vector",
+        "declared_version_const": "px.context-generation-vector/2.0",
+        "runtime_scanner_count_for_its_own_id": 0,
+        "authored_owner": "runtime/context_generation.py",
+        "authored_owner_mention_of_px_execution_generation_vector": 0,
+        "authored_enforcement": "typed_scoped_archivist_metadata_boundary",
+        "conflict": "contracts/models/execution-generation-vector.schema.json is structurally identical to contracts/context-generation-vector.schema.json: same six properties, same required list, same container shapes. The only difference is the version const, px.context-generation-vector/2.0 versus px.context-generation-vector/1.0.",
+        "why_that_blocks_reconciliation": "runtime/context_generation.py already accepts BOTH version consts on one surface: line 11 declares SCHEMA_VERSION = px.context-generation-vector/1.0, line 60 emits the 2.0 const when every component is present, and line 96 validates records whose schema_version is either const. So the 2.0 document is produced and validated by context_generation.py without this schema being involved. Recording this file and context-generation-vector.schema.json as two separately owned contracts would claim two ownership records for one producer's one document, and nothing in runtime/, scripts/ or tests/ names this schema's own id. Whether it is a redundant duplicate to retire or a deliberately versioned alternative is a compatibility decision, not something to copy into the registry."
+      },
+      "verdict": "UNRESOLVED. Do not reconcile this record by copying the authored rule; that would publish an ownership claim the code contradicts."
+    }
+  },
+  "builder_observation": {
+    "note": "The builder can only be run to completion once every corpus path has a rule; the orphan path currently blocks it. The 16 rules were therefore derived one at a time. This is evidence for reconciliation, not a publication."
+  },
+  "unresolved_for_governed_reconciliation": [
+    "contracts/workflow-model-group-node-config.schema.json has no authored rule. Restored from HEAD and kept; no runtime consumer, producer, $ref or test references it, and its documented semantics are already enforced by runtime/workflow_group_config.py. Whether the builder should declare that module as owner, or whether the schema should be retired at a reconciliation stage, is a compatibility decision left to the user.",
+    "contracts/models/execution-generation-vector.schema.json (class B) has a contradictory version const and an owner that never reads it.",
+    "The published image remains at 197 records. Publishing 214 requires the reconciliation stage that the repair campaign defers until intake closes."
+  ]
+}

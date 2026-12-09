@@ -1,0 +1,79 @@
+{
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036760",
+  "checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036764",
+  "memberships": {
+    "guardian": {
+      "parent_resource_id": "process-8fbf229ea3fc4383a420493479df9e3e",
+      "job_object_id": "4c5ae9cbeccf43c09fa7f20ccf404726",
+      "member_pid": 19208,
+      "member_process_start_identity": "process-start:69477e4e1bef5346d7d30bba517eed6e2336f80ac09a3973446f3d7591f6420d",
+      "verified_at_utc": "2026-11-17T07:48:09.163666+00:00"
+    },
+    "writer": {
+      "parent_resource_id": "process-93b9f3b3d6944227885620fff4c92035",
+      "job_object_id": "80aa9d18a50d40ccb2c8d9e8feb43197",
+      "member_pid": 18820,
+      "member_process_start_identity": "process-start:2629d08dbd7329baef824a35b20de32d1a01fe2a412f2598bfe6d4ecf9d7b5f2",
+      "verified_at_utc": "2026-11-17T07:48:09.169678+00:00"
+    },
+    "observer": {
+      "parent_resource_id": "process-36f7788e7e5d4c62bce961760529bf7e",
+      "job_object_id": "05b258f8af2542bfa202a37428b22458",
+      "member_pid": 8492,
+      "member_process_start_identity": "process-start:cb0f30c2990147a25188c3ce6229f836cf193fe614b45fd1806bde2d2895fb14",
+      "verified_at_utc": "2026-11-17T07:48:09.186695+00:00"
+    }
+  },
+  "orchestration_failure": "RuntimeError: Missing fixture handshake: observer-ready.json {}",
+  "failures": {},
+  "threads_joined": true,
+  "results": {
+    "writer": {
+      "exit_code": 9,
+      "status": "exited",
+      "tree_closed": true,
+      "shutdown_mode": "natural",
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-f71346f28bdc4b6895d0106584383d13.json",
+      "stdout": "",
+      "stderr": ""
+    },
+    "observer": {
+      "exit_code": 1,
+      "status": "exited",
+      "tree_closed": true,
+      "shutdown_mode": "natural",
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-be5e1273d824473aa3f4fe91fde4539b.json",
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 200, in <module>\n    send(descendant_write, role='middle', identity=kernel_identity(global_pid),\n                                                   ~~~~~~~~~~~~~~~^^^^^^^^^^^^\n  File \"<string>\", line 86, in kernel_identity\n    return dict(pid=pid, session_id=os.getsid(pid), start_ticks=Path(f'/proc/{pid}/stat').read_text().rsplit(')', 1)[1].split()[19],\n                                    ~~~~~~~~~^^^^^\nProcessLookupError: [Errno 3] No such process\nTraceback (most recent call last):\n  File \"<string>\", line 232, in <module>\n    row = receive(descendant_read)\n  File \"<string>\", line 74, in receive\n    raise RuntimeError('fixture control channel closed')\nRuntimeError: fixture control channel closed\nTraceback (most recent call last):\n  File \"<string>\", line 265, in <module>\n    descendants = receive(child_data_read)\n  File \"<string>\", line 74, in receive\n    raise RuntimeError('fixture control channel closed')\nRuntimeError: fixture control channel closed\nTraceback (most recent call last):\n  File \"<string>\", line 296, in <module>\n    descendants = receive(data_read)\n  File \"<string>\", line 74, in receive\n    raise RuntimeError('fixture control channel closed')\nRuntimeError: fixture control channel closed\n"
+    },
+    "guardian": {
+      "exit_code": 1,
+      "status": "exited",
+      "tree_closed": true,
+      "shutdown_mode": "natural",
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-2426afa0afc641d6bd57d6cd71bf3425.json",
+      "stdout": "{\"passed\": false, \"guest_scope_closed\": false, \"statuses\": {}, \"cleanup_signals_used\": true, \"failure\": \"observer-ready.json\", \"cleanup_errors\": [], \"production_custody_proved\": false, \"restart_recovery_proved\": false}\n",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 60, in <module>\n    ready=json.loads(wait_file('observer-ready.json').read_text())\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 21, in wait_file\n    if time.monotonic()>deadline:raise TimeoutError(name)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: observer-ready.json\n"
+    }
+  },
+  "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-ksmncqre",
+  "source_sha256": {
+    "writer": "f7b8fb9eb6e0e893862d56f81ac032c11ee304110bb86887ef106b1d69b49ec6",
+    "observer": "4f96d147328c0455a50300a8aecfeb5f24ac7cc472ee0f7f49fb3785136109fa",
+    "guardian": "1acb72e75a955e1de2498333aecfd1ce3ba14f7ce325bc9a0d834fce11363fc1"
+  },
+  "production_custody_proved": false,
+  "stdin_eof_proved": false,
+  "guest_observation": {
+    "passed": false,
+    "guest_scope_closed": false,
+    "statuses": {},
+    "cleanup_signals_used": true,
+    "failure": "observer-ready.json",
+    "cleanup_errors": [],
+    "production_custody_proved": false,
+    "restart_recovery_proved": false
+  },
+  "guest_fixture_scope_closed": false,
+  "observer_cancellation_descendant_exit_observed": false
+}

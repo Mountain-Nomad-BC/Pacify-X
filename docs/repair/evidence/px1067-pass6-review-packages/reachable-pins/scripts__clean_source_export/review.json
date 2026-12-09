@@ -1,0 +1,167 @@
+{
+  "producer": "scripts/clean_source_export.py",
+  "current_sha256": "2c068cd26f5db3e465b5c2e433d57adf3613ff295b2dc8cef8a4ed1ac6c1bfb6",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "438eb240a0d49cc1d7427d6caa4abc21e9fbc2b7056b645a355b55d82d3af043"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from datetime import datetime, timezone",
+    "from docs.architecture.tools.build_atlas import build",
+    "from pathlib import Path",
+    "from runtime.agent_provider import build_agent_graph",
+    "from runtime.artifact_reachability import build_artifact_reachability",
+    "from runtime.build_claims import expected_build_claims, update_readme_claims",
+    "from runtime.cognitive_core.index_builder import build_cognitive_index",
+    "from runtime.effect_surface import discover_effect_surfaces",
+    "from runtime.effect_surface import validate_effect_surfaces",
+    "from runtime.engine_identity import write_engine_identity",
+    "from runtime.evidence_index import build_index",
+    "from runtime.evidence_index import publish_index",
+    "from runtime.evidence_portability import discover_historical_references",
+    "from runtime.evidence_portability import validate_evidence_portability",
+    "from runtime.exact_tool_certification import certify_exact_tools",
+    "from runtime.generated_artifacts import validate_generated_artifacts",
+    "from runtime.generated_dependency import generated_dependency_graph",
+    "from runtime.graph_registry import write_graph_artifacts",
+    "from runtime.licensing import validate_licensing",
+    "from runtime.projection_dependencies import build_projection_staleness, reconcile_graph_authority_manifest, reconcile_projection_dependencies",
+    "from runtime.provider_gateway import build_provider_route_index",
+    "from runtime.provider_gateway import scan_direct_provider_routes",
+    "from runtime.python_surface_certification import certify_python_surfaces",
+    "from runtime.registry import validate_registry",
+    "from runtime.release_artifacts import classify_tree",
+    "from runtime.release_audit import audit_framework",
+    "from runtime.repository_scope import is_external_environment_relative",
+    "from runtime.resource_lifecycle import ResourceManager, RunState",
+    "from runtime.sanitation_assurance import build_sanitation_summary",
+    "from runtime.semantic_index import build_semantic_index",
+    "from runtime.structural_integrity import audit_structural_integrity",
+    "from runtime.test_orchestration_lock import claim_orchestration_lock, release_orchestration_lock",
+    "from runtime.test_profiles import build_test_group_index",
+    "from runtime.test_profiles import group_status, section_status",
+    "from runtime.test_profiles import require_processing_stage",
+    "from runtime.test_profiles import section_status, stale_section_execution_order",
+    "from runtime.world_state import write_world_state",
+    "from scripts.audit_sanitization import audit as audit_sanitization",
+    "from scripts.build_completion_status import build as build_completion_status",
+    "from scripts.build_contract_ownership_registry import build as build_contract_ownership",
+    "from scripts.build_declared_suite_template_projections import reconcile as reconcile_templates",
+    "from scripts.build_domain_tool_projections import reconcile as reconcile_wrappers",
+    "from scripts.build_operational_control_proof_matrix import build as build_operational_control_proof_matrix",
+    "from scripts.build_profile_projections import reconcile as reconcile_profiles",
+    "from scripts.build_python_dependency_ownership import build as build_dependencies",
+    "from scripts.build_registry_envelope_inventory import build_inventory",
+    "from scripts.build_specialty_map import build as build_specialty_map",
+    "from scripts.reconcile_active_capability_hashes import reconcile as reconcile_active_capability_hashes",
+    "from scripts.reconcile_commissioned_skill_registry import reconcile as reconcile_skills",
+    "from scripts.reconcile_declared_tool_hashes import expected as declared_tool_outputs",
+    "from scripts.reconcile_nested_skill_source_hashes import reconcile as reconcile_nested_skill_source_hashes",
+    "from uuid import uuid4",
+    "import argparse",
+    "import fnmatch",
+    "import hashlib",
+    "import json",
+    "import os",
+    "import shutil",
+    "import subprocess",
+    "import sys",
+    "import tomllib",
+    "import zipfile"
+  ],
+  "candidate_calls": [
+    {
+      "line": 387,
+      "expression": "path.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 388,
+      "expression": "path.write_text(\n        json.dumps(value, indent=2, sort_keys=sort_keys) + \"\\n\",\n        encoding=\"utf-8\",\n        newline=\"\\n\",\n    )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 488,
+      "expression": "target.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 489,
+      "expression": "target.write_bytes(payload)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 737,
+      "expression": "target.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 747,
+      "expression": "target.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 760,
+      "expression": "(stage / \"AUDIT_ARTIFACTS/SHA256SUMS.txt\").write_text(\n            sums, encoding=\"ascii\", newline=\"\\n\"\n        )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 768,
+      "expression": "(stage / \"AUDIT_BUNDLE_README.md\").write_text(\n            \"\".join(lines), encoding=\"utf-8\", newline=\"\\n\"\n        )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 778,
+      "expression": "(stage / \"AUDIT_REPLAY_CONTRACT.json\").write_text(\n        json.dumps(replay_contract, indent=2, sort_keys=True) + \"\\n\",\n        encoding=\"utf-8\",\n        newline=\"\\n\",\n    )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 792,
+      "expression": "datetime.fromtimestamp(\n            max(\n                (path.stat().st_mtime for path in included_files(root, output)),\n                default=0,\n            ),\n            tz=timezone.utc,\n        )\n        .isoformat()\n        .replace(\"+00:00\", \"Z\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 821,
+      "expression": "(stage / \"AUDIT_EXPORT_MANIFEST.json\").write_text(\n        json.dumps(manifest, indent=2, sort_keys=True) + \"\\n\",\n        encoding=\"utf-8\",\n        newline=\"\\n\",\n    )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 873,
+      "expression": "output.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 974,
+      "expression": "os.replace(prepared, output)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 996,
+      "expression": "receipt_prepared.write_text(\n            json.dumps(receipt, indent=2, sort_keys=True) + \"\\n\",\n            encoding=\"utf-8\",\n            newline=\"\\n\",\n        )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1001,
+      "expression": "os.replace(receipt_prepared, receipt_output)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "reachable-pins/scripts__clean_source_export",
+  "reviewed_revision": "9e4f7d2b2b85b46c3db666d837f0a959ad3b237b",
+  "reviewed_sha256": "438eb240a0d49cc1d7427d6caa4abc21e9fbc2b7056b645a355b55d82d3af043",
+  "reviewed_blob_exact": true,
+  "diff_sha256": "d7cc1834afabfa314e3c2922b34e0fdf98d33d782d701e3194ebb0d11690bc12",
+  "lf_normalized_equal": false,
+  "in_retained_unresolved_set": true
+}

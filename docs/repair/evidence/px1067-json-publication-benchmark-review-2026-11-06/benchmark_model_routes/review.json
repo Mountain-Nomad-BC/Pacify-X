@@ -1,0 +1,440 @@
+{
+  "producer": "scripts/benchmark_model_routes.py",
+  "current_sha256": "b62932b240acf85532dd71702d7e0dd82539ef26e0b15b648920afd2f9be3af1",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "prior_package": "docs/repair/evidence/px1067-review-sync-2026-11-06/benchmark_model_routes/review.json",
+  "prior_recorded_sha256": "08abf076beebfae7e62af9245d3ea0518a4f4e28d4cd4eac5618e020e68476a1",
+  "baseline_census": "px1067-pass7-final-census-2026-11-05.json",
+  "baseline_census_sha256": "8bb8af4eb276ff9e3dad83da34cde8fe946ead58aece6b0b48ca58e5acc9a354",
+  "baseline_membership_only_not_fresh_census": true,
+  "reason": "Publication safety repair; complete current source, imports and syntactic call candidates rebuilt. No custody approval or pin activation.",
+  "imports": [
+    "from __future__ import annotations",
+    "import argparse",
+    "import hashlib",
+    "import json",
+    "import os",
+    "from pathlib import Path",
+    "import sys",
+    "import tempfile",
+    "from runtime.archive_io import portable_member_name, reject_path_links",
+    "from runtime.json_io import bounded_json_text, decode_json_object, load_json_object, read_bounded_bytes",
+    "from runtime.model_routing_observability import RouteOutcome, benchmark_route_outcomes, content_sha256"
+  ],
+  "candidate_calls": [
+    {
+      "line": 18,
+      "expression": "str(ROOT)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 19,
+      "expression": "sys.path.insert(0, str(ROOT))",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 39,
+      "expression": "RouteOutcome(\n        fixture_id=value[\"fixture_id\"], domain=value[\"domain\"], policy_sha256=value[\"policy_sha256\"],\n        ranking=tuple(value[\"ranking\"]), primary_model_id=value[\"primary_model_id\"],\n        challenger_model_id=value[\"challenger_model_id\"], verified_success=value[\"verified_success\"],\n        latency_ms=value[\"latency_ms\"], remote_cost=value[\"remote_cost\"],\n        local_completion=value[\"local_completion\"], feature_ids=tuple(value[\"feature_ids\"]),\n    )",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 55,
+      "expression": "reject_path_links(benchmark_policy_path)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 58,
+      "expression": "read_bounded_bytes(benchmark_policy_path, max_bytes=262_144)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 59,
+      "expression": "decode_json_object(policy_image, max_bytes=262_144)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 60,
+      "expression": "hashlib.sha256(policy_image).hexdigest()",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 61,
+      "expression": "policy.get(\"model_routing\")",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 64,
+      "expression": "route_policy.get(\"route_stability\")",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 67,
+      "expression": "route_policy.get(\"domain_floors\")",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 72,
+      "expression": "route_policy.get(\"complexity_tax\")",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 75,
+      "expression": "benchmark_route_outcomes(\n        tuple(_outcome(row) for row in payload[\"incumbent\"]),\n        tuple(_outcome(row) for row in payload[\"candidate\"]),\n        fixture_sha256=payload[\"fixture_sha256\"],\n        domain_floors=payload[\"domain_floors\"],\n        materiality=payload[\"materiality\"],\n        max_js_bits=stability[\"max_jensen_shannon_bits_before_review\"],\n        min_top1_agreement=stability[\"minimum_top1_agreement_before_review\"],\n        min_top3_overlap=stability[\"minimum_top3_overlap_before_review\"],\n    )",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 100,
+      "expression": "reject_path_links(path)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 101,
+      "expression": "reject_path_links(path.parent)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 102,
+      "expression": "path.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 103,
+      "expression": "tempfile.mkstemp(prefix=f\".{path.name}.\", suffix=\".tmp\", dir=path.parent)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 119,
+      "expression": "argparse.ArgumentParser()",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 120,
+      "expression": "parser.add_argument(\"--root\", type=Path, required=True)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 121,
+      "expression": "parser.add_argument(\"--input\", type=Path, required=True)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 122,
+      "expression": "parser.add_argument(\"--output\", type=Path, required=True)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 123,
+      "expression": "parser.parse_args()",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 124,
+      "expression": "reject_path_links(args.root)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 125,
+      "expression": "reject_path_links(args.input)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 126,
+      "expression": "reject_path_links(args.output)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 127,
+      "expression": "args.root.resolve()",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 128,
+      "expression": "reject_path_links(root)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 131,
+      "expression": "args.output.resolve()",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 137,
+      "expression": "load_json_object(args.input, max_bytes=MAX_INPUT_BYTES)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 138,
+      "expression": "benchmark_payload(root, payload)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 140,
+      "expression": "_atomic_write(args.output, text)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 145,
+      "expression": "SystemExit(main())",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 17,
+      "expression": "Path(__file__).resolve()",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 19,
+      "expression": "str(ROOT)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 36,
+      "expression": "ValueError(\"route benchmark outcome fields are incomplete or unsupported\")",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 38,
+      "expression": "ValueError(\"route benchmark ranking/feature_ids must be JSON arrays\")",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 51,
+      "expression": "ValueError(\"unsupported model route benchmark input\")",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 53,
+      "expression": "ValueError(\"benchmark incumbent/candidate records must be arrays\")",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 62,
+      "expression": "type(route_policy)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 63,
+      "expression": "ValueError(\"benchmark policy does not contain model_routing controls\")",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 65,
+      "expression": "type(stability)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 66,
+      "expression": "ValueError(\"benchmark route stability policy is missing\")",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 69,
+      "expression": "ValueError(\"benchmark policy must require domain floors\")",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 71,
+      "expression": "ValueError(\"benchmark input requires declared domain floors\")",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 74,
+      "expression": "ValueError(\"benchmark policy must bind complexity materiality to the fixture manifest\")",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 76,
+      "expression": "tuple(_outcome(row) for row in payload[\"incumbent\"])",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 77,
+      "expression": "tuple(_outcome(row) for row in payload[\"candidate\"])",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 92,
+      "expression": "content_sha256(body)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 99,
+      "expression": "portable_member_name(component, allow_directory=False)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 109,
+      "expression": "os.replace(name, path)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 139,
+      "expression": "bounded_json_text(result, max_bytes=MAX_OUTPUT_BYTES)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 145,
+      "expression": "main()",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 35,
+      "expression": "type(value)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 35,
+      "expression": "set(value)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 37,
+      "expression": "type(value[\"ranking\"])",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 37,
+      "expression": "type(value[\"feature_ids\"])",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 41,
+      "expression": "tuple(value[\"ranking\"])",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 44,
+      "expression": "tuple(value[\"feature_ids\"])",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 50,
+      "expression": "set(payload)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 52,
+      "expression": "type(payload[\"incumbent\"])",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 52,
+      "expression": "type(payload[\"candidate\"])",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 60,
+      "expression": "hashlib.sha256(policy_image)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 68,
+      "expression": "type(floors_policy)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 68,
+      "expression": "floors_policy.get(\"required\")",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 70,
+      "expression": "type(payload[\"domain_floors\"])",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 73,
+      "expression": "type(complexity)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 73,
+      "expression": "complexity.get(\"materiality_source\")",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 98,
+      "expression": "path.absolute()",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 105,
+      "expression": "os.fdopen(handle, \"w\", encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 106,
+      "expression": "stream.write(text)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 107,
+      "expression": "stream.flush()",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 108,
+      "expression": "os.fsync(stream.fileno())",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 136,
+      "expression": "ValueError(\"benchmark output must be distinct from its input and benchmark policy\")",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 17,
+      "expression": "Path(__file__)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 76,
+      "expression": "_outcome(row)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 77,
+      "expression": "_outcome(row)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 108,
+      "expression": "stream.fileno()",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 112,
+      "expression": "os.unlink(name)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 133,
+      "expression": "protected.resolve()",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 134,
+      "expression": "args.output.exists()",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 134,
+      "expression": "protected.exists()",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 134,
+      "expression": "args.output.samefile(protected)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    }
+  ],
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "source_image": "current-source.bin",
+  "diff": "prior-to-current.diff"
+}

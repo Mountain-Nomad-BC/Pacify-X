@@ -1,0 +1,397 @@
+{
+  "baseline": "px1067-work-census-2026-11-06.json",
+  "destination_candidates": 38,
+  "eligible_filesystem_only": 34,
+  "mixed_effects_ineligible": [
+    "runtime/test_runner.py",
+    "scripts/build_release_successor_configs.py",
+    "scripts/clean_source_export.py",
+    "scripts/px_install.py"
+  ],
+  "queue": [
+    {
+      "producer": "runtime/knowledge_foundry.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "pending",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "runtime/personal_record_store.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "pending",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "runtime/release_artifacts.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "pending",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "runtime/test_profiles.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "pending",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "runtime/test_runner.py",
+      "effects": [
+        "filesystem_mutation",
+        "process"
+      ],
+      "status": "mixed_effects_ineligible",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "runtime/tool_intake.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "pending",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/admit_semantic_ownership.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "pending",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/bootstrap_usage_memory.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "pending",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/build_claims.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "pending",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/build_completion_status.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "pending",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/build_cybersecurity_provider_registry.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "pending",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/build_profile_projections.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "completed_current_observation",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/build_release_successor_configs.py",
+      "effects": [
+        "filesystem_mutation",
+        "process"
+      ],
+      "status": "mixed_effects_ineligible",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/clean_source_export.py",
+      "effects": [
+        "filesystem_mutation",
+        "process"
+      ],
+      "status": "mixed_effects_ineligible",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/close_out_gap_dispositions.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "pending",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/declare_plan_corpus_count_owners.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "pending",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/fix_boundary_rule_matching.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "pending",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/migration/admit_capability_mining_skills.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "pending",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/migration/sync_skill_packaging.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "pending",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/normalize_contract_ids.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "completed_current_observation",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/phase0_inventory.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "completed_current_observation",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/probe_native_job_containment.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "pending",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/px_install.py",
+      "effects": [
+        "filesystem_mutation",
+        "process"
+      ],
+      "status": "mixed_effects_ineligible",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/reconcile_active_capability_hashes.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "pending",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/reconcile_capability_map.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "pending",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/reconcile_declared_tool_hashes.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "pending",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/reconcile_nested_skill_source_hashes.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "pending",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/reconcile_punch_card_evidence.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "pending",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/reconcile_reference_candidate_admission.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "pending",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/reconcile_skill_contract_links.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "pending",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/record_custody_correction.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "pending",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/record_gap_0008_provenance.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "pending",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/record_gap_completion_evidence.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "pending",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/record_gap_completion_evidence_2.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "pending",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/record_gap_dispositions.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "pending",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/record_recovery_round.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "pending",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/regenerate_projections.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "pending",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    },
+    {
+      "producer": "scripts/split_gap_0010.py",
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "status": "pending",
+      "static_destinations": [
+        "CONFINED_REPOSITORY_ROOT_DESTINATION"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "recorded_utc": "2026-11-16T01:37:09.835371+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036743",
+  "owner_authority_names": {
+    "nanny": "pacify-x-local-nanny",
+    "recovery": "pacify-x-owner",
+    "explicit_user_choice": "Use these authority names"
+  },
+  "review_agents_explicit_user_choice": "Use independent review agents",
+  "packet_revision4_approval": "pending",
+  "reviews": [
+    {
+      "agent": "/root/review_memory_query",
+      "cards": [
+        "PX-AUD-072",
+        "PX-AUD-100"
+      ],
+      "component_approved": true,
+      "limitations": [
+        "Production memory-bound controllers lack trusted workspace/vault context; live wiring NOT VERIFIED.",
+        "No production typed query plan caller found.",
+        "No installed or owner acceptance."
+      ],
+      "source_sha256": {
+        "runtime/agent_runtime.py": "f6863f509084216a9bbd9f556fa5e9102f89a2f6ada6d8ac0e022a129f8db2ea",
+        "runtime/memory_vault.py": "9a3abcf7c0639de71f181a0fd5cea8f6be28cd029f5708c41a1467e1963d7a89",
+        "runtime/query_planner.py": "5b9c35adc358da8e1cab1557add675f0e8c7bdf53987e51f7e80d70526112cd1",
+        "runtime/retrieval.py": "2c72ed0e527740400c2086fe3e4e1e030e4647bba805b1c389ab3df0f5fbdd7b"
+      }
+    },
+    {
+      "agent": "/root/review_mesh_freeze",
+      "cards": [
+        "PX-AUD-023",
+        "PX-AUD-037",
+        "PX-AUD-038",
+        "PX-AUD-051"
+      ],
+      "component_approved": true,
+      "evidence_correction": "nov15-mesh-review.json incorrectly calls registerAgentConsole.js a sendMeshTurn invoker. It constructs/returns harness; no production sendMeshTurn caller found. Mesh UI/runtime reachability NOT VERIFIED.",
+      "source_sha256": {
+        "runtime/source_freeze.py": "d3381768de258a4e63f12d2ce3c5c5def0584fe2875a22f794b72b24a03e6e9e",
+        "extension/src/agentHarness/harnessController.js": "c390cd08e9f748e1f0acde33b56e6e1f370138da414f12cd1a0abc90b9aa036c"
+      }
+    },
+    {
+      "agent": "/root/review_memory_query",
+      "cards": [
+        "PX-AUD-096",
+        "PX-AUD-097",
+        "PX-AUD-098",
+        "PX-AUD-099"
+      ],
+      "component_approved": false,
+      "narrow_approved_cards": [
+        "PX-AUD-097",
+        "PX-AUD-099"
+      ],
+      "findings": [
+        "LocalModelRuntime._wait_router_model_state defaults omitted model to unloaded; native callback can falsely free exclusive occupancy.",
+        "open_model_pool returns fresh all-unloaded pool without router reconciliation; competing pools have no single lifetime coordinator."
+      ],
+      "source_sha256": {
+        "runtime/model_pool.py": "e1838bb17711600d743ec35e118dcfbfed51d4e2105f35c2c6c58fbc7f65a581",
+        "runtime/local_model_runtime.py": "8cb8312335262c5c2be04371e3e86ba10ef581fa80532cf4db46ea2cff115960"
+      }
+    },
+    {
+      "agent": "/root/review_mesh_freeze",
+      "cards": [
+        "PX-AUD-101",
+        "PX-AUD-102",
+        "PX-AUD-103",
+        "PX-AUD-104",
+        "PX-AUD-105"
+      ],
+      "component_approved": true,
+      "limitations": [
+        "AirLLM creation-unresolved retains fence correctly but lacks runtime recovery method after native manager reconciliation.",
+        "Docker105 actual installed version/native fixtures NOT VERIFIED; policy remains disabled.",
+        "Docker102 explicit different-plan concurrency regression absent.",
+        "Durable/native host acceptance remains open."
+      ]
+    },
+    {
+      "agent": "/root/review_deployment_path",
+      "component_approved": false,
+      "findings": [
+        "CLI commissioning resolves original project path before link check.",
+        "Builder installed-operational timeout floor uses max but members execute parallel-smoke then sequential-exhaustive.",
+        "Builder and stage config loaders erase some original path alias provenance."
+      ],
+      "source_sha256": {
+        "runtime/cli.py": "dfc446e824907a69da5e2b37ff175cc6f55e46a0dd92643b12d6cd127833fef1",
+        "scripts/build_release_successor_configs.py": "fa8e0e92c10147eed0c72b905abe905d11c905849526ed9958552472293b4474",
+        "scripts/run_release_stage_owner.py": "a7ac63786f47a1d35e6c5a25690dd0b05bce8128b77e3181240cfd3ba767603e"
+      }
+    },
+    {
+      "agent": "/root/review_mesh_freeze",
+      "cards": [
+        "PX-AUD-040"
+      ],
+      "component_approved": false,
+      "finding": "Arbitrary synchronous callable remains unbounded. Cooperative gateway/thread timeout cannot establish interruption; genuine admitted native worker owner required. No production constructor found."
+    }
+  ],
+  "review_execution": "Read-only inspection and retained-log verification; new causal reproductions are separate external fixture runs.",
+  "findings_closed": false,
+  "intake_closed": false,
+  "deployed": false,
+  "certified": false
+}

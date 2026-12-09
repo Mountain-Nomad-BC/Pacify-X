@@ -1,0 +1,118 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_______ test_certification_groups_are_exhaustive_exclusive_and_bounded ________
+
+    def test_certification_groups_are_exhaustive_exclusive_and_bounded():
+>       groups = resolve_test_groups(ROOT)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_test_profiles.py:659: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+runtime\test_profiles.py:1323: in resolve_test_groups
+    return resolve_groups(root)
+           ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('C:/Users/Ben/Documents/bootstrap_project/Pacify-X')
+capture = <runtime.verification_inputs.CapturedInputs object at 0x00000287B87F67D0>
+historical_index = False
+
+    def resolve_groups(root, *, capture=None, historical_index=False):
+        from .input_files import contained_file, read_file_image
+        from .json_io import decode_json_object
+    
+        owned = capture is None
+        capture = capture if capture is not None else CapturedInputs(root)
+        capture.capture(POLICY)
+        definitions = _definitions(capture.config, 'groups')
+        required(capture.config, 'groups', definitions)
+        capture.capture(INDEX)
+        path, info = contained_file(capture.root, INDEX)
+        raw = read_file_image(path, info, limit=8 * 1024**2, deadline=capture.deadline)
+        if hashlib.sha256(raw).digest() != capture.digests[INDEX]:
+            raise ValueError('test group index changed during resolution')
+        index = decode_json_object(raw, max_bytes=8 * 1024**2, max_depth=32, max_nodes=300000)
+        expected = {'schema_version', 'topology_sha256', 'dependency_parser', 'test_file_count',
+                    'tracked_python_file_count', 'verified_file_count', 'files', 'groups', 'index_sha256'}
+        if set(index) != expected or index['schema_version'] != INDEX_SCHEMA:
+            raise ValueError('test group index schema is stale or malformed; explicit reconciliation required')
+        supplied = index['index_sha256']
+        body = {k: v for k, v in index.items() if k != 'index_sha256'}
+        digest = hashlib.sha256(json.dumps(body, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+        parser_current = index['dependency_parser'] == _parser_identity()
+        if type(supplied) is not str or supplied != digest or (not parser_current and not historical_index):
+            raise ValueError('test group index content or parser identity is invalid')
+        topology_current = index['topology_sha256'] == _topology(capture.config)
+        if not topology_current and not historical_index:
+            raise ValueError('test group topology is stale; explicit reconciliation required')
+        if type(index['groups']) is not list or len(index['groups']) != len(definitions):
+            raise ValueError('test group index denominator is invalid')
+        groups, tests = _group_rows(capture)
+        membership_current = type(index['test_file_count']) is int and index['test_file_count'] == len(tests)
+        if type(index['test_file_count']) is not int or (not membership_current and not historical_index):
+>           raise ValueError('test group membership is stale; explicit reconciliation required')
+E           ValueError: test group membership is stale; explicit reconciliation required
+
+runtime\verification_status.py:216: ValueError
+_______ test_group_status_is_receipt_driven_and_covers_every_test_file ________
+
+    def test_group_status_is_receipt_driven_and_covers_every_test_file():
+>       status = group_status(ROOT)
+                 ^^^^^^^^^^^^^^^^^^
+
+tests\test_test_profiles.py:777: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+runtime\test_profiles.py:1344: in group_status
+    return status(root)
+           ^^^^^^^^^^^^
+runtime\verification_status.py:257: in group_status
+    groups = resolve_groups(root, capture=capture, historical_index=historical_index)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('C:/Users/Ben/Documents/bootstrap_project/Pacify-X')
+capture = <runtime.verification_inputs.CapturedInputs object at 0x00000287BCFC1390>
+historical_index = False
+
+    def resolve_groups(root, *, capture=None, historical_index=False):
+        from .input_files import contained_file, read_file_image
+        from .json_io import decode_json_object
+    
+        owned = capture is None
+        capture = capture if capture is not None else CapturedInputs(root)
+        capture.capture(POLICY)
+        definitions = _definitions(capture.config, 'groups')
+        required(capture.config, 'groups', definitions)
+        capture.capture(INDEX)
+        path, info = contained_file(capture.root, INDEX)
+        raw = read_file_image(path, info, limit=8 * 1024**2, deadline=capture.deadline)
+        if hashlib.sha256(raw).digest() != capture.digests[INDEX]:
+            raise ValueError('test group index changed during resolution')
+        index = decode_json_object(raw, max_bytes=8 * 1024**2, max_depth=32, max_nodes=300000)
+        expected = {'schema_version', 'topology_sha256', 'dependency_parser', 'test_file_count',
+                    'tracked_python_file_count', 'verified_file_count', 'files', 'groups', 'index_sha256'}
+        if set(index) != expected or index['schema_version'] != INDEX_SCHEMA:
+            raise ValueError('test group index schema is stale or malformed; explicit reconciliation required')
+        supplied = index['index_sha256']
+        body = {k: v for k, v in index.items() if k != 'index_sha256'}
+        digest = hashlib.sha256(json.dumps(body, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+        parser_current = index['dependency_parser'] == _parser_identity()
+        if type(supplied) is not str or supplied != digest or (not parser_current and not historical_index):
+            raise ValueError('test group index content or parser identity is invalid')
+        topology_current = index['topology_sha256'] == _topology(capture.config)
+        if not topology_current and not historical_index:
+            raise ValueError('test group topology is stale; explicit reconciliation required')
+        if type(index['groups']) is not list or len(index['groups']) != len(definitions):
+            raise ValueError('test group index denominator is invalid')
+        groups, tests = _group_rows(capture)
+        membership_current = type(index['test_file_count']) is int and index['test_file_count'] == len(tests)
+        if type(index['test_file_count']) is not int or (not membership_current and not historical_index):
+>           raise ValueError('test group membership is stale; explicit reconciliation required')
+E           ValueError: test group membership is stale; explicit reconciliation required
+
+runtime\verification_status.py:216: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_test_profiles.py::test_certification_groups_are_exhaustive_exclusive_and_bounded
+FAILED tests/test_test_profiles.py::test_group_status_is_receipt_driven_and_covers_every_test_file
+2 failed, 48 deselected in 12.33s
+

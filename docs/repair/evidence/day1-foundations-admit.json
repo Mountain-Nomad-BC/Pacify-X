@@ -1,0 +1,39 @@
+{
+  "gap_id": "PX-OS-1067",
+  "session_id": "day1-contract-foundations-20261101",
+  "authority": "Owner approves decisions D1 (empty exception bodies), D2 (retain both project records), D3 (re-review over grandfathering), D4 (pre-verdict population provenance), D5 (named-output-root, conditional), D6 (delegated-write discovery), D7 (custody gate stays red).",
+  "checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036438",
+  "expires_utc": "2026-11-03T06:06:22Z",
+  "expected_effect": "The conflicting census is reconciled from canonical implementations with identity-level evidence; approved architectural decisions are recorded as contract additions; the pre-verdict population mechanism is validated against governance; and every remaining blocker is stated without weakening ownership or structural integrity.",
+  "rollback": "Revert only the census reconciliation, the decision records, the review-evidence contract and any governance-permitted population mechanism. No producer classification, registry publication or project-record change is part of this session.",
+  "effect_scopes": [
+    {
+      "effect": "read",
+      "scope": ["C:/Users/Ben/Documents/bootstrap_project/Pacify-X"]
+    },
+    {
+      "effect": "write",
+      "scope": [
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair/evidence",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/adr"
+      ]
+    },
+    {
+      "effect": "execute",
+      "scope": [
+        "Census reconciliation, D1-D7 decision records, review-evidence contract approval, population-provenance governance validation, delegated-write discovery investigation, focused and broader tests, ledger checkpoint; no producer classification, no registry republish, no project-record deletion/merge/exclusion, no structural gate weakening, no commit/stage/push/merge/reset, no certification"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "Both prior censuses are wrong. Measured now: 378 producers, 214 resolved, 164 unresolved, 1712 records under working discovery; 398/225/173/1814 under HEAD discovery. The architecture handoff's 379/210/169 and the resolution brief's 378/214/164 differ because they were taken at different moments; neither is explained until the identity-level delta is enumerated.",
+      "reference": "docs/repair/evidence/day1-census-reconciliation.json"
+    },
+    {
+      "claim": "Every producer HEAD discovery reports and working discovery does not is a str transformation or os.environ.copy(): replace-family labels fell by 96 records total, copy-family by 9, open rose by 6, stream.write by 4.",
+      "reference": "docs/repair/evidence/day1-census-delta-detail.py.txt"
+    }
+  ]
+}

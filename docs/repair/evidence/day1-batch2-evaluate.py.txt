@@ -1,0 +1,171 @@
+"""Batch 2: evaluate every scripts/ producer of this batch against declared_output_target/2.
+
+Writes docs/repair/evidence/day1-batch2-scripts-predicate.json in the same record shape as
+the batch-1 audit, so the custody-reconciliation tests consume it unchanged.
+
+The population is every producer of the audited family, not only the ones unresolved at
+the moment of regeneration: once a batch is applied its producers carry a classification
+and are absent from `build_registry()["unclassified"]`, but re-auditing must still cover
+them. The population is therefore the family's live producers.
+
+Two populations, deliberately different, and the difference must be preserved:
+
+* **Enumerated** (one row per producer) is the whole live family. Re-auditing must cover
+  producers this batch already resolved, so the file stays a complete, re-runnable audit.
+* **Judged** (this batch's verdict) is only the producers this batch audited. A producer an
+  earlier batch decided is carried forward verbatim and must not be re-attributed to this
+  batch, or the reviewed-overlay rebuild's supersession logic cannot tell a later judgement
+  from a re-listing, and would let an early batch's untested label outrank a later one.
+
+`decided_by_batch` is therefore a sidecar (`-decided.json`), not a key in this file. This
+file is consumed as a flat `{path: verdict}` mapping: a top-level key would be read as a
+producer path by every consumer that does `body.get("producers", body)`.
+
+WHO JUDGED A PRODUCER IS NOT DERIVABLE FROM STATE THAT THE BATCH ITSELF PRODUCED. The split
+is read from the reviewed overlay, which records a producer's audit only *after* that audit's
+verdict has been accepted into the table. So on any re-run the overlay already names this
+batch for every producer the previous run decisioned, and the split degenerates to "all
+judged". That is why the first population stamp was a tautology, and why rewriting the split
+in terms of the overlay state would only recreate it under a new name.
+
+The intended semantics are unambiguous — one row per judged producer, carried rows keep
+their own `audited_by`, and the audit must equal the current predicate over the whole family —
+so they are checked by `tests/test_custody_reconciliation.py` rather than re-derived here on
+every regeneration. Deciding the split needs a population decision the batch record does not
+contain; that is recorded as an open decision, not guessed.
+"""
+from __future__ import annotations
+
+import collections
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd().resolve()
+sys.path.insert(0, str(ROOT))
+
+from runtime.effect_surface import discover_effect_surfaces  # noqa: E402
+from runtime.mutating_producer_registry import discover_mutating_producers  # noqa: E402
+
+EVIDENCE = ROOT / "docs/repair/evidence"
+OUT = EVIDENCE / "day1-batch2-scripts-predicate.json"
+QUALIFIED_OUT = EVIDENCE / "day1-batch2-scripts-predicate-decided.json"
+FAMILY = "scripts/"
+AUDITOR = "day1-producer-evidence-batch2"
+# The audits a producer may already belong to. A row from one of these is carried, not
+# re-judged: this batch's own file is excluded so a re-run cannot cite itself as prior.
+AUDITS = (
+    "day1-declared-output-target-reconciliation.json",
+    "day1-batch1-skills-predicate.json",
+    "day1-batch2-scripts-predicate.json",
+)
+
+
+def main() -> int:
+    by_path: dict[str, list[dict]] = {}
+    for record in discover_effect_surfaces(ROOT):
+        by_path.setdefault(record["path"], []).append(record)
+    producers = discover_mutating_producers(ROOT)
+    population = sorted(p for p in producers if p.startswith(FAMILY))
+
+    from runtime.declared_output_target import evaluate
+
+    # Producers this batch judges: the live family minus what an earlier audit decided.
+    # An earlier audit's producer is re-enumerated with *its* recorded verdict and its
+    # original `audited_by`, never restamped.
+    #
+    # NOTE: `split_population` can only map correctly on the run that first decisioned the
+    # producers (see the module docstring). On a re-run it degrades to judging everything,
+    # because the overlay already attributes them to this batch. The audit file is still
+    # correct either way; only the sidecar's population label is unreliable, and it is
+    # pinned by tests instead.
+    judged, carried = split_population(population)
+
+    audit: dict[str, dict] = {}
+    for relative in population:
+        if relative in carried:
+            audit[relative] = carried[relative]
+            continue
+        source = (ROOT / relative).read_text(encoding="utf-8-sig")
+        verdict = evaluate(relative, source=source, sites=by_path.get(relative, []))
+        audit[relative] = {
+            "audited_by": AUDITOR,
+            "verdict": verdict["verdict"],
+            "origins": verdict["origins"],
+            "reasons": verdict["reasons"],
+            "authorization_boundary": verdict["authorization_boundary"],
+            "enforcement_mechanism": verdict["enforcement_mechanism"],
+            "unresolved_targets": verdict["unresolved_targets"],
+            "destructive_sites": verdict["evidence"]["destructive_sites"],
+            "targets": verdict["evidence"]["targets"],
+            "directory_preconditions": verdict["evidence"]["directory_preconditions"],
+        }
+    OUT.write_text(json.dumps(audit, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    QUALIFIED_OUT.write_text(json.dumps({
+        "schema_version": "px.producer-evidence-batch2-decided/1.0",
+        "audited_by": AUDITOR,
+        "audit": OUT.name,
+        "note": "Producers this batch judged. The audit file enumerates the whole scripts/ "
+                "family, including producers an earlier batch decided and this batch merely "
+                "re-enumerated.",
+        "decided_count": len(judged),
+        "decided_verdicts": dict(sorted(collections.Counter(
+            audit[p]["verdict"] for p in judged).items())),
+        "decided": judged,
+        "not_decided_by_this_batch": sorted(carried),
+    }, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    qualified = [p for p in judged if audit[p]["verdict"] == "qualified"]
+    print("enumerated", len(audit), "judged", len(judged),
+          "carried", len(carried), "qualified", len(qualified),
+          "unresolved", len(judged) - len(qualified))
+    for path in qualified:
+        print("QUAL", path, "|", ";".join(audit[path]["origins"]))
+    return 0
+
+
+def split_population(population: list[str]) -> tuple[list[str], dict[str, dict]]:
+    """Split the live family into what this batch judges and what an earlier audit decided.
+
+    Provenance is read from the reviews that already exist, never invented: a producer is
+    "already decided" only if an earlier audit recorded a verdict for it AND neither the
+    reviewed overlay nor the predicate disagrees with that verdict today. Agreement with the
+    overlay is what prevents a silent re-stamp of a producer whose source has since drifted.
+    """
+    from runtime.mutating_producer_custody_reviewed import (
+        DECLARED_OUTPUT_AUDIT_SOURCE,
+        DECLARED_OUTPUT_PRECEDENCE,
+        DECLARED_OUTPUT_TARGET_RECONCILED,
+    )
+
+    earlier = {name for name in AUDITS if name != OUT.name}
+    decided: list[str] = []
+    carried: dict[str, dict] = {}
+    for path in population:
+        source = DECLARED_OUTPUT_AUDIT_SOURCE.get(path)
+        if source in earlier and path in DECLARED_OUTPUT_PRECEDENCE:
+            # Withheld by an earlier audit and still withheld: re-enumerate its own record.
+            row = _recorded(path, earlier)
+            if row is not None and row.get("verdict") != "qualified":
+                carried[path] = row
+                continue
+        if source in earlier and path in DECLARED_OUTPUT_TARGET_RECONCILED:
+            row = _recorded(path, earlier)
+            if row is not None and row.get("verdict") == "qualified":
+                carried[path] = row
+                continue
+        decided.append(path)
+    return sorted(decided), carried
+
+
+def _recorded(path: str, audits: set[str]) -> dict | None:
+    """The earlier audit's own row for `path`, verbatim."""
+    for name in audits:
+        body = json.loads((EVIDENCE / name).read_text(encoding="utf-8"))
+        rows = body.get("producers", body)
+        if isinstance(rows, dict) and isinstance(rows.get(path), dict):
+            return rows[path]
+    return None
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

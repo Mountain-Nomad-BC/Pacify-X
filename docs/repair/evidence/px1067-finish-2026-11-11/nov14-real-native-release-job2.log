@@ -1,0 +1,78 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_____ test_current_release_command_uses_real_job_observer_and_enforcement _____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-7jtsggua/pytest-of-Ben/pytest-0/test_current_release_command_u0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000294C831E210>
+
+    @pytest.mark.skipif(__import__('os').name != 'nt',reason='real pre-release Windows Job custody')
+    def test_current_release_command_uses_real_job_observer_and_enforcement(tmp_path, monkeypatch):
+        import sys
+        from types import SimpleNamespace
+        from runtime import release_process_custody as native
+        from runtime.gremlin.composition import compose_gremlin_runtime
+        from tests.test_gremlin_composition import _identity_store
+        from scripts.run_release_candidate import LedgerCampaignGovernance
+        original=native.require_release_host
+        stage, automation, path, effects, calls, authority, gap = _current_realization_fixture(tmp_path,monkeypatch)
+        monkeypatch.setattr(native,'require_release_host',original)
+        store,identity=_identity_store(); hosts=[]
+        def no_recovery(*args):pytest.fail('fixture must never request or claim human recovery approval')
+        verifier=SimpleNamespace(verify=no_recovery)
+        monkeypatch.setattr(native,'resolve_recovery_verifier_from_environment',lambda:verifier)
+        def configured(root,**kwargs):
+            # Only protected credential/configuration resolution is replaced.
+            # Observation, enforcement, enrollment, Job custody and closure are real.
+            host=compose_gremlin_runtime(project_root=root,nanny_authority_id='nanny',
+                recovery_authority_id='fixture-independent-recovery',identity_store=store,runtime_identity=identity,
+                recovery_verifier=kwargs['recovery_verifier'],observers=kwargs['observers'],
+                supervisor_backend=kwargs['supervisor_backend'])
+            hosts.append(host);return host
+        monkeypatch.setattr(native,'load_configured_gremlin_runtime',configured)
+        admitted=LedgerCampaignGovernance(automation,gap).admit('validate')
+        monkeypatch.setenv('PX_RELEASE_ADMISSION_EVENT_ID',admitted['event_id'])
+>       result=native.run_release_command(stage,'validate',[sys.executable,'-B','-m','runtime.cli','validate'],timeout_seconds=60)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_release_stage_owner.py:1441: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+runtime\release_process_custody.py:241: in run_release_command
+    result = supervisor.run(argv, cwd=root, action={"action_id": key, "effects": ["process"], "allowed_effects": ["process"],
+runtime\process_supervisor.py:1213: in run
+    return self._run_with_custody(
+runtime\process_supervisor.py:1529: in _run_with_custody
+    before_release(self.manager.verify_owned_job(record.resource_id))
+runtime\release_process_custody.py:218: in before_release
+    leases.quarantine(lease_id=lease, execution_id=execution, execution_context=context,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <runtime.scope_lease.ScopeLeaseStore object at 0x00000294C81C1250>
+lease_id = 'lease-release-command-0b9112a45ba7babd07172254f86e8af573f1cce86b37afcf6945961b4b15c9f5-execute'
+execution_id = 'release-command-0b9112a45ba7babd07172254f86e8af573f1cce86b37afcf6945961b4b15c9f5'
+execution_context = ExecutionContext(execution_id='release-command-0b9112a45ba7babd07172254f86e8af573f1cce86b37afcf6945961b4b15c9f5', pare...c53220683020ab485', network_policy_revision=None, workflow_adapter_revision=None, lease_id=None, effect_intent_id=None)
+manager = <runtime.resource_lifecycle.ResourceManager object at 0x00000294C831E350>
+resource_id = 'process-d1c8ca1f71b94cab84529df7ba3af3f0'
+
+    def quarantine(self, *, lease_id: str, execution_id: str, execution_context,
+                   manager, resource_id: str) -> str:
+        """Arm exact scope exclusion while native supervisor custody is still live.
+    
+        The caller cannot assert containment: the ResourceManager re-proves its
+        retained Job/process identity and registers independent closure tracking.
+        """
+        from .execution_context import ExecutionContext, execution_context_from_dict
+        from .resource_lifecycle import ResourceManager
+        if type(manager) is not ResourceManager or type(execution_context) is not ExecutionContext:
+            raise ScopeLeaseError("quarantine requires native resource manager and typed execution context")
+        context = execution_context_from_dict(execution_context.as_dict())
+        custody = manager.track_physical_process_tree_closure(resource_id, project_root=self.root)
+        if (custody["run_id"] != context.root_execution_id or custody["project_id"] != context.project_id
+                or custody["creator"] != context.actor_id):
+>           raise ScopeLeaseError("quarantine custody differs from its execution context")
+E           runtime.scope_lease.ScopeLeaseError: quarantine custody differs from its execution context
+
+runtime\scope_lease.py:196: ScopeLeaseError
+=========================== short test summary info ===========================
+FAILED tests/test_release_stage_owner.py::test_current_release_command_uses_real_job_observer_and_enforcement
+1 failed, 61 deselected in 2.56s
+

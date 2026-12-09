@@ -1,0 +1,342 @@
+{
+  "schema_version": "px.test-section/1.0",
+  "valid": true,
+  "section": "billing-accounting",
+  "description": "Durable reservations, cumulative ceilings, owner-bound idempotent settlement and exact provider receipt validation.",
+  "dependencies": [],
+  "inputs": [
+    ".agentic_engineering_os_px/processing-order/active-revision.json",
+    ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
+    "extension/src/agentHarness/adapters/base.js",
+    "extension/src/agentHarness/adapters/codexAppServer.js",
+    "extension/src/agentHarness/adapters/copilotSdk.js",
+    "extension/src/agentHarness/adapters/mock.js",
+    "extension/src/agentHarness/adapters/ollama.js",
+    "extension/src/agentHarness/adapters/openaiCompatible.js",
+    "extension/src/agentHarness/adapters/pxProviderGateway.js",
+    "extension/src/agentHarness/adapters/streamCustody.js",
+    "extension/src/agentHarness/agentConsoleMessages.js",
+    "extension/src/agentHarness/agentConsoleProjection.js",
+    "extension/src/agentHarness/agentConsoleView.js",
+    "extension/src/agentHarness/budgetLedger.js",
+    "extension/src/agentHarness/completionEvaluator.js",
+    "extension/src/agentHarness/contextCompiler.js",
+    "extension/src/agentHarness/contracts.js",
+    "extension/src/agentHarness/durableTaskState.js",
+    "extension/src/agentHarness/eventBus.js",
+    "extension/src/agentHarness/executionContext.js",
+    "extension/src/agentHarness/harnessController.js",
+    "extension/src/agentHarness/ids.js",
+    "extension/src/agentHarness/legacyTaskMigration.js",
+    "extension/src/agentHarness/projectBudgetLedger.js",
+    "extension/src/agentHarness/projectTaskStore.js",
+    "extension/src/agentHarness/pxProviderInvoker.js",
+    "extension/src/agentHarness/registerAgentConsole.js",
+    "extension/src/agentHarness/router.js",
+    "extension/src/agentHarness/taskStore.js",
+    "extension/src/agentHarness/tinyLibrarian.js",
+    "extension/src/agentHarness/toolBroker.js",
+    "extension/src/agentHarness/vscodeTools.js",
+    "extension/src/agentHarness/workerRegistry.js",
+    "extension/tests/agent-harness-core.test.js",
+    "extension/tests/billing-settlement-audit.test.js",
+    "extension/tests/px-provider-invoker.test.js",
+    "registry/test_profiles.json"
+  ],
+  "input_sha256": "99fe38e161d6f97705c32d3bc4d89e7617ebe8a7e0a2b1c6fa67fbe18026ff42",
+  "command": [
+    "node",
+    "--test",
+    "tests/billing-settlement-audit.test.js",
+    "tests/agent-harness-core.test.js",
+    "tests/px-provider-invoker.test.js"
+  ],
+  "cwd": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\extension",
+  "cwd_relative": "extension",
+  "timeout_seconds": 600.0,
+  "chunks": [
+    {
+      "chunk_id": "chunk-01",
+      "input_sha256": "1df2bc7bf6555d1130fca6e2ac74c22dcdf5860f5534481927c5ff1429633272",
+      "member_count": 1,
+      "members": [
+        "tests/billing-settlement-audit.test.js"
+      ],
+      "passed": true,
+      "timed_out": false,
+      "duration_seconds": 5.515,
+      "output_evidence": {
+        "stdout_sha256": "3580e78286e57314c787c50ba80e57e42a3a4b32ad471adc172f9b36ae22b255",
+        "stdout_bytes": 2132,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "failure_nodes": []
+      },
+      "receipt_sha256": "457db9b6cfdc791be300d21827e30bc3ce0ca88f2ae749de134a64b91dde7a0b",
+      "reused": false,
+      "execution_started": true,
+      "process_tree_terminated": true,
+      "receipt_published": true,
+      "execution_valid": true,
+      "exit_code": 0
+    },
+    {
+      "chunk_id": "chunk-02",
+      "input_sha256": "04bb5aa238026222bc270a130f732a7b2dc56105a9f71196a65902e150ac44b9",
+      "member_count": 1,
+      "members": [
+        "tests/agent-harness-core.test.js"
+      ],
+      "passed": true,
+      "timed_out": false,
+      "duration_seconds": 5.36,
+      "output_evidence": {
+        "stdout_sha256": "1187a15c25ebf3799cdcb272eed883f1280178cdb2a2b77fa7ec2e76bf8f5dd2",
+        "stdout_bytes": 920,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "failure_nodes": []
+      },
+      "receipt_sha256": "fb402d22431fb11d8b048720d6d99ec449e2b83d8df584029fd921bf1fac7eae",
+      "reused": false,
+      "execution_started": true,
+      "process_tree_terminated": true,
+      "receipt_published": true,
+      "execution_valid": true,
+      "exit_code": 0
+    },
+    {
+      "chunk_id": "chunk-03",
+      "input_sha256": "2e05a6e7fdf15add01fdf9c892d55f4b73b57962e83815761f0c9c1e7f18ce92",
+      "member_count": 1,
+      "members": [
+        "tests/px-provider-invoker.test.js"
+      ],
+      "passed": true,
+      "timed_out": false,
+      "duration_seconds": 5.078,
+      "output_evidence": {
+        "stdout_sha256": "8c91856bdbc7df15e952c0c7949cf20b4d9046ba3ba8c9b4675284dd56181274",
+        "stdout_bytes": 476,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "failure_nodes": []
+      },
+      "receipt_sha256": "6d1733720fe5b08aa9cbc30d23bf3055790b798ee0f7013384235355c5a1a7a7",
+      "reused": false,
+      "execution_started": true,
+      "process_tree_terminated": true,
+      "receipt_published": true,
+      "execution_valid": true,
+      "exit_code": 0
+    }
+  ],
+  "max_parallel_chunks": 1,
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "0"
+  },
+  "dependency_analysis": {
+    "kind": "static-local-python-plus-declared-assets",
+    "unresolved_dynamic_imports": {},
+    "runtime_coverage_complete": false
+  },
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 34.015,
+  "chunk_results": [
+    {
+      "schema_version": "px.test-section-chunk-receipt/1.2",
+      "input_sha256": "1df2bc7bf6555d1130fca6e2ac74c22dcdf5860f5534481927c5ff1429633272",
+      "execution_valid": true,
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 5.515,
+      "section": "billing-accounting",
+      "chunk_id": "chunk-01",
+      "members": [
+        "tests/billing-settlement-audit.test.js"
+      ],
+      "member_count": 1,
+      "output_evidence": {
+        "stdout_sha256": "3580e78286e57314c787c50ba80e57e42a3a4b32ad471adc172f9b36ae22b255",
+        "stdout_bytes": 2132,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "failure_nodes": []
+      },
+      "receipt_sha256": "457db9b6cfdc791be300d21827e30bc3ce0ca88f2ae749de134a64b91dde7a0b",
+      "reused": false,
+      "receipt_published": true,
+      "receipt_path": "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.agentic_engineering_os_px/test-evidence/section-chunks/billing-accounting/chunk-01.json",
+      "stdout": "\u2714 unknown, nonfinite and negative billable estimates fail closed (1.82ms)\n\u2714 concurrent reservations enforce the cumulative ceiling (0.5368ms)\n\u2714 unsettled reservations survive restart and still consume the task ceiling (0.2551ms)\n\u2714 zero policy ceiling is preserved by the view defaults (0.1553ms)\n\u2714 billable work cannot be reserved without durable persistence (0.4095ms)\n\u2714 gateway rejects forged settlement true (0.5802ms)\n\u2714 gateway rejects forged settlement {} (0.1433ms)\n\u2714 gateway rejects forged settlement {\"schema_version\":\"failure\",\"provider_receipt\":{}} (0.0897ms)\n\u2714 gateway rejects forged settlement {\"exact_receipt\":false} (0.1251ms)\n\u2714 asynchronous disk acknowledgment retains settlement deduplication across owner restart (33.0705ms)\n\u2714 unknown actual costs remain held and cannot silently become zero (0.8228ms)\n\u2714 failed asynchronous reservation acknowledgment prevents dispatch admission (0.467ms)\n\u2714 legacy untracked task spend remains blocked after restart while new owners may reserve (0.2075ms)\n\u2714 financial rows and returned receipts cannot be mutated to evade accumulated spend (0.3866ms)\n\u2714 sub-microunit task ceiling never rounds upward into extra authority (0.1447ms)\n\u2714 actual host registration never invokes a provider before asynchronous reservation acknowledgment (13.7394ms)\n\u2714 native invoker carries the reserved invocation identity across the bridge (0.7962ms)\n\u2714 registered host settles a typed receipt under the reserved task/run/invocation exactly once (4.3124ms)\n\u25b6 cancelled paid attempt records its returned typed usage before rejecting late completion\n  \u2714 real durable owner retains settlements and rejects duplicate or conflicting charges (49.8492ms)\n  \u2714 reservation ownership, unknown actual costs and persistence failures fail closed (0.4772ms)\n  \u2714 controller settlement helper binds task and execution and flushes durable usage (0.2501ms)\n\u2714 cancelled paid attempt records its returned typed usage before rejecting late completion (54.3428ms)\n\u2139 tests 22\n\u2139 suites 0\n\u2139 pass 22\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 324.2321\n",
+      "stderr": "",
+      "execution_started": true,
+      "process_tree_terminated": true
+    },
+    {
+      "schema_version": "px.test-section-chunk-receipt/1.2",
+      "input_sha256": "04bb5aa238026222bc270a130f732a7b2dc56105a9f71196a65902e150ac44b9",
+      "execution_valid": true,
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 5.36,
+      "section": "billing-accounting",
+      "chunk_id": "chunk-02",
+      "members": [
+        "tests/agent-harness-core.test.js"
+      ],
+      "member_count": 1,
+      "output_evidence": {
+        "stdout_sha256": "1187a15c25ebf3799cdcb272eed883f1280178cdb2a2b77fa7ec2e76bf8f5dd2",
+        "stdout_bytes": 920,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "failure_nodes": []
+      },
+      "receipt_sha256": "fb402d22431fb11d8b048720d6d99ec449e2b83d8df584029fd921bf1fac7eae",
+      "reused": false,
+      "receipt_published": true,
+      "receipt_path": "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.agentic_engineering_os_px/test-evidence/section-chunks/billing-accounting/chunk-02.json",
+      "stdout": "\u2714 worker registry accepts an explicit provider profile and only declared latency classes (4.0561ms)\n\u2714 canonical event bus is bounded and monotonic (5.1549ms)\n\u2714 router never selects a deterministically rejected worker (3.6042ms)\n\u2714 context compiler dedupes and honors budget (1.7507ms)\n\u2714 context compiler rejects a budget smaller than the task instruction (0.4195ms)\n\u2714 context compiler reserves request message, output, and protocol tokens before selecting refs (0.3089ms)\n\u2714 context compiler rejects request reservations beyond the task budget (0.2522ms)\n\u2714 context compiler rejects a non-integer or non-finite request reservation (0.5038ms)\n\u2714 tiny librarian fallback produces visible structured classification (1.13ms)\n\u2714 completion requires execution evidence and ignores prose (2.252ms)\n\u2139 tests 10\n\u2139 suites 0\n\u2139 pass 10\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 219.417\n",
+      "stderr": "",
+      "execution_started": true,
+      "process_tree_terminated": true
+    },
+    {
+      "schema_version": "px.test-section-chunk-receipt/1.2",
+      "input_sha256": "2e05a6e7fdf15add01fdf9c892d55f4b73b57962e83815761f0c9c1e7f18ce92",
+      "execution_valid": true,
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 5.078,
+      "section": "billing-accounting",
+      "chunk_id": "chunk-03",
+      "members": [
+        "tests/px-provider-invoker.test.js"
+      ],
+      "member_count": 1,
+      "output_evidence": {
+        "stdout_sha256": "8c91856bdbc7df15e952c0c7949cf20b4d9046ba3ba8c9b4675284dd56181274",
+        "stdout_bytes": 476,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "failure_nodes": []
+      },
+      "receipt_sha256": "6d1733720fe5b08aa9cbc30d23bf3055790b798ee0f7013384235355c5a1a7a7",
+      "reused": false,
+      "receipt_published": true,
+      "receipt_path": "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.agentic_engineering_os_px/test-evidence/section-chunks/billing-accounting/chunk-03.json",
+      "stdout": "\u2714 provider invoker uses the routed worker output-token allowance (2.8698ms)\n\u2714 provider invoker retains its bounded default when no worker allowance is supplied (0.3306ms)\n\u2714 provider invoker rejects an invalid output-token allowance before bridge invocation (0.5738ms)\n\u2714 provider invoker refuses a missing invocation owner instead of minting one (0.2376ms)\n\u2139 tests 4\n\u2139 suites 0\n\u2139 pass 4\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 88.6577\n",
+      "stderr": "",
+      "execution_started": true,
+      "process_tree_terminated": true
+    }
+  ],
+  "section_receipt": {
+    "schema_version": "px.test-section-receipt/1.2",
+    "input_sha256": "99fe38e161d6f97705c32d3bc4d89e7617ebe8a7e0a2b1c6fa67fbe18026ff42",
+    "execution_valid": true,
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_seconds": 30.39,
+    "section": "billing-accounting",
+    "dependencies": [],
+    "command": [
+      "node",
+      "--test",
+      "tests/billing-settlement-audit.test.js",
+      "tests/agent-harness-core.test.js",
+      "tests/px-provider-invoker.test.js"
+    ],
+    "cwd": "extension",
+    "chunks": [
+      {
+        "chunk_id": "chunk-01",
+        "input_sha256": "1df2bc7bf6555d1130fca6e2ac74c22dcdf5860f5534481927c5ff1429633272",
+        "member_count": 1,
+        "members": [
+          "tests/billing-settlement-audit.test.js"
+        ],
+        "passed": true,
+        "timed_out": false,
+        "duration_seconds": 5.515,
+        "output_evidence": {
+          "stdout_sha256": "3580e78286e57314c787c50ba80e57e42a3a4b32ad471adc172f9b36ae22b255",
+          "stdout_bytes": 2132,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 0,
+          "failure_nodes": []
+        },
+        "receipt_sha256": "457db9b6cfdc791be300d21827e30bc3ce0ca88f2ae749de134a64b91dde7a0b",
+        "reused": false,
+        "execution_started": true,
+        "process_tree_terminated": true,
+        "receipt_published": true,
+        "execution_valid": true,
+        "exit_code": 0
+      },
+      {
+        "chunk_id": "chunk-02",
+        "input_sha256": "04bb5aa238026222bc270a130f732a7b2dc56105a9f71196a65902e150ac44b9",
+        "member_count": 1,
+        "members": [
+          "tests/agent-harness-core.test.js"
+        ],
+        "passed": true,
+        "timed_out": false,
+        "duration_seconds": 5.36,
+        "output_evidence": {
+          "stdout_sha256": "1187a15c25ebf3799cdcb272eed883f1280178cdb2a2b77fa7ec2e76bf8f5dd2",
+          "stdout_bytes": 920,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 0,
+          "failure_nodes": []
+        },
+        "receipt_sha256": "fb402d22431fb11d8b048720d6d99ec449e2b83d8df584029fd921bf1fac7eae",
+        "reused": false,
+        "execution_started": true,
+        "process_tree_terminated": true,
+        "receipt_published": true,
+        "execution_valid": true,
+        "exit_code": 0
+      },
+      {
+        "chunk_id": "chunk-03",
+        "input_sha256": "2e05a6e7fdf15add01fdf9c892d55f4b73b57962e83815761f0c9c1e7f18ce92",
+        "member_count": 1,
+        "members": [
+          "tests/px-provider-invoker.test.js"
+        ],
+        "passed": true,
+        "timed_out": false,
+        "duration_seconds": 5.078,
+        "output_evidence": {
+          "stdout_sha256": "8c91856bdbc7df15e952c0c7949cf20b4d9046ba3ba8c9b4675284dd56181274",
+          "stdout_bytes": 476,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 0,
+          "failure_nodes": []
+        },
+        "receipt_sha256": "6d1733720fe5b08aa9cbc30d23bf3055790b798ee0f7013384235355c5a1a7a7",
+        "reused": false,
+        "execution_started": true,
+        "process_tree_terminated": true,
+        "receipt_published": true,
+        "execution_valid": true,
+        "exit_code": 0
+      }
+    ],
+    "receipt_sha256": "20d58d1477620d10cbd401f2910ac114edf8959aba33042a0cf5738a0a0037fd"
+  },
+  "receipt_path": "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.agentic_engineering_os_px/test-evidence/sections/billing-accounting.json",
+  "receipt_published": true,
+  "secondary_errors": [],
+  "deadline_exceeded_seconds": 0,
+  "deadline_scope": "section resolution, admission, scheduling, execution and observed closure; OS calls and cleanup remain cooperative"
+}
+

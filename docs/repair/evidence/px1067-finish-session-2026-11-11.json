@@ -1,0 +1,66 @@
+{
+  "checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036814",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036813",
+  "scopes": [
+    {
+      "effect": "write",
+      "scope": [
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.agentic_engineering_os_px/runtime-core",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.agentic_engineering_os_px/test-evidence",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.github/workflows/ci.yml",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.python-version",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.tmp",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/README.md",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair/PX_OS_1067_HANDOFF_2026-11-09.md",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair/evidence/px1067-finish-2026-11-11",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair/evidence/px1067-finish-session-2026-11-11.json",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/extension/README.md",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/policies/platform-support.json",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/pyproject.toml",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/registry/python_dependency_ownership.json",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/scripts/build_python_dependency_ownership.py",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/tests/test_platform_support.py",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/policies/release-artifact-policy.json",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/tests/test_release_artifacts.py",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/registry",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.agentic_engineering_os_px/resource-lifecycle"
+      ]
+    },
+    {
+      "effect": "read",
+      "scope": [
+        "C:/Users/Ben/Documents/bootstrap_project",
+        "C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111",
+        "C:/Users/Ben/AppData/Local/Programs/Microsoft VS Code",
+        "C:/Windows/System32/wsl.exe",
+        "wsl://Ubuntu/proc/self",
+        "wsl://Ubuntu/sys/fs/cgroup",
+        "C:/Users/Ben/AppData/Roaming/Code/User/History",
+        "C:/Users/Ben/Music/Pacify-X-main/Pacify-X-main",
+        "C:/Users/Ben/AppData/Local/Pacify-X/authority-keys",
+        "credential://Pacify-X/Gremlin/runtime/pacify-x-local-nanny",
+        "wsl://Ubuntu/proc/sys/kernel/random/boot_id",
+        "wsl://Ubuntu/kernel/owned-namespace-custody-prototype-identities",
+        "registry://HKEY_CURRENT_USER/Software/Microsoft/Windows/CurrentVersion/Lxss",
+        "registry://HKEY_LOCAL_MACHINE/SOFTWARE/Microsoft/Cryptography/MachineGuid",
+        "host://Windows/current-token-user-and-process-identity"
+      ]
+    },
+    {
+      "effect": "execute",
+      "scope": [
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X",
+        "C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111",
+        "C:/Users/Ben/AppData/Local/Programs/Microsoft VS Code",
+        "C:/Windows/System32/wsl.exe",
+        "wsl://Ubuntu/usr/bin/python3",
+        "wsl://Ubuntu/kernel/owned-pid-namespace-closure-reproduction",
+        "wsl://Ubuntu/kernel/owned-user-mount-pid-namespace-custody-prototype",
+        "C:/Users/Ben/AppData/Local/Programs/Python/Python314/python.exe"
+      ]
+    }
+  ],
+  "external_workspace_base": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111",
+  "session_id": "px-os-1067-provider-route-repair-bc9d276b6f274ffb8a52ba360787a3b4",
+  "admission_expiry_utc": "2026-11-21T12:26:28.749977+00:00"
+}

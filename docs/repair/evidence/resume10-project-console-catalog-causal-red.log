@@ -1,0 +1,193 @@
+✖ failed current catalog invalidates previously selectable manual and Auto workers (23.8158ms)
+✖ missing invoker remains unavailable even when canonical listing succeeds (3.357ms)
+✖ older successful response cannot resurrect workers after newer failed refresh (3.1006ms)
+✖ model catalog is derived from the canonical fabric, including every bridged lane (7.1722ms)
+✖ projected bridge identity survives the strict worker contract and reaches the operator (1.5767ms)
+✖ a lane with no known mapping is still projected rather than dropped (0.9405ms)
+✖ malformed or duplicate fabric rows cannot poison or duplicate the catalog (0.947ms)
+✖ Auto routing selects over the full admitted fabric, not a closed literal (2.5174ms)
+✖ the console projection carries catalog provenance for the operator (1.4568ms)
+✔ catalog refresh is an admitted host message and stays contract-bounded (15.7257ms)
+✖ the console no longer depends on a hardcoded model literal for its catalog (7.2549ms)
+✖ normal projection retains explicit remote service/model/config identity unavailable (6.3223ms)
+✖ remote identity cannot masquerade as local artifact or admit itself (1.7076ms)
+✖ exact openai service remains visible unavailable (0.9289ms)
+✖ exact mistral service remains visible unavailable (0.5964ms)
+✖ exact claude service remains visible unavailable (1.3846ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 1
+ℹ fail 15
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1529.8891
+
+✖ failing tests:
+
+test at extension\tests\agent-console-catalog-currentness.test.js:13:1
+✖ failed current catalog invalidates previously selectable manual and Auto workers (23.8158ms)
+  TypeError: console.refreshModelCatalog is not a function
+      at TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\agent-console-catalog-currentness.test.js:15:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.start (node:internal/test_runner/test:1177:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17)
+
+test at extension\tests\agent-console-catalog-currentness.test.js:21:1
+✖ missing invoker remains unavailable even when canonical listing succeeds (3.357ms)
+  TypeError: console.refreshModelCatalog is not a function
+      at TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\agent-console-catalog-currentness.test.js:23:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at extension\tests\agent-console-catalog-currentness.test.js:26:1
+✖ older successful response cannot resurrect workers after newer failed refresh (3.1006ms)
+  TypeError: console.refreshModelCatalog is not a function
+      at TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\agent-console-catalog-currentness.test.js:28:22)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at extension\tests\agent-console-model-fabric-catalog.test.js:30:1
+✖ model catalog is derived from the canonical fabric, including every bridged lane (7.1722ms)
+  TypeError: projectFabricCatalog is not a function
+      at TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\agent-console-model-fabric-catalog.test.js:31:19)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.start (node:internal/test_runner/test:1177:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17)
+
+test at extension\tests\agent-console-model-fabric-catalog.test.js:41:1
+✖ projected bridge identity survives the strict worker contract and reaches the operator (1.5767ms)
+  TypeError: projectFabricCatalog is not a function
+      at TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\agent-console-model-fabric-catalog.test.js:42:21)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at extension\tests\agent-console-model-fabric-catalog.test.js:54:1
+✖ a lane with no known mapping is still projected rather than dropped (0.9405ms)
+  TypeError: projectFabricModel is not a function
+      at TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\agent-console-model-fabric-catalog.test.js:55:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at extension\tests\agent-console-model-fabric-catalog.test.js:61:1
+✖ malformed or duplicate fabric rows cannot poison or duplicate the catalog (0.947ms)
+  TypeError: projectFabricCatalog is not a function
+      at TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\agent-console-model-fabric-catalog.test.js:62:19)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at extension\tests\agent-console-model-fabric-catalog.test.js:74:1
+✖ Auto routing selects over the full admitted fabric, not a closed literal (2.5174ms)
+  TypeError: projectFabricCatalog is not a function
+      at TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\agent-console-model-fabric-catalog.test.js:75:19)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at extension\tests\agent-console-model-fabric-catalog.test.js:96:1
+✖ the console projection carries catalog provenance for the operator (1.4568ms)
+  TypeError: projectFabricCatalog is not a function
+      at TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\agent-console-model-fabric-catalog.test.js:98:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at extension\tests\agent-console-model-fabric-catalog.test.js:114:1
+✖ the console no longer depends on a hardcoded model literal for its catalog (7.2549ms)
+  AssertionError [ERR_ASSERTION]: the console must project the canonical catalog
+      at TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\agent-console-model-fabric-catalog.test.js:119:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at extension\tests\remote-catalog-projection.test.js:12:1
+✖ normal projection retains explicit remote service/model/config identity unavailable (6.3223ms)
+  TypeError: projectFabricModel is not a function
+      at TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\remote-catalog-projection.test.js:13:39)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.start (node:internal/test_runner/test:1177:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17)
+
+test at extension\tests\remote-catalog-projection.test.js:23:1
+✖ remote identity cannot masquerade as local artifact or admit itself (1.7076ms)
+  TypeError: projectFabricModel is not a function
+      at TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\remote-catalog-projection.test.js:24:172)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at extension\tests\remote-catalog-projection.test.js:32:2
+✖ exact openai service remains visible unavailable (0.9289ms)
+  TypeError: projectFabricModel is not a function
+      at TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\remote-catalog-projection.test.js:33:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at extension\tests\remote-catalog-projection.test.js:32:2
+✖ exact mistral service remains visible unavailable (0.5964ms)
+  TypeError: projectFabricModel is not a function
+      at TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\remote-catalog-projection.test.js:33:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at extension\tests\remote-catalog-projection.test.js:32:2
+✖ exact claude service remains visible unavailable (1.3846ms)
+  TypeError: projectFabricModel is not a function
+      at TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\remote-catalog-projection.test.js:33:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+

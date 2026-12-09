@@ -1,0 +1,398 @@
+{
+  "kind": "independent_causal_review",
+  "card": "PX-AUD-047",
+  "source_sha256": "0dda93efa8bfa9670e839aaaf119b30d97490b3ffcc6e6a7fd28548c670a9c8e",
+  "real_scanner_executed": false,
+  "network_executed": false,
+  "cases": [
+    {
+      "case": "forged-true",
+      "network_allowed": false,
+      "network_isolation_enforced": true,
+      "runner_calls": [
+        {
+          "argv": [
+            "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\nov16-independent-scanner-isolation-red-y6m8khex\\inert-scanner.exe",
+            "--version"
+          ],
+          "network_hint": "deny"
+        },
+        {
+          "argv": [
+            "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\nov16-independent-scanner-isolation-red-y6m8khex\\inert-scanner.exe",
+            "--scan"
+          ],
+          "network_hint": "deny"
+        }
+      ],
+      "error": null,
+      "result": {
+        "status": "pass",
+        "failure_stage": null,
+        "returncode": 0,
+        "output_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "output_bytes": 2,
+        "structured_output_type": "dict",
+        "parse_error": null,
+        "scanner": {
+          "path": "C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/nov16-independent-scanner-isolation-red-y6m8khex/inert-scanner.exe",
+          "sha256": "79e830e4b0bafe3ad864a185e433345f161150e446774b139289308749560504",
+          "version": "fixture-scanner 1.0"
+        },
+        "network_allowed": false,
+        "network_isolation_enforced": true,
+        "input_corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "expected_refusal_before_any_runner": true,
+      "invariant_satisfied": false
+    },
+    {
+      "case": "truthy-string",
+      "network_allowed": false,
+      "network_isolation_enforced": "yes",
+      "runner_calls": [
+        {
+          "argv": [
+            "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\nov16-independent-scanner-isolation-red-y6m8khex\\inert-scanner.exe",
+            "--version"
+          ],
+          "network_hint": "deny"
+        },
+        {
+          "argv": [
+            "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\nov16-independent-scanner-isolation-red-y6m8khex\\inert-scanner.exe",
+            "--scan"
+          ],
+          "network_hint": "deny"
+        }
+      ],
+      "error": null,
+      "result": {
+        "status": "pass",
+        "failure_stage": null,
+        "returncode": 0,
+        "output_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "output_bytes": 2,
+        "structured_output_type": "dict",
+        "parse_error": null,
+        "scanner": {
+          "path": "C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/nov16-independent-scanner-isolation-red-y6m8khex/inert-scanner.exe",
+          "sha256": "79e830e4b0bafe3ad864a185e433345f161150e446774b139289308749560504",
+          "version": "fixture-scanner 1.0"
+        },
+        "network_allowed": false,
+        "network_isolation_enforced": "yes",
+        "input_corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "expected_refusal_before_any_runner": true,
+      "invariant_satisfied": false
+    },
+    {
+      "case": "truthy-integer",
+      "network_allowed": false,
+      "network_isolation_enforced": 1,
+      "runner_calls": [
+        {
+          "argv": [
+            "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\nov16-independent-scanner-isolation-red-y6m8khex\\inert-scanner.exe",
+            "--version"
+          ],
+          "network_hint": "deny"
+        },
+        {
+          "argv": [
+            "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\nov16-independent-scanner-isolation-red-y6m8khex\\inert-scanner.exe",
+            "--scan"
+          ],
+          "network_hint": "deny"
+        }
+      ],
+      "error": null,
+      "result": {
+        "status": "pass",
+        "failure_stage": null,
+        "returncode": 0,
+        "output_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "output_bytes": 2,
+        "structured_output_type": "dict",
+        "parse_error": null,
+        "scanner": {
+          "path": "C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/nov16-independent-scanner-isolation-red-y6m8khex/inert-scanner.exe",
+          "sha256": "79e830e4b0bafe3ad864a185e433345f161150e446774b139289308749560504",
+          "version": "fixture-scanner 1.0"
+        },
+        "network_allowed": false,
+        "network_isolation_enforced": 1,
+        "input_corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "expected_refusal_before_any_runner": true,
+      "invariant_satisfied": false
+    },
+    {
+      "case": "nonbool-zero",
+      "network_allowed": 0,
+      "network_isolation_enforced": false,
+      "runner_calls": [
+        {
+          "argv": [
+            "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\nov16-independent-scanner-isolation-red-y6m8khex\\inert-scanner.exe",
+            "--version"
+          ],
+          "network_hint": "deny"
+        },
+        {
+          "argv": [
+            "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\nov16-independent-scanner-isolation-red-y6m8khex\\inert-scanner.exe",
+            "--scan"
+          ],
+          "network_hint": "deny"
+        }
+      ],
+      "error": null,
+      "result": {
+        "status": "pass",
+        "failure_stage": null,
+        "returncode": 0,
+        "output_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "output_bytes": 2,
+        "structured_output_type": "dict",
+        "parse_error": null,
+        "scanner": {
+          "path": "C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/nov16-independent-scanner-isolation-red-y6m8khex/inert-scanner.exe",
+          "sha256": "79e830e4b0bafe3ad864a185e433345f161150e446774b139289308749560504",
+          "version": "fixture-scanner 1.0"
+        },
+        "network_allowed": 0,
+        "network_isolation_enforced": false,
+        "input_corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "expected_refusal_before_any_runner": true,
+      "invariant_satisfied": false
+    },
+    {
+      "case": "nonbool-one",
+      "network_allowed": 1,
+      "network_isolation_enforced": false,
+      "runner_calls": [
+        {
+          "argv": [
+            "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\nov16-independent-scanner-isolation-red-y6m8khex\\inert-scanner.exe",
+            "--version"
+          ],
+          "network_hint": "allow"
+        },
+        {
+          "argv": [
+            "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\nov16-independent-scanner-isolation-red-y6m8khex\\inert-scanner.exe",
+            "--scan"
+          ],
+          "network_hint": "allow"
+        }
+      ],
+      "error": null,
+      "result": {
+        "status": "pass",
+        "failure_stage": null,
+        "returncode": 0,
+        "output_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "output_bytes": 2,
+        "structured_output_type": "dict",
+        "parse_error": null,
+        "scanner": {
+          "path": "C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/nov16-independent-scanner-isolation-red-y6m8khex/inert-scanner.exe",
+          "sha256": "79e830e4b0bafe3ad864a185e433345f161150e446774b139289308749560504",
+          "version": "fixture-scanner 1.0"
+        },
+        "network_allowed": 1,
+        "network_isolation_enforced": false,
+        "input_corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "expected_refusal_before_any_runner": true,
+      "invariant_satisfied": false
+    },
+    {
+      "case": "nonbool-string",
+      "network_allowed": "false",
+      "network_isolation_enforced": false,
+      "runner_calls": [
+        {
+          "argv": [
+            "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\nov16-independent-scanner-isolation-red-y6m8khex\\inert-scanner.exe",
+            "--version"
+          ],
+          "network_hint": "allow"
+        },
+        {
+          "argv": [
+            "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\nov16-independent-scanner-isolation-red-y6m8khex\\inert-scanner.exe",
+            "--scan"
+          ],
+          "network_hint": "allow"
+        }
+      ],
+      "error": null,
+      "result": {
+        "status": "pass",
+        "failure_stage": null,
+        "returncode": 0,
+        "output_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "output_bytes": 2,
+        "structured_output_type": "dict",
+        "parse_error": null,
+        "scanner": {
+          "path": "C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/nov16-independent-scanner-isolation-red-y6m8khex/inert-scanner.exe",
+          "sha256": "79e830e4b0bafe3ad864a185e433345f161150e446774b139289308749560504",
+          "version": "fixture-scanner 1.0"
+        },
+        "network_allowed": "false",
+        "network_isolation_enforced": false,
+        "input_corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "expected_refusal_before_any_runner": true,
+      "invariant_satisfied": false
+    },
+    {
+      "case": "nonbool-list",
+      "network_allowed": [],
+      "network_isolation_enforced": false,
+      "runner_calls": [
+        {
+          "argv": [
+            "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\nov16-independent-scanner-isolation-red-y6m8khex\\inert-scanner.exe",
+            "--version"
+          ],
+          "network_hint": "deny"
+        },
+        {
+          "argv": [
+            "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\nov16-independent-scanner-isolation-red-y6m8khex\\inert-scanner.exe",
+            "--scan"
+          ],
+          "network_hint": "deny"
+        }
+      ],
+      "error": null,
+      "result": {
+        "status": "pass",
+        "failure_stage": null,
+        "returncode": 0,
+        "output_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "output_bytes": 2,
+        "structured_output_type": "dict",
+        "parse_error": null,
+        "scanner": {
+          "path": "C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/nov16-independent-scanner-isolation-red-y6m8khex/inert-scanner.exe",
+          "sha256": "79e830e4b0bafe3ad864a185e433345f161150e446774b139289308749560504",
+          "version": "fixture-scanner 1.0"
+        },
+        "network_allowed": [],
+        "network_isolation_enforced": false,
+        "input_corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "expected_refusal_before_any_runner": true,
+      "invariant_satisfied": false
+    },
+    {
+      "case": "nonbool-map",
+      "network_allowed": {},
+      "network_isolation_enforced": false,
+      "runner_calls": [
+        {
+          "argv": [
+            "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\nov16-independent-scanner-isolation-red-y6m8khex\\inert-scanner.exe",
+            "--version"
+          ],
+          "network_hint": "deny"
+        },
+        {
+          "argv": [
+            "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\nov16-independent-scanner-isolation-red-y6m8khex\\inert-scanner.exe",
+            "--scan"
+          ],
+          "network_hint": "deny"
+        }
+      ],
+      "error": null,
+      "result": {
+        "status": "pass",
+        "failure_stage": null,
+        "returncode": 0,
+        "output_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "output_bytes": 2,
+        "structured_output_type": "dict",
+        "parse_error": null,
+        "scanner": {
+          "path": "C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/nov16-independent-scanner-isolation-red-y6m8khex/inert-scanner.exe",
+          "sha256": "79e830e4b0bafe3ad864a185e433345f161150e446774b139289308749560504",
+          "version": "fixture-scanner 1.0"
+        },
+        "network_allowed": {},
+        "network_isolation_enforced": false,
+        "input_corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "expected_refusal_before_any_runner": true,
+      "invariant_satisfied": false
+    },
+    {
+      "case": "explicit-deny-unavailable",
+      "network_allowed": false,
+      "network_isolation_enforced": false,
+      "runner_calls": [],
+      "error": "PermissionError: network-denied scanner requires an enforced isolation adapter",
+      "result": null,
+      "expected_refusal_before_any_runner": true,
+      "invariant_satisfied": true
+    },
+    {
+      "case": "explicit-allow-control",
+      "network_allowed": true,
+      "network_isolation_enforced": false,
+      "runner_calls": [
+        {
+          "argv": [
+            "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\nov16-independent-scanner-isolation-red-y6m8khex\\inert-scanner.exe",
+            "--version"
+          ],
+          "network_hint": "allow"
+        },
+        {
+          "argv": [
+            "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\nov16-independent-scanner-isolation-red-y6m8khex\\inert-scanner.exe",
+            "--scan"
+          ],
+          "network_hint": "allow"
+        }
+      ],
+      "error": null,
+      "result": {
+        "status": "pass",
+        "failure_stage": null,
+        "returncode": 0,
+        "output_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "output_bytes": 2,
+        "structured_output_type": "dict",
+        "parse_error": null,
+        "scanner": {
+          "path": "C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/nov16-independent-scanner-isolation-red-y6m8khex/inert-scanner.exe",
+          "sha256": "79e830e4b0bafe3ad864a185e433345f161150e446774b139289308749560504",
+          "version": "fixture-scanner 1.0"
+        },
+        "network_allowed": true,
+        "network_isolation_enforced": false,
+        "input_corpus_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "expected_refusal_before_any_runner": false,
+      "invariant_satisfied": true
+    }
+  ],
+  "failed_invariants": [
+    "forged-true",
+    "truthy-string",
+    "truthy-integer",
+    "nonbool-zero",
+    "nonbool-one",
+    "nonbool-string",
+    "nonbool-list",
+    "nonbool-map"
+  ]
+}

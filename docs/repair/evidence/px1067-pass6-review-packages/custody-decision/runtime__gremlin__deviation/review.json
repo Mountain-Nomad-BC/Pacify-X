@@ -1,0 +1,100 @@
+{
+  "producer": "runtime/gremlin/deviation.py",
+  "current_sha256": "f8b6c6353af4417cc9415c26366160e24594a8f7184a7ddc34be9ca5c03f790c",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "f8b6c6353af4417cc9415c26366160e24594a8f7184a7ddc34be9ca5c03f790c"
+  },
+  "imports": [
+    "from ..json_io import bounded_canonical_json_bytes",
+    "from __future__ import annotations",
+    "from dataclasses import asdict, dataclass, field",
+    "from pathlib import Path",
+    "from typing import Any, Mapping",
+    "import hashlib",
+    "import json"
+  ],
+  "candidate_calls": [
+    {
+      "line": 86,
+      "expression": "self.manifest.created_at_utc[:10].replace(\"-\", \"/\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 95,
+      "expression": "target.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 98,
+      "expression": "target.write_text(raw, encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 108,
+      "expression": "self.write(\"manifest.json\", manifest_payload)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 120,
+      "expression": "hashes_path.write_text(\n            json.dumps({\"files\": hashes, \"seal_sha256\": seal_digest}, indent=2, sort_keys=True) + \"\\n\",\n            encoding=\"utf-8\",\n            newline=\"\\n\",\n        )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [
+      "UNRESOLVED_RELATIVE_TO_PROCESS_CWD",
+      "target.parent"
+    ],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance"
+    ],
+    "producer": "runtime/gremlin/deviation.py",
+    "unresolved_targets": [
+      {
+        "line": 86,
+        "reason": "call_not_resolved"
+      },
+      {
+        "call": "hashes_path.write_text",
+        "line": 120,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "hashes_path"
+      }
+    ],
+    "write_calls": [
+      [
+        86,
+        "self.manifest.created_at_utc[:10].replace('-', '/')"
+      ],
+      [
+        95,
+        "target.parent.mkdir(parents=True, exist_ok=True)"
+      ],
+      [
+        98,
+        "target.write_text(raw, encoding='utf-8', newline='\\n')"
+      ],
+      [
+        120,
+        "hashes_path.write_text(json.dumps({'files': hashes, 'seal_sha256': seal_digest}, indent=2,"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/runtime__gremlin__deviation",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

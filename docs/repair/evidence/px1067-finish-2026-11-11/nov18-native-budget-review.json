@@ -1,0 +1,290 @@
+{
+  "recorded_utc": "2026-11-18T20:26:14.276255+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036774",
+  "predecessor_checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036772",
+  "source_images": {
+    "extension/src/agentHarness/durableTaskState.js": "dcb89f8380053a0978962b82c91ea87c90c729ef38c8bc8dfb279b7e8ea4ea78",
+    "extension/src/agentHarness/taskStore.js": "48c19a773f5587bf2ce7c28b08efc70dd6b8635b671c883b358c8663e9bfd04f",
+    "extension/src/agentHarness/projectTaskStore.js": "7768b1b81df74e2d63585949511b2443f9b1c8730e7c583daf417fba83fca29f",
+    "extension/src/agentHarness/budgetLedger.js": "22c41baf59ac9c2196e3613620974d61595e04374b916fab7b2ac9c389ca9fc3",
+    "extension/src/agentHarness/projectBudgetLedger.js": "abce688086d6d0954d128e46d4b013a9b7eeeb4e4bdc6c39f7f1c9aeca8b6def",
+    "extension/src/agentHarness/registerAgentConsole.js": "60d11f1ae94d5da889443f76e4237d1df391b87a3bc8f46c360375f2205287f1",
+    "extension/src/agentHarness/harnessController.js": "62332602588f90686b30338a15f673cdaf7fcdbad1bed064c66f6f7d9cb32af5",
+    "extension/tests/task-store-generation-custody.test.js": "3c535e9ae025e107c63e0ef5f46939c519db744f24d69b6e351733971ee22c56"
+  },
+  "runs": {
+    "nov18-native-budget-agent-gateway-integration-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov18-native-budget-agent-gateway-integration-section.json",
+      "sha256": "107b69214227a080927bbc5a85405d5fbfd58e3b3d11ecf451f9ba16298ac2e7",
+      "exit_code": 0,
+      "tree_closed": true
+    },
+    "nov18-native-budget-agent-task-lifecycle-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov18-native-budget-agent-task-lifecycle-section.json",
+      "sha256": "847c95939d875e04dc8115b2bae03ed3e69bf3399de5c6166542a21eec54da88",
+      "exit_code": 0,
+      "tree_closed": true
+    },
+    "nov18-native-budget-agent-tool-authority-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov18-native-budget-agent-tool-authority-section.json",
+      "sha256": "68ee38c17c31730bef21180b9bd61216b69189cb5a31096312414f6b024c7302",
+      "exit_code": 1,
+      "tree_closed": true
+    },
+    "nov18-native-budget-billing-accounting-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov18-native-budget-billing-accounting-section.json",
+      "sha256": "11635469ccacda1910c7b584ebee34976c7f16895c9377569b95678ddc7baa1f",
+      "exit_code": 0,
+      "tree_closed": true
+    },
+    "nov18-native-budget-billing-settlement-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov18-native-budget-billing-settlement-section.json",
+      "sha256": "b2ac53022a7a8b0d9cedc3900f63cd684afb74da8c707e45a780aa86e5e6ba45",
+      "exit_code": 0,
+      "tree_closed": true
+    },
+    "nov18-native-budget-causal-red": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov18-native-budget-causal-red.json",
+      "sha256": "bc18df464bac250bdf4a111aa80997d800823176e51caa0257d4289807fce9c8",
+      "exit_code": 1,
+      "tree_closed": true
+    },
+    "nov18-native-budget-dashboard-extension-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov18-native-budget-dashboard-extension-section.json",
+      "sha256": "83483e686f71f2f6296fe04e4ac5b6b4938457a09bbbe2004df7fc172c4fc4dd",
+      "exit_code": 0,
+      "tree_closed": true
+    },
+    "nov18-native-budget-directory-green": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov18-native-budget-directory-green.json",
+      "sha256": "1c278ddd05714848bcb234f83080e1bc02d871b56b8763a0541a9f45f7ad58ad",
+      "exit_code": 0,
+      "tree_closed": true
+    },
+    "nov18-native-budget-directory-red": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov18-native-budget-directory-red.json",
+      "sha256": "22076a7cda291f04d3b10cbce761e58dd61fced11a1ece1f3c57356edf7cb42b",
+      "exit_code": 1,
+      "tree_closed": true
+    },
+    "nov18-native-budget-final-agent-gateway-integration-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov18-native-budget-final-agent-gateway-integration-section.json",
+      "sha256": "24f26bc56668f6d8cca9488ed9e7e65a51f60d2222b6ff4cf0614882e11d91eb",
+      "exit_code": 0,
+      "tree_closed": true
+    },
+    "nov18-native-budget-final-agent-task-lifecycle-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov18-native-budget-final-agent-task-lifecycle-section.json",
+      "sha256": "c7b2df43095d9660a93801b813da3690ac943191e26e67f129dc9cfb309320d6",
+      "exit_code": 0,
+      "tree_closed": true
+    },
+    "nov18-native-budget-final-billing-accounting-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov18-native-budget-final-billing-accounting-section.json",
+      "sha256": "b5af8d8ca4275cbbf3c37b232bc13cd4f3d2bbe035e39f56ad4e09d8235f7cd6",
+      "exit_code": 0,
+      "tree_closed": true
+    },
+    "nov18-native-budget-final-dashboard-extension-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov18-native-budget-final-dashboard-extension-section.json",
+      "sha256": "ceefb330b60c4e33d85448e8bc430af34bd31c7851bb67227a85a990f5636a3f",
+      "exit_code": 0,
+      "tree_closed": true
+    },
+    "nov18-native-budget-final-focused": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov18-native-budget-final-focused.json",
+      "sha256": "0597cf29d6be8ae346004f10c43cdf727f7e4c26d7af9c5d952cd4d98b3abc24",
+      "exit_code": 0,
+      "tree_closed": true
+    },
+    "nov18-native-budget-green1": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov18-native-budget-green1.json",
+      "sha256": "aa6767f6ab5582a959936447ad0daea7060309d58f98565101edd70424ab2a11",
+      "exit_code": 0,
+      "tree_closed": true
+    },
+    "nov18-native-budget-green2": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov18-native-budget-green2.json",
+      "sha256": "a0ce60e8a9d1865b2c5cb439270b03f128680d125f5fab331aec1beda26cfbad",
+      "exit_code": 0,
+      "tree_closed": true
+    },
+    "nov18-native-budget-green3": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov18-native-budget-green3.json",
+      "sha256": "e15c549b6c367dae0954052b6cd18420ee16a2d0a70904b6153cb463db6d1da0",
+      "exit_code": 0,
+      "tree_closed": true
+    },
+    "nov18-native-budget-green4": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov18-native-budget-green4.json",
+      "sha256": "24d7ddc9e42e5b1d05558c48d24af8d98c1ffcde1ceb6aa89bf0c65843ccace8",
+      "exit_code": 0,
+      "tree_closed": true
+    },
+    "nov18-native-budget-red": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov18-native-budget-red.json",
+      "sha256": "abf18a3784e110381a59648a040b8ac7d9b680c80cd1c1eeb15ddd201e58d6a0",
+      "exit_code": 1,
+      "tree_closed": true
+    },
+    "nov18-native-budget-ui-event-integrity-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov18-native-budget-ui-event-integrity-section.json",
+      "sha256": "078b8cc58cd71ab22dca7f2d8240f5cd8504887dc90fc49245e2ed296c32dce5",
+      "exit_code": 0,
+      "tree_closed": true
+    }
+  },
+  "gates": {
+    "agent-task-lifecycle": {
+      "reference": ".agentic_engineering_os_px/test-evidence/sections/agent-task-lifecycle.json",
+      "sha256": "1ed87fc82dbe6696a8472a4483f6511d8eb6cb0b1d8d3d2ab5f524b4c9ae1f64",
+      "passed": true,
+      "execution_valid": true,
+      "current": true,
+      "passed_chunks": 4,
+      "total_chunks": 4
+    },
+    "billing-settlement": {
+      "reference": ".agentic_engineering_os_px/test-evidence/sections/billing-settlement.json",
+      "sha256": "7e509ccc2d3f32fab83dfbcd1c2eb3ae6c5d626ae19dac736c397daf58a4d3ab",
+      "passed": true,
+      "execution_valid": true,
+      "current": true,
+      "passed_chunks": 0,
+      "total_chunks": 0
+    },
+    "billing-accounting": {
+      "reference": ".agentic_engineering_os_px/test-evidence/sections/billing-accounting.json",
+      "sha256": "f2164a52729766266878858411c5cb4ac8afd03151d8090ec5f134c506c21405",
+      "passed": true,
+      "execution_valid": true,
+      "current": true,
+      "passed_chunks": 3,
+      "total_chunks": 3
+    },
+    "agent-gateway-integration": {
+      "reference": ".agentic_engineering_os_px/test-evidence/sections/agent-gateway-integration.json",
+      "sha256": "5baee15cc96cd955c98aa3a15b5d1e0bd42b4fba8c5febe0d776bab4d90a2dc5",
+      "passed": true,
+      "execution_valid": true,
+      "current": true,
+      "passed_chunks": 0,
+      "total_chunks": 0
+    },
+    "agent-tool-authority": {
+      "reference": ".agentic_engineering_os_px/test-evidence/sections/agent-tool-authority.json",
+      "sha256": "e5cad8bc56f65328ea068c9a0dccea7c128d5970aecbf0d2684872078d54a3d4",
+      "passed": false,
+      "execution_valid": false,
+      "current": true,
+      "passed_chunks": 0,
+      "total_chunks": 0
+    },
+    "ui-event-integrity": {
+      "reference": ".agentic_engineering_os_px/test-evidence/sections/ui-event-integrity.json",
+      "sha256": "e405da207b3b71822c5b8a8cf4663eb244aaab30317f3ace1c46f2668a37792a",
+      "passed": true,
+      "execution_valid": true,
+      "current": true,
+      "passed_chunks": 5,
+      "total_chunks": 5
+    },
+    "dashboard-extension": {
+      "reference": ".agentic_engineering_os_px/test-evidence/sections/dashboard-extension.json",
+      "sha256": "ffff8e0be2b89f729edb0e3474bec6f0e0d079c818edc6b62636772d95c9ce47",
+      "passed": true,
+      "execution_valid": true,
+      "current": true,
+      "passed_chunks": 21,
+      "total_chunks": 21
+    }
+  },
+  "causal_red": "nov18-native-budget-causal-red reproduces absent physical usage ledger through actual registered host. Initial nov18-native-budget-red failed earlier due incorrect test input nesting; corrected before causal claim.",
+  "repair": [
+    "Lazy production ProjectBudgetLedger uses existing synchronous DurableBudgetState after physical native task preparation. Registration/projection stay write-free.",
+    "Task owner UUID, physical root and native directory dev/inode strings are published atomically with task snapshot before usable binding; native budget hash covers same binding and bounded known task identities. Same-path copied replacement and unavailable/missing directory identity refuse.",
+    "Successful actual native task creation is saved before zero-history enrollment. A crash between stores leaves the task quarantined after restart.",
+    "Verified native restart preserves spend, reservations and known identities without repeated quarantine; missing native history fences existing tasks, valid Memento content cannot grant native history.",
+    "Copied/foreign or mismatched/unbound ownership is refused without replacing budget bytes. Legacy workspace data remains unchanged; native task/budget stores have ordered saves, not a combined atomic transaction.",
+    "All financial mutations require attributed known/quarantined owners before mutation; all native cost classes require reservations for settlement. Unknown historical owners remain blocked for paid use.",
+    "Native generation CAS refuses competing writers; failed persistence prevents provider invocation. Workspace switch fences new reservations while original owned reservation can settle."
+  ],
+  "focused_tests": {
+    "passed": 94,
+    "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov18-native-budget-final-focused.json"
+  },
+  "directory_parity": {
+    "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov18-node-python-directory-parity.json",
+    "sha256": "84da7a3d3083aab9804fe3c8d9202049ac7827950371323afa23d28dcd49762b",
+    "outer_reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov18-directory-identity-parity.json",
+    "outer_sha256": "8ce79d4ee1356b750a5df56db68a015e298612b9d3231e6384d934b5f5385515",
+    "same_device": true,
+    "same_inode": true,
+    "scope": "Measured Node/Python equality on this owned native host fixture only; no general filesystem portability or bridge integration claim."
+  },
+  "bridge_diagnostic": {
+    "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov18-native-bridge-copied-state-diagnostic.json",
+    "sha256": "0dd8983c35a82359b1117098c5adcfa0332a905b739d876d0bf4bff57633d22e",
+    "outer_reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov18-native-bridge-diagnostic2.json",
+    "outer_sha256": "d4c7bd4afc0e2ea1b94e651782ce460034a3545da5cfa30f70aaab0c5d778f95",
+    "copied_state_accepted_by_request": true,
+    "model_resolution_stubbed": true,
+    "provider_invocations": 0,
+    "network_requests": 0,
+    "initial_attempt": "nov18-native-bridge-diagnostic.json failed later in adapter construction due fixture session prefix; corrected fixture before measured CPU gate acceptance. All trees closed.",
+    "scope": "Actual registered JS host context/snapshot consumed by actual Python _request under controlled model readiness stub. Demonstrates CPU gate gap only; no model loading, actual provider admission or full end-to-end dispatch claim.",
+    "independent_review": "/root/review_deployment_path confirmed CPU gate defect and retained closure, explicitly excluding provider dispatch and general filesystem parity. Next regressions must use actual JS context for valid original, copied/replaced directory, missing/malformed binding and changed UUID at unchanged run generation. Context must bind owner identity as well as validating current file."
+  },
+  "diagnostic_sources": {
+    "docs/repair/evidence/px1067-finish-2026-11-11/px1067-nov18-directory-parity.js.source.txt": "35115de441b83d5dbbc72e31be1b331e61586206bdbbb672c640d02d6ce81428",
+    "docs/repair/evidence/px1067-finish-2026-11-11/px1067-nov18-directory-parity.py.source.txt": "16bcb08837fc9f11c858b019447fe11b1bec02a8c6755f69696edf08528d4f2c",
+    "docs/repair/evidence/px1067-finish-2026-11-11/px1067-nov18-bridge-state.js.source.txt": "8ff87e80cb87289bfde4186aab40fae25b13d2b9c03e04dc2d3ae958ac56d08a",
+    "docs/repair/evidence/px1067-finish-2026-11-11/px1067-nov18-bridge-state.py.source.txt": "3252ae4100bfeaf6bd52c6e46793931cd521b0135efe1f6371cd357c4258cbdf"
+  },
+  "independent_review": {
+    "reviewer": "/root/review_deployment_path",
+    "result": "Approved narrow native budget continuity implementation after mutation-boundary fix and subsequent native directory-identity refinement; exact inspected hashes recorded. No tests or writes by reviewer."
+  },
+  "next_completion_review": {
+    "reviewer": "/root/review_mesh_freeze",
+    "actual_measurement_boundary": [
+      "runtime/section_scheduler.py:run_section",
+      "runtime/test_runner.py:run_test_command",
+      "runtime/verification_receipts.py:make_receipt"
+    ],
+    "recommendation": "Explicit host-configured completion-check phase before terminal run publication: fixed governed section derives supervised outcome; bind native task/run/epoch/revision, exact subject/input/test and assessment-contract bytes, process receipt; publish bounded immutable version2 signed postcondition and separately authorized policy decision; native resolver authenticates before JS ingestion. Persist references and re-resolve on restart/revocation. No caller argv, pass bool, policy path or signer identity.",
+    "remaining_authority": "Current trust policy has no assessment producer roles and no production sign_evidence_record caller. No commissioning/signing/key access or authenticated producer claimed."
+  },
+  "next_memory_review": {
+    "reviewer": "/root/review_memory_query",
+    "actual_path": "PxBridge.memory -> dashboard_api.query_canonical_memory -> workspace_manager.browse_canonical_memory is a browser across active sessions, not caller principal authority.",
+    "stronger_owner": "workspace_manager.search_memory verifies exact active project/session lease and actor==lease agent before canonical vault access; _verified_session checks authoritative lifecycle events.",
+    "remaining_authority": "Commissioned Gremlin machine custody and physical task namespace grant no memory rights. Explicit approved delegation must connect controller spec.owner, spec.agent, exact memory binds and active lease agent; do not substitute one principal for another. General signed agent-memory binding and typed PX-AUD-100 production planner remain missing; homogeneous shared plans cannot represent distinct member principals."
+  },
+  "next_bridge_review": {
+    "reviewer": "/root/review_deployment_path",
+    "gap": "runtime/vscode_model_bridge.py::_request checks run generation/status but ignores persisted projectBinding; raw CLI does not pass through the JS facade.",
+    "required_integration": "Shared native task-state reader validates physical root, native directory identity and task-owner UUID; execution context binds that owner identity, run-task relationship, and current ownership is rechecked before dispatch. Preserve separate legitimate non-agent-context requests.",
+    "required_tests": [
+      "copied cross-project task state",
+      "same-path replacement",
+      "stale owner UUID",
+      "valid current dispatch",
+      "rejection invokes no provider"
+    ],
+    "scope": "Separate remaining bridge boundary; JS budget approval is not installed ownership continuity."
+  },
+  "limitations": [
+    "No real-provider billing, installed operational acceptance, authenticated completion-evidence ingestion or full finding closure.",
+    "No historical spend reconciliation mechanism commissioned for quarantined legacy tasks; they remain blocked from paid use.",
+    "Task and budget are separate ordered durable stores; unsupported corruption/replacement fails closed, without claiming a combined transaction.",
+    "Directory identity refinement excludes pinned-handle/ancestor replacement races and same-inode rollback detection. Initial section receipts for preceding image retained; only final matching inputs count as current.",
+    "Python bridge governed-context consumer still requires physical task-owner binding integration; JavaScript budget checks do not protect raw CLI entry.",
+    "Stale generated MCP bundle failures retained; generated reconciliation remains deferred until repair freeze.",
+    "Owner packet and earlier technical-review pins left untouched; no earlier 128-source currentness claim after changed source images."
+  ],
+  "unresolved": 112,
+  "intake_open": true,
+  "owner_packet_signed": false,
+  "private_deployment_complete": false
+}

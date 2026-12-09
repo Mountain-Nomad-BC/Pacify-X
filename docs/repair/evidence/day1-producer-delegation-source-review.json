@@ -1,0 +1,165 @@
+{
+  "schema_version": "px.individual-delegated-publication-review/1.0",
+  "reviewed_utc": "2026-10-29T19:25:13.182698+00:00",
+  "authority": "User-directed source repair; individual authored source-policy review, not generated registry refresh or release approval.",
+  "owner_path_review": [
+    "Registry publisher refuses malformed/outside registry targets and absent current exact-scope admission before mutation.",
+    "Each whole custody root is explicitly required; ancestor-only and child-only substitutions are refused by genuine-ledger regressions.",
+    "Native lease and effect intent bind execution identity and scope; quarantine/expiry are rechecked before and after replacement.",
+    "Preparation uses a registered ResourceManager workspace and exact serialization; post-replacement bytes are read back and hashed.",
+    "Pre-publication failure settles failed intent; uncertain post-publication settlement stays in flight; cleanup/release failures remain explicit.",
+    "Only the registry publication path is delegated here; this does not commission Studio mirrors or any other caller."
+  ],
+  "caller_reviews": {
+    "scripts/build_effect_surface_ownership.py": "Effect discovery constructs a payload and forwards explicit required CLI admission to one registry publication; no other direct mutation surface.",
+    "scripts/build_contract_ownership_registry.py": "Reviewed diff replaces main direct write_text with required CLI admission and guarded publication. Other diff edits are ownership/provenance payload declarations and deterministic build construction, not alternate writers.",
+    "scripts/build_agency_agent_graph.py": "Agency builder --check is read-only; writing branch validates a contained registry JSON target and delegates once. Missing optional admission still fails at the guarded owner.",
+    "scripts/build_semantic_capability_index.py": "Semantic builder resolves root/output, builds metadata and delegates once with mandatory admission; guarded owner validates the registry destination."
+  },
+  "decisions": {
+    "scripts/build_effect_surface_ownership.py": {
+      "prior": {
+        "call_locations": [
+          22
+        ],
+        "owner": "runtime/guarded_registry_projection.py",
+        "owner_sha256": "98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c",
+        "source_sha256": "34582e1cf9d2f66331d4ff1c808a779ae59eb7543f9665a251539c3181c16046"
+      },
+      "reviewed": {
+        "owner": "runtime/guarded_registry_projection.py",
+        "owner_sha256": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+        "source_sha256": "34582e1cf9d2f66331d4ff1c808a779ae59eb7543f9665a251539c3181c16046",
+        "call_locations": [
+          22
+        ]
+      }
+    },
+    "scripts/build_contract_ownership_registry.py": {
+      "prior": {
+        "call_locations": [
+          739
+        ],
+        "owner": "runtime/guarded_registry_projection.py",
+        "owner_sha256": "98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c",
+        "source_sha256": "a83bebc1f37296b96fabe0d785f50e7a52363d864de62bd6e6647ed5b49b2ecd"
+      },
+      "reviewed": {
+        "owner": "runtime/guarded_registry_projection.py",
+        "owner_sha256": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+        "source_sha256": "1997de2a898cccecd9f34892efaa3a8628688a35dfe45da293300bc4ecb1df03",
+        "call_locations": [
+          1011
+        ]
+      }
+    },
+    "scripts/build_agency_agent_graph.py": {
+      "prior": {
+        "call_locations": [
+          39
+        ],
+        "owner": "runtime/guarded_registry_projection.py",
+        "owner_sha256": "98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c",
+        "source_sha256": "e7343c48d7e35a303d86ad5c64ac32f2870551a4725908aa5a650d9de2657631"
+      },
+      "reviewed": {
+        "owner": "runtime/guarded_registry_projection.py",
+        "owner_sha256": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+        "source_sha256": "e7343c48d7e35a303d86ad5c64ac32f2870551a4725908aa5a650d9de2657631",
+        "call_locations": [
+          39
+        ]
+      }
+    },
+    "scripts/build_semantic_capability_index.py": {
+      "prior": {
+        "call_locations": [
+          28
+        ],
+        "owner": "runtime/guarded_registry_projection.py",
+        "owner_sha256": "98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c",
+        "source_sha256": "57bc52c70c4ca37f5729086559e76fbc0c6dc63e5c499352de0afbf6d1a0740b"
+      },
+      "reviewed": {
+        "owner": "runtime/guarded_registry_projection.py",
+        "owner_sha256": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+        "source_sha256": "57bc52c70c4ca37f5729086559e76fbc0c6dc63e5c499352de0afbf6d1a0740b",
+        "call_locations": [
+          28
+        ]
+      }
+    }
+  },
+  "discovered_caller_effects": {
+    "scripts/build_effect_surface_ownership.py": [
+      {
+        "id": "45fc4757f2305d3f2195",
+        "path": "scripts/build_effect_surface_ownership.py",
+        "line": 22,
+        "call": "publish_guarded_registry_projection",
+        "effect": "filesystem_mutation",
+        "owner": "scripts",
+        "policy": "policies/artifact-preservation.json",
+        "approval": "required_for_material_or_external_effects",
+        "containment": "validated_path_and_bounded_scope",
+        "timeout": null,
+        "shell": null,
+        "destructive": false
+      }
+    ],
+    "scripts/build_contract_ownership_registry.py": [
+      {
+        "id": "5d8a82c70cffde5243b0",
+        "path": "scripts/build_contract_ownership_registry.py",
+        "line": 1011,
+        "call": "publish_guarded_registry_projection",
+        "effect": "filesystem_mutation",
+        "owner": "scripts",
+        "policy": "policies/artifact-preservation.json",
+        "approval": "required_for_material_or_external_effects",
+        "containment": "validated_path_and_bounded_scope",
+        "timeout": null,
+        "shell": null,
+        "destructive": false
+      }
+    ],
+    "scripts/build_agency_agent_graph.py": [
+      {
+        "id": "82af4fae6a9869fea39a",
+        "path": "scripts/build_agency_agent_graph.py",
+        "line": 39,
+        "call": "publish_guarded_registry_projection",
+        "effect": "filesystem_mutation",
+        "owner": "scripts",
+        "policy": "policies/artifact-preservation.json",
+        "approval": "required_for_material_or_external_effects",
+        "containment": "validated_path_and_bounded_scope",
+        "timeout": null,
+        "shell": null,
+        "destructive": false
+      }
+    ],
+    "scripts/build_semantic_capability_index.py": [
+      {
+        "id": "ccf46f028438a41fa3e3",
+        "path": "scripts/build_semantic_capability_index.py",
+        "line": 28,
+        "call": "publish_guarded_registry_projection",
+        "effect": "filesystem_mutation",
+        "owner": "scripts",
+        "policy": "policies/artifact-preservation.json",
+        "approval": "required_for_material_or_external_effects",
+        "containment": "validated_path_and_bounded_scope",
+        "timeout": null,
+        "shell": null,
+        "destructive": false
+      }
+    ]
+  },
+  "limits": [
+    "Windows symlink case remains skipped, not passed.",
+    "No production publication, installed-host verification, campaign closure or release acceptance.",
+    "Other six publisher records are not renewed by this review."
+  ],
+  "verification_reference": "resume10-day1-producer-custody-focused.log; valid custody and failure-settlement tests passed, with four old-fingerprint failures retained as the negative baseline."
+}

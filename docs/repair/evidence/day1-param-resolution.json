@@ -1,0 +1,447 @@
+{
+ "by_class": {
+  "caller_directed": 3,
+  "residual_untraced": 23
+ },
+ "destinations": {
+  "caller_supplied": 9,
+  "local_untraced": 30,
+  "self_resolved": 1,
+  "untraced": 6
+ },
+ "producers": 26,
+ "rows": [
+  {
+   "classification": "residual_untraced",
+   "path": "scripts/archive_committed_wal.py",
+   "resolution": [
+    {
+     "expr": "archive_root",
+     "function": "apply",
+     "kind": "local_untraced",
+     "line": 189
+    }
+   ]
+  },
+  {
+   "classification": "residual_untraced",
+   "path": "scripts/audit_validations_tree.py",
+   "resolution": [
+    {
+     "expr": "manifest",
+     "function": "main",
+     "kind": "local_untraced",
+     "line": 64
+    },
+    {
+     "expr": "summary_path",
+     "function": "main",
+     "kind": "local_untraced",
+     "line": 101
+    }
+   ]
+  },
+  {
+   "classification": "residual_untraced",
+   "path": "scripts/bootstrap_usage_memory.py",
+   "resolution": [
+    {
+     "expr": "base",
+     "function": "bootstrap",
+     "kind": "local_untraced",
+     "line": 99
+    },
+    {
+     "expr": "base / subject_id",
+     "function": "bootstrap",
+     "kind": "untraced",
+     "line": 103
+    }
+   ]
+  },
+  {
+   "classification": "residual_untraced",
+   "path": "scripts/build_cybersecurity_provider_registry.py",
+   "resolution": [
+    {
+     "expr": "path.parent",
+     "function": "_write_or_check",
+     "kind": "caller_supplied",
+     "line": 298
+    },
+    {
+     "expr": "path",
+     "function": "_write_or_check",
+     "kind": "caller_supplied",
+     "line": 299
+    },
+    {
+     "expr": "ledger_path",
+     "function": "build",
+     "kind": "local_untraced",
+     "line": 582
+    },
+    {
+     "expr": "catalog_path",
+     "function": "build",
+     "kind": "local_untraced",
+     "line": 596
+    },
+    {
+     "expr": "bindings_path",
+     "function": "build",
+     "kind": "local_untraced",
+     "line": 616
+    },
+    {
+     "expr": "orchestrations_path",
+     "function": "build",
+     "kind": "local_untraced",
+     "line": 637
+    }
+   ]
+  },
+  {
+   "classification": "caller_directed",
+   "path": "scripts/build_operational_control_proof_matrix.py",
+   "resolution": [
+    {
+     "expr": "target",
+     "function": "main",
+     "kind": "caller_supplied",
+     "line": 207
+    }
+   ]
+  },
+  {
+   "classification": "residual_untraced",
+   "path": "scripts/build_profile_projections.py",
+   "resolution": [
+    {
+     "expr": "target.parent",
+     "function": "reconcile",
+     "kind": "local_untraced",
+     "line": 30
+    },
+    {
+     "expr": "target",
+     "function": "reconcile",
+     "kind": "local_untraced",
+     "line": 31
+    }
+   ]
+  },
+  {
+   "classification": "caller_directed",
+   "path": "scripts/build_python_dependency_ownership.py",
+   "resolution": [
+    {
+     "expr": "path",
+     "function": "main",
+     "kind": "caller_supplied",
+     "line": 193
+    }
+   ]
+  },
+  {
+   "classification": "caller_directed",
+   "path": "scripts/build_typed_operational_surface_inventory.py",
+   "resolution": [
+    {
+     "expr": "target",
+     "function": "main",
+     "kind": "caller_supplied",
+     "line": 389
+    }
+   ]
+  },
+  {
+   "classification": "residual_untraced",
+   "path": "scripts/close_out_gap_dispositions.py",
+   "resolution": [
+    {
+     "expr": "path",
+     "function": "main",
+     "kind": "local_untraced",
+     "line": 174
+    }
+   ]
+  },
+  {
+   "classification": "residual_untraced",
+   "path": "scripts/generated_dependency_graph.py",
+   "resolution": [
+    {
+     "expr": "target",
+     "function": "main",
+     "kind": "local_untraced",
+     "line": 29
+    }
+   ]
+  },
+  {
+   "classification": "residual_untraced",
+   "path": "scripts/migrate_resource_ledger.py",
+   "resolution": [
+    {
+     "expr": "storage_root",
+     "function": "migrate",
+     "kind": "local_untraced",
+     "line": 98
+    },
+    {
+     "expr": "generation",
+     "function": "migrate",
+     "kind": "local_untraced",
+     "line": 99
+    }
+   ]
+  },
+  {
+   "classification": "residual_untraced",
+   "path": "scripts/migrate_resource_storage_v3.py",
+   "resolution": [
+    {
+     "expr": "generation",
+     "function": "migrate",
+     "kind": "local_untraced",
+     "line": 103
+    }
+   ]
+  },
+  {
+   "classification": "residual_untraced",
+   "path": "scripts/migration/admit_capability_mining_skills.py",
+   "resolution": [
+    {
+     "expr": "path.parent",
+     "function": "write_json",
+     "kind": "caller_supplied",
+     "line": 387
+    },
+    {
+     "expr": "path",
+     "function": "write_json",
+     "kind": "caller_supplied",
+     "line": 388
+    },
+    {
+     "expr": "path",
+     "function": "update_catalog",
+     "kind": "local_untraced",
+     "line": 412
+    },
+    {
+     "expr": "ROOT / 'orchestration' / 'workflows'",
+     "function": "main",
+     "kind": "untraced",
+     "line": 497
+    }
+   ]
+  },
+  {
+   "classification": "residual_untraced",
+   "path": "scripts/migration/extract_behavior_contracts.py",
+   "resolution": [
+    {
+     "expr": "destination",
+     "function": "main",
+     "kind": "caller_supplied",
+     "line": 264
+    },
+    {
+     "expr": "destination / 'summary.json'",
+     "function": "main",
+     "kind": "untraced",
+     "line": 307
+    },
+    {
+     "expr": "destination / 'skill-candidates.json'",
+     "function": "main",
+     "kind": "untraced",
+     "line": 310
+    },
+    {
+     "expr": "destination / 'exact-duplicates.json'",
+     "function": "main",
+     "kind": "untraced",
+     "line": 317
+    },
+    {
+     "expr": "destination / 'behavior-index.jsonl'",
+     "function": "main",
+     "kind": "untraced",
+     "line": 265
+    }
+   ]
+  },
+  {
+   "classification": "residual_untraced",
+   "path": "scripts/migration/sync_skill_packaging.py",
+   "resolution": [
+    {
+     "expr": "prepared",
+     "function": "main",
+     "kind": "local_untraced",
+     "line": 142
+    }
+   ]
+  },
+  {
+   "classification": "residual_untraced",
+   "path": "scripts/phase0_inventory.py",
+   "resolution": [
+    {
+     "expr": "out.parent",
+     "function": "main",
+     "kind": "local_untraced",
+     "line": 109
+    },
+    {
+     "expr": "out",
+     "function": "main",
+     "kind": "local_untraced",
+     "line": 110
+    }
+   ]
+  },
+  {
+   "classification": "residual_untraced",
+   "path": "scripts/px_install.py",
+   "resolution": [
+    {
+     "expr": "COMMISSIONING_DIR",
+     "function": "main",
+     "kind": "self_resolved",
+     "line": 413
+    },
+    {
+     "expr": "target",
+     "function": "main",
+     "kind": "local_untraced",
+     "line": 415
+    }
+   ]
+  },
+  {
+   "classification": "residual_untraced",
+   "path": "scripts/reconcile_reference_candidate_admission.py",
+   "resolution": [
+    {
+     "expr": "path",
+     "function": "<module>",
+     "kind": "local_untraced",
+     "line": 108
+    }
+   ]
+  },
+  {
+   "classification": "residual_untraced",
+   "path": "scripts/reconcile_skill_lifecycle_states.py",
+   "resolution": [
+    {
+     "expr": "path",
+     "function": "_write_json",
+     "kind": "caller_supplied",
+     "line": 15
+    },
+    {
+     "expr": "catalog_path",
+     "function": "reconcile",
+     "kind": "local_untraced",
+     "line": 88
+    }
+   ]
+  },
+  {
+   "classification": "residual_untraced",
+   "path": "scripts/record_custody_correction.py",
+   "resolution": [
+    {
+     "expr": "target",
+     "function": "main",
+     "kind": "local_untraced",
+     "line": 156
+    },
+    {
+     "expr": "path",
+     "function": "main",
+     "kind": "local_untraced",
+     "line": 145
+    }
+   ]
+  },
+  {
+   "classification": "residual_untraced",
+   "path": "scripts/record_gap_0008_provenance.py",
+   "resolution": [
+    {
+     "expr": "path",
+     "function": "main",
+     "kind": "local_untraced",
+     "line": 111
+    }
+   ]
+  },
+  {
+   "classification": "residual_untraced",
+   "path": "scripts/record_gap_completion_evidence.py",
+   "resolution": [
+    {
+     "expr": "path",
+     "function": "main",
+     "kind": "local_untraced",
+     "line": 201
+    }
+   ]
+  },
+  {
+   "classification": "residual_untraced",
+   "path": "scripts/record_gap_completion_evidence_2.py",
+   "resolution": [
+    {
+     "expr": "path",
+     "function": "main",
+     "kind": "local_untraced",
+     "line": 113
+    }
+   ]
+  },
+  {
+   "classification": "residual_untraced",
+   "path": "scripts/record_gap_dispositions.py",
+   "resolution": [
+    {
+     "expr": "path",
+     "function": "main",
+     "kind": "local_untraced",
+     "line": 200
+    }
+   ]
+  },
+  {
+   "classification": "residual_untraced",
+   "path": "scripts/regenerate_projections.py",
+   "resolution": [
+    {
+     "expr": "workspace_parent",
+     "function": "run",
+     "kind": "local_untraced",
+     "line": 177
+    }
+   ]
+  },
+  {
+   "classification": "residual_untraced",
+   "path": "scripts/split_gap_0010.py",
+   "resolution": [
+    {
+     "expr": "path",
+     "function": "main",
+     "kind": "local_untraced",
+     "line": 127
+    }
+   ]
+  }
+ ]
+}

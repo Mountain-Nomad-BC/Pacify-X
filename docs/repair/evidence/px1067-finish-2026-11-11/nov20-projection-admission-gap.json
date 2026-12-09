@@ -1,0 +1,15 @@
+{
+  "recorded_utc": "2026-11-20T18:23:30.447107+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036785",
+  "finding": "The current work admission grants a repository-root write path plus external workspace roots. publish_guarded_registry_projection requires the exact registry, runtime-core and resource-lifecycle custody roots to be individually admitted; a repository-root grant does not satisfy that exact custody test, and any external absolute path in the same admission list is refused outright by the containment check.",
+  "outside_repository_write_paths_present_in_admission": [
+    "C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111",
+    "C:/Users/Ben/AppData/Local/Pacify-X/authority-keys",
+    "C:/Users/Ben/Documents/bootstrap_project/.vscode"
+  ],
+  "resolution_options": [
+    "Renew the session with exact custody-root write scopes (registry, .agentic_engineering_os_px/runtime-core, .agentic_engineering_os_px/resource-lifecycle) enumerated explicitly.",
+    "Or complete projection regeneration through a controlled disposable owner whose admission declares exactly those custody roots."
+  ],
+  "no_effect_taken": true
+}

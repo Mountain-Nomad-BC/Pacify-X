@@ -1,0 +1,71 @@
+{
+  "producer": "runtime/semantic_surfaces.py",
+  "current_sha256": "0f296868cc9b12d71c420b79990b9a8e011e10639e9f1fab8722f663668f1bfc",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "read_only_probe",
+    "sha256": "5fb907a16e863c1d9213a641effb7ad3a9b448d338e38e2dc6ebc785f815d64b"
+  },
+  "imports": [
+    "from .bounded_walk import _is_junction",
+    "from __future__ import annotations",
+    "from dataclasses import dataclass, asdict",
+    "from functools import lru_cache",
+    "from pathlib import Path",
+    "from runtime.bounded_walk import bounded_walk, WalkLimits",
+    "from runtime.contracts import validate_instance",
+    "from runtime.cybersecurity_provider import decode_security_jsonl, MAX_SECURITY_JSONL_RECORDS",
+    "from runtime.hash_utils import json_utf8_hash as _digest",
+    "from runtime.json_io import decode_json_value, read_bounded_bytes",
+    "from runtime.semantic_authored_sources import AuthoredSourceParseError, AuthoredSourceStructureError, extract_owned, format_owner, reviewed_non_entity",
+    "from runtime.semantic_authored_sources import policy_sha256",
+    "from runtime.semantic_entity_worthiness import assess_entity_worthiness",
+    "from runtime.semantic_powershell_source import parse_powershell_source, PowerShellSyntaxError, PowerShellBudgetError, PowerShellUnavailable, PowerShellSourceError",
+    "from runtime.semantic_taxonomy import SurfaceEntity, tokenize",
+    "from runtime.source_boundary import AUTHORED",
+    "from runtime.source_boundary import classify_path, AUTHORED, agent_experience_directories",
+    "from typing import Iterable",
+    "import ast",
+    "import copy",
+    "import fnmatch",
+    "import hashlib",
+    "import json",
+    "import re",
+    "import tomllib",
+    "import yaml"
+  ],
+  "candidate_calls": [
+    {
+      "line": 503,
+      "expression": "path.open(\"rb\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 538,
+      "expression": "path.open(\"rb\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 599,
+      "expression": "path.open(\"rb\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 651,
+      "expression": "entry.path.open(\"rb\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/runtime__semantic_surfaces",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

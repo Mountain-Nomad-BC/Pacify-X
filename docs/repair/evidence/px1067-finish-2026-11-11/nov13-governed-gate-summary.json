@@ -1,0 +1,66 @@
+{
+  "testing-governance-nov13-containment": {
+    "valid": false,
+    "chunk_count": 7,
+    "passing_chunks": 5,
+    "failing_chunks": [
+      {
+        "chunk_id": "chunk-02",
+        "failure_nodes": [
+          "tests/test_effect_surface.py::test_every_executable_effect_surface_is_owned_and_bounded"
+        ]
+      },
+      {
+        "chunk_id": "chunk-07",
+        "failure_nodes": [
+          "tests/test_mutating_producer_registry_hardening.py::test_reviewed_publication_delegation_requires_exact_caller_and_owner[parameters-redacted]"
+        ]
+      }
+    ],
+    "proof": "testing-governance-nov13-containment.json"
+  },
+  "runtime-domain-nov13-sequential": {
+    "valid": false,
+    "chunk_count": 15,
+    "passing_chunks": 12,
+    "failing_chunks": [
+      {
+        "chunk_id": "chunk-04",
+        "failure_nodes": [
+          "tests/test_config_and_registry.py::ConfigAndRegistryTests::test_registry_is_canonical_and_cross_checked"
+        ]
+      },
+      {
+        "chunk_id": "chunk-05",
+        "failure_nodes": [
+          "tests/test_orchestrator.py::OrchestratorTests::test_failed_postcondition_is_not_complete",
+          "tests/test_orchestrator.py::OrchestratorTests::test_handler_exception_becomes_structured_failure_and_unloads",
+          "tests/test_orchestrator.py::OrchestratorTests::test_missing_inputs_blocks_before_activation",
+          "tests/test_orchestrator.py::OrchestratorTests::test_nested_px_executor_is_blocked_before_handler_resolution",
+          "tests/test_orchestrator.py::OrchestratorTests::test_runs_authorized_handler_and_verifies_result",
+          "tests/test_orchestrator.py::OrchestratorTests::test_unregistered_handler_fails_closed"
+        ]
+      },
+      {
+        "chunk_id": "chunk-14",
+        "failure_nodes": [
+          "tests/test_engineering_os_paths.py::test_legacy_evidence_receipts_are_still_discoverable"
+        ]
+      }
+    ],
+    "proof": "runtime-domain-nov13-sequential.json"
+  },
+  "release-lifecycle-bounded-package-audit": {
+    "valid": true,
+    "chunk_count": 9,
+    "passing_chunks": 9,
+    "failing_chunks": [],
+    "proof": "release-lifecycle-bounded-package-audit.json"
+  },
+  "release-lifecycle-planned-identity-postcondition": {
+    "valid": true,
+    "chunk_count": 9,
+    "passing_chunks": 9,
+    "proof": "release-lifecycle-planned-identity-postcondition.json"
+  }
+}

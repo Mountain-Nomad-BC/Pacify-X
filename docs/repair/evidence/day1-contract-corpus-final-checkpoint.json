@@ -1,0 +1,17 @@
+{
+  "session_id": "day1-contract-corpus-ownership-20261029",
+  "checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036321",
+  "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036320",
+  "closure_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036322",
+  "outcome": "cancelled",
+  "reason": "Scoped repair partially completed, then stopped for an explicit user decision on removing an authored, packaged contract schema. Cascading source and test edits were reverted with git checkout; nothing was staged or committed and no gate was run against a half-applied state.",
+  "evidence": [
+    "docs/repair/evidence/day1-contract-corpus-ownership-red.json",
+    "docs/repair/evidence/day1-contract-corpus-orphan-schema.txt"
+  ],
+  "working_tree_changes_retained": [
+    "contracts/workflow-model-group-node-config.schema.json (deleted)",
+    "docs/repair/evidence/day1-contract-corpus-orphan-schema.txt (new, inert copy of the deleted bytes)",
+    "docs/repair/evidence/day1-contract-corpus-ownership-red.json (new diagnosis)"
+  ]
+}

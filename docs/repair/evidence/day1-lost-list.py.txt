@@ -1,0 +1,8 @@
+import json
+from pathlib import Path
+r=json.loads(Path("docs/repair/evidence/day1-census-reconciliation.json").read_text(encoding="utf-8"))
+lost=r["differences"]["producers_only_in_head"]
+print("producers discovered by HEAD only:", len(lost))
+for p in lost: print("  ", p)
+print()
+print("of these, resolved under HEAD discovery:", len(r["differences"]["resolved_only_in_head"]))

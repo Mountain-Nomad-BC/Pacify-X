@@ -1,0 +1,22 @@
+{
+  "active_gap_id": "PX-OS-1067",
+  "evidence": [
+    {
+      "claim": "B4 executed under Option 2: five verified-stale reviews retired additively to historical_records with full payload and provenance, following the registry's own two-record precedent. Records 119 to 114, historical 2 to 7.",
+      "reference": "registry/incomplete_finding_reviews.json"
+    },
+    {
+      "claim": "Pre-mutation check confirmed all five absent from scanner output and none resurfaced; four point at 16-line shims, one at a line that now raises a different error. Pre-change registry backed up.",
+      "reference": "docs/repair/evidence/day1-b4-precheck.json"
+    },
+    {
+      "claim": "Post-mutation: stale_reviews error cleared, unreviewed_count 12 to 13 because a current finding at one affected path had no review of its own. No review approved, no replacement written, no verdict transferred.",
+      "reference": "docs/repair/evidence/day1-b4-postcheck.py.txt"
+    }
+  ],
+  "learned": "The retirement was safe and is reversible, and the registry already carried the exact convention needed in its two historical records, so no schema had to be invented. The unreviewed count rising rather than falling is the correct outcome and the opposite of what a gate-chasing session would have wanted.",
+  "newly_discovered_gap_ids": [],
+  "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+  "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036481",
+  "unresolved_branch_gap_ids": []
+}

@@ -1,0 +1,76 @@
+"""Batch 2: which earlier-audit verdicts batch 2 supersedes, and where the audits disagree.
+
+The batch-2 evidence file enumerates every live scripts/ producer. Producers an earlier
+batch already decided are carried forward verbatim; batch 2 decides only the rest. This
+prints the carry-forward population and every producer whose earlier verdict differs from
+the carried row, so the batch record can state exactly whose judgement established each
+entry instead of claiming batch 2 reviewed all 123.
+
+Run:  .venv-repair\\Scripts\\python.exe -c "exec(open('docs/repair/evidence/day1-batch2-supersession.py.txt',encoding='utf-8').read())"
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd().resolve()
+sys.path.insert(0, str(ROOT))
+EVIDENCE = ROOT / "docs/repair/evidence"
+AUDITOR = "day1-producer-evidence-batch2"
+
+EARLIER = (
+    ("batch 0", "day1-declared-output-target-reconciliation.json"),
+    ("batch 1", "day1-batch1-skills-predicate.json"),
+)
+
+
+def _load(name: str) -> dict:
+    body = json.loads((EVIDENCE / name).read_text(encoding="utf-8"))
+    return body.get("producers", body)
+
+
+def main() -> int:
+    body = json.loads(
+        (EVIDENCE / "day1-batch2-scripts-predicate.json").read_text(encoding="utf-8"))
+    audit = {
+        path: row for path, row in body.items()
+        if isinstance(row, dict) and "verdict" in row
+    }
+    decided = set(body.get("decided_by_batch") or ())
+    own = {p: row for p, row in audit.items() if p in decided}
+    carried = {p: row for p, row in audit.items() if p not in decided}
+    print("enumerated", len(audit), "decided by batch 2", len(own), "carried", len(carried))
+
+    for label, name in EARLIER:
+        earlier = _load(name)
+        overlap = {p: row for p, row in carried.items() if p in earlier}
+        agree = {p for p, row in overlap.items()
+                 if earlier[p]["verdict"] == row["verdict"]}
+        print(f"\ncarried from {label}: {len(overlap)}  agree: {len(agree)}"
+              f"  disagree: {len(overlap) - len(agree)}")
+        for path in sorted(overlap):
+            if path in agree:
+                continue
+            print(f"  {path}\n      {label}: {earlier[path]['verdict']}"
+                  f" {earlier[path].get('reasons')}\n      carried: {overlap[path]['verdict']}"
+                  f" {overlap[path].get('reasons')}")
+        unknown = sorted(set(carried) - set(earlier))
+        # Producers not explained by this audit are carried from some other one; list them
+        # once so nothing is carried without a provenance.
+        if label == EARLIER[-1][0]:
+            print(f"\ncarried with no earlier audit at all: {len(unknown)}")
+            for path in unknown:
+                print(" ", path)
+
+    print("\n== batch 2 verdicts ==")
+    qualified = sorted(p for p, row in own.items() if row["verdict"] == "qualified")
+    rejected = sorted(p for p, row in own.items() if row["verdict"] != "qualified")
+    print("qualified", len(qualified), "rejected", len(rejected))
+    for path in qualified:
+        print("QUAL", path)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,155 @@
+FFFFFFFF                                                                 [100%]
+================================== FAILURES ===================================
+________ test_resealed_forgery_refused_before_source_scoring[changes0] ________
+
+changes = {'exact_identifiers': ('unrelated',)}
+
+    @pytest.mark.parametrize('changes', [
+        {'exact_identifiers': ('unrelated',)},
+        {'expansions': ('secret unrelated',)},
+        {'normalized_query': 'unrelated'},
+        {'lexicon_sha256': '0' * 64},
+        {'raw_query': 'source_id:unrelated'},
+        {'authority_granted': 0},
+    ])
+    def test_resealed_forgery_refused_before_source_scoring(changes):
+        plan = reseal(QueryPlanner().plan('weather'), **changes)
+        source = RetrievalSource('unrelated', 'Unrelated', 'secret', ('public',), 'fixture', dense_score=float('nan'))
+>       with pytest.raises(ValueError, match='query plan'):
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'query plan'
+E         Actual message: 'dense_score must be finite and between 0 and 1'
+
+tests\test_query_plan_provenance.py:34: AssertionError
+________ test_resealed_forgery_refused_before_source_scoring[changes1] ________
+
+changes = {'expansions': ('secret unrelated',)}
+
+    @pytest.mark.parametrize('changes', [
+        {'exact_identifiers': ('unrelated',)},
+        {'expansions': ('secret unrelated',)},
+        {'normalized_query': 'unrelated'},
+        {'lexicon_sha256': '0' * 64},
+        {'raw_query': 'source_id:unrelated'},
+        {'authority_granted': 0},
+    ])
+    def test_resealed_forgery_refused_before_source_scoring(changes):
+        plan = reseal(QueryPlanner().plan('weather'), **changes)
+        source = RetrievalSource('unrelated', 'Unrelated', 'secret', ('public',), 'fixture', dense_score=float('nan'))
+>       with pytest.raises(ValueError, match='query plan'):
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'query plan'
+E         Actual message: 'dense_score must be finite and between 0 and 1'
+
+tests\test_query_plan_provenance.py:34: AssertionError
+________ test_resealed_forgery_refused_before_source_scoring[changes2] ________
+
+changes = {'normalized_query': 'unrelated'}
+
+    @pytest.mark.parametrize('changes', [
+        {'exact_identifiers': ('unrelated',)},
+        {'expansions': ('secret unrelated',)},
+        {'normalized_query': 'unrelated'},
+        {'lexicon_sha256': '0' * 64},
+        {'raw_query': 'source_id:unrelated'},
+        {'authority_granted': 0},
+    ])
+    def test_resealed_forgery_refused_before_source_scoring(changes):
+        plan = reseal(QueryPlanner().plan('weather'), **changes)
+        source = RetrievalSource('unrelated', 'Unrelated', 'secret', ('public',), 'fixture', dense_score=float('nan'))
+>       with pytest.raises(ValueError, match='query plan'):
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'query plan'
+E         Actual message: 'dense_score must be finite and between 0 and 1'
+
+tests\test_query_plan_provenance.py:34: AssertionError
+________ test_resealed_forgery_refused_before_source_scoring[changes3] ________
+
+changes = {'lexicon_sha256': '0000000000000000000000000000000000000000000000000000000000000000'}
+
+    @pytest.mark.parametrize('changes', [
+        {'exact_identifiers': ('unrelated',)},
+        {'expansions': ('secret unrelated',)},
+        {'normalized_query': 'unrelated'},
+        {'lexicon_sha256': '0' * 64},
+        {'raw_query': 'source_id:unrelated'},
+        {'authority_granted': 0},
+    ])
+    def test_resealed_forgery_refused_before_source_scoring(changes):
+        plan = reseal(QueryPlanner().plan('weather'), **changes)
+        source = RetrievalSource('unrelated', 'Unrelated', 'secret', ('public',), 'fixture', dense_score=float('nan'))
+>       with pytest.raises(ValueError, match='query plan'):
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'query plan'
+E         Actual message: 'dense_score must be finite and between 0 and 1'
+
+tests\test_query_plan_provenance.py:34: AssertionError
+________ test_resealed_forgery_refused_before_source_scoring[changes4] ________
+
+changes = {'raw_query': 'source_id:unrelated'}
+
+    @pytest.mark.parametrize('changes', [
+        {'exact_identifiers': ('unrelated',)},
+        {'expansions': ('secret unrelated',)},
+        {'normalized_query': 'unrelated'},
+        {'lexicon_sha256': '0' * 64},
+        {'raw_query': 'source_id:unrelated'},
+        {'authority_granted': 0},
+    ])
+    def test_resealed_forgery_refused_before_source_scoring(changes):
+        plan = reseal(QueryPlanner().plan('weather'), **changes)
+        source = RetrievalSource('unrelated', 'Unrelated', 'secret', ('public',), 'fixture', dense_score=float('nan'))
+>       with pytest.raises(ValueError, match='query plan'):
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'query plan'
+E         Actual message: 'dense_score must be finite and between 0 and 1'
+
+tests\test_query_plan_provenance.py:34: AssertionError
+________ test_resealed_forgery_refused_before_source_scoring[changes5] ________
+
+changes = {'authority_granted': 0}
+
+    @pytest.mark.parametrize('changes', [
+        {'exact_identifiers': ('unrelated',)},
+        {'expansions': ('secret unrelated',)},
+        {'normalized_query': 'unrelated'},
+        {'lexicon_sha256': '0' * 64},
+        {'raw_query': 'source_id:unrelated'},
+        {'authority_granted': 0},
+    ])
+    def test_resealed_forgery_refused_before_source_scoring(changes):
+        plan = reseal(QueryPlanner().plan('weather'), **changes)
+        source = RetrievalSource('unrelated', 'Unrelated', 'secret', ('public',), 'fixture', dense_score=float('nan'))
+>       with pytest.raises(ValueError, match='query plan'):
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'query plan'
+E         Actual message: 'dense_score must be finite and between 0 and 1'
+
+tests\test_query_plan_provenance.py:34: AssertionError
+___________________ test_plan_from_different_query_refused ____________________
+
+    def test_plan_from_different_query_refused():
+>       with pytest.raises(ValueError, match='query plan'):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_query_plan_provenance.py:39: Failed
+__ test_custom_lexicon_requires_configured_planner_and_preserves_visibility ___
+
+    def test_custom_lexicon_requires_configured_planner_and_preserves_visibility():
+        planner = QueryPlanner((LexiconEntry('rain', ('precipitation',)),))
+        plan = planner.plan('precipitation source_id:private')
+>       with pytest.raises(ValueError, match='query plan'):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_query_plan_provenance.py:46: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_query_plan_provenance.py::test_resealed_forgery_refused_before_source_scoring[changes0]
+FAILED tests/test_query_plan_provenance.py::test_resealed_forgery_refused_before_source_scoring[changes1]
+FAILED tests/test_query_plan_provenance.py::test_resealed_forgery_refused_before_source_scoring[changes2]
+FAILED tests/test_query_plan_provenance.py::test_resealed_forgery_refused_before_source_scoring[changes3]
+FAILED tests/test_query_plan_provenance.py::test_resealed_forgery_refused_before_source_scoring[changes4]
+FAILED tests/test_query_plan_provenance.py::test_resealed_forgery_refused_before_source_scoring[changes5]
+FAILED tests/test_query_plan_provenance.py::test_plan_from_different_query_refused
+FAILED tests/test_query_plan_provenance.py::test_custom_lexicon_requires_configured_planner_and_preserves_visibility
+8 failed in 0.22s
+

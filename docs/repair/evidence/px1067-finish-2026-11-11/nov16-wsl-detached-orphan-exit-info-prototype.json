@@ -1,0 +1,40 @@
+{
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036760",
+  "exit_code": 0,
+  "windows_wrapper_tree_closed": true,
+  "process_receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-289365f358774a83b7706667d7e74ec5.json",
+  "stdout": "{\"passed\": true, \"observed_pidfd_exit\": {\"launcher\": true, \"namespace_init\": true, \"detached_orphan\": true}, \"launcher_reaped\": true, \"init_reaped\": true, \"orphan_reaped\": true, \"orphan_reaper\": \"namespace-init-kernel-exit\", \"orphan_pidfd_reaped_value\": -1, \"orphan_exit_info\": {\"mask\": 12, \"raw_wait_status\": 9, \"exit_code\": -9}, \"source\": \"fixed-linux-detached-orphan-controller-death-fixture\", \"host_disconnect_proved\": false, \"creation_races_proved\": false, \"restart_reconciliation_proved\": false, \"broker_isolation_proved\": false, \"production_custody_proved\": false}\n",
+  "stderr": "",
+  "source_sha256": "2483495a68b380371d8a67f862961cb687d6e4690a12500db2d5cec83210b8ba",
+  "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-a06vf10t",
+  "production_custody_proved": false,
+  "guest_events": [
+    {
+      "passed": true,
+      "observed_pidfd_exit": {
+        "launcher": true,
+        "namespace_init": true,
+        "detached_orphan": true
+      },
+      "launcher_reaped": true,
+      "init_reaped": true,
+      "orphan_reaped": true,
+      "orphan_reaper": "namespace-init-kernel-exit",
+      "orphan_pidfd_reaped_value": -1,
+      "orphan_exit_info": {
+        "mask": 12,
+        "raw_wait_status": 9,
+        "exit_code": -9
+      },
+      "source": "fixed-linux-detached-orphan-controller-death-fixture",
+      "host_disconnect_proved": false,
+      "creation_races_proved": false,
+      "restart_reconciliation_proved": false,
+      "broker_isolation_proved": false,
+      "production_custody_proved": false
+    }
+  ],
+  "fixture_passed": true,
+  "guest_event_ledger_sha256": "107d6e67e9892f48b9ae6bcd4cc0f3ba210dda6bb057847b785b2c344c83287e",
+  "guest_fixture_scope_closed": true
+}

@@ -1,0 +1,124 @@
+"""Reconcile the D1 finding inventory exactly, by id and site.
+
+The previous summary said "one intentional exception class, eight guards or fixture no-ops, and
+two ambiguous sites" — eleven items described as ten. This enumerates the *actual* current
+inventory from the scanner, separates the two previously verified `add_note` findings from the
+rest, and records the AST construct at each site rather than trusting a rule name.
+
+Run:  .venv-repair\\Scripts\\python.exe docs/repair/evidence/day1-d1-inventory.py.txt
+"""
+from __future__ import annotations
+
+import ast
+import hashlib
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd().resolve()
+sys.path.insert(0, str(ROOT))
+EVIDENCE = ROOT / "docs/repair/evidence"
+SCANNER = ROOT / ".px/skills/audit-incomplete-implementations/scripts/audit_incomplete.py"
+REVIEWS = ROOT / "registry/incomplete_finding_reviews.json"
+
+# The two findings the previous session verified as implemented. They were verified but never
+# reviewed; they are not part of the ten, and this list is by id so the split cannot drift.
+PREVIOUSLY_VERIFIED = {
+    "d40a09c95220767fea6d": "runtime/model_branch_artifacts.py",
+    "da8b8bf9a18530b3654c": "scripts/regenerate_projections.py",
+}
+
+
+def construct(node: ast.AST) -> str:
+    if isinstance(node, ast.Pass):
+        return "pass"
+    if isinstance(node, ast.Raise):
+        target = node.exc.func.id if isinstance(node.exc, ast.Call) and isinstance(
+            node.exc.func, ast.Name) else ast.unparse(node.exc) if node.exc else "<bare>"
+        return f"raise {target}"
+    if isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant) \
+            and node.value.value is Ellipsis:
+        return "ellipsis"
+    return type(node).__name__
+
+
+def describe(path: Path, line: int) -> dict:
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    enclosing = tree
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            if node.lineno <= line <= getattr(node, "end_lineno", node.lineno):
+                if node.lineno >= getattr(enclosing, "lineno", 0):
+                    enclosing = node
+    # `ast.walk` yields non-statement nodes (arguments, contexts) with no lineno.
+    statement = next(
+        (node for node in ast.walk(enclosing)
+         if isinstance(node, ast.stmt) and node.lineno == line), None)
+    handled = [
+        node for node in ast.walk(tree)
+        if isinstance(node, ast.ExceptHandler) and node.lineno <= line
+        <= getattr(node, "end_lineno", node.lineno)
+    ]
+    return {
+        "enclosing_kind": type(enclosing).__name__,
+        "enclosing_name": getattr(enclosing, "name", "<module>"),
+        "construct": construct(statement) if statement is not None else "?",
+        "inside_except_handler": bool(handled),
+        "except_type": ast.unparse(handled[0].type) if handled and handled[0].type else None,
+        "body_size": len(getattr(enclosing, "body", [])),
+        "source_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+    }
+
+
+def main() -> int:
+    spec = importlib.util.spec_from_file_location("_d1_scanner", SCANNER)
+    scanner = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(scanner)
+    result = scanner.audit(ROOT, review_registry=REVIEWS)
+
+    reviewed = {row["id"] for row in json.loads(REVIEWS.read_text(encoding="utf-8"))["records"]}
+    unreviewed = [item for item in result["findings"] if item["id"] not in reviewed]
+    stale = sorted(reviewed - {item["id"] for item in result["findings"]})
+
+    rows = []
+    for item in unreviewed:
+        detail = describe(ROOT / item["path"], item["line"])
+        rows.append({
+            "id": item["id"], "path": item["path"], "line": item["line"],
+            "rule": item["rule"],
+            "previously_verified": item["id"] in PREVIOUSLY_VERIFIED,
+            **detail,
+        })
+
+    inventory = {
+        "findings_total": len(result["findings"]),
+        "unreviewed_total": len(unreviewed),
+        "previously_verified_count": sum(r["previously_verified"] for r in rows),
+        "unresolved_count": sum(not r["previously_verified"] for r in rows),
+        "stale_review_ids": stale,
+        "stale_review_count": len(stale),
+        "rows": rows,
+    }
+    EVIDENCE_findings = EVIDENCE / "day1-d1-inventory.json"
+    EVIDENCE_findings.write_text(
+        json.dumps(inventory, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+
+    print("findings", inventory["findings_total"],
+          "| unreviewed", inventory["unreviewed_total"],
+          "| previously verified", inventory["previously_verified_count"],
+          "| unresolved", inventory["unresolved_count"],
+          "| stale reviews", inventory["stale_review_count"])
+    import collections
+    print("constructs:", dict(collections.Counter(
+        f'{r["enclosing_kind"]}/{r["construct"]}' for r in rows)))
+    print("inside except handler:", sum(r["inside_except_handler"] for r in rows))
+    for row in rows:
+        print(f'  {row["id"]} {row["path"]}:{row["line"]} {row["construct"]:20s} '
+              f'{row["enclosing_kind"]}:{row["enclosing_name"]} '
+              f'{"[VERIFIED]" if row["previously_verified"] else ""}')
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

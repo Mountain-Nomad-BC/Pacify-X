@@ -1,0 +1,70 @@
+{
+  "producer": "scripts/build_release_successor_configs.py",
+  "current_sha256": "f585c1209778bae0eafcc0832a973e690bc63140695c017e89a451c8f662a31d",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "owned_ephemeral_reclamation",
+    "sha256": "3f3b6012271452acc66fdfcbc9106bdb1143cbf0239fbe68c6e435a726622439"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path, PureWindowsPath",
+    "from runtime.certification_contract import STEP_ORDER",
+    "from runtime.hash_utils import file_sha256",
+    "from runtime.release_identity import _release_dirty_state",
+    "from runtime.release_identity import authoritative_version",
+    "from runtime.test_profiles import governed_full_profile_timeout_envelope, governed_section_timeout_envelope",
+    "from scripts.run_release_candidate import Config as AutomationConfig",
+    "from scripts.run_release_stage_owner import Config as StageConfig",
+    "from typing import Any, Mapping",
+    "import argparse",
+    "import hashlib",
+    "import json",
+    "import os",
+    "import re",
+    "import shlex",
+    "import stat",
+    "import subprocess",
+    "import sys",
+    "import zipfile"
+  ],
+  "candidate_calls": [
+    {
+      "line": 123,
+      "expression": "path.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 124,
+      "expression": "path.write_text(\n        json.dumps(value, indent=2, ensure_ascii=False) + \"\\n\",\n        encoding=\"utf-8\",\n        newline=\"\\n\",\n    )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 640,
+      "expression": "os.path.relpath(root, automation_output.parent).replace(\"\\\\\", \"/\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 670,
+      "expression": "os.path.relpath(root, stage_output.parent).replace(\"\\\\\", \"/\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 703,
+      "expression": "stage_output.unlink()",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/scripts__build_release_successor_configs",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

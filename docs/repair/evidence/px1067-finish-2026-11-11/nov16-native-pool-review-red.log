@@ -1,0 +1,79 @@
+FFFFF                                                                    [100%]
+================================== FAILURES ===================================
+_________ test_native_pool_close_requires_explicit_teardown_authority _________
+
+native_pool_fixture = (<function _native_pool_state.<locals>.owner at 0x0000020A64506200>, {'a': ModelRuntimeProfile(schema_version='px.mode..., ('GET', 'http://127.0.0.1:12345/models', None)], {'state': 'running', 'resource_id': 'fixture-same-physical-router'})
+
+    def test_native_pool_close_requires_explicit_teardown_authority(native_pool_fixture):
+        owner,profiles,physical,calls,state=native_pool_fixture
+        physical['a']='loaded'
+        pool=owner().open_model_pool('session',profiles)
+        before=list(calls)
+>       with pytest.raises(PermissionError):pool.close()
+E       Failed: DID NOT RAISE PermissionError
+
+tests\test_model_pool.py:910: Failed
+________ test_native_pool_context_exit_cannot_grant_teardown_authority ________
+
+native_pool_fixture = (<function _native_pool_state.<locals>.owner at 0x0000020A64505E40>, {'a': ModelRuntimeProfile(schema_version='px.mode..., ('GET', 'http://127.0.0.1:12345/models', None)], {'state': 'running', 'resource_id': 'fixture-same-physical-router'})
+
+    def test_native_pool_context_exit_cannot_grant_teardown_authority(native_pool_fixture):
+        owner,profiles,physical,calls,state=native_pool_fixture
+        physical['a']='loaded'
+>       with pytest.raises(PermissionError):
+E       Failed: DID NOT RAISE PermissionError
+
+tests\test_model_pool.py:919: Failed
+____________ test_native_pool_epoch_rejects_unverified_close[None] ____________
+
+native_pool_fixture = (<function _native_pool_state.<locals>.owner at 0x0000020A645CBC40>, {'a': ModelRuntimeProfile(schema_version='px.mode... [('GET', 'http://127.0.0.1:12345/models', None)], {'state': 'running', 'resource_id': 'fixture-same-physical-router'})
+unverified = None
+
+    @pytest.mark.parametrize('unverified',[None,False,'true'])
+    def test_native_pool_epoch_rejects_unverified_close(native_pool_fixture,unverified):
+        owner,profiles,physical,calls,state=native_pool_fixture
+        native=owner()
+        native._append('pool_owner_opened',{'session_id':'session','resource_id':state['resource_id'],'epoch_id':'lost-owner'})
+        native._append('pool_owner_closed',{'session_id':'session','resource_id':state['resource_id'],'epoch_id':'lost-owner','all_models_unloaded':unverified})
+>       with pytest.raises(RuntimeError):owner().open_model_pool('session',profiles)
+E       Failed: DID NOT RAISE RuntimeError
+
+tests\test_model_pool.py:931: Failed
+___________ test_native_pool_epoch_rejects_unverified_close[False] ____________
+
+native_pool_fixture = (<function _native_pool_state.<locals>.owner at 0x0000020A645CB380>, {'a': ModelRuntimeProfile(schema_version='px.mode... [('GET', 'http://127.0.0.1:12345/models', None)], {'state': 'running', 'resource_id': 'fixture-same-physical-router'})
+unverified = False
+
+    @pytest.mark.parametrize('unverified',[None,False,'true'])
+    def test_native_pool_epoch_rejects_unverified_close(native_pool_fixture,unverified):
+        owner,profiles,physical,calls,state=native_pool_fixture
+        native=owner()
+        native._append('pool_owner_opened',{'session_id':'session','resource_id':state['resource_id'],'epoch_id':'lost-owner'})
+        native._append('pool_owner_closed',{'session_id':'session','resource_id':state['resource_id'],'epoch_id':'lost-owner','all_models_unloaded':unverified})
+>       with pytest.raises(RuntimeError):owner().open_model_pool('session',profiles)
+E       Failed: DID NOT RAISE RuntimeError
+
+tests\test_model_pool.py:931: Failed
+____________ test_native_pool_epoch_rejects_unverified_close[true] ____________
+
+native_pool_fixture = (<function _native_pool_state.<locals>.owner at 0x0000020A64505800>, {'a': ModelRuntimeProfile(schema_version='px.mode... [('GET', 'http://127.0.0.1:12345/models', None)], {'state': 'running', 'resource_id': 'fixture-same-physical-router'})
+unverified = 'true'
+
+    @pytest.mark.parametrize('unverified',[None,False,'true'])
+    def test_native_pool_epoch_rejects_unverified_close(native_pool_fixture,unverified):
+        owner,profiles,physical,calls,state=native_pool_fixture
+        native=owner()
+        native._append('pool_owner_opened',{'session_id':'session','resource_id':state['resource_id'],'epoch_id':'lost-owner'})
+        native._append('pool_owner_closed',{'session_id':'session','resource_id':state['resource_id'],'epoch_id':'lost-owner','all_models_unloaded':unverified})
+>       with pytest.raises(RuntimeError):owner().open_model_pool('session',profiles)
+E       Failed: DID NOT RAISE RuntimeError
+
+tests\test_model_pool.py:931: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_model_pool.py::test_native_pool_close_requires_explicit_teardown_authority
+FAILED tests/test_model_pool.py::test_native_pool_context_exit_cannot_grant_teardown_authority
+FAILED tests/test_model_pool.py::test_native_pool_epoch_rejects_unverified_close[None]
+FAILED tests/test_model_pool.py::test_native_pool_epoch_rejects_unverified_close[False]
+FAILED tests/test_model_pool.py::test_native_pool_epoch_rejects_unverified_close[true]
+5 failed, 32 deselected in 1.45s
+

@@ -1,0 +1,110 @@
+{
+  "producer": "runtime/release_preflight.py",
+  "current_sha256": "779e58f129a321e105e676fd5f72008347d73f6fe037ba008ab5e0637b81d314",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "leased",
+    "reason": "canonical_lease_intent_owner",
+    "sha256": "939639231372694b03622306b53249bb3cfc297a8b2a4569aaef2161ab133de0"
+  },
+  "imports": [
+    "from .archive_io import member_identity",
+    "from .archive_io import member_identity, reject_path_links",
+    "from .bounded_walk import WalkLimits, bounded_walk",
+    "from .engine_identity import build_engine_identity, validate_engine_identity",
+    "from .evidence_index import build_index",
+    "from .evidence_portability import portability_findings",
+    "from .evidence_portability import stream_portability_findings",
+    "from .file_lock import FileLock",
+    "from .generated_dependency import generated_dependency_graph",
+    "from .input_files import check_deadline",
+    "from .input_files import check_deadline, contained_file",
+    "from .input_files import check_deadline, contained_file, directory_root",
+    "from .input_files import check_deadline, cooperative_deadline, directory_root",
+    "from .input_files import check_deadline, iter_file_image",
+    "from .input_files import check_deadline, relative_source_path",
+    "from .input_files import cooperative_deadline, directory_root, contained_file, read_file_image",
+    "from .input_files import directory_root",
+    "from .json_io import decode_json_object",
+    "from .numeric_inputs import bounded_integer, bounded_mapping, finite_number",
+    "from .numeric_inputs import bounded_text",
+    "from .release_artifacts import classify_tree",
+    "from .release_boundary import copy_clean_product",
+    "from .release_identity import authoritative_version",
+    "from .release_identity import authoritative_version, capture_git_identity",
+    "from .release_repository_context import validate_release_gate_repository_context",
+    "from .release_skip_policy import ALLOWED_RELEASE_TEST_SKIPS, junit_skip_policy_gate",
+    "from .release_source_identity import capture_release_source_identity, current_campaign",
+    "from .resource_lifecycle import ResourceManager, RunState",
+    "from .test_profiles import group_status",
+    "from .test_profiles import require_processing_stage",
+    "from __future__ import annotations",
+    "from concurrent.futures import ThreadPoolExecutor",
+    "from contextlib import closing",
+    "from dataclasses import dataclass",
+    "from datetime import datetime, timezone",
+    "from pathlib import Path",
+    "from scripts.build_completion_status import build, write",
+    "from scripts.clean_source_export import _rebuild_candidate_projections",
+    "from typing import Any, Callable, Iterable, Mapping",
+    "from uuid import uuid4",
+    "import hashlib",
+    "import json",
+    "import os",
+    "import platform",
+    "import random",
+    "import stat",
+    "import subprocess",
+    "import tempfile",
+    "import threading",
+    "import time"
+  ],
+  "candidate_calls": [
+    {
+      "line": 69,
+      "expression": "path.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 71,
+      "expression": "prepared.write_text(\n        json.dumps(value, indent=2, sort_keys=True) + \"\\n\",\n        encoding=\"utf-8\",\n        newline=\"\\n\",\n    )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 82,
+      "expression": "os.replace(prepared, path)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 281,
+      "expression": "bounded_text(target, \"feedback target\", maximum=4096, strip=False).replace(\"\\\\\", \"/\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1046,
+      "expression": "write(root)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1272,
+      "expression": "datetime.now(timezone.utc).isoformat().replace(\"+00:00\", \"Z\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1377,
+      "expression": "allowed.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/runtime__release_preflight",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

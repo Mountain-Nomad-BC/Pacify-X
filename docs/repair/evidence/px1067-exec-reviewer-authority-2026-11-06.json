@@ -1,0 +1,23 @@
+{
+ "answer": "NO \u2014 not in a form any custody contract would consult.",
+ "correction_to_the_plan": "The resolution plan's option B said 'one ledger event naming the owner as reviewer of record' would unblock 77 producers. That is wrong. The ledger event is necessary but not sufficient: without a contract that reads it, the event changes nothing. Option B requires the event AND a reading contract.",
+ "engineering_work_available": "The reading contract could be implemented, but it would encode a policy decision (what counts as a valid review record) that the owner has not made. Implementing it unilaterally would be inventing the governance rule.",
+ "evidence": {
+  "consequence": "A reviewer-of-record ledger event could be appended, but no custody contract would consult it. It would be an inert record: it would not make any pin verifiable, and it would not authorize any transition.",
+  "contract_ledger_reads": {
+   "mutating_producer_custody_reviewed": "mentions `operational_gap_ledger` only as producer path strings in its tables; it never reads the ledger",
+   "mutating_producer_registry": "does not import or read the ledger",
+   "output_roots": "does not import or read the ledger"
+  },
+  "ledger_event_types": "EVENT_TYPES is a closed set. The only review-shaped member is `card_evidence_attested`, which attests card evidence, not a source pin."
+ },
+ "generated_utc": "2026-11-06",
+ "head": "33edd1ec",
+ "question": "Does the governance ledger support a verifiable reviewer identity without new cryptographic infrastructure?",
+ "schema_version": "px.px1067-reviewer-authority/1.0",
+ "what_would_actually_be_required": {
+  "option_A": "Add a contract that reads a review record and validates it against the pinned bytes. This is a design and implementation project, not a ledger event.",
+  "option_B": "Record the owner as reviewer of record AND add a minimal contract that reads that record. The ledger event alone is insufficient \u2014 the reading contract is the missing piece.",
+  "option_C": "Disclose permanently; the gate stays invalid."
+ }
+}

@@ -1,0 +1,79 @@
+"""Read-only bounded Git blob provenance; never renews a review approval."""
+from pathlib import Path
+import collections, hashlib, json, subprocess, sys
+ROOT = Path.cwd()
+sys.path.insert(0, str(ROOT))
+from runtime.mutating_producer_custody_reviewed import REVIEWED_PRODUCER_CUSTODY
+
+def git(*args, data=None):
+    return subprocess.run(['git', *args], cwd=ROOT, input=data, capture_output=True,
+                          check=True, timeout=90).stdout
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+rows = []
+for rel, review in sorted(REVIEWED_PRODUCER_CUSTODY.items()):
+    path = ROOT / rel
+    if not path.is_file():
+        rows.append({'path': rel, 'status': 'missing', 'reviewed_sha256': review['sha256']})
+        continue
+    raw = path.read_bytes()
+    if sha(raw) != review['sha256']:
+        rows.append({'path': rel, 'status': 'drift', 'reviewed_sha256': review['sha256'],
+                     'current_sha256': sha(raw),
+                     'current_lf_matches': sha(raw.replace(b'\r\n', b'\n')) == review['sha256']})
+paths = [r['path'] for r in rows]
+objects = git('rev-list', '--objects', '--all', '--', *paths).decode().splitlines()
+assert len(objects) <= 50000, 'bounded investigation exceeds object budget'
+by_oid = collections.defaultdict(set)
+for line in objects:
+    oid, sep, path = line.partition(' ')
+    if sep and path in paths:
+        by_oid[oid].add(path)
+metadata = git('cat-file', '--batch-check', data=''.join(oid+'\n' for oid in by_oid).encode()).decode().splitlines()
+blobs = []
+size = 0
+for line in metadata:
+    oid, kind, length = line.split()
+    if kind == 'blob':
+        size += int(length)
+        blobs.append(oid)
+assert size <= 128*1024*1024, 'bounded investigation exceeds byte budget'
+payload = git('cat-file', '--batch', data=''.join(oid+'\n' for oid in blobs).encode())
+offset = 0
+matches = collections.defaultdict(list)
+for expected_oid in blobs:
+    end = payload.index(b'\n', offset)
+    oid, kind, length = payload[offset:end].decode().split()
+    assert oid == expected_oid and kind == 'blob'
+    offset = end+1
+    raw = payload[offset:offset+int(length)]
+    offset += int(length)+1
+    assert payload[offset-1:offset] == b'\n'
+    for rel in by_oid[oid]:
+        matches[(rel, sha(raw))].append({'git_blob': oid, 'normalization': 'raw'})
+        if b'\r\n' in raw:
+            matches[(rel, sha(raw.replace(b'\r\n',b'\n')))].append({'git_blob': oid, 'normalization': 'crlf_to_lf'})
+assert offset == len(payload)
+for row in rows:
+    row['reachable_same_path_matches'] = matches.get((row['path'], row['reviewed_sha256']), [])
+    mirror = ROOT / 'scripts' / Path(row['path']).name
+    if row['path'].startswith('px/py_cert/') and mirror.is_file():
+        row['scripts_mirror'] = mirror.relative_to(ROOT).as_posix()
+        row['mirror_raw_equal'] = mirror.read_bytes() == (ROOT / row['path']).read_bytes()
+        row['mirror_lf_equal'] = mirror.read_bytes().replace(b'\r\n',b'\n') == (ROOT / row['path']).read_bytes().replace(b'\r\n',b'\n')
+report = {'method': 'Reachable --all history, exact original path, raw blob SHA256; CRLF-only variants separately labeled. No approval or registry changed.',
+          'limits': {'git_command_timeout_seconds': 90, 'object_budget': 50000, 'blob_byte_budget': 128*1024*1024},
+          'head': git('rev-parse','HEAD').decode().strip(),
+          'review_table_sha256': sha((ROOT/'runtime/mutating_producer_custody_reviewed.py').read_bytes()),
+          'review_table_history': git('log','--all','--format=%H %s','--','runtime/mutating_producer_custody_reviewed.py').decode().splitlines(),
+          'reviewed_entries': len(REVIEWED_PRODUCER_CUSTODY), 'mismatched_or_missing': len(rows),
+          'reachable_blobs_checked': len(blobs), 'reachable_blob_bytes': size,
+          'historical_exact_path_matches': sum(bool(r['reachable_same_path_matches']) for r in rows),
+          'current_lf_matches': sum(r.get('current_lf_matches',False) for r in rows),
+          'limitations': ['Reachability is not review authenticity or approval validity.', 'Unreachable objects, filesystem archives, renamed paths, and alternate repositories not searched.', 'Mirror byte equality does not prove generated status or permit retirement.'],
+          'rows': rows}
+out = ROOT/'docs/repair/evidence/day1-custody-provenance.json'
+out.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+print(json.dumps({k:v for k,v in report.items() if k != 'rows'},indent=2))

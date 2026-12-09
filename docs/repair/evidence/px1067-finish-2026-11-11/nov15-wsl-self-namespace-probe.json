@@ -1,0 +1,10 @@
+{
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036728",
+  "exit_code": 1,
+  "windows_wrapper_tree_closed": true,
+  "process_receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-649cbe36bf4d4c38beff8e0d95133029.json",
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\n    report.update(result=result,errno=error,error=os.strerror(error) if error else None,after=namespaces(),uid_after=os.getuid())\n                                                                                              ~~~~~~~~~~^^\n  File \"<string>\", line 3, in namespaces\n    return {name:os.readlink('/proc/self/ns/'+name) for name in ('user','pid','pid_for_children')}\n                 ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/proc/self/ns/pid_for_children'\n",
+  "linux_custody_proved": false,
+  "installation_performed": false
+}

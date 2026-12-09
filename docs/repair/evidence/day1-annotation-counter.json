@@ -1,0 +1,47 @@
+{
+ "gap_id": "PX-OS-1067",
+ "authoritative_history_events": 6,
+ "events": [
+  {
+   "sequence": 24746,
+   "timestamp": "2026-08-29T15:46:51.498713Z",
+   "note": "Bind the stale umbrella projection to the fresh R119 full-denominator evidence before sequential terminal reconciliation",
+   "event_sha256": "7cae85970a469061d0d3ce5f57f168ee87264dea8556c0948d5b983f35141af1"
+  },
+  {
+   "sequence": 24767,
+   "timestamp": "2026-08-29T15:54:08.364160Z",
+   "note": "Correct the active umbrella next action after append-only reopening for release closure.",
+   "event_sha256": "92a3c90a99891a2dd366ff49952d365aa5be838dd8ba8f113fd5f83ae1bab7e5"
+  },
+  {
+   "sequence": 31384,
+   "timestamp": "2026-08-31T03:11:33.348745Z",
+   "note": "r132 closes the current-source operational denominator and removes the obsolete conditional-state blockers before govern",
+   "event_sha256": "d3178588592e4d78aaa0687be0db53809ad5d6fb2d0dc4d7d81d03bb6f21086f"
+  },
+  {
+   "sequence": 31423,
+   "timestamp": "2026-08-31T05:22:21.160836Z",
+   "note": "The exact installed smoke passed but does not physically satisfy the remaining cards' explicit exhaustive installed-host",
+   "event_sha256": "57c5bc0113d61c8060c4c889815c9c85881ac54a1225f95d58e46fb136e2aab8"
+  },
+  {
+   "sequence": 36431,
+   "timestamp": "2026-10-31T22:44:18.034993Z",
+   "note": "EVIDENCE CORRECTION. Corrects the session handoff docs/repair/REV1XX_DAY1_PRODUCER_EVIDENCE_BATCH2_HANDOFF_2026-10-30.md",
+   "event_sha256": "ba53dffe001992d852cad9ff1c605e2d17c23cac85efb24085f69424d689f4aa"
+  },
+  {
+   "sequence": 36433,
+   "timestamp": "2026-11-01T01:19:15.789857Z",
+   "note": "EVIDENCE CORRECTION (second). Corrects two false statements I introduced in docs/repair/REV1XX_DAY1_STRUCTURAL_EVIDENCE_",
+   "event_sha256": "f92a12f581dbced92e61b63ce818ad0feda1af482324bfcd9e0fa4e9d213eb45"
+  }
+ ],
+ "projection_rules": {
+  "LATEST_HISTORY_LIMIT": 1,
+  "effect": "the snapshot projection keeps only the latest annotations row; annotation_count is accumulated on append and therefore equals total history"
+ },
+ "conclusion": "The counter is correct. It is total historical annotations, not current effective ones. len(annotations) is the bounded projection, not the count."
+}

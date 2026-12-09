@@ -1,0 +1,64 @@
+{
+  "repair": "Both utility publishers now delegate to existing secure publication; unrelated staging survives success/failure. Ledger repair resolves canonical project-relative delta paths within checkpoint namespace. Four original staging failures and one canonical-path failure reproduced; 51 final focused tests pass.",
+  "proofs": {
+    "reproduced": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-utility-publish\\cleanup-receipts\\process-7c44284257b643668830ac536c01b0ad.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-aid2qob5",
+      "log_sha256": "358f0c8f835ec55a55153bdeb1253d115c46e63cef1abe922c717d8bc420245e"
+    },
+    "focused-green": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-utility-publish\\cleanup-receipts\\process-091a0da13e1f426f9e8b9767fa7f7b4a.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-89wx0spu",
+      "log_sha256": "d80e39b2d28b5209b21d2ae099ded9a9fc19e95527ab9b32660e3a5d7f2d6d3b"
+    },
+    "causal-green": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-utility-publish\\cleanup-receipts\\process-dca3ff10da574c87be459b23d8a440eb.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-qg7susb_",
+      "log_sha256": "7150a74316a568aba099becf80ba44e72a7f5ee4e732d1544175742fe6385d3f"
+    },
+    "grant-state": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-utility-publish\\cleanup-receipts\\process-80eaf057a7e04cb58c95a0cfc587e2f6.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-sm3m9ubg",
+      "log_sha256": "3cd96d76aabbb045d6ae4b123bb2c326eba5698d82ed120e859844fd7e6c227a"
+    },
+    "canonical-reproduced": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-utility-publish\\cleanup-receipts\\process-69fefd8f58d447f887a63e8a598df75c.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-3vesa9y5",
+      "log_sha256": "2a6521b2496da0823e9dbe09abde2ef590b602d55556db6bdb4c4b5a1c21fc48"
+    },
+    "causal-final": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-utility-publish\\cleanup-receipts\\process-61f7acf5191549378ba834ce07ffbbe5.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-jf70pc3p",
+      "log_sha256": "139c7aa06e2cdc4473df6b5d53536e8c618d649f4d30641a42b7a38103f9e161"
+    }
+  },
+  "source_sha256": {
+    "scripts/inventory/rehash_inventory_partitions.py": "7aef5f582ae1cd643f60a80306967ca9280a578d93e2c622b0f85f3205e0af8a",
+    "scripts/repair_operational_gap_ledger_delta.py": "187fcd7acc5a379a960de9056d256556ffb05df40fd4d5b8b8c45af9b2796039",
+    "tests/test_utility_secure_publication.py": "d12407c5b97c8943d5a7f8ee2290c229a788a58168c59a6af543918b808701e6"
+  },
+  "all_three_original_direct_hard_delete_implementations_removed": true,
+  "broader_result": "61 passed; 2 ledger-copy persistence failures remain, targeted for the next admitted repair.",
+  "gate_status": "Deferred to next admitted copy-boundary repair, then one combined testing-governance gate. No current gate acceptance claimed.",
+  "new_census_run": false,
+  "fingerprints_refreshed": 0,
+  "review_packet": ".tmp/px1067-utility-publish/review-inputs.json"
+}

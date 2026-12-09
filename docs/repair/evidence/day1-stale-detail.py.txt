@@ -1,0 +1,16 @@
+import json, sys
+sys.path.insert(0,".")
+from pathlib import Path
+import importlib.util
+p=Path(".px/skills/audit-incomplete-implementations/scripts/audit_incomplete.py")
+spec=importlib.util.spec_from_file_location("aip",p); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+r=m.audit(Path(".").resolve(), review_registry=Path("registry/incomplete_finding_reviews.json"))
+targets={("px/py_cert/scripts/run_release_stage_owner.py",1211),("runtime/model_protocol_translate.py",546),
+("px/py_cert/scripts/run_release_stage_owner.py",481),("px/py_cert/scripts/run_release_stage_owner.py",482),
+("px/py_cert/scripts/validate_certification_pipeline.py",79)}
+for f in r["findings"]:
+    if (f["path"],f["line"]) in targets:
+        print("CURRENT", f["id"], f["path"], f["line"], f["rule"])
+print("--- files exist?:")
+for p2 in ["px/py_cert/scripts/run_release_stage_owner.py","runtime/model_protocol_translate.py","px/py_cert/scripts/validate_certification_pipeline.py"]:
+    print("  ", p2, Path(p2).is_file())

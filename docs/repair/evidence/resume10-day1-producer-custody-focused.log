@@ -1,0 +1,105 @@
+...................s..............................FFFF..                 [100%]
+================================== FAILURES ===================================
+_ test_reviewed_publication_delegation_requires_exact_caller_and_owner[scripts/build_effect_surface_ownership.py] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-day1-owned/pacifyx-h4tluzbk/pytest-of-Ben/pytest-0/test_reviewed_publication_dele0')
+caller = 'scripts/build_effect_surface_ownership.py'
+
+    @pytest.mark.parametrize('caller', ['scripts/build_effect_surface_ownership.py',
+                                      'scripts/build_contract_ownership_registry.py',
+                                      'scripts/build_agency_agent_graph.py',
+                                      'scripts/build_semantic_capability_index.py'])
+    def test_reviewed_publication_delegation_requires_exact_caller_and_owner(tmp_path, caller):
+        import shutil
+        from runtime.mutating_producer_registry import default_classification
+        source_root = Path(__file__).resolve().parents[1]
+        owner = "runtime/guarded_registry_projection.py"
+        for relative in (caller, owner):
+            target = tmp_path / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source_root / relative, target)
+>       assert default_classification(tmp_path, caller, ("filesystem_mutation",)) == {
+            "classification": "leased", "reason": "canonical_lease_intent_delegate"}
+E       AssertionError: assert None == {'classification': 'leased', 'reason': 'canonical_lease_intent_delegate'}
+E        +  where None = <function default_classification at 0x000002BA05522660>(WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-day1-owned/pacifyx-h4tluzbk/pytest-of-Ben/pytest-0/test_reviewed_publication_dele0'), 'scripts/build_effect_surface_ownership.py', ('filesystem_mutation',))
+
+tests\test_mutating_producer_registry_hardening.py:235: AssertionError
+_ test_reviewed_publication_delegation_requires_exact_caller_and_owner[scripts/build_contract_ownership_registry.py] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-day1-owned/pacifyx-h4tluzbk/pytest-of-Ben/pytest-0/test_reviewed_publication_dele1')
+caller = 'scripts/build_contract_ownership_registry.py'
+
+    @pytest.mark.parametrize('caller', ['scripts/build_effect_surface_ownership.py',
+                                      'scripts/build_contract_ownership_registry.py',
+                                      'scripts/build_agency_agent_graph.py',
+                                      'scripts/build_semantic_capability_index.py'])
+    def test_reviewed_publication_delegation_requires_exact_caller_and_owner(tmp_path, caller):
+        import shutil
+        from runtime.mutating_producer_registry import default_classification
+        source_root = Path(__file__).resolve().parents[1]
+        owner = "runtime/guarded_registry_projection.py"
+        for relative in (caller, owner):
+            target = tmp_path / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source_root / relative, target)
+>       assert default_classification(tmp_path, caller, ("filesystem_mutation",)) == {
+            "classification": "leased", "reason": "canonical_lease_intent_delegate"}
+E       AssertionError: assert None == {'classification': 'leased', 'reason': 'canonical_lease_intent_delegate'}
+E        +  where None = <function default_classification at 0x000002BA05522660>(WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-day1-owned/pacifyx-h4tluzbk/pytest-of-Ben/pytest-0/test_reviewed_publication_dele1'), 'scripts/build_contract_ownership_registry.py', ('filesystem_mutation',))
+
+tests\test_mutating_producer_registry_hardening.py:235: AssertionError
+_ test_reviewed_publication_delegation_requires_exact_caller_and_owner[scripts/build_agency_agent_graph.py] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-day1-owned/pacifyx-h4tluzbk/pytest-of-Ben/pytest-0/test_reviewed_publication_dele2')
+caller = 'scripts/build_agency_agent_graph.py'
+
+    @pytest.mark.parametrize('caller', ['scripts/build_effect_surface_ownership.py',
+                                      'scripts/build_contract_ownership_registry.py',
+                                      'scripts/build_agency_agent_graph.py',
+                                      'scripts/build_semantic_capability_index.py'])
+    def test_reviewed_publication_delegation_requires_exact_caller_and_owner(tmp_path, caller):
+        import shutil
+        from runtime.mutating_producer_registry import default_classification
+        source_root = Path(__file__).resolve().parents[1]
+        owner = "runtime/guarded_registry_projection.py"
+        for relative in (caller, owner):
+            target = tmp_path / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source_root / relative, target)
+>       assert default_classification(tmp_path, caller, ("filesystem_mutation",)) == {
+            "classification": "leased", "reason": "canonical_lease_intent_delegate"}
+E       AssertionError: assert None == {'classification': 'leased', 'reason': 'canonical_lease_intent_delegate'}
+E        +  where None = <function default_classification at 0x000002BA05522660>(WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-day1-owned/pacifyx-h4tluzbk/pytest-of-Ben/pytest-0/test_reviewed_publication_dele2'), 'scripts/build_agency_agent_graph.py', ('filesystem_mutation',))
+
+tests\test_mutating_producer_registry_hardening.py:235: AssertionError
+_ test_reviewed_publication_delegation_requires_exact_caller_and_owner[scripts/build_semantic_capability_index.py] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-day1-owned/pacifyx-h4tluzbk/pytest-of-Ben/pytest-0/test_reviewed_publication_dele3')
+caller = 'scripts/build_semantic_capability_index.py'
+
+    @pytest.mark.parametrize('caller', ['scripts/build_effect_surface_ownership.py',
+                                      'scripts/build_contract_ownership_registry.py',
+                                      'scripts/build_agency_agent_graph.py',
+                                      'scripts/build_semantic_capability_index.py'])
+    def test_reviewed_publication_delegation_requires_exact_caller_and_owner(tmp_path, caller):
+        import shutil
+        from runtime.mutating_producer_registry import default_classification
+        source_root = Path(__file__).resolve().parents[1]
+        owner = "runtime/guarded_registry_projection.py"
+        for relative in (caller, owner):
+            target = tmp_path / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source_root / relative, target)
+>       assert default_classification(tmp_path, caller, ("filesystem_mutation",)) == {
+            "classification": "leased", "reason": "canonical_lease_intent_delegate"}
+E       AssertionError: assert None == {'classification': 'leased', 'reason': 'canonical_lease_intent_delegate'}
+E        +  where None = <function default_classification at 0x000002BA05522660>(WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-day1-owned/pacifyx-h4tluzbk/pytest-of-Ben/pytest-0/test_reviewed_publication_dele3'), 'scripts/build_semantic_capability_index.py', ('filesystem_mutation',))
+
+tests\test_mutating_producer_registry_hardening.py:235: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_mutating_producer_registry_hardening.py::test_reviewed_publication_delegation_requires_exact_caller_and_owner[scripts/build_effect_surface_ownership.py]
+FAILED tests/test_mutating_producer_registry_hardening.py::test_reviewed_publication_delegation_requires_exact_caller_and_owner[scripts/build_contract_ownership_registry.py]
+FAILED tests/test_mutating_producer_registry_hardening.py::test_reviewed_publication_delegation_requires_exact_caller_and_owner[scripts/build_agency_agent_graph.py]
+FAILED tests/test_mutating_producer_registry_hardening.py::test_reviewed_publication_delegation_requires_exact_caller_and_owner[scripts/build_semantic_capability_index.py]
+4 failed, 51 passed, 1 skipped in 11.66s
+

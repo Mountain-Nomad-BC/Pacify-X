@@ -1,0 +1,4168 @@
+{
+ "scripts/admit_semantic_ownership.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "REGISTRY.write_text",
+    "line": 38,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "REGISTRY"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/archive_committed_wal.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 189,
+    "target": "archive_root"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [],
+  "verdict": "unresolved"
+ },
+ "scripts/archive_project_map_history.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [
+   {
+    "call": "path.unlink",
+    "line": 164
+   },
+   {
+    "call": "path.rmdir",
+    "line": 172
+   }
+  ],
+  "directory_preconditions": [
+   {
+    "line": 455,
+    "target": "archive_root"
+   },
+   {
+    "line": 495,
+    "target": "retained_lock.parent"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found",
+   "destructive site(s) present; governed only by reclamation/lifecycle registration"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "os.replace",
+    "line": 342,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "os"
+   },
+   {
+    "call": "temporary.open",
+    "line": 318,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "temporary"
+   },
+   {
+    "call": "archive.open",
+    "line": 380,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "archive"
+   },
+   {
+    "call": "os.replace",
+    "line": 498,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "os"
+   },
+   {
+    "call": "archive.open",
+    "line": 386,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "archive"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/assemble_operational_control_evidence.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 234,
+    "target": "output.parent"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:argparse_output:--output"
+  ],
+  "reasons": [
+   "unresolved target(s): line 63 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "targets": [
+   {
+    "call": "output.open",
+    "function": "main",
+    "line": 235,
+    "origin": "caller_parameter:argparse_output:--output",
+    "target": "output"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "relative.replace",
+    "line": 63,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "relative"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/attest_operational_card_evidence.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "ledger.open",
+    "line": 86,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "ledger"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/audit_sanitization.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 368,
+    "target": "args.output.parent"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:argparse_output:--output",
+   "caller_parameter:path"
+  ],
+  "reasons": [
+   "unresolved target(s): line 178 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "targets": [
+   {
+    "call": "args.output.write_text",
+    "function": "main",
+    "line": 369,
+    "origin": "caller_parameter:argparse_output:--output",
+    "target": "args.output"
+   },
+   {
+    "call": "path.open",
+    "function": "_is_admitted_text",
+    "line": 105,
+    "origin": "caller_parameter:path",
+    "target": "path"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "path.open",
+    "line": 178,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "path"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/audit_source_archive.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "tarfile.open",
+    "line": 149,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "tarfile"
+   },
+   {
+    "call": "tarfile.open",
+    "line": 75,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "tarfile"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/audit_validations_tree.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:argparse_output:--report"
+  ],
+  "reasons": [
+   "unresolved target(s): line 72 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "targets": [
+   {
+    "call": "manifest.open",
+    "function": "main",
+    "line": 64,
+    "origin": "caller_parameter:argparse_output:--report",
+    "target": "manifest"
+   },
+   {
+    "call": "summary_path.open",
+    "function": "main",
+    "line": 101,
+    "origin": "caller_parameter:argparse_output:--report",
+    "target": "summary_path"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "path.open",
+    "line": 72,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "path"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/benchmark_airllm_modes.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 73,
+    "target": "out.parent"
+   }
+  ],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:argparse_output:--output"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "out.write_bytes",
+    "function": "main",
+    "line": 73,
+    "origin": "caller_parameter:argparse_output:--output",
+    "target": "out"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/benchmark_local_models.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [
+   {
+    "call": "temporary.unlink",
+    "line": 60
+   }
+  ],
+  "directory_preconditions": [
+   {
+    "line": 53,
+    "target": "path.parent"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:path"
+  ],
+  "reasons": [
+   "unresolved target(s): line 57 target_origin_not_callable_to_parameter_or_temp",
+   "destructive site(s) present; governed only by reclamation/lifecycle registration"
+  ],
+  "targets": [
+   {
+    "call": "temporary.write_text",
+    "function": "_write_json_atomic",
+    "line": 56,
+    "origin": "caller_parameter:path",
+    "target": "temporary"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "os.replace",
+    "line": 57,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "os"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/benchmark_model_routes.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [
+   {
+    "call": "os.unlink",
+    "line": 112
+   }
+  ],
+  "directory_preconditions": [
+   {
+    "line": 102,
+    "target": "path.parent"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:path"
+  ],
+  "reasons": [
+   "unresolved target(s): line 109 target_origin_not_callable_to_parameter_or_temp",
+   "destructive site(s) present; governed only by reclamation/lifecycle registration"
+  ],
+  "targets": [
+   {
+    "call": "path.open",
+    "function": "_sha256_file",
+    "line": 31,
+    "origin": "caller_parameter:path",
+    "target": "path"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "os.replace",
+    "line": 109,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "os"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/benchmark_operational_gap_ledger.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 83,
+    "target": "target"
+   },
+   {
+    "line": 265,
+    "target": "output.parent"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:argparse_output:--output"
+  ],
+  "reasons": [
+   "unresolved target(s): line 89 target_origin_not_callable_to_parameter_or_temp; line 178 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "targets": [
+   {
+    "call": "output.write_text",
+    "function": "main",
+    "line": 266,
+    "origin": "caller_parameter:argparse_output:--output",
+    "target": "output"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "shutil.copy2",
+    "line": 89,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "shutil"
+   },
+   {
+    "call": "ledger_path.open",
+    "line": 178,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "ledger_path"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/benchmark_retrieval_pipeline.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 70,
+    "target": "a.output.parent"
+   }
+  ],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:argparse_output:--output"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "a.output.write_bytes",
+    "function": "main",
+    "line": 70,
+    "origin": "caller_parameter:argparse_output:--output",
+    "target": "a.output"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/bootstrap_operational_gap_ledger.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "surface_id.replace",
+    "line": 94,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "surface_id"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/bootstrap_usage_memory.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 99,
+    "target": "base"
+   },
+   {
+    "line": 103,
+    "target": "base / subject_id"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "normalized.replace",
+    "line": 77,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "normalized"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/build_admission_queue.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:argparse_output:--out"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "args.out.write_text",
+    "function": "main",
+    "line": 73,
+    "origin": "caller_parameter:argparse_output:--out",
+    "target": "args.out"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/build_agency_agent_graph.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "publish_guarded_registry_projection",
+    "line": 39,
+    "reason": "write_receiver_not_proven",
+    "target": "publish_guarded_registry_projection"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/build_artifact_reachability.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "publish_guarded_registry_projection",
+    "line": 21,
+    "reason": "write_receiver_not_proven",
+    "target": "publish_guarded_registry_projection"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/build_claims.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 34,
+    "target": "target.parent"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "os.replace",
+    "line": 41,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "os"
+   },
+   {
+    "call": "temporary.open",
+    "line": 36,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "temporary"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/build_cognitive_index.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "publish_guarded_registry_projection",
+    "line": 62,
+    "reason": "write_receiver_not_proven",
+    "target": "publish_guarded_registry_projection"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/build_completion_status.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 416,
+    "target": "target.parent"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "temporary.write_text",
+    "line": 391,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "temporary"
+   },
+   {
+    "call": "os.replace",
+    "line": 394,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "os"
+   },
+   {
+    "call": "temporary.write_text",
+    "line": 418,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "temporary"
+   },
+   {
+    "call": "os.replace",
+    "line": 421,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "os"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/build_contract_ownership_registry.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "publish_guarded_registry_projection",
+    "line": 1011,
+    "reason": "write_receiver_not_proven",
+    "target": "publish_guarded_registry_projection"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/build_cybersecurity_provider_registry.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 298,
+    "target": "path.parent"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:path",
+   "caller_parameter:root"
+  ],
+  "reasons": [
+   "unresolved target(s): line 419 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "targets": [
+   {
+    "call": "path.write_bytes",
+    "function": "_write_or_check",
+    "line": 299,
+    "origin": "caller_parameter:path",
+    "target": "path"
+   },
+   {
+    "call": "ledger_path.write_text",
+    "function": "build",
+    "line": 582,
+    "origin": "caller_parameter:root",
+    "target": "ledger_path"
+   },
+   {
+    "call": "catalog_path.write_text",
+    "function": "build",
+    "line": 596,
+    "origin": "caller_parameter:root",
+    "target": "catalog_path"
+   },
+   {
+    "call": "bindings_path.write_text",
+    "function": "build",
+    "line": 616,
+    "origin": "caller_parameter:root",
+    "target": "bindings_path"
+   },
+   {
+    "call": "orchestrations_path.write_text",
+    "function": "build",
+    "line": 637,
+    "origin": "caller_parameter:root",
+    "target": "orchestrations_path"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "domain.replace",
+    "line": 419,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "domain"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/build_declared_suite_template_projections.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:root"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "target.write_bytes",
+    "function": "reconcile",
+    "line": 28,
+    "origin": "caller_parameter:root",
+    "target": "target"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/build_domain_tool_projections.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 32,
+    "target": "target.parent"
+   }
+  ],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:root"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "target.write_bytes",
+    "function": "reconcile",
+    "line": 33,
+    "origin": "caller_parameter:root",
+    "target": "target"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/build_effect_surface_ownership.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "publish_guarded_registry_projection",
+    "line": 22,
+    "reason": "write_receiver_not_proven",
+    "target": "publish_guarded_registry_projection"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/build_external_candidate_registry.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 149,
+    "target": "path.parent"
+   }
+  ],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:root"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "catalog_path.write_text",
+    "function": "reconcile",
+    "line": 142,
+    "origin": "caller_parameter:root",
+    "target": "catalog_path"
+   },
+   {
+    "call": "ledger_path.write_text",
+    "function": "reconcile",
+    "line": 178,
+    "origin": "caller_parameter:root",
+    "target": "ledger_path"
+   },
+   {
+    "call": "catalog_path.write_text",
+    "function": "reconcile",
+    "line": 201,
+    "origin": "caller_parameter:root",
+    "target": "catalog_path"
+   },
+   {
+    "call": "path.write_text",
+    "function": "reconcile",
+    "line": 150,
+    "origin": "caller_parameter:root",
+    "target": "path"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/build_historical_external_references.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "publish_guarded_registry_projection",
+    "line": 31,
+    "reason": "write_receiver_not_proven",
+    "target": "publish_guarded_registry_projection"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/build_installed_host_control_evidence.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 258,
+    "target": "output.parent"
+   }
+  ],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:argparse_output:--output"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "output.open",
+    "function": "main",
+    "line": 259,
+    "origin": "caller_parameter:argparse_output:--output",
+    "target": "output"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/build_installed_probe_control_evidence.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 169,
+    "target": "output.parent"
+   }
+  ],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:argparse_output:--output"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "output.open",
+    "function": "main",
+    "line": 170,
+    "origin": "caller_parameter:argparse_output:--output",
+    "target": "output"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/build_integration_disposition.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 37,
+    "target": "args.owner_output.parent"
+   },
+   {
+    "line": 38,
+    "target": "args.disposition_output.parent"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "args.owner_output.write_text",
+    "line": 39,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "args.owner_output"
+   },
+   {
+    "call": "args.disposition_output.write_text",
+    "line": 40,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "args.disposition_output"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/build_operation_health_snapshot.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 249,
+    "target": "output.parent"
+   },
+   {
+    "line": 266,
+    "target": "claims_output.parent"
+   },
+   {
+    "line": 288,
+    "target": "coverage_output.parent"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:argparse_output:--output"
+  ],
+  "reasons": [
+   "unresolved target(s): line 267 target_origin_not_callable_to_parameter_or_temp; line 289 target_origin_not_callable_to_parameter_or_temp; line 72 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "targets": [
+   {
+    "call": "output.write_text",
+    "function": "main",
+    "line": 250,
+    "origin": "caller_parameter:argparse_output:--output",
+    "target": "output"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "claims_output.write_text",
+    "line": 267,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "claims_output"
+   },
+   {
+    "call": "coverage_output.write_text",
+    "line": 289,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "coverage_output"
+   },
+   {
+    "call": "replace",
+    "line": 72,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "candidate.strip()"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/build_operational_control_proof_matrix.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "target.write_bytes",
+    "line": 207,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "target"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/build_profile_projections.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 30,
+    "target": "target.parent"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "target.write_bytes",
+    "line": 31,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "target"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/build_provider_route_index.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "publish_guarded_registry_projection",
+    "line": 22,
+    "reason": "write_receiver_not_proven",
+    "target": "publish_guarded_registry_projection"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/build_pxos102_automation_config.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "out.open",
+    "line": 176,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "out"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/build_pxos103_automation_config.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "out.open",
+    "line": 176,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "out"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/build_python_dependency_ownership.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:root"
+  ],
+  "reasons": [
+   "unresolved target(s): line 193 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "targets": [
+   {
+    "call": "path.open",
+    "function": "build",
+    "line": 102,
+    "origin": "caller_parameter:root",
+    "target": "path"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "path.write_text",
+    "line": 193,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "path"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/build_python_surface_ownership.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "publish_guarded_registry_projection",
+    "line": 34,
+    "reason": "write_receiver_not_proven",
+    "target": "publish_guarded_registry_projection"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/build_reclamation_learning_promotion.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 224,
+    "target": "output.parent"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "output.write_text",
+    "line": 225,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "output"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/build_registry_envelope_inventory.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "publish_guarded_registry_projection",
+    "line": 459,
+    "reason": "write_receiver_not_proven",
+    "target": "publish_guarded_registry_projection"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/build_release_artifacts.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 79,
+    "target": "path.parent"
+   }
+  ],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:path"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "temporary.write_text",
+    "function": "_atomic_write",
+    "line": 81,
+    "origin": "caller_parameter:path",
+    "target": "temporary"
+   },
+   {
+    "call": "temporary.replace",
+    "function": "_atomic_write",
+    "line": 82,
+    "origin": "caller_parameter:path",
+    "target": "temporary"
+   },
+   {
+    "call": "path.open",
+    "function": "_sha256_file",
+    "line": 72,
+    "origin": "caller_parameter:path",
+    "target": "path"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/build_release_successor_configs.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [
+   {
+    "call": "stage_output.unlink",
+    "line": 703
+   }
+  ],
+  "directory_preconditions": [
+   {
+    "line": 123,
+    "target": "path.parent"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:automation_output",
+   "caller_parameter:path",
+   "caller_parameter:stage_output"
+  ],
+  "reasons": [
+   "destructive site(s) present; governed only by reclamation/lifecycle registration"
+  ],
+  "targets": [
+   {
+    "call": "path.write_text",
+    "function": "_write_new",
+    "line": 124,
+    "origin": "caller_parameter:path",
+    "target": "path"
+   },
+   {
+    "call": "replace",
+    "function": "build",
+    "line": 640,
+    "origin": "caller_parameter:automation_output",
+    "target": "os.path.relpath(root, automation_output.parent)"
+   },
+   {
+    "call": "replace",
+    "function": "build",
+    "line": 670,
+    "origin": "caller_parameter:stage_output",
+    "target": "os.path.relpath(root, stage_output.parent)"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "unresolved"
+ },
+ "scripts/build_semantic_capability_index.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "publish_guarded_registry_projection",
+    "line": 28,
+    "reason": "write_receiver_not_proven",
+    "target": "publish_guarded_registry_projection"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/build_specialty_map.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:argparse_output:--out"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "args.out.write_text",
+    "function": "main",
+    "line": 62,
+    "origin": "caller_parameter:argparse_output:--out",
+    "target": "args.out"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/build_test_group_index.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "publish_guarded_registry_projection",
+    "line": 25,
+    "reason": "write_receiver_not_proven",
+    "target": "publish_guarded_registry_projection"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/build_typed_operational_surface_inventory.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "target.write_bytes",
+    "line": 389,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "target"
+   },
+   {
+    "call": "surface_id.replace",
+    "line": 349,
+    "reason": "write_receiver_not_proven",
+    "target": "surface_id"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/catalog_corpus.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 137,
+    "target": "args.out"
+   }
+  ],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:argparse_output:--out"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "write_text",
+    "function": "main",
+    "line": 193,
+    "origin": "caller_parameter:argparse_output:--out",
+    "target": "args.out / 'catalog_summary.json'"
+   },
+   {
+    "call": "open",
+    "function": "main",
+    "line": 167,
+    "origin": "caller_parameter:argparse_output:--out",
+    "target": "args.out / 'file_catalog.jsonl'"
+   },
+   {
+    "call": "open",
+    "function": "main",
+    "line": 170,
+    "origin": "caller_parameter:argparse_output:--out",
+    "target": "args.out / 'file_catalog.csv'"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/certify_capability_queries.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 25,
+    "target": "args.output.parent"
+   }
+  ],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:argparse_output:--output"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "args.output.write_text",
+    "function": "<module>",
+    "line": 26,
+    "origin": "caller_parameter:argparse_output:--output",
+    "target": "args.output"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/certify_local_model_profiles.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [
+   {
+    "call": "temporary.unlink",
+    "line": 54
+   }
+  ],
+  "directory_preconditions": [
+   {
+    "line": 47,
+    "target": "path.parent"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:path"
+  ],
+  "reasons": [
+   "unresolved target(s): line 51 target_origin_not_callable_to_parameter_or_temp",
+   "destructive site(s) present; governed only by reclamation/lifecycle registration"
+  ],
+  "targets": [
+   {
+    "call": "temporary.write_text",
+    "function": "_write_json_atomic",
+    "line": 50,
+    "origin": "caller_parameter:path",
+    "target": "temporary"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "os.replace",
+    "line": 51,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "os"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/classify/build_review_clusters.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 51,
+    "target": "args.output.parent"
+   }
+  ],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:argparse_output:--output"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "args.output.write_text",
+    "function": "main",
+    "line": 52,
+    "origin": "caller_parameter:argparse_output:--output",
+    "target": "args.output"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/classify/classify_assets.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:argparse_output:--output"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "write_text",
+    "function": "main",
+    "line": 119,
+    "origin": "caller_parameter:argparse_output:--output",
+    "target": "args.output.with_name('asset_classification_summary.json')"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/clean_source_export.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 387,
+    "target": "path.parent"
+   },
+   {
+    "line": 873,
+    "target": "output.parent"
+   },
+   {
+    "line": 488,
+    "target": "target.parent"
+   },
+   {
+    "line": 737,
+    "target": "target.parent"
+   },
+   {
+    "line": 747,
+    "target": "target.parent"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:path",
+   "caller_parameter:stage"
+  ],
+  "reasons": [
+   "unresolved target(s): line 489 target_origin_not_callable_to_parameter_or_temp; line 974 target_origin_not_callable_to_parameter_or_temp; line 996 target_origin_not_callable_to_parameter_or_temp; line 1001 target_origin_not_callable_to_parameter_or_temp; line 952 write_receiver_not_proven"
+  ],
+  "targets": [
+   {
+    "call": "path.write_text",
+    "function": "_write_json",
+    "line": 388,
+    "origin": "caller_parameter:path",
+    "target": "path"
+   },
+   {
+    "call": "write_text",
+    "function": "_materialize_candidate",
+    "line": 778,
+    "origin": "caller_parameter:stage",
+    "target": "stage / 'AUDIT_REPLAY_CONTRACT.json'"
+   },
+   {
+    "call": "write_text",
+    "function": "_materialize_candidate",
+    "line": 821,
+    "origin": "caller_parameter:stage",
+    "target": "stage / 'AUDIT_EXPORT_MANIFEST.json'"
+   },
+   {
+    "call": "write_text",
+    "function": "_materialize_candidate",
+    "line": 760,
+    "origin": "caller_parameter:stage",
+    "target": "stage / 'AUDIT_ARTIFACTS/SHA256SUMS.txt'"
+   },
+   {
+    "call": "write_text",
+    "function": "_materialize_candidate",
+    "line": 768,
+    "origin": "caller_parameter:stage",
+    "target": "stage / 'AUDIT_BUNDLE_README.md'"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "target.write_bytes",
+    "line": 489,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "target"
+   },
+   {
+    "call": "os.replace",
+    "line": 974,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "os"
+   },
+   {
+    "call": "receipt_prepared.write_text",
+    "line": 996,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "receipt_prepared"
+   },
+   {
+    "call": "os.replace",
+    "line": 1001,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "os"
+   },
+   {
+    "call": "archive.extractall",
+    "line": 952,
+    "reason": "write_receiver_not_proven",
+    "target": "archive"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/cleanup_python_caches.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 115,
+    "target": "destination"
+   },
+   {
+    "line": 174,
+    "target": "args.output.parent"
+   },
+   {
+    "line": 119,
+    "target": "target.parent"
+   },
+   {
+    "line": 124,
+    "target": "target.parent"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:argparse_output:--output",
+   "caller_parameter:path"
+  ],
+  "reasons": [
+   "unresolved target(s): line 148 target_origin_not_callable_to_parameter_or_temp; line 120 target_origin_not_callable_to_parameter_or_temp; line 125 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "targets": [
+   {
+    "call": "path.open",
+    "function": "_digest",
+    "line": 51,
+    "origin": "caller_parameter:path",
+    "target": "path"
+   },
+   {
+    "call": "args.output.write_text",
+    "function": "main",
+    "line": 175,
+    "origin": "caller_parameter:argparse_output:--output",
+    "target": "args.output"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "write_text",
+    "line": 148,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "destination / 'receipt.json'"
+   },
+   {
+    "call": "shutil.move",
+    "line": 120,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "shutil"
+   },
+   {
+    "call": "shutil.move",
+    "line": 125,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "shutil"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/close_out_gap_dispositions.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "path.write_text",
+    "line": 174,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "path"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/declare_plan_corpus_count_owners.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "INVENTORY.write_text",
+    "line": 128,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "INVENTORY"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/deduplicate/cluster_near_duplicates.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 84,
+    "target": "args.output.parent"
+   }
+  ],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:argparse_output:--output"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "args.output.write_text",
+    "function": "main",
+    "line": 85,
+    "origin": "caller_parameter:argparse_output:--output",
+    "target": "args.output"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/deduplicate/hash_exact_duplicates.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 46,
+    "target": "args.output.parent"
+   }
+  ],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:argparse_output:--output"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "args.output.write_text",
+    "function": "main",
+    "line": 47,
+    "origin": "caller_parameter:argparse_output:--output",
+    "target": "args.output"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/extract_structured_text.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "extract",
+    "line": 49,
+    "reason": "write_receiver_not_proven",
+    "target": "extract"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/fix_boundary_rule_matching.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "TARGET.write_text",
+    "line": 59,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "TARGET"
+   },
+   {
+    "call": "text.replace",
+    "line": 52,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "text"
+   },
+   {
+    "call": "text.replace",
+    "line": 57,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "text"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/generated_dependency_graph.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "target.write_text",
+    "line": 29,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "target"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/import_adversarial_reaudit.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 107,
+    "target": "args.output.parent"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:argparse_output:--output"
+  ],
+  "reasons": [
+   "unresolved target(s): line 34 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "targets": [
+   {
+    "call": "args.output.write_text",
+    "function": "main",
+    "line": 108,
+    "origin": "caller_parameter:argparse_output:--output",
+    "target": "args.output"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "home.replace",
+    "line": 34,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "home"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/inventory/build_archive_inventory.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 333,
+    "target": "maps_dir"
+   },
+   {
+    "line": 423,
+    "target": "args.output.parent"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:argparse_output:--output",
+   "caller_parameter:maps_dir",
+   "caller_parameter:path",
+   "caller_parameter:value"
+  ],
+  "reasons": [
+   "unresolved target(s): line 88 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "targets": [
+   {
+    "call": "replace",
+    "function": "sanitize_relative_path",
+    "line": 78,
+    "origin": "caller_parameter:value",
+    "target": "_CONTROL_CHARACTERS.sub('_', redacted)"
+   },
+   {
+    "call": "replace",
+    "function": "_sanitize_label",
+    "line": 93,
+    "origin": "caller_parameter:value",
+    "target": "sanitize_relative_path(value)"
+   },
+   {
+    "call": "args.output.write_text",
+    "function": "main",
+    "line": 424,
+    "origin": "caller_parameter:argparse_output:--output",
+    "target": "args.output"
+   },
+   {
+    "call": "path.open",
+    "function": "_sha256",
+    "line": 124,
+    "origin": "caller_parameter:path",
+    "target": "path"
+   },
+   {
+    "call": "write_text",
+    "function": "write_archive_maps",
+    "line": 343,
+    "origin": "caller_parameter:maps_dir",
+    "target": "maps_dir / f'archive-{map_id}.json'"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "part.replace",
+    "line": 88,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "part"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/inventory/build_file_inventory.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 276,
+    "target": "args.output.parent"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:argparse_output:--output"
+  ],
+  "reasons": [
+   "unresolved target(s): line 236 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "targets": [
+   {
+    "call": "summary_path.write_text",
+    "function": "main",
+    "line": 316,
+    "origin": "caller_parameter:argparse_output:--output",
+    "target": "summary_path"
+   },
+   {
+    "call": "markdown.write_text",
+    "function": "main",
+    "line": 318,
+    "origin": "caller_parameter:argparse_output:--output",
+    "target": "markdown"
+   },
+   {
+    "call": "args.output.open",
+    "function": "main",
+    "line": 278,
+    "origin": "caller_parameter:argparse_output:--output",
+    "target": "args.output"
+   },
+   {
+    "call": "error_path.open",
+    "function": "main",
+    "line": 284,
+    "origin": "caller_parameter:argparse_output:--output",
+    "target": "error_path"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "path.open",
+    "line": 236,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "path"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/inventory/build_partition_campaign_report.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 74,
+    "target": "args.output.parent"
+   }
+  ],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:argparse_output:--output"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "args.output.write_text",
+    "function": "main",
+    "line": 75,
+    "origin": "caller_parameter:argparse_output:--output",
+    "target": "args.output"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/inventory/diff_source_set.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 169,
+    "target": "args.output.parent"
+   }
+  ],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:argparse_output:--output",
+   "caller_parameter:path"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "args.output.write_text",
+    "function": "main",
+    "line": 170,
+    "origin": "caller_parameter:argparse_output:--output",
+    "target": "args.output"
+   },
+   {
+    "call": "path.open",
+    "function": "sha256_file",
+    "line": 37,
+    "origin": "caller_parameter:path",
+    "target": "path"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/inventory/freeze_tree.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 63,
+    "target": "args.output.parent"
+   }
+  ],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:argparse_output:--output",
+   "caller_parameter:path"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "args.output.write_text",
+    "function": "main",
+    "line": 64,
+    "origin": "caller_parameter:argparse_output:--output",
+    "target": "args.output"
+   },
+   {
+    "call": "path.open",
+    "function": "file_hash",
+    "line": 14,
+    "origin": "caller_parameter:path",
+    "target": "path"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/inventory/merge_inventory_partitions.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 38,
+    "target": "output.parent"
+   },
+   {
+    "line": 78,
+    "target": "summary_path.parent"
+   }
+  ],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:output",
+   "caller_parameter:path",
+   "caller_parameter:summary_path"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "summary_path.write_text",
+    "function": "merge",
+    "line": 79,
+    "origin": "caller_parameter:summary_path",
+    "target": "summary_path"
+   },
+   {
+    "call": "path.open",
+    "function": "_records",
+    "line": 18,
+    "origin": "caller_parameter:path",
+    "target": "path"
+   },
+   {
+    "call": "output.open",
+    "function": "merge",
+    "line": 49,
+    "origin": "caller_parameter:output",
+    "target": "output"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/inventory/rehash_inventory_partitions.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 48,
+    "target": "args.output.parent"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:argparse_output:--output"
+  ],
+  "reasons": [
+   "unresolved target(s): line 22 target_origin_not_callable_to_parameter_or_temp; line 32 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "targets": [
+   {
+    "call": "args.output.write_text",
+    "function": "main",
+    "line": 49,
+    "origin": "caller_parameter:argparse_output:--output",
+    "target": "args.output"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "summary.write_text",
+    "line": 22,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "summary"
+   },
+   {
+    "call": "markdown.write_text",
+    "line": 32,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "markdown"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/inventory_repair_reconciliation.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:argparse_output:--output"
+  ],
+  "reasons": [
+   "unresolved target(s): line 70 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "targets": [
+   {
+    "call": "options.output.open",
+    "function": "main",
+    "line": 96,
+    "origin": "caller_parameter:argparse_output:--output",
+    "target": "options.output"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "right.replace",
+    "line": 70,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "right"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/map_archives.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 81,
+    "target": "args.out.parent"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:argparse_output:--out"
+  ],
+  "reasons": [
+   "unresolved target(s): line 25 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "targets": [
+   {
+    "call": "args.out.write_text",
+    "function": "main",
+    "line": 82,
+    "origin": "caller_parameter:argparse_output:--out",
+    "target": "args.out"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "item.filename.replace",
+    "line": 25,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "item.filename"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/migrate_px_skills.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 36,
+    "target": "path.parent"
+   },
+   {
+    "line": 101,
+    "target": "prepared_transaction"
+   },
+   {
+    "line": 355,
+    "target": "prepared_skills"
+   },
+   {
+    "line": 383,
+    "target": "source"
+   },
+   {
+    "line": 85,
+    "target": "target.parent"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:path",
+   "caller_parameter:root"
+  ],
+  "reasons": [
+   "unresolved target(s): line 127 target_origin_not_callable_to_parameter_or_temp; line 179 target_origin_not_callable_to_parameter_or_temp; line 199 target_origin_not_callable_to_parameter_or_temp; line 442 target_origin_not_callable_to_parameter_or_temp; line 579 target_origin_not_callable_to_parameter_or_temp; line 580 target_origin_not_callable_to_parameter_or_temp; line 111 target_origin_not_callable_to_parameter_or_temp; line 387 target_origin_not_callable_to_parameter_or_temp; line 531 target_origin_not_callable_to_parameter_or_temp; line 87 target_origin_not_callable_to_parameter_or_temp; line 88 target_origin_not_callable_to_parameter_or_temp; line 531 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "targets": [
+   {
+    "call": "prepared.write_text",
+    "function": "_write_json",
+    "line": 38,
+    "origin": "caller_parameter:path",
+    "target": "prepared"
+   },
+   {
+    "call": "prepared.replace",
+    "function": "_write_json",
+    "line": 41,
+    "origin": "caller_parameter:path",
+    "target": "prepared"
+   },
+   {
+    "call": "path.write_text",
+    "function": "rewrite_catalog",
+    "line": 446,
+    "origin": "caller_parameter:root",
+    "target": "path"
+   },
+   {
+    "call": "source.replace",
+    "function": "migrate",
+    "line": 375,
+    "origin": "caller_parameter:root",
+    "target": "source"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "prepared_transaction.replace",
+    "line": 127,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "prepared_transaction"
+   },
+   {
+    "call": "shutil.copytree",
+    "line": 179,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "shutil"
+   },
+   {
+    "call": "write_text",
+    "line": 199,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "target / 'skill.yaml'"
+   },
+   {
+    "call": "before.replace",
+    "line": 442,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "before"
+   },
+   {
+    "call": "prepared.write_text",
+    "line": 579,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "prepared"
+   },
+   {
+    "call": "prepared.replace",
+    "line": 580,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "prepared"
+   },
+   {
+    "call": "write_bytes",
+    "line": 111,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "prepared_transaction / image"
+   },
+   {
+    "call": "prepared_skills.replace",
+    "line": 387,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "prepared_skills"
+   },
+   {
+    "call": "path.write_text",
+    "line": 531,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "path"
+   },
+   {
+    "call": "prepared.write_bytes",
+    "line": 87,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "prepared"
+   },
+   {
+    "call": "prepared.replace",
+    "line": 88,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "prepared"
+   },
+   {
+    "call": "text.replace",
+    "line": 531,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "text"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/migrate_resource_ledger.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 98,
+    "target": "storage_root"
+   },
+   {
+    "line": 99,
+    "target": "generation"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [],
+  "verdict": "unresolved"
+ },
+ "scripts/migrate_resource_storage_v3.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 103,
+    "target": "generation"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [],
+  "verdict": "unresolved"
+ },
+ "scripts/migration/admit_capability_mining_skills.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 387,
+    "target": "path.parent"
+   },
+   {
+    "line": 497,
+    "target": "ROOT / 'orchestration' / 'workflows'"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:path"
+  ],
+  "reasons": [
+   "unresolved target(s): line 412 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "targets": [
+   {
+    "call": "path.write_text",
+    "function": "write_json",
+    "line": 388,
+    "origin": "caller_parameter:path",
+    "target": "path"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "path.write_text",
+    "line": 412,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "path"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/migration/build_external_requirement_disposition.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 221,
+    "target": "destination"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:path"
+  ],
+  "reasons": [
+   "unresolved target(s): line 222 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "targets": [
+   {
+    "call": "path.open",
+    "function": "_catalog_ids",
+    "line": 135,
+    "origin": "caller_parameter:path",
+    "target": "path"
+   },
+   {
+    "call": "path.open",
+    "function": "_records",
+    "line": 141,
+    "origin": "caller_parameter:path",
+    "target": "path"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "open",
+    "line": 222,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "destination / 'source-12-disposition.json'"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/migration/extract_behavior_contracts.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 264,
+    "target": "destination"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "write_text",
+    "line": 307,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "destination / 'summary.json'"
+   },
+   {
+    "call": "write_text",
+    "line": 310,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "destination / 'skill-candidates.json'"
+   },
+   {
+    "call": "write_text",
+    "line": 317,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "destination / 'exact-duplicates.json'"
+   },
+   {
+    "call": "open",
+    "line": 265,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "destination / 'behavior-index.jsonl'"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/migration/plan_behavior_skill_admission.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 355,
+    "target": "output"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:path"
+  ],
+  "reasons": [
+   "unresolved target(s): line 356 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "targets": [
+   {
+    "call": "path.open",
+    "function": "_catalog",
+    "line": 172,
+    "origin": "caller_parameter:path",
+    "target": "path"
+   },
+   {
+    "call": "path.open",
+    "function": "_load_json",
+    "line": 178,
+    "origin": "caller_parameter:path",
+    "target": "path"
+   },
+   {
+    "call": "path.open",
+    "function": "_load_jsonl",
+    "line": 184,
+    "origin": "caller_parameter:path",
+    "target": "path"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "open",
+    "line": 356,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "output / 'admission-plan.json'"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/migration/sync_skill_packaging.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "prepared.write_text",
+    "line": 142,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "prepared"
+   },
+   {
+    "call": "prepared.replace",
+    "line": 143,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "prepared"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/normalize_contract_ids.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:root"
+  ],
+  "reasons": [
+   "unresolved target(s): line 21 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "targets": [
+   {
+    "call": "replace",
+    "function": "normalize",
+    "line": 14,
+    "origin": "caller_parameter:root",
+    "target": "relative.removeprefix('contracts/').removesuffix('.schema.json')"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "path.write_text",
+    "line": 21,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "path"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/package_release_evidence.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:argparse_output:--output"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "path.write_text",
+    "function": "main",
+    "line": 93,
+    "origin": "caller_parameter:argparse_output:--output",
+    "target": "path"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/phase0_inventory.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 109,
+    "target": "out.parent"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:relative"
+  ],
+  "reasons": [
+   "unresolved target(s): line 110 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "targets": [
+   {
+    "call": "replace",
+    "function": "module_name",
+    "line": 45,
+    "origin": "caller_parameter:relative",
+    "target": "relative[:-3]"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "out.write_text",
+    "line": 110,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "out"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/pipeline_common.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 68,
+    "target": "path.parent"
+   }
+  ],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:path"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "path.open",
+    "function": "sha256_file",
+    "line": 44,
+    "origin": "caller_parameter:path",
+    "target": "path"
+   },
+   {
+    "call": "path.open",
+    "function": "read_jsonl",
+    "line": 55,
+    "origin": "caller_parameter:path",
+    "target": "path"
+   },
+   {
+    "call": "path.open",
+    "function": "write_jsonl",
+    "line": 71,
+    "origin": "caller_parameter:path",
+    "target": "path"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/pre_candidate_hygiene.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 132,
+    "target": "path.parent"
+   },
+   {
+    "line": 554,
+    "target": "quarantine_root"
+   },
+   {
+    "line": 620,
+    "target": "destination.parent"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:path"
+  ],
+  "reasons": [
+   "unresolved target(s): line 139 target_origin_not_callable_to_parameter_or_temp; line 621 target_origin_not_callable_to_parameter_or_temp; line 1066 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "targets": [
+   {
+    "call": "temporary.open",
+    "function": "_atomic_json",
+    "line": 134,
+    "origin": "caller_parameter:path",
+    "target": "temporary"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "os.replace",
+    "line": 139,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "os"
+   },
+   {
+    "call": "shutil.move",
+    "line": 621,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "shutil"
+   },
+   {
+    "call": "write_text",
+    "line": 1066,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "root / REPORT_MD"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/probe_native_job_containment.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 26,
+    "target": "owned"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "child.write_text",
+    "line": 32,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "child"
+   },
+   {
+    "call": "workload.write_text",
+    "line": 35,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "workload"
+   },
+   {
+    "call": "destination.open",
+    "line": 148,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "destination"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/prove_envelope_count_invariant.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 70,
+    "target": "target.parent"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "shutil.copytree",
+    "line": 60,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "shutil"
+   },
+   {
+    "call": "path.write_text",
+    "line": 115,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "path"
+   },
+   {
+    "call": "target.write_bytes",
+    "line": 72,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "target"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/px_install.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 413,
+    "target": "COMMISSIONING_DIR"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "target.write_text",
+    "line": 415,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "target"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/quarantine_paths.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 138,
+    "target": "manifest.parent"
+   }
+  ],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:manifest"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "manifest.write_text",
+    "function": "quarantine_paths",
+    "line": 139,
+    "origin": "caller_parameter:manifest",
+    "target": "manifest"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/reconcile_active_capability_hashes.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "prepared.write_bytes",
+    "line": 38,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "prepared"
+   },
+   {
+    "call": "os.replace",
+    "line": 39,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "os"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/reconcile_capability_map.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 178,
+    "target": "contracts_dir"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:path"
+  ],
+  "reasons": [
+   "unresolved target(s): line 76 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "targets": [
+   {
+    "call": "prepared.write_bytes",
+    "function": "_atomic_write",
+    "line": 75,
+    "origin": "caller_parameter:path",
+    "target": "prepared"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "os.replace",
+    "line": 76,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "os"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/reconcile_cohesion_cards.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "card_started.replace",
+    "line": 1171,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "card_started"
+   },
+   {
+    "call": "claimed.replace",
+    "line": 1004,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "claimed"
+   },
+   {
+    "call": "finished.replace",
+    "line": 1005,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "finished"
+   },
+   {
+    "call": "started.replace",
+    "line": 1142,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "started"
+   },
+   {
+    "call": "finished.replace",
+    "line": 1143,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "finished"
+   },
+   {
+    "call": "card_finished.replace",
+    "line": 1185,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "card_finished"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/reconcile_commissioned_skill_registry.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:root"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "target.write_text",
+    "function": "reconcile",
+    "line": 35,
+    "origin": "caller_parameter:root",
+    "target": "target"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/reconcile_declared_owner_hashes.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:root"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "target.write_text",
+    "function": "reconcile",
+    "line": 40,
+    "origin": "caller_parameter:root",
+    "target": "target"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/reconcile_declared_tool_hashes.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "write_bytes",
+    "line": 69,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "ROOT / relative"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/reconcile_live_walk_reports.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [],
+  "verdict": "unresolved"
+ },
+ "scripts/reconcile_nested_skill_source_hashes.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "prepared.write_bytes",
+    "line": 145,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "prepared"
+   },
+   {
+    "call": "os.replace",
+    "line": 146,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "os"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/reconcile_project_stream_registry.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:root"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "orchestration_path.write_text",
+    "function": "reconcile",
+    "line": 82,
+    "origin": "caller_parameter:root",
+    "target": "orchestration_path"
+   },
+   {
+    "call": "handler_path.write_text",
+    "function": "reconcile",
+    "line": 85,
+    "origin": "caller_parameter:root",
+    "target": "handler_path"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/reconcile_punch_card_evidence.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "path.write_text",
+    "line": 82,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "path"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/reconcile_reference_candidate_admission.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "path.write_text",
+    "line": 108,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "path"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/reconcile_skill_contract_links.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:path"
+  ],
+  "reasons": [
+   "unresolved target(s): line 55 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "targets": [
+   {
+    "call": "prepared.write_text",
+    "function": "_write_json",
+    "line": 54,
+    "origin": "caller_parameter:path",
+    "target": "prepared"
+   },
+   {
+    "call": "path.open",
+    "function": "_sha",
+    "line": 45,
+    "origin": "caller_parameter:path",
+    "target": "path"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "os.replace",
+    "line": 55,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "os"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/reconcile_skill_lifecycle_states.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:path"
+  ],
+  "reasons": [
+   "unresolved target(s): line 88 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "targets": [
+   {
+    "call": "path.write_text",
+    "function": "_write_json",
+    "line": 15,
+    "origin": "caller_parameter:path",
+    "target": "path"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "catalog_path.write_text",
+    "line": 88,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "catalog_path"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/reconcile_unverified_operational_controls.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [],
+  "verdict": "unresolved"
+ },
+ "scripts/record_custody_correction.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "target.write_text",
+    "line": 156,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "target"
+   },
+   {
+    "call": "path.write_text",
+    "line": 145,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "path"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/record_gap_0008_provenance.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "path.write_text",
+    "line": 111,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "path"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/record_gap_completion_evidence.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "path.write_text",
+    "line": 201,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "path"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/record_gap_completion_evidence_2.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "path.write_text",
+    "line": 113,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "path"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/record_gap_dispositions.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "path.write_text",
+    "line": 200,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "path"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/record_recovery_round.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "REGISTER.write_text",
+    "line": 195,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "REGISTER"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/regenerate_projections.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 177,
+    "target": "workspace_parent"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [],
+  "verdict": "unresolved"
+ },
+ "scripts/rollout/compare_trees.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 79,
+    "target": "args.output.parent"
+   }
+  ],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:argparse_output:--output"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "args.output.write_text",
+    "function": "main",
+    "line": 80,
+    "origin": "caller_parameter:argparse_output:--output",
+    "target": "args.output"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/rollout/integration_plan.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 91,
+    "target": "owned"
+   }
+  ],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:argparse_output:--output"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "args.output.open",
+    "function": "main",
+    "line": 132,
+    "origin": "caller_parameter:argparse_output:--output",
+    "target": "args.output"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/run_installed_operational_owner.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [
+   {
+    "call": "prepared.unlink",
+    "line": 86
+   }
+  ],
+  "directory_preconditions": [
+   {
+    "line": 73,
+    "target": "path.parent"
+   },
+   {
+    "line": 255,
+    "target": "paths.log.parent"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:path",
+   "caller_parameter:paths"
+  ],
+  "reasons": [
+   "unresolved target(s): line 83 target_origin_not_callable_to_parameter_or_temp; line 252 target_origin_not_callable_to_parameter_or_temp; line 247 target_origin_not_callable_to_parameter_or_temp",
+   "destructive site(s) present; governed only by reclamation/lifecycle registration"
+  ],
+  "targets": [
+   {
+    "call": "paths.log.open",
+    "function": "start",
+    "line": 256,
+    "origin": "caller_parameter:paths",
+    "target": "paths.log"
+   },
+   {
+    "call": "prepared.open",
+    "function": "_write_json",
+    "line": 78,
+    "origin": "caller_parameter:path",
+    "target": "prepared"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "os.replace",
+    "line": 83,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "os"
+   },
+   {
+    "call": "os.replace",
+    "line": 252,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "os"
+   },
+   {
+    "call": "prepared.open",
+    "line": 247,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "prepared"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/run_release_candidate.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 172,
+    "target": "path.parent"
+   },
+   {
+    "line": 1066,
+    "target": "self.config.log_root"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:path",
+   "caller_parameter:step",
+   "caller_parameter:value"
+  ],
+  "reasons": [
+   "unresolved target(s): line 181 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "targets": [
+   {
+    "call": "temporary.open",
+    "function": "_atomic_json",
+    "line": 176,
+    "origin": "caller_parameter:path",
+    "target": "temporary"
+   },
+   {
+    "call": "text.replace",
+    "function": "_iso_utc",
+    "line": 738,
+    "origin": "caller_parameter:value",
+    "target": "text"
+   },
+   {
+    "call": "log.open",
+    "function": "run",
+    "line": 1081,
+    "origin": "caller_parameter:step",
+    "target": "log"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "os.replace",
+    "line": 181,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "os"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/run_release_candidate_dry.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:command"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "module.replace",
+    "function": "_command_target",
+    "line": 49,
+    "origin": "caller_parameter:command",
+    "target": "module"
+   },
+   {
+    "call": "module.replace",
+    "function": "_command_target",
+    "line": 50,
+    "origin": "caller_parameter:command",
+    "target": "module"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/run_release_fault_campaign.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 109,
+    "target": "output.parent"
+   }
+  ],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:output"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "output.write_text",
+    "function": "run_campaign",
+    "line": 110,
+    "origin": "caller_parameter:output",
+    "target": "output"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/run_release_stage_owner.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [
+   {
+    "call": "probe.unlink",
+    "line": 554
+   }
+  ],
+  "directory_preconditions": [
+   {
+    "line": 94,
+    "target": "path.parent"
+   },
+   {
+    "line": 543,
+    "target": "path.parent"
+   },
+   {
+    "line": 590,
+    "target": "config.log_dir"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:path"
+  ],
+  "reasons": [
+   "unresolved target(s): line 103 target_origin_not_callable_to_parameter_or_temp; line 592 target_origin_not_callable_to_parameter_or_temp; line 1134 write_receiver_not_proven",
+   "destructive site(s) present; governed only by reclamation/lifecycle registration"
+  ],
+  "targets": [
+   {
+    "call": "prepared.open",
+    "function": "atomic_json",
+    "line": 98,
+    "origin": "caller_parameter:path",
+    "target": "prepared"
+   },
+   {
+    "call": "probe.open",
+    "function": "probe_output",
+    "line": 548,
+    "origin": "caller_parameter:path",
+    "target": "probe"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "os.replace",
+    "line": 103,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "os"
+   },
+   {
+    "call": "log.open",
+    "line": 592,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "log"
+   },
+   {
+    "call": "socket.gethostname",
+    "line": 1134,
+    "reason": "write_receiver_not_proven",
+    "target": "socket"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/sanitize_host_bound_cleanup_evidence.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:root"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "path.write_text",
+    "function": "sanitize",
+    "line": 56,
+    "origin": "caller_parameter:root",
+    "target": "path"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/sanitize_tree.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 169,
+    "target": "preservation"
+   },
+   {
+    "line": 310,
+    "target": "args.output.parent"
+   },
+   {
+    "line": 210,
+    "target": "target.parent"
+   },
+   {
+    "line": 121,
+    "target": "failed_temporary_quarantine"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [
+   "caller_parameter:argparse_output:--output",
+   "caller_parameter:path",
+   "caller_parameter:preservation_root"
+  ],
+  "reasons": [
+   "unresolved target(s): line 89 target_origin_not_callable_to_parameter_or_temp; line 115 target_origin_not_callable_to_parameter_or_temp; line 211 target_origin_not_callable_to_parameter_or_temp; line 128 target_origin_not_callable_to_parameter_or_temp; line 112 write_receiver_not_proven; line 238 target_origin_not_callable_to_parameter_or_temp; line 190 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "targets": [
+   {
+    "call": "path.open",
+    "function": "_text_requires_change",
+    "line": 93,
+    "origin": "caller_parameter:path",
+    "target": "path"
+   },
+   {
+    "call": "path.open",
+    "function": "_binary_has_private_term",
+    "line": 133,
+    "origin": "caller_parameter:path",
+    "target": "path"
+   },
+   {
+    "call": "write_text",
+    "function": "sanitize_tree",
+    "line": 226,
+    "origin": "caller_parameter:preservation_root",
+    "target": "preservation / 'preservation-receipt.json'"
+   },
+   {
+    "call": "args.output.write_text",
+    "function": "main",
+    "line": 311,
+    "origin": "caller_parameter:argparse_output:--output",
+    "target": "args.output"
+   },
+   {
+    "call": "path.open",
+    "function": "_rewrite_text",
+    "line": 110,
+    "origin": "caller_parameter:path",
+    "target": "path"
+   }
+  ],
+  "unresolved_targets": [
+   {
+    "call": "os.rename",
+    "line": 89,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "os"
+   },
+   {
+    "call": "os.replace",
+    "line": 115,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "os"
+   },
+   {
+    "call": "shutil.copy2",
+    "line": 211,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "shutil"
+   },
+   {
+    "call": "shutil.move",
+    "line": 128,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "shutil"
+   },
+   {
+    "call": "destination.write",
+    "line": 112,
+    "reason": "write_receiver_not_proven",
+    "target": "destination"
+   },
+   {
+    "call": "path.open",
+    "line": 238,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "path"
+   },
+   {
+    "call": "path.open",
+    "line": 190,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "path"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/split_gap_0010.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "path.write_text",
+    "line": 127,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "path"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/validate_certification_pipeline.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:path"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "path.open",
+    "function": "_sha256",
+    "line": 189,
+    "origin": "caller_parameter:path",
+    "target": "path"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/verify_evidence_custody.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 41,
+    "target": "path.parent"
+   }
+  ],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:path"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "path.write_text",
+    "function": "_make",
+    "line": 42,
+    "origin": "caller_parameter:path",
+    "target": "path"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ },
+ "scripts/verify_release_publication.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": null,
+  "destructive_sites": [
+   {
+    "call": "shutil.rmtree",
+    "line": 87
+   },
+   {
+    "call": "shutil.rmtree",
+    "line": 94
+   }
+  ],
+  "directory_preconditions": [
+   {
+    "line": 74,
+    "target": "parent"
+   }
+  ],
+  "enforcement_mechanism": null,
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found",
+   "destructive site(s) present; governed only by reclamation/lifecycle registration"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+   {
+    "call": "shutil.copytree",
+    "line": 79,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "shutil"
+   },
+   {
+    "call": "os.replace",
+    "line": 85,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "os"
+   },
+   {
+    "call": "os.replace",
+    "line": 83,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "os"
+   },
+   {
+    "call": "os.replace",
+    "line": 90,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "os"
+   }
+  ],
+  "verdict": "unresolved"
+ },
+ "scripts/verify_repair_operations.py": {
+  "audited_by": "day1-producer-evidence-batch2",
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "destructive_sites": [],
+  "directory_preconditions": [
+   {
+    "line": 97,
+    "target": "evidence_root"
+   },
+   {
+    "line": 99,
+    "target": "run_dir"
+   }
+  ],
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "origins": [
+   "caller_parameter:path"
+  ],
+  "reasons": [],
+  "targets": [
+   {
+    "call": "path.open",
+    "function": "_write_new_json",
+    "line": 36,
+    "origin": "caller_parameter:path",
+    "target": "path"
+   }
+  ],
+  "unresolved_targets": [],
+  "verdict": "qualified"
+ }
+}

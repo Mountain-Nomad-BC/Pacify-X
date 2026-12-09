@@ -1,0 +1,46 @@
+{
+  "producer": "scripts/build_cognitive_index.py",
+  "current_sha256": "3afd648f95c5c8d4e85fb7149f83bc00069f4e5ca46febcb5e6414b3cd6fb291",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "e8bbeb15e26efe5b74db9f786650631d220656ee9fd3d7f89829287ddd4bb1a0"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "from runtime.cognitive_core.index_builder import build_cognitive_index, validate_cognitive_index",
+    "from runtime.guarded_registry_projection import GuardedProjectionError, publish_guarded_registry_projection",
+    "import argparse",
+    "import json",
+    "import sys"
+  ],
+  "candidate_calls": [
+    {
+      "line": 54,
+      "expression": "str(output).replace(\"\\\\\", \"/\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 62,
+      "expression": "publish_guarded_registry_projection(\n            root, relative, payload, admission_event_id=admission,\n        )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "reachable-pins/scripts__build_cognitive_index",
+  "reviewed_revision": "b6d09e69eb65fb2ba3eb71ed527abd85be2619d0",
+  "reviewed_sha256": "e8bbeb15e26efe5b74db9f786650631d220656ee9fd3d7f89829287ddd4bb1a0",
+  "reviewed_blob_exact": true,
+  "diff_sha256": "4a001726811e3943fbcc1ef41e589f56f8de69a031cd008739ae6fc9a9b6f82a",
+  "lf_normalized_equal": false,
+  "in_retained_unresolved_set": true
+}

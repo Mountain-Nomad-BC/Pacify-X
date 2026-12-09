@@ -1,0 +1,55 @@
+...................FF                                                    [100%]
+================================== FAILURES ===================================
+_______________________ test_symlink_escape_is_refused ________________________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-day1-owned/pacifyx-pj8o3vu9/pytest-of-Ben/pytest-0/test_symlink_escape_is_refused0')
+
+    def test_symlink_escape_is_refused(tmp_path):
+        root = _root(tmp_path)
+        outside = tmp_path / "outside"
+        outside.mkdir()
+>       (root / "registry").rmdir()
+
+tests\test_publication_custody_guard.py:250: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-day1-owned/pacifyx-pj8o3vu9/pytest-of-Ben/pytest-0/test_symlink_escape_is_refused0/project/registry')
+
+    def rmdir(self):
+        """
+        Remove this directory.  The directory must be empty.
+        """
+>       os.rmdir(self)
+E       OSError: [WinError 145] The directory is not empty: 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-day1-owned\\pacifyx-pj8o3vu9\\pytest-of-Ben\\pytest-0\\test_symlink_escape_is_refused0\\project\\registry'
+
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1156: OSError
+___________________ test_windows_junction_escape_is_refused ___________________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-day1-owned/pacifyx-pj8o3vu9/pytest-of-Ben/pytest-0/test_windows_junction_escape_i0')
+
+    @pytest.mark.skipif(os.name != "nt", reason="Windows junction containment case")
+    def test_windows_junction_escape_is_refused(tmp_path):
+        import _winapi
+        root = _root(tmp_path)
+        outside = tmp_path / "outside-junction"
+        outside.mkdir()
+>       (root / "registry").rmdir()
+
+tests\test_publication_custody_guard.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-day1-owned/pacifyx-pj8o3vu9/pytest-of-Ben/pytest-0/test_windows_junction_escape_i0/project/registry')
+
+    def rmdir(self):
+        """
+        Remove this directory.  The directory must be empty.
+        """
+>       os.rmdir(self)
+E       OSError: [WinError 145] The directory is not empty: 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-day1-owned\\pacifyx-pj8o3vu9\\pytest-of-Ben\\pytest-0\\test_windows_junction_escape_i0\\project\\registry'
+
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1156: OSError
+=========================== short test summary info ===========================
+FAILED tests/test_publication_custody_guard.py::test_symlink_escape_is_refused
+FAILED tests/test_publication_custody_guard.py::test_windows_junction_escape_is_refused
+2 failed, 19 passed in 9.78s
+

@@ -1,0 +1,38 @@
+{
+  "active_gap_id": "PX-OS-1067",
+  "evidence": [
+    {
+      "claim": "Census reconciled: the resolution brief is correct (378 producers / 214 resolved / 164 unresolved / 1712 records) and the architecture handoff is not (379/210/169 does not reproduce). The 398-producer HEAD-discovery figure differs from 378 by exactly 20 producers whose only HEAD-recorded calls are str.replace, copy-family or os.environ.copy, while 'open' rose by 6 and stream.write by 4 - every difference explained at identity level, no classification unaccounted for.",
+      "reference": "docs/repair/evidence/day1-census-reconciliation.json"
+    },
+    {
+      "claim": "D1 verified per site and corrected: only ONE of the ten findings is an intentional exception class (PowerShellUnavailable). Eight are try/except guards or fixture no-ops whose pass is deliberate control flow (several paired with 'else: raise AssertionError'), one is an abstract base and one a test double. My previous claim of 'eight exception-class bodies' was inferred from a shared rule name and was wrong. No review was written because the review record has no authority-provenance field and the review-evidence contract is not accepted.",
+      "reference": "docs/repair/evidence/day1-d1-dispositions.json"
+    },
+    {
+      "claim": "D2: both project records retained; neither deleted, merged, overwritten nor excluded, and duplicate detection unchanged. Migration readiness proven from source: canonical is the sole write target, no source reads the legacy file, removal loses no unique bytes and breaks no fallback because resolve() only reaches legacy when canonical is absent. The live duplicate stays an acknowledged structural finding.",
+      "reference": "docs/repair/REV1XX_DAY1_CONTRACT_FOUNDATIONS_HANDOFF_2026-11-01.md"
+    },
+    {
+      "claim": "D3: re-review chosen over grandfathering; the review-evidence ADR validated against all six requirements except delegated-reviewer admissibility. The five stale reviews were not retired, rewritten or rebound by text or line proximity.",
+      "reference": "docs/adr/ADR-REV1XX-REVIEW-EVIDENCE-001.md"
+    },
+    {
+      "claim": "D4 and D5: governance validated, implementation blocked. Population provenance is proven underivable from the overlay (123 of 123 scripts/ producers attributed to batch 2, zero to an earlier audit) but the ADR needs owner acceptance before implementation. The output-root contract was validated against all twelve required terms and one gap found: revocation is not specified.",
+      "reference": "docs/repair/evidence/day1-d4-adr-validation.py.txt"
+    },
+    {
+      "claim": "Runtime self-owned state opened as its own design record establishing that named-output-root does not apply (no caller, self-named root, read back across invocations) and specifying what an owner contribution must contain. No exemption, no owner, no classification.",
+      "reference": "docs/adr/ADR-REV1XX-RUNTIME-STATE-OWNERSHIP-001.md"
+    },
+    {
+      "claim": "Validation: 132 passed, 1 failed (the expected effect-surface gate failure), 0 skipped. No source or test file changed this session, so no new failure could be introduced. Gate remains 298 errors and the custody gate stays red by decision D7.",
+      "reference": "docs/repair/evidence/day1-foundations-tests.log"
+    }
+  ],
+  "learned": "The census conflict is resolved: one report was stale, the other accurate, and the 20-producer discovery delta is entirely false positives of the pre-hardening string/copy handling. Verifying the ten findings individually showed my earlier grouping was wrong - one exception class, eight deliberate guards, two ambiguous. Every blocker that remains is a contract gap rather than a code defect, and two are concrete: the review record cannot carry authority provenance, and the output-root contract does not specify revocation.",
+  "newly_discovered_gap_ids": [],
+  "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+  "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036438",
+  "unresolved_branch_gap_ids": []
+}

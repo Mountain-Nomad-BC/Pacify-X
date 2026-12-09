@@ -1,0 +1,71 @@
+{
+  "schema_version": "px.px1067.admission-boundary/1.0",
+  "session": "2026-11-08-admission-preparation",
+  "head": "33edd1ece274cfff6ffee3cfb119bc243294cea8",
+  "staged": false,
+  "ledger_appended": false,
+
+  "ITEM_1_work_admission": {
+    "status": "DIAGNOSED AND TRANSACTION PREPARED — owner append required",
+    "prior_correction": "The earlier report said no admission covers the three exact roots, based on registry/operational_gap_ledger.snapshot.json. That snapshot is 49 events stale and is NOT authoritative.",
+    "measured_from_live_ledger": {
+      "ledger_events": 4573,
+      "snapshot_events": 4524,
+      "active_checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036678",
+      "active_gap": "PX-OS-1067",
+      "card_state": "reopened",
+      "open_mutating_admissions_for_gap": 1,
+      "the_one_open_admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036679",
+      "its_write_scope": "repository root only",
+      "why_that_blocks": [
+        "guard_work_admission requires the three exact roots; a repository-root grant is refused with 'publication write scope omits <root>'",
+        "and _validate_work_admission_append (line 3333) refuses a NEW mutating admission while one is open for the active gap"
+      ]
+    },
+    "transaction_document": "docs/repair/PX_OS_1067_WORK_ADMISSION_TRANSACTION_2026-11-08.md",
+    "transaction": {
+      "step_1": "work_session_closed, outcome 'superseded', admission …036679",
+      "step_2": "work_admitted bound to checkpoint …036678, write scope = the three exact roots, read scope = repository root",
+      "nothing_appended": true
+    },
+    "negative_cases_proven_in_sandbox": {
+      "ancestor_only_rejected": true,
+      "missing_root_rejected": true,
+      "stale_checkpoint_rejected": true
+    }
+  },
+
+  "ITEM_6_source_boundary_reversion": {
+    "status": "REVERTED — my own prior change was wrong",
+    "what_I_did_previously": "Added BoundaryRule entries classifying .engineering-bootstrap/census-attribution and .engineering-bootstrap/repair-tools as RUNTIME_STATE, taking unmapped from 278 to 227.",
+    "why_it_was_wrong": {
+      "authority": "runtime/effect_surface.REPAIR_TOOLING_PATHS",
+      "its_own_comment": "an explicit per-file list; a directory prefix is what earlier review called a blanket exclusion to be avoided",
+      "direct_violation": "tests/test_repair_tooling_census_scope.py::test_repair_tooling_is_not_a_directory_prefix asserts the exclusion is NOT a prefix",
+      "material_evidence": "runtime/effect_surface.py references census-attribution in 23 places; only census-attribution/gate.py is legitimately excluded. A directory rule hid all 23."
+    },
+    "action": "Removed both BoundaryRule entries and left a note explaining why they must not be re-added. Unmapped count returned to its true value of 278.",
+    "lesson_recorded": "The 278 is not a boundary bug. It is a stale registry that must be regenerated through the governed publisher once the admission exists. Reclassifying source to move a count is exactly what the campaign forbids.",
+    "verification": {
+      "rules_added_remaining": 0,
+      "tests": "tests/test_repair_tooling_census_scope.py + tests/test_repository_scope.py: 47 passed"
+    }
+  },
+
+  "python_surface": {
+    "registry_records": 1164,
+    "python_sources": 1442,
+    "unmapped": 278,
+    "missing_in_tree": 0,
+    "by_top_level": {"tests": 137, "runtime": 61, "scripts": 42, ".engineering-bootstrap": 51, "other": -13},
+    "blocked_on": "work admission (item 1)"
+  },
+
+  "not_performed": {
+    "ledger_event_appended": false,
+    "registry_published": false,
+    "boundary_rules_retained": false,
+    "staged_or_committed": false,
+    "files_deleted": 0
+  }
+}

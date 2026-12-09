@@ -1,0 +1,25 @@
+{
+  "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036467",
+  "evidence": [
+    {
+      "claim": "Delegation and mixed-destination design complete with four instructed premises corrected from source: seven delegating producers, three no-write cases reclassified as str.replace false positives, seventeen genuinely untraced destinations, six mixed-destination producers confirmed.",
+      "reference": "docs/repair/REV1XX_DAY1_DELEGATION_CONTRACT_DESIGN_HANDOFF_2026-11-01.md"
+    },
+    {
+      "claim": "delegated_publication reuses the existing REVIEWED_DELEGATED_PUBLICATION mechanism holding ten caller-to-owner bindings; mixed_destination_effects is genuinely new and specified with per-write-class authorization, partial-authority refusal and seven negative tests.",
+      "reference": "runtime/mutating_producer_registry.py"
+    },
+    {
+      "claim": "A general interprocedural resolver is not justified; sixteen destinations were audit misses on plain function parameters, and fixture-based resolution is recommended for the remaining seventeen.",
+      "reference": "docs/repair/evidence/day1-helper-or-param.json"
+    },
+    {
+      "claim": "No producer classified, no policy registered, no source or registry changed, no grant activated. Census preserved at 378 / 214 / 164.",
+      "reference": "docs/repair/evidence/day1-deleg-design-annotation.json"
+    }
+  ],
+  "gap_id": "PX-OS-1067",
+  "outcome": "completed",
+  "outcome_note": "Scope completed: both contract designs are decision-ready with positive and negative acceptance criteria, and every instructed grouping was verified or corrected. Neither classification is implemented or registered, which requires acceptance as contracts. The gap remains blocked on B6-D1 and B6-D2 acceptance, B7 runtime-state ownership, the reports/ retirement decision, B2, B5 and the held B4 retirement mutation. Ledger schema admits only completed/cancelled/superseded; partial/blocked is recorded here and in the checkpoint.",
+  "session_id": "day1-delegation-contract-design-20261101"
+}

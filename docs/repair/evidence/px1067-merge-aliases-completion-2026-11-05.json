@@ -1,0 +1,24 @@
+{
+  "repair": "Refuse input/output, input/summary, output/summary and hardlink aliases before opening outputs. Four failures reproduced; four alias regressions pass, preserving every original byte.",
+  "proofs": {
+    "aliases-reproduced": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-merge-preservation\\cleanup-receipts\\process-be276ea014344b348a38c4f99507ebbb.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-pgpegcle",
+      "log_sha256": "5ccabfc4af9e54f253478d41c30862e77aa2c843de7904b764219895a8e0340b"
+    },
+    "aliases-repaired": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-merge-preservation\\cleanup-receipts\\process-18fa1dd9146243b18806b0a8fb0ad95e.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-iaudx14e",
+      "log_sha256": "649e9c7e568a166b415097d3168489ce3eb947e4c4361afa82ec78f7e25f836a"
+    }
+  },
+  "source_sha256": "134d381686533687f9e68b13a0a25981007e037548e6ab966bff21476bbeb20a",
+  "new_native_gate_run": false,
+  "authoritative_corpus_changed": false
+}

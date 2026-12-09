@@ -1,0 +1,20 @@
+{
+  "command": [
+    "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.venv-repair\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "tests/test_release_artifacts.py",
+    "-k",
+    "current_product_tree_identity_apply_is_a_fixed_point or materialized_release_source_is_bounded_and_complete or materialized_release_source_rejects_path_traversal"
+  ],
+  "exit_code": 0,
+  "tree_closed": true,
+  "resource_inactive": true,
+  "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\resume10\\owned\\cleanup-receipts\\process-c03f79937a114906a87a4a515b8bbe15.json",
+  "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-day1-owned\\pacifyx-de6peio0",
+  "log": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\docs\\repair\\evidence\\resume10-day1-package-reference-materialization.log",
+  "log_sha256": "5c3308c34337a7694e7ee7b1c2dd179d4cff9b5a31f9387ae570a61920d96859"
+}

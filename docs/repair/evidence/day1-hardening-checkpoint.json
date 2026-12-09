@@ -1,0 +1,38 @@
+{
+  "active_gap_id": "PX-OS-1067",
+  "evidence": [
+    {
+      "claim": "D1 inventory reconciled by enumeration, not by rule name: 126 findings, 12 unreviewed, 2 previously verified add_note guards, 10 remaining (9 implemented, 1 owner decision). Two of my prior site descriptions were wrong and are corrected: group_provider_adapters.py:115 raises ValueError in a config validator, and test_tie_fusion.py:139 is a conditional pytest.skip. No review written.",
+      "reference": "docs/repair/evidence/day1-d1-inventory.json"
+    },
+    {
+      "claim": "One demonstrated discovery defect fixed: a bound open with an explicit read mode on a single-assignment path-bound local (ledger.open from root / LEDGER) was reported as an unresolved receiver, counting a pure read as a mutation. Five regression tests added covering proven read, proven write, ambiguous receiver, reassigned local and Path(str). Producers 378 to 377, unresolved 164 to 163, records 1712 to 1709; no classification granted.",
+      "reference": "docs/repair/REV1XX_DAY1_CONTRACT_HARDENING_HANDOFF_2026-11-01.md"
+    },
+    {
+      "claim": "Synthetic delegation fixtures tested six shapes. Mixed direct-and-delegated writes ARE discovered, so my earlier claim they would be invisible was wrong. Of the nine live ledger-delegating scripts only five are pure delegation; three of the four producers are str.replace on unproven loop variables (correctly conservative) and one was the read defect above.",
+      "reference": "docs/repair/evidence/day1-delegation-fixtures.py.txt"
+    },
+    {
+      "claim": "Output-root contract now specifies revocation across all ten required points and eight tests, including write-time re-check rather than process-start check and revocation distinct from expiry. Contract complete; not accepted, not registered, not implemented.",
+      "reference": "docs/adr/ADR-REV1XX-PRODUCER-OUTPUT-ROOT-001.md"
+    },
+    {
+      "claim": "Review-authority separation validated against all seven required elements; implementation stops at governance because docs/adr is status-tracked and no owner instruction names the contract. Population provenance and runtime-state ownership documented as needing owner acceptance; neither implemented.",
+      "reference": "docs/adr/ADR-REV1XX-REVIEW-EVIDENCE-001.md"
+    },
+    {
+      "claim": "Ledger tooling added that reads admission IDs from the ledger, runs under the repair venv explicitly, captures exit code/stdout/stderr separately, parses the full JSON and asserts valid is True. It rejected my own guessed checkpoint ID during this session, which is the guard working.",
+      "reference": "docs/repair/evidence/day1-ledger_tools.py.txt"
+    },
+    {
+      "claim": "Validation: 151 passed, 2 failed, 0 skipped. Both failures pre-existing and documented (expected effect-surface gate failure; missing legacy evidence receipt). Newly introduced failures: none. Custody gate remains red at 298 findings by decision.",
+      "reference": "docs/repair/evidence/day1-hardening-tests.log"
+    }
+  ],
+  "learned": "One real defect was found and fixed this session, and it came from testing a claim rather than repeating it: four of nine ledger-delegating scripts were producers, and one was a pure read miscounted as a mutation. Three of my earlier statements about these sites and about mixed-write discovery were wrong and are corrected. Every remaining blocker is a governance decision rather than a defect, and the output-root contract is now complete enough to accept.",
+  "newly_discovered_gap_ids": [],
+  "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+  "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036441",
+  "unresolved_branch_gap_ids": []
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": "px.runtime-state-ownership-registry/1.0",
+  "registry_state": "candidate_no_owner_approval",
+  "matrix": "px-os-1067-runtime-state-ownership-matrix.json",
+  "resources": [],
+  "unresolved_resource_ids": [
+    "run-scoped-resource-lifecycle",
+    "agent-studio-state",
+    "workflow-studio-state",
+    "studio-knowledge-model-records",
+    "fleet-session-state",
+    "campaign-certification-state",
+    "execution-placement-state",
+    "knowledge-foundry-state",
+    "retrieval-generation-store",
+    "configured-durable-state-migration",
+    "memory-intelligence-state",
+    "memory-vault-state",
+    "operational-event-bus",
+    "operational-gap-ledger",
+    "output-root-grant-registry",
+    "plan-registry-state",
+    "project-intelligence-map",
+    "provider-routing-registry",
+    "release-control-and-evidence",
+    "remote-provider-profile-state",
+    "semantic-entity-registry",
+    "skill-studio-and-projections",
+    "source-boundary-and-freeze",
+    "test-profile-and-run-state",
+    "tie-receipts-and-subject-usage-memory",
+    "workspace-and-project-control-state",
+    "project-control-transactions",
+    "studio-authored-skill-revisions",
+    "project-management-tool-intake",
+    "world-state-projection",
+    "usage-memory-manifest",
+    "delegated-persistent-mutation"
+  ],
+  "record_contract": {
+    "required_fields": [
+      "resource_id",
+      "scope",
+      "resource_class",
+      "accountable_owner",
+      "owner_approval_event_id",
+      "provenance",
+      "retention",
+      "lifecycle",
+      "concurrency",
+      "authorization",
+      "reclamation",
+      "recovery"
+    ],
+    "resource_classes": [
+      "authoritative_durable",
+      "regenerable_durable",
+      "ephemeral_process_local",
+      "shared_durable",
+      "delegated_persistent"
+    ],
+    "unresolved_owner_value": null,
+    "approval_required_before_registration": true
+  },
+  "authorization_contract": {
+    "per_run_governed_authorization_required": true,
+    "existing_controls": [
+      "effect_grant",
+      "scope_lease",
+      "effect_intent"
+    ],
+    "standing_write_privilege": false,
+    "registry_confers_write_authority": false,
+    "registry_confers_deletion_authority": false
+  },
+  "notes": [
+    "This candidate registry is not active policy and is not registered in the policy index.",
+    "An empty resources array means no owner registrations were approved; it does not mean the resources are exempt or the ownership problem is resolved.",
+    "Owner records require a separate governed approval and must not be inferred from writer modules, source layout, generated status, or this candidate matrix."
+  ]
+}

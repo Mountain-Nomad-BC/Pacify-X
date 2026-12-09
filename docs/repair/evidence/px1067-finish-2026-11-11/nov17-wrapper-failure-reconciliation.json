@@ -1,0 +1,16 @@
+{
+  "exit_code": 1,
+  "tree_closed": true,
+  "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-07421605185941209c491626cbdb3cb0.json",
+  "stdout": "{\"boot\": \"926124a6-aa8a-4212-a1b7-ffd2cfcda933\", \"exact_recorded_pids_absent\": {\"540\": true, \"541\": true, \"542\": true, \"543\": true, \"437\": false}, \"all_absent\": false}\n",
+  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json,sys; from pathlib import Path; expected=json.loads(sys.argv[1]); actual=Path('/proc/sys/kernel/random/boot_id').read_text().strip(); assert actual==expected['boot']; rows={str(pid):not Path('/proc/'+str(pid)).exists() for pid in expected['pids']}; print(json.dumps(dict(boot=actual,exact_recorded_pids_absent=rows,all_absent=all(rows.values())))); assert all(rows.values())\n                                                                                                                                                                                                                                                                                                                                                                                   ~~~^^^^^^^^^^^^^^^\nAssertionError\n",
+  "expected_boot": "926124a6-aa8a-4212-a1b7-ffd2cfcda933",
+  "recorded_pids": [
+    540,
+    541,
+    542,
+    543,
+    437
+  ],
+  "production_recovery_proved": false
+}

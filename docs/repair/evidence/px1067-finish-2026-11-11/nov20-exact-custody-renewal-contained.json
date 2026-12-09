@@ -1,0 +1,38 @@
+{
+  "prior_admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036790",
+  "new_session_id": "px1067-projection-finish-dce57a47346141fd97ba3e9e1ddb27e3",
+  "expires_utc": "2026-11-21T02:36:37.461822+00:00",
+  "effect_scopes": [
+    {
+      "effect": "write",
+      "scope": [
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.agentic_engineering_os_px/resource-lifecycle",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.agentic_engineering_os_px/runtime-core",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.tmp",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/contracts",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair/evidence/px1067-finish-2026-11-11",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/extension/src",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/registry",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/runtime",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/tests"
+      ]
+    },
+    {
+      "effect": "read",
+      "scope": [
+        "C:/Users/Ben/Documents/bootstrap_project",
+        "C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111"
+      ]
+    },
+    {
+      "effect": "execute",
+      "scope": [
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X",
+        "C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111"
+      ]
+    }
+  ],
+  "change_from_prior": "Write scopes narrowed from the repository root to exact repository-contained custody roots: registry, runtime-core, resource-lifecycle, repair evidence directory, .tmp, runtime, extension/src, tests and contracts. The prior attempt retained the external workspace base and bootstrap .vscode paths, which the guarded containment test refuses outright; those are dropped from the write scope rather than weakening the guard.",
+  "reason": "Same PX-OS-1067 repair continuation; exact custody scopes required by publish_guarded_registry_projection so retained stale generated projections can be reconciled through their admitted owners.",
+  "authority_note": "No network, install, service, destructive scope, owner signatures or private owner key access. External workspace and credential scopes intentionally omitted from write."
+}

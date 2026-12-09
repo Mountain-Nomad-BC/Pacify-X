@@ -1,0 +1,24 @@
+{
+  "repair": "Reject unsorted partition records, non-object records, missing ordering keys and non-string IDs with file/line diagnostics before publication. Four failures reproduced; 68 focused tests pass. Streaming merge remains bounded by input streams plus the existing duplicate-ID set.",
+  "proofs": {
+    "ordering-reproduced": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-merge-preservation\\cleanup-receipts\\process-f767a519eabd43f887499c3f4ea2c3f0.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-osh1vgkz",
+      "log_sha256": "2593925335e9a1189fd3760add150356ff6c32f8eafa0efa69987c49a83cde98"
+    },
+    "ordering-repaired": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-merge-preservation\\cleanup-receipts\\process-6a0bff1341284822ba9c93c02a45d088.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-xo3pycjh",
+      "log_sha256": "8f487c9f6006b54c2db5a26e6f8bb9252c79948a25563d6edb614f3bff7cf181"
+    }
+  },
+  "source_sha256": "5837bb9327fe8cce2e754aa45c048eb0400aacd40da71359d862b7d5766c0c26",
+  "new_native_gate_run": false,
+  "authoritative_corpus_changed": false
+}

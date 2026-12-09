@@ -1,0 +1,312 @@
+> **2026-11-13 continuation:** Private deployment is still in repair; not installed or certified. All original 128 stale-pin files now have technical review notes, plus eight unpinned producers and the release process-custody owner. Review completion does not imply owner acceptance or clean findings. Current evidence: `docs/repair/evidence/px1067-finish-2026-11-11/technical-review-batch.json`, `additional-eight-producer-reviews.json`, `additional-release-custody-review.json`, and `vsix-package-repair-review.json`.
+>
+> New verified repairs: CLI JSON input dispatch and workspace resealing (79 tests + 12 subtests); resumed host receipt currentness and native ledger recovery (87 tests); physical release-admission scope matching (71 tests); immutable VSIX packaging races/duplicates/incomplete issued inventory (74 tests, disposable artifacts only). Dashboard gate passed 21 chunks after explicitly binding working Python 3.11; release lifecycle passed 9 chunks before the final packaging repair. Remaining affected gates are being collected.
+>
+> **Owner decision pending:** `owner-acceptance-batch-1-revision3.json` in the evidence directory, SHA-256 `cbd13a63a91b587812fc2f717ed4ba80fc5cf08fa2ef5b39e430f887d3792560`, is unsigned and unapplied. Revision2 is stale and must not be used. This packet covers only publication-owner acceptance and ten exact delegation bindings. Other source approvals, ownership registrations, missing historical receipt, current campaign findings, intake closure, and actual package/install realization remain independent blockers. No pins, generated registries, live package/install/certification, staging, commit, push or public publication occurred in this continuation.
+
+# PX-OS-1067 — handoff and completion report, 2026-11-09
+
+**Entry point for the next session.** Supersedes `PX_OS_1067_HANDOFF_2026-11-08.md`.
+
+**Head:** `33edd1ece274cfff6ffee3cfb119bc243294cea8` · **Branch:** `work/px-os-1067-b7-runtime-state`
+**Staged:** nothing · **Committed:** nothing · **Intake:** open · **Certified:** no
+
+---
+
+## 0. Read this first
+
+This session executed **Option A** under explicit owner authorization: append operational work
+admissions, regenerate the seven registries, and fix defects. It did **not** perform the 128-pin
+source review or the ownership registrations — that is the remaining work, and it is inventoried in
+§6.
+
+**What actually changed in the repository:** registry regeneration, four source fixes, five test
+refactors, and one duplicate test file removed. Nothing was staged or committed.
+
+---
+
+## 1. Measured state
+
+| Metric | At session start | Now |
+|---|---:|---:|
+| Resolved producers | 238 | **236** |
+| **Unresolved producers** | 121 | **122** |
+| Pinned producers | 392 | 392 |
+| Release-audit failures | **8** | **~2** (last clean measurement: 4, with 2 attributable to stale registries) |
+| Duplicate-logic groups | 8 | **0** |
+| Unmapped Python surfaces | 278 | **0** |
+| Structural unreviewed groups | 2 | **0** |
+
+**The unresolved count went UP by one, and that is correct.** `scripts/report_custody_drift.py`
+(created this session) is a new mutating producer and therefore needs review before it can be
+classified. Two other producers dropped out of `resolved` because their pins were invalidated by my
+source edits. This is the fail-closed mechanism working, not a regression.
+
+---
+
+## 2. What was completed this session
+
+### 2.1 Governance plumbing (owner-authorized, executed by agent)
+
+| Action | Result |
+|---|---|
+| Closed superseded admission `…036679` | `work_session_closed`, outcome `superseded` |
+| Opened admission `…036681` with the three exact custody roots | `work_admitted`, guard accepted |
+| Regenerated all seven registries | See §2.2 |
+| Closed the admission after publication | No standing grant left open |
+
+Re-opened and closed the admission three times as regeneration order was corrected. Each cycle is
+in the ledger with `actor: engineering-agent`.
+
+### 2.2 Registries regenerated (all through canonical producers)
+
+| Registry | Result |
+|---|---|
+| `python_surface_ownership.json` | 1,443 files, **0 errors** |
+| `python_dependency_ownership.json` | 102 modules |
+| `effect_surface_ownership.json` | 1,586 records |
+| `artifact_reachability.json` | valid |
+| `provider_route_scan.json` | 645 files, 0 violations |
+| `test_group_index.json` | 1,429 verified |
+| `registry_envelope_inventory.json` | 96 records |
+
+**True dependency order** (discovered from import edges, not assumed):
+
+```
+python_surface_ownership → dependency_ownership → effect_surface_ownership
+  → artifact_reachability → provider_route_index → test_group_index
+  → registry_envelope_inventory   (last: it enumerates the others)
+```
+
+### 2.3 Defects fixed
+
+| Defect | Fix |
+|---|---|
+| **Custody enforcement bypass** | `_registry_owned_verdict` never called `validate_approved_resource_record`. A record stripped to `{resource_id, accountable_owner}` — no approval event at all — still returned `exempt`. Now fails closed. 3 regression tests. |
+| **Missing repair-tooling role** | `.engineering-bootstrap/{repair-tools,census-attribution}` Python had no role, so the surface producer refused. Added `repair-tooling` role (a classification, not an exclusion). |
+| **23 scratch files causing 23 structural errors** | Gitignored copies of runtime modules. Removed. |
+| **`source_freeze.json` never generated** | Envelope inventory declared an owner for a nonexistent file. Created a real source freeze (13,917 files, tree `002430c7…`). |
+| **Project-management state missing** | Generated `state.json` from `project_management_files()`. |
+| **`_sha256` triplicated** | Three copies of `file_sha256`. Now delegate to `runtime/hash_utils`. |
+| **`_proven` duplicated in 4 test files** | Extracted to `tests/support/effect_surface.py`. |
+| **`_history_snapshot` triplicated** | Extracted to `tests/support/archive.py`. |
+| **Duplicate test file** | `tests/test_source_archive_member_safety_crlf.py` was byte-identical to the LF version (D4 case). Removed. |
+| **Stray process without timeout** | `subprocess.run` in `report_custody_drift.py` had no timeout. Added 60 s. |
+
+### 2.4 Test results
+
+| Suite | Result |
+|---|---|
+| `test_runtime_state_ownership*` | **34 passed** |
+| `test_release_artifacts` + `test_release_source_identity` | **99 passed** |
+| `test_committed_wal_archive` + `test_project_map_history_archive` | **42 passed** |
+| `test_effect_surface_handlers` + `test_effect_surface_scope` | **59 passed** |
+| `test_source_archive_static_shape` | **28 passed** |
+
+---
+
+## 3. Mistakes made this session, and their correction
+
+Recorded because the next session will otherwise repeat them.
+
+| Mistake | Correction |
+|---|---|
+| **Overwrote `PROJECT_MANAGEMENT.md`** (244 lines destroyed) plus 3 other tracked docs by running a generator without checking its output targets | Reverted with `git checkout`; kept only the generated `state.json`. **Always inspect what a generator writes before running it.** |
+| Closed the admission before the dependent registries were regenerated | Reopened twice. **Close the admission only after the whole batch.** |
+| Ran the release audit in the foreground repeatedly, hitting the 120 s limit | Must use `Start-Process` with `-RedirectStandardOutput` and poll the file. |
+| Left a tracked file staged | `tests/test_group_remote_wire_recordings.py` showed as `D ` in the index. The baseline receipt recorded **zero** staged files, so it was staged during this session by a registry producer. Unstaged with `git restore --staged`; the file remains deleted in the working tree and unreferenced. **Check `git diff --cached` before ending any session.** |
+| Left a work admission open | One `engineering-agent` admission remained open at session end. Closed. **Verify `my open admissions: 0` before ending any session.** |
+| Misread `census()` returning a dict and treating it as a list | Check the return shape before indexing. |
+| Reported "248 effect records silently excluded" as a possible finding | Retracted: all 248 carry `filesystem_mutation`; `stream_discovery` is diagnostic only. |
+| Added boundary rules for `repair-tools`/`census-attribution` | Reverted: contradicted `REPAIR_TOOLING_PATHS` and a test asserting the exclusion is not a directory prefix. |
+
+---
+
+## 4. Where the gate actually stands
+
+**Unresolved: 122.** Composition, measured live:
+
+| Cause | Count | What closes it |
+|---|---:|---|
+| `reviewed_stale` — pin exists, bytes drifted | 69 | source review + re-pin |
+| `delegation_owner_stale` | 6 | one owner-level acceptance |
+| `predicate_rejected` — pin matches but withheld | 39 | ownership decision |
+| `no_pin` — no review record | 8 | source review |
+
+**Gate findings: 325** (324 `mutating-producer` + 1 registry-stale). The gate is red because these
+122 producers are unclassified. It cannot be made green without reviewing them.
+
+**The 128 stale pins and the 122 unresolved are different populations.** Measured crosswalk:
+
+| | Count |
+|---|---:|
+| Stale pins | 128 |
+| Overlap with unresolved | 69 |
+| Stale pins that are **not** producers | **59** |
+| Unresolved without a stale pin | **53** |
+
+The 59 are files that carry a pin but declare **no effects** — `stream_discovery` is
+`unresolved_stream_receiver` / `unresolved_open_receiver` / `unresolved_open_mode`. A stale pin on a
+non-producer is inert. **Reviewing all 128 pins closes 69 producers, not 128.**
+
+---
+
+## 5. What genuinely remains — the full list
+
+### 5.1 Owner actions — 2
+
+| # | Action | Document | Blocks |
+|---|---|---|---|
+| 1 | **Enroll an Ed25519 signing key** | `PX_OS_1067_OWNER_SIGNER_ENROLLMENT_2026-11-08.md` | All 75 review-dependent producers. The trust policy has one signer scoped only to `provenance`; it cannot emit `human_approval`. |
+| 2 | **Sign the review manifest** | Produced in §5.2 | Re-pinning. A review record without an owner signature is not authority under D1. |
+
+**Item 1 is a key operation you must perform.** Generate the key, paste the public key into
+`policy-evidence-trust.json`, run the verification command. ~10 minutes.
+
+### 5.2 Agent work remaining — the 75 reviews
+
+This is the bulk. Under Option A you authorized me to perform the technical review.
+
+| Track | Count | Work |
+|---|---:|---|
+| **A — reachable history** | 39 | Diff reviewed vs current. 5 are line-ending-only (D4). |
+| **B — unreachable history** | 89 | Full fresh review of current source under **D3**. Record "historical comparison unavailable". |
+| **C — delegations** | 6 | Review `guarded_registry_projection.py` once; update six `owner_sha256` values. |
+
+**Overlap caution:** tracks A+B (128) and the 122 unresolved overlap on 69. Track C's 6 are inside
+the 69. **Do not sum them.**
+
+Priority order (largest substantive changes first, per the drift worklist):
+
+```
+runtime/operational_event_bus.py    165 lines
+runtime/file_lock.py                161 lines
+runtime/event_ledger.py             125 lines
+scripts/inventory/rehash_inventory_partitions.py  89 lines
+runtime/capability_scheduler.py      83 lines
+scripts/sanitize_tree.py             70 lines
+scripts/cleanup_python_caches.py     58 lines
+scripts/inventory/merge_inventory_partitions.py  58 lines
+```
+
+Tool: `scripts/report_custody_drift.py --json <path>` produces the full manifest.
+
+### 5.3 Ownership registrations — the D2 population (46 producers)
+
+| Group | Count | Status |
+|---|---:|---|
+| `pending_registration` | 17 groups → 28 memberships, **23 distinct producers** | Both `accountable_owner` and `owner_approval_event_id` are `null` in all 17 |
+| `pending_decision` | 3 groups | `configured-durable-state-migration`, `remote-provider-profile-state`, `delegated-persistent-mutation` |
+| `no_pin` with no custody contract | 7 | Includes `secure_publish.py`, `confined_output.py` |
+
+**The 12 already-registered groups need attention.** All cite
+`gap-event:PX-OPERATIONAL-GAPS-20260816:000000036534`, whose type is `card_annotated` by
+`codex-host`. The payload carries a real owner-decision note, but the **event type does not grant
+custody**. `validate_approval_event` now detects this when a resolver is supplied — it is opt-in, so
+nothing was retroactively invalidated. **Decide once how the 12 are re-attested.**
+
+### 5.4 Artifacts
+
+| Item | Status |
+|---|---|
+| Test-group index | **Done** — regenerated, 1,429 verified |
+| 4 line-ending fingerprints | **Partially done** — one duplicate removed; 4 remain needing a D4 normalization policy |
+| 99 inert fingerprints | Blocked on external artifacts or fresh review |
+| Dependency-graph route | Routing proof exists; needs owner acceptance (D6) |
+
+### 5.5 The 271 tracked deletions — **provenance still unverified**
+
+All 271 exported to `.tmp/recovery-workspace-2026-11-08/` with a hashed `MANIFEST.json`. The working
+tree was not modified.
+
+| Category | Count |
+|---|---:|
+| `.audit-handoff/` records | 184 |
+| `.px/preserved-skills` bytecode | 44 |
+| `docs/` documentation | 42 |
+| `REPAIR_HANDOFF.md` | 1 |
+
+**Zero Python source.** This retires the earlier concern about `px-os-1067-publish-registry.py` — it
+is an audit-handoff record, not product tooling.
+
+Deletions predate every session by 13+ days (`.px` and `docs` mtime = 2026-10-27). Reflog is clean.
+No preserved status snapshot marks these paths as deleted, so **provenance remains unverified**.
+Recommendation: recover into a commit whose message records that provenance is unknown.
+
+### 5.6 Certification sequence — not started
+
+`freeze → reconciliation → profile validation → validation → packaging → installation → certification`
+
+Blocked on §5.2 and §5.3 completing. Requires explicit owner authorization to close intake.
+
+### 5.7 Release rollout — not started
+
+Git integration (inventory, merge plan, approval), then VSIX build, clean-VS-Code install test, then
+explicit marketplace approval.
+
+---
+
+## 6. The critical path
+
+```
+YOU: enroll signer (10 min)
+  └─► 75 source reviews (agent, Option A)
+        └─► YOU: sign review manifest
+              └─► re-pin 69 producers → unresolved 122 → 46
+                    └─► 17 ownership registrations + 3 decisions
+                          └─► unresolved → 0, gate valid
+                                └─► YOU: close intake
+                                      └─► certification → Git → VSIX
+```
+
+**Only two items require your hands:** the signing key, and the manifest signature. Everything else
+is agent work under the authorization already given.
+
+---
+
+## 7. Commands that work on this host
+
+```powershell
+$repo = 'C:\Users\Ben\Documents\bootstrap_project\Pacify-X'
+$py   = 'C:\Users\Ben\AppData\Local\Programs\Python\Python311\python.exe'
+Set-Location $repo
+```
+
+**Never run the audit or census in the foreground — both exceed the 120 s tool limit.** Use:
+
+```powershell
+Start-Process -FilePath $py -ArgumentList '-B','.tmp\aud_run.py' `
+  -RedirectStandardOutput '.tmp\aud.out' -RedirectStandardError '.tmp\aud.err' -WindowStyle Hidden
+# then poll .tmp\aud.out in a separate call
+```
+
+Census: `.tmp\p0_crosswalk.py` (121→122 attribution, per-producer cause).
+Drift: `scripts\report_custody_drift.py --json <path>`.
+Ledger state: read `registry/operational_gap_ledger.jsonl` directly — **the published snapshot is a
+bounded projection and is not authoritative.**
+
+---
+
+## 8. Non-negotiable discipline
+
+- Do not re-pin a hash without a review that actually happened.
+- Do not widen a recognizer or a boundary rule to move a count.
+- Do not raise a limit or edit a test to make a red gate green.
+- Do not stage, commit, push, reset or clean the inherited dirty tree.
+- Do not close intake without explicit owner authorization.
+- **Inspect what a generator writes before running it** — this session destroyed 244 lines of
+  `PROJECT_MANAGEMENT.md` by not doing so.
+- Do not treat a regenerated registry as progress toward zero unresolved producers. It is not.
+
+---
+
+## 9. Bottom line
+
+**The registry layer is essentially finished** — 8 audit failures down to ~2, all seven registries
+regenerated through canonical producers, duplicate-logic eliminated, 278 unmapped surfaces cleared.
+
+**The producer layer is untouched at 122** because it requires 75 real source reviews, which is the
+work Option A authorizes and which has not yet started.
+
+Two things need you: a signing key, and a manifest signature. Neither takes more than minutes. The
+rest is review labour that can proceed continuously once the key exists.

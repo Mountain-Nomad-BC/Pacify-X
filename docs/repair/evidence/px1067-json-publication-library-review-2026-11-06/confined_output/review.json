@@ -1,0 +1,165 @@
+{
+  "producer": "runtime/confined_output.py",
+  "current_sha256": "e29379ea12beeff8b72cae0a2d3922e1fbf1b2737625d75d9e47ed83568f68b0",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "prior_package": "docs/repair/evidence/px1067-pass6-review-packages/custody-decision/runtime__confined_output/review.json",
+  "prior_recorded_sha256": "1a3fdd560aee8dfb98bdfcf6de51c1b2a9e61fbac325fdac3dc7bac2a332d63c",
+  "baseline_census": "px1067-pass7-final-census-2026-11-05.json",
+  "baseline_census_sha256": "8bb8af4eb276ff9e3dad83da34cde8fe946ead58aece6b0b48ca58e5acc9a354",
+  "baseline_membership_only_not_fresh_census": true,
+  "reason": "Publication safety repair; complete current source, imports and syntactic call candidates rebuilt. No custody approval or pin activation.",
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "from typing import Any, Mapping",
+    "from .secure_publish import atomic_write_bytes",
+    "from .json_io import bounded_json_text",
+    "from .archive_io import reject_path_links"
+  ],
+  "candidate_calls": [
+    {
+      "line": 38,
+      "expression": "Path(root).resolve()",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 39,
+      "expression": "Path(destination)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 49,
+      "expression": "original.resolve()",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 67,
+      "expression": "confined_path(root, destination, label=label)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 68,
+      "expression": "confined_path(root, source, label=\"move source\")",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 69,
+      "expression": "target.exists()",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 71,
+      "expression": "target.is_relative_to(origin)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 73,
+      "expression": "target.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 76,
+      "expression": "origin.rename(target)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 86,
+      "expression": "confined_path(root, destination, label=label)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 96,
+      "expression": "atomic_write_bytes(target, encoded)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 40,
+      "expression": "candidate.is_absolute()",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 46,
+      "expression": "reject_path_links(original)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 51,
+      "expression": "resolved.relative_to(root)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 55,
+      "expression": "ConfinementError(f\"{label} must be strictly below the repository root, not the root itself\")",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 66,
+      "expression": "Path(root).resolve()",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 70,
+      "expression": "ConfinementError(f\"{label} destination already exists: {target}\")",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 72,
+      "expression": "ConfinementError(f\"{label} destination must not be inside its source\")",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 91,
+      "expression": "text.encode(\"utf-8\")",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 38,
+      "expression": "Path(root)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 48,
+      "expression": "ConfinementError(f\"{label} must not contain symbolic links or junctions\")",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 53,
+      "expression": "ConfinementError(f\"{label} must stay inside the repository root: {resolved}\")",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 90,
+      "expression": "bounded_json_text(payload, max_bytes=MAX_PAYLOAD_BYTES - 1)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 93,
+      "expression": "ConfinementError(f\"{label} payload is not bounded valid JSON: {error}\")",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 66,
+      "expression": "Path(root)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 66,
+      "expression": "Path(__file__).resolve()",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 66,
+      "expression": "Path(__file__)",
+      "classification": "syntax only; reviewer must establish receiver, mode, destination and delegated effects"
+    }
+  ],
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "source_image": "current-source.bin",
+  "diff": "prior-to-current.diff"
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "px.producer-review-evidence/1.0",
+  "created_utc": "2026-11-23T19:40:00Z",
+  "gap_id": "PX-OS-1067",
+  "purpose": "Row-level review evidence re-pinning two drifted producer rows to their current bytes after the planned-mode pre-candidate hygiene repair (handoff §2, Option B).",
+  "producers": [
+    {
+      "path": "scripts/pre_candidate_hygiene.py",
+      "change": "Added the planned-mode branch to assess(): when artifact_sha256=='' and artifact_size==0 and the planned locator is absent, release_artifact_identity_result records planned=true with valid=null and the ready conjunction defers the artifact-identity check to the package stage owner's receipt. Focused regression tests added in tests/test_pre_candidate_hygiene.py (planned defers; issued mode still requires exact bytes; 14/14 pass).",
+      "classification": "exempt",
+      "reason": "declared_output_target",
+      "target_origin": ["caller_parameter:path"],
+      "sha256_after_change": "d2cd7e5a30e459dc7bd3be204ca84abe1fa86bd1c396d0e6cec6a0334fe8e747"
+    },
+    {
+      "path": "scripts/verify_repair_operations.py",
+      "change": "Active-revision-campaign binding fix (_repair_campaign_path) from the prior completion session; bytes unchanged this session but the previously published registry pin was stale relative to these current bytes.",
+      "classification": "exempt",
+      "reason": "declared_output_target",
+      "target_origin": ["caller_parameter:path"],
+      "sha256_after_change": "10ec8fcc32688fa29b5e1f789e4435e50caf073dcc23d77010bcb1381facc81f"
+    }
+  ],
+  "authority": "Owner decision 000000036823; re-qualification by the canonical declared-output-target predicate on current bytes; every write destination in both files is caller-directed.",
+  "note": "This row-level review is the custody evidence binding the refreshed pins in runtime/mutating_producer_custody_reviewed.py; the guarded publisher must republish registry/mutating_producers.json and the effect-surface projection before certification."
+}

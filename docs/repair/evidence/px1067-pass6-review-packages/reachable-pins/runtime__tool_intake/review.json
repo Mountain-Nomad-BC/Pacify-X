@@ -1,0 +1,58 @@
+{
+  "producer": "runtime/tool_intake.py",
+  "current_sha256": "0dda93efa8bfa9670e839aaaf119b30d97490b3ffcc6e6a7fd28548c670a9c8e",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "read_only_classifier",
+    "sha256": "ade2582cb7cd3551cce184ce4a4dd042bea0b75cbd7e75f2f0fbf6ffc398a22d"
+  },
+  "imports": [
+    "from .contracts import validate_instance",
+    "from .file_lock import FileLock",
+    "from .json_io import decode_json_object, read_bounded_bytes",
+    "from .wal_transaction import BytesArtifact, JsonArtifact, JsonWal",
+    "from __future__ import annotations",
+    "from datetime import datetime, timezone",
+    "from pathlib import Path",
+    "from typing import Any, Callable, Iterable",
+    "import hashlib",
+    "import json",
+    "import os",
+    "import re",
+    "import shutil",
+    "import subprocess"
+  ],
+  "candidate_calls": [
+    {
+      "line": 217,
+      "expression": "relative.replace(\"/\", \"-\").replace(\".\", \"-\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 217,
+      "expression": "relative.replace(\"/\", \"-\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 380,
+      "expression": "target_root.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "reachable-pins/runtime__tool_intake",
+  "reviewed_revision": "9e4f7d2b2b85b46c3db666d837f0a959ad3b237b",
+  "reviewed_sha256": "ade2582cb7cd3551cce184ce4a4dd042bea0b75cbd7e75f2f0fbf6ffc398a22d",
+  "reviewed_blob_exact": true,
+  "diff_sha256": "6878335278d6d98dc0a0029d4b2f91a51d0befbeda94bc133563629760f033ac",
+  "lf_normalized_equal": false,
+  "in_retained_unresolved_set": true
+}

@@ -1,0 +1,49 @@
+{
+  "producer": "runtime/release_repository_context.py",
+  "current_sha256": "60f0168f75859af785bc7a0600335940b4b693852daf7e7ffb17d361752199eb",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "read_only_probe",
+    "sha256": "a55fd2adef818aeaaa7289307f79a6e8886d46b9e04dcdc82466afbd2d0b1c27"
+  },
+  "imports": [
+    "from .archive_io import portable_member_name, reject_path_links, read_stream_bytes",
+    "from .archive_io import reject_path_links",
+    "from .json_io import read_bounded_bytes",
+    "from .plan_registry import _planning_object",
+    "from .plan_registry import _planning_object, _require_current_campaign, requirement_report",
+    "from .release_campaign import release_state_relative",
+    "from .release_campaign import release_state_relative, release_campaign_status",
+    "from .source_freeze import read_freeze",
+    "from .source_freeze import read_freeze, verify_freeze",
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "from typing import Any",
+    "import hashlib",
+    "import zipfile"
+  ],
+  "candidate_calls": [
+    {
+      "line": 56,
+      "expression": "archive.open(\"rb\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 69,
+      "expression": "bundle.open(info)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/runtime__release_repository_context",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

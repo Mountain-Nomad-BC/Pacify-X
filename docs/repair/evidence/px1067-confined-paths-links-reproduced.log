@@ -1,0 +1,74 @@
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+__________ test_internal_links_are_refused_before_publication[file] ___________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-isfbdf_v/pytest-of-Ben/pytest-0/test_internal_links_are_refuse0')
+kind = 'file'
+
+    @pytest.mark.parametrize("kind", ["file", "directory", "dangling"])
+    def test_internal_links_are_refused_before_publication(tmp_path, kind):
+        target = tmp_path / "retained.json"
+        target.write_bytes(b"retained")
+        link = tmp_path / "linked"
+        if kind == "directory":
+            directory = tmp_path / "retained"
+            directory.mkdir()
+            link.symlink_to(directory, target_is_directory=True)
+            destination = link / "new.json"
+        else:
+            link.symlink_to(target if kind == "file" else tmp_path / "missing.json")
+            destination = link
+>       with pytest.raises(ConfinementError):
+E       Failed: DID NOT RAISE ConfinementError
+
+tests\test_confined_output.py:132: Failed
+________ test_internal_links_are_refused_before_publication[directory] ________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-isfbdf_v/pytest-of-Ben/pytest-0/test_internal_links_are_refuse1')
+kind = 'directory'
+
+    @pytest.mark.parametrize("kind", ["file", "directory", "dangling"])
+    def test_internal_links_are_refused_before_publication(tmp_path, kind):
+        target = tmp_path / "retained.json"
+        target.write_bytes(b"retained")
+        link = tmp_path / "linked"
+        if kind == "directory":
+            directory = tmp_path / "retained"
+            directory.mkdir()
+            link.symlink_to(directory, target_is_directory=True)
+            destination = link / "new.json"
+        else:
+            link.symlink_to(target if kind == "file" else tmp_path / "missing.json")
+            destination = link
+>       with pytest.raises(ConfinementError):
+E       Failed: DID NOT RAISE ConfinementError
+
+tests\test_confined_output.py:132: Failed
+________ test_internal_links_are_refused_before_publication[dangling] _________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-isfbdf_v/pytest-of-Ben/pytest-0/test_internal_links_are_refuse2')
+kind = 'dangling'
+
+    @pytest.mark.parametrize("kind", ["file", "directory", "dangling"])
+    def test_internal_links_are_refused_before_publication(tmp_path, kind):
+        target = tmp_path / "retained.json"
+        target.write_bytes(b"retained")
+        link = tmp_path / "linked"
+        if kind == "directory":
+            directory = tmp_path / "retained"
+            directory.mkdir()
+            link.symlink_to(directory, target_is_directory=True)
+            destination = link / "new.json"
+        else:
+            link.symlink_to(target if kind == "file" else tmp_path / "missing.json")
+            destination = link
+>       with pytest.raises(ConfinementError):
+E       Failed: DID NOT RAISE ConfinementError
+
+tests\test_confined_output.py:132: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_confined_output.py::test_internal_links_are_refused_before_publication[file]
+FAILED tests/test_confined_output.py::test_internal_links_are_refused_before_publication[directory]
+FAILED tests/test_confined_output.py::test_internal_links_are_refused_before_publication[dangling]
+3 failed, 11 deselected in 0.28s
+

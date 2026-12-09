@@ -1,0 +1,50 @@
+{
+  "candidate_records": 1709,
+  "published_records": 1708,
+  "deterministic": true,
+  "candidate_sha256": "1a1e97ed56ced4a65a7a23abe542a01328d8bd96040bf3458b7cee30b727610f",
+  "duplicate_ids": [
+    "0b32998f9ef44f3f03b9",
+    "31863362d289730d83f6",
+    "3af6697c15e81f6776b5",
+    "5b3b15b781bc35084147",
+    "65c31f06e67c566486ae",
+    "6c7f3d3ec6bcc67d0983",
+    "7991e03ccfe9549f815b",
+    "7d61eb7c1405ee337238",
+    "a29ab5267c576402c717",
+    "ba6b10803b203bd7e832",
+    "d45bb2f38a1708a82609",
+    "df3a0ff63683ed36878f",
+    "e4b74e676363012bb160",
+    "e5113e49ead54dedccc5",
+    "ea59ce2edc8089cb75e0",
+    "ec589f0ec71d3a71fc9a",
+    "f577b3e684c808ccd922"
+  ],
+  "added": 2,
+  "removed": 1,
+  "changed": 0,
+  "added_detail": [
+    {
+      "path": "runtime/declared_output_target.py",
+      "line": 176,
+      "call": "replace"
+    },
+    {
+      "path": "runtime/mutating_producer_registry.py",
+      "line": 382,
+      "call": "publish_guarded_registry_projection"
+    }
+  ],
+  "removed_detail": [
+    {
+      "path": "runtime/mutating_producer_registry.py",
+      "line": 360,
+      "call": "publish_guarded_registry_projection"
+    }
+  ],
+  "changed_detail": [],
+  "records_without_policy_file": [],
+  "records_without_timeout_where_process": []
+}

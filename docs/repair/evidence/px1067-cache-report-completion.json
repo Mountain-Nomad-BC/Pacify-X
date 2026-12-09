@@ -1,0 +1,28 @@
+{
+  "repair": "Cleanup CLI reports now use the selected project boundary. Invalid report destinations are rejected before --apply moves any cache. Three regression failures reproduced before repair; 25 relevant tests pass afterward.",
+  "proofs": {
+    "reproduced": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-cache-report\\cleanup-receipts\\process-4824b29b831d459ebe6f075ebda9d738.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-91j7sxft",
+      "log_sha256": "8f9f79117296eda1d34586b8c8a5505ddf60258f3af89f7a6df6eb3c38f4e9a7"
+    },
+    "repaired": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-cache-report\\cleanup-receipts\\process-1d39adcef6de465981baeb8a62bfa63a.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-6ev4tj9t",
+      "log_sha256": "20c7fbc4bffe0cd0db05a18b36954772df3ad73733492903011187b4e7f701dd"
+    }
+  },
+  "source_sha256": {
+    "scripts/cleanup_python_caches.py": "caf501566bbe86b50ac1d126a6d75a8f6bcae7de70933a9235a57a463578f6ba",
+    "tests/test_cache_quarantine.py": "89409c8c45d37bb2c05ef9478631e257a9c05fadb87e24b6554c392385e884cd"
+  },
+  "control_plane_changed": false,
+  "new_section_gate_run": false,
+  "limits": "Focused utility repair only; earlier native section receipt predates this source change. No grant/fingerprint refresh, custody approval, census, stage, commit or release acceptance."
+}

@@ -1,0 +1,159 @@
+FFFFF                                                                    [100%]
+================================== FAILURES ===================================
+________ test_equal_source_does_not_imply_recoverable_archive[missing] ________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-4oqz7m0j/pytest-of-Ben/pytest-0/test_equal_source_does_not_imp0')
+damage = 'missing'
+
+    @pytest.mark.parametrize('damage', ['missing', 'tampered', 'wrong-inventory', 'wrong-payload'])
+    def test_equal_source_does_not_imply_recoverable_archive(tmp_path, damage):
+        root = _tiny_repo(tmp_path)
+        receipt = freeze_source(root, freeze_id='rollback-fixture').receipt
+        archive = root / receipt['archive']['path']
+        if damage == 'missing':
+            archive.rename(archive.with_suffix('.retained-unavailable'))
+        elif damage == 'tampered':
+            archive.write_bytes(archive.read_bytes() + b'tampered')
+        else:
+            with zipfile.ZipFile(archive) as original:
+                contents = {name: original.read(name) for name in original.namelist()}
+            with zipfile.ZipFile(archive, 'w') as changed:
+                for name, data in contents.items():
+                    if damage == 'wrong-inventory' and name == 'runtime/a.py':
+                        continue
+                    changed.writestr(name, b'A = 9\n' if damage == 'wrong-payload' and name == 'runtime/a.py' else data)
+            receipt['archive']['sha256'] = hashlib.sha256(archive.read_bytes()).hexdigest()
+            receipt['archive']['byte_size'] = archive.stat().st_size
+            receipt.pop('receipt_sha256')
+            receipt['receipt_sha256'] = _digest(receipt)
+            (root / 'registry/source_freeze.json').write_text(json.dumps(receipt))
+        report = verify_freeze(root)
+        assert report['valid'] is True  # Preserve the existing equality API.
+>       assert report['source_identity_equal'] is True
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'source_identity_equal'
+
+tests\test_source_freeze_rollback.py:36: KeyError
+_______ test_equal_source_does_not_imply_recoverable_archive[tampered] ________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-4oqz7m0j/pytest-of-Ben/pytest-0/test_equal_source_does_not_imp1')
+damage = 'tampered'
+
+    @pytest.mark.parametrize('damage', ['missing', 'tampered', 'wrong-inventory', 'wrong-payload'])
+    def test_equal_source_does_not_imply_recoverable_archive(tmp_path, damage):
+        root = _tiny_repo(tmp_path)
+        receipt = freeze_source(root, freeze_id='rollback-fixture').receipt
+        archive = root / receipt['archive']['path']
+        if damage == 'missing':
+            archive.rename(archive.with_suffix('.retained-unavailable'))
+        elif damage == 'tampered':
+            archive.write_bytes(archive.read_bytes() + b'tampered')
+        else:
+            with zipfile.ZipFile(archive) as original:
+                contents = {name: original.read(name) for name in original.namelist()}
+            with zipfile.ZipFile(archive, 'w') as changed:
+                for name, data in contents.items():
+                    if damage == 'wrong-inventory' and name == 'runtime/a.py':
+                        continue
+                    changed.writestr(name, b'A = 9\n' if damage == 'wrong-payload' and name == 'runtime/a.py' else data)
+            receipt['archive']['sha256'] = hashlib.sha256(archive.read_bytes()).hexdigest()
+            receipt['archive']['byte_size'] = archive.stat().st_size
+            receipt.pop('receipt_sha256')
+            receipt['receipt_sha256'] = _digest(receipt)
+            (root / 'registry/source_freeze.json').write_text(json.dumps(receipt))
+        report = verify_freeze(root)
+        assert report['valid'] is True  # Preserve the existing equality API.
+>       assert report['source_identity_equal'] is True
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'source_identity_equal'
+
+tests\test_source_freeze_rollback.py:36: KeyError
+____ test_equal_source_does_not_imply_recoverable_archive[wrong-inventory] ____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-4oqz7m0j/pytest-of-Ben/pytest-0/test_equal_source_does_not_imp2')
+damage = 'wrong-inventory'
+
+    @pytest.mark.parametrize('damage', ['missing', 'tampered', 'wrong-inventory', 'wrong-payload'])
+    def test_equal_source_does_not_imply_recoverable_archive(tmp_path, damage):
+        root = _tiny_repo(tmp_path)
+        receipt = freeze_source(root, freeze_id='rollback-fixture').receipt
+        archive = root / receipt['archive']['path']
+        if damage == 'missing':
+            archive.rename(archive.with_suffix('.retained-unavailable'))
+        elif damage == 'tampered':
+            archive.write_bytes(archive.read_bytes() + b'tampered')
+        else:
+            with zipfile.ZipFile(archive) as original:
+                contents = {name: original.read(name) for name in original.namelist()}
+            with zipfile.ZipFile(archive, 'w') as changed:
+                for name, data in contents.items():
+                    if damage == 'wrong-inventory' and name == 'runtime/a.py':
+                        continue
+                    changed.writestr(name, b'A = 9\n' if damage == 'wrong-payload' and name == 'runtime/a.py' else data)
+            receipt['archive']['sha256'] = hashlib.sha256(archive.read_bytes()).hexdigest()
+            receipt['archive']['byte_size'] = archive.stat().st_size
+            receipt.pop('receipt_sha256')
+            receipt['receipt_sha256'] = _digest(receipt)
+            (root / 'registry/source_freeze.json').write_text(json.dumps(receipt))
+        report = verify_freeze(root)
+        assert report['valid'] is True  # Preserve the existing equality API.
+>       assert report['source_identity_equal'] is True
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'source_identity_equal'
+
+tests\test_source_freeze_rollback.py:36: KeyError
+_____ test_equal_source_does_not_imply_recoverable_archive[wrong-payload] _____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-4oqz7m0j/pytest-of-Ben/pytest-0/test_equal_source_does_not_imp3')
+damage = 'wrong-payload'
+
+    @pytest.mark.parametrize('damage', ['missing', 'tampered', 'wrong-inventory', 'wrong-payload'])
+    def test_equal_source_does_not_imply_recoverable_archive(tmp_path, damage):
+        root = _tiny_repo(tmp_path)
+        receipt = freeze_source(root, freeze_id='rollback-fixture').receipt
+        archive = root / receipt['archive']['path']
+        if damage == 'missing':
+            archive.rename(archive.with_suffix('.retained-unavailable'))
+        elif damage == 'tampered':
+            archive.write_bytes(archive.read_bytes() + b'tampered')
+        else:
+            with zipfile.ZipFile(archive) as original:
+                contents = {name: original.read(name) for name in original.namelist()}
+            with zipfile.ZipFile(archive, 'w') as changed:
+                for name, data in contents.items():
+                    if damage == 'wrong-inventory' and name == 'runtime/a.py':
+                        continue
+                    changed.writestr(name, b'A = 9\n' if damage == 'wrong-payload' and name == 'runtime/a.py' else data)
+            receipt['archive']['sha256'] = hashlib.sha256(archive.read_bytes()).hexdigest()
+            receipt['archive']['byte_size'] = archive.stat().st_size
+            receipt.pop('receipt_sha256')
+            receipt['receipt_sha256'] = _digest(receipt)
+            (root / 'registry/source_freeze.json').write_text(json.dumps(receipt))
+        report = verify_freeze(root)
+        assert report['valid'] is True  # Preserve the existing equality API.
+>       assert report['source_identity_equal'] is True
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'source_identity_equal'
+
+tests\test_source_freeze_rollback.py:36: KeyError
+___________ test_valid_archive_remains_recoverable_after_live_drift ___________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-4oqz7m0j/pytest-of-Ben/pytest-0/test_valid_archive_remains_rec0')
+
+    def test_valid_archive_remains_recoverable_after_live_drift(tmp_path):
+        root = _tiny_repo(tmp_path)
+        freeze_source(root, freeze_id='rollback-positive')
+        report = verify_freeze(root)
+>       assert report['source_identity_equal'] is True
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'source_identity_equal'
+
+tests\test_source_freeze_rollback.py:47: KeyError
+=========================== short test summary info ===========================
+FAILED tests/test_source_freeze_rollback.py::test_equal_source_does_not_imply_recoverable_archive[missing]
+FAILED tests/test_source_freeze_rollback.py::test_equal_source_does_not_imply_recoverable_archive[tampered]
+FAILED tests/test_source_freeze_rollback.py::test_equal_source_does_not_imply_recoverable_archive[wrong-inventory]
+FAILED tests/test_source_freeze_rollback.py::test_equal_source_does_not_imply_recoverable_archive[wrong-payload]
+FAILED tests/test_source_freeze_rollback.py::test_valid_archive_remains_recoverable_after_live_drift
+5 failed in 0.57s
+

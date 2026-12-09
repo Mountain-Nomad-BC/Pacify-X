@@ -1,0 +1,58 @@
+F....................................................................... [ 90%]
+........                                                                 [100%]
+================================== FAILURES ===================================
+__ test_vscode_cli_resolves_wrapper_selected_version_not_arbitrary_directory __
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-qmvov_y6/pytest-of-Ben/pytest-0/test_vscode_cli_resolves_wrapp0')
+
+    def test_vscode_cli_resolves_wrapper_selected_version_not_arbitrary_directory(tmp_path):
+        from scripts.run_release_stage_owner import vscode_cli_entrypoint
+        executable = tmp_path / "Code.exe"
+        executable.write_bytes(b"fixture")
+        (tmp_path / "bin").mkdir()
+        wrapper = tmp_path / "bin/code.cmd"
+        wrapper.write_text('@echo off\n"%~dp0..\\Code.exe" "%~dp0..\\a717861c07\\resources\\app\\out\\cli.js" %*\n')
+        for version in ("a717861c07", "69047191fc"):
+            cli = tmp_path / version / "resources/app/out/cli.js"
+            cli.parent.mkdir(parents=True)
+            cli.write_text("fixture")
+        selected = tmp_path / "a717861c07/resources/app/out/cli.js"
+        assert vscode_cli_entrypoint(executable) == selected
+        import os
+        if os.name == "nt":
+            from dataclasses import replace
+            from runtime.release_process_custody import assert_release_command_argv, release_command_effects
+            from scripts.run_release_stage_owner import vscode_cli_argv
+            from runtime.release_source_identity import release_private_installation_relative
+>           config = replace(fixture(tmp_path / "project", "install"), code_command=executable)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_release_stage_owner.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_release_stage_owner.py:138: in fixture
+    artifact.write_bytes(b"artifact")
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1067: in write_bytes
+    with self.open(mode='wb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-qmvov_y6/pytest-of-Ben/pytest-0/test_vscode_cli_resolves_wrapp0/project/candidate.vsix')
+mode = 'wb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-qmvov_y6\\pytest-of-Ben\\pytest-0\\test_vscode_cli_resolves_wrapp0\\project\\candidate.vsix'
+
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1044: FileNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/test_release_stage_owner.py::test_vscode_cli_resolves_wrapper_selected_version_not_arbitrary_directory
+1 failed, 79 passed in 27.48s
+

@@ -1,0 +1,26 @@
+{
+  "gap_id": "PX-OS-1067",
+  "session_id": "day1-replace-reevaluation-20261101",
+  "authority": "Owner instruction to proceed. Scope: re-evaluate the four str.replace producers under the corrected discovery contract and repair any demonstrated defect; recommendation step 1 of the delegation design.",
+  "checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036469",
+  "expires_utc": "2026-11-04T06:06:22Z",
+  "expected_effect": "The four producers are settled on evidence: either they are no longer producers, or their remaining effect is a genuine mutation that stays in the census.",
+  "rollback": "Revert the isoformat admission in _pure_string_replace_resolver and its four tests. No classification, registry or policy change is part of this session.",
+  "effect_scopes": [
+    {"effect": "read", "scope": ["C:/Users/Ben/Documents/bootstrap_project/Pacify-X"]},
+    {"effect": "write", "scope": [
+      "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/runtime/effect_surface.py",
+      "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/tests/test_effect_surface.py",
+      "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair/evidence"
+    ]},
+    {"effect": "execute", "scope": [
+      "Demonstrated str.replace isoformat defect repair with regression tests, census delta verification, ledger annotation, checkpoint and close; no producer classification, no registry publication, no policy registration, no commit/stage/push/merge/reset, no certification"
+    ]}
+  ],
+  "evidence": [
+    {
+      "claim": "All four flagged producers still appeared as mutating producers under the corrected discovery, so the earlier claim that the str.replace hardening had cleared them was wrong.",
+      "reference": "docs/repair/evidence/day1-replace-reeval.json"
+    }
+  ]
+}

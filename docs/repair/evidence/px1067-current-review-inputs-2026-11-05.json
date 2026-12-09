@@ -1,0 +1,138 @@
+{
+  "purpose": "Current review input snapshot only. Recorded authority rows remain historical. No approval, grant, reviewed fingerprint or registry entry is updated by this evidence.",
+  "supersedes_for_current_bytes": ".tmp/px1067-utility-publish/review-inputs.json",
+  "records": [
+    {
+      "producer": "scripts/build_artifact_reachability.py",
+      "current_source_sha256": "a1d905a0d884affa295948508d753ed231fc91a911d97d58da17412005698b76",
+      "recorded_review": {
+        "call_locations": [
+          21
+        ],
+        "owner": "runtime/guarded_registry_projection.py",
+        "owner_sha256": "98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c",
+        "source_sha256": "a1d905a0d884affa295948508d753ed231fc91a911d97d58da17412005698b76"
+      },
+      "current_owner_sha256": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+      "status": "pending_independent_review_not_approved"
+    },
+    {
+      "producer": "scripts/build_historical_external_references.py",
+      "current_source_sha256": "fb583ff40ff155c728af7c685a524fd44d17b7a057bdc8a0162457a686930d27",
+      "recorded_review": {
+        "call_locations": [
+          31
+        ],
+        "owner": "runtime/guarded_registry_projection.py",
+        "owner_sha256": "98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c",
+        "source_sha256": "fb583ff40ff155c728af7c685a524fd44d17b7a057bdc8a0162457a686930d27"
+      },
+      "current_owner_sha256": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+      "status": "pending_independent_review_not_approved"
+    },
+    {
+      "producer": "scripts/build_provider_route_index.py",
+      "current_source_sha256": "3d227a9b80adc93ce8581bc035a1bccb62acfe7b2feb747ba4cf08f0b14ba818",
+      "recorded_review": {
+        "call_locations": [
+          22
+        ],
+        "owner": "runtime/guarded_registry_projection.py",
+        "owner_sha256": "98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c",
+        "source_sha256": "3d227a9b80adc93ce8581bc035a1bccb62acfe7b2feb747ba4cf08f0b14ba818"
+      },
+      "current_owner_sha256": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+      "status": "pending_independent_review_not_approved"
+    },
+    {
+      "producer": "scripts/build_python_surface_ownership.py",
+      "current_source_sha256": "e8203fa077667e01345d396e436d98b10f9c86c0c835963f98c11596b9975bd1",
+      "recorded_review": {
+        "call_locations": [
+          34
+        ],
+        "owner": "runtime/guarded_registry_projection.py",
+        "owner_sha256": "98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c",
+        "source_sha256": "e8203fa077667e01345d396e436d98b10f9c86c0c835963f98c11596b9975bd1"
+      },
+      "current_owner_sha256": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+      "status": "pending_independent_review_not_approved"
+    },
+    {
+      "producer": "scripts/build_registry_envelope_inventory.py",
+      "current_source_sha256": "ad54d8bc0b703b1adbd11ba61accda868d584c97dbdc3dd78ee7aab30638ef58",
+      "recorded_review": {
+        "call_locations": [
+          459
+        ],
+        "owner": "runtime/guarded_registry_projection.py",
+        "owner_sha256": "98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c",
+        "source_sha256": "ad54d8bc0b703b1adbd11ba61accda868d584c97dbdc3dd78ee7aab30638ef58"
+      },
+      "current_owner_sha256": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+      "status": "pending_independent_review_not_approved"
+    },
+    {
+      "producer": "scripts/build_test_group_index.py",
+      "current_source_sha256": "3358a43e48c956f6af7570c153533969353265ed8bfb36abc71d247b2708afc4",
+      "recorded_review": {
+        "call_locations": [
+          25
+        ],
+        "owner": "runtime/guarded_registry_projection.py",
+        "owner_sha256": "98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c",
+        "source_sha256": "3358a43e48c956f6af7570c153533969353265ed8bfb36abc71d247b2708afc4"
+      },
+      "current_owner_sha256": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+      "status": "pending_independent_review_not_approved"
+    },
+    {
+      "producer": "scripts/cleanup_python_caches.py",
+      "current_source_sha256": "b03ff51ddffe5b30ff02b0df67523a550e96af60e38d193f3dc5b46314653631",
+      "recorded_grant": {
+        "deletion_authorized": false,
+        "granted_at": "2026-11-03",
+        "granted_by": "owner decision 2026-11-03",
+        "producer": "scripts/cleanup_python_caches.py",
+        "root": "REPOSITORY_ROOT",
+        "scope": "Every caller-directed destination this producer publishes, confined to the repository root and published atomically.",
+        "source_sha256": "fabaa7fd05c0e9863ff6cf8fcd5d2d6925fee083d2ffacd79405a5ef068a1469",
+        "status": "active",
+        "write_class": "caller_directed_report"
+      },
+      "status": "pending_independent_review_not_approved"
+    },
+    {
+      "producer": "scripts/inventory/rehash_inventory_partitions.py",
+      "recorded_grant": {
+        "deletion_authorized": false,
+        "granted_at": "2026-11-03",
+        "granted_by": "owner decision 2026-11-03",
+        "producer": "scripts/inventory/rehash_inventory_partitions.py",
+        "root": "REPOSITORY_ROOT",
+        "scope": "Every caller-directed destination this producer publishes, confined to the repository root and published atomically.",
+        "source_sha256": "3fb78fe5a7fc925d4dc2cb3fb4dface0424274455b4904bf5f1286cfa2ee5cc6",
+        "status": "active",
+        "write_class": "caller_directed_report"
+      },
+      "status": "pending_independent_review_not_approved",
+      "current_source_sha256": "d0b08aec76e1d76e1db4e78e84b4a1cf12e73c4d3254235181bec8df615dc306"
+    }
+  ],
+  "dependency_sha256": {
+    "runtime/confined_output.py": "1a3fdd560aee8dfb98bdfcf6de51c1b2a9e61fbac325fdac3dc7bac2a332d63c",
+    "runtime/secure_publish.py": "e9de12bcad2806f7d848d2da378be77634ea77e3da1171685bb8d9929af6e78c",
+    "runtime/archive_io.py": "8c631d02d76b72897e90bb108e31aa7da5224449e38abbbd623b77d955a24c62",
+    "runtime/bounded_walk.py": "98090f9580a55f315d99231cd35dfb3fd1185bcfc115bbd911855d3f224be9d6",
+    "runtime/repository_scope.py": "35ed4f36b32eb7748be31decd0a43b0976c765fdcb20dc8278439980fefd7436",
+    "runtime/guarded_registry_projection.py": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+    "policies/artifact-preservation.json": "9374601a259beb58f701f860faf2f1c6fb56896ee48e86610aae706cf6f1ec40",
+    "registry/producer_output_roots.json": "b2d820aaa754f000951b2aa559dcad638dc90ee3d32493d31914586fa8cb5144"
+  },
+  "observations": [
+    "docs/repair/evidence/px1067-cleanup-current-observation-2026-11-05.json",
+    "docs/repair/evidence/px1067-inventory-current-observation-2026-11-05.json"
+  ],
+  "runtime_verification": "docs/repair/evidence/px1067-confined-paths-completion-2026-11-05.json",
+  "reviewer_required": true
+}

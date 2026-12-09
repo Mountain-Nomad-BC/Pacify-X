@@ -1,0 +1,21 @@
+{
+  "schema_version": "px.producer-source-review/1.0",
+  "recorded_utc": "2026-11-21T05:12:26.2719051Z",
+  "path": "runtime/execution_context.py",
+  "reviewer": "engineering-agent",
+  "review_kind": "exact_historical_differential",
+  "historical_revision": "f7e8fd940215a1f61b72e47d2ddcadf933d2e10b",
+  "historical_sha256": "977df7db44776bb0c2858cbf6d98577778fdfc909b3a0703c2fc4c7283893a28",
+  "source_sha256": "9c88b186c118de0dc8c3b75cd893aff344badfc529df65257abc0610cfb0b747",
+  "change_summary": "Reviewed the complete 20-line addition and 1-line removal. Native task owner, task identity, and positive bounded revision are paired and validated; owner IDs require canonical UUID4 form. These optional fields are omitted from serialized legacy contexts when absent, preserving their prior field set and digest.",
+  "classification_assessment": "The context carries lease/intent identifiers and native task identity but explicitly grants no authority and performs no mutation. The added fields are typed identity bindings, not authorization proofs.",
+  "validation": {
+    "python": "3.14.10",
+    "command": "python -m pytest tests/test_execution_context.py tests/test_execution_context_parity.py tests/test_native_bridge_owner.py -q",
+    "result": "29 passed",
+    "environment_note": "The first invocation lacked TMPDIR and 18 native-bridge fixtures failed during setup. Rerunning with TMPDIR set to the admitted repository .tmp directory passed all tests."
+  },
+  "status": "differential_review_complete_owner_acceptance_pending",
+  "owner_approval": false,
+  "pin_updated": false
+}

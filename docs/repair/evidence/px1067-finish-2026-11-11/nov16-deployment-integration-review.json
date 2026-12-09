@@ -1,0 +1,71 @@
+{
+  "recorded_utc": "2026-11-16T15:10:54.032901+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036751",
+  "checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036752",
+  "review_scope": "Independent read-only diagnosis; no implementation, card closure or owner acceptance.",
+  "archive": {
+    "reviewer": "/root/review_deployment_path",
+    "hypothesis": "Repeated ancestor metadata initially suspected; measured timing does not establish a performance defect.",
+    "isolated_run": "nov16-source-archive-timing-isolated",
+    "valid": true,
+    "files": 14908,
+    "uncompressed_bytes": 313115414,
+    "total_seconds": 15.1413807,
+    "guard_seconds": 5.7027884,
+    "guard_calls": 29817,
+    "tar_seconds": 0.7171306,
+    "existing_deadline_seconds": 120,
+    "production_source_changed": false,
+    "earlier_runs": [
+      "nov16-source-export-after-custody retained a genuine capture deadline failure.",
+      "nov16-source-archive-timing correctly refused concurrent inventory change caused by overlapping gate evidence publication."
+    ],
+    "limits": [
+      "Earlier transient deadline remains unexplained.",
+      "Existing stat/read_bytes growth bound and final archive inspection deadline deserve separate causal review; not changed or claimed repaired."
+    ]
+  },
+  "native_pool": {
+    "reviewer": "/root/review_memory_query",
+    "status": "UNFIXED",
+    "evidence": "nov16-independent-native-pool-reopen-test_native_pool_reopen.source.txt",
+    "required_design": [
+      "One canonical lifetime FileLock per router session/resource, with durable owner epoch.",
+      "Initial inventory reconciliation cannot replace lifetime coordination. Unclosed epoch cannot be adopted with fictional empty leases.",
+      "Fence pool mutations and native load/unload/stop/recovery APIs.",
+      "Use private owner-bound callbacks; FileLock is non-reentrant even on same thread.",
+      "Clean close requires no active leases and verified native unload; stale wrapper refuses all operations.",
+      "Owner death requires physically verified router teardown and fresh session unless durable lease recovery exists."
+    ]
+  },
+  "mesh": {
+    "reviewer": "/root/review_mesh_freeze",
+    "production_sendMeshTurn_caller": false,
+    "existing_production_path": "Saved prepared-plan reference -> agentConsoleView -> extension.js workflow owner resolution -> single-use signed approval -> native execute-plan-owner.",
+    "policy": "Do not add arbitrary UI branches, placements, provider permissions or approval claims.",
+    "status": "023/037/038 component repairs approved; legacy JavaScript mesh production and installed UI acceptance NOT VERIFIED.",
+    "remaining": [
+      "Native branch scheduling, budget settlement and process closure.",
+      "Task/run-bound retained convergence projection consumed by normal UI."
+    ]
+  },
+  "095_follow_on": {
+    "reviewer": "/root/review_memory_query",
+    "status": "Residual canonical state inconsistency remains after stable-control component repair.",
+    "required": [
+      "Use canonical durable state constants; succeeded/queued/finalizing are passive inputs.",
+      "Canonical failed propagation; cancellation ahead of failure ahead of pause.",
+      "Terminal states never resurrect; do not resume paused/interrupted to fail them.",
+      "Adoption is desired control, not proof of executed durable transition; unsupported transitions explicit.",
+      "Remove local fallback only with fail-closed unreadable or malformed custody handling."
+    ],
+    "validation_needed": [
+      "Every durable state and mixed precedence.",
+      "Failed child actual group, sibling suppression, capacity cleanup and reopen.",
+      "Malformed state/read custody failure."
+    ]
+  },
+  "owner_packet_unsigned_unapplied": true,
+  "deployed": false,
+  "certified": false
+}

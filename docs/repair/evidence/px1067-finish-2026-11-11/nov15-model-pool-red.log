@@ -1,0 +1,132 @@
+FFFFFF                                                                   [100%]
+================================== FAILURES ===================================
+_ test_uncertain_router_inventory_cannot_release_exclusive_occupancy[unknown] _
+
+observation = 'unknown'
+
+    @pytest.mark.parametrize("observation", ["unknown", "missing"])
+    def test_uncertain_router_inventory_cannot_release_exclusive_occupancy(observation):
+        pool, states, _ = _pool((_spec("a", exclusive="heavy"), _spec("b", exclusive="heavy")))
+        pool.ensure_loaded("a", supplied_authority=True)
+        if observation == "unknown":
+            states["a"] = "unknown"
+        else:
+            states.pop("a")
+        states["b"] = "unloaded"
+        pool.reconcile()
+>       with pytest.raises(RuntimeError, match="exclusive"):
+E       Failed: DID NOT RAISE RuntimeError
+
+tests\test_model_pool.py:61: Failed
+_ test_uncertain_router_inventory_cannot_release_exclusive_occupancy[missing] _
+
+observation = 'missing'
+
+    @pytest.mark.parametrize("observation", ["unknown", "missing"])
+    def test_uncertain_router_inventory_cannot_release_exclusive_occupancy(observation):
+        pool, states, _ = _pool((_spec("a", exclusive="heavy"), _spec("b", exclusive="heavy")))
+        pool.ensure_loaded("a", supplied_authority=True)
+        if observation == "unknown":
+            states["a"] = "unknown"
+        else:
+            states.pop("a")
+        states["b"] = "unloaded"
+        pool.reconcile()
+>       with pytest.raises(RuntimeError, match="exclusive"):
+E       Failed: DID NOT RAISE RuntimeError
+
+tests\test_model_pool.py:61: Failed
+_ test_load_request_event_failure_rolls_back_before_host_callback_and_allows_retry _
+
+    def test_load_request_event_failure_rolls_back_before_host_callback_and_allows_retry():
+        pool, states, events = _pool((_spec("m"),))
+        ordinary = pool._event_sink
+    
+        def fail_request(name, payload):
+            if name == "model_load_requested":
+                raise OSError("publication failed before host load")
+            ordinary(name, payload)
+    
+        pool._event_sink = fail_request
+        with pytest.raises(OSError, match="publication failed"):
+            pool.ensure_loaded("m", supplied_authority=True)
+>       assert pool.entry("m").state == "unloaded" and states == {}
+E       AssertionError: assert ('loading' == 'unloaded'
+E         
+E         - unloaded
+E         + loading)
+
+tests\test_model_pool.py:80: AssertionError
+_______ test_last_draining_lease_still_unloads_when_release_event_fails _______
+
+    def test_last_draining_lease_still_unloads_when_release_event_fails():
+        pool, states, _ = _pool((_spec("m"),))
+        lease = pool.acquire("m", owner="test", supplied_authority=True)
+        pool.drain("m", supplied_authority=True)
+        ordinary = pool._event_sink
+    
+        def fail_release(name, payload):
+            if name == "model_lease_released":
+                raise OSError("release notification failed")
+            ordinary(name, payload)
+    
+        pool._event_sink = fail_release
+        with pytest.raises(OSError, match="notification failed"):
+            pool.release(lease)
+>       assert states["m"] == "unloaded" and pool.entry("m").state == "unloaded"
+E       AssertionError: assert ('loaded' == 'unloaded'
+E         
+E         - unloaded
+E         ? --
+E         + loaded)
+
+tests\test_model_pool.py:99: AssertionError
+_ test_rejected_1025th_lease_leaves_both_indexes_unchanged_and_all_valid_leases_release _
+
+    def test_rejected_1025th_lease_leaves_both_indexes_unchanged_and_all_valid_leases_release():
+        pool, _, _ = _pool((_spec("m"),))
+        leases = [pool.acquire("m", owner=f"owner-{i}", supplied_authority=True) for i in range(1024)]
+        before = pool.entry("m")
+        with pytest.raises(ValueError, match="lease"):
+            pool.acquire("m", owner="overflow", supplied_authority=False)
+        assert pool.entry("m") == before
+>       assert set(pool._leases) == set(before.active_leases)
+E       AssertionError: assert {'model-lease...5d07d98', ...} == {'model-lease...5d07d98', ...}
+E         
+E         Extra items in the left set:
+E         'model-lease-96f9bca9805e4a9d8ba9475ec52d836a'
+E         Use -v to get more diff
+
+tests\test_model_pool.py:110: AssertionError
+__ test_failed_acquisition_notification_does_not_orphan_an_unreturned_lease ___
+
+    def test_failed_acquisition_notification_does_not_orphan_an_unreturned_lease():
+        pool, _, _ = _pool((_spec("m"),))
+    
+        def failed_sink(name, payload):
+            if name == "model_lease_acquired":
+                raise OSError("acquisition notification failed")
+    
+        pool._event_sink = failed_sink
+        with pytest.raises(OSError):
+            pool.acquire("m", owner="test", supplied_authority=True)
+>       assert pool._leases == {} and pool.entry("m").active_leases == ()
+E       AssertionError: assert ({'model-lease...notonic=10.0)} == {}
+E         
+E         Left contains 1 more item:
+E         {'model-lease-be557c93d4c44a11a551f99e34420b5a': PoolLease(lease_id='model-lease-be557c93d4c44a11a551f99e34420b5a',
+E                                                                    model_id='m',
+E                                                                    owner='test',
+E                                                                    acquired_monotonic=10.0)}
+E         Use -v to get more diff)
+
+tests\test_model_pool.py:126: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_model_pool.py::test_uncertain_router_inventory_cannot_release_exclusive_occupancy[unknown]
+FAILED tests/test_model_pool.py::test_uncertain_router_inventory_cannot_release_exclusive_occupancy[missing]
+FAILED tests/test_model_pool.py::test_load_request_event_failure_rolls_back_before_host_callback_and_allows_retry
+FAILED tests/test_model_pool.py::test_last_draining_lease_still_unloads_when_release_event_fails
+FAILED tests/test_model_pool.py::test_rejected_1025th_lease_leaves_both_indexes_unchanged_and_all_valid_leases_release
+FAILED tests/test_model_pool.py::test_failed_acquisition_notification_does_not_orphan_an_unreturned_lease
+6 failed, 12 deselected in 0.29s
+

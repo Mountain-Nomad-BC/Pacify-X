@@ -1,0 +1,65 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_____ test_current_release_command_uses_real_job_observer_and_enforcement _____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-o8an6s5i/pytest-of-Ben/pytest-0/test_current_release_command_u0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000011CB0029A10>
+
+    @pytest.mark.skipif(__import__('os').name != 'nt',reason='real pre-release Windows Job custody')
+    def test_current_release_command_uses_real_job_observer_and_enforcement(tmp_path, monkeypatch):
+        import sys
+        from types import SimpleNamespace
+        from runtime import release_process_custody as native
+        from runtime.gremlin.composition import compose_gremlin_runtime
+        from tests.test_gremlin_composition import _identity_store
+        from scripts.run_release_candidate import LedgerCampaignGovernance
+        original=native.require_release_host
+        stage, automation, path, effects, calls, authority, gap = _current_realization_fixture(tmp_path,monkeypatch)
+        monkeypatch.setattr(native,'require_release_host',original)
+        store,identity=_identity_store(); hosts=[]
+        def no_recovery(*args):pytest.fail('fixture must never request or claim human recovery approval')
+        verifier=SimpleNamespace(verify=no_recovery)
+        monkeypatch.setattr(native,'resolve_recovery_verifier_from_environment',lambda:verifier)
+        def configured(root,**kwargs):
+            # Only protected credential/configuration resolution is replaced.
+            # Observation, enforcement, enrollment, Job custody and closure are real.
+            host=compose_gremlin_runtime(project_root=root,nanny_authority_id='nanny',
+                recovery_authority_id='fixture-independent-recovery',identity_store=store,runtime_identity=identity,
+                recovery_verifier=kwargs['recovery_verifier'],observers=kwargs['observers'],
+                supervisor_backend=kwargs['supervisor_backend'])
+            hosts.append(host);return host
+        monkeypatch.setattr(native,'load_configured_gremlin_runtime',configured)
+        admitted=LedgerCampaignGovernance(automation,gap).admit('validate')
+        monkeypatch.setenv('PX_RELEASE_ADMISSION_EVENT_ID',admitted['event_id'])
+>       result=native.run_release_command(stage,'validate',[sys.executable,'-B','-m','runtime.cli','validate'],timeout_seconds=60)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_release_stage_owner.py:1441: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+runtime\release_process_custody.py:252: in run_release_command
+    current(context)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+ctx = ExecutionContext(execution_id='release-command-432d36d1eaeff58e90424d7732c74ac6841fde5083975363d25346ed5798f2e6', pare...c53220683020ab485', network_policy_revision=None, workflow_adapter_revision=None, lease_id=None, effect_intent_id=None)
+
+    def current(ctx):
+        admit()
+        try:
+            host.nanny.observers.observers["process_tree"]()
+        except Exception as error:
+            host.nanny.observers.health.process_tree = False
+            raise PermissionError("native release process observer is unavailable") from error
+        host.nanny.observers.health.process_tree = True
+        if ctx != context or datetime.now(timezone.utc) >= datetime.fromisoformat(expiry) or capture_release_source_identity(root, version=version) != source:
+            raise PermissionError("release command source/authority changed")
+        for lease, _, effect, scopes in owned:
+            if not any(row.lease_id == lease and row.execution_id == execution and row.scopes == scopes
+                       for row in leases.active(effect=effect)):
+>               raise PermissionError("release command native lease is no longer live")
+E               PermissionError: release command native lease is no longer live
+
+runtime\release_process_custody.py:210: PermissionError
+=========================== short test summary info ===========================
+FAILED tests/test_release_stage_owner.py::test_current_release_command_uses_real_job_observer_and_enforcement
+1 failed, 61 deselected in 3.50s
+

@@ -1,0 +1,204 @@
+{
+  "recorded_utc": "2026-11-17T20:15:37.602176+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036770",
+  "predecessor_checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036771",
+  "source_images": {
+    "extension/src/extension.js": "138bfb3de5922f3e7a1987be7be6a52385e8a9b39ccf91de60d5f6246b97773f",
+    "extension/src/agentHarness/projectTaskStore.js": "64d078e92b5d58093835acb308e32ef0bf45035de9490c065591aff47042c8b3",
+    "extension/src/agentHarness/taskStore.js": "33a28c34d6443037c9accdcf804ec2f6e5256ae86b893b7ec460ebda8c6e4536",
+    "extension/src/agentHarness/budgetLedger.js": "b1a218f5a0623dcb3efb34e92294c61282dc7fb7cef9a276525be97874cad824",
+    "extension/src/agentHarness/harnessController.js": "06f1a77517864b313df3e023bddff43e4d31dde133ccc777412ea06bc499764c",
+    "extension/src/agentHarness/toolBroker.js": "6b963bee941e0bf470435c36c5de8e9a0f5f22395e794318d9887079d83d6deb",
+    "extension/src/agentHarness/registerAgentConsole.js": "e3484939afd609f3b4e79dfb2de416875914d99d9d33cb7c0e82052bc6f3fc3f",
+    "extension/src/agentHarness/agentConsoleView.js": "fdc08115cdf849f1d060f3edc5a507a7030644c5bab149142863dfa74fc28a77",
+    "extension/tests/task-store-generation-custody.test.js": "dd51aff4a1cec4fb3ed993a56f3b02f4127921a4c0516f7272a169eef9bf7cdd"
+  },
+  "runs": {
+    "nov17-native-console-agent-gateway-integration-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-native-console-agent-gateway-integration-section.json",
+      "sha256": "914330dc01c70ca52cabdf9f8e5414362701742a99f1fbeb02e838b0603ca3bd",
+      "exit_code": 1,
+      "tree_closed": true
+    },
+    "nov17-native-console-agent-tool-authority-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-native-console-agent-tool-authority-section.json",
+      "sha256": "3f0ce3ec10e9239dfcc40c797cbff62fab08ef086a33986c7c3ca28f88514106",
+      "exit_code": 1,
+      "tree_closed": true
+    },
+    "nov17-native-console-authority-green1": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-native-console-authority-green1.json",
+      "sha256": "5214a44ae035b4df285f2d8eac807fed3c15d86cd9ea3f5d576480fd69fb139d",
+      "exit_code": 0,
+      "tree_closed": true
+    },
+    "nov17-native-console-authority-green2": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-native-console-authority-green2.json",
+      "sha256": "f87e339a16984e56b03d49a1c96e158dc1f012a961de84a316f44747d69fee7b",
+      "exit_code": 0,
+      "tree_closed": true
+    },
+    "nov17-native-console-authority-green3": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-native-console-authority-green3.json",
+      "sha256": "f14d847d8c2960686a534c22d0ca967b6c0a312ef220ff7c0ce6abb79438f35f",
+      "exit_code": 0,
+      "tree_closed": true
+    },
+    "nov17-native-console-authority-green4": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-native-console-authority-green4.json",
+      "sha256": "066f550be0fb582390d6d9771a5f7c88c288670b2d97def7fa5141123b8b3364",
+      "exit_code": 0,
+      "tree_closed": true
+    },
+    "nov17-native-console-authority-red": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-native-console-authority-red.json",
+      "sha256": "5fffa0c5907ad53d595951f5d124d5566d589881aded7443f10b836c7e71f984",
+      "exit_code": 1,
+      "tree_closed": true
+    },
+    "nov17-native-console-billing-accounting-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-native-console-billing-accounting-section.json",
+      "sha256": "cc78fc1d9e3cd3bb8951a14aead6d8d9b9f4395ca7de73d06e7c8a39731692d7",
+      "exit_code": 0,
+      "tree_closed": true
+    },
+    "nov17-native-console-billing-settlement-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-native-console-billing-settlement-section.json",
+      "sha256": "9c176f2223c4fddb0a8e58a9898aa423611391365cc0be1620dc66bf5f346053",
+      "exit_code": 0,
+      "tree_closed": true
+    },
+    "nov17-native-console-dashboard-extension-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-native-console-dashboard-extension-section.json",
+      "sha256": "269954a3f966eb841f940da2a4abc3e6b2b3217a564466056c5148c71b75e8cb",
+      "exit_code": 0,
+      "tree_closed": true
+    },
+    "nov17-native-console-gateway-retry-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-native-console-gateway-retry-section.json",
+      "sha256": "0af1aebafbd072edadb9f0c3b20ff0a2709df9da48d8be00027a78421035f78a",
+      "exit_code": 0,
+      "tree_closed": true
+    },
+    "nov17-native-console-lifecycle-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-native-console-lifecycle-section.json",
+      "sha256": "f2aac88403e9a49bb1893448fda64199136b427f776d7f84986e349b3674c07c",
+      "exit_code": 0,
+      "tree_closed": true
+    },
+    "nov17-native-console-ui-event-integrity-section": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-native-console-ui-event-integrity-section.json",
+      "sha256": "69c5c5e00ca38c405bed7d54de0f937a06cdbc46ffb609bca85e3bcda9dca2c4",
+      "exit_code": 0,
+      "tree_closed": true
+    }
+  },
+  "gates": {
+    "agent-task-lifecycle": {
+      "reference": ".agentic_engineering_os_px/test-evidence/sections/agent-task-lifecycle.json",
+      "sha256": "a672c44e1ce46f10bb298f5a764d1d63c3d7dd08156e3ace4f3d0a3b615bde31",
+      "passed": true,
+      "execution_valid": true,
+      "current": true,
+      "passed_chunks": 4,
+      "total_chunks": 4
+    },
+    "billing-settlement": {
+      "reference": ".agentic_engineering_os_px/test-evidence/sections/billing-settlement.json",
+      "sha256": "48542a5d868d3a6d9a79cf88e3c69218fa8e560d778dfec46285c367c619798d",
+      "passed": true,
+      "execution_valid": true,
+      "current": true,
+      "passed_chunks": 0,
+      "total_chunks": 0
+    },
+    "billing-accounting": {
+      "reference": ".agentic_engineering_os_px/test-evidence/sections/billing-accounting.json",
+      "sha256": "7ab861462a83a3d8318617333f5a75e3c3870d1161a273cf01019fce793eb2ca",
+      "passed": true,
+      "execution_valid": true,
+      "current": true,
+      "passed_chunks": 3,
+      "total_chunks": 3
+    },
+    "agent-tool-authority": {
+      "reference": ".agentic_engineering_os_px/test-evidence/sections/agent-tool-authority.json",
+      "sha256": "2ba583003eb99e9c054f71141a9b5f263e50f4eeb7865edc359abb62d794e9c7",
+      "passed": false,
+      "execution_valid": false,
+      "current": true,
+      "passed_chunks": 0,
+      "total_chunks": 0
+    },
+    "ui-event-integrity": {
+      "reference": ".agentic_engineering_os_px/test-evidence/sections/ui-event-integrity.json",
+      "sha256": "784a04975514714b1fc2d495d60911c98d7b98eb4ae2600ee2405771f55e6333",
+      "passed": true,
+      "execution_valid": true,
+      "current": true,
+      "passed_chunks": 5,
+      "total_chunks": 5
+    },
+    "dashboard-extension": {
+      "reference": ".agentic_engineering_os_px/test-evidence/sections/dashboard-extension.json",
+      "sha256": "a37513d7c562a026376a09255ec89482db8a0cecf1879be1695fdbf16758e85b",
+      "passed": true,
+      "execution_valid": true,
+      "current": true,
+      "passed_chunks": 21,
+      "total_chunks": 21
+    },
+    "agent-gateway-integration": {
+      "reference": ".agentic_engineering_os_px/test-evidence/sections/agent-gateway-integration.json",
+      "sha256": "b91e46f3754fcb6a53b478a265acf7c1763632b1e1ccb736fd18c53ed5bf97aa",
+      "passed": true,
+      "execution_valid": true,
+      "current": true,
+      "passed_chunks": 0,
+      "total_chunks": 0
+    }
+  },
+  "repair": [
+    "Actual production console lazily prepares the existing physical native task-state owner before task creation/dispatch; registration remains project-write-free.",
+    "Native loaded snapshot wins over legacy, including corrupt legacy and concurrent native publication. Legacy import requires exact physical project attribution; source remains unchanged.",
+    "Physical root is pinned; changed workspace fences new provider/tool effects while owned cancellation/failure can settle original work.",
+    "Recovered native task identities are quarantined from paid dispatch, including valid workspace budget snapshots without native project/generation binding; fresh tasks are distinct. This is a conservative refusal, not budget reconciliation."
+  ],
+  "tests": "98 focused tests passed before the final added persisted-ledger quarantine assertion; governed lifecycle subsequently exercised the final 12 generation-custody tests, all passed.",
+  "independent_review": {
+    "reviewer": "/root/review_mesh_freeze",
+    "result": "Approved native task-state foundation after three migration/budget gaps addressed; no new blocking issue. Initial retry hit usage limit, later review succeeded. No trusted evidence ingestion, complete budget provenance or PX-AUD-060 closure approval.",
+    "source_images": {
+      "extension/src/agentHarness/projectTaskStore.js": "64d078e92b5d58093835acb308e32ef0bf45035de9490c065591aff47042c8b3",
+      "extension/src/agentHarness/taskStore.js": "33a28c34d6443037c9accdcf804ec2f6e5256ae86b893b7ec460ebda8c6e4536",
+      "extension/src/agentHarness/budgetLedger.js": "b1a218f5a0623dcb3efb34e92294c61282dc7fb7cef9a276525be97874cad824",
+      "extension/src/agentHarness/harnessController.js": "06f1a77517864b313df3e023bddff43e4d31dde133ccc777412ea06bc499764c"
+    }
+  },
+  "limitations": [
+    "No real Python _request end-to-end roundtrip or installed operational proof yet; adapter test checks physical generation before dispatch.",
+    "Native budget owner/continuity and explicit historical-spend reconciliation are not commissioned; recovered paid tasks intentionally remain blocked.",
+    "No authenticated assessment producer, producer trust grant, durable evidence-reference ingestion or PX-AUD-060 closure.",
+    "Stale generated MCP bundle failures retained; generated reconciliation deferred to repair freeze. First gateway attempt refused orchestration lock; retry evidence retained.",
+    "Technical-review source pins and owner revision4 packet left untouched; do not claim their earlier 128-source currentness for this changed image."
+  ],
+  "completion_previous_review": "Independent review approved narrow same-type contradiction veto; authentication remains incomplete.",
+  "next_budget_review": {
+    "reviewer": "/root/review_deployment_path",
+    "recommendation": "Lazy project-bound budget facade using existing DurableBudgetState after physical task binding. Explicit native project/task-owner provenance; preserve spend/outstanding reservations across restart; missing native history quarantines preexisting tasks, new tasks zero only after binding. Once verified native history exists replace unconditional preexisting quarantine; valid Memento alone is not authority.",
+    "required_regressions": [
+      "restart spend/reservation/ceiling",
+      "valid Memento cannot authorize recovered task",
+      "missing native ledger distinguishes old/new tasks",
+      "copied cross-project ledger rejected",
+      "competing writers preserve reservations",
+      "persistence failure prevents provider",
+      "root switch fences dispatch while owned settlement remains",
+      "write-free registration/projection"
+    ]
+  },
+  "unresolved": 112,
+  "intake_open": true,
+  "owner_packet_signed": false,
+  "private_deployment_complete": false
+}

@@ -1,0 +1,114 @@
+"""Reliable ledger command wrapper.
+
+The previous session hit two failures worth fixing rather than working around:
+
+1. **Guessed event IDs.** A closure payload carried an admission ID I constructed from memory
+   instead of reading. The ledger rejected it — correctly — but the mistake came from not having
+   a helper that answers "what is my admission?" from the ledger itself.
+2. **Success inferred from a text fragment.** `validate | Select-String '"valid"'` returns exit
+   code 1 when the *redirect* fails even though the ledger is valid, and matching a fragment
+   proves nothing about `valid == true`. Both need parsing the complete result and asserting on
+   the parsed field.
+
+This module provides both helpers. It prints only from a parsed structure, and every assertion is
+on a value, never on a substring of formatted output.
+
+Run (self-check):  .venv-repair\\Scripts\\python.exe docs/repair/evidence/day1-ledger_tools.py.txt
+"""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+
+
+def _python() -> str:
+    """The repository's own interpreter, never the bare launcher.
+
+    `sys.executable` is the wrapper that invoked us, which on this host can be the broken
+    `python` launcher. The repair venv is the only interpreter the ledger is known to run
+    under, so it is resolved explicitly and its absence is a hard error.
+    """
+    venv = ROOT / ".venv-repair" / "Scripts" / "python.exe"
+    if not venv.is_file():
+        raise SystemExit(f"repair interpreter not found: {venv}")
+    return str(venv)
+
+
+def _run(*args: str) -> tuple[int, str, str]:
+    """Run the ledger CLI; return (exit code, stdout, stderr) untangled."""
+    completed = subprocess.run(
+        [_python(), "scripts/operational_gap_ledger.py", *args],
+        cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
+    )
+    return completed.returncode, completed.stdout, completed.stderr
+
+
+def admit_for(session_id: str) -> str:
+    """The ledger-returned admission ID for `session_id`. Never construct one."""
+    sys.path.insert(0, str(ROOT))
+    from runtime.operational_gap_ledger import read_snapshot
+
+    state = read_snapshot(ROOT)
+    matches = [item for item in state["work_admissions"]
+               if item.get("session_id") == session_id]
+    if len(matches) != 1:
+        raise SystemExit(
+            f"expected exactly one admission for {session_id}, found {len(matches)}")
+    return str(matches[0]["event_id"])
+
+
+def open_admissions() -> list[str]:
+    """Admissions with no matching closure."""
+    sys.path.insert(0, str(ROOT))
+    from runtime.operational_gap_ledger import read_snapshot
+
+    state = read_snapshot(ROOT)
+    closed = {item.get("admission_event_id") for item in state["work_session_closures"]}
+    return [str(item["session_id"]) for item in state["work_admissions"]
+            if item["event_id"] not in closed]
+
+
+def validate() -> dict:
+    """Parse the complete validation result and assert `valid is True`."""
+    code, stdout, stderr = _run("validate")
+    if code != 0:
+        raise SystemExit(f"validate exited {code}\nstderr:\n{stderr}\nstdout:\n{stdout}")
+    try:
+        result = json.loads(stdout)
+    except json.JSONDecodeError as error:
+        # The CLI may print the document with trailing output; take the last JSON object.
+        start = stdout.find("{")
+        if start < 0:
+            raise SystemExit(f"validate produced no JSON: {error}") from error
+        result = json.loads(stdout[start:])
+    if result.get("valid") is not True:
+        raise SystemExit(f"ledger invalid: {json.dumps(result.get('errors'), indent=1)}")
+    return result
+
+
+def admission_for_checkpoint(checkpoint_id: str) -> str:
+    """Assert a checkpoint is bound to an admission, and return that admission's ID."""
+    sys.path.insert(0, str(ROOT))
+    from runtime.operational_gap_ledger import read_snapshot
+
+    state = read_snapshot(ROOT)
+    checkpoint = next(
+        (item for item in state["work_checkpoints"] if item["event_id"] == checkpoint_id),
+        None)
+    if checkpoint is None:
+        raise SystemExit(f"unknown checkpoint {checkpoint_id}")
+    admitted = [item for item in state["work_admissions"]
+                if item.get("checkpoint_event_id") == checkpoint_id]
+    if not admitted:
+        raise SystemExit(f"checkpoint {checkpoint_id} binds no admission")
+    return str(admitted[-1]["event_id"])
+
+
+if __name__ == "__main__":
+    result = validate()
+    print("valid:", result["valid"], "| errors:", len(result.get("errors", [])))
+    print("open admissions:", open_admissions())

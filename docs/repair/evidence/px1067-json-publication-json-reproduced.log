@@ -1,0 +1,122 @@
+..................FFFFFF                                                 [100%]
+================================== FAILURES ===================================
+_ test_publication_refuses_ambiguous_or_nonfinite_json_before_replacing[payload0] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-oo51sooj/pytest-of-Ben/pytest-0/test_publication_refuses_ambig0')
+payload = {'value': nan}
+
+    @pytest.mark.parametrize('payload', [
+        {'value': float('nan')}, {'value': float('inf')}, {'value': -float('inf')},
+        {1: 'numeric key', '1': 'string key'},
+    ])
+    def test_publication_refuses_ambiguous_or_nonfinite_json_before_replacing(tmp_path, payload):
+        target = tmp_path / 'report.json'
+        target.write_bytes(b'{"previous":true}\n')
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_confined_output.py:180: Failed
+_ test_publication_refuses_ambiguous_or_nonfinite_json_before_replacing[payload1] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-oo51sooj/pytest-of-Ben/pytest-0/test_publication_refuses_ambig1')
+payload = {'value': inf}
+
+    @pytest.mark.parametrize('payload', [
+        {'value': float('nan')}, {'value': float('inf')}, {'value': -float('inf')},
+        {1: 'numeric key', '1': 'string key'},
+    ])
+    def test_publication_refuses_ambiguous_or_nonfinite_json_before_replacing(tmp_path, payload):
+        target = tmp_path / 'report.json'
+        target.write_bytes(b'{"previous":true}\n')
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_confined_output.py:180: Failed
+_ test_publication_refuses_ambiguous_or_nonfinite_json_before_replacing[payload2] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-oo51sooj/pytest-of-Ben/pytest-0/test_publication_refuses_ambig2')
+payload = {'value': -inf}
+
+    @pytest.mark.parametrize('payload', [
+        {'value': float('nan')}, {'value': float('inf')}, {'value': -float('inf')},
+        {1: 'numeric key', '1': 'string key'},
+    ])
+    def test_publication_refuses_ambiguous_or_nonfinite_json_before_replacing(tmp_path, payload):
+        target = tmp_path / 'report.json'
+        target.write_bytes(b'{"previous":true}\n')
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_confined_output.py:180: Failed
+_ test_publication_refuses_ambiguous_or_nonfinite_json_before_replacing[payload3] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-oo51sooj/pytest-of-Ben/pytest-0/test_publication_refuses_ambig3')
+payload = {1: 'numeric key', '1': 'string key'}
+
+    @pytest.mark.parametrize('payload', [
+        {'value': float('nan')}, {'value': float('inf')}, {'value': -float('inf')},
+        {1: 'numeric key', '1': 'string key'},
+    ])
+    def test_publication_refuses_ambiguous_or_nonfinite_json_before_replacing(tmp_path, payload):
+        target = tmp_path / 'report.json'
+        target.write_bytes(b'{"previous":true}\n')
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_confined_output.py:180: Failed
+_____ test_publication_rejects_oversize_string_before_encoder_allocation ______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-oo51sooj/pytest-of-Ben/pytest-0/test_publication_rejects_overs0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002162FFBB810>
+
+    def test_publication_rejects_oversize_string_before_encoder_allocation(tmp_path, monkeypatch):
+        import runtime.confined_output as owner
+        monkeypatch.setattr(owner, 'MAX_PAYLOAD_BYTES', 128)
+        def unexpected_encoder(*args, **kwargs):
+            raise AssertionError('encoder reached before obvious payload budget rejection')
+        monkeypatch.setattr(json.JSONEncoder, 'iterencode', unexpected_encoder)
+        with pytest.raises(ValueError):
+>           publish_json(tmp_path, Path('report.json'), {'value': 'x' * 1000})
+
+tests\test_confined_output.py:193: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+runtime\confined_output.py:83: in publish_json
+    text = json.dumps(payload, indent=2, sort_keys=False) + "\n"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\json\__init__.py:238: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\json\encoder.py:200: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = (<json.encoder.JSONEncoder object at 0x0000021630A576D0>, {'value': 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'})
+kwargs = {'_one_shot': True}
+
+    def unexpected_encoder(*args, **kwargs):
+>       raise AssertionError('encoder reached before obvious payload budget rejection')
+E       AssertionError: encoder reached before obvious payload budget rejection
+
+tests\test_confined_output.py:190: AssertionError
+____ test_publication_refuses_excessive_json_depth_before_creating_output _____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-oo51sooj/pytest-of-Ben/pytest-0/test_publication_refuses_exces0')
+
+    def test_publication_refuses_excessive_json_depth_before_creating_output(tmp_path):
+        payload = None
+        for _ in range(256):
+            payload = [payload]
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_confined_output.py:201: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_confined_output.py::test_publication_refuses_ambiguous_or_nonfinite_json_before_replacing[payload0]
+FAILED tests/test_confined_output.py::test_publication_refuses_ambiguous_or_nonfinite_json_before_replacing[payload1]
+FAILED tests/test_confined_output.py::test_publication_refuses_ambiguous_or_nonfinite_json_before_replacing[payload2]
+FAILED tests/test_confined_output.py::test_publication_refuses_ambiguous_or_nonfinite_json_before_replacing[payload3]
+FAILED tests/test_confined_output.py::test_publication_rejects_oversize_string_before_encoder_allocation
+FAILED tests/test_confined_output.py::test_publication_refuses_excessive_json_depth_before_creating_output
+6 failed, 18 passed in 0.66s
+

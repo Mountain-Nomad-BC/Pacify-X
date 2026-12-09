@@ -1,0 +1,67 @@
+"""Batch 2: stamp the batch-2 audit with the population the overlay actually decided.
+
+The batch-2 evidence file enumerates every live scripts/ producer on purpose: re-running the
+batch must cover producers it already resolved. That makes ``audited_by`` ambiguous — it names
+the run that wrote the row, not necessarily the batch that judged the producer.
+
+The record must therefore live somewhere a consumer cannot mistake for a producer. The audit
+is consumed as a flat ``{path: verdict}`` mapping (the shared tests do
+``json.loads(...).get("producers", body)`` — note that this *is* the body for this file, so
+any top-level key is read as a producer path and crashes the row accessors). It is also
+rewritten by ``day1-batch2-evaluate.py.txt`` on every regeneration. So the decided population
+is recorded in the batch *record* beside the audit, not inside it.
+
+That list is written from the overlay's ``DECLARED_OUTPUT_AUDIT_SOURCE`` — the same table the
+registry resolves from — so the record cannot claim a population the overlay does not have.
+
+Run:  .venv-repair\\Scripts\\python.exe -c "exec(open('docs/repair/evidence/day1-batch2-stamp.py.txt',encoding='utf-8').read())"
+"""
+from __future__ import annotations
+
+import collections
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd().resolve()
+sys.path.insert(0, str(ROOT))
+EVIDENCE = ROOT / "docs/repair/evidence"
+AUDIT = EVIDENCE / "day1-batch2-scripts-predicate.json"
+OUT = EVIDENCE / "day1-batch2-scripts-predicate-decided.json"
+AUDITOR = "day1-producer-evidence-batch2"
+
+from runtime.mutating_producer_custody_reviewed import (  # noqa: E402
+    DECLARED_OUTPUT_AUDIT_SOURCE,
+)
+
+
+def main() -> int:
+    rows = json.loads(AUDIT.read_text(encoding="utf-8"))
+    if not isinstance(rows, dict) or any(not isinstance(v, dict) for v in rows.values()):
+        raise SystemExit("the audit is not a flat {path: verdict} mapping")
+    decided = sorted(p for p, source in DECLARED_OUTPUT_AUDIT_SOURCE.items()
+                     if source == AUDIT.name)
+    absent = sorted(set(decided) - set(rows))
+    if absent:
+        raise SystemExit(f"overlay names producers the audit lacks: {absent}")
+    carried = sorted(set(rows) - set(decided))
+    verdicts = collections.Counter(rows[p]["verdict"] for p in decided)
+    OUT.write_text(json.dumps({
+        "schema_version": "px.producer-evidence-batch2-decided/1.0",
+        "audited_by": AUDITOR,
+        "audit": AUDIT.name,
+        "note": "Producers this batch judged. The audit file enumerates the whole scripts/ "
+                "family, including producers an earlier batch decided and this batch merely "
+                "re-enumerated.",
+        "decided_count": len(decided),
+        "decided_verdicts": dict(sorted(verdicts.items())),
+        "decided": decided,
+        "not_decided_by_this_batch": carried,
+    }, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    print("enumerated", len(rows), "decided", len(decided),
+          "carried from earlier audits", len(carried), dict(sorted(verdicts.items())))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

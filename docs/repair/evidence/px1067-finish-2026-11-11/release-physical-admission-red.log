@@ -1,0 +1,128 @@
+FFF...                                                                   [100%]
+================================== FAILURES ===================================
+__________ test_release_admission_matches_physical_scopes[relative] ___________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-mircf78e/pytest-of-Ben/pytest-0/test_release_admission_matches0')
+shape = 'relative'
+
+    @pytest.mark.parametrize("shape", ["relative", "absolute", "mixed"])
+    def test_release_admission_matches_physical_scopes(tmp_path, shape):
+        from tests.test_publication_custody_guard import _root, _admit
+        from runtime.release_process_custody import require_release_admission
+        root = _root(tmp_path)
+        scopes = ["registry"] if shape == "relative" else [str(root / "registry")]
+        if shape == "mixed":
+            scopes.append("evidence")
+        admission = _admit(root, scopes, effects=("read", "write", "execute"))
+>       result = require_release_admission(root, admission, (("write", "registry/receipt.json"), ("read", "registry"), ("execute", "runtime")))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_release_stage_owner.py:1019: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-mircf78e/pytest-of-Ben/pytest-0/test_release_admission_matches0/project')
+admission_event_id = 'gap-event:custody-guard-fixture:000000000004'
+targets = (('write', 'registry/receipt.json'), ('read', 'registry'), ('execute', 'runtime'))
+
+    def require_release_admission(root,admission_event_id,targets):
+        from .operational_gap_ledger import read_snapshot,guard_work_admission
+        if type(admission_event_id) is not str or not admission_event_id:
+            raise PermissionError("current release requires explicit current work admission")
+        snapshot=read_snapshot(root)
+        admission=next((row for row in snapshot.get("work_admissions",[]) if row["event_id"]==admission_event_id),None)
+        if admission is None:raise PermissionError("release work admission is unavailable")
+        for row in admission["effect_scopes"]:
+            guard_work_admission(snapshot,gap_id=admission["gap_id"],effect=row["effect"],scope=row["scope"],admission_event_id=admission_event_id)
+        for effect,target in targets:
+            allowed=next((row["scope"] for row in admission["effect_scopes"] if row["effect"]==effect),())
+            if not any(target==scope.rstrip("/") or target.startswith(scope.rstrip("/")+"/") for scope in allowed):
+>               raise PermissionError("release command lacks exact "+effect+" authority for "+target)
+E               PermissionError: release command lacks exact read authority for registry
+
+runtime\release_process_custody.py:26: PermissionError
+__________ test_release_admission_matches_physical_scopes[absolute] ___________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-mircf78e/pytest-of-Ben/pytest-0/test_release_admission_matches1')
+shape = 'absolute'
+
+    @pytest.mark.parametrize("shape", ["relative", "absolute", "mixed"])
+    def test_release_admission_matches_physical_scopes(tmp_path, shape):
+        from tests.test_publication_custody_guard import _root, _admit
+        from runtime.release_process_custody import require_release_admission
+        root = _root(tmp_path)
+        scopes = ["registry"] if shape == "relative" else [str(root / "registry")]
+        if shape == "mixed":
+            scopes.append("evidence")
+        admission = _admit(root, scopes, effects=("read", "write", "execute"))
+>       result = require_release_admission(root, admission, (("write", "registry/receipt.json"), ("read", "registry"), ("execute", "runtime")))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_release_stage_owner.py:1019: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-mircf78e/pytest-of-Ben/pytest-0/test_release_admission_matches1/project')
+admission_event_id = 'gap-event:custody-guard-fixture:000000000004'
+targets = (('write', 'registry/receipt.json'), ('read', 'registry'), ('execute', 'runtime'))
+
+    def require_release_admission(root,admission_event_id,targets):
+        from .operational_gap_ledger import read_snapshot,guard_work_admission
+        if type(admission_event_id) is not str or not admission_event_id:
+            raise PermissionError("current release requires explicit current work admission")
+        snapshot=read_snapshot(root)
+        admission=next((row for row in snapshot.get("work_admissions",[]) if row["event_id"]==admission_event_id),None)
+        if admission is None:raise PermissionError("release work admission is unavailable")
+        for row in admission["effect_scopes"]:
+            guard_work_admission(snapshot,gap_id=admission["gap_id"],effect=row["effect"],scope=row["scope"],admission_event_id=admission_event_id)
+        for effect,target in targets:
+            allowed=next((row["scope"] for row in admission["effect_scopes"] if row["effect"]==effect),())
+            if not any(target==scope.rstrip("/") or target.startswith(scope.rstrip("/")+"/") for scope in allowed):
+>               raise PermissionError("release command lacks exact "+effect+" authority for "+target)
+E               PermissionError: release command lacks exact write authority for registry/receipt.json
+
+runtime\release_process_custody.py:26: PermissionError
+____________ test_release_admission_matches_physical_scopes[mixed] ____________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-mircf78e/pytest-of-Ben/pytest-0/test_release_admission_matches2')
+shape = 'mixed'
+
+    @pytest.mark.parametrize("shape", ["relative", "absolute", "mixed"])
+    def test_release_admission_matches_physical_scopes(tmp_path, shape):
+        from tests.test_publication_custody_guard import _root, _admit
+        from runtime.release_process_custody import require_release_admission
+        root = _root(tmp_path)
+        scopes = ["registry"] if shape == "relative" else [str(root / "registry")]
+        if shape == "mixed":
+            scopes.append("evidence")
+        admission = _admit(root, scopes, effects=("read", "write", "execute"))
+>       result = require_release_admission(root, admission, (("write", "registry/receipt.json"), ("read", "registry"), ("execute", "runtime")))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_release_stage_owner.py:1019: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-mircf78e/pytest-of-Ben/pytest-0/test_release_admission_matches2/project')
+admission_event_id = 'gap-event:custody-guard-fixture:000000000004'
+targets = (('write', 'registry/receipt.json'), ('read', 'registry'), ('execute', 'runtime'))
+
+    def require_release_admission(root,admission_event_id,targets):
+        from .operational_gap_ledger import read_snapshot,guard_work_admission
+        if type(admission_event_id) is not str or not admission_event_id:
+            raise PermissionError("current release requires explicit current work admission")
+        snapshot=read_snapshot(root)
+        admission=next((row for row in snapshot.get("work_admissions",[]) if row["event_id"]==admission_event_id),None)
+        if admission is None:raise PermissionError("release work admission is unavailable")
+        for row in admission["effect_scopes"]:
+            guard_work_admission(snapshot,gap_id=admission["gap_id"],effect=row["effect"],scope=row["scope"],admission_event_id=admission_event_id)
+        for effect,target in targets:
+            allowed=next((row["scope"] for row in admission["effect_scopes"] if row["effect"]==effect),())
+            if not any(target==scope.rstrip("/") or target.startswith(scope.rstrip("/")+"/") for scope in allowed):
+>               raise PermissionError("release command lacks exact "+effect+" authority for "+target)
+E               PermissionError: release command lacks exact write authority for registry/receipt.json
+
+runtime\release_process_custody.py:26: PermissionError
+=========================== short test summary info ===========================
+FAILED tests/test_release_stage_owner.py::test_release_admission_matches_physical_scopes[relative]
+FAILED tests/test_release_stage_owner.py::test_release_admission_matches_physical_scopes[absolute]
+FAILED tests/test_release_stage_owner.py::test_release_admission_matches_physical_scopes[mixed]
+3 failed, 3 passed, 36 deselected in 3.34s
+

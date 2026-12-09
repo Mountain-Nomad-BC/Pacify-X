@@ -1,0 +1,34 @@
+{
+  "active_gap_id": "PX-OS-1067",
+  "evidence": [
+    {
+      "claim": "B1, B3 and B6 recorded as three separate append-only approval annotations (governance acceptance kept distinct from review approval and from implementation). B4 escalated before any review record was touched: the approved Option 2 withdraws review standing rather than migrating representation, so the requirement to preserve identities and keep an old-to-new mapping cannot be met under it.",
+      "reference": "docs/repair/REV1XX_DAY1_GOVERNANCE_IMPLEMENTATION_HANDOFF_2026-11-01.md"
+    },
+    {
+      "claim": "B1 implemented as runtime/review_evidence.py with 12 tests: mandatory body fingerprint, named authority, automated authority cannot assert protocol_contract, deterministic identity, additive retirement, fail-closed staleness. Nine pending reviews remain unapproved.",
+      "reference": "tests/test_review_evidence.py"
+    },
+    {
+      "claim": "B3 recorded with the nine tracked references classified: one release evidence manifest, three historical references, two architectural inventories, three audit artefacts, and ZERO Python source references, so no active runtime dependency. Both project records untouched and the structural duplicate finding deliberately left open.",
+      "reference": "docs/repair/evidence/day1-b3-references.json"
+    },
+    {
+      "claim": "B6 implemented as runtime/output_roots.py with 16 tests enforcing all ten revocation points, plus an empty valid registry/producer_output_roots.json. The pilot is empty because only two of the six named generators satisfy every predicate term and neither has an owner grant naming root, retention class and granting authority; no grant was invented.",
+      "reference": "docs/repair/evidence/day1-b6-pilot-evidence.json"
+    },
+    {
+      "claim": "Census drift is attributable and reported rather than suppressed: three new Python files added three records, one unresolved producer and one custody finding. Producers 378, resolved 214, unresolved 164, records 1712, custody 299, structural 21.",
+      "reference": "docs/repair/REV1XX_DAY1_GOVERNANCE_IMPLEMENTATION_HANDOFF_2026-11-01.md"
+    },
+    {
+      "claim": "Validation 225 passed and 6 failed; all six pre-existing and documented separately (the custody gate plus five structural-integrity items). 28 new tests pass; no previously passing test regressed.",
+      "reference": "docs/repair/evidence/day1-impl-tests.log"
+    }
+  ],
+  "learned": "Three decisions are now real: the review-evidence schema exists and refuses unattributed reviews, the output-root contract enforces revocation, and the legacy record is retained on nine counted references. The pilot produced no grants because the contract correctly refuses to let a producer or an implementer supply its own authority, and because four of the six named generators do not satisfy the predicate. The one measured regression in the census is our own new code being discovered as a mutating producer, which is the gate working.",
+  "newly_discovered_gap_ids": [],
+  "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+  "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036448",
+  "unresolved_branch_gap_ids": []
+}

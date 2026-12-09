@@ -1,0 +1,68 @@
+{
+  "producer": "scripts/build_pxos103_automation_config.py",
+  "current_sha256": "430229afebad40d34be1d7b8834f0ef9cd75fee11bc176d974d178d0da58bbb8",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "430229afebad40d34be1d7b8834f0ef9cd75fee11bc176d974d178d0da58bbb8"
+  },
+  "imports": [
+    "from pathlib import Path",
+    "import json",
+    "import tempfile"
+  ],
+  "candidate_calls": [
+    {
+      "line": 176,
+      "expression": "out.open(\"x\", encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 177,
+      "expression": "json.dump(config, f, indent=2)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 178,
+      "expression": "f.write(\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance",
+      "evidence"
+    ],
+    "producer": "scripts/build_pxos103_automation_config.py",
+    "unresolved_targets": [
+      {
+        "call": "out.open",
+        "line": 176,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "out"
+      }
+    ],
+    "write_calls": [
+      [
+        176,
+        "out.open('x', encoding='utf-8', newline='\\n')"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__build_pxos103_automation_config",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

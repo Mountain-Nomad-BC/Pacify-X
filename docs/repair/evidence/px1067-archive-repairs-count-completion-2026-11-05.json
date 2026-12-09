@@ -1,0 +1,24 @@
+{
+  "repair": "Bound source archive member count, including zero-byte entries, independently of physical/expanded bytes. Two flood failures reproduced; 86 focused archive tests pass. Ceiling is 100000 members, matching the shared archive API maximum.",
+  "proofs": {
+    "count-reproduced": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-archive-repairs\\cleanup-receipts\\process-f9f6a30396114b6b9276da8c09e949ca.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-l1x79uqw",
+      "log_sha256": "df3798c6a26c9429d668a5a7fa8608ad4638c61d4489280e5326f18c3dd76ec3"
+    },
+    "count-repaired": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-archive-repairs\\cleanup-receipts\\process-85a13896ac59479598de6f28e33202e3.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-yaxws1vj",
+      "log_sha256": "caa8506efa4cdcfb0b1bebd6277b8226d564dde832dadd910f65b5117f8bb011"
+    }
+  },
+  "source_sha256": "40b0e48da6cb457acf3b26d106ea40de0b701424f37fe5e468894bd432f68f72",
+  "new_native_gate_run": false,
+  "authoritative_corpus_changed": false
+}

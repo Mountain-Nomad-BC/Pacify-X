@@ -1,0 +1,131 @@
+{
+  "producer": "scripts/build_operation_health_snapshot.py",
+  "current_sha256": "a82dbd3d609ac3a2ce178c8e7a13041cb03b77b376db1cc7af6cd63d66447cb7",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "a82dbd3d609ac3a2ce178c8e7a13041cb03b77b376db1cc7af6cd63d66447cb7"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from datetime import datetime, timezone",
+    "from pathlib import Path",
+    "from runtime.operation_coverage import reconcile_operation_coverage",
+    "import argparse",
+    "import hashlib",
+    "import json",
+    "import sys"
+  ],
+  "candidate_calls": [
+    {
+      "line": 72,
+      "expression": "candidate.strip().replace(\"Z\", \"+00:00\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 249,
+      "expression": "output.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 250,
+      "expression": "output.write_text(\n        json.dumps(payload, indent=2) + \"\\n\", encoding=\"utf-8\", newline=\"\\n\"\n    )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 266,
+      "expression": "claims_output.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 267,
+      "expression": "claims_output.write_text(\n            json.dumps({\"claims\": [_extension_health_claim(installed_payload)]}, indent=2)\n            + \"\\n\",\n            encoding=\"utf-8\",\n            newline=\"\\n\",\n        )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 288,
+      "expression": "coverage_output.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 289,
+      "expression": "coverage_output.write_text(\n            json.dumps(coverage, indent=2) + \"\\n\", encoding=\"utf-8\", newline=\"\\n\"\n        )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [
+      "UNRESOLVED_RELATIVE_TO_PROCESS_CWD",
+      "claims_output.parent",
+      "coverage_output.parent",
+      "output.parent"
+    ],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance"
+    ],
+    "producer": "scripts/build_operation_health_snapshot.py",
+    "unresolved_targets": [
+      {
+        "call": "claims_output.write_text",
+        "line": 267,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "claims_output"
+      },
+      {
+        "call": "coverage_output.write_text",
+        "line": 289,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "coverage_output"
+      },
+      {
+        "line": 72,
+        "reason": "call_not_resolved"
+      }
+    ],
+    "write_calls": [
+      [
+        249,
+        "output.parent.mkdir(parents=True, exist_ok=True)"
+      ],
+      [
+        250,
+        "output.write_text(json.dumps(payload, indent=2) + '\\n', encoding='utf-8', newline='\\n')"
+      ],
+      [
+        266,
+        "claims_output.parent.mkdir(parents=True, exist_ok=True)"
+      ],
+      [
+        267,
+        "claims_output.write_text(json.dumps({'claims': [_extension_health_claim(installed_payload)"
+      ],
+      [
+        288,
+        "coverage_output.parent.mkdir(parents=True, exist_ok=True)"
+      ],
+      [
+        289,
+        "coverage_output.write_text(json.dumps(coverage, indent=2) + '\\n', encoding='utf-8', newlin"
+      ],
+      [
+        72,
+        "candidate.strip().replace('Z', '+00:00')"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__build_operation_health_snapshot",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

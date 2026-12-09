@@ -1,0 +1,77 @@
+[
+  {
+    "schema_version": "px.operational-gap-ledger-event/1.0",
+    "sequence": 36349,
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036349",
+    "event_type": "work_checkpoint",
+    "timestamp": "2026-10-29T19:05:32.703228Z",
+    "actor": "codex",
+    "previous_event_sha256": "4af1c540147132a2f57659ff07735003d5c1540601ea91b22eb1079aee0c4a8d",
+    "payload": {
+      "active_gap_id": "PX-OS-1067",
+      "evidence": [
+        {
+          "artifact_sha256": "3fb5a607e858a7cf7c13e8aab08534f51533456d230155c1eba609da241453b6",
+          "artifact_size": 14831,
+          "claim": "Resume full handoff; repair mesh worker refresh before routing, preserve published ownership and open campaign.",
+          "reference": "docs/repair/REV1XX_DAY1_FULL_HANDOFF_2026-10-29.md"
+        }
+      ],
+      "learned": "Resume full handoff; repair mesh worker refresh before routing, preserve published ownership and open campaign.",
+      "newly_discovered_gap_ids": [],
+      "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+      "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036347",
+      "unresolved_branch_gap_ids": []
+    },
+    "event_sha256": "1857183910475b12e8c315c43373f9a924c19db58fe8ae80060369ae798862eb"
+  },
+  {
+    "schema_version": "px.operational-gap-ledger-event/1.0",
+    "sequence": 36350,
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036350",
+    "event_type": "work_admitted",
+    "timestamp": "2026-10-29T19:05:33.055596Z",
+    "actor": "codex",
+    "previous_event_sha256": "1857183910475b12e8c315c43373f9a924c19db58fe8ae80060369ae798862eb",
+    "payload": {
+      "authority": "User resumes full Day1 handoff; existing repair campaign and Codex host authority.",
+      "checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036349",
+      "effect_scopes": [
+        {
+          "effect": "read",
+          "scope": [
+            "C:/Users/Ben/Documents/bootstrap_project/Pacify-X",
+            "C:/Users/Ben/AppData/Local/Temp/Pacify-X-day1-owned"
+          ]
+        },
+        {
+          "effect": "write",
+          "scope": [
+            "C:/Users/Ben/Documents/bootstrap_project/Pacify-X",
+            "C:/Users/Ben/AppData/Local/Temp/Pacify-X-day1-owned"
+          ]
+        },
+        {
+          "effect": "execute",
+          "scope": [
+            "Bounded mesh admission refresh repair, registered owned causal controller tests and affected section gates, evidence/handoff and preserve inherited source without broad staging; no network, install, service, deletion, generated refresh, full profile, package or certification"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_sha256": "3fb5a607e858a7cf7c13e8aab08534f51533456d230155c1eba609da241453b6",
+          "artifact_size": 14831,
+          "claim": "Resume full handoff; repair mesh worker refresh before routing, preserve published ownership and open campaign.",
+          "reference": "docs/repair/REV1XX_DAY1_FULL_HANDOFF_2026-10-29.md"
+        }
+      ],
+      "expected_effect": "Refresh mesh worker admission before routing; prove failed refresh prevents dispatch and revoked admission is respected; retain causal and changed-section evidence without registry refresh.",
+      "expires_utc": "2026-10-29T21:05:30.619063+00:00",
+      "gap_id": "PX-OS-1067",
+      "rollback": "Revert only this disproved source change; preserve inherited work and failed proof; do not change generated projections.",
+      "session_id": "day1-mesh-refresh-20261029"
+    },
+    "event_sha256": "0399b07fdd42a5fc85c0a9a7f48a1f89e24a76bcfd2ec21e72c5bfb50c36dab3"
+  }
+]

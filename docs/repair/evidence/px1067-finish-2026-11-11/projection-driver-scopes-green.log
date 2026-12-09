@@ -1,0 +1,190 @@
+.......................FFF...FFFF.....                                   [100%]
+================================== FAILURES ===================================
+_ test_legacy_helpers_cannot_launch_broad_checks_or_unowned_deletion[.engineering-bootstrap/tmp/run_auth.ps1] _
+
+relative = '.engineering-bootstrap/tmp/run_auth.ps1'
+
+    @pytest.mark.parametrize("relative", RETIRED)
+    def test_legacy_helpers_cannot_launch_broad_checks_or_unowned_deletion(relative):
+>       source = (ROOT / relative).read_text(encoding="utf-8-sig")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_powershell_campaign_controls.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.engineering-bootstrap/tmp/run_auth.ps1')
+mode = 'r', buffering = -1, encoding = 'utf-8-sig', errors = None
+newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.engineering-bootstrap\\tmp\\run_auth.ps1'
+
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1044: FileNotFoundError
+_ test_legacy_helpers_cannot_launch_broad_checks_or_unowned_deletion[.engineering-bootstrap/tmp/run_iso.ps1] _
+
+relative = '.engineering-bootstrap/tmp/run_iso.ps1'
+
+    @pytest.mark.parametrize("relative", RETIRED)
+    def test_legacy_helpers_cannot_launch_broad_checks_or_unowned_deletion(relative):
+>       source = (ROOT / relative).read_text(encoding="utf-8-sig")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_powershell_campaign_controls.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.engineering-bootstrap/tmp/run_iso.ps1')
+mode = 'r', buffering = -1, encoding = 'utf-8-sig', errors = None
+newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.engineering-bootstrap\\tmp\\run_iso.ps1'
+
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1044: FileNotFoundError
+_ test_legacy_helpers_cannot_launch_broad_checks_or_unowned_deletion[.engineering-bootstrap/tmp/run_broad2.ps1] _
+
+relative = '.engineering-bootstrap/tmp/run_broad2.ps1'
+
+    @pytest.mark.parametrize("relative", RETIRED)
+    def test_legacy_helpers_cannot_launch_broad_checks_or_unowned_deletion(relative):
+>       source = (ROOT / relative).read_text(encoding="utf-8-sig")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_powershell_campaign_controls.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.engineering-bootstrap/tmp/run_broad2.ps1')
+mode = 'r', buffering = -1, encoding = 'utf-8-sig', errors = None
+newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.engineering-bootstrap\\tmp\\run_broad2.ps1'
+
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1044: FileNotFoundError
+______________ test_all_repaired_helpers_parse_without_execution ______________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-scm4wkcf/pytest-of-Ben/pytest-0/test_all_repaired_helpers_pars0')
+
+    def test_all_repaired_helpers_parse_without_execution(tmp_path):
+        paths = RETIRED + ["scripts/cert_env.ps1"]
+        command = "$ErrorActionPreference='Stop'; "
+        for relative in paths:
+            command += (
+                "$tokens=$null;$errors=$null;"
+                "[System.Management.Automation.Language.Parser]::ParseFile("
+                + _literal(ROOT / relative)
+                + ",[ref]$tokens,[ref]$errors)|Out-Null;"
+                "if($errors.Count){throw 'PowerShell parse errors'};"
+            )
+        code, _, errors = _powershell(tmp_path, command)
+>       assert code == 0, errors
+E       AssertionError: PowerShell parse errors
+E         At line:1 char:264
+E         + ... s)|Out-Null;if($errors.Count){throw 'PowerShell parse errors'};$token ...
+E         +                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+E             + CategoryInfo          : OperationStopped: (PowerShell parse errors:String) [], RuntimeException
+E             + FullyQualifiedErrorId : PowerShell parse errors
+E          
+E         
+E       assert 1 == 0
+
+tests\test_powershell_campaign_controls.py:78: AssertionError
+_ test_retired_helpers_fail_before_any_effect[.engineering-bootstrap/tmp/run_auth.ps1] _
+
+relative = '.engineering-bootstrap/tmp/run_auth.ps1'
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-scm4wkcf/pytest-of-Ben/pytest-0/test_retired_helpers_fail_befo0')
+
+    @pytest.mark.parametrize("relative", RETIRED)
+    def test_retired_helpers_fail_before_any_effect(relative, tmp_path):
+        canary = tmp_path / "user-owned-canary.txt"
+        canary.write_text("retain this data", encoding="utf-8")
+        before = canary.read_bytes()
+        code, out, errors = _powershell(tmp_path, "& " + _literal(ROOT / relative))
+>       assert code != 0 and "retired" in (out + errors).lower()
+E       assert (1 != 0 and 'retired' in "& : the term 'c:\\users\\ben\\documents\\bootstrap_project\\pacify-x\\.engineering-bootstrap\\tmp\\run_auth.ps1' is n...o...mp\\run_auth.ps1:string) [], commandnotfoundexception\n    + fullyqualifiederrorid : commandnotfoundexception\n \n")
+E        +  where "& : the term 'c:\\users\\ben\\documents\\bootstrap_project\\pacify-x\\.engineering-bootstrap\\tmp\\run_auth.ps1' is n...o...mp\\run_auth.ps1:string) [], commandnotfoundexception\n    + fullyqualifiederrorid : commandnotfoundexception\n \n" = <built-in method lower of str object at 0x000001E8D7275E10>()
+E        +    where <built-in method lower of str object at 0x000001E8D7275E10> = ('' + "& : The term 'C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.engineering-bootstrap\\tmp\\run_auth.ps1' is n...o...mp\\run_auth.ps1:String) [], CommandNotFoundException\n    + FullyQualifiedErrorId : CommandNotFoundException\n \n").lower
+
+tests\test_powershell_campaign_controls.py:87: AssertionError
+_ test_retired_helpers_fail_before_any_effect[.engineering-bootstrap/tmp/run_iso.ps1] _
+
+relative = '.engineering-bootstrap/tmp/run_iso.ps1'
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-scm4wkcf/pytest-of-Ben/pytest-0/test_retired_helpers_fail_befo1')
+
+    @pytest.mark.parametrize("relative", RETIRED)
+    def test_retired_helpers_fail_before_any_effect(relative, tmp_path):
+        canary = tmp_path / "user-owned-canary.txt"
+        canary.write_text("retain this data", encoding="utf-8")
+        before = canary.read_bytes()
+        code, out, errors = _powershell(tmp_path, "& " + _literal(ROOT / relative))
+>       assert code != 0 and "retired" in (out + errors).lower()
+E       assert (1 != 0 and 'retired' in "& : the term 'c:\\users\\ben\\documents\\bootstrap_project\\pacify-x\\.engineering-bootstrap\\tmp\\run_iso.ps1' is no...o...tmp\\run_iso.ps1:string) [], commandnotfoundexception\n    + fullyqualifiederrorid : commandnotfoundexception\n \n")
+E        +  where "& : the term 'c:\\users\\ben\\documents\\bootstrap_project\\pacify-x\\.engineering-bootstrap\\tmp\\run_iso.ps1' is no...o...tmp\\run_iso.ps1:string) [], commandnotfoundexception\n    + fullyqualifiederrorid : commandnotfoundexception\n \n" = <built-in method lower of str object at 0x000001E8D72760D0>()
+E        +    where <built-in method lower of str object at 0x000001E8D72760D0> = ('' + "& : The term 'C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.engineering-bootstrap\\tmp\\run_iso.ps1' is no...o...tmp\\run_iso.ps1:String) [], CommandNotFoundException\n    + FullyQualifiedErrorId : CommandNotFoundException\n \n").lower
+
+tests\test_powershell_campaign_controls.py:87: AssertionError
+_ test_retired_helpers_fail_before_any_effect[.engineering-bootstrap/tmp/run_broad2.ps1] _
+
+relative = '.engineering-bootstrap/tmp/run_broad2.ps1'
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-scm4wkcf/pytest-of-Ben/pytest-0/test_retired_helpers_fail_befo2')
+
+    @pytest.mark.parametrize("relative", RETIRED)
+    def test_retired_helpers_fail_before_any_effect(relative, tmp_path):
+        canary = tmp_path / "user-owned-canary.txt"
+        canary.write_text("retain this data", encoding="utf-8")
+        before = canary.read_bytes()
+        code, out, errors = _powershell(tmp_path, "& " + _literal(ROOT / relative))
+>       assert code != 0 and "retired" in (out + errors).lower()
+E       assert (1 != 0 and 'retired' in "& : the term 'c:\\users\\ben\\documents\\bootstrap_project\\pacify-x\\.engineering-bootstrap\\tmp\\run_broad2.ps1' is...o...\\run_broad2.ps1:string) [], commandnotfoundexception\n    + fullyqualifiederrorid : commandnotfoundexception\n \n")
+E        +  where "& : the term 'c:\\users\\ben\\documents\\bootstrap_project\\pacify-x\\.engineering-bootstrap\\tmp\\run_broad2.ps1' is...o...\\run_broad2.ps1:string) [], commandnotfoundexception\n    + fullyqualifiederrorid : commandnotfoundexception\n \n" = <built-in method lower of str object at 0x000001E8D7274810>()
+E        +    where <built-in method lower of str object at 0x000001E8D7274810> = ('' + "& : The term 'C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.engineering-bootstrap\\tmp\\run_broad2.ps1' is...o...\\run_broad2.ps1:String) [], CommandNotFoundException\n    + FullyQualifiedErrorId : CommandNotFoundException\n \n").lower
+
+tests\test_powershell_campaign_controls.py:87: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_powershell_campaign_controls.py::test_legacy_helpers_cannot_launch_broad_checks_or_unowned_deletion[.engineering-bootstrap/tmp/run_auth.ps1]
+FAILED tests/test_powershell_campaign_controls.py::test_legacy_helpers_cannot_launch_broad_checks_or_unowned_deletion[.engineering-bootstrap/tmp/run_iso.ps1]
+FAILED tests/test_powershell_campaign_controls.py::test_legacy_helpers_cannot_launch_broad_checks_or_unowned_deletion[.engineering-bootstrap/tmp/run_broad2.ps1]
+FAILED tests/test_powershell_campaign_controls.py::test_all_repaired_helpers_parse_without_execution
+FAILED tests/test_powershell_campaign_controls.py::test_retired_helpers_fail_before_any_effect[.engineering-bootstrap/tmp/run_auth.ps1]
+FAILED tests/test_powershell_campaign_controls.py::test_retired_helpers_fail_before_any_effect[.engineering-bootstrap/tmp/run_iso.ps1]
+FAILED tests/test_powershell_campaign_controls.py::test_retired_helpers_fail_before_any_effect[.engineering-bootstrap/tmp/run_broad2.ps1]
+7 failed, 31 passed in 7.24s
+

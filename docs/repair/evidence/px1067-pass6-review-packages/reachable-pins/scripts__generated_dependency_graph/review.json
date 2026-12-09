@@ -1,0 +1,41 @@
+{
+  "producer": "scripts/generated_dependency_graph.py",
+  "current_sha256": "3d7d07b3ead06c5af82c84da8b575c20b0c2c8f84871878f450f6a038cef4a7b",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "4adb5b2ad9446518f597e8140fc49dcd817a7c5d8b8c2edd086922c12ee9872a"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "from runtime.guarded_registry_projection import publish_guarded_registry_projection",
+    "from runtime.release_preflight import generated_dependency_graph",
+    "import argparse",
+    "import json",
+    "import sys"
+  ],
+  "candidate_calls": [
+    {
+      "line": 33,
+      "expression": "publish_guarded_registry_projection(\n            root, \"registry/generated_dependency_graph.json\", result,\n            admission_event_id=args.admission_event_id,\n        )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "reachable-pins/scripts__generated_dependency_graph",
+  "reviewed_revision": "b6d09e69eb65fb2ba3eb71ed527abd85be2619d0",
+  "reviewed_sha256": "4adb5b2ad9446518f597e8140fc49dcd817a7c5d8b8c2edd086922c12ee9872a",
+  "reviewed_blob_exact": true,
+  "diff_sha256": "7f6baff2978b7a3a08e817ee63302a473800e878aa94d64b4af03a3eb0018bba",
+  "lf_normalized_equal": false,
+  "in_retained_unresolved_set": true
+}

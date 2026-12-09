@@ -1,0 +1,88 @@
+{
+  "head": "a4bddfdeec0e0d47a95546ebf1aba443e58be96b",
+  "staged_empty": true,
+  "committed": false,
+  "manifest_references": [
+    "evidence/archive-catalog.json",
+    "evidence/capability-mining-receipt.json",
+    "evidence/contract-disposition-receipt.json",
+    "evidence/corpus-intake-receipt.json",
+    "evidence/domain-reference-receipt.json",
+    "evidence/external-source-admission-receipt.json",
+    "evidence/process-audit-intake-receipt.json",
+    "evidence/source-intake-receipt.json",
+    "evidence/source-migration-receipt.json",
+    "evidence/source-corpus-completeness.json",
+    "evidence/bundles/archive-custody-20260803/manifest.json",
+    "evidence/bundles/archive-custody-20260803/complete_file_inventory.jsonl"
+  ],
+  "interpretation": "Reference-copy completeness only; neither receipt existence nor historic contents establish current acceptance.",
+  "manifest_changed": false,
+  "validation_policy_changed": false,
+  "materializer_changed": false,
+  "focused_result": "3 passed, 54 deselected",
+  "pytest_totals": {
+    "passed": 1071,
+    "failed": 4,
+    "skipped": 2
+  },
+  "failure_nodes": [
+    "tests/test_test_profiles.py::test_certification_groups_are_exhaustive_exclusive_and_bounded",
+    "tests/test_test_profiles.py::test_group_status_is_receipt_driven_and_covers_every_test_file",
+    "tests/test_cli_commands.py::CliCommandTests::test_startup_classification_and_working_set_commands_are_bounded",
+    "tests/test_effect_surface.py::test_every_executable_effect_surface_is_owned_and_bounded"
+  ],
+  "section_passed": false,
+  "execution_valid": false,
+  "duration_seconds": 246.234,
+  "reused_chunks": [
+    "chunk-03",
+    "chunk-04",
+    "chunk-05",
+    "chunk-06",
+    "chunk-07"
+  ],
+  "test_source_sha256": "839f34b7136bcc9d4a03ad72c5b0eb543f9d1f9896fb5d1455296229e025a52d",
+  "published_registry_sha256": "02cfa637b01af0b5358bb25b5d55a76564a5501d628a2600e8d0873d63f2ba0b",
+  "all_owned_runs_closed": true,
+  "raw_log_hashes_verified": 2,
+  "proofs": {
+    "resume10-day1-package-reference-materialization": {
+      "command": [
+        "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.venv-repair\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_release_artifacts.py",
+        "-k",
+        "current_product_tree_identity_apply_is_a_fixed_point or materialized_release_source_is_bounded_and_complete or materialized_release_source_rejects_path_traversal"
+      ],
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\resume10\\owned\\cleanup-receipts\\process-c03f79937a114906a87a4a515b8bbe15.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-day1-owned\\pacifyx-de6peio0",
+      "log": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\docs\\repair\\evidence\\resume10-day1-package-reference-materialization.log",
+      "log_sha256": "5c3308c34337a7694e7ee7b1c2dd179d4cff9b5a31f9387ae570a61920d96859"
+    },
+    "resume10-day1-package-reference-testing-governance": {
+      "command": [
+        "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.venv-repair\\Scripts\\python.exe",
+        "-m",
+        "runtime.cli",
+        "test-section",
+        "run",
+        "testing-governance"
+      ],
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\resume10\\owned\\cleanup-receipts\\process-94e5bdaea024440aa3cca6e3d39fb9b3.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-day1-owned\\pacifyx-x2e4oq7v",
+      "log": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\docs\\repair\\evidence\\resume10-day1-package-reference-testing-governance.log",
+      "log_sha256": "4bf36e609d3cdc683df1b821a96819c6e054cd4b7caff0fde7319d54d431c429"
+    }
+  }
+}

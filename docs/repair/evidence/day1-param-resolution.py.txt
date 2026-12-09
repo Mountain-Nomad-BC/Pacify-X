@@ -1,0 +1,199 @@
+"""Parameter-aware destination resolution for the helper-mediated producers.
+
+The earlier audit only consulted module-level assignments, so a write to `out.write_text(...)`
+where `out` is a function parameter was reported "untraceable". That is an audit defect, not a
+missing interprocedural capability: a parameter's provenance is its caller, which is a finite,
+deterministic question.
+
+This resolves, per write:
+  1. is the destination a parameter of the enclosing function?  -> caller-supplied
+  2. is it derived from a parameter (join, division, parent, name)? -> caller-derived
+  3. is it a literal / module constant? -> self-resolved
+  4. otherwise -> genuinely untraced
+
+Run:  .venv-repair\\Scripts\\python.exe docs/repair/evidence/day1-param-resolution.py.txt
+"""
+from __future__ import annotations
+
+import ast
+import collections
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd().resolve()
+sys.path.insert(0, str(ROOT))
+EVIDENCE = ROOT / "docs/repair/evidence"
+
+PATH_METHODS = {"joinpath", "resolve", "parent", "name", "with_suffix", "with_name",
+                "absolute", "expanduser"}
+CONSTANT_NAMES = {"ROOT", "ROOT_DIR", "BASE", "WORK", "REPO", "HERE", "OUTPUT_DIR"}
+
+
+def enclosing_function(tree: ast.AST, line: int) -> ast.AST | None:
+    best = None
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            if node.lineno <= line <= getattr(node, "end_lineno", node.lineno):
+                if best is None or node.lineno >= best.lineno:
+                    best = node
+    return best
+
+
+def parameter_names(function: ast.AST | None) -> set[str]:
+    if function is None:
+        return set()
+    args = function.args
+    return {arg.arg for arg in [*args.posonlyargs, *args.args, *args.kwonlyargs]}
+
+
+def root_names(source_tree: ast.AST, function: ast.AST | None) -> set[str]:
+    """Names that hold a module constant or a self-resolved root."""
+    names = set()
+    scopes = [function] if function is not None else [source_tree]
+    for scope in scopes:
+        for node in ast.walk(scope):
+            if isinstance(node, ast.Assign):
+                for target in node.targets:
+                    if isinstance(target, ast.Name):
+                        names.add(target.id)
+    return names
+
+
+def is_module_constant(name: str, source_tree: ast.AST) -> bool:
+    """True only for a name assigned once at module scope from a literal or a root join.
+
+    A local named `manifest` or `target` is NOT a module constant, and treating it as one
+    because of its spelling is the same name-based inference this campaign keeps removing.
+    """
+    assignments = [
+        node for node in source_tree.body
+        if isinstance(node, ast.Assign)
+        and any(isinstance(target, ast.Name) and target.id == name
+                for target in node.targets)
+    ]
+    if len(assignments) != 1:
+        return False
+    value = assignments[0].value
+    if isinstance(value, ast.Constant):
+        return True
+    if isinstance(value, ast.BinOp) and isinstance(value.op, ast.Div):
+        return True
+    if isinstance(value, ast.Call):
+        return _leaf_name(value) in {"Path", "PurePath", "Path.cwd", "Path.home"}
+    return name in CONSTANT_NAMES
+
+
+def _leaf_name(node: ast.AST) -> str:
+    if isinstance(node, ast.Attribute):
+        return f"{_leaf_name(node.value)}.{node.attr}"
+    if isinstance(node, ast.Name):
+        return node.id
+    if isinstance(node, ast.Call):
+        return _leaf_name(node.func)
+    return ""
+
+
+def single_bindings(tree: ast.AST, function: ast.AST | None) -> dict[str, str]:
+    """Map a name to its value expression only when it is bound exactly once.
+
+    A name assigned more than once has no single origin, so it is omitted rather than
+    attributed to whichever assignment happened to be read first.
+    """
+    scope = function if function is not None else tree
+    found: dict[str, list[str]] = {}
+    for node in ast.walk(scope):
+        if isinstance(node, ast.Assign):
+            for target in node.targets:
+                if isinstance(target, ast.Name):
+                    found.setdefault(target.id, []).append(ast.unparse(node.value))
+    return {name: values[0] for name, values in found.items() if len(values) == 1}
+
+
+def classify(expr: str, params: set[str], roots: set[str],
+             constants: set[str], bindings: dict[str, str]) -> str:
+    head = expr.split(".")[0].split("[")[0].strip()
+    if head in params:
+        return "caller_supplied"
+    # A local bound once from a caller parameter carries the caller's choice: `report = args.report`
+    # then `report / "x.json"` is caller-directed. Follow up to three hops, and refuse a name
+    # that is rebound, because a rebound local has no single origin.
+    seen: set[str] = set()
+    current = head
+    for _hop in range(3):
+        if current in params:
+            return "caller_supplied" if _hop == 0 else "caller_derived"
+        if current in seen or current not in bindings:
+            break
+        seen.add(current)
+        value = bindings[current]
+        # The bound *value* decides: `report = args.report.resolve(...)` is caller-supplied, and
+        # `manifest = report / "x.csv"` is caller-derived through `report`.
+        if "args." in value or value.split(".")[0].strip() == "args":
+            return "caller_supplied" if len(seen) == 1 else "caller_derived"
+        current = value.split(".")[0].split("[")[0].strip()
+    # A division/join over a parameter is still the caller's choice of container.
+    if any(token in expr for token in (" / ", "joinpath", ".parent", ".name", "with_suffix")):
+        for param in params:
+            if param in expr:
+                return "caller_derived"
+    if head in constants:
+        return "self_resolved"
+    if head in roots:
+        # A local variable: its provenance is its own binding, not its name.
+        return "local_untraced"
+    if "." in expr and expr.split(".")[0] in CONSTANT_NAMES:
+        return "self_resolved"
+    return "untraced"
+
+
+def main() -> int:
+    report = json.loads((EVIDENCE / "day1-helper-mediated.json").read_text(encoding="utf-8"))
+    rows = []
+    totals: collections.Counter = collections.Counter()
+    for row in report["rows"]:
+        source = (ROOT / row["path"]).read_text(encoding="utf-8-sig")
+        tree = ast.parse(source)
+        resolutions = []
+        for write in row["writes"]:
+            function = enclosing_function(tree, write["line"])
+            params = parameter_names(function)
+            roots = root_names(tree, function)
+            head = write["destination_expr"].split(".")[0].split("[")[0].strip()
+            constants = {head} if is_module_constant(head, tree) else set()
+            kind = classify(write["destination_expr"], params, roots, constants,
+                            single_bindings(tree, function))
+            totals[kind] += 1
+            resolutions.append({"line": write["line"], "expr": write["destination_expr"],
+                                "kind": kind,
+                                "function": getattr(function, "name", "<module>")})
+        classes = {item["kind"] for item in resolutions}
+        # A producer is caller-directed only when every write is a caller parameter or derived
+        # from one. Any untraced or locally-bound destination means the producer is not yet
+        # resolvable, whatever the other writes look like.
+        if classes <= {"caller_supplied", "caller_derived"}:
+            classification = "caller_directed"
+        elif classes <= {"caller_supplied", "caller_derived", "self_resolved"}:
+            classification = "mixed_caller_and_self"
+        else:
+            classification = "residual_untraced"
+        rows.append({"path": row["path"], "classification": classification,
+                     "resolution": resolutions})
+
+    summary = {
+        "producers": len(rows),
+        "destinations": dict(totals),
+        "by_class": dict(collections.Counter(row["classification"] for row in rows)),
+        "rows": rows,
+    }
+    (EVIDENCE / "day1-param-resolution.json").write_text(
+        json.dumps(summary, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+
+    print("producers:", summary["producers"])
+    print("destination kinds:", json.dumps(summary["destinations"], sort_keys=True))
+    print("producer classes:", json.dumps(summary["by_class"], sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

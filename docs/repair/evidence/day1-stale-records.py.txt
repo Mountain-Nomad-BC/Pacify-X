@@ -1,0 +1,9 @@
+import json
+from pathlib import Path
+recs=json.load(open("registry/incomplete_finding_reviews.json"))["records"]
+want={"6ab059c47ec859a87ce6","6f12652da28305cf3d12","8d51001e7fb188a71f61","e356fa8e9a2aeb263e98","ec4f7e301e5cc6ad0fdf"}
+for r in recs:
+    if r["id"] in want:
+        print(json.dumps(r, indent=1))
+print("--- px/py_cert/scripts/run_release_stage_owner.py content:")
+print(Path("px/py_cert/scripts/run_release_stage_owner.py").read_text(encoding="utf-8")[:600])

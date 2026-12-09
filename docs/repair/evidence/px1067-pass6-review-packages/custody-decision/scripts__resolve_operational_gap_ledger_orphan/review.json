@@ -1,0 +1,47 @@
+{
+  "producer": "scripts/resolve_operational_gap_ledger_orphan.py",
+  "current_sha256": "e74762238a48eb3634764094d3fb1a1162866d6c878800f0ed87325cf7e165fd",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": null,
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "import hashlib",
+    "import json",
+    "import sys"
+  ],
+  "candidate_calls": [
+    {
+      "line": 55,
+      "expression": "delta_path_str.replace(\"/\", \"\\\\\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 66,
+      "expression": "jsonl_path.open(\"r\", encoding=\"utf-8\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 88,
+      "expression": "snapshot_path.write_text(\n        json.dumps(snapshot, sort_keys=True, ensure_ascii=False, indent=2),\n        encoding=\"utf-8\"\n    )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 111,
+      "expression": "head_path.write_text(\n        json.dumps(new_head, sort_keys=True, ensure_ascii=False, indent=2),\n        encoding=\"utf-8\"\n    )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__resolve_operational_gap_ledger_orphan",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

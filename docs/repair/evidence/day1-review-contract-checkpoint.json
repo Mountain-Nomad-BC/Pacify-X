@@ -1,0 +1,38 @@
+{
+  "active_gap_id": "PX-OS-1067",
+  "evidence": [
+    {
+      "claim": "SECOND CORRECTION RECORDED: two false statements from the structural-evidence correction handoff were withdrawn by append-only annotation - the non-existent path px/py_cert/scripts/split_operational_aggregate_cards.py (real: scripts/split_operational_aggregate_cards.py) and the unsupported HEAD census 380/228 (real: 379 producers, 176 unresolved, 204 classified). The source document now carries both corrections inline.",
+      "reference": "docs/repair/REV1XX_DAY1_REVIEW_CONTRACT_INVESTIGATION_HANDOFF_2026-10-31.md"
+    },
+    {
+      "claim": "The supposed discovery regression does not exist: the producer count is 379 before and after; what fell was the record count, and every removed record was a str.replace transformation on a provably-str receiver (67 replace labels, copy-family labels), while 'open' rose by 6. Path.replace remains discoverable and unknown receivers stay in the census. No discovery change was made.",
+      "reference": "docs/repair/evidence/day1-lost-producers-diff.py.txt"
+    },
+    {
+      "claim": "All 12 unreviewed findings were inspected individually with path, line, rule and source fingerprint. Two are demonstrably implemented (the add_note failure-recording idiom at runtime/model_branch_artifacts.py:189 and scripts/regenerate_projections.py:238); ten require an owner decision because choosing protocol_contract versus incomplete is the review act itself. No review was written and no protocol contract was asserted.",
+      "reference": "docs/repair/evidence/day1-twelve-findings.json"
+    },
+    {
+      "claim": "All 5 stale reviews were traced: the files still exist and are tracked; the reviewed body no longer sits at the recorded line, so the content-derived finding id orphaned the review. Nothing was deleted, renewed or transferred. A missing contract is identified: the review registry stores no body fingerprint, so staleness is detectable but the reviewed source is not reconstructible.",
+      "reference": "docs/repair/evidence/day1-stale-table.py.txt"
+    },
+    {
+      "claim": "Duplicate project records: engineering_os_paths establishes canonical-control write authority (control_path, legacy_write_allowed False) and legacy read tolerance (resolve), but does not state whether the byte-identical legacy project-record is a retained artifact or a stale mirror. Both files were left untouched and duplicate detection was not suppressed. Decision D2 remains open.",
+      "reference": "docs/adr/ADR-REV1XX-PREVERDICT-POPULATION-001.md"
+    },
+    {
+      "claim": "The pre-verdict population contract is designed as a proposed ADR only: membership, fingerprints, evaluator identity, closed exclusion vocabulary, canonical serialization, immutability, replay and fail-closed conflict rules, plus its relationship to audited_by and a 10-test regression list. Nothing was implemented and no classification semantics changed.",
+      "reference": "docs/adr/ADR-REV1XX-PREVERDICT-POPULATION-001.md"
+    },
+    {
+      "claim": "Validation: 51 passed, 1 failed (the expected effect-surface gate failure). No source file was changed in this session, so no new failure could be introduced. Producer census unchanged at 379; HEAD 176 unresolved, working 169 unresolved; structural audit unchanged at 21 errors.",
+      "reference": "docs/repair/evidence/day1-review-contract-tests.log"
+    }
+  ],
+  "learned": "This session produced no source change by design: every remaining item is either an owner decision or a missing contract. The discovery 'regression' was my own hardening working correctly, and two of my earlier statements about it were false - both now corrected in the ledger. The structural gate cannot go green from inside this admission, because its blockers are reviewer judgements (10 findings, 5 stale reviews) and a control-directory ownership question, not code defects.",
+  "newly_discovered_gap_ids": [],
+  "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+  "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036428",
+  "unresolved_branch_gap_ids": []
+}

@@ -1,0 +1,1304 @@
+{
+ "schema_version": "px.custody-reconciliation/1.0",
+ "original_count": 103,
+ "dispositions": {
+  "already_governed": 15,
+  "contract_ambiguity": 88
+ },
+ "by_subsystem": {
+  "runtime": 69,
+  "runtime/gremlin": 3,
+  "scripts": 29,
+  "scripts/rollout": 2
+ },
+ "missing_contract": {
+  "id": "producer-custody-registration",
+  "statement": "There is no contract artifact stating which producers may write durable state on behalf of a caller, nor which may be exempt. The existing vocabulary (declared_output_target, owned_ephemeral_reclamation) is applied by the reviewed table; 151 of 162 declared_output_target entries record no observable output-argument evidence, so the vocabulary cannot be applied consistently to the remaining producers without an explicit definition.",
+  "decision_needed": "Define, in policies/, the exact predicate for each exemption reason. Until then these producers cannot be classified without fabricating authority."
+ },
+ "files": {
+  "runtime/agent_fleet_controls.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 3,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "already_governed",
+   "basis": "Construction proves the durable root lies inside a caller-supplied allowed root and raises otherwise; writes target only that validated root.",
+   "citation": "runtime/agent_fleet_controls.py:_inside pattern"
+  },
+  "runtime/agent_handoff.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 3,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "None write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/agent_runtime.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 6,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "None write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/airllm_runtime.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 1,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "already_governed",
+   "basis": "Construction proves the durable root lies inside a caller-supplied allowed root and raises otherwise; writes target only that validated root.",
+   "citation": "runtime/agent_fleet_controls.py:_inside pattern"
+  },
+  "runtime/capability_routing.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 1,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "None write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/capability_scheduler.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 1,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "None write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/cli.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 2,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "2 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/cognitive_assurance.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 3,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "None write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/completion_controls.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 2,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "None write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/contracts.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 3,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "None write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/coverage_assurance.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 1,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "None write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/event_ledger.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 11,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "5 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/evidence_custody.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 18,
+   "existing_contract_membership": [
+    "recoverable_reclamation"
+   ],
+   "policy_obligations": [],
+   "disposition": "already_governed",
+   "basis": "Its destructive sites are covered by an existing recoverable-reclamation registration; custody is established and only the producer classification is absent from this registry.",
+   "citation": "runtime/effect_surface.py:RECOVERABLE_RECLAMATION_OWNERS"
+  },
+  "runtime/execution_placement.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 8,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "2 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/gremlin/admin.py": {
+   "owner_subsystem": "runtime/gremlin",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 2,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "None write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/gremlin/containment.py": {
+   "owner_subsystem": "runtime/gremlin",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 4,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "None write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/gremlin/recovery_verifier_console.py": {
+   "owner_subsystem": "runtime/gremlin",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 1,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "None write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/isolated_sandbox.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 1,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "1 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/knowledge_foundry.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 5,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "3 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/knowledge_refinery.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 3,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "2 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/librarian_answer.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 1,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "None write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/llama_cpp_capabilities.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "site_count": 3,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "None write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/member_execution.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 1,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "None write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/memory_broker.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 1,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "None write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/memory_intelligence.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 5,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "None write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/memory_vault.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 12,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "4 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/model_protocol_translate.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 2,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "None write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/nsai_knowledge.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 1,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "None write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/operational_event_bus.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 3,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "already_governed",
+   "basis": "Construction proves the durable root lies inside a caller-supplied allowed root and raises otherwise; writes target only that validated root.",
+   "citation": "runtime/agent_fleet_controls.py:_inside pattern"
+  },
+  "runtime/operational_gap_ledger.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 29,
+   "existing_contract_membership": [
+    "recoverable_reclamation"
+   ],
+   "policy_obligations": [],
+   "disposition": "already_governed",
+   "basis": "Its destructive sites are covered by an existing recoverable-reclamation registration; custody is established and only the producer classification is absent from this registry.",
+   "citation": "runtime/effect_surface.py:RECOVERABLE_RECLAMATION_OWNERS"
+  },
+  "runtime/personal_record_store.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 3,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "2 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/plan_registry.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 44,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "27 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/process_supervisor.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "site_count": 8,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "1 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/project_control_plane.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 30,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "16 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/project_intelligence.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "site_count": 25,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "7 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/project_revision_succession.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "site_count": 7,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "2 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/provider_certification.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 5,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "1 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/provider_gateway.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 7,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "None write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/recovery.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 1,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "None write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/release_artifacts.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 6,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "3 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/release_campaign.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 17,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "9 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/release_certification.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "site_count": 16,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "9 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/release_preflight.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "site_count": 7,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "2 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/release_repository_context.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 2,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "2 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/remote_provider_profiles.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 1,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "None write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/remote_service_protocols.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 1,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "None write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/retrieval_generation.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 4,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "1 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/secure_publish.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 10,
+   "existing_contract_membership": [
+    "recoverable_reclamation"
+   ],
+   "policy_obligations": [],
+   "disposition": "already_governed",
+   "basis": "Its destructive sites are covered by an existing recoverable-reclamation registration; custody is established and only the producer classification is absent from this registry.",
+   "citation": "runtime/effect_surface.py:RECOVERABLE_RECLAMATION_OWNERS"
+  },
+  "runtime/semantic_authored_sources.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 1,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "None write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/semantic_entity.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 7,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "1 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/semantic_prefreeze_census.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 2,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "None write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/semantic_surfaces.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 4,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "4 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/session_context_guard.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 1,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "None write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/skill_studio.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 28,
+   "existing_contract_membership": [
+    "recoverable_reclamation"
+   ],
+   "policy_obligations": [],
+   "disposition": "already_governed",
+   "basis": "Its destructive sites are covered by an existing recoverable-reclamation registration; custody is established and only the producer classification is absent from this registry.",
+   "citation": "runtime/effect_surface.py:RECOVERABLE_RECLAMATION_OWNERS"
+  },
+  "runtime/source_boundary.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 2,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "1 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/source_freeze.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 5,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "4 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/studio_api.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 3,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "None write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/studio_models.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 12,
+   "existing_contract_membership": [
+    "recoverable_reclamation"
+   ],
+   "policy_obligations": [],
+   "disposition": "already_governed",
+   "basis": "Its destructive sites are covered by an existing recoverable-reclamation registration; custody is established and only the producer classification is absent from this registry.",
+   "citation": "runtime/effect_surface.py:RECOVERABLE_RECLAMATION_OWNERS"
+  },
+  "runtime/studio_worker_launch.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 2,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "1 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/test_profiles.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 25,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "9 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/test_runner.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "site_count": 3,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "2 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/tie_experience.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 5,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "2 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/tool_intake.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 3,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "1 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/transcript_analysis.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 11,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "4 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/trusted_evidence.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "site_count": 7,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "3 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/usage_memory.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 8,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "4 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/verification_inputs.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 1,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "None write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/vscode_model_bridge.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 6,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "2 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/workflow_studio.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "site_count": 7,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "None write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/workspace_manager.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 37,
+   "existing_contract_membership": [
+    "recoverable_reclamation"
+   ],
+   "policy_obligations": [],
+   "disposition": "already_governed",
+   "basis": "Its destructive sites are covered by an existing recoverable-reclamation registration; custody is established and only the producer classification is absent from this registry.",
+   "citation": "runtime/effect_surface.py:RECOVERABLE_RECLAMATION_OWNERS"
+  },
+  "runtime/world_state.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 2,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "1 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "runtime/yaml_subject_files.py": {
+   "owner_subsystem": "runtime",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 4,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "2 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "scripts/archive_project_map_history.py": {
+   "owner_subsystem": "scripts",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 9,
+   "existing_contract_membership": [
+    "recoverable_reclamation"
+   ],
+   "policy_obligations": [],
+   "disposition": "already_governed",
+   "basis": "Its destructive sites are covered by an existing recoverable-reclamation registration; custody is established and only the producer classification is absent from this registry.",
+   "citation": "runtime/effect_surface.py:RECOVERABLE_RECLAMATION_OWNERS"
+  },
+  "scripts/benchmark_local_models.py": {
+   "owner_subsystem": "scripts",
+   "effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "site_count": 6,
+   "existing_contract_membership": [
+    "recoverable_reclamation"
+   ],
+   "policy_obligations": [],
+   "disposition": "already_governed",
+   "basis": "Its destructive sites are covered by an existing recoverable-reclamation registration; custody is established and only the producer classification is absent from this registry.",
+   "citation": "runtime/effect_surface.py:RECOVERABLE_RECLAMATION_OWNERS"
+  },
+  "scripts/bootstrap_usage_memory.py": {
+   "owner_subsystem": "scripts",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 3,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "1 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "scripts/build_artifact_reachability.py": {
+   "owner_subsystem": "scripts",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 1,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "1 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "scripts/build_cognitive_index.py": {
+   "owner_subsystem": "scripts",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 1,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "1 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "scripts/build_historical_external_references.py": {
+   "owner_subsystem": "scripts",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 1,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "1 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "scripts/build_provider_route_index.py": {
+   "owner_subsystem": "scripts",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 1,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "1 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "scripts/build_python_surface_ownership.py": {
+   "owner_subsystem": "scripts",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 1,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "1 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "scripts/build_registry_envelope_inventory.py": {
+   "owner_subsystem": "scripts",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 1,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "1 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "scripts/build_release_successor_configs.py": {
+   "owner_subsystem": "scripts",
+   "effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "site_count": 6,
+   "existing_contract_membership": [
+    "recoverable_reclamation"
+   ],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "None write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "scripts/build_test_group_index.py": {
+   "owner_subsystem": "scripts",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 1,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "1 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "scripts/certify_local_model_profiles.py": {
+   "owner_subsystem": "scripts",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 4,
+   "existing_contract_membership": [
+    "recoverable_reclamation"
+   ],
+   "policy_obligations": [],
+   "disposition": "already_governed",
+   "basis": "Its destructive sites are covered by an existing recoverable-reclamation registration; custody is established and only the producer classification is absent from this registry.",
+   "citation": "runtime/effect_surface.py:RECOVERABLE_RECLAMATION_OWNERS"
+  },
+  "scripts/clean_source_export.py": {
+   "owner_subsystem": "scripts",
+   "effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "site_count": 18,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "5 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "scripts/close_out_gap_dispositions.py": {
+   "owner_subsystem": "scripts",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 1,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "1 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "scripts/inventory_repair_reconciliation.py": {
+   "owner_subsystem": "scripts",
+   "effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "site_count": 5,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "1 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "scripts/pre_candidate_hygiene.py": {
+   "owner_subsystem": "scripts",
+   "effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "site_count": 10,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "4 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "scripts/probe_native_job_containment.py": {
+   "owner_subsystem": "scripts",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 5,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "4 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "scripts/record_custody_correction.py": {
+   "owner_subsystem": "scripts",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 2,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "2 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "scripts/record_gap_0008_provenance.py": {
+   "owner_subsystem": "scripts",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 1,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "1 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "scripts/record_gap_completion_evidence.py": {
+   "owner_subsystem": "scripts",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 1,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "1 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "scripts/record_gap_completion_evidence_2.py": {
+   "owner_subsystem": "scripts",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 1,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "1 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "scripts/record_gap_dispositions.py": {
+   "owner_subsystem": "scripts",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 1,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "1 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "scripts/regenerate_projections.py": {
+   "owner_subsystem": "scripts",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 1,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "1 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "scripts/rollout/compare_trees.py": {
+   "owner_subsystem": "scripts/rollout",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 2,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "2 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "scripts/rollout/integration_plan.py": {
+   "owner_subsystem": "scripts/rollout",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 2,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "2 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "scripts/run_installed_operational_owner.py": {
+   "owner_subsystem": "scripts",
+   "effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "site_count": 13,
+   "existing_contract_membership": [
+    "recoverable_reclamation"
+   ],
+   "policy_obligations": [],
+   "disposition": "already_governed",
+   "basis": "Its destructive sites are covered by an existing recoverable-reclamation registration; custody is established and only the producer classification is absent from this registry.",
+   "citation": "runtime/effect_surface.py:RECOVERABLE_RECLAMATION_OWNERS"
+  },
+  "scripts/run_release_candidate.py": {
+   "owner_subsystem": "scripts",
+   "effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "site_count": 12,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "1 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "scripts/run_release_stage_owner.py": {
+   "owner_subsystem": "scripts",
+   "effects": [
+    "filesystem_mutation",
+    "network",
+    "process"
+   ],
+   "site_count": 21,
+   "existing_contract_membership": [
+    "recoverable_reclamation"
+   ],
+   "policy_obligations": [
+    "network_effect"
+   ],
+   "disposition": "already_governed",
+   "basis": "Its destructive sites are covered by an existing recoverable-reclamation registration; custody is established and only the producer classification is absent from this registry.",
+   "citation": "runtime/effect_surface.py:RECOVERABLE_RECLAMATION_OWNERS"
+  },
+  "scripts/split_gap_0010.py": {
+   "owner_subsystem": "scripts",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 1,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "1 write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "scripts/validate_certification_pipeline.py": {
+   "owner_subsystem": "scripts",
+   "effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "site_count": 2,
+   "existing_contract_membership": [],
+   "policy_obligations": [],
+   "disposition": "contract_ambiguity",
+   "basis": "None write target(s) resolve only to a local derived from a non-parameter source within the same function. Whether such a derived path remains the caller's responsibility is not defined by any current contract artifact.",
+   "citation": "day1-target-origins.json (needs_review)"
+  },
+  "scripts/verify_release_publication.py": {
+   "owner_subsystem": "scripts",
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "site_count": 7,
+   "existing_contract_membership": [
+    "recoverable_reclamation"
+   ],
+   "policy_obligations": [],
+   "disposition": "already_governed",
+   "basis": "Its destructive sites are covered by an existing recoverable-reclamation registration; custody is established and only the producer classification is absent from this registry.",
+   "citation": "runtime/effect_surface.py:RECOVERABLE_RECLAMATION_OWNERS"
+  }
+ }
+}

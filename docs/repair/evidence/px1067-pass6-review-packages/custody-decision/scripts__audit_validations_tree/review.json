@@ -1,0 +1,90 @@
+{
+  "producer": "scripts/audit_validations_tree.py",
+  "current_sha256": "97cc394ce4afe230892145d7d4a6eeb355e5a59506f5a12ac00b86b5d388f104",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "97cc394ce4afe230892145d7d4a6eeb355e5a59506f5a12ac00b86b5d388f104"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from collections import Counter",
+    "from pathlib import Path",
+    "import argparse",
+    "import csv",
+    "import hashlib",
+    "import json",
+    "import os",
+    "import sys"
+  ],
+  "candidate_calls": [
+    {
+      "line": 64,
+      "expression": "manifest.open(\"x\", encoding=\"utf-8\", newline=\"\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 72,
+      "expression": "path.open(\"rb\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 101,
+      "expression": "summary_path.open(\"x\", encoding=\"utf-8\").write(json.dumps(result, indent=2) + \"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 101,
+      "expression": "summary_path.open(\"x\", encoding=\"utf-8\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance"
+    ],
+    "producer": "scripts/audit_validations_tree.py",
+    "unresolved_targets": [
+      {
+        "line": 101,
+        "reason": "call_not_resolved"
+      },
+      {
+        "call": "path.open",
+        "line": 72,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "path"
+      }
+    ],
+    "write_calls": [
+      [
+        64,
+        "manifest.open('x', encoding='utf-8', newline='')"
+      ],
+      [
+        101,
+        "summary_path.open('x', encoding='utf-8')"
+      ],
+      [
+        72,
+        "path.open('rb')"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__audit_validations_tree",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

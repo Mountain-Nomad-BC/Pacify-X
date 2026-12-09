@@ -1,0 +1,42 @@
+"""Why does the str.replace hardening miss these four producers?
+
+Each producer records a `.replace` call routed to filesystem_mutation. This isolates which receiver
+shapes the resolver still refuses, so the defect is named rather than guessed.
+
+Run:  .venv-repair\\Scripts\\python.exe docs/repair/evidence/day1-replace-gap.py.txt
+"""
+from __future__ import annotations
+
+import ast
+import sys
+from pathlib import Path
+
+sys.path.insert(0, ".")
+from runtime.effect_surface import _pure_string_replace_resolver
+
+CASES = {
+    "loop_variable": (
+        "def f(items):\n"
+        "    for surface_id in items:\n"
+        "        print(surface_id.replace('-', ' '))\n"
+    ),
+    "unannotated_parameter": (
+        "def f(card_started):\n"
+        "    return parse(card_started.replace('Z', '+00:00'))\n"
+    ),
+    "isoformat_chain": (
+        "from datetime import datetime\n"
+        "def f():\n"
+        "    return datetime.now().isoformat().replace('+00:00', 'Z')\n"
+    ),
+    "literal": "def f():\n    return 'a-b'.replace('-', '_')\n",
+    "annotated_str_parameter": "def f(s: str):\n    return s.replace('a', 'b')\n",
+}
+
+for name, source in CASES.items():
+    tree = ast.parse(source)
+    resolver = _pure_string_replace_resolver(tree)
+    for node in ast.walk(tree):
+        if (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+                and node.func.attr == "replace"):
+            print(f"{name:26s} proven={resolver(node)!s:6s} {ast.unparse(node)[:62]}")

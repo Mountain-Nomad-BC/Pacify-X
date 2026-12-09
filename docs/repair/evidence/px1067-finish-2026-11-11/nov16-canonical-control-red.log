@@ -1,0 +1,472 @@
+F....F.FF.FFFFFF.F.....                                                  [100%]
+================================== FAILURES ===================================
+_________ test_scope_classifies_every_canonical_durable_state[queued] _________
+
+state = 'queued'
+
+    @pytest.mark.parametrize("state", ["queued", "running", "pause_requested", "paused", "cancel_requested", "finalizing", "cancelled", "succeeded", "failed", "interrupted"])
+    def test_scope_classifies_every_canonical_durable_state(state):
+        from runtime.studio_run_control import RUN_STATES
+        assert state in RUN_STATES
+>       result = resolve_control(build_scope("scope", "project", "root", ("child",)), {"root": "running", "child": state})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_agent_governed_integration.py:518: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+scope = CancellationScope(scope_id='scope', project_id='project', root_execution_id='root', members=('root', 'child'))
+states = {'root': 'running', 'child': 'queued'}, now_utc = None
+deadline_utc = None
+
+    def resolve_control(scope: CancellationScope, states: Mapping[str, str], *, now_utc: str | None = None,
+                        deadline_utc: str | None = None) -> dict[str, object]:
+        """Resolve the control every live member of a scope must adopt.
+    
+        ``states`` maps each member execution id to its current durable state. The
+        result is the strongest requested control across the scope:
+    
+        * any member ``cancel_requested``/``cancelled``/``interrupted`` -> whole scope cancels;
+        * else any member ``pause_requested``/``paused`` -> whole scope pauses;
+        * else an expired ``deadline_utc`` -> whole scope cancels;
+        * else no change.
+    
+        A member already ``cancelled``/``failed``/``succeeded`` is reported as
+        terminal and is never asked to adopt a weaker control.
+        """
+        if type(scope) is not CancellationScope:
+            raise CancellationScopeError("canonical cancellation scope required")
+        if not isinstance(states, Mapping) or set(states) != set(scope.members):
+            raise CancellationScopeError("control resolution requires the exact scope membership")
+        for member, state in states.items():
+            if state not in CONTROL_STATES:
+>               raise CancellationScopeError(f"unknown control state for {member}: {state}")
+E               runtime.cancellation_scope.CancellationScopeError: unknown control state for child: queued
+
+runtime\cancellation_scope.py:110: CancellationScopeError
+_______ test_scope_classifies_every_canonical_durable_state[finalizing] _______
+
+state = 'finalizing'
+
+    @pytest.mark.parametrize("state", ["queued", "running", "pause_requested", "paused", "cancel_requested", "finalizing", "cancelled", "succeeded", "failed", "interrupted"])
+    def test_scope_classifies_every_canonical_durable_state(state):
+        from runtime.studio_run_control import RUN_STATES
+        assert state in RUN_STATES
+>       result = resolve_control(build_scope("scope", "project", "root", ("child",)), {"root": "running", "child": state})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_agent_governed_integration.py:518: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+scope = CancellationScope(scope_id='scope', project_id='project', root_execution_id='root', members=('root', 'child'))
+states = {'root': 'running', 'child': 'finalizing'}, now_utc = None
+deadline_utc = None
+
+    def resolve_control(scope: CancellationScope, states: Mapping[str, str], *, now_utc: str | None = None,
+                        deadline_utc: str | None = None) -> dict[str, object]:
+        """Resolve the control every live member of a scope must adopt.
+    
+        ``states`` maps each member execution id to its current durable state. The
+        result is the strongest requested control across the scope:
+    
+        * any member ``cancel_requested``/``cancelled``/``interrupted`` -> whole scope cancels;
+        * else any member ``pause_requested``/``paused`` -> whole scope pauses;
+        * else an expired ``deadline_utc`` -> whole scope cancels;
+        * else no change.
+    
+        A member already ``cancelled``/``failed``/``succeeded`` is reported as
+        terminal and is never asked to adopt a weaker control.
+        """
+        if type(scope) is not CancellationScope:
+            raise CancellationScopeError("canonical cancellation scope required")
+        if not isinstance(states, Mapping) or set(states) != set(scope.members):
+            raise CancellationScopeError("control resolution requires the exact scope membership")
+        for member, state in states.items():
+            if state not in CONTROL_STATES:
+>               raise CancellationScopeError(f"unknown control state for {member}: {state}")
+E               runtime.cancellation_scope.CancellationScopeError: unknown control state for child: finalizing
+
+runtime\cancellation_scope.py:110: CancellationScopeError
+_______ test_scope_classifies_every_canonical_durable_state[succeeded] ________
+
+state = 'succeeded'
+
+    @pytest.mark.parametrize("state", ["queued", "running", "pause_requested", "paused", "cancel_requested", "finalizing", "cancelled", "succeeded", "failed", "interrupted"])
+    def test_scope_classifies_every_canonical_durable_state(state):
+        from runtime.studio_run_control import RUN_STATES
+        assert state in RUN_STATES
+>       result = resolve_control(build_scope("scope", "project", "root", ("child",)), {"root": "running", "child": state})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_agent_governed_integration.py:518: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+scope = CancellationScope(scope_id='scope', project_id='project', root_execution_id='root', members=('root', 'child'))
+states = {'root': 'running', 'child': 'succeeded'}, now_utc = None
+deadline_utc = None
+
+    def resolve_control(scope: CancellationScope, states: Mapping[str, str], *, now_utc: str | None = None,
+                        deadline_utc: str | None = None) -> dict[str, object]:
+        """Resolve the control every live member of a scope must adopt.
+    
+        ``states`` maps each member execution id to its current durable state. The
+        result is the strongest requested control across the scope:
+    
+        * any member ``cancel_requested``/``cancelled``/``interrupted`` -> whole scope cancels;
+        * else any member ``pause_requested``/``paused`` -> whole scope pauses;
+        * else an expired ``deadline_utc`` -> whole scope cancels;
+        * else no change.
+    
+        A member already ``cancelled``/``failed``/``succeeded`` is reported as
+        terminal and is never asked to adopt a weaker control.
+        """
+        if type(scope) is not CancellationScope:
+            raise CancellationScopeError("canonical cancellation scope required")
+        if not isinstance(states, Mapping) or set(states) != set(scope.members):
+            raise CancellationScopeError("control resolution requires the exact scope membership")
+        for member, state in states.items():
+            if state not in CONTROL_STATES:
+>               raise CancellationScopeError(f"unknown control state for {member}: {state}")
+E               runtime.cancellation_scope.CancellationScopeError: unknown control state for child: succeeded
+
+runtime\cancellation_scope.py:110: CancellationScopeError
+_________ test_scope_classifies_every_canonical_durable_state[failed] _________
+
+state = 'failed'
+
+    @pytest.mark.parametrize("state", ["queued", "running", "pause_requested", "paused", "cancel_requested", "finalizing", "cancelled", "succeeded", "failed", "interrupted"])
+    def test_scope_classifies_every_canonical_durable_state(state):
+        from runtime.studio_run_control import RUN_STATES
+        assert state in RUN_STATES
+>       result = resolve_control(build_scope("scope", "project", "root", ("child",)), {"root": "running", "child": state})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_agent_governed_integration.py:518: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+scope = CancellationScope(scope_id='scope', project_id='project', root_execution_id='root', members=('root', 'child'))
+states = {'root': 'running', 'child': 'failed'}, now_utc = None
+deadline_utc = None
+
+    def resolve_control(scope: CancellationScope, states: Mapping[str, str], *, now_utc: str | None = None,
+                        deadline_utc: str | None = None) -> dict[str, object]:
+        """Resolve the control every live member of a scope must adopt.
+    
+        ``states`` maps each member execution id to its current durable state. The
+        result is the strongest requested control across the scope:
+    
+        * any member ``cancel_requested``/``cancelled``/``interrupted`` -> whole scope cancels;
+        * else any member ``pause_requested``/``paused`` -> whole scope pauses;
+        * else an expired ``deadline_utc`` -> whole scope cancels;
+        * else no change.
+    
+        A member already ``cancelled``/``failed``/``succeeded`` is reported as
+        terminal and is never asked to adopt a weaker control.
+        """
+        if type(scope) is not CancellationScope:
+            raise CancellationScopeError("canonical cancellation scope required")
+        if not isinstance(states, Mapping) or set(states) != set(scope.members):
+            raise CancellationScopeError("control resolution requires the exact scope membership")
+        for member, state in states.items():
+            if state not in CONTROL_STATES:
+>               raise CancellationScopeError(f"unknown control state for {member}: {state}")
+E               runtime.cancellation_scope.CancellationScopeError: unknown control state for child: failed
+
+runtime\cancellation_scope.py:110: CancellationScopeError
+_______ test_scope_failure_has_one_canonical_precedence[paused-failed] ________
+
+other = 'paused', expected = 'failed'
+
+    @pytest.mark.parametrize("other,expected", [("paused", "failed"), ("pause_requested", "failed"), ("cancelled", "cancelled"), ("interrupted", "cancelled")])
+    def test_scope_failure_has_one_canonical_precedence(other, expected):
+>       result = resolve_control(build_scope("scope", "project", "root", ("failed", "other")), {"root": "running", "failed": "failed", "other": other})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_agent_governed_integration.py:528: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+scope = CancellationScope(scope_id='scope', project_id='project', root_execution_id='root', members=('root', 'failed', 'other'))
+states = {'root': 'running', 'failed': 'failed', 'other': 'paused'}
+now_utc = None, deadline_utc = None
+
+    def resolve_control(scope: CancellationScope, states: Mapping[str, str], *, now_utc: str | None = None,
+                        deadline_utc: str | None = None) -> dict[str, object]:
+        """Resolve the control every live member of a scope must adopt.
+    
+        ``states`` maps each member execution id to its current durable state. The
+        result is the strongest requested control across the scope:
+    
+        * any member ``cancel_requested``/``cancelled``/``interrupted`` -> whole scope cancels;
+        * else any member ``pause_requested``/``paused`` -> whole scope pauses;
+        * else an expired ``deadline_utc`` -> whole scope cancels;
+        * else no change.
+    
+        A member already ``cancelled``/``failed``/``succeeded`` is reported as
+        terminal and is never asked to adopt a weaker control.
+        """
+        if type(scope) is not CancellationScope:
+            raise CancellationScopeError("canonical cancellation scope required")
+        if not isinstance(states, Mapping) or set(states) != set(scope.members):
+            raise CancellationScopeError("control resolution requires the exact scope membership")
+        for member, state in states.items():
+            if state not in CONTROL_STATES:
+>               raise CancellationScopeError(f"unknown control state for {member}: {state}")
+E               runtime.cancellation_scope.CancellationScopeError: unknown control state for failed: failed
+
+runtime\cancellation_scope.py:110: CancellationScopeError
+___ test_scope_failure_has_one_canonical_precedence[pause_requested-failed] ___
+
+other = 'pause_requested', expected = 'failed'
+
+    @pytest.mark.parametrize("other,expected", [("paused", "failed"), ("pause_requested", "failed"), ("cancelled", "cancelled"), ("interrupted", "cancelled")])
+    def test_scope_failure_has_one_canonical_precedence(other, expected):
+>       result = resolve_control(build_scope("scope", "project", "root", ("failed", "other")), {"root": "running", "failed": "failed", "other": other})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_agent_governed_integration.py:528: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+scope = CancellationScope(scope_id='scope', project_id='project', root_execution_id='root', members=('root', 'failed', 'other'))
+states = {'root': 'running', 'failed': 'failed', 'other': 'pause_requested'}
+now_utc = None, deadline_utc = None
+
+    def resolve_control(scope: CancellationScope, states: Mapping[str, str], *, now_utc: str | None = None,
+                        deadline_utc: str | None = None) -> dict[str, object]:
+        """Resolve the control every live member of a scope must adopt.
+    
+        ``states`` maps each member execution id to its current durable state. The
+        result is the strongest requested control across the scope:
+    
+        * any member ``cancel_requested``/``cancelled``/``interrupted`` -> whole scope cancels;
+        * else any member ``pause_requested``/``paused`` -> whole scope pauses;
+        * else an expired ``deadline_utc`` -> whole scope cancels;
+        * else no change.
+    
+        A member already ``cancelled``/``failed``/``succeeded`` is reported as
+        terminal and is never asked to adopt a weaker control.
+        """
+        if type(scope) is not CancellationScope:
+            raise CancellationScopeError("canonical cancellation scope required")
+        if not isinstance(states, Mapping) or set(states) != set(scope.members):
+            raise CancellationScopeError("control resolution requires the exact scope membership")
+        for member, state in states.items():
+            if state not in CONTROL_STATES:
+>               raise CancellationScopeError(f"unknown control state for {member}: {state}")
+E               runtime.cancellation_scope.CancellationScopeError: unknown control state for failed: failed
+
+runtime\cancellation_scope.py:110: CancellationScopeError
+____ test_scope_failure_has_one_canonical_precedence[cancelled-cancelled] _____
+
+other = 'cancelled', expected = 'cancelled'
+
+    @pytest.mark.parametrize("other,expected", [("paused", "failed"), ("pause_requested", "failed"), ("cancelled", "cancelled"), ("interrupted", "cancelled")])
+    def test_scope_failure_has_one_canonical_precedence(other, expected):
+>       result = resolve_control(build_scope("scope", "project", "root", ("failed", "other")), {"root": "running", "failed": "failed", "other": other})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_agent_governed_integration.py:528: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+scope = CancellationScope(scope_id='scope', project_id='project', root_execution_id='root', members=('root', 'failed', 'other'))
+states = {'root': 'running', 'failed': 'failed', 'other': 'cancelled'}
+now_utc = None, deadline_utc = None
+
+    def resolve_control(scope: CancellationScope, states: Mapping[str, str], *, now_utc: str | None = None,
+                        deadline_utc: str | None = None) -> dict[str, object]:
+        """Resolve the control every live member of a scope must adopt.
+    
+        ``states`` maps each member execution id to its current durable state. The
+        result is the strongest requested control across the scope:
+    
+        * any member ``cancel_requested``/``cancelled``/``interrupted`` -> whole scope cancels;
+        * else any member ``pause_requested``/``paused`` -> whole scope pauses;
+        * else an expired ``deadline_utc`` -> whole scope cancels;
+        * else no change.
+    
+        A member already ``cancelled``/``failed``/``succeeded`` is reported as
+        terminal and is never asked to adopt a weaker control.
+        """
+        if type(scope) is not CancellationScope:
+            raise CancellationScopeError("canonical cancellation scope required")
+        if not isinstance(states, Mapping) or set(states) != set(scope.members):
+            raise CancellationScopeError("control resolution requires the exact scope membership")
+        for member, state in states.items():
+            if state not in CONTROL_STATES:
+>               raise CancellationScopeError(f"unknown control state for {member}: {state}")
+E               runtime.cancellation_scope.CancellationScopeError: unknown control state for failed: failed
+
+runtime\cancellation_scope.py:110: CancellationScopeError
+___ test_scope_failure_has_one_canonical_precedence[interrupted-cancelled] ____
+
+other = 'interrupted', expected = 'cancelled'
+
+    @pytest.mark.parametrize("other,expected", [("paused", "failed"), ("pause_requested", "failed"), ("cancelled", "cancelled"), ("interrupted", "cancelled")])
+    def test_scope_failure_has_one_canonical_precedence(other, expected):
+>       result = resolve_control(build_scope("scope", "project", "root", ("failed", "other")), {"root": "running", "failed": "failed", "other": other})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_agent_governed_integration.py:528: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+scope = CancellationScope(scope_id='scope', project_id='project', root_execution_id='root', members=('root', 'failed', 'other'))
+states = {'root': 'running', 'failed': 'failed', 'other': 'interrupted'}
+now_utc = None, deadline_utc = None
+
+    def resolve_control(scope: CancellationScope, states: Mapping[str, str], *, now_utc: str | None = None,
+                        deadline_utc: str | None = None) -> dict[str, object]:
+        """Resolve the control every live member of a scope must adopt.
+    
+        ``states`` maps each member execution id to its current durable state. The
+        result is the strongest requested control across the scope:
+    
+        * any member ``cancel_requested``/``cancelled``/``interrupted`` -> whole scope cancels;
+        * else any member ``pause_requested``/``paused`` -> whole scope pauses;
+        * else an expired ``deadline_utc`` -> whole scope cancels;
+        * else no change.
+    
+        A member already ``cancelled``/``failed``/``succeeded`` is reported as
+        terminal and is never asked to adopt a weaker control.
+        """
+        if type(scope) is not CancellationScope:
+            raise CancellationScopeError("canonical cancellation scope required")
+        if not isinstance(states, Mapping) or set(states) != set(scope.members):
+            raise CancellationScopeError("control resolution requires the exact scope membership")
+        for member, state in states.items():
+            if state not in CONTROL_STATES:
+>               raise CancellationScopeError(f"unknown control state for {member}: {state}")
+E               runtime.cancellation_scope.CancellationScopeError: unknown control state for failed: failed
+
+runtime\cancellation_scope.py:110: CancellationScopeError
+____________ test_scope_never_resurrects_any_terminal_root[failed] ____________
+
+terminal = 'failed'
+
+    @pytest.mark.parametrize("terminal", ["failed", "succeeded", "cancelled"])
+    def test_scope_never_resurrects_any_terminal_root(terminal):
+>       result = resolve_control(build_scope("scope", "project", "root", ("child",)), {"root": terminal, "child": "pause_requested"})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_agent_governed_integration.py:535: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+scope = CancellationScope(scope_id='scope', project_id='project', root_execution_id='root', members=('root', 'child'))
+states = {'root': 'failed', 'child': 'pause_requested'}, now_utc = None
+deadline_utc = None
+
+    def resolve_control(scope: CancellationScope, states: Mapping[str, str], *, now_utc: str | None = None,
+                        deadline_utc: str | None = None) -> dict[str, object]:
+        """Resolve the control every live member of a scope must adopt.
+    
+        ``states`` maps each member execution id to its current durable state. The
+        result is the strongest requested control across the scope:
+    
+        * any member ``cancel_requested``/``cancelled``/``interrupted`` -> whole scope cancels;
+        * else any member ``pause_requested``/``paused`` -> whole scope pauses;
+        * else an expired ``deadline_utc`` -> whole scope cancels;
+        * else no change.
+    
+        A member already ``cancelled``/``failed``/``succeeded`` is reported as
+        terminal and is never asked to adopt a weaker control.
+        """
+        if type(scope) is not CancellationScope:
+            raise CancellationScopeError("canonical cancellation scope required")
+        if not isinstance(states, Mapping) or set(states) != set(scope.members):
+            raise CancellationScopeError("control resolution requires the exact scope membership")
+        for member, state in states.items():
+            if state not in CONTROL_STATES:
+>               raise CancellationScopeError(f"unknown control state for {member}: {state}")
+E               runtime.cancellation_scope.CancellationScopeError: unknown control state for root: failed
+
+runtime\cancellation_scope.py:110: CancellationScopeError
+__________ test_scope_never_resurrects_any_terminal_root[succeeded] ___________
+
+terminal = 'succeeded'
+
+    @pytest.mark.parametrize("terminal", ["failed", "succeeded", "cancelled"])
+    def test_scope_never_resurrects_any_terminal_root(terminal):
+>       result = resolve_control(build_scope("scope", "project", "root", ("child",)), {"root": terminal, "child": "pause_requested"})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_agent_governed_integration.py:535: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+scope = CancellationScope(scope_id='scope', project_id='project', root_execution_id='root', members=('root', 'child'))
+states = {'root': 'succeeded', 'child': 'pause_requested'}, now_utc = None
+deadline_utc = None
+
+    def resolve_control(scope: CancellationScope, states: Mapping[str, str], *, now_utc: str | None = None,
+                        deadline_utc: str | None = None) -> dict[str, object]:
+        """Resolve the control every live member of a scope must adopt.
+    
+        ``states`` maps each member execution id to its current durable state. The
+        result is the strongest requested control across the scope:
+    
+        * any member ``cancel_requested``/``cancelled``/``interrupted`` -> whole scope cancels;
+        * else any member ``pause_requested``/``paused`` -> whole scope pauses;
+        * else an expired ``deadline_utc`` -> whole scope cancels;
+        * else no change.
+    
+        A member already ``cancelled``/``failed``/``succeeded`` is reported as
+        terminal and is never asked to adopt a weaker control.
+        """
+        if type(scope) is not CancellationScope:
+            raise CancellationScopeError("canonical cancellation scope required")
+        if not isinstance(states, Mapping) or set(states) != set(scope.members):
+            raise CancellationScopeError("control resolution requires the exact scope membership")
+        for member, state in states.items():
+            if state not in CONTROL_STATES:
+>               raise CancellationScopeError(f"unknown control state for {member}: {state}")
+E               runtime.cancellation_scope.CancellationScopeError: unknown control state for root: succeeded
+
+runtime\cancellation_scope.py:110: CancellationScopeError
+___ test_scope_reports_paused_failure_adoption_as_blocked_without_resuming ____
+
+    def test_scope_reports_paused_failure_adoption_as_blocked_without_resuming():
+>       result = resolve_control(build_scope("scope", "project", "root", ("failed", "paused")), {"root": "running", "failed": "failed", "paused": "paused"})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_agent_governed_integration.py:540: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+scope = CancellationScope(scope_id='scope', project_id='project', root_execution_id='root', members=('root', 'failed', 'paused'))
+states = {'root': 'running', 'failed': 'failed', 'paused': 'paused'}
+now_utc = None, deadline_utc = None
+
+    def resolve_control(scope: CancellationScope, states: Mapping[str, str], *, now_utc: str | None = None,
+                        deadline_utc: str | None = None) -> dict[str, object]:
+        """Resolve the control every live member of a scope must adopt.
+    
+        ``states`` maps each member execution id to its current durable state. The
+        result is the strongest requested control across the scope:
+    
+        * any member ``cancel_requested``/``cancelled``/``interrupted`` -> whole scope cancels;
+        * else any member ``pause_requested``/``paused`` -> whole scope pauses;
+        * else an expired ``deadline_utc`` -> whole scope cancels;
+        * else no change.
+    
+        A member already ``cancelled``/``failed``/``succeeded`` is reported as
+        terminal and is never asked to adopt a weaker control.
+        """
+        if type(scope) is not CancellationScope:
+            raise CancellationScopeError("canonical cancellation scope required")
+        if not isinstance(states, Mapping) or set(states) != set(scope.members):
+            raise CancellationScopeError("control resolution requires the exact scope membership")
+        for member, state in states.items():
+            if state not in CONTROL_STATES:
+>               raise CancellationScopeError(f"unknown control state for {member}: {state}")
+E               runtime.cancellation_scope.CancellationScopeError: unknown control state for failed: failed
+
+runtime\cancellation_scope.py:110: CancellationScopeError
+=========================== short test summary info ===========================
+FAILED tests/test_agent_governed_integration.py::test_scope_classifies_every_canonical_durable_state[queued]
+FAILED tests/test_agent_governed_integration.py::test_scope_classifies_every_canonical_durable_state[finalizing]
+FAILED tests/test_agent_governed_integration.py::test_scope_classifies_every_canonical_durable_state[succeeded]
+FAILED tests/test_agent_governed_integration.py::test_scope_classifies_every_canonical_durable_state[failed]
+FAILED tests/test_agent_governed_integration.py::test_scope_failure_has_one_canonical_precedence[paused-failed]
+FAILED tests/test_agent_governed_integration.py::test_scope_failure_has_one_canonical_precedence[pause_requested-failed]
+FAILED tests/test_agent_governed_integration.py::test_scope_failure_has_one_canonical_precedence[cancelled-cancelled]
+FAILED tests/test_agent_governed_integration.py::test_scope_failure_has_one_canonical_precedence[interrupted-cancelled]
+FAILED tests/test_agent_governed_integration.py::test_scope_never_resurrects_any_terminal_root[failed]
+FAILED tests/test_agent_governed_integration.py::test_scope_never_resurrects_any_terminal_root[succeeded]
+FAILED tests/test_agent_governed_integration.py::test_scope_reports_paused_failure_adoption_as_blocked_without_resuming
+11 failed, 12 passed, 28 deselected in 0.53s
+

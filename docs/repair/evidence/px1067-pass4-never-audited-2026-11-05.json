@@ -1,0 +1,73 @@
+{
+ "producers": [
+  {
+   "destination_count": 1,
+   "effect_count": 1,
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "produced_destinations": [
+    "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+   ],
+   "producer": "scripts/archive_committed_wal.py",
+   "write_calls": [
+    [
+     189,
+     "archive_root.mkdir(parents=True, exist_ok=True)"
+    ]
+   ]
+  },
+  {
+   "destination_count": 0,
+   "effect_count": 2,
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "produced_destinations": [],
+   "producer": "scripts/audit_source_archive.py",
+   "write_calls": [
+    [
+     115,
+     "required.remove('.agentic_engineering_os_px/project-registry.json')"
+    ],
+    [
+     149,
+     "tarfile.open(archive_path, 'x')"
+    ],
+    [
+     75,
+     "tarfile.open(archive_path, mode='r:*')"
+    ]
+   ]
+  },
+  {
+   "destination_count": 1,
+   "effect_count": 5,
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "produced_destinations": [
+    "path.parent"
+   ],
+   "producer": "scripts/benchmark_model_routes.py",
+   "write_calls": [
+    [
+     102,
+     "path.parent.mkdir(parents=True, exist_ok=True)"
+    ],
+    [
+     31,
+     "path.open('rb')"
+    ],
+    [
+     109,
+     "os.replace(name, path)"
+    ],
+    [
+     112,
+     "os.unlink(name)"
+    ]
+   ]
+  }
+ ]
+}

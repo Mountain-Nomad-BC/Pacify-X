@@ -1,0 +1,71 @@
+{
+ "closures": [
+  {
+   "note": "The exit code is a content-validation result, not a confinement failure. `observed_confined` is true and no path escaped the disposable root.",
+   "producer": "scripts/bootstrap_usage_memory.py",
+   "reason": "authorized_output_root",
+   "run": "exit 1, 2 files created, 0 escaping paths"
+  },
+  {
+   "producer": "scripts/phase0_inventory.py",
+   "reason": "authorized_output_root",
+   "run": "exit 0, 1 file created, 0 escaping paths"
+  }
+ ],
+ "generated_utc": "2026-11-06",
+ "harness_change": {
+  "change": "Added two cases to the CASES tuple. The harness is a retained diagnostic under the repair-tooling exclusion; this is a tooling change, not a product change.",
+  "file": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-sandbox-evidence.py",
+  "output_path_defect": "The harness still writes beside itself rather than to docs/repair/evidence/. Output was verified case-by-case and promoted explicitly."
+ },
+ "head": "33edd1ec",
+ "negative_control": {
+  "conclusion": "the observation is load-bearing, not the pin",
+  "producer": "scripts/bootstrap_usage_memory.py",
+  "with_observation": "resolves as authorized_output_root",
+  "without_observation": "no verdict"
+ },
+ "outcome": "2 more closures via the observation route.",
+ "queue_status": {
+  "ineligible_mixed_effects": 4,
+  "note": "7 resolved = 4 from the prior pass (build_profile_projections, normalize_contract_ids, phase0_inventory, plus the two grant producers) + 2 from this pass. The queue file records 4 completed; the live count is higher because the grant producers also resolve through this route.",
+  "pending": 27,
+  "resolved_now": 7,
+  "total_candidates": 38
+ },
+ "rejected_candidates": {
+  "scripts/build_claims.py": "Needs registry/agency_agent_registry.json, which the sandbox does not copy. A fixture gap, not a confinement failure. Left out of the harness until the sandbox can supply that input."
+ },
+ "schema_version": "px.px1067-observation-route-completion/1.0",
+ "verification": {
+  "census_after": {
+   "effect_records": 1581,
+   "gate_findings": 323,
+   "gate_valid": false,
+   "mutating_producers": 359,
+   "producers_any_effect": 365,
+   "resolved": 235,
+   "unresolved": 124
+  },
+  "census_before": {
+   "effect_records": 1581,
+   "gate_findings": 323,
+   "gate_valid": false,
+   "mutating_producers": 359,
+   "producers_any_effect": 365,
+   "resolved": 233,
+   "unresolved": 126
+  },
+  "delta_attribution": {
+   "explanation": "Exactly the two intended producers gained a resolution. No producer left the population, none was added, no other classification changed.",
+   "gained": [
+    "scripts/bootstrap_usage_memory.py",
+    "scripts/phase0_inventory.py"
+   ],
+   "lost": [],
+   "producers_added": [],
+   "producers_removed": []
+  },
+  "tests": "131 passed, 1 failed (the gate test that must stay red)"
+ }
+}

@@ -1,0 +1,41 @@
+{
+  "producer": "runtime/isolated_sandbox.py",
+  "current_sha256": "455ed98e1a28261902587442493c942f93597cb9d39836c20e7e40656c12021b",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "read_only_probe",
+    "sha256": "b3136a2403b7868d4d1d1c37c9bae0ccf68cc3ac7e4602e1d0c221db5d42917f"
+  },
+  "imports": [
+    "from .contracts import validate_instance",
+    "from .json_io import bounded_canonical_json_bytes",
+    "from .paths import framework_root",
+    "from __future__ import annotations",
+    "from dataclasses import asdict, dataclass, field",
+    "from datetime import datetime, timezone",
+    "from pathlib import Path",
+    "from typing import Any, Iterable, Mapping",
+    "import hashlib",
+    "import json",
+    "import stat"
+  ],
+  "candidate_calls": [
+    {
+      "line": 242,
+      "expression": "target.open(\"rb\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/runtime__isolated_sandbox",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

@@ -1,0 +1,38 @@
+{
+  "active_gap_id": "PX-OS-1067",
+  "evidence": [
+    {
+      "claim": "D1: all 12 unreviewed findings were inspected individually with source, rule, line and fingerprint. Two are demonstrably implemented (the add_note failure-recording idiom). Eight share one shape (empty exception-class bodies) and one is an ambiguous test double; all ten require an owner ruling because the classification asserts intent that source shape cannot establish. No review was written.",
+      "reference": "docs/repair/REV1XX_DAY1_ARCHITECTURE_DECISIONS_HANDOFF_2026-11-01.md"
+    },
+    {
+      "claim": "D2: the project record is written to a canonical literal and read only through canonical-resolving helpers; no source reads the legacy record, and resolve() prefers canonical when both exist. The legacy byte-identical copy is a dormant duplicate with neither a stated retention role nor removal authority. Both files untouched, duplicate detection untouched.",
+      "reference": "docs/repair/evidence/day1-d2-records.py.txt"
+    },
+    {
+      "claim": "D3: the five stale reviews cannot be retired with evidence because the review registry stores no body fingerprint. A versioned review-evidence contract is proposed (body_sha256, named authority, supersedes chain, additive retirement, fail-closed staleness) with three migration options left to the owner. Nothing was deleted, renewed or migrated.",
+      "reference": "docs/adr/ADR-REV1XX-REVIEW-EVIDENCE-001.md"
+    },
+    {
+      "claim": "D4: the population ADR is validated against the live registry - all 123 live scripts/ producers are attributed to batch 2 by the overlay and none to an earlier audit, so the population cannot be derived from the overlay at all. Implementation is blocked on formal ADR acceptance, which governance requires; no mechanism was implemented.",
+      "reference": "docs/repair/evidence/day1-d4-adr-validation.py.txt"
+    },
+    {
+      "claim": "Annotation counter: not a defect. The JSONL holds 6 card_annotated events and annotation_count is 6; len(annotations)=1 is the LATEST_HISTORY_LIMIT=1 projection window. Semantics documented, no change made.",
+      "reference": "docs/repair/evidence/day1-annotation-counter.json"
+    },
+    {
+      "claim": "D5: 169 unresolved producers ranked by missing contract, not by count - 84 scripts/ await the named-output-root contract, 13 .px/skills are partly discovery, ~66 runtime/ self-owned state need a lease/lifecycle owner that does not exist, ~6 need individual review. Population and review contracts resolve no producer.",
+      "reference": "docs/repair/REV1XX_DAY1_ARCHITECTURE_DECISIONS_HANDOFF_2026-11-01.md"
+    },
+    {
+      "claim": "Validation reproduced in-session: 51 passed, 1 failed (expected effect-surface gate). Census 379 producers / 210 resolved / 169 unresolved / 1685 records / 298 gate errors / 21 structural errors / 0 duplicate ids. No source or test file changed, so no new failure was introduced.",
+      "reference": "docs/repair/evidence/day1-arch-decisions-tests.log"
+    }
+  ],
+  "learned": "Every remaining blocker in this gap is now a decision rather than a defect. D1 needs one owner ruling for eight exception bodies plus two individual calls; D2 needs a retention-or-removal ruling on a dormant duplicate that no code reads; D3 needs a migration option and an approved review-evidence contract; D4 needs ADR acceptance before any implementation. Nothing was manufactured: no review written, no ADR registered, no producer classified, no record deleted. The annotation 'bug' I flagged last session was my own misreading of a bounded projection.",
+  "newly_discovered_gap_ids": [],
+  "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+  "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036435",
+  "unresolved_branch_gap_ids": []
+}

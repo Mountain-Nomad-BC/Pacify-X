@@ -1,0 +1,11 @@
+import json, sys
+sys.path.insert(0,".")
+from pathlib import Path
+from runtime.mutating_producer_custody_reviewed import DECLARED_OUTPUT_AUDIT_SOURCE as S
+a=json.loads(Path("docs/repair/evidence/day1-batch2-scripts-predicate.json").read_text(encoding="utf-8"))
+b0=json.loads(Path("docs/repair/evidence/day1-declared-output-target-reconciliation.json").read_text(encoding="utf-8"))["producers"]
+b1=json.loads(Path("docs/repair/evidence/day1-batch1-skills-predicate.json").read_text(encoding="utf-8")); b1=b1.get("producers",b1)
+p=[x for x in a if x in b0][:5]
+print("b0 overlap sample", p)
+for x in p: print("  ",x, S.get(x), a[x]["verdict"], b0[x]["verdict"])
+print("overlap b0:",len([x for x in a if x in b0]),"b1:",len([x for x in a if x in b1]))

@@ -1,0 +1,62 @@
+{
+  "producer": "scripts/regenerate_projections.py",
+  "current_sha256": "6e01a93c14ab93458e90d82897762dad21a865bcba04109d9e79eef045bebdea",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "d29b96506a7656f96926d1ba3edc52033232899bfe79a8e8764dc4bb37082820"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from dataclasses import asdict",
+    "from datetime import datetime, timedelta, timezone",
+    "from pathlib import Path",
+    "from runtime.archive_io import reject_path_links",
+    "from runtime.build_claims import validate_build_claims",
+    "from runtime.execution_context import ExecutionContext",
+    "from runtime.generated_artifacts import validate_generated_artifacts",
+    "from runtime.gremlin.enrollment import enroll_supervised_process",
+    "from runtime.gremlin.host_configuration import CONFIGURATION_RELATIVE",
+    "from runtime.gremlin.host_configuration import load_configured_gremlin_runtime, resolve_recovery_verifier_from_environment",
+    "from runtime.gremlin.host_enforcement_backend import ProcessSupervisorEnforcementBackend",
+    "from runtime.gremlin.host_process_observer import make_process_tree_poller",
+    "from runtime.gremlin.observers import ObserverSet",
+    "from runtime.guarded_registry_projection import _admit_projection_write",
+    "from runtime.isolated_sandbox import load_sandbox_policy",
+    "from runtime.json_io import read_bounded_bytes",
+    "from runtime.operational_gap_ledger import read_snapshot, guard_work_admission",
+    "from runtime.process_supervisor import ProcessBudgets, ProcessSupervisor",
+    "from runtime.process_supervisor import ProcessSupervisor as _CustodySupervisor",
+    "from runtime.provider_gateway import scan_direct_provider_routes",
+    "from runtime.registry import validate_registry",
+    "from runtime.registry_envelope import validate_registry_envelopes",
+    "from runtime.resource_lifecycle import ResourceManager, ResourceStatus, RunState",
+    "from uuid import uuid4",
+    "import argparse",
+    "import hashlib",
+    "import json",
+    "import os",
+    "import sys",
+    "import threading",
+    "import time"
+  ],
+  "candidate_calls": [
+    {
+      "line": 177,
+      "expression": "workspace_parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/scripts__regenerate_projections",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

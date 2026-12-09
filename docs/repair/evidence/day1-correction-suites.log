@@ -1,0 +1,436 @@
+....FF.............F..FF.......F........................................ [ 33%]
+........................................................................ [ 67%]
+..........................................................F..........    [100%]
+================================== FAILURES ===================================
+______________ test_structural_integrity_has_closed_denominators ______________
+
+    def test_structural_integrity_has_closed_denominators() -> None:
+        result = _root_audit()
+        non_document_errors = [
+            item
+            for item in result["errors"]
+            if not item.startswith("documentation: stale deployment claim")
+        ]
+>       assert not non_document_errors, non_document_errors
+E       AssertionError: ["duplicate_files: unreviewed exact duplicate group: ['.agentic_engineering_os_px/project-record.json', '.engineering-...logic group: ['tests/support/fixtures.py:75:plan', 'tests/test_audit_regressions_rounds_1_5.py:432:memory_plan']", ...]
+E       assert not ["duplicate_files: unreviewed exact duplicate group: ['.agentic_engineering_os_px/project-record.json', '.engineering-...logic group: ['tests/support/fixtures.py:75:plan', 'tests/test_audit_regressions_rounds_1_5.py:432:memory_plan']", ...]
+
+tests\test_structural_integrity.py:142: AssertionError
+______ test_hash_ledger_head_and_anchor_are_a_reviewed_exact_projection _______
+
+    def test_hash_ledger_head_and_anchor_are_a_reviewed_exact_projection() -> None:
+        result = _root_audit()
+        groups = [
+            item
+            for item in result["duplicate_file_groups"]
+            if item["classification"] == "ledger-authority-head-anchor"
+        ]
+        assert groups
+        assert all(any(path.endswith("/head.json") for path in group["paths"]) for group in groups)
+        assert all(any("/anchors/" in path for path in group["paths"]) for group in groups)
+        assert result["category_count"] == 15
+        assert result["reachability_records"] > 100
+        assert result["required_audit_item_count"] == 21
+>       assert all(item["passed"] for item in result["audit_items"].values())
+E       assert False
+E        +  where False = all(<generator object test_hash_ledger_head_and_anchor_are_a_reviewed_exact_projection.<locals>.<genexpr> at 0x000001D2B86BAA80>)
+
+tests\test_structural_integrity.py:158: AssertionError
+____ test_embedded_skill_body_projection_is_a_declared_reviewed_duplicate _____
+
+    def test_embedded_skill_body_projection_is_a_declared_reviewed_duplicate() -> None:
+        """A byte-identical embedded skill body is a reviewed projection, not drift."""
+    
+        result = _root_audit()
+        projections = [
+            item
+            for item in result["duplicate_file_groups"]
+            if item["classification"] == "embedded-skill-body-projections"
+        ]
+        assert projections, "the embedded skill body projection is not recognised"
+        for item in projections:
+            assert item["equivalence_rule"] == "byte-for-byte"
+            assert item["authoritative_source"] == ".px/skills"
+            assert item["regeneration_command"]
+            assert len(item["paths"]) == 2
+            canonical = [p for p in item["paths"] if p.startswith(".px/skills/")]
+            embedded = [
+                p for p in item["paths"] if p.startswith("extension/resources/skills/")
+            ]
+            assert len(canonical) == 1 and len(embedded) == 1
+>       assert result["categories"]["duplicate_files"]["passed"]
+E       assert False
+
+tests\test_structural_integrity.py:321: AssertionError
+________ test_runtime_file_digest_helpers_are_reviewed_digest_adapters ________
+
+    def test_runtime_file_digest_helpers_are_reviewed_digest_adapters() -> None:
+        result = _root_audit()
+        helpers = [
+            item
+            for item in result["duplicate_logic_groups"]
+            if {
+                location.rsplit(":", 1)[-1]
+                for location in item["locations"]
+            } >= {"_digest_file", "_file_sha256"}
+            and {
+                location.split(":", 1)[0]
+                for location in item["locations"]
+            } >= {
+                "runtime/local_model_runtime.py",
+                "runtime/provider_gateway.py",
+            }
+        ]
+>       assert len(helpers) == 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests\test_structural_integrity.py:383: AssertionError
+___________ test_release_owner_digest_and_json_helpers_are_reviewed ___________
+
+    def test_release_owner_digest_and_json_helpers_are_reviewed() -> None:
+        result = _root_audit()
+        groups = result["duplicate_logic_groups"]
+        digest_paths = {
+            "runtime/project_control_plane.py",
+            "runtime/project_intelligence.py",
+            "runtime/workspace_manager.py",
+            "scripts/archive_project_map_history.py",
+            "scripts/migration/extract_behavior_contracts.py",
+            "scripts/pre_candidate_hygiene.py",
+            "scripts/run_installed_operational_owner.py",
+            "scripts/run_release_candidate.py",
+            "scripts/run_release_stage_owner.py",
+            "scripts/verify_release_publication.py",
+        }
+>       digest_group = next(
+            item
+            for item in groups
+            if {location.split(":", 1)[0] for location in item["locations"]}
+            >= digest_paths
+        )
+E       StopIteration
+
+tests\test_structural_integrity.py:403: StopIteration
+__________ test_every_executable_effect_surface_is_owned_and_bounded __________
+
+    def test_every_executable_effect_surface_is_owned_and_bounded() -> None:
+        result = validate_effect_surfaces(ROOT)
+>       assert result["valid"], result["errors"]
+E       AssertionError: ['effect-surface ownership registry is stale', 'mutating-producer: .px/skills/analyze-repository-intelligence/scripts/...rce-capabilities/scripts/build_declared_suite_reconstruction.py: no current source-backed custody classification', ...]
+E       assert False
+
+tests\test_effect_surface.py:54: AssertionError
+____________ test_legacy_evidence_receipts_are_still_discoverable _____________
+
+    def test_legacy_evidence_receipts_are_still_discoverable():
+        evidence = resolve(REPO_ROOT, "test-evidence")
+    
+>       assert (evidence / "rev1xx-w1-project-map-bridge-identity" / "receipt.json").is_file()
+E       AssertionError: assert False
+E        +  where False = is_file()
+E        +    where is_file = ((WindowsPath('C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.engineering-bootstrap/test-evidence') / 'rev1xx-w1-project-map-bridge-identity') / 'receipt.json').is_file
+
+tests\test_engineering_os_paths.py:80: AssertionError
+=================================== PASSES ====================================
+_ test_cli_routes_exact_payload_and_explicit_admission[build_historical_external_references-historical_external_references] _
+---------------------------- Captured stdout call -----------------------------
+{"valid": true, "reference_count": 0}
+_ test_cli_routes_exact_payload_and_explicit_admission[build_registry_envelope_inventory-registry_envelope_inventory] _
+---------------------------- Captured stdout call -----------------------------
+{"valid": true, "records": 0, "check": false}
+_ test_cli_routes_exact_payload_and_explicit_admission[build_test_group_index-test_group_index] _
+---------------------------- Captured stdout call -----------------------------
+{
+  "test_file_count": 1,
+  "tracked_python_file_count": 2,
+  "verified_file_count": 0
+}
+_ test_cli_routes_exact_payload_and_explicit_admission[build_effect_surface_ownership-effect_surface_ownership] _
+---------------------------- Captured stdout call -----------------------------
+{"valid": true, "record_count": 0}
+_ test_cli_routes_exact_payload_and_explicit_admission[build_python_surface_ownership-python_surface_ownership] _
+---------------------------- Captured stdout call -----------------------------
+{
+  "valid": true,
+  "python_file_count": 1,
+  "syntax_valid_count": 1,
+  "packaged_file_count": 0,
+  "direct_behavior_count": 0,
+  "evidence_association_count": 0,
+  "source_only_structural_count": 1,
+  "errors": []
+}
+_ test_cli_routes_exact_payload_and_explicit_admission[build_artifact_reachability-artifact_reachability] _
+---------------------------- Captured stdout call -----------------------------
+{"valid": true, "record_count": 0}
+_ test_cli_routes_exact_payload_and_explicit_admission[build_provider_route_index-provider_route_scan] _
+---------------------------- Captured stdout call -----------------------------
+{"valid": true, "files": 0, "violations": 0}
+_ test_cli_routes_exact_payload_and_explicit_admission[build_contract_ownership_registry-contract_ownership] _
+---------------------------- Captured stdout call -----------------------------
+{
+  "contract_count": 0
+}
+_ test_cli_routes_exact_payload_and_explicit_admission[build_agency_agent_graph-agency_agent_graph] _
+---------------------------- Captured stdout call -----------------------------
+{
+  "valid": true,
+  "output": "registry/agency_agent_graph.json"
+}
+_ test_cli_routes_exact_payload_and_explicit_admission[build_semantic_capability_index-semantic_capability_index] _
+---------------------------- Captured stdout call -----------------------------
+{"valid": true, "record_count": 0, "revision": "controlled-fixture", "output": "C:\\Users\\Ben\\AppData\\Local\\Temp\\pytest-of-Ben\\pytest-0\\test_cli_routes_exact_payload_9\\registry\\semantic_capability_index.json"}
+_ test_missing_admission_cannot_publish[build_historical_external_references-historical_external_references] _
+---------------------------- Captured stderr call -----------------------------
+usage: build_historical_external_references [-h] --admission-event-id
+                                            ADMISSION_EVENT_ID
+build_historical_external_references: error: the following arguments are required: --admission-event-id
+_ test_missing_admission_cannot_publish[build_test_group_index-test_group_index] _
+---------------------------- Captured stderr call -----------------------------
+usage: build_test_group_index [-h] --admission-event-id ADMISSION_EVENT_ID
+build_test_group_index: error: the following arguments are required: --admission-event-id
+_ test_missing_admission_cannot_publish[build_effect_surface_ownership-effect_surface_ownership] _
+---------------------------- Captured stderr call -----------------------------
+usage: build_effect_surface_ownership [-h] --admission-event-id
+                                      ADMISSION_EVENT_ID
+build_effect_surface_ownership: error: the following arguments are required: --admission-event-id
+_ test_missing_admission_cannot_publish[build_python_surface_ownership-python_surface_ownership] _
+---------------------------- Captured stderr call -----------------------------
+usage: build_python_surface_ownership [-h] [--root ROOT] [--output OUTPUT]
+                                      --admission-event-id ADMISSION_EVENT_ID
+build_python_surface_ownership: error: the following arguments are required: --admission-event-id
+_ test_missing_admission_cannot_publish[build_artifact_reachability-artifact_reachability] _
+---------------------------- Captured stderr call -----------------------------
+usage: build_artifact_reachability [-h] --admission-event-id
+                                   ADMISSION_EVENT_ID
+build_artifact_reachability: error: the following arguments are required: --admission-event-id
+_ test_missing_admission_cannot_publish[build_provider_route_index-provider_route_scan] _
+---------------------------- Captured stderr call -----------------------------
+usage: build_provider_route_index [-h] --admission-event-id ADMISSION_EVENT_ID
+build_provider_route_index: error: the following arguments are required: --admission-event-id
+_ test_missing_admission_cannot_publish[build_contract_ownership_registry-contract_ownership] _
+---------------------------- Captured stderr call -----------------------------
+usage: build_contract_ownership_registry [-h] --admission-event-id
+                                         ADMISSION_EVENT_ID [--root ROOT]
+build_contract_ownership_registry: error: the following arguments are required: --admission-event-id
+_ test_missing_admission_cannot_publish[build_semantic_capability_index-semantic_capability_index] _
+---------------------------- Captured stderr call -----------------------------
+usage: build_semantic_capability_index [-h] [--root ROOT] [--output OUTPUT]
+                                       --admission-event-id ADMISSION_EVENT_ID
+build_semantic_capability_index: error: the following arguments are required: --admission-event-id
+=========================== short test summary info ===========================
+PASSED tests/test_structural_integrity.py::test_completed_wal_images_are_inactive_but_pending_wal_remains_auditable
+PASSED tests/test_structural_integrity.py::test_logic_review_identity_is_interpreter_neutral
+PASSED tests/test_structural_integrity.py::test_ellipsis_finding_identity_is_source_derived_across_python_versions
+PASSED tests/test_structural_integrity.py::test_structural_mutation_clone_excludes_retained_evidence
+PASSED tests/test_structural_integrity.py::test_ledger_anchor_and_retained_history_are_reviewed_custody
+PASSED tests/test_structural_integrity.py::test_exact_root_and_pycert_pair_classifies_as_certification_control_projections
+PASSED tests/test_structural_integrity.py::test_divergent_or_mismatched_paths_do_not_receive_certification_control_projections
+PASSED tests/test_structural_integrity.py::test_structural_audit_never_writes_dynamic_loader_bytecode
+PASSED tests/test_structural_integrity.py::test_orphan_registry_file_fails_closed
+PASSED tests/test_structural_integrity.py::test_defined_but_unbound_orchestration_fails_closed
+PASSED tests/test_structural_integrity.py::test_undiscoverable_skill_fails_closed
+PASSED tests/test_structural_integrity.py::test_unowned_yaml_fails_closed
+PASSED tests/test_structural_integrity.py::test_dead_contract_fails_closed
+PASSED tests/test_structural_integrity.py::test_stale_release_pinned_execution_plan_fails_closed
+PASSED tests/test_structural_integrity.py::test_project_management_checkpoint_drift_fails_closed
+PASSED tests/test_structural_integrity.py::test_declared_generated_duplicates_regenerate_cleanly
+PASSED tests/test_structural_integrity.py::test_undeclared_duplicate_group_fails_audit
+PASSED tests/test_structural_integrity.py::test_same_named_but_unrelated_skill_bodies_are_not_a_reviewed_projection
+PASSED tests/test_structural_integrity.py::test_portable_hash_helpers_have_behavioral_parity
+PASSED tests/test_structural_integrity_reconciliation.py::test_project_management_state_resolves_through_the_sanctioned_resolver
+PASSED tests/test_structural_integrity_reconciliation.py::test_legacy_control_state_is_readable_but_not_globally_excluded
+PASSED tests/test_structural_integrity_reconciliation.py::test_wal_custody_exclusion_is_scoped_to_committed_records
+PASSED tests/test_structural_integrity_reconciliation.py::test_duplicate_detection_still_sees_root_source_and_control_state
+PASSED tests/test_structural_integrity_reconciliation.py::test_audit_raises_no_state_path_error_on_this_tree
+PASSED tests/test_structural_integrity_reconciliation.py::test_findings_are_not_suppressed
+PASSED tests/test_effect_surface.py::test_link_publication_is_discovered_as_filesystem_mutation
+PASSED tests/test_effect_surface.py::test_release_effects_have_explicit_bounded_or_recovery_ownership
+PASSED tests/test_effect_surface.py::test_explicit_specialized_effect_owners_retain_their_real_bounds
+PASSED tests/test_effect_surface.py::test_discovery_prunes_external_custody_before_parsing
+PASSED tests/test_effect_surface.py::test_new_shell_execution_fails_closed
+PASSED tests/test_effect_surface.py::test_registry_cannot_claim_removed_effect_surface
+PASSED tests/test_effect_surface.py::test_unadmitted_hard_delete_surface_fails_closed
+PASSED tests/test_effect_surface.py::test_popen_without_bounded_communication_fails_closed
+PASSED tests/test_effect_surface.py::test_effect_identity_is_a_source_locator_not_an_ast_dump
+PASSED tests/test_effect_surface.py::test_secure_publish_owned_prepared_cleanup_is_recoverable_reclamation
+PASSED tests/test_effect_surface.py::test_str_receiver_proofs_are_sound_and_narrow
+PASSED tests/test_effect_surface.py::test_loop_bound_str_proof_requires_a_provable_generator
+PASSED tests/test_effect_surface.py::test_chained_calls_on_one_line_receive_distinct_identities
+PASSED tests/test_effect_surface.py::test_effect_identity_is_deterministic_across_runs
+PASSED tests/test_effect_surface.py::test_duplicate_published_ids_are_reported
+PASSED tests/test_custody_reconciliation.py::test_every_reconciled_entry_has_a_qualified_verdict
+PASSED tests/test_custody_reconciliation.py::test_every_qualified_verdict_is_present_in_the_table
+PASSED tests/test_custody_reconciliation.py::test_no_unresolved_verdict_is_present_in_the_table
+PASSED tests/test_custody_reconciliation.py::test_reconciled_entry_pins_the_current_source_bytes
+PASSED tests/test_custody_reconciliation.py::test_audited_population_covers_both_reconciled_and_rejected
+PASSED tests/test_custody_reconciliation.py::test_rejected_producer_is_not_repromoted_by_the_generated_table
+PASSED tests/test_custody_reconciliation.py::test_eligible_producer_resolves_only_from_its_own_entry
+PASSED tests/test_custody_reconciliation.py::test_reconciliation_does_not_touch_unrelated_classifications
+PASSED tests/test_custody_reconciliation.py::test_batch_audit_is_a_flat_producer_mapping
+PASSED tests/test_custody_reconciliation.py::test_population_record_partitions_the_enumerated_family
+PASSED tests/test_custody_reconciliation.py::test_batch_audit_is_never_more_positive_than_the_overlay_built_from_batch_0
+PASSED tests/test_custody_reconciliation.py::test_carried_rows_keep_the_audit_that_actually_judged_them
+PASSED tests/test_custody_reconciliation.py::test_decided_verdicts_match_the_registry_consequence
+PASSED tests/test_custody_reconciliation.py::test_population_split_does_not_rejudge_an_earlier_audits_producer
+PASSED tests/test_custody_reconciliation.py::test_carried_row_is_not_restamped_when_the_overlay_disagrees
+PASSED tests/test_declared_output_target.py::test_policy_contract_is_registered_and_states_the_predicate
+PASSED tests/test_declared_output_target.py::test_caller_parameter_output_qualifies
+PASSED tests/test_declared_output_target.py::test_self_owned_module_path_does_not_qualify
+PASSED tests/test_declared_output_target.py::test_literal_destination_does_not_qualify
+PASSED tests/test_declared_output_target.py::test_destructive_site_is_never_covered_even_when_outputs_qualify
+PASSED tests/test_declared_output_target.py::test_one_unresolved_target_refutes_the_whole_producer
+PASSED tests/test_declared_output_target.py::test_unknown_origin_helper_is_unresolved_not_assumed
+PASSED tests/test_declared_output_target.py::test_generated_temporary_region_qualifies_through_its_handle
+PASSED tests/test_declared_output_target.py::test_self_root_without_containment_guard_does_not_qualify
+PASSED tests/test_declared_output_target.py::test_self_root_with_containment_guard_qualifies
+PASSED tests/test_declared_output_target.py::test_multiline_call_site_is_attributed_to_the_right_call
+PASSED tests/test_declared_output_target.py::test_file_creation_alone_is_not_a_durable_output
+PASSED tests/test_declared_output_target.py::test_alias_receiver_that_is_not_a_parameter_stays_unresolved
+PASSED tests/test_declared_output_target.py::test_delegated_mutation_through_helper_is_not_assumed_output
+PASSED tests/test_declared_output_target.py::test_cli_output_qualifies_only_without_a_default_destination
+PASSED tests/test_publication_custody_guard.py::test_absolute_custody_declarations_are_accepted
+PASSED tests/test_publication_custody_guard.py::test_repository_relative_custody_declarations_are_accepted
+PASSED tests/test_publication_custody_guard.py::test_absolute_and_relative_entries_may_be_mixed
+PASSED tests/test_publication_custody_guard.py::test_missing_registry_is_refused_even_with_partial_runtime_custody
+PASSED tests/test_publication_custody_guard.py::test_child_scope_does_not_authorize_a_whole_custody_root[registry]
+PASSED tests/test_publication_custody_guard.py::test_child_scope_does_not_authorize_a_whole_custody_root[.agentic_engineering_os_px/runtime-core]
+PASSED tests/test_publication_custody_guard.py::test_child_scope_does_not_authorize_a_whole_custody_root[.agentic_engineering_os_px/resource-lifecycle]
+PASSED tests/test_publication_custody_guard.py::test_each_custody_path_is_required_explicitly[registry]
+PASSED tests/test_publication_custody_guard.py::test_each_custody_path_is_required_explicitly[.agentic_engineering_os_px/runtime-core]
+PASSED tests/test_publication_custody_guard.py::test_each_custody_path_is_required_explicitly[.agentic_engineering_os_px/resource-lifecycle]
+PASSED tests/test_publication_custody_guard.py::test_repository_root_alone_does_not_satisfy_custody[absolute-root]
+PASSED tests/test_publication_custody_guard.py::test_repository_root_alone_does_not_satisfy_custody[relative-root]
+PASSED tests/test_publication_custody_guard.py::test_sibling_prefix_collision_does_not_satisfy_custody
+PASSED tests/test_publication_custody_guard.py::test_scope_entries_outside_the_repository_are_refused
+PASSED tests/test_publication_custody_guard.py::test_absent_admission_is_refused
+PASSED tests/test_publication_custody_guard.py::test_admission_without_write_scope_is_refused
+PASSED tests/test_publication_custody_guard.py::test_evidence_only_matching_requires_the_exact_admission
+PASSED tests/test_publication_custody_guard.py::test_path_traversal_is_refused
+PASSED tests/test_publication_custody_guard.py::test_scope_entries_must_be_nonempty
+PASSED tests/test_publication_custody_guard.py::test_symlink_escape_is_refused
+PASSED tests/test_publication_custody_guard.py::test_windows_junction_escape_is_refused
+PASSED tests/test_guarded_projection_callers.py::test_cli_routes_exact_payload_and_explicit_admission[build_historical_external_references-historical_external_references]
+PASSED tests/test_guarded_projection_callers.py::test_cli_routes_exact_payload_and_explicit_admission[build_registry_envelope_inventory-registry_envelope_inventory]
+PASSED tests/test_guarded_projection_callers.py::test_cli_routes_exact_payload_and_explicit_admission[build_test_group_index-test_group_index]
+PASSED tests/test_guarded_projection_callers.py::test_cli_routes_exact_payload_and_explicit_admission[build_effect_surface_ownership-effect_surface_ownership]
+PASSED tests/test_guarded_projection_callers.py::test_cli_routes_exact_payload_and_explicit_admission[build_python_surface_ownership-python_surface_ownership]
+PASSED tests/test_guarded_projection_callers.py::test_cli_routes_exact_payload_and_explicit_admission[build_artifact_reachability-artifact_reachability]
+PASSED tests/test_guarded_projection_callers.py::test_cli_routes_exact_payload_and_explicit_admission[build_provider_route_index-provider_route_scan]
+PASSED tests/test_guarded_projection_callers.py::test_cli_routes_exact_payload_and_explicit_admission[build_contract_ownership_registry-contract_ownership]
+PASSED tests/test_guarded_projection_callers.py::test_cli_routes_exact_payload_and_explicit_admission[build_agency_agent_graph-agency_agent_graph]
+PASSED tests/test_guarded_projection_callers.py::test_cli_routes_exact_payload_and_explicit_admission[build_semantic_capability_index-semantic_capability_index]
+PASSED tests/test_guarded_projection_callers.py::test_missing_admission_cannot_publish[build_historical_external_references-historical_external_references]
+PASSED tests/test_guarded_projection_callers.py::test_missing_admission_cannot_publish[build_registry_envelope_inventory-registry_envelope_inventory]
+PASSED tests/test_guarded_projection_callers.py::test_missing_admission_cannot_publish[build_test_group_index-test_group_index]
+PASSED tests/test_guarded_projection_callers.py::test_missing_admission_cannot_publish[build_effect_surface_ownership-effect_surface_ownership]
+PASSED tests/test_guarded_projection_callers.py::test_missing_admission_cannot_publish[build_python_surface_ownership-python_surface_ownership]
+PASSED tests/test_guarded_projection_callers.py::test_missing_admission_cannot_publish[build_artifact_reachability-artifact_reachability]
+PASSED tests/test_guarded_projection_callers.py::test_missing_admission_cannot_publish[build_provider_route_index-provider_route_scan]
+PASSED tests/test_guarded_projection_callers.py::test_missing_admission_cannot_publish[build_contract_ownership_registry-contract_ownership]
+PASSED tests/test_guarded_projection_callers.py::test_missing_admission_cannot_publish[build_agency_agent_graph-agency_agent_graph]
+PASSED tests/test_guarded_projection_callers.py::test_missing_admission_cannot_publish[build_semantic_capability_index-semantic_capability_index]
+PASSED tests/test_operational_gap_ledger.py::test_semantic_operational_observation_requires_exact_kind_aware_evidence_not_fake_rendering
+PASSED tests/test_operational_gap_ledger.py::test_operational_read_only_observation_does_not_require_an_active_attempt
+PASSED tests/test_operational_gap_ledger.py::test_discovery_provenance_binds_event_time_actor_and_source_symbols
+PASSED tests/test_operational_gap_ledger.py::test_state_machine_refuses_jump_to_closed
+PASSED tests/test_operational_gap_ledger.py::test_deferred_transition_requires_dependency_and_return_condition
+PASSED tests/test_operational_gap_ledger.py::test_duplicate_card_relationship_is_rejected
+PASSED tests/test_operational_gap_ledger.py::test_new_cards_cannot_pollute_missing_source_symbols_progress
+PASSED tests/test_operational_gap_ledger.py::test_legacy_card_replay_allows_symbol_correction_without_weakening_new_appends
+PASSED tests/test_operational_gap_ledger.py::test_non_visible_path_resolves_without_fabricating_a_ui_control
+PASSED tests/test_operational_gap_ledger.py::test_aggregate_scope_requires_relationships_and_resolved_children
+PASSED tests/test_operational_gap_ledger.py::test_explicit_typed_binding_survives_operational_promotion_and_resolves_parent
+PASSED tests/test_operational_gap_ledger.py::test_explicit_typed_bindings_reject_unknown_or_duplicate_controls
+PASSED tests/test_operational_gap_ledger.py::test_control_scope_revision_is_predecessor_bound_and_retains_history
+PASSED tests/test_operational_gap_ledger.py::test_non_visible_control_scope_can_return_to_typed_control_ownership
+PASSED tests/test_operational_gap_ledger.py::test_historical_evidence_attestation_is_exact_and_single_use
+PASSED tests/test_operational_gap_ledger.py::test_explicit_scope_and_typed_control_binding_is_reported_as_conflict
+PASSED tests/test_operational_gap_ledger.py::test_control_disposition_revision_can_change_exact_gap_bindings_without_rewriting_history
+PASSED tests/test_operational_gap_ledger.py::test_surface_inventory_revision_replaces_polluted_controls_and_preserves_history
+PASSED tests/test_operational_gap_ledger.py::test_surface_inventory_revision_retires_dispositioned_controls_without_destroying_history
+PASSED tests/test_operational_gap_ledger.py::test_contradictory_evidence_reopens_a_narrow_verification_without_replacement_card
+PASSED tests/test_operational_gap_ledger.py::test_closed_card_reopens_under_same_stable_id_with_history
+PASSED tests/test_operational_gap_ledger.py::test_operational_verification_rejects_partial_and_unproved_host_boundary
+PASSED tests/test_operational_gap_ledger.py::test_green_control_cannot_close_a_feature_with_missing_runtime_acceptance
+PASSED tests/test_operational_gap_ledger.py::test_new_operational_transition_requires_declared_current_feature_acceptance
+PASSED tests/test_operational_gap_ledger.py::test_surface_examination_requires_evidence_and_gap_reference
+PASSED tests/test_operational_gap_ledger.py::test_partial_surface_walk_does_not_mark_surface_examined
+PASSED tests/test_operational_gap_ledger.py::test_control_disposition_revision_is_predecessor_bound_and_retains_history
+PASSED tests/test_operational_gap_ledger.py::test_legacy_control_disposition_predecessor_hash_survives_observation_projection
+PASSED tests/test_operational_gap_ledger.py::test_operational_disposition_rejects_missing_or_incomplete_current_host_proof
+PASSED tests/test_operational_gap_ledger.py::test_legacy_gap_disposition_reconciles_inventory_but_not_examination
+PASSED tests/test_operational_gap_ledger.py::test_work_admission_binds_active_checkpoint_and_exact_effect_scope
+PASSED tests/test_operational_gap_ledger.py::test_materialized_projection_bounds_card_history_without_losing_evidence_authority
+PASSED tests/test_operational_gap_ledger.py::test_materialized_projection_bounds_closed_work_history_and_rejects_reuse
+PASSED tests/test_operational_gap_ledger.py::test_work_guard_requires_exact_active_admission_event_effect_and_scope
+PASSED tests/test_operational_gap_ledger.py::test_bounded_repair_session_survives_same_gap_checkpoint_and_closes_explicitly
+PASSED tests/test_operational_gap_ledger.py::test_high_risk_effect_requires_and_guards_its_own_single_effect_session[network]
+PASSED tests/test_operational_gap_ledger.py::test_high_risk_effect_requires_and_guards_its_own_single_effect_session[install]
+PASSED tests/test_operational_gap_ledger.py::test_high_risk_effect_requires_and_guards_its_own_single_effect_session[service]
+PASSED tests/test_operational_gap_ledger.py::test_high_risk_effect_requires_and_guards_its_own_single_effect_session[destructive]
+PASSED tests/test_operational_gap_ledger.py::test_bounded_repair_session_rejects_gap_switch_reuse
+PASSED tests/test_operational_gap_ledger.py::test_mutating_work_admission_is_exclusive_while_reads_can_overlap
+PASSED tests/test_operational_gap_ledger.py::test_historical_overlapping_mutating_admissions_remain_projectable
+PASSED tests/test_operational_gap_ledger.py::test_concurrent_append_serializes_sequence_and_refreshes_snapshot
+PASSED tests/test_operational_gap_ledger.py::test_annotation_revalidates_completion_evidence
+PASSED tests/test_operational_gap_ledger.py::test_local_evidence_is_hash_bound_at_append
+PASSED tests/test_operational_gap_ledger.py::test_dashboard_queries_keep_full_counts_and_load_exact_detail
+PASSED tests/test_operational_gap_ledger.py::test_semantic_transition_gates_refuse_unevidenced_implementation
+PASSED tests/test_operational_gap_ledger.py::test_hash_bound_backfill_restores_replay_without_rewriting_history
+PASSED tests/test_operational_gap_ledger.py::test_backfill_rejects_wrong_target_binding_without_append
+PASSED tests/test_operational_gap_ledger.py::test_backfill_rejects_duplicate_target_attestation
+PASSED tests/test_operational_gap_ledger.py::test_expected_inventory_and_report_reconciliation_are_explicit
+PASSED tests/test_operational_gap_ledger.py::test_report_registration_binds_physical_hash_and_exact_finding_denominator
+PASSED tests/test_operational_gap_ledger.py::test_auto_gap_id_and_snapshot_are_stable
+PASSED tests/test_operational_gap_ledger.py::test_preappend_event_bound_is_fail_closed
+PASSED tests/test_operational_gap_ledger.py::test_preappend_byte_bound_is_fail_closed
+PASSED tests/test_operational_gap_ledger.py::test_aggregate_capacity_retains_hard_per_event_and_batch_bounds
+PASSED tests/test_operational_gap_ledger.py::test_new_present_chain_claim_requires_evidence
+PASSED tests/test_operational_gap_ledger.py::test_atomic_event_publication_retains_valid_stream_if_snapshot_write_fails
+PASSED tests/test_operational_gap_ledger.py::test_head_publication_failure_recovers_complete_event_exactly_once
+PASSED tests/test_operational_gap_ledger.py::test_work_checkpoint_preserves_unresolved_branches
+PASSED tests/test_operational_gap_ledger.py::test_work_checkpoint_binds_switch_predecessor_and_new_branch_denominator
+PASSED tests/test_operational_gap_ledger.py::test_closed_active_card_can_emit_one_outgoing_handoff_but_cannot_admit_work
+PASSED tests/test_operational_gap_ledger.py::test_compact_snapshot_authenticates_projection_and_ledger_head
+PASSED tests/test_operational_gap_ledger.py::test_checkpoint_identity_survives_a_clean_clone_filesystem_identity
+PASSED tests/test_operational_gap_ledger.py::test_incremental_checkpoint_projection_equals_full_replay
+PASSED tests/test_operational_gap_ledger.py::test_warm_append_never_replays_or_rewrites_existing_ledger
+PASSED tests/test_operational_gap_ledger.py::test_batch_append_uses_one_snapshot_publication
+PASSED tests/test_operational_gap_ledger.py::test_reconciliation_batch_uses_one_canonical_projection
+PASSED tests/test_operational_gap_ledger.py::test_default_dashboard_uses_compact_head_without_full_snapshot
+PASSED tests/test_operational_gap_ledger.py::test_same_length_earlier_mutation_invalidates_checkpoint_and_full_replay
+PASSED tests/test_operational_gap_ledger.py::test_torn_tail_is_retained_in_receipt_before_recovery
+PASSED tests/test_operational_gap_ledger.py::test_snapshot_and_compact_head_bounds_fail_before_append
+PASSED tests/test_operational_gap_ledger.py::test_subprocess_writers_preserve_sequence_and_hash_chain
+PASSED tests/test_operational_gap_ledger.py::test_full_replay_rejects_transition_that_bypasses_reopen_admission
+PASSED tests/test_operational_gap_ledger.py::test_typed_surface_refuses_legacy_add_and_accepts_typed_add
+PASSED tests/test_operational_gap_ledger.py::test_control_can_be_restored_and_retired_again_without_losing_retirement_history
+PASSED tests/test_operational_gap_ledger.py::test_recovery_source_bound_is_enforced_before_replay
+PASSED tests/test_operational_gap_ledger.py::test_dashboard_race_returns_coherent_or_typed_recovery_state
+PASSED tests/test_operational_gap_ledger.py::test_incremental_and_full_replay_match_across_every_event_type
+PASSED tests/test_operational_gap_ledger.py::test_progress_cli_uses_bounded_checkpoint_read
+PASSED tests/test_operational_gap_ledger.py::test_operator_cli_exposes_disposition_revision_and_admission_backfill
+PASSED tests/test_engineering_os_paths.py::test_canonical_name_is_the_standard_going_forward
+PASSED tests/test_engineering_os_paths.py::test_new_state_targets_the_canonical_directory
+PASSED tests/test_engineering_os_paths.py::test_write_target_never_falls_back_to_legacy
+PASSED tests/test_engineering_os_paths.py::test_legacy_tree_still_resolves_so_preserved_evidence_is_reachable
+PASSED tests/test_engineering_os_paths.py::test_missing_path_returns_the_canonical_target_not_the_legacy_one
+PASSED tests/test_engineering_os_paths.py::test_canonical_directory_wins_when_both_exist
+PASSED tests/test_engineering_os_paths.py::test_legacy_is_used_only_when_canonical_is_absent
+PASSED tests/test_engineering_os_paths.py::test_exists_works_under_either_spelling
+PASSED tests/test_engineering_os_paths.py::test_control_relative_classification_accepts_both_spellings
+PASSED tests/test_engineering_os_paths.py::test_canonical_name_detection_distinguishes_spellings
+PASSED tests/test_engineering_os_paths.py::test_legacy_reference_detection_finds_old_spellings_in_literals
+PASSED tests/test_engineering_os_paths.py::test_traversal_and_unbounded_segments_are_refused
+PASSED tests/test_engineering_os_paths.py::test_resolution_never_escapes_the_repository_root
+PASSED tests/test_engineering_os_paths.py::test_owner_exposes_no_move_rename_or_delete_capability
+FAILED tests/test_structural_integrity.py::test_structural_integrity_has_closed_denominators
+FAILED tests/test_structural_integrity.py::test_hash_ledger_head_and_anchor_are_a_reviewed_exact_projection
+FAILED tests/test_structural_integrity.py::test_embedded_skill_body_projection_is_a_declared_reviewed_duplicate
+FAILED tests/test_structural_integrity.py::test_runtime_file_digest_helpers_are_reviewed_digest_adapters
+FAILED tests/test_structural_integrity.py::test_release_owner_digest_and_json_helpers_are_reviewed
+FAILED tests/test_effect_surface.py::test_every_executable_effect_surface_is_owned_and_bounded
+FAILED tests/test_engineering_os_paths.py::test_legacy_evidence_receipts_are_still_discoverable
+7 failed, 206 passed in 1117.81s (0:18:37)

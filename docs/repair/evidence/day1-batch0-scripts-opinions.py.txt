@@ -1,0 +1,9 @@
+import json
+from pathlib import Path
+E=Path("docs/repair/evidence")
+b0=json.loads((E/"day1-declared-output-target-reconciliation.json").read_text(encoding="utf-8"))["producers"]
+b2=json.loads((E/"day1-batch2-scripts-predicate.json").read_text(encoding="utf-8"))
+b1=json.loads((E/"day1-batch1-skills-predicate.json").read_text(encoding="utf-8")); b1=b1.get("producers",b1)
+for p in sorted(b0):
+    if p.startswith("scripts/") and b0[p]["verdict"]!="qualified":
+        print(f"{p:50s} b0={'U' if b0[p]['verdict']!='qualified' else 'Q'} b2={b2.get(p,{}).get('verdict','-')} b1={b1.get(p,{}).get('verdict','-')} | b0 reason={b0[p]['reasons']}")

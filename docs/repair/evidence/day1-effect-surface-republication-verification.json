@@ -1,0 +1,124 @@
+{
+  "schema_version": "px.effect-surface-republication/1.0",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036416",
+  "head": "a4bddfdeec0e0d47a95546ebf1aba443e58be96b",
+  "staged_empty": true,
+  "baseline_reproduced": {
+    "discovered": 379,
+    "resolved": 179,
+    "unresolved": 200,
+    "reconciled_entries": 37,
+    "audited_union": 223,
+    "gate_producer_errors": 329,
+    "structural_policy_errors": [],
+    "fingerprint_mismatches": [],
+    "matches_handoff": true
+  },
+  "stale_cause": {
+    "primary": "discovery census delta",
+    "detail": {
+      "published_record_count": 1708,
+      "published_len": 1708,
+      "discovered_record_count": 1709,
+      "record_count_field_matches_discovered": false,
+      "only_published": 1,
+      "only_discovered": 2,
+      "changed": 0,
+      "changed_fields": {},
+      "only_discovered_by_path": {
+        "runtime/declared_output_target.py": 1,
+        "runtime/mutating_producer_registry.py": 1
+      },
+      "only_published_by_path": {
+        "runtime/mutating_producer_registry.py": 1
+      },
+      "producer_error_breakdown": {
+        "no_classification": 191,
+        "stale_fingerprint": 98,
+        "classification_differs": 10,
+        "other": 29,
+        "denominator_differs": 1
+      },
+      "unique_producers_in_errors": 242,
+      "note": "329 producer errors do not equal 329 producers."
+    },
+    "explanation": "One new record appeared (runtime/secure_publish.py:199 open, from the recoverable-reclamation work) and one record shifted line (mutating_producer_registry.py publish_guarded_registry_projection, 360 -> 382) because the reconciliation precedence wiring added lines above it. Both are identity-bearing: the published registry stores the exact record set."
+  },
+  "gate_error_taxonomy": {
+    "A_no_source_backed_classification": 191,
+    "B_stale_source_fingerprint": 98,
+    "C_classification_differs_from_published": 10,
+    "F_unclassified_by_discovery": 11,
+    "D_effect_denominator_differs": 1,
+    "H_stale_producer_entry": 18
+  },
+  "gate_error_note": "329 producer errors over 329 unique producers; no producer is counted twice. They are six distinct causes, not one.",
+  "candidate": {
+    "candidate_records": 1709,
+    "published_records": 1708,
+    "deterministic": true,
+    "candidate_sha256": "1a1e97ed56ced4a65a7a23abe542a01328d8bd96040bf3458b7cee30b727610f",
+    "duplicate_ids": [
+      "0b32998f9ef44f3f03b9",
+      "31863362d289730d83f6",
+      "3af6697c15e81f6776b5",
+      "5b3b15b781bc35084147",
+      "65c31f06e67c566486ae",
+      "6c7f3d3ec6bcc67d0983",
+      "7991e03ccfe9549f815b",
+      "7d61eb7c1405ee337238",
+      "a29ab5267c576402c717",
+      "ba6b10803b203bd7e832",
+      "d45bb2f38a1708a82609",
+      "df3a0ff63683ed36878f",
+      "e4b74e676363012bb160",
+      "e5113e49ead54dedccc5",
+      "ea59ce2edc8089cb75e0",
+      "ec589f0ec71d3a71fc9a",
+      "f577b3e684c808ccd922"
+    ],
+    "added": 2,
+    "removed": 1,
+    "changed": 0,
+    "added_detail": [
+      {
+        "path": "runtime/declared_output_target.py",
+        "line": 176,
+        "call": "replace"
+      },
+      {
+        "path": "runtime/mutating_producer_registry.py",
+        "line": 382,
+        "call": "publish_guarded_registry_projection"
+      }
+    ],
+    "removed_detail": [
+      {
+        "path": "runtime/mutating_producer_registry.py",
+        "line": 360,
+        "call": "publish_guarded_registry_projection"
+      }
+    ],
+    "changed_detail": [],
+    "records_without_policy_file": [],
+    "records_without_timeout_where_process": []
+  },
+  "publication_decision": {
+    "published": false,
+    "reason": "Candidate generation surfaced a pre-existing identity defect: 17 record ids are shared by more than one mutation site because the id is derived from path:line:col:call and chained calls on one line share line and column (proven at runtime/contracts.py:94, two distinct calls, both col 15). The defect exists in the published image too (1708 records, 1690 unique ids).",
+    "why_not_published": "Publishing would copy 1709 records carrying the same 17 collisions and would record the shifted stem entry as a new identity. The brief forbids publication when candidate integrity fails, and forbids a discovery-architecture rewrite under this admission. Candidate is preserved.",
+    "publisher_note": "The guard would not have stopped this: the effect-surface publisher records discovery verbatim and performs no duplicate-id check. The producer publisher separately refuses while any producer is unclassified."
+  },
+  "post_publication_verification": "not run: no publication occurred",
+  "remaining": {
+    "unresolved_producers": 200,
+    "gate_producer_errors": 329,
+    "published_registry_unchanged": true
+  },
+  "follow_ons": [
+    "Make record identity unique: derive the id from path:line:col:call plus an occurrence ordinal, or from the full call span, so chained calls cannot collide. Requires its own admission (discovery architecture).",
+    "Add a duplicate-id guard to candidate validation and to the publisher.",
+    "Republish the effect-surface registry after the identity fix; only then is a candidate diff meaningful.",
+    "The 200 unresolved producers remain unproven and outside this scope."
+  ]
+}

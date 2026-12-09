@@ -1,0 +1,781 @@
+{
+  "producer": "scripts/archive_committed_wal.py",
+  "current_sha256": "ddf5b49b80428e44ca7bcbfe98e80340394a95d5a7fbd5f16f0d61cef5e1682a",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "prior_package": "docs/repair/evidence/px1067-pass6-review-packages/unallocated-unresolved/scripts__archive_committed_wal/review.json",
+  "prior_metadata_sha256": "61cba45563cefbe499f41af5ca0e12c41395a142ed95355b50f6d4de4f90e3ef",
+  "prior_actual_image_sha256": "61cba45563cefbe499f41af5ca0e12c41395a142ed95355b50f6d4de4f90e3ef",
+  "prior_image_disagreed_with_metadata": false,
+  "baseline_census": "px1067-pass7-final-census-2026-11-05.json",
+  "baseline_census_sha256": "8bb8af4eb276ff9e3dad83da34cde8fe946ead58aece6b0b48ca58e5acc9a354",
+  "baseline_membership_only_not_fresh_census": true,
+  "reason": "Archive verified-image binding repair changes both owners. Rebuild complete retained source and syntactic candidates; retain previous package and index. No custody authority inferred.",
+  "imports": [
+    "from __future__ import annotations",
+    "import argparse",
+    "from datetime import datetime, timezone",
+    "import hashlib",
+    "import json",
+    "import os",
+    "from pathlib import Path",
+    "import sys",
+    "from scripts.archive_project_map_history import (\n    _archive_intent_bytes,\n    _read_archive_intent,\n    _new_archive_intent,\n    _canonical,\n    _archive_sha256,\n    _is_reparse,\n    _verify_archive,\n    _write_archive,\n    bounded_inventory,\n    reclaim_archived_inventory,\n)",
+    "from runtime.wal_transaction import JsonWal, _reject_nominal_link_chain",
+    "from runtime.wal_transaction import _validate_manifest, _bounded_image",
+    "from runtime.json_io import decode_json_object",
+    "from runtime.wal_transaction import _atomic_replace, _reject_nominal_link_chain",
+    "from runtime.wal_transaction import _wal_lock"
+  ],
+  "candidate_calls": [
+    {
+      "line": 15,
+      "expression": "str(ROOT)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 16,
+      "expression": "sys.path.insert(0, str(ROOT))",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 37,
+      "expression": "Path(os.path.abspath(root))",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 38,
+      "expression": "_reject_nominal_link_chain(root, Path(root.anchor), label='archive project root')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 39,
+      "expression": "root.resolve(strict=True)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 43,
+      "expression": "_reject_nominal_link_chain(nominal, root, label='archive WAL root')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 44,
+      "expression": "nominal.resolve(strict=True)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 45,
+      "expression": "_reject_nominal_link_chain(journal / 'committed', root, label='committed archive root')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 46,
+      "expression": "_reject_nominal_link_chain(journal / 'archives', root, label='archive custody root')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 47,
+      "expression": "journal.relative_to(root)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 62,
+      "expression": "wal._generation_protocol()",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 65,
+      "expression": "wal.capture_generation()",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 70,
+      "expression": "set()",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 89,
+      "expression": "transactions.sort(key=lambda row: row[0])",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 91,
+      "expression": "bounded_inventory(committed, selected)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 108,
+      "expression": "dict(schema_version='px.committed-wal-archive-manifest/2.0',\n        wal_root=wal.journal_root.relative_to(root).as_posix(), generation=head,\n        retained_live_transactions=[path.name for _sequence, path in transactions[-keep_latest:]],\n        archived_transactions=[path.name for path in selected],\n        file_count=len(inventory['files']), size_bytes=sum(row['size_bytes'] for row in inventory['files']),\n        **inventory)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 114,
+      "expression": "dict(valid=True, apply=False, manifest=manifest,\n                manifest_sha256=hashlib.sha256(_canonical(manifest)).hexdigest(), selected_count=len(selected))",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 118,
+      "expression": "Path('.agentic_engineering_os_px/operation-bus/wal')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 119,
+      "expression": "_journal(root, wal_root)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 120,
+      "expression": "_plan(root, wal, keep_latest)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 125,
+      "expression": "_reject_nominal_link_chain(path, Path(path.anchor), label='archive custody publication')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 126,
+      "expression": "_atomic_replace(path, _archive_intent_bytes(value), label='archive-custody', fault_injector=None)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 149,
+      "expression": "Path('.agentic_engineering_os_px/operation-bus/wal')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 151,
+      "expression": "_journal(root, wal_root)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 227,
+      "expression": "argparse.ArgumentParser()",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 228,
+      "expression": "parser.add_argument(\"--root\", type=Path, default=Path.cwd())",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 229,
+      "expression": "parser.add_argument(\n        \"--wal-root\", type=Path, default=Path(\".agentic_engineering_os_px/operation-bus/wal\")\n    )",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 232,
+      "expression": "parser.add_argument(\"--keep-latest\", type=int, default=200)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 233,
+      "expression": "parser.add_argument(\"--apply\", action=\"store_true\")",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 234,
+      "expression": "parser.parse_args()",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 240,
+      "expression": "print(json.dumps({key: value for key, value in result.items() if key != \"manifest\"}, indent=2))",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 245,
+      "expression": "SystemExit(main())",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 14,
+      "expression": "Path(__file__).resolve()",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 16,
+      "expression": "str(ROOT)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 37,
+      "expression": "os.path.abspath(root)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 38,
+      "expression": "Path(root.anchor)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 40,
+      "expression": "wal_root.is_absolute()",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 42,
+      "expression": "ValueError('WAL root contains parent traversal')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 49,
+      "expression": "ValueError('WAL root is not an admitted PX journal')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 50,
+      "expression": "JsonWal(journal, root)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 54,
+      "expression": "bounded_inventory(committed, transactions)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 61,
+      "expression": "ValueError('keep_latest must be an actual integer between 1 and 10000')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 64,
+      "expression": "ValueError('legacy WAL has no authoritative chronology; retain it for explicit migration')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 71,
+      "expression": "os.scandir(committed)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 106,
+      "expression": "wal.capture_generation()",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 107,
+      "expression": "ValueError('producer generation changed during archive planning')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 125,
+      "expression": "Path(path.anchor)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 126,
+      "expression": "_archive_intent_bytes(value)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 131,
+      "expression": "archive_root.exists()",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 134,
+      "expression": "os.scandir(archive_root)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 153,
+      "expression": "ValueError('keep_latest must be an actual bounded integer')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 156,
+      "expression": "_wal_lock(wal._lock_path, wal.lock_timeout_seconds)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 157,
+      "expression": "wal.capture_generation()",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 161,
+      "expression": "_pending_intent(archive_root)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 208,
+      "expression": "reclaim_archived_inventory(wal.journal_root / 'committed', manifest, resume=bool(pending))",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 209,
+      "expression": "dict(schema_version='px.committed-wal-archive-receipt/2.0',\n            created_utc=datetime.now(timezone.utc).isoformat(), wal_root=manifest['wal_root'],\n            archive=target.relative_to(root).as_posix(), archive_sha256=intent['archive_sha256'],\n            manifest_sha256=decision['manifest_sha256'], archived_transactions=manifest['archived_transactions'],\n            retained_live_transactions=manifest['retained_live_transactions'], file_count=manifest['file_count'],\n            source_size_bytes=manifest['size_bytes'], archive_size_bytes=target.stat().st_size,\n            reclaimed_bytes=manifest['size_bytes'] - target.stat().st_size,\n            recovery='Restore verified exact before/after images and the bound generation authority in an owned fixture before replay; extraction into committed alone is not a recovery proof.',\n            hard_delete_without_archive=False, cleanup_complete=True)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 219,
+      "expression": "_publish(receipt_path, receipt)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 220,
+      "expression": "_publish(intent_path, {**intent, 'state': 'complete'})",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 236,
+      "expression": "apply(args.root, wal_root=args.wal_root, keep_latest=args.keep_latest)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 238,
+      "expression": "plan(args.root, wal_root=args.wal_root, keep_latest=args.keep_latest)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 240,
+      "expression": "json.dumps({key: value for key, value in result.items() if key != \"manifest\"}, indent=2)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 245,
+      "expression": "main()",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 60,
+      "expression": "type(keep_latest)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 75,
+      "expression": "Path(entry.path)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 78,
+      "expression": "_bounded_image(path / 'manifest.json', limit=1024 * 1024)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 79,
+      "expression": "_validate_manifest(decode_json_object(raw, max_bytes=1024 * 1024), path.name)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 81,
+      "expression": "manifest.get('generation')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 87,
+      "expression": "sequences.add(generation['sequence'])",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 88,
+      "expression": "transactions.append((generation['sequence'], path))",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 97,
+      "expression": "files.get(path.name + '/manifest.json', {}).get('sha256')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 98,
+      "expression": "ValueError('transaction manifest changed during archive acquisition')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 109,
+      "expression": "wal.journal_root.relative_to(root).as_posix()",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 112,
+      "expression": "len(inventory['files'])",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 112,
+      "expression": "sum(row['size_bytes'] for row in inventory['files'])",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 115,
+      "expression": "hashlib.sha256(_canonical(manifest)).hexdigest()",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 115,
+      "expression": "len(selected)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 152,
+      "expression": "type(keep_latest)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 159,
+      "expression": "ValueError('legacy WAL has no authoritative chronology')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 169,
+      "expression": "hashlib.sha256(_canonical(manifest)).hexdigest()",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 179,
+      "expression": "_verify_archive(target, manifest)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 182,
+      "expression": "dict(valid=True, apply=False, manifest=manifest, manifest_sha256=digest,\n                            selected_count=len(manifest['archived_transactions']))",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 185,
+      "expression": "_plan(root, wal, keep_latest)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 189,
+      "expression": "archive_root.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 192,
+      "expression": "_new_archive_intent('px.wal-archive-intent/1.0', manifest, digest, target.name)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 195,
+      "expression": "_verify_archive(target, manifest)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 201,
+      "expression": "intent_path.exists()",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 203,
+      "expression": "_publish(intent_path, intent)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 206,
+      "expression": "_archive_sha256(target)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 207,
+      "expression": "ValueError('retained archive bytes changed before cleanup')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 221,
+      "expression": "target.as_posix()",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 223,
+      "expression": "receipt_path.as_posix()",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 228,
+      "expression": "Path.cwd()",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 230,
+      "expression": "Path(\".agentic_engineering_os_px/operation-bus/wal\")",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 14,
+      "expression": "Path(__file__)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 73,
+      "expression": "len(transactions)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 74,
+      "expression": "ValueError('committed transaction inventory exceeds bound')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 76,
+      "expression": "_is_reparse(path)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 77,
+      "expression": "ValueError('committed WAL contains an unclassified entry')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 79,
+      "expression": "decode_json_object(raw, max_bytes=1024 * 1024)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 80,
+      "expression": "hashlib.sha256(raw).hexdigest()",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 86,
+      "expression": "ValueError('committed WAL has unknown or conflicting chronology')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 138,
+      "expression": "ValueError('archive custody inventory bound exceeded')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 139,
+      "expression": "entry.name.startswith('intent-')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 139,
+      "expression": "entry.name.endswith('.json')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 140,
+      "expression": "Path(entry.path)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 141,
+      "expression": "_read_archive_intent(path)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 167,
+      "expression": "ValueError('invalid retained archive disposition')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 171,
+      "expression": "ValueError('archive disposition binding mismatch')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 172,
+      "expression": "wal._generation_protocol()",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 174,
+      "expression": "ValueError('archive disposition is outside the current producer epoch')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 177,
+      "expression": "ValueError('invalid archive locator')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 181,
+      "expression": "ValueError('retained archive bytes changed')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 193,
+      "expression": "target.exists()",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 194,
+      "expression": "_write_archive(wal.journal_root / 'committed', target, manifest)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 197,
+      "expression": "bounded_inventory(wal.journal_root / 'committed', selected)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 198,
+      "expression": "ValueError('source inventory changed after archive verification')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 202,
+      "expression": "ValueError('archive disposition already exists')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 208,
+      "expression": "bool(pending)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 210,
+      "expression": "datetime.now(timezone.utc).isoformat()",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 211,
+      "expression": "target.relative_to(root).as_posix()",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 222,
+      "expression": "target.stat()",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 76,
+      "expression": "entry.is_dir(follow_symlinks=False)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 97,
+      "expression": "files.get(path.name + '/manifest.json', {})",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 104,
+      "expression": "files.get(path.name + '/' + image['stage'], {}).get('sha256')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 105,
+      "expression": "ValueError('archived payload differs from transaction manifest')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 109,
+      "expression": "wal.journal_root.relative_to(root)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 115,
+      "expression": "hashlib.sha256(_canonical(manifest))",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 142,
+      "expression": "value.get('state')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 143,
+      "expression": "found.append((path, value))",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 164,
+      "expression": "set(intent)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 169,
+      "expression": "hashlib.sha256(_canonical(manifest))",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 170,
+      "expression": "wal.journal_root.relative_to(root).as_posix()",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 176,
+      "expression": "type(name)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 176,
+      "expression": "name.endswith('.zip')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 183,
+      "expression": "len(manifest['archived_transactions'])",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 214,
+      "expression": "target.stat()",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 240,
+      "expression": "result.items()",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 80,
+      "expression": "hashlib.sha256(raw)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 115,
+      "expression": "_canonical(manifest)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 144,
+      "expression": "len(found)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 145,
+      "expression": "ValueError('multiple unresolved archive dispositions require recovery')",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 169,
+      "expression": "_canonical(manifest)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 176,
+      "expression": "Path(name)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 210,
+      "expression": "datetime.now(timezone.utc)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 211,
+      "expression": "target.relative_to(root)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 215,
+      "expression": "target.stat()",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 104,
+      "expression": "files.get(path.name + '/' + image['stage'], {})",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    },
+    {
+      "line": 170,
+      "expression": "wal.journal_root.relative_to(root)",
+      "classification": "syntax only; reviewer must establish receiver, mode, target and delegated effects"
+    }
+  ],
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "historical_authority_reference": "docs/repair/evidence/px1067-pass6-review-packages/unallocated-unresolved/scripts__archive_committed_wal/review.json",
+  "source_image": "current-source.bin",
+  "diff": "prior-image-to-current.diff"
+}

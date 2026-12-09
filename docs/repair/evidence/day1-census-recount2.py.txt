@@ -1,0 +1,15 @@
+import json, subprocess, importlib.util, sys, collections
+from pathlib import Path
+root=Path(".").resolve(); sys.path.insert(0,".")
+r=json.loads((root/"docs/repair/evidence/day1-batch2-census-baseline.json").read_text(encoding="utf-8"))
+print("baseline json head: producers", r["head"]["producers"], "unresolved", r["head"]["unclassified"],
+      "classified", r["head"]["classified"], "lost", len(r["delta"]["lost_producers"]))
+import runtime
+m=importlib.util.module_from_spec(importlib.util.spec_from_loader("runtime._h6",loader=None)); m.__package__="runtime"
+sys.modules["runtime._h6"]=m
+try: exec(compile(subprocess.run(["git","show","HEAD:runtime/effect_surface.py"],capture_output=True,check=True).stdout.decode(),"H","exec"),m.__dict__)
+finally: sys.modules.pop("runtime._h6",None)
+H={}
+for rec in m.discover_effect_surfaces(root): H.setdefault(rec["path"],set()).add(rec["effect"])
+print("fresh recount: producers", len(H))
+print("baseline head producer count matches fresh:", r["head"]["producers"]==len(H))

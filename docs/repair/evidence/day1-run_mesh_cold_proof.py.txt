@@ -1,0 +1,27 @@
+from pathlib import Path
+import json,os,sys
+root=Path.cwd();sys.path.insert(0,str(root))
+from runtime.resource_lifecycle import ResourceManager,RunState
+from runtime.process_supervisor import ProcessSupervisor
+base=Path(os.environ['TMPDIR']).resolve(strict=True)
+manager=ResourceManager(root/'.tmp/resume10/owned/resources.json')
+results=[]
+for scenario in ['active','cancelled']:
+    run_id='day1-cold-'+scenario+'-'+base.name
+    record=manager.create_workspace(base,project_id='resume10',run_id=run_id,lane_id='cold-recovery',creator='codex',retention_required=True)
+    workspace=Path(record.path)
+    for phase in ['seed','verify','verify']:
+        budget=dict(startup_timeout_seconds=20,idle_timeout_seconds=20,total_timeout_seconds=20,graceful_shutdown_seconds=2,force_shutdown_seconds=5,stdout_limit_bytes=65536,stderr_limit_bytes=65536)
+        action=dict(action_id=run_id+'-'+phase,effects=['process'],allowed_effects=['process'],owned_paths=[str(root),str(workspace)],target_paths=[str(root),str(workspace)],budget=budget,limits=budget,approval=True,policy_override_requested=False)
+        result=ProcessSupervisor(manager).run(['node','.tmp/resume10/mesh_cold_phase.js',phase,str(workspace),scenario],cwd=root,action=action,project_id='resume10',run_id=run_id,lane_id='cold-recovery',creator='codex',environment={**os.environ,'TMP':str(workspace),'TEMP':str(workspace),'TMPDIR':str(workspace)})
+        assert result.tree_closed and not manager.ledger.get(result.resource_id).active
+        results.append({'scenario':scenario,'phase':phase,'exit_code':result.exit_code,'stdout':result.stdout.text,'stderr':result.stderr.text,'receipt':result.receipt_path,'workspace':str(workspace),'tree_closed':result.tree_closed})
+        if result.exit_code != 0:
+            manager.mark_run_ended(run_id,RunState.FAILED,retain_reason='Retain cold recovery causal failure proof')
+            break
+    else:
+        manager.mark_run_ended(run_id,RunState.COMPLETED,retain_reason='Retain real durable cold recovery proof')
+output=root/'docs/repair/evidence'/('day1-mesh-cold-'+sys.argv[1]+'.json')
+output.write_text(json.dumps(results,indent=2)+'\n')
+print(json.dumps(results,indent=2))
+sys.exit(0 if len(results)==6 and all(row['exit_code']==0 for row in results) else 1)

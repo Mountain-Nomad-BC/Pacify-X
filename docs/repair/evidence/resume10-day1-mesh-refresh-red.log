@@ -1,0 +1,70 @@
+✖ mesh refresh failure prevents task creation and adapter dispatch (17.2102ms)
+✖ mesh refresh revocation is applied before selecting a worker (1.1315ms)
+✖ mesh refresh acknowledgment precedes all provider dispatch (3.367ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3604.3019
+
+✖ failing tests:
+
+test at extension\tests\agent-service-model-selection.test.js:16:1
+✖ mesh refresh failure prevents task creation and adapter dispatch (17.2102ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\agent-service-model-selection.test.js:19:3)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /controlled-refresh-failure/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at extension\tests\agent-service-model-selection.test.js:25:1
+✖ mesh refresh revocation is applied before selecting a worker (1.1315ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\agent-service-model-selection.test.js:33:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at extension\tests\agent-service-model-selection.test.js:38:1
+✖ mesh refresh acknowledgment precedes all provider dispatch (3.367ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   [
+  +     'a',
+  +     'service-a',
+  +     null
+  +   ]
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\agent-service-model-selection.test.js:45:12)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'a', 'service-a', null ] ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+

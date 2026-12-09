@@ -1,0 +1,30 @@
+...............F                                                         [100%]
+================================== FAILURES ===================================
+______ test_installed_owner_reads_selected_campaign_and_preserves_legacy ______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-mvakswwv/pytest-of-Ben/pytest-0/test_installed_owner_reads_sel0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000021F44A8AB50>
+
+    def test_installed_owner_reads_selected_campaign_and_preserves_legacy(tmp_path,monkeypatch):
+        from scripts.run_installed_operational_owner import ProductionEffects
+        from runtime import project_revision_succession
+        config=_config(tmp_path)
+        legacy=tmp_path/".agentic_engineering_os_px/processing-order/repair-campaign.json"
+        selected=tmp_path/"revision-fixture/repair-campaign.json"
+        selected.parent.mkdir();selected.write_bytes(legacy.read_bytes())
+        legacy.write_text('{"phase":"repair","intake_open":true,"unresolved":["legacy-trap"]}')
+        image=legacy.read_bytes()
+        monkeypatch.setattr(project_revision_succession,"current_campaign_path",lambda root:selected)
+        assert plan(config)["valid"] is True
+        ProductionEffects().advance(config)
+        assert json.loads(selected.read_bytes())["phase"] == "installed_operational"
+        assert legacy.read_bytes() == image
+        selected.rename(selected.with_suffix(".retained"))
+>       with pytest.raises(FileNotFoundError):plan(config)
+E       Failed: DID NOT RAISE FileNotFoundError
+
+tests\test_run_installed_operational_owner.py:518: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_run_installed_operational_owner.py::test_installed_owner_reads_selected_campaign_and_preserves_legacy
+1 failed, 15 passed in 1.34s
+

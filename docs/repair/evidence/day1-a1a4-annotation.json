@@ -1,0 +1,33 @@
+{
+  "gap_id": "PX-OS-1067",
+  "note": "A2-A4 COMPLETE. A canonical census module exists with normative definitions and six regression tests. A real registry defect was found and fixed while establishing it: discover_mutating_producers claimed to return mutating producers but returned every producer, so process-only files entered the custody denominator. A pre-existing handover was also checked rather than trusted: 103 of 396 reviewed fingerprints match neither the worktree nor HEAD and can never resolve.",
+  "evidence": [
+    {
+      "claim": "runtime/producer_census.py defines effect record, producer, mutating producer, resolved and gate finding normatively, and reports both populations so they cannot be confused again. Six tests pin determinism, denominator closure and the producer-versus-mutating-producer distinction on a synthetic process-only tree.",
+      "reference": "tests/test_producer_census.py"
+    },
+    {
+      "claim": "DEFECT FIXED: discover_mutating_producers returned every producer with any effect, so a subprocess-only or network-only file was counted as a mutating producer. It now delegates to a new discover_effect_producers and filters to filesystem_mutation. Mutating producers fell from 374 to 370 and unresolved from 162 to 160; four process-only producers left the custody denominator.",
+      "reference": "runtime/mutating_producer_registry.py"
+    },
+    {
+      "claim": "Pre-existing failures confirmed NOT caused by this change: test_published_registry_is_valid and test_every_discovered_producer_is_classified fail identically with the fix stashed, because they assert a green gate. test_every_executable_effect_surface_is_owned_and_bounded is the same gate assertion.",
+      "reference": "docs/repair/evidence/day1-a1a4-tests.log"
+    },
+    {
+      "claim": "docs/repair/HELP_AND_RESOLUTIONS.md (2026-10-30, previously unread) warned that reviewed fingerprints were recorded against source that never existed. Verified: 396 reviewable entries, 293 match the worktree, 103 match neither the worktree nor HEAD, so those entries are inert and cannot resolve.",
+      "reference": "docs/repair/evidence/day1-fingerprint-check.json"
+    },
+    {
+      "claim": "Canonical census after the fix: 1684 effect records, 374 producers with any effect, 370 mutating producers, 210 resolved, 160 unresolved, 301 gate findings, zero duplicate effect ids.",
+      "reference": "docs/repair/evidence/day1-canonical-census.log"
+    }
+  ],
+  "patch": {
+    "completion_evidence": [
+      "A2-A4 COMPLETE: canonical census with normative definitions, determinism and denominator-closure tests, and a real registry defect fixed (discover_mutating_producers returned every producer).",
+      "Canonical baseline established: 374 producers, 370 mutating, 210 resolved, 160 unresolved, 1684 records, 301 gate findings, 0 duplicate ids.",
+      "103 of 396 reviewed fingerprints are inert, confirming the prior handover's warning and identifying a second evidence-integrity problem."
+    ]
+  }
+}

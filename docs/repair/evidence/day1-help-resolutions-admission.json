@@ -1,0 +1,77 @@
+[
+  {
+    "schema_version": "px.operational-gap-ledger-event/1.0",
+    "sequence": 36381,
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036381",
+    "event_type": "work_checkpoint",
+    "timestamp": "2026-10-30T01:50:37.762714Z",
+    "actor": "codex",
+    "previous_event_sha256": "f9ddd6d18d77c8359f904fa536b0a23ce2cb453816c083149ea05529154661db",
+    "payload": {
+      "active_gap_id": "PX-OS-1067",
+      "evidence": [
+        {
+          "artifact_sha256": "cb4e3a503b71fb07d2207195968c7641c6eb67ca5bd655aa5edb16be1f4c1823",
+          "artifact_size": 37501,
+          "claim": "User explicitly requests all HELP_AND_RESOLUTIONS items and answers; audit claims, implement bounded sound source repairs, retain evidence and update answers/handoff. No invented historical review, owner signature, intake closure or certification.",
+          "reference": "docs/repair/REV1XX_DAY1_FULL_HANDOFF_2026-10-29.md"
+        }
+      ],
+      "learned": "User explicitly requests all HELP_AND_RESOLUTIONS items and answers; audit claims, implement bounded sound source repairs, retain evidence and update answers/handoff. No invented historical review, owner signature, intake closure or certification.",
+      "newly_discovered_gap_ids": [],
+      "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+      "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036379",
+      "unresolved_branch_gap_ids": []
+    },
+    "event_sha256": "fa0ebfddbe803adcbb78e23e630ec41bbbe00201a8e59927f4c4414d1a3759f9"
+  },
+  {
+    "schema_version": "px.operational-gap-ledger-event/1.0",
+    "sequence": 36382,
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036382",
+    "event_type": "work_admitted",
+    "timestamp": "2026-10-30T01:50:38.106513Z",
+    "actor": "codex",
+    "previous_event_sha256": "fa0ebfddbe803adcbb78e23e630ec41bbbe00201a8e59927f4c4414d1a3759f9",
+    "payload": {
+      "authority": "User resumes full Day1 handoff; existing repair campaign and Codex host authority.",
+      "checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036381",
+      "effect_scopes": [
+        {
+          "effect": "read",
+          "scope": [
+            "C:/Users/Ben/Documents/bootstrap_project/Pacify-X",
+            "C:/Users/Ben/AppData/Local/Temp/Pacify-X-day1-owned"
+          ]
+        },
+        {
+          "effect": "write",
+          "scope": [
+            "C:/Users/Ben/Documents/bootstrap_project/Pacify-X",
+            "C:/Users/Ben/AppData/Local/Temp/Pacify-X-day1-owned"
+          ]
+        },
+        {
+          "effect": "execute",
+          "scope": [
+            "Bounded HELP_AND_RESOLUTIONS factual audit and source repairs for discovered defects, legacy task migration, secure publication failure semantics, native security reproductions and affected section gates, registered owned causal controller tests and affected section gates, evidence/handoff and preserve inherited source without broad staging; no network, install, service, deletion, generated refresh, full profile, package or certification"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_sha256": "cb4e3a503b71fb07d2207195968c7641c6eb67ca5bd655aa5edb16be1f4c1823",
+          "artifact_size": 37501,
+          "claim": "User explicitly requests all HELP_AND_RESOLUTIONS items and answers; audit claims, implement bounded sound source repairs, retain evidence and update answers/handoff. No invented historical review, owner signature, intake closure or certification.",
+          "reference": "docs/repair/REV1XX_DAY1_FULL_HANDOFF_2026-10-29.md"
+        }
+      ],
+      "expected_effect": "Diagnose current review provenance and discovery, implement defensible independently testable repairs, answer every question with evidence or exact remaining requirements; retain focused tests, changed-section gates and updated handoff.",
+      "expires_utc": "2026-10-30T03:50:35.793927+00:00",
+      "gap_id": "PX-OS-1067",
+      "rollback": "Revert only this disproved source change; preserve inherited work and failed proof; do not change generated projections.",
+      "session_id": "day1-help-resolutions-20261029"
+    },
+    "event_sha256": "3a02f34f526cde79bc518ea80964b8a22c4f92e7f19abbb10545085d2056a2ce"
+  }
+]

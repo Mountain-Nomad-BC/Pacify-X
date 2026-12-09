@@ -1,0 +1,113 @@
+{
+  "recorded_utc": "2026-11-16T09:48:50.665314+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036745",
+  "prior_checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036741",
+  "source_images": {
+    "runtime/cli.py": "5b139e94e36f2b82f0755381e869d919ad06443e98d8067e7ca84298fb92f1ba",
+    "runtime/local_model_runtime.py": "12de4854ba69e6b7c4e00a6af7a74e8bbfaa8e47356389df784cd484c45f7c6c",
+    "scripts/build_release_successor_configs.py": "562f9b3f146a5e144be33ad1abaa6abf89e153ab8de271e6e17daa16fdb39c7a",
+    "scripts/run_release_stage_owner.py": "9d65c6e684e41c81741a8d36a7a88bc8228384a4f67b28140f62285574e527fb",
+    "tests/test_gremlin_composition.py": "1c470b47c6975c68406eef1da936151f4f78ab597dd492ba90bf845fa177430f",
+    "tests/test_local_model_runtime.py": "ec8912e3d4caf539f9fb76c421f1b6a8388aa6505b06ae81fbf99a66e42fb64c",
+    "tests/test_build_release_successor_configs.py": "c78cced00ef944fa88dcb0451a3f15a919dffe60991d85af7a43316421c4cacb"
+  },
+  "prior_independent_reviews": "nov16-independent-reviews-and-owner-choices.json",
+  "owner_names_explicitly_approved": {
+    "nanny": "pacify-x-local-nanny",
+    "recovery": "pacify-x-owner"
+  },
+  "independent_component_approvals": [
+    "PX-AUD-072",
+    "PX-AUD-100",
+    "PX-AUD-023",
+    "PX-AUD-037",
+    "PX-AUD-038",
+    "PX-AUD-051",
+    "PX-AUD-097",
+    "PX-AUD-099",
+    "PX-AUD-101",
+    "PX-AUD-102",
+    "PX-AUD-103",
+    "PX-AUD-104",
+    "PX-AUD-105"
+  ],
+  "approval_limit": "Specified component repair deltas only, not full card or deployed acceptance; additional gaps preserved.",
+  "evidence_correction": "Earlier nov15-mesh-review.json incorrectly named registerAgentConsole.js a sendMeshTurn caller. No production sendMeshTurn caller found; UI/runtime reachability NOT VERIFIED. Original immutable report preserved.",
+  "reproduced_and_repaired": [
+    "Native omitted router inventory falsely acknowledged unload and released exclusive occupancy. Omission now unknown, explicit unloaded required.",
+    "Commissioning original supplied project alias accepted and allocated authority. Direct/ancestor paths now checked before resolve or allocation.",
+    "Builder allowed4200s owner budget for600s smoke followed by4200s exhaustive. Now needs sum plus120s configured orchestration allowance.",
+    "Builder/stage configuration original path aliases accepted. Twelve real Windows alias cases now reject, including selected Python interpreter."
+  ],
+  "causal_runs": {
+    "nov16-owner-review-regressions-red": {
+      "failed": 4,
+      "passed": 2
+    },
+    "nov16-release-original-path-red2": {
+      "failed": 11
+    },
+    "nov16-release-python-alias-red": {
+      "failed": 1
+    }
+  },
+  "retained_noncausal_attempts": [
+    "nov16-release-original-path-red: one config alias had unrelated mode failure; corrected second run supplies11 causal failures.",
+    "nov16-release-original-path-green: collection failed for nonexistent guessed test filename; no tests ran. Corrected runs retained."
+  ],
+  "focused_results": {
+    "nov16-owner-review-regressions-green": 60,
+    "nov16-release-original-path-green2": 139,
+    "nov16-owner-review-final": 172
+  },
+  "focused_counts_are_overlapping_not_additive": true,
+  "independent_narrow_reviewers": [
+    "/root/review_memory_query",
+    "/root/review_deployment_path"
+  ],
+  "review_notes": "Independent agents approved native omitted-inventory and commissioning/timeout/eleven initial alias deltas on current source. Final extra Python alias uses same reviewed helper and has causal red/final green; final independent rereview requested.",
+  "original_128_technical_reviews_current": true,
+  "technical_delta_rows_updated": [
+    "scripts/build_release_successor_configs.py",
+    "scripts/run_release_stage_owner.py",
+    "runtime/cli.py"
+  ],
+  "archive_custody": {
+    "run": "nov15-historical-archive-custody.json",
+    "exit_code": 3221225786,
+    "tree_closed": true,
+    "snapshot_run_interrupted": true,
+    "move_performed": false,
+    "original_zip_preserved": true,
+    "target_directory_empty": true
+  },
+  "required_changed_sections_pending": [
+    "hardware-routing",
+    "host-containment",
+    "release-lifecycle",
+    "testing-governance",
+    "studio-memory-graph",
+    "runtime-domain-contracts"
+  ],
+  "campaign": {
+    "phase": "repair",
+    "intake_open": true,
+    "unresolved": 112
+  },
+  "owner_packet_revision4_unsigned_unapplied": true,
+  "remaining": [
+    "Native installed operational Windows and Linux custody; actual installed host proof.",
+    "Local host identity commissioning and sandbox policy acknowledgments.",
+    "Pool restart/multiple-coordinator ownership and direct API bypass; missing native unload acknowledgment fixed only.",
+    "Canonical live memory worker wiring and mesh production/UI reachability.",
+    "PX-AUD-040 genuine native provider deadline interruption.",
+    "AirLLM unresolved-runtime recovery and actual Docker host/version acceptance; disabled optional lanes remain disabled.",
+    "Retained ZIP correct custody placement needs2 matching full-root snapshots and immediate equality before move.",
+    "Owner exact packet acceptance; remaining campaign criteria, explicit intake closure and mandatory ordered release stages."
+  ],
+  "generated_reconciliation": false,
+  "source_pins_renewed": false,
+  "findings_closed": false,
+  "deployed": false,
+  "certified": false
+}

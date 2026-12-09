@@ -1,0 +1,576 @@
+{
+ ".px/skills/analyze-repository-intelligence/scripts/authoritative_agents_md_generator.py": {
+  "verdict": "unresolved",
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "authorization_boundary": null,
+  "enforcement_mechanism": null,
+  "unresolved_targets": [
+   {
+    "line": 16,
+    "call": "write_text",
+    "target": "Path(a.out)",
+    "reason": "target_origin_not_callable_to_parameter_or_temp"
+   }
+  ]
+ },
+ ".px/skills/analyze-repository-intelligence/scripts/authoritative_patch_scope_guard.py": {
+  "verdict": "unresolved",
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "authorization_boundary": null,
+  "enforcement_mechanism": null,
+  "unresolved_targets": []
+ },
+ ".px/skills/analyze-repository-intelligence/scripts/authoritative_repo_mapper.py": {
+  "verdict": "qualified",
+  "origins": [
+   "caller_parameter:argparse_output:--out"
+  ],
+  "reasons": [],
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "unresolved_targets": []
+ },
+ ".px/skills/analyze-repository-intelligence/scripts/authoritative_reproduction_scaffold.py": {
+  "verdict": "unresolved",
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "authorization_boundary": null,
+  "enforcement_mechanism": null,
+  "unresolved_targets": [
+   {
+    "line": 17,
+    "call": "write_text",
+    "target": "root / 'README.md'",
+    "reason": "target_origin_not_callable_to_parameter_or_temp"
+   },
+   {
+    "line": 20,
+    "call": "write_text",
+    "target": "root / 'reproduce.py'",
+    "reason": "target_origin_not_callable_to_parameter_or_temp"
+   },
+   {
+    "line": 23,
+    "call": "write_text",
+    "target": "root / 'acceptance.json'",
+    "reason": "target_origin_not_callable_to_parameter_or_temp"
+   }
+  ]
+ },
+ ".px/skills/audit-incomplete-implementations/scripts/audit_incomplete.py": {
+  "verdict": "qualified",
+  "origins": [
+   "caller_parameter:argparse_output:--output"
+  ],
+  "reasons": [],
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "unresolved_targets": []
+ },
+ ".px/skills/audit-incomplete-implementations/scripts/reconcile_incomplete_findings.py": {
+  "verdict": "qualified",
+  "origins": [
+   "caller_parameter:argparse_output:--output",
+   "caller_parameter:path"
+  ],
+  "reasons": [],
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "unresolved_targets": []
+ },
+ ".px/skills/audit-source-capabilities/scripts/audit_source_capabilities.py": {
+  "verdict": "unresolved",
+  "origins": [
+   "caller_parameter:argparse_output:--output",
+   "caller_parameter:path"
+  ],
+  "reasons": [
+   "unresolved target(s): line 440 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "authorization_boundary": null,
+  "enforcement_mechanism": null,
+  "unresolved_targets": [
+   {
+    "line": 440,
+    "call": "os.replace",
+    "target": "os",
+    "reason": "target_origin_not_callable_to_parameter_or_temp"
+   }
+  ]
+ },
+ ".px/skills/audit-source-capabilities/scripts/build_declared_suite_reconstruction.py": {
+  "verdict": "unresolved",
+  "origins": [
+   "caller_parameter:row"
+  ],
+  "reasons": [
+   "unresolved target(s): line 338 target_origin_not_callable_to_parameter_or_temp; line 379 target_origin_not_callable_to_parameter_or_temp; line 138 target_origin_not_callable_to_parameter_or_temp; line 229 target_origin_not_callable_to_parameter_or_temp; line 276 target_origin_not_callable_to_parameter_or_temp; line 276 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "authorization_boundary": null,
+  "enforcement_mechanism": null,
+  "unresolved_targets": [
+   {
+    "line": 338,
+    "call": "args.output_json.write_text",
+    "target": "args.output_json",
+    "reason": "target_origin_not_callable_to_parameter_or_temp"
+   },
+   {
+    "line": 379,
+    "call": "args.output_markdown.write_text",
+    "target": "args.output_markdown",
+    "reason": "target_origin_not_callable_to_parameter_or_temp"
+   },
+   {
+    "line": 138,
+    "call": "args.missing_csv.open",
+    "target": "args.missing_csv",
+    "reason": "target_origin_not_callable_to_parameter_or_temp"
+   },
+   {
+    "line": 229,
+    "call": "replace",
+    "target": "candidate['id']",
+    "reason": "target_origin_not_callable_to_parameter_or_temp"
+   },
+   {
+    "line": 276,
+    "call": "replace",
+    "target": "slug(kind)",
+    "reason": "target_origin_not_callable_to_parameter_or_temp"
+   },
+   {
+    "line": 276,
+    "call": "source_id.replace",
+    "target": "source_id",
+    "reason": "target_origin_not_callable_to_parameter_or_temp"
+   }
+  ]
+ },
+ ".px/skills/audit-source-capabilities/scripts/certify_declared_suite_reconstruction.py": {
+  "verdict": "qualified",
+  "origins": [
+   "caller_parameter:path",
+   "governed_temp_region:temporary"
+  ],
+  "reasons": [],
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "unresolved_targets": []
+ },
+ ".px/skills/audit-source-capabilities/scripts/reconcile_classified_assets.py": {
+  "verdict": "qualified",
+  "origins": [
+   "caller_parameter:argparse_output:--output",
+   "caller_parameter:path"
+  ],
+  "reasons": [],
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "unresolved_targets": []
+ },
+ ".px/skills/audit-source-capabilities/scripts/reconcile_mechanism_records.py": {
+  "verdict": "qualified",
+  "origins": [
+   "caller_parameter:argparse_output:--output",
+   "caller_parameter:path"
+  ],
+  "reasons": [],
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "unresolved_targets": []
+ },
+ ".px/skills/audit-source-capabilities/scripts/reconcile_skill_identities.py": {
+  "verdict": "qualified",
+  "origins": [
+   "caller_parameter:argparse_output:--output",
+   "caller_parameter:path"
+  ],
+  "reasons": [],
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "unresolved_targets": []
+ },
+ ".px/skills/audit-source-capabilities/scripts/reconcile_source_inventory.py": {
+  "verdict": "qualified",
+  "origins": [
+   "caller_parameter:argparse_output:--output",
+   "caller_parameter:path"
+  ],
+  "reasons": [],
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "unresolved_targets": []
+ },
+ ".px/skills/audit-source-capabilities/scripts/reconcile_staged_capabilities.py": {
+  "verdict": "qualified",
+  "origins": [
+   "caller_parameter:argparse_output:--output",
+   "caller_parameter:path"
+  ],
+  "reasons": [],
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "unresolved_targets": []
+ },
+ ".px/skills/audit-source-capabilities/scripts/validate_planning_card_coverage.py": {
+  "verdict": "qualified",
+  "origins": [
+   "caller_parameter:argparse_output:--output"
+  ],
+  "reasons": [],
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "unresolved_targets": []
+ },
+ ".px/skills/data-sort-dry-run-picker/scripts/sort_picker.py": {
+  "verdict": "qualified",
+  "origins": [
+   "caller_parameter:argparse_output:--output",
+   "caller_parameter:path"
+  ],
+  "reasons": [],
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "unresolved_targets": []
+ },
+ ".px/skills/dynamic-service-discovery/scripts/audit_service_discovery.py": {
+  "verdict": "qualified",
+  "origins": [
+   "caller_parameter:argparse_output:--output"
+  ],
+  "reasons": [],
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "unresolved_targets": []
+ },
+ ".px/skills/enforce-source-import-boundaries/scripts/audit_import_boundaries.py": {
+  "verdict": "qualified",
+  "origins": [
+   "caller_parameter:argparse_output:--output"
+  ],
+  "reasons": [],
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "unresolved_targets": []
+ },
+ ".px/skills/engineer-verification-lab/scripts/authoritative_mutation_operator.py": {
+  "verdict": "qualified",
+  "origins": [
+   "caller_parameter:argparse_output:--out"
+  ],
+  "reasons": [],
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "unresolved_targets": []
+ },
+ ".px/skills/evaluate-retrieval-readiness/scripts/evaluate_retrieval_strategy.py": {
+  "verdict": "qualified",
+  "origins": [
+   "caller_parameter:argparse_output:--output"
+  ],
+  "reasons": [],
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "unresolved_targets": []
+ },
+ ".px/skills/govern-operating-kernel/scripts/authoritative_capability_router.py": {
+  "verdict": "unresolved",
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "authorization_boundary": null,
+  "enforcement_mechanism": null,
+  "unresolved_targets": [
+   {
+    "line": 24,
+    "call": "replace",
+    "target": "(c.get('id', '') + ' ' + c.get('summary', '') + ' ' + c.get('category', '')).low",
+    "reason": "target_origin_not_callable_to_parameter_or_temp"
+   },
+   {
+    "line": 16,
+    "call": "replace",
+    "target": "(task.get('task_type', '') + ' ' + task.get('description', '')).lower()",
+    "reason": "target_origin_not_callable_to_parameter_or_temp"
+   }
+  ]
+ },
+ ".px/skills/govern-operating-kernel/scripts/authoritative_claim_ledger.py": {
+  "verdict": "unresolved",
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "authorization_boundary": null,
+  "enforcement_mechanism": null,
+  "unresolved_targets": [
+   {
+    "line": 15,
+    "call": "write_text",
+    "target": "Path(p)",
+    "reason": "target_origin_not_callable_to_parameter_or_temp"
+   }
+  ]
+ },
+ ".px/skills/govern-operating-kernel/scripts/authoritative_durable_state.py": {
+  "verdict": "unresolved",
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "authorization_boundary": null,
+  "enforcement_mechanism": null,
+  "unresolved_targets": [
+   {
+    "line": 46,
+    "call": "p.write_text",
+    "target": "p",
+    "reason": "target_origin_not_callable_to_parameter_or_temp"
+   }
+  ]
+ },
+ ".px/skills/govern-operating-kernel/scripts/authoritative_evidence_bundle.py": {
+  "verdict": "qualified",
+  "origins": [
+   "caller_parameter:argparse_output:--out"
+  ],
+  "reasons": [],
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "unresolved_targets": []
+ },
+ ".px/skills/govern-operating-kernel/scripts/authoritative_skill_compiler.py": {
+  "verdict": "qualified",
+  "origins": [
+   "caller_parameter:argparse_output:--out",
+   "caller_parameter:value"
+  ],
+  "reasons": [],
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "unresolved_targets": []
+ },
+ ".px/skills/govern-runtime-protocol-deployment/scripts/authoritative_hardware_probe.py": {
+  "verdict": "unresolved",
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "authorization_boundary": null,
+  "enforcement_mechanism": null,
+  "unresolved_targets": []
+ },
+ ".px/skills/govern-runtime-protocol-deployment/scripts/authoritative_openapi_tool_importer.py": {
+  "verdict": "qualified",
+  "origins": [
+   "caller_parameter:argparse_output:--out"
+  ],
+  "reasons": [],
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "unresolved_targets": []
+ },
+ ".px/skills/inspect-llm-architecture/scripts/inspect_llm_architecture.py": {
+  "verdict": "qualified",
+  "origins": [
+   "caller_parameter:argparse_output:--output"
+  ],
+  "reasons": [],
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "unresolved_targets": []
+ },
+ ".px/skills/manage-revocable-certification/scripts/authoritative_certification_aggregator.py": {
+  "verdict": "qualified",
+  "origins": [
+   "caller_parameter:argparse_output:--out"
+  ],
+  "reasons": [],
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "unresolved_targets": []
+ },
+ ".px/skills/manage-revocable-certification/scripts/authoritative_manifest_reconciler.py": {
+  "verdict": "qualified",
+  "origins": [
+   "caller_parameter:argparse_output:--out"
+  ],
+  "reasons": [],
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "unresolved_targets": []
+ },
+ ".px/skills/operate-memory-retrieval-observability/scripts/authoritative_replay_bundle.py": {
+  "verdict": "qualified",
+  "origins": [
+   "caller_parameter:argparse_output:--out"
+  ],
+  "reasons": [],
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "unresolved_targets": []
+ },
+ ".px/skills/operate-memory-retrieval-observability/scripts/authoritative_scoped_memory.py": {
+  "verdict": "unresolved",
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "authorization_boundary": null,
+  "enforcement_mechanism": null,
+  "unresolved_targets": [
+   {
+    "line": 54,
+    "call": "p.write_text",
+    "target": "p",
+    "reason": "target_origin_not_callable_to_parameter_or_temp"
+   },
+   {
+    "line": 73,
+    "call": "p.write_text",
+    "target": "p",
+    "reason": "target_origin_not_callable_to_parameter_or_temp"
+   }
+  ]
+ },
+ ".px/skills/operate-memory-retrieval-observability/scripts/authoritative_trace_recorder.py": {
+  "verdict": "unresolved",
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "authorization_boundary": null,
+  "enforcement_mechanism": null,
+  "unresolved_targets": [
+   {
+    "line": 33,
+    "call": "p.write_text",
+    "target": "p",
+    "reason": "target_origin_not_callable_to_parameter_or_temp"
+   }
+  ]
+ },
+ ".px/skills/orchestrate-security-validation/scripts/aggregate_security_findings.py": {
+  "verdict": "qualified",
+  "origins": [
+   "caller_parameter:argparse_output:--output"
+  ],
+  "reasons": [],
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "unresolved_targets": []
+ },
+ ".px/skills/plan-local-model-deployment/scripts/plan_local_model_deployment.py": {
+  "verdict": "qualified",
+  "origins": [
+   "caller_parameter:argparse_output:--output"
+  ],
+  "reasons": [],
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "unresolved_targets": []
+ },
+ ".px/skills/repair-corrupted-text/scripts/repair_text.py": {
+  "verdict": "unresolved",
+  "origins": [
+   "caller_parameter:argparse_output:--output",
+   "caller_parameter:value"
+  ],
+  "reasons": [
+   "unresolved target(s): line 76 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "authorization_boundary": null,
+  "enforcement_mechanism": null,
+  "unresolved_targets": [
+   {
+    "line": 76,
+    "call": "args.receipt.write_text",
+    "target": "args.receipt",
+    "reason": "target_origin_not_callable_to_parameter_or_temp"
+   }
+  ]
+ },
+ ".px/skills/secure-agent-supply-chain/scripts/authoritative_ai_bom.py": {
+  "verdict": "qualified",
+  "origins": [
+   "caller_parameter:argparse_output:--out"
+  ],
+  "reasons": [],
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "unresolved_targets": []
+ },
+ ".px/skills/secure-agent-supply-chain/scripts/authoritative_provenance_generator.py": {
+  "verdict": "qualified",
+  "origins": [
+   "caller_parameter:argparse_output:--out"
+  ],
+  "reasons": [],
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "unresolved_targets": []
+ },
+ ".px/skills/secure-agent-supply-chain/scripts/authoritative_sandbox_profile.py": {
+  "verdict": "qualified",
+  "origins": [
+   "caller_parameter:argparse_output:--out"
+  ],
+  "reasons": [],
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "unresolved_targets": []
+ },
+ ".px/skills/secure-agent-supply-chain/scripts/authoritative_sbom_lite.py": {
+  "verdict": "qualified",
+  "origins": [
+   "caller_parameter:argparse_output:--out"
+  ],
+  "reasons": [],
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "unresolved_targets": []
+ },
+ ".px/skills/secure-agent-supply-chain/scripts/authoritative_secret_scanner.py": {
+  "verdict": "qualified",
+  "origins": [
+   "caller_parameter:argparse_output:--output"
+  ],
+  "reasons": [],
+  "authorization_boundary": "caller: destination supplied by parameter or validated self root; the producer makes no authorization decision and holds no lifecycle ownership",
+  "enforcement_mechanism": "advisory approval + contained path validation in the calling operation",
+  "unresolved_targets": []
+ },
+ ".px/skills/validate-engineering-outcomes/scripts/audit_bootstrap.py": {
+  "verdict": "unresolved",
+  "origins": [],
+  "reasons": [
+   "no caller-directed durable write found"
+  ],
+  "authorization_boundary": null,
+  "enforcement_mechanism": null,
+  "unresolved_targets": [
+   {
+    "line": 41,
+    "call": "args.json_out.write_text",
+    "target": "args.json_out",
+    "reason": "target_origin_not_callable_to_parameter_or_temp"
+   },
+   {
+    "line": 43,
+    "call": "args.markdown_out.write_text",
+    "target": "args.markdown_out",
+    "reason": "target_origin_not_callable_to_parameter_or_temp"
+   }
+  ]
+ }
+}

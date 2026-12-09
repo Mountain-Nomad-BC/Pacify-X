@@ -1,0 +1,90 @@
+✖ mesh replacement fences unsettled cancelled single owner (new run) (11.7895ms)
+✖ mesh replacement fences unsettled cancelled single owner (explicit run) (1.1914ms)
+✖ mesh replacement fences unsettled cancelled mesh owner (new run) (1.6555ms)
+✖ mesh replacement fences unsettled cancelled mesh owner (explicit run) (0.9669ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 114.1207
+
+✖ failing tests:
+
+test at extension\tests\agent-service-model-selection.test.js:151:3
+✖ mesh replacement fences unsettled cancelled single owner (new run) (11.7895ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /task-already-executing/. Input:
+  
+  'Error: task-already-has-live-run'
+  
+      at async TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\agent-service-model-selection.test.js:175:7)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: task-already-has-live-run
+        at TaskStore.createRun (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\src\agentHarness\taskStore.js:65:95)
+        at HarnessController.sendMeshTurn (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\src\agentHarness\harnessController.js:263:85)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\agent-service-model-selection.test.js:175:7)
+        at async Test.run (node:internal/test_runner/test:1313:7)
+        at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3),
+    expected: /task-already-executing/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at extension\tests\agent-service-model-selection.test.js:151:3
+✖ mesh replacement fences unsettled cancelled single owner (explicit run) (1.1914ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /task-already-executing/. Input:
+  
+  'Error: run-already-executing'
+  
+      at async TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\agent-service-model-selection.test.js:175:7)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: run-already-executing
+        at HarnessController.sendMeshTurn (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\src\agentHarness\harnessController.js:265:43)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\agent-service-model-selection.test.js:175:7)
+        at async Test.run (node:internal/test_runner/test:1313:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:897:7),
+    expected: /task-already-executing/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at extension\tests\agent-service-model-selection.test.js:151:3
+✖ mesh replacement fences unsettled cancelled mesh owner (new run) (1.6555ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\agent-service-model-selection.test.js:175:7)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /task-already-executing/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at extension\tests\agent-service-model-selection.test.js:151:3
+✖ mesh replacement fences unsettled cancelled mesh owner (explicit run) (0.9669ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\agent-service-model-selection.test.js:175:7)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /task-already-executing/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+

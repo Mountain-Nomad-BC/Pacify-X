@@ -1,0 +1,16 @@
+✔ trailing receipt uses the same handler as newline framing "" (2.2699ms)
+✔ trailing receipt uses the same handler as newline framing "\n" (0.5178ms)
+✔ unsupported final envelope never becomes successful chat "" (0.6909ms)
+✔ unsupported final envelope never becomes successful chat "\n" (0.4713ms)
+✔ data after receipt and missing receipt cannot claim completed chat (0.5696ms)
+✔ consumer exception becomes a rejected owned operation rather than uncaught callback (0.4851ms)
+✔ harness AbortSignal is adapted to the native bridge cancellation-token interface (1.614ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 63.9175
+

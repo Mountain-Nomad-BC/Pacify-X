@@ -1,0 +1,44 @@
+✔ mesh refresh failure prevents task creation and adapter dispatch (3.8189ms)
+✔ mesh refresh revocation is applied before selecting a worker (9.9573ms)
+✔ mesh refresh acknowledgment precedes all provider dispatch (9.2028ms)
+✔ manual service/model routes exact native worker and is not blocked by another service output reserve (2.1744ms)
+✔ automatic model rolls past quota exhaustion within the manually selected service (1.3844ms)
+✔ manual model quota failure preserves exact selection without silently switching (0.859ms)
+✔ contradictory service and model selections cannot invoke any adapter (0.6242ms)
+✔ malformed service and model filters are blocked before provider invocation (3.4149ms)
+✔ automatic service and model routes an admitted candidate (0.9967ms)
+✔ selected mesh branches reserve only their eligible service models (0.8609ms)
+✔ selected output allowance still cannot exceed the real task token budget (0.4755ms)
+✔ mesh quota failure after visible output cannot switch providers and replay work (0.6608ms)
+✔ branch event context rejects a different branch session and tampered digest (0.4388ms)
+✔ automatic service with a manual model routes only services exposing that exact model (0.681ms)
+✔ single rollover discards a failed provider's late callback (1.0537ms)
+✔ mesh rollover discards a failed provider's late callback (0.5185ms)
+✔ completed single turn refuses tools through a provider-retained broker reference (0.7091ms)
+✔ failed synchronous save cannot publish a task mutation (3.441ms)
+✔ cancelled task cannot return to implementation or start a run (0.356ms)
+✔ only one live run can own a task (1.1875ms)
+✔ task and run identities cannot be rebound by an update (0.2998ms)
+✔ corrupt persisted state is refused rather than silently replaced with empty state (0.1152ms)
+✔ persistence rejection prevents further dispatch-facing reads (0.3625ms)
+✔ stale disposable cannot delete a replacement worker registration (0.9577ms)
+✔ late health response cannot overwrite replacement worker health (0.2886ms)
+✔ controller does not dispatch before worker selection is durably acknowledged (13.1599ms)
+✔ cancellation settles usage but cannot publish completion or late deltas (2.2765ms)
+✔ controller rejects a run belonging to another task before dispatch (0.3229ms)
+✔ returned task values cannot mutate persisted ownership or constraints (0.2172ms)
+✔ restart cannot redispatch a worker-selected run with unknown previous effects (0.4161ms)
+✔ cancel request has a bound while unsettled adapter remains fenced from replacement (36.4469ms)
+✔ mesh cancellation bounds stalled interrupts and retains active ownership (30.9474ms)
+✔ mesh cancellation records acknowledged interrupt outcome (0.5043ms)
+✔ mesh cancellation records unsupported interrupt outcome (0.3848ms)
+✔ mesh cancellation records failed interrupt outcome (0.2812ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 227.1863
+

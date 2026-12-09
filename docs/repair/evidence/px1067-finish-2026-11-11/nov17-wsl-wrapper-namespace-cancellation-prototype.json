@@ -1,0 +1,53 @@
+{
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036760",
+  "checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036763",
+  "memberships": {
+    "observer": {
+      "parent_resource_id": "process-076f03f108254b2d89ad35c504635bc1",
+      "job_object_id": "bbede1747fb24d7cac7742bb3c9e29b8",
+      "member_pid": 23384,
+      "member_process_start_identity": "process-start:6abc82ce3bd9e10e39d90bf10227e4dc8fc376e1c8bf81c50165d1fd5404049d",
+      "verified_at_utc": "2026-11-17T07:38:14.822653+00:00"
+    },
+    "writer": {
+      "parent_resource_id": "process-d9a773caf1454eacb537e2b8c7c41735",
+      "job_object_id": "27dc8090e20a4d39913c7ad9638ba633",
+      "member_pid": 17580,
+      "member_process_start_identity": "process-start:23aa407443e24c039e88d92836c07d035d45755b5fe76944a6ba30116b156e3e",
+      "verified_at_utc": "2026-11-17T07:38:14.822653+00:00"
+    }
+  },
+  "orchestration_failure": null,
+  "failures": {},
+  "threads_joined": true,
+  "results": {
+    "writer": {
+      "exit_code": 3221225786,
+      "status": "cancelled",
+      "tree_closed": true,
+      "shutdown_mode": "graceful",
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-cb8b24c5ddad4820893cb934a46af7dd.json",
+      "stdout": "",
+      "stderr": ""
+    },
+    "observer": {
+      "exit_code": 1,
+      "status": "exited",
+      "tree_closed": true,
+      "shutdown_mode": "natural",
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-56b5f9a8c2c841109bc07e993ee7d518.json",
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 330, in <module>\n    writer_exit = retained_exit_status(writer_fd)\n  File \"<string>\", line 37, in retained_exit_status\n    raise RuntimeError('Kernel did not provide retained exit status')\nRuntimeError: Kernel did not provide retained exit status\n"
+    }
+  },
+  "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-9pblkhzh",
+  "source_sha256": {
+    "writer": "5dd1db049b7279af75b33db4c1ddbfccca2c0e2dc4626b3d66463da7f01dbc4e",
+    "observer": "0a7e9083c4e5fbdfebdaec74020b61c28bef6b5d370cc17d2ae0efcca738be80"
+  },
+  "production_custody_proved": false,
+  "stdin_eof_proved": false,
+  "guest_observation": {},
+  "guest_fixture_scope_closed": false,
+  "wrapper_cancellation_guest_exit_observed": false
+}

@@ -1,0 +1,54 @@
+{
+  "recorded_utc": "2026-11-15T15:09:38.379636+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036730",
+  "registered_cards": [
+    "PX-AUD-103",
+    "PX-AUD-104"
+  ],
+  "source_images": {
+    "runtime/airllm_runtime.py": "173f1ed72c5fc1e25b5168a1fa131ac46d97c63278d138a15b4fef4159b32caf",
+    "runtime/model_resource_interlock.py": "8f4420f721ac9961e94145691d66e938355f4a8e138f8ae734f13fc21e5d34f3",
+    "runtime/resource_lifecycle.py": "4b5fea7bf8fe9d5656d451a58bfbd7acb4929ef97c6c3d2567fcf6ae1b3989ea",
+    "tests/test_airllm_runtime.py": "eda53176cec563a021d6c77a6bdf57f5dd5a40c4cbcb7fd66459d25d2f9d02d7",
+    "registry/test_profiles.json": "0b6328af06bc25ff9af6ed76c9c9bb6a85eaf8b1100321880f02f64ea85c951e"
+  },
+  "causal_failures": 6,
+  "red_log": "nov15-airllm-custody-red.log",
+  "focused_passed": 45,
+  "focused_log": "nov15-airllm-custody-final-focused.log",
+  "repairs": [
+    "Runtime-issued exact plan hashes are held in a bounded1024-entry runtime-local catalogue; new runtime instances require re-planning. A self-seal alone does not authorize startup.",
+    "Prepared claims reloaded from exact manifest during issue; startup argv reconstructed from verified admitted fields; original path links rejected before resolution and manifest/root paths re-admitted at start.",
+    "Native ResourceManager creation_outcome consumed: definite no-process/verified closed failures release lease; missing/ambiguous proof retains explicit active creation-unresolved state and rejects retries or ordinary stop.",
+    "Owned worker cleanup failures retain their exact lease and fence; no inferred closure."
+  ],
+  "tests_include": [
+    "four resealed forged command/host/port/prepared-claim cases",
+    "another runtime cannot adopt self-sealed plan",
+    "actual ResourceManager prevalidation rejection",
+    "unknown creation outcome fenced and ordinary stop refused",
+    "forged prepared claims and real Windows worker symlink refused",
+    "existing real owned-worker startup/stop/readiness-failure neighbors"
+  ],
+  "governed_gate": {
+    "section": "hardware-routing",
+    "passed": true,
+    "receipt_sha256": "4c7a69fa897dc39e214896b457ea084052aa64955a42c69da89efafea96d2fbb",
+    "process": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-030c77d1fda44daca015624687284460.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-rir2248i"
+    }
+  },
+  "limits": [
+    "Catalogue/fence/interlock are process-local; durable cross-restart reconciliation is not supplied by this repair.",
+    "Observed path checks do not claim pinned-handle race immunity.",
+    "read_only_probe classification in existing authority is incorrect and remains an owner reclassification task.",
+    "Production AirLLM is disabled; no actual AirLLM import/model/host operating acceptance. Test workers are inert owned Python fixtures."
+  ],
+  "findings_closed": false,
+  "owner_approval": false,
+  "source_pins_updated": false,
+  "deployed": false
+}

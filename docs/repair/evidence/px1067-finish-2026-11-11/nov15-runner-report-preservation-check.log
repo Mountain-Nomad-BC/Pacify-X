@@ -1,0 +1,5 @@
+
+  File "<string>", line 1
+    import json; from pathlib import Path; p=Path(docs/repair/evidence/px1067-finish-2026-11-11/nov15-runner-report-preservation-check.json); f=p.open(x); json.dump({kind:child-report,retained:True},f); f.close(); print(child
+                                                                                                                                                                                                                           ^
+SyntaxError: '(' was never closed

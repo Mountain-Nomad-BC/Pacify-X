@@ -1,0 +1,28 @@
+.{'physical': {'a': 'loaded', 'b': 'unloaded'}, 'pool_a': 'unloaded', 'native_events': [('router_model_unloaded', {'session_id': 'synthetic-session', 'resource_id': 'synthetic-resource', 'model_id': 'a', 'router_state': 'unloaded', 'model_deleted': False})], 'release_error': 'None', 'calls': [('POST', 'http://127.0.0.1:12345/models/unload', {'model': 'a'}), ('GET', 'http://127.0.0.1:12345/models', None)]}
+F
+================================== FAILURES ===================================
+____ test_omitted_inventory_cannot_acknowledge_unload_or_release_capacity _____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-s_2cgoi6/pytest-temp/test_omitted_inventory_cannot_0')
+
+    def test_omitted_inventory_cannot_acknowledge_unload_or_release_capacity(tmp_path):
+        pool,physical,calls,events=fixture(tmp_path,omit=True)
+        lease=pool.acquire('a',owner='fixture',supplied_authority=True)
+        pool.drain('a',supplied_authority=True)
+        error=None
+        try: pool.release(lease)
+        except RuntimeError as caught: error=caught
+        print({'physical':physical,'pool_a':pool.entry('a').state,'native_events':events,'release_error':str(error),'calls':calls})
+        assert physical['a']=='loaded'
+>       assert pool.entry('a').state!='unloaded','Partial inventory falsely acknowledged physical unload'
+E       AssertionError: Partial inventory falsely acknowledged physical unload
+E       assert 'unloaded' != 'unloaded'
+E        +  where 'unloaded' = PoolEntry(spec=PoolModelSpec(model_id='a', profile_id='fixture-a', model_sha256='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...ds=None, exclusive_group='heavy'), state='unloaded', active_leases=(), last_used_monotonic=133763.468, last_error=None).state
+E        +    where PoolEntry(spec=PoolModelSpec(model_id='a', profile_id='fixture-a', model_sha256='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...ds=None, exclusive_group='heavy'), state='unloaded', active_leases=(), last_used_monotonic=133763.468, last_error=None) = entry('a')
+E        +      where entry = <runtime.model_pool.ModelPool object at 0x000001B820A840D0>.entry
+
+test_native_router_omission.py:47: AssertionError
+=========================== short test summary info ===========================
+FAILED test_native_router_omission.py::test_omitted_inventory_cannot_acknowledge_unload_or_release_capacity
+1 failed, 1 passed in 0.16s
+

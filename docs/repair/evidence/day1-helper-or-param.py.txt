@@ -1,0 +1,75 @@
+"""Are the 26 'untraceable' destinations actually helper-mediated, or plain parameters?
+
+For each untraced destination expression, determine whether it resolves to a function parameter.
+If it does, the producer is NOT helper-mediated: the audit failed to record a parameter binding,
+which is a defect in the audit, not a missing interprocedural resolver.
+
+Run:  .venv-repair\\Scripts\\python.exe docs/repair/evidence/day1-helper-or-param.py.txt
+"""
+from __future__ import annotations
+
+import ast
+import collections
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd().resolve()
+sys.path.insert(0, str(ROOT))
+EVIDENCE = ROOT / "docs/repair/evidence"
+
+
+def parameters(tree: ast.AST) -> dict[str, str]:
+    found: dict[str, str] = {}
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            for arg in [*node.args.posonlyargs, *node.args.args, *node.args.kwonlyargs]:
+                found[arg.arg] = (ast.unparse(arg.annotation)
+                                  if arg.annotation is not None else None)
+    return found
+
+
+def main() -> int:
+    report = json.loads((EVIDENCE / "day1-helper-mediated.json").read_text(encoding="utf-8"))
+    kinds = collections.Counter()
+    rows = []
+    for row in report["rows"]:
+        source = (ROOT / row["path"]).read_text(encoding="utf-8-sig")
+        tree = ast.parse(source)
+        params = parameters(tree)
+        resolution = []
+        for write in row["writes"]:
+            expr = write["destination_expr"]
+            head = expr.split(".")[0].split("[")[0].strip()
+            if head in params:
+                kind = "function_parameter"
+                detail = params[head]
+            elif "/" in expr or "parent" in expr:
+                kind = "derived_from_parameter"
+                detail = expr
+            else:
+                kind = "genuinely_untraced"
+                detail = expr
+            kinds[kind] += 1
+            resolution.append({"line": write["line"], "expr": expr,
+                               "kind": kind, "detail": detail})
+        rows.append({"path": row["path"], "resolution": resolution})
+
+    summary = {
+        "producers": len(rows),
+        "destination_kinds": dict(kinds),
+        "helper_mediated": sum(1 for row in rows
+                               if all(r["kind"] == "genuinely_untraced"
+                                      for r in row["resolution"])),
+        "rows": rows,
+    }
+    (EVIDENCE / "day1-helper-or-param.json").write_text(
+        json.dumps(summary, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    print("producers:", summary["producers"])
+    print("destination kinds:", json.dumps(dict(kinds), sort_keys=True))
+    print("fully untraced (true helper-mediated):", summary["helper_mediated"])
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

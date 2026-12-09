@@ -1,0 +1,67 @@
+{
+  "schema_version": "px.day1-guard-repair/1.0",
+  "timestamp_utc": "2026-10-29T19:40:00Z",
+  "status": "GUARD_REPAIRED_AND_VERIFIED_PUBLICATION_NOT_YET_RUN",
+  "authority": "Session day1-guard-repair-20261029; checkpoint ...36340, admission ...36342; read/write/execute guards passed separately.",
+  "root_cause": {
+    "location": "runtime/guarded_registry_projection.py:_admit_projection_write (pre-repair lines 46-53)",
+    "defect": "Required custody entries were bare repository-relative literals ('registry', '.agentic_engineering_os_px/runtime-core', '.agentic_engineering_os_px/resource-lifecycle') compared with string prefix logic against admission scopes, which the ledger normalises to absolute paths. No absolute path can equal or start with 'registry', so any admission that also declared the repository root made publication impossible.",
+    "impact": "Two publication attempts refused, zero writes; the 214-record registry could not be published through any correctly declared admission."
+  },
+  "correction": {
+    "scope": "Path normalisation and containment comparison only, inside _admit_projection_write plus a new private helper _canonical_scopes. No admission, lease, effect-intent, custody or publication control was removed, reordered or relaxed; guard_work_admission is still called with the exact stored scope before any containment test.",
+    "behaviour": [
+      "Absolute and repository-relative scope entries resolve against the canonical repository root (Path.resolve, following links).",
+      "A resolved entry outside the repository is refused ('escapes the repository'), which covers '..' traversal and symlink escapes.",
+      "Containment is component-aware via Path.is_relative_to on resolved paths, so a sibling such as registry-evil never satisfies registry.",
+      "All three custody targets remain individually mandatory.",
+      "Selection is exact-or-narrower: an admitted path may be the target or lie beneath it; an ancestor, including the repository root, never authorises a narrower custody target.",
+      "Empty or NUL-containing entries are refused."
+    ]
+  },
+  "security_regression_tests": {
+    "file": "tests/test_publication_custody_guard.py",
+    "method": "Calls the real _admit_projection_write with genuine ledger events built through append_event; the guard is never monkeypatched.",
+    "result": "16 passed, 1 skipped",
+    "skipped": "test_symlink_escape_is_refused - creating a directory symlink requires elevation on Windows. Unverified on this host; must be run on a host that permits it.",
+    "covered": [
+      "valid absolute custody declarations accepted",
+      "valid repository-relative custody declarations accepted",
+      "mixed absolute and relative entries accepted",
+      "each of the three custody paths individually required",
+      "repository root alone (absolute and relative) rejected",
+      "absent, empty and unknown admission ids rejected",
+      "admission without a write scope rejected",
+      "evidence-only matching requires the exact admission record",
+      "sibling prefix collision (registry-evil) rejected",
+      "path traversal rejected as a containment escape",
+      "scope entries outside the repository rejected",
+      "empty scope entry rejected"
+    ]
+  },
+  "distinguishing_negative_control": {
+    "claim": "The suite is genuinely sensitive to the defect rather than passing on any implementation.",
+    "method": "Restored the pre-repair guard body temporarily and reran the suite.",
+    "result": "4 failed, 13 passed - valid absolute custody declarations (the exact production case), relative declarations, mixed entries and narrower-scope authorisation all fail against the old guard.",
+    "restored": "The repaired guard was restored immediately after the measurement."
+  },
+  "regression_suite": {
+    "command": "pytest tests/test_guarded_projection_callers.py tests/test_contract_ownership_registry.py tests/test_contract_runtime.py tests/test_context_generation.py tests/test_projection_gate.py tests/test_mutating_producer_registry_hardening.py",
+    "result": "86 passed, 458 subtests passed, 6 failed",
+    "failures": [
+      "test_generation_contract_ownership_survives_canonical_regeneration - authored vs published; clears on publication",
+      "test_every_shipped_contract_is_valid_owned_and_resolvable - published image still 197 records; clears on publication",
+      "4 x test_reviewed_publication_delegation_requires_exact_caller_and_owner - PRE-EXISTING, unrelated. Verified by restoring the pre-repair guard and rerunning: still 4 failed, 16 passed. That test monkeypatches the publisher and asserts a producer-registry classification that is None in this tree; it does not exercise the custody guard."
+    ]
+  },
+  "state": {
+    "published_image": "registry/contract_ownership.json unchanged at 197 records",
+    "files_changed": [
+      "runtime/guarded_registry_projection.py",
+      "scripts/build_contract_ownership_registry.py (earlier sessions)",
+      "tests/test_contract_ownership_registry.py (earlier sessions)",
+      "tests/test_publication_custody_guard.py (new)"
+    ],
+    "next": "Fresh publication admission with the exact custody write scope, then one guarded publication and readback."
+  }
+}

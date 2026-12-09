@@ -1,0 +1,28 @@
+.....................................F.................................. [ 47%]
+......................................................................F. [ 94%]
+.........                                                                [100%]
+================================== FAILURES ===================================
+__________ test_every_executable_effect_surface_is_owned_and_bounded __________
+
+    def test_every_executable_effect_surface_is_owned_and_bounded() -> None:
+        result = validate_effect_surfaces(ROOT)
+>       assert result["valid"], result["errors"]
+E       AssertionError: ['effect-surface ownership registry is stale', 'mutating-producer: .px/skills/analyze-repository-intelligence/scripts/...rce-capabilities/scripts/build_declared_suite_reconstruction.py: no current source-backed custody classification', ...]
+E       assert False
+
+tests\test_effect_surface.py:54: AssertionError
+____________ test_legacy_evidence_receipts_are_still_discoverable _____________
+
+    def test_legacy_evidence_receipts_are_still_discoverable():
+        evidence = resolve(REPO_ROOT, "test-evidence")
+    
+>       assert (evidence / "rev1xx-w1-project-map-bridge-identity" / "receipt.json").is_file()
+E       AssertionError: assert False
+E        +  where False = is_file()
+E        +    where is_file = ((WindowsPath('C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.engineering-bootstrap/test-evidence') / 'rev1xx-w1-project-map-bridge-identity') / 'receipt.json').is_file
+
+tests\test_engineering_os_paths.py:80: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_effect_surface.py::test_every_executable_effect_surface_is_owned_and_bounded
+FAILED tests/test_engineering_os_paths.py::test_legacy_evidence_receipts_are_still_discoverable
+2 failed, 151 passed in 229.65s (0:03:49)

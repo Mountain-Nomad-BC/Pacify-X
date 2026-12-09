@@ -1,0 +1,60 @@
+{
+  "producer": "scripts/admit_semantic_ownership.py",
+  "current_sha256": "374fbb713920665b35bbd13fae78877ef48806b613434feb3d88805a61295c3b",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "374fbb713920665b35bbd13fae78877ef48806b613434feb3d88805a61295c3b"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "import json"
+  ],
+  "candidate_calls": [
+    {
+      "line": 38,
+      "expression": "REGISTRY.write_text(\n        json.dumps(registry, indent=2, ensure_ascii=False) + \"\\n\", encoding=\"utf-8\"\n    )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [
+      "CONFINED_REPOSITORY_ROOT_DESTINATION"
+    ],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance",
+      "evidence"
+    ],
+    "producer": "scripts/admit_semantic_ownership.py",
+    "unresolved_targets": [
+      {
+        "call": "REGISTRY.write_text",
+        "line": 38,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "REGISTRY"
+      }
+    ],
+    "write_calls": [
+      [
+        38,
+        "REGISTRY.write_text(json.dumps(registry, indent=2, ensure_ascii=False) + '\\n', encoding='u"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__admit_semantic_ownership",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

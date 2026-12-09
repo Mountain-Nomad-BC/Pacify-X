@@ -1,0 +1,237 @@
+FFFFFF                                                                   [100%]
+================================== FAILURES ===================================
+___ test_resealed_forged_plan_is_rejected_before_resource_or_spawn[command] ___
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-oiyesisv/pytest-of-Ben/pytest-0/test_resealed_forged_plan_is_r0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000149C965DBD0>
+mutation = 'command'
+
+    @pytest.mark.parametrize("mutation", ["command", "host", "port", "manifest-claims"])
+    def test_resealed_forged_plan_is_rejected_before_resource_or_spawn(tmp_path, monkeypatch, mutation):
+        from runtime.airllm_runtime import _sha
+    
+        runtime, manager, interlock, _, _, plan = _fixture(tmp_path)
+        if mutation == "command":
+            forged = replace(plan, command=(plan.python_path, "-c", "raise SystemExit(0)"))
+        elif mutation == "host":
+            forged = replace(plan, host="0.0.0.0")
+        elif mutation == "port":
+            forged = replace(plan, port=12345)
+        else:
+            forged = replace(plan, prepared_model=replace(plan.prepared_model, model_id="different-model"))
+        forged = replace(forged, plan_sha256=_sha(forged.identity_payload()))
+        calls = []
+    
+        def forbidden_spawn(*args, **kwargs):
+            calls.append(args)
+            raise RuntimeError("unexpected spawn")
+    
+        monkeypatch.setattr(manager, "spawn_owned_process", forbidden_spawn)
+        with pytest.raises(ValueError, match="issued|plan|command"):
+>           runtime.start(forged, ModelResourceNeed("airllm", 1, 0, False, False), supplied_authority=True)
+
+tests\test_airllm_runtime.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+runtime\airllm_runtime.py:247: in start
+    record, process = self.manager.spawn_owned_process(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = (('C:\\Users\\Ben\\AppData\\Local\\Programs\\Python\\Python311\\python.exe', '-c', 'raise SystemExit(0)'),)
+kwargs = {'cwd': WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-oiyesisv/pytest-of-Ben/pytest-0/...id': 'px-local-model-runtime', 'run_id': 'airllm-plan-ce376f9e58a342a7b1e9880aa1ad3dbe', 'lane_id': 'airllm-cold', ...}
+
+    def forbidden_spawn(*args, **kwargs):
+        calls.append(args)
+>       raise RuntimeError("unexpected spawn")
+E       RuntimeError: unexpected spawn
+
+tests\test_airllm_runtime.py:65: RuntimeError
+____ test_resealed_forged_plan_is_rejected_before_resource_or_spawn[host] _____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-oiyesisv/pytest-of-Ben/pytest-0/test_resealed_forged_plan_is_r1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000149C965D710>
+mutation = 'host'
+
+    @pytest.mark.parametrize("mutation", ["command", "host", "port", "manifest-claims"])
+    def test_resealed_forged_plan_is_rejected_before_resource_or_spawn(tmp_path, monkeypatch, mutation):
+        from runtime.airllm_runtime import _sha
+    
+        runtime, manager, interlock, _, _, plan = _fixture(tmp_path)
+        if mutation == "command":
+            forged = replace(plan, command=(plan.python_path, "-c", "raise SystemExit(0)"))
+        elif mutation == "host":
+            forged = replace(plan, host="0.0.0.0")
+        elif mutation == "port":
+            forged = replace(plan, port=12345)
+        else:
+            forged = replace(plan, prepared_model=replace(plan.prepared_model, model_id="different-model"))
+        forged = replace(forged, plan_sha256=_sha(forged.identity_payload()))
+        calls = []
+    
+        def forbidden_spawn(*args, **kwargs):
+            calls.append(args)
+            raise RuntimeError("unexpected spawn")
+    
+        monkeypatch.setattr(manager, "spawn_owned_process", forbidden_spawn)
+        with pytest.raises(ValueError, match="issued|plan|command"):
+>           runtime.start(forged, ModelResourceNeed("airllm", 1, 0, False, False), supplied_authority=True)
+
+tests\test_airllm_runtime.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+runtime\airllm_runtime.py:247: in start
+    record, process = self.manager.spawn_owned_process(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = (('C:\\Users\\Ben\\AppData\\Local\\Programs\\Python\\Python311\\python.exe', 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pa...repared-manifest.json', '--manifest-sha256', '2e53979423fe05481a9f522001d93b59e30caf11d0cd3aeb0cc3e60dc299cf7a', ...),)
+kwargs = {'cwd': WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-oiyesisv/pytest-of-Ben/pytest-0/...id': 'px-local-model-runtime', 'run_id': 'airllm-plan-a27170eb91634ef9866fa9548e1a1290', 'lane_id': 'airllm-cold', ...}
+
+    def forbidden_spawn(*args, **kwargs):
+        calls.append(args)
+>       raise RuntimeError("unexpected spawn")
+E       RuntimeError: unexpected spawn
+
+tests\test_airllm_runtime.py:65: RuntimeError
+____ test_resealed_forged_plan_is_rejected_before_resource_or_spawn[port] _____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-oiyesisv/pytest-of-Ben/pytest-0/test_resealed_forged_plan_is_r2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000149C95ED6D0>
+mutation = 'port'
+
+    @pytest.mark.parametrize("mutation", ["command", "host", "port", "manifest-claims"])
+    def test_resealed_forged_plan_is_rejected_before_resource_or_spawn(tmp_path, monkeypatch, mutation):
+        from runtime.airllm_runtime import _sha
+    
+        runtime, manager, interlock, _, _, plan = _fixture(tmp_path)
+        if mutation == "command":
+            forged = replace(plan, command=(plan.python_path, "-c", "raise SystemExit(0)"))
+        elif mutation == "host":
+            forged = replace(plan, host="0.0.0.0")
+        elif mutation == "port":
+            forged = replace(plan, port=12345)
+        else:
+            forged = replace(plan, prepared_model=replace(plan.prepared_model, model_id="different-model"))
+        forged = replace(forged, plan_sha256=_sha(forged.identity_payload()))
+        calls = []
+    
+        def forbidden_spawn(*args, **kwargs):
+            calls.append(args)
+            raise RuntimeError("unexpected spawn")
+    
+        monkeypatch.setattr(manager, "spawn_owned_process", forbidden_spawn)
+        with pytest.raises(ValueError, match="issued|plan|command"):
+>           runtime.start(forged, ModelResourceNeed("airllm", 1, 0, False, False), supplied_authority=True)
+
+tests\test_airllm_runtime.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+runtime\airllm_runtime.py:247: in start
+    record, process = self.manager.spawn_owned_process(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = (('C:\\Users\\Ben\\AppData\\Local\\Programs\\Python\\Python311\\python.exe', 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pa...repared-manifest.json', '--manifest-sha256', '37daa66854c475ae7be42b383c489833ddd633f9096087846ab1e0df2c0f7106', ...),)
+kwargs = {'cwd': WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-oiyesisv/pytest-of-Ben/pytest-0/...id': 'px-local-model-runtime', 'run_id': 'airllm-plan-41a6a367fff04615a4c60312346764e4', 'lane_id': 'airllm-cold', ...}
+
+    def forbidden_spawn(*args, **kwargs):
+        calls.append(args)
+>       raise RuntimeError("unexpected spawn")
+E       RuntimeError: unexpected spawn
+
+tests\test_airllm_runtime.py:65: RuntimeError
+_ test_resealed_forged_plan_is_rejected_before_resource_or_spawn[manifest-claims] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-oiyesisv/pytest-of-Ben/pytest-0/test_resealed_forged_plan_is_r3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000149C9623CD0>
+mutation = 'manifest-claims'
+
+    @pytest.mark.parametrize("mutation", ["command", "host", "port", "manifest-claims"])
+    def test_resealed_forged_plan_is_rejected_before_resource_or_spawn(tmp_path, monkeypatch, mutation):
+        from runtime.airllm_runtime import _sha
+    
+        runtime, manager, interlock, _, _, plan = _fixture(tmp_path)
+        if mutation == "command":
+            forged = replace(plan, command=(plan.python_path, "-c", "raise SystemExit(0)"))
+        elif mutation == "host":
+            forged = replace(plan, host="0.0.0.0")
+        elif mutation == "port":
+            forged = replace(plan, port=12345)
+        else:
+            forged = replace(plan, prepared_model=replace(plan.prepared_model, model_id="different-model"))
+        forged = replace(forged, plan_sha256=_sha(forged.identity_payload()))
+        calls = []
+    
+        def forbidden_spawn(*args, **kwargs):
+            calls.append(args)
+            raise RuntimeError("unexpected spawn")
+    
+        monkeypatch.setattr(manager, "spawn_owned_process", forbidden_spawn)
+        with pytest.raises(ValueError, match="issued|plan|command"):
+>           runtime.start(forged, ModelResourceNeed("airllm", 1, 0, False, False), supplied_authority=True)
+
+tests\test_airllm_runtime.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+runtime\airllm_runtime.py:247: in start
+    record, process = self.manager.spawn_owned_process(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = (('C:\\Users\\Ben\\AppData\\Local\\Programs\\Python\\Python311\\python.exe', 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pa...repared-manifest.json', '--manifest-sha256', '275c27816a0398dbac08c2071789cecdbff6f9488e307bad5f4d30fb67848703', ...),)
+kwargs = {'cwd': WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-oiyesisv/pytest-of-Ben/pytest-0/...id': 'px-local-model-runtime', 'run_id': 'airllm-plan-d3cff2044d894ac2abafe70035d6e8ab', 'lane_id': 'airllm-cold', ...}
+
+    def forbidden_spawn(*args, **kwargs):
+        calls.append(args)
+>       raise RuntimeError("unexpected spawn")
+E       RuntimeError: unexpected spawn
+
+tests\test_airllm_runtime.py:65: RuntimeError
+________________ test_proven_spawn_rejection_releases_capacity ________________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-oiyesisv/pytest-of-Ben/pytest-0/test_proven_spawn_rejection_re0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000149C9B520D0>
+
+    def test_proven_spawn_rejection_releases_capacity(tmp_path, monkeypatch):
+        runtime, manager, interlock, _, _, plan = _fixture(tmp_path)
+    
+        def rejected(*args, creation_outcome=None, **kwargs):
+            if creation_outcome is not None:
+                creation_outcome.update(created=False, tree_closed=True, custody_retained=False)
+            raise PermissionError("native pre-creation rejection")
+    
+        monkeypatch.setattr(manager, "spawn_owned_process", rejected)
+        with pytest.raises(PermissionError, match="pre-creation"):
+            runtime.start(plan, ModelResourceNeed("airllm", 1, 0, False, False), supplied_authority=True)
+>       assert interlock.snapshot()["leases"] == []
+E       AssertionError: assert [{'lease_id':...tes': 1, ...}] == []
+E         
+E         Left contains one more item: {'lease_id': 'model-resource-lease-6bdb32464cef4427a31577917ce24d43', 'owner': 'airllm:qwen-deep', 'runtime_id': 'airllm', 'ram_bytes': 1, ...}
+E         Use -v to get more diff
+
+tests\test_airllm_runtime.py:84: AssertionError
+_____ test_unknown_spawn_outcome_retains_explicit_fence_and_refuses_retry _____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-oiyesisv/pytest-of-Ben/pytest-0/test_unknown_spawn_outcome_ret0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000149C9B26C90>
+
+    def test_unknown_spawn_outcome_retains_explicit_fence_and_refuses_retry(tmp_path, monkeypatch):
+        runtime, manager, interlock, _, _, plan = _fixture(tmp_path)
+        calls = []
+    
+        def ambiguous(*args, **kwargs):
+            calls.append(args)
+            raise RuntimeError("creation outcome unknown")
+    
+        monkeypatch.setattr(manager, "spawn_owned_process", ambiguous)
+        with pytest.raises(RuntimeError, match="unknown"):
+            runtime.start(plan, ModelResourceNeed("airllm", 1, 0, False, False), supplied_authority=True)
+        leases = interlock.snapshot()["leases"]
+        assert len(leases) == 1
+        fenced = runtime.active_session()
+>       assert fenced is not None and fenced["state"] == "creation-unresolved"
+E       assert (None is not None)
+
+tests\test_airllm_runtime.py:102: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_airllm_runtime.py::test_resealed_forged_plan_is_rejected_before_resource_or_spawn[command]
+FAILED tests/test_airllm_runtime.py::test_resealed_forged_plan_is_rejected_before_resource_or_spawn[host]
+FAILED tests/test_airllm_runtime.py::test_resealed_forged_plan_is_rejected_before_resource_or_spawn[port]
+FAILED tests/test_airllm_runtime.py::test_resealed_forged_plan_is_rejected_before_resource_or_spawn[manifest-claims]
+FAILED tests/test_airllm_runtime.py::test_proven_spawn_rejection_releases_capacity
+FAILED tests/test_airllm_runtime.py::test_unknown_spawn_outcome_retains_explicit_fence_and_refuses_retry
+6 failed, 8 deselected in 0.46s
+

@@ -1,0 +1,6 @@
+import json
+d = json.load(open('registry/structural_integrity_policy.json'))
+files = d['active_release_files']
+for f in files:
+    print(('state.json' in f or 'project-registry' in f or 'profiles' == f.rsplit('/',1)[-1]), f)
+print('suffixed .md/.py/.toml among missing:', [f for f in files if not __import__('pathlib').Path(f).is_file() and f.rsplit('.',1)[-1] in ('md','py','toml')])

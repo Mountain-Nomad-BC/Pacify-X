@@ -1,0 +1,62 @@
+{
+  "recorded_utc": "2026-11-15T15:17:21.361146+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036730",
+  "registered_cards": [
+    "PX-AUD-096",
+    "PX-AUD-097",
+    "PX-AUD-098",
+    "PX-AUD-099"
+  ],
+  "source_images": {
+    "runtime/model_pool.py": "e1838bb17711600d743ec35e118dcfbfed51d4e2105f35c2c6c58fbc7f65a581",
+    "tests/test_model_pool.py": "4d7257d77763b307c9c202bb7f606359f076b0cea58c87294b498c8886fb8dbc",
+    "registry/test_profiles.json": "8e76fc0ca9513e1f39b329016cc83f26bbaaca7d4020b37f4ad4877bb6baba82",
+    "models/resource-policy.json": "ac71a5791de3da16e1f9659c6098bc46bc70ad4752596b84e2ca8e04acd4b268"
+  },
+  "causal_failures": 6,
+  "red_log": "nov15-model-pool-red.log",
+  "focused_passed": 79,
+  "focused_log": "nov15-model-pool-final-focused.log",
+  "repairs": [
+    "Unknown and missing router observations retain failed/uncertain capacity and exclusive occupancy; only explicit unloaded releases it.",
+    "Load and unload request publication failures roll back pre-callback transitions; reentrant changed state is retained as failed uncertainty.",
+    "Failed lease acquisition publication removes the unreturned lease; bound checked before mutation, identity collisions refused.",
+    "Final draining lease release performs cleanup despite release notification failure; original audit failure still raised; cleanup failure retains explicit failed capacity and chained errors."
+  ],
+  "coverage": [
+    "unknown and omitted exclusive model observations, then explicit unload recovery",
+    "load-request event failure before physical callback and retry",
+    "release event failure with successful mandatory unload",
+    "release event failure plus unknown unload holds exclusive occupancy; explicit recovery",
+    "unload-request publication failure restores original state before physical callback",
+    "1025th lease rejection exact index equality and release of all1024 valid leases",
+    "32 concurrent acquisitions at1008 occupied slots:16 accepted/16 rejected, exact1024 correspondence, full release",
+    "failed acquisition callback no unreturned lease orphan"
+  ],
+  "gate": {
+    "section": "hardware-routing",
+    "passed": true,
+    "receipt_sha256": "555e4ef340c7fb779fc5444c1ac3ed37798a424740597afceefe021f3a1fd6a4",
+    "process": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-b2f17d9c90024607a6297b2e82d06259.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-akhp2li8"
+    }
+  },
+  "source_review": {
+    "kind": "complete_source_plus_registered_card_delta",
+    "reviewer": "engineering-agent",
+    "caller": "runtime/local_model_runtime.py:open_model_pool",
+    "effects": "Policy read plus in-memory pool/lease mutations and delegated model load/unload/observation/event callbacks. Native persistent lifecycle authority remains local_model_runtime.",
+    "limitations": [
+      "In-process rollback and capacity ownership, not durable pool restart recovery or installed host/model proof.",
+      "Callback acknowledgements rely on their configured native owner; this module does not independently measure physical model memory.",
+      "Reentrant successful callback mutations and downstream native effect publication remain broader review boundaries."
+    ],
+    "owner_approval": false,
+    "source_pin_updated": false
+  },
+  "findings_closed": false,
+  "deployed": false
+}

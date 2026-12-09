@@ -1,0 +1,68 @@
+{
+  "prior_admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036777",
+  "checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036781",
+  "new_session_id": "px1067-bridge-finish-3be43f6ad324431da71be46ccab34447",
+  "expires_utc": "2026-11-20T04:59:09.306413+00:00",
+  "effect_scopes": [
+    {
+      "effect": "read",
+      "scope": [
+        "C:/Users/Ben/Documents/bootstrap_project",
+        "C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111",
+        "C:/Users/Ben/AppData/Local/Programs/Microsoft VS Code",
+        "C:/Windows/System32/wsl.exe",
+        "wsl://Ubuntu/proc/self",
+        "wsl://Ubuntu/sys/fs/cgroup",
+        "C:/Users/Ben/AppData/Roaming/Code/User/History",
+        "C:/Users/Ben/Music/Pacify-X-main/Pacify-X-main",
+        "C:/Users/Ben/AppData/Local/Pacify-X/authority-keys",
+        "credential://Pacify-X/Gremlin/runtime/pacify-x-local-nanny",
+        "wsl://Ubuntu/proc/sys/kernel/random/boot_id",
+        "wsl://Ubuntu/kernel/owned-namespace-custody-prototype-identities",
+        "registry://HKEY_CURRENT_USER/Software/Microsoft/Windows/CurrentVersion/Lxss",
+        "registry://HKEY_LOCAL_MACHINE/SOFTWARE/Microsoft/Cryptography/MachineGuid",
+        "host://Windows/current-token-user-and-process-identity"
+      ]
+    },
+    {
+      "effect": "write",
+      "scope": [
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X",
+        "C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111",
+        "C:/Users/Ben/AppData/Local/Pacify-X/authority-keys",
+        "credential://Pacify-X/Gremlin/runtime/pacify-x-local-nanny",
+        "C:/Users/Ben/Documents/bootstrap_project/.vscode",
+        "wsl://Ubuntu/proc/self/uid_map",
+        "wsl://Ubuntu/proc/self/gid_map",
+        "wsl://Ubuntu/proc/self/setgroups",
+        "wsl://Ubuntu/kernel/owned-private-user-mount-pid-namespace-custody-prototype",
+        "wsl://Ubuntu/mnt/c/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111"
+      ]
+    },
+    {
+      "effect": "execute",
+      "scope": [
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X",
+        "C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111",
+        "C:/Users/Ben/AppData/Local/Programs/Microsoft VS Code",
+        "C:/Windows/System32/wsl.exe",
+        "wsl://Ubuntu/usr/bin/python3",
+        "wsl://Ubuntu/kernel/owned-pid-namespace-closure-reproduction",
+        "wsl://Ubuntu/kernel/owned-user-mount-pid-namespace-custody-prototype"
+      ]
+    }
+  ],
+  "active_registered_owners_preserved": [
+    {
+      "ledger": "px1067-finish-resources",
+      "resource_id": "path-c331700b52df44b382f718dc3fb88f32",
+      "run_id": "nov19-native-bridge-sequential-testing-governance-section"
+    },
+    {
+      "ledger": "px1067-finish-resources",
+      "resource_id": "process-8cc47afb39224ced801fe9361ee50734",
+      "run_id": "nov19-native-bridge-sequential-testing-governance-section"
+    }
+  ],
+  "reason": "User requests continued private deployment repairs and complete handoff logging; supersede session with identical scopes for final bounded gate settlement and subsequent authorized repairs. Existing governed owner remains registered under its original run identity and bounds; no cancellation or ownership replacement. No network/install/service/destructive scope, owner signatures or private owner key access added."
+}

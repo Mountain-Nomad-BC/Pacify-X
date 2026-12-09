@@ -1,0 +1,55 @@
+{
+  "producer": "scripts/inventory_repair_reconciliation.py",
+  "current_sha256": "9f7ed5062800e8f69cf102fb14f413c9ca908d595bea6c2da39ccd0498d32be8",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": null,
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "from runtime.repository_scope import is_external_environment_relative",
+    "import argparse",
+    "import hashlib",
+    "import json",
+    "import subprocess",
+    "import sys"
+  ],
+  "candidate_calls": [
+    {
+      "line": 67,
+      "expression": "raw.decode(\"utf-8-sig\").replace(\"\\r\\n\", \"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 70,
+      "expression": "right.replace(\"agentic_engineering_os_px\", \"engineering-bootstrap\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 96,
+      "expression": "options.output.open(\"x\", encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 97,
+      "expression": "json.dump(result, stream, indent=2)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 98,
+      "expression": "stream.write(\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__inventory_repair_reconciliation",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

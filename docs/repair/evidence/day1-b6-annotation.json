@@ -1,0 +1,29 @@
+{
+  "gap_id": "PX-OS-1067",
+  "note": "B6 RECORDED (dormant grant retired). The proposed reports/ output-root grant definition is retired through the governed procedure. The general output-root contract in ADR-REV1XX-PRODUCER-OUTPUT-ROOT-001 and its strict-descendant containment fix remain fully in force with their tests. No producer is affected: the registry was created empty and remains empty.",
+  "evidence": [
+    {
+      "claim": "Zero of 82 audited unresolved scripts/ producers is guaranteed beneath reports/. Nine are conditionally compatible only in the sense that a caller could pass a reports/ path; none guarantees it.",
+      "reference": "docs/repair/evidence/day1-destination-audit.json"
+    },
+    {
+      "claim": "registry/producer_output_roots.json was created empty and valid under B6 acceptance and holds zero grants and zero roots.",
+      "reference": "registry/producer_output_roots.json"
+    },
+    {
+      "claim": "The strict-descendant fix and its 17 output-root tests are preserved and unchanged; only the unused proposed root definition is retired.",
+      "reference": "tests/test_output_roots.py"
+    },
+    {
+      "claim": "Retiring an unused definition changes no classification and requires no registry publication; it is recorded here as the governed retirement.",
+      "reference": "docs/adr/ADR-REV1XX-PRODUCER-OUTPUT-ROOT-001.md"
+    }
+  ],
+  "patch": {
+    "completion_evidence": [
+      "B6 RECORDED: the dormant reports/ grant definition is retired. The output-root contract and its strict-descendant containment fix remain in force with their tests intact.",
+      "registry/producer_output_roots.json remains empty and valid; no producer is affected and nothing was published.",
+      "No producer demonstrated the required fixed-root behaviour, which is why no grant was ever issued."
+    ]
+  }
+}

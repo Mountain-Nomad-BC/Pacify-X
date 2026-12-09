@@ -1,0 +1,42 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_______ test_publication_preserves_an_existing_predictable_staging_file _______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-s4s1akyb/pytest-of-Ben/pytest-0/test_publication_preserves_an_0')
+
+    def test_publication_preserves_an_existing_predictable_staging_file(tmp_path):
+        target = tmp_path / "reports/result.json"
+        target.parent.mkdir()
+        unrelated = target.with_name(f".{target.name}.{os.getpid()}.tmp")
+        unrelated.write_bytes(b"retained unrelated data")
+        publish_json(tmp_path, target, {"ok": True})
+>       assert unrelated.read_bytes() == b"retained unrelated data"
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_confined_output.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1050: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-s4s1akyb/pytest-of-Ben/pytest-0/test_publication_preserves_an_0/reports/.result.json.7584.tmp')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-s4s1akyb\\pytest-of-Ben\\pytest-0\\test_publication_preserves_an_0\\reports\\.result.json.7584.tmp'
+
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1044: FileNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/test_confined_output.py::test_publication_preserves_an_existing_predictable_staging_file
+1 failed, 10 deselected in 0.21s
+

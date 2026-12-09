@@ -1,0 +1,56 @@
+{
+  "claim": "Fresh cleanup dry-run and apply observations completed for current source. Dry-run preserves fixture caches; apply relocates both fixture files and verifies their recovery-receipt hashes.",
+  "observations": [
+    {
+      "producer": "scripts/cleanup_python_caches.py",
+      "mode": "cleanup-dry",
+      "observed_source_sha256": "b03ff51ddffe5b30ff02b0df67523a550e96af60e38d193f3dc5b46314653631",
+      "proof": {
+        "exit_code": 0,
+        "tree_closed": true,
+        "resource_inactive": true,
+        "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-current-observations\\cleanup-receipts\\process-c036221716b44af7ad1f57edece847aa.json",
+        "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-3m8yo82d",
+        "log_sha256": "43554166a3b4ce2a6fca5c699d4fff0949f263efd5ebddfc1a85661554102a02"
+      },
+      "created": [
+        "reports/observation.json"
+      ],
+      "modified": [],
+      "removed": [],
+      "audited_effect_count": 5,
+      "existing_ancestor_mkdir_attempt_count": 7,
+      "full_input_manifest_and_effect_log": "docs/repair/evidence/px1067-current-observations-cleanup-dry-observed.log"
+    },
+    {
+      "producer": "scripts/cleanup_python_caches.py",
+      "mode": "cleanup-apply",
+      "observed_source_sha256": "b03ff51ddffe5b30ff02b0df67523a550e96af60e38d193f3dc5b46314653631",
+      "proof": {
+        "exit_code": 0,
+        "tree_closed": true,
+        "resource_inactive": true,
+        "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-current-observations\\cleanup-receipts\\process-5688d134bee64f4eb526a53b0cf3644d.json",
+        "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-ear10obc",
+        "log_sha256": "186b489460d6493b06d96503614f452905b40ff37cad4d71fab72b2d55e68c90"
+      },
+      "created": [
+        ".agentic_engineering_os_px/quarantine/disposable-cache/20261105T203232.543394Z/pkg/__pycache__/fixture.pyc",
+        ".agentic_engineering_os_px/quarantine/disposable-cache/20261105T203232.543394Z/pkg/__pycache__/nested/retained.txt",
+        ".agentic_engineering_os_px/quarantine/disposable-cache/20261105T203232.543394Z/receipt.json",
+        "reports/observation.json"
+      ],
+      "modified": [],
+      "removed": [
+        "pkg/__pycache__/fixture.pyc",
+        "pkg/__pycache__/nested/retained.txt"
+      ],
+      "audited_effect_count": 23,
+      "existing_ancestor_mkdir_attempt_count": 14,
+      "full_input_manifest_and_effect_log": "docs/repair/evidence/px1067-current-observations-cleanup-apply-observed.log"
+    }
+  ],
+  "approved": false,
+  "grants_changed": false,
+  "limits": "Specific disposable runs observed through Python audit events and SHA snapshots; not an OS sandbox, independent review or universal confinement proof. Existing-ancestor mkdir attempts retained separately. Initial cleanup dry observation refused in the harness and is retained as a failed attempt."
+}

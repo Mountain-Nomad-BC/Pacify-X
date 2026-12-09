@@ -1,0 +1,138 @@
+{
+  "schema_version": "px.day1-stale-surface-registry-verification/1.0",
+  "head": "a4bddfdeec0e0d47a95546ebf1aba443e58be96b",
+  "staged_empty": true,
+  "defect": "registry/effect_surface_ownership.json was a stale generated projection: 1,408 published records against 1,812 discovered. That single stale-registry error was reported alongside the genuine producer-custody errors, so the custody backlog could not be measured.",
+  "repaired": {
+    "target": "registry/effect_surface_ownership.json",
+    "command": "scripts/build_effect_surface_ownership.py --admission-event-id gap-event:PX-OPERATIONAL-GAPS-20260816:000000036385",
+    "guarded_publication": true,
+    "before_records": 1408,
+    "after_records": 1812,
+    "sha256": "0733294ee0d0fc0164bbfdb85eb057c49b1bbce46ceadde80a93aee870cbcc7f",
+    "red": "test_every_executable_effect_surface_is_owned_and_bounded failed on 'effect-surface ownership registry is stale'",
+    "green": "the stale-registry error no longer occurs after guarded republication"
+  },
+  "governed_section": {
+    "section": "testing-governance",
+    "receipt_sha256": "7273526bc015bb48db5e97bcb4f76f2928be873cb3f9d01defe47d03f865fd72",
+    "passed": false,
+    "execution_valid": false,
+    "duration_seconds": 171.578,
+    "chunks": [
+      {
+        "chunk": "chunk-01",
+        "members": 8,
+        "passed": true,
+        "reused": true,
+        "failure_nodes": []
+      },
+      {
+        "chunk": "chunk-02",
+        "members": 8,
+        "passed": false,
+        "reused": false,
+        "failure_nodes": [
+          "tests/test_effect_surface.py::test_every_executable_effect_surface_is_owned_and_bounded"
+        ]
+      },
+      {
+        "chunk": "chunk-03",
+        "members": 8,
+        "passed": true,
+        "reused": true,
+        "failure_nodes": []
+      },
+      {
+        "chunk": "chunk-04",
+        "members": 8,
+        "passed": true,
+        "reused": true,
+        "failure_nodes": []
+      },
+      {
+        "chunk": "chunk-05",
+        "members": 8,
+        "passed": true,
+        "reused": true,
+        "failure_nodes": []
+      },
+      {
+        "chunk": "chunk-06",
+        "members": 8,
+        "passed": true,
+        "reused": true,
+        "failure_nodes": []
+      },
+      {
+        "chunk": "chunk-07",
+        "members": 1,
+        "passed": true,
+        "reused": true,
+        "failure_nodes": []
+      }
+    ],
+    "note": "chunk-02 executed live and still fails on the single effect-surface node; chunks 01 and 03-07 were reused input-bound receipts and are not claimed as fresh execution."
+  },
+  "remaining": {
+    "total_errors": 215,
+    "producer_errors": 215,
+    "other_errors": [],
+    "discovered_producers": 397,
+    "published_producers": 386,
+    "unresolved_by_source": 110,
+    "discovered_but_unpublished": 11,
+    "unresolvable_sample": [
+      "runtime/agent_fleet_controls.py",
+      "runtime/agent_handoff.py",
+      "runtime/agent_runtime.py",
+      "runtime/airllm_runtime.py",
+      "runtime/assurance_controls.py",
+      "runtime/capability_routing.py",
+      "runtime/capability_scheduler.py",
+      "runtime/cli.py",
+      "runtime/cognitive_assurance.py",
+      "runtime/completion_controls.py",
+      "runtime/contracts.py",
+      "runtime/coverage_assurance.py",
+      "runtime/data_inventory.py",
+      "runtime/data_subject_records.py",
+      "runtime/engineering_os_paths.py",
+      "runtime/event_ledger.py",
+      "runtime/evidence_custody.py",
+      "runtime/execution_placement.py",
+      "runtime/gremlin/admin.py",
+      "runtime/gremlin/authorization.py"
+    ],
+    "unpublished": [
+      "runtime/gremlin/authorization.py",
+      "runtime/gremlin/recovery_verifier_console.py",
+      "runtime/memory_broker.py",
+      "runtime/model_protocol_translate.py",
+      "runtime/project_revision_succession.py",
+      "runtime/secure_publish.py",
+      "runtime/yaml_subject_files.py",
+      "scripts/inventory_repair_reconciliation.py",
+      "scripts/probe_native_job_containment.py",
+      "scripts/rollout/compare_trees.py",
+      "scripts/rollout/integration_plan.py"
+    ]
+  },
+  "help_document": {
+    "reference": "docs/repair/HELP_AND_RESOLUTIONS.md",
+    "sha256": "fed411a5cf83ff94ffc0e0f2a0a8d89549e5c6933f3db85713471ebadb99f346",
+    "size": 17009
+  },
+  "corrections_recorded": [
+    "25 reachable historical matches were already recorded in day1-custody-provenance.json",
+    "the detector already excludes some provably literal str.replace hits",
+    "running the builder would NOT make the gate green; publication refuses unresolved producers"
+  ],
+  "not_performed": [
+    "producer fingerprint renewal",
+    "mutating_producers.json republication",
+    "commit or staging",
+    "revision reconciliation",
+    "full profile, validation, package, install, certification, push"
+  ]
+}

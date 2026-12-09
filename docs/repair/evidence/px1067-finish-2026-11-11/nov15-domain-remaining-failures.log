@@ -1,0 +1,132 @@
+....F..FF.FF.FF                                                          [100%]
+================================== FAILURES ===================================
+_____ ConfigAndRegistryTests.test_registry_is_canonical_and_cross_checked _____
+
+self = <tests.test_config_and_registry.ConfigAndRegistryTests testMethod=test_registry_is_canonical_and_cross_checked>
+
+    def test_registry_is_canonical_and_cross_checked(self) -> None:
+        result = validate_registry(ROOT)
+>       self.assertTrue(result["valid"], result["errors"])
+E       AssertionError: False is not true : ['provider invocation bypass: registry/provider_route_scan.json:None index_stale run python scripts/build_provider_route_index.py']
+
+tests\test_config_and_registry.py:40: AssertionError
+_________ OrchestratorTests.test_failed_postcondition_is_not_complete _________
+
+self = <tests.test_orchestrator.OrchestratorTests testMethod=test_failed_postcondition_is_not_complete>
+
+    def test_failed_postcondition_is_not_complete(self) -> None:
+        bad = successful_result()
+        bad = CapabilityResult(
+            bad.claims, bad.evidence, bad.links, {"result": False}, True
+        )
+        result = Orchestrator(ROOT, lambda _: lambda __: bad, now=lambda: NOW).run(
+            request(), PolicyDecision(True, ("read_local",))
+        )
+>       self.assertEqual(result.status, "incomplete")
+E       AssertionError: 'blocked' != 'incomplete'
+E       - blocked
+E       + incomplete
+
+tests\test_orchestrator.py:121: AssertionError
+_ OrchestratorTests.test_handler_exception_becomes_structured_failure_and_unloads _
+
+self = <tests.test_orchestrator.OrchestratorTests testMethod=test_handler_exception_becomes_structured_failure_and_unloads>
+
+    def test_handler_exception_becomes_structured_failure_and_unloads(self) -> None:
+        def fail(_: object) -> CapabilityResult:
+            raise RuntimeError("controlled failure")
+    
+        result = Orchestrator(ROOT, lambda _: fail, now=lambda: NOW).run(
+            request(), PolicyDecision(True, ("read_local",))
+        )
+>       self.assertEqual(result.status, "failed")
+E       AssertionError: 'blocked' != 'failed'
+E       - blocked
+E       + failed
+
+tests\test_orchestrator.py:131: AssertionError
+_______ OrchestratorTests.test_missing_inputs_blocks_before_activation ________
+
+self = <tests.test_orchestrator.OrchestratorTests testMethod=test_missing_inputs_blocks_before_activation>
+
+    def test_missing_inputs_blocks_before_activation(self) -> None:
+        resolutions: list[str] = []
+        orchestrator = Orchestrator(
+            ROOT,
+            lambda capability_id: resolutions.append(capability_id),
+            now=lambda: NOW,
+        )
+        result = orchestrator.run(
+            request(inputs={}), PolicyDecision(True, ("read_local",))
+        )
+        self.assertEqual(result.status, "blocked")
+>       self.assertIn("missing inputs", result.errors[0])
+E       AssertionError: 'missing inputs' not found in 'provider invocation bypass: registry/provider_route_scan.json:None index_stale run python scripts/build_provider_route_index.py'
+
+tests\test_orchestrator.py:103: AssertionError
+_ OrchestratorTests.test_nested_px_executor_is_blocked_before_handler_resolution _
+
+self = <tests.test_orchestrator.OrchestratorTests testMethod=test_nested_px_executor_is_blocked_before_handler_resolution>
+
+    def test_nested_px_executor_is_blocked_before_handler_resolution(self) -> None:
+        resolutions: list[str] = []
+        orchestrator = Orchestrator(
+            ROOT,
+            lambda capability_id: resolutions.append(capability_id),
+            now=lambda: NOW,
+        )
+        result = orchestrator.run(
+            request(
+                executor="px-owned-executor",
+                explicit_delegation=True,
+                active_executors=("codex-host",),
+            ),
+            PolicyDecision(True, ("read_local",)),
+        )
+        self.assertEqual(result.status, "blocked")
+>       self.assertIn("overlapping active executor", " ".join(result.errors))
+E       AssertionError: 'overlapping active executor' not found in 'provider invocation bypass: registry/provider_route_scan.json:None index_stale run python scripts/build_provider_route_index.py'
+
+tests\test_orchestrator.py:89: AssertionError
+_____ OrchestratorTests.test_runs_authorized_handler_and_verifies_result ______
+
+self = <tests.test_orchestrator.OrchestratorTests testMethod=test_runs_authorized_handler_and_verifies_result>
+
+    def test_runs_authorized_handler_and_verifies_result(self) -> None:
+        sink = MemoryCheckpointSink()
+        orchestrator = Orchestrator(
+            ROOT,
+            lambda _: lambda context: successful_result(context.request.task_id),
+            checkpoint_sink=sink,
+            now=lambda: NOW,
+        )
+        result = orchestrator.run(request(), PolicyDecision(True, ("read_local",)))
+>       self.assertEqual(result.status, "completed")
+E       AssertionError: 'blocked' != 'completed'
+E       - blocked
+E       + completed
+
+tests\test_orchestrator.py:57: AssertionError
+__________ OrchestratorTests.test_unregistered_handler_fails_closed ___________
+
+self = <tests.test_orchestrator.OrchestratorTests testMethod=test_unregistered_handler_fails_closed>
+
+    def test_unregistered_handler_fails_closed(self) -> None:
+        result = Orchestrator(ROOT, lambda _: None, now=lambda: NOW).run(
+            request(), PolicyDecision(True, ("read_local",))
+        )
+        self.assertEqual(result.status, "blocked")
+>       self.assertIn("no runtime handler", result.errors[0])
+E       AssertionError: 'no runtime handler' not found in 'provider invocation bypass: registry/provider_route_scan.json:None index_stale run python scripts/build_provider_route_index.py'
+
+tests\test_orchestrator.py:111: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_config_and_registry.py::ConfigAndRegistryTests::test_registry_is_canonical_and_cross_checked
+FAILED tests/test_orchestrator.py::OrchestratorTests::test_failed_postcondition_is_not_complete
+FAILED tests/test_orchestrator.py::OrchestratorTests::test_handler_exception_becomes_structured_failure_and_unloads
+FAILED tests/test_orchestrator.py::OrchestratorTests::test_missing_inputs_blocks_before_activation
+FAILED tests/test_orchestrator.py::OrchestratorTests::test_nested_px_executor_is_blocked_before_handler_resolution
+FAILED tests/test_orchestrator.py::OrchestratorTests::test_runs_authorized_handler_and_verifies_result
+FAILED tests/test_orchestrator.py::OrchestratorTests::test_unregistered_handler_fails_closed
+7 failed, 8 passed in 14.41s
+

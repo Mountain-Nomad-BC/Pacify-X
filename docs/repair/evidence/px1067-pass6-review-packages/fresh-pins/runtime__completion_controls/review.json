@@ -1,0 +1,64 @@
+{
+  "producer": "runtime/completion_controls.py",
+  "current_sha256": "a6ec88f2ca858d460793af7d72c040e3c2c510685bff35eabc426222feb6500c",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "read_only_classifier",
+    "sha256": "1a8903496dc0035aa0ea5dc2ba04a088e66b68f7151f08738f94792b1b746a52"
+  },
+  "imports": [
+    "from .numeric_inputs import bounded_integer, bounded_mapping, bounded_sequence, bounded_text, finite_number",
+    "from __future__ import annotations",
+    "from collections import defaultdict",
+    "from datetime import datetime, timezone",
+    "from pathlib import Path",
+    "from runtime.hash_utils import json_utf8_hash",
+    "from typing import Iterable, Mapping, Sequence",
+    "import hashlib",
+    "import json"
+  ],
+  "candidate_calls": [
+    {
+      "line": 513,
+      "expression": "valid_at.replace(\"Z\", \"+00:00\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 514,
+      "expression": "known_at.replace(\"Z\", \"+00:00\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 519,
+      "expression": "str(value).replace(\"Z\", \"+00:00\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 521,
+      "expression": "datetime.min.replace(tzinfo=timezone.utc)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 522,
+      "expression": "datetime.max.replace(tzinfo=timezone.utc)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 636,
+      "expression": "str(item.get(\"path\", \"\")).replace(\"\\\\\", \"/\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/runtime__completion_controls",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

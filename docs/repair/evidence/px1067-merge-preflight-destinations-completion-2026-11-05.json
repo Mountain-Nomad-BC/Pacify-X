@@ -1,0 +1,24 @@
+{
+  "repair": "Preflight both merge destinations before replacing output: refuse directory summaries, file parents, symlinks, hardlinks and parent/child destination collisions. Five failures reproduced; 87 focused tests pass. Publication remains per-file; this does not make output and summary a transaction.",
+  "proofs": {
+    "reproduced": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-merge-preflight\\cleanup-receipts\\process-b40a4a0a66634fbbbf7ac0b9efc3ec22.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-eizvh9v1",
+      "log_sha256": "b53ec76bf5e7efdfaafb12f78932bff1cc2fa305df0714c2a4369fdc02b5ddb2"
+    },
+    "focused-final": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-merge-preflight\\cleanup-receipts\\process-aafabdcf499c4f78b0ff80d8faff5c6b.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-fton3moo",
+      "log_sha256": "be5078e2336f83463bd1a6081eda7f9b5fc2454f436716b4f468d1766a77e312"
+    }
+  },
+  "source_sha256": "29808e90511cb67c7e6ef8ac34f5f075e6f38b781b8776d9505849e256283f7f",
+  "new_native_gate_run": false,
+  "authoritative_corpus_changed": false
+}

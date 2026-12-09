@@ -1,0 +1,31 @@
+"""Post-retirement check: the five IDs are gone from the scanner and the registry is coherent."""
+import importlib.util
+import json
+from pathlib import Path
+
+root = Path(".").resolve()
+spec = importlib.util.spec_from_file_location(
+    "_postcheck", ".px/skills/audit-incomplete-implementations/scripts/audit_incomplete.py")
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+result = module.audit(root, review_registry=Path("registry/incomplete_finding_reviews.json"))
+
+registry = json.loads(Path("registry/incomplete_finding_reviews.json").read_text(encoding="utf-8"))
+retired = {
+    "8d51001e7fb188a71f61", "e356fa8e9a2aeb263e98", "6ab059c47ec859a87ce6",
+    "6f12652da28305cf3d12", "ec4f7e301e5cc6ad0fdf",
+}
+current_errors = result.get("errors") or []
+stale_errors = [error for error in current_errors
+                if isinstance(error, dict) and error.get("error") == "stale_reviews"]
+
+print("records:", len(registry["records"]))
+print("historical_records:", len(registry["historical_records"]))
+print("retired still in active records:",
+      sorted(row["id"] for row in registry["records"] if row["id"] in retired))
+print("retired present in historical:", len(retired
+      & {row["id"] for row in registry["historical_records"]}))
+print("stale_reviews error present:", bool(stale_errors))
+print("unreviewed_count:", result.get("unreviewed_count"))
+print("complete:", result.get("complete"))
+print("errors:", json.dumps(current_errors)[:400])

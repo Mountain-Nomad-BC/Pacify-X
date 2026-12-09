@@ -1,0 +1,38 @@
+{
+  "producer": "scripts/record_custody_correction.py",
+  "current_sha256": "cba35bdf827b9912a782ebbd4c564bb4494b7411d073c4e0a79fa2fc566c2006",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "dd3b2a306d8be9b0528b622454e20944110ceda42a2cdaac289ec4ad760bb79f"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "import json"
+  ],
+  "candidate_calls": [
+    {
+      "line": 145,
+      "expression": "path.write_text(\n            json.dumps(record, indent=2, ensure_ascii=False) + \"\\n\", encoding=\"utf-8\"\n        )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 156,
+      "expression": "target.write_text(\n        json.dumps(RECIPIENT, indent=2, ensure_ascii=False) + \"\\n\", encoding=\"utf-8\"\n    )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/scripts__record_custody_correction",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

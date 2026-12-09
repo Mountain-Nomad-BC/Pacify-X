@@ -1,0 +1,5 @@
+'use strict';
+const fs = require('node:fs');
+const root = fs.realpathSync(process.argv[2]);
+const stat = fs.statSync(root, { bigint: true });
+process.stdout.write(JSON.stringify({root, directory:stat.isDirectory(), device:stat.dev.toString(), inode:stat.ino.toString()}));

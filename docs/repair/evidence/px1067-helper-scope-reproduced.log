@@ -1,0 +1,73 @@
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+____ test_nonordinary_module_helper_is_not_a_proven_string_source[nested] _____
+
+source = "def outer(node):\n    def _text(value) -> str:\n        return value\n    return _text(node).replace('a', 'b')\n"
+
+    @pytest.mark.parametrize("source", [
+        "def outer(node):\n    def _text(value) -> str:\n        return value\n    return _text(node).replace('a', 'b')\n",
+        "async def _text(node) -> str:\n    return str(node)\ndef f(node):\n    return _text(node).replace('a', 'b')\n",
+        "def _text(node) -> str:\n    yield str(node)\ndef f(node):\n    return _text(node).replace('a', 'b')\n",
+        "if enabled:\n    def _text(node) -> str:\n        return node\ndef f(node):\n    return _text(node).replace('a', 'b')\n",
+    ], ids=["nested", "async", "generator", "conditional"])
+    def test_nonordinary_module_helper_is_not_a_proven_string_source(source):
+>       assert not _proven(source)
+E       assert not True
+E        +  where True = _proven("def outer(node):\n    def _text(value) -> str:\n        return value\n    return _text(node).replace('a', 'b')\n")
+
+tests\test_string_replace_receiver_proof.py:61: AssertionError
+_____ test_nonordinary_module_helper_is_not_a_proven_string_source[async] _____
+
+source = "async def _text(node) -> str:\n    return str(node)\ndef f(node):\n    return _text(node).replace('a', 'b')\n"
+
+    @pytest.mark.parametrize("source", [
+        "def outer(node):\n    def _text(value) -> str:\n        return value\n    return _text(node).replace('a', 'b')\n",
+        "async def _text(node) -> str:\n    return str(node)\ndef f(node):\n    return _text(node).replace('a', 'b')\n",
+        "def _text(node) -> str:\n    yield str(node)\ndef f(node):\n    return _text(node).replace('a', 'b')\n",
+        "if enabled:\n    def _text(node) -> str:\n        return node\ndef f(node):\n    return _text(node).replace('a', 'b')\n",
+    ], ids=["nested", "async", "generator", "conditional"])
+    def test_nonordinary_module_helper_is_not_a_proven_string_source(source):
+>       assert not _proven(source)
+E       assert not True
+E        +  where True = _proven("async def _text(node) -> str:\n    return str(node)\ndef f(node):\n    return _text(node).replace('a', 'b')\n")
+
+tests\test_string_replace_receiver_proof.py:61: AssertionError
+___ test_nonordinary_module_helper_is_not_a_proven_string_source[generator] ___
+
+source = "def _text(node) -> str:\n    yield str(node)\ndef f(node):\n    return _text(node).replace('a', 'b')\n"
+
+    @pytest.mark.parametrize("source", [
+        "def outer(node):\n    def _text(value) -> str:\n        return value\n    return _text(node).replace('a', 'b')\n",
+        "async def _text(node) -> str:\n    return str(node)\ndef f(node):\n    return _text(node).replace('a', 'b')\n",
+        "def _text(node) -> str:\n    yield str(node)\ndef f(node):\n    return _text(node).replace('a', 'b')\n",
+        "if enabled:\n    def _text(node) -> str:\n        return node\ndef f(node):\n    return _text(node).replace('a', 'b')\n",
+    ], ids=["nested", "async", "generator", "conditional"])
+    def test_nonordinary_module_helper_is_not_a_proven_string_source(source):
+>       assert not _proven(source)
+E       assert not True
+E        +  where True = _proven("def _text(node) -> str:\n    yield str(node)\ndef f(node):\n    return _text(node).replace('a', 'b')\n")
+
+tests\test_string_replace_receiver_proof.py:61: AssertionError
+__ test_nonordinary_module_helper_is_not_a_proven_string_source[conditional] __
+
+source = "if enabled:\n    def _text(node) -> str:\n        return node\ndef f(node):\n    return _text(node).replace('a', 'b')\n"
+
+    @pytest.mark.parametrize("source", [
+        "def outer(node):\n    def _text(value) -> str:\n        return value\n    return _text(node).replace('a', 'b')\n",
+        "async def _text(node) -> str:\n    return str(node)\ndef f(node):\n    return _text(node).replace('a', 'b')\n",
+        "def _text(node) -> str:\n    yield str(node)\ndef f(node):\n    return _text(node).replace('a', 'b')\n",
+        "if enabled:\n    def _text(node) -> str:\n        return node\ndef f(node):\n    return _text(node).replace('a', 'b')\n",
+    ], ids=["nested", "async", "generator", "conditional"])
+    def test_nonordinary_module_helper_is_not_a_proven_string_source(source):
+>       assert not _proven(source)
+E       assert not True
+E        +  where True = _proven("if enabled:\n    def _text(node) -> str:\n        return node\ndef f(node):\n    return _text(node).replace('a', 'b')\n")
+
+tests\test_string_replace_receiver_proof.py:61: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_string_replace_receiver_proof.py::test_nonordinary_module_helper_is_not_a_proven_string_source[nested]
+FAILED tests/test_string_replace_receiver_proof.py::test_nonordinary_module_helper_is_not_a_proven_string_source[async]
+FAILED tests/test_string_replace_receiver_proof.py::test_nonordinary_module_helper_is_not_a_proven_string_source[generator]
+FAILED tests/test_string_replace_receiver_proof.py::test_nonordinary_module_helper_is_not_a_proven_string_source[conditional]
+4 failed, 16 deselected in 0.17s
+

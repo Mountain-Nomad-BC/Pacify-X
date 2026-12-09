@@ -1,0 +1,93 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+___________ test_builder_write_failure_preserves_previous_inventory ___________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-00p9ytpa/pytest-of-Ben/pytest-0/test_builder_write_failure_pre0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001E332FB5750>
+
+    def test_builder_write_failure_preserves_previous_inventory(tmp_path, monkeypatch):
+        root = tmp_path / "source"
+        root.mkdir()
+        (root / "a.md").write_text("# Input\n")
+        output = tmp_path / "inventory.jsonl"
+        output.write_bytes(b"previous inventory")
+        original_open = io.open
+    
+        class FailingWriter:
+            def __init__(self, stream):
+                self.stream = stream
+    
+            def __getattr__(self, name):
+                return getattr(self.stream, name)
+    
+            def __enter__(self):
+                return self
+    
+            def __exit__(self, *args):
+                return self.stream.__exit__(*args)
+    
+            def write(self, data):
+                self.stream.write(data)
+                raise OSError("controlled partial write failure")
+    
+        def fail_open(file, mode="r", *args, **kwargs):
+            stream = original_open(file, mode, *args, **kwargs)
+            if "w" in mode and (isinstance(file, int) or file == output):
+                return FailingWriter(stream)
+            return stream
+    
+        monkeypatch.setattr(io, "open", fail_open)
+        monkeypatch.setattr("sys.argv", ["inventory", "--root", f"fixture={root}", "--output", str(output)])
+        with pytest.raises(OSError, match="controlled partial write failure"):
+            builder.main()
+>       assert output.read_bytes() == b"previous inventory"
+E       assert b'{"bytes":9,...tools":[]}}\n' == b'previous inventory'
+E         
+E         At index 0 diff: b'{' != b'p'
+E         Use -v to get more diff
+
+tests\test_inventory_builder_safety.py:90: AssertionError
+__________ test_builder_creates_explicit_sidecar_parent_directories ___________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-00p9ytpa/pytest-of-Ben/pytest-0/test_builder_creates_explicit_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001E332F96310>
+
+    def test_builder_creates_explicit_sidecar_parent_directories(tmp_path, monkeypatch):
+        root = tmp_path / "source"
+        root.mkdir()
+        (root / "a.md").write_text("# Input\n")
+        output = tmp_path / "inventory.jsonl"
+        errors = tmp_path / "errors/run/errors.jsonl"
+        summary = tmp_path / "summaries/run/summary.json"
+        monkeypatch.setattr("sys.argv", ["inventory", "--root", f"fixture={root}", "--output", str(output), "--errors", str(errors), "--summary", str(summary)])
+>       assert builder.main() == 0
+               ^^^^^^^^^^^^^^
+
+tests\test_inventory_builder_safety.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\inventory\build_file_inventory.py:310: in main
+    with error_path.open("w", encoding="utf-8", newline="\n") as handle:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-00p9ytpa/pytest-of-Ben/pytest-0/test_builder_creates_explicit_0/errors/run/errors.jsonl')
+mode = 'w', buffering = -1, encoding = 'utf-8', errors = None, newline = '\n'
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-00p9ytpa\\pytest-of-Ben\\pytest-0\\test_builder_creates_explicit_0\\errors\\run\\errors.jsonl'
+
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1044: FileNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/test_inventory_builder_safety.py::test_builder_write_failure_preserves_previous_inventory
+FAILED tests/test_inventory_builder_safety.py::test_builder_creates_explicit_sidecar_parent_directories
+2 failed, 7 deselected in 0.24s
+

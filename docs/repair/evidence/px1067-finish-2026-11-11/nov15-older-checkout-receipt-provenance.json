@@ -1,0 +1,143 @@
+{
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036724",
+  "older_checkout": "C:\\Users\\Ben\\Music\\Pacify-X-main\\Pacify-X-main",
+  "exists": true,
+  "files": [
+    {
+      "relative": ".engineering-bootstrap/test-evidence/rev1xx-w1-project-map-bridge-identity/receipt.json",
+      "exists": true,
+      "size": 5246,
+      "sha256": "ef96d923e17725aaa2159484815b75b7f12f7a965e52eaf3051caaa2f58f974e",
+      "matches_retained_candidate": true
+    },
+    {
+      "relative": ".agentic_engineering_os_px/test-evidence/rev1xx-w1-project-map-bridge-identity/receipt.json",
+      "exists": false
+    },
+    {
+      "relative": "registry/operational_gap_ledger.jsonl",
+      "exists": true,
+      "size": 936322,
+      "sha256": "cf6731a4d1d10923f539fd09a0650c6d7b315ddc331b25d35903313c126f34ac",
+      "event_count": 511,
+      "event_fields": [
+        "actor",
+        "event_id",
+        "event_sha256",
+        "event_type",
+        "payload",
+        "previous_event_sha256",
+        "schema_version",
+        "sequence",
+        "timestamp"
+      ],
+      "matching_events": [
+        {
+          "actor": "codex-host",
+          "event_id": "gap-event:px-rev1xx-2026-10-01:000000000304",
+          "event_sha256": "c01d70929ddbf19b7ab1b50d52841bcc3297161dc513b2ebe968a6d4143da327",
+          "event_type": "work_checkpoint",
+          "payload": {
+            "active_gap_id": "PX-GAP-0011",
+            "evidence": [
+              {
+                "artifact_sha256": "63cd69fd1d2430f7a43e3705f0ecbaeb57dfacc68f5f21eaaef2595f789db50f",
+                "artifact_size": 5734,
+                "claim": "Prior defect repair verified; project-map bridge remains the next SEM-001 consumer carrying derived identity instead of canonical identity",
+                "reference": ".engineering-bootstrap/test-evidence/rev1xx-w1-retired-locator-description/receipt.json"
+              }
+            ],
+            "learned": "Durable canonical identity is reachable through the normal Archivist consumer and the retired-entity tombstone now keeps its provenance, both governed-validated. The next consumer defect is concrete: runtime/semantic_project_map_bridge.py derives evidence source_id from stable_id('atlas', project_id, hit_id, revision) and carries locator as a raw filesystem path, with no canonical entity identity at all. Downstream consumers of this evidence therefore persist a path- and revision-shaped value as identity, which is exactly what the canonical registry exists to prevent. SemanticMap.resolve_reference already provides the resolution primitive the bridge is missing.",
+            "newly_discovered_gap_ids": [],
+            "next_action": "Repair runtime/semantic_project_map_bridge.py so normalized project-map evidence carries canonical entity identity resolved through the canonical resolver, while its versioned evidence source_id stays in its own domain: resolve each hit reference against the Archivist map, attach canonical_entity_id plus resolution status to evidence metadata, keep ambiguous or unresolved references explicit, and never delete revision from the evidence identity. Then re-run the governed section. No builds, installs, packages or Git operations.",
+            "previous_checkpoint_event_id": "gap-event:px-rev1xx-2026-10-01:000000000300",
+            "unresolved_branch_gap_ids": [
+              "PX-GAP-0005",
+              "PX-GAP-0006",
+              "PX-GAP-0008",
+              "PX-GAP-0009",
+              "PX-GAP-0013"
+            ]
+          },
+          "previous_event_sha256": "a4506d22e2592394999ad0275989fd7540a1984ba538fc288cf7aa29f7c38116",
+          "schema_version": "px.operational-gap-ledger-event/1.0",
+          "sequence": 304,
+          "timestamp": "2026-10-04T05:32:57.297305Z"
+        },
+        {
+          "actor": "codex-host",
+          "event_id": "gap-event:px-rev1xx-2026-10-01:000000000305",
+          "event_sha256": "13584b6be842a16dae3ed71f9541df9b3b42bcd100afe13179940e19e1fdb240",
+          "event_type": "work_admitted",
+          "payload": {
+            "authority": "Owner authorized continued reversible W1 repair/integration with no builds, installs, packages or Git operations; legal and organizational conclusions remain HUMAN_REVIEW",
+            "checkpoint_event_id": "gap-event:px-rev1xx-2026-10-01:000000000304",
+            "effect_scopes": [
+              {
+                "effect": "read",
+                "scope": [
+                  "runtime",
+                  "tests",
+                  "contracts",
+                  "registry",
+                  "docs",
+                  "scripts",
+                  ".engineering-bootstrap/test-evidence"
+                ]
+              },
+              {
+                "effect": "write",
+                "scope": [
+                  "runtime/semantic_project_map_bridge.py",
+                  "tests/test_semantic_project_map_bridge.py",
+                  ".engineering-bootstrap/test-evidence/rev1xx-w1-project-map-bridge-identity",
+                  ".engineering-bootstrap/tmp",
+                  "../NEXT_STEPS_PLAN",
+                  "registry/operational_gap_ledger.jsonl"
+                ]
+              },
+              {
+                "effect": "execute",
+                "scope": [
+                  "focused pytest for semantic bridge, entity, locator and Archivist consumer owners",
+                  "existing causal inventory producers scripts/build_provider_route_index.py and scripts/build_effect_surface_ownership.py",
+                  "runtime.cli test-section run runtime-domain-contracts",
+                  "normal consumer reachability checks"
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "artifact_sha256": "63cd69fd1d2430f7a43e3705f0ecbaeb57dfacc68f5f21eaaef2595f789db50f",
+                "artifact_size": 5734,
+                "claim": "Prior defect repair verified; project-map bridge is the next SEM-001 consumer carrying derived identity instead of canonical identity",
+                "reference": ".engineering-bootstrap/test-evidence/rev1xx-w1-retired-locator-description/receipt.json"
+              }
+            ],
+            "expected_effect": "Attach resolved canonical entity identity and an explicit resolution status to normalized project-map evidence in runtime/semantic_project_map_bridge.py, keep the versioned evidence source_id in its own unchanged domain, and prove unresolved and ambiguous references stay explicit rather than guessed, then re-run the governed runtime-domain-contracts section",
+            "expires_utc": "2026-10-04T21:33:00.000000+00:00",
+            "gap_id": "PX-GAP-0011",
+            "rollback": "Scoped pre-change ZIP plus SHA256/size manifest of every edited source file, independently read back and verified",
+            "session_id": "rev1xx-w1-project-map-bridge-identity"
+          },
+          "previous_event_sha256": "c01d70929ddbf19b7ab1b50d52841bcc3297161dc513b2ebe968a6d4143da327",
+          "schema_version": "px.operational-gap-ledger-event/1.0",
+          "sequence": 305,
+          "timestamp": "2026-10-04T05:33:13.096912Z"
+        }
+      ]
+    },
+    {
+      "relative": "registry/operational_gap_ledger.head.json",
+      "exists": true,
+      "size": 32734,
+      "sha256": "4d382ed49d7565183b3b0ed947be9324d08f17fbca8c7f3237a674eb09fb2d18"
+    },
+    {
+      "relative": "registry/completion_status.json",
+      "exists": true,
+      "size": 10966,
+      "sha256": "b06e0cb547a5d7dd05fae5f003b54ffa271fbeda538c681c38b009ef64082a2a"
+    }
+  ]
+}

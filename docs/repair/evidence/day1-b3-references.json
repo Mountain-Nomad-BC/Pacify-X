@@ -1,0 +1,54 @@
+{
+ "path": ".engineering-bootstrap/project-record.json",
+ "exists": true,
+ "referenced_by": 9,
+ "references": [
+  {
+   "reference": ".engineering-bootstrap/adoption-plan.json",
+   "kind": "historical_reference",
+   "tracked": true
+  },
+  {
+   "reference": ".engineering-bootstrap/commissioning-history/50b297130388d0c420b8dd6e8326c9dcdae76b69ab24ad2cce5a7b4f6db1aead.json",
+   "kind": "historical_reference",
+   "tracked": true
+  },
+  {
+   "reference": ".engineering-bootstrap/commissioning-receipt.json",
+   "kind": "historical_reference",
+   "tracked": true
+  },
+  {
+   "reference": "docs/architecture/data/source_exclusions.json",
+   "kind": "architectural_inventory",
+   "tracked": true
+  },
+  {
+   "reference": "docs/architecture/reference/graph_baseline_evidence-map.json",
+   "kind": "architectural_inventory",
+   "tracked": true
+  },
+  {
+   "reference": "docs/repair/evidence/merge-2026-10-28/runtime__project_revision_succession.py.conflicted.txt",
+   "kind": "audit_artefact",
+   "tracked": true
+  },
+  {
+   "reference": "docs/repair/evidence/resume8-reconciliation-inventory-bounded.json",
+   "kind": "audit_artefact",
+   "tracked": true
+  },
+  {
+   "reference": "docs/repair/evidence/resume8-reconciliation-inventory.json",
+   "kind": "audit_artefact",
+   "tracked": true
+  },
+  {
+   "reference": "evidence/release-runs/rel-0.6.2-0a059f670913/product-manifest.json",
+   "kind": "release_evidence",
+   "tracked": true
+  }
+ ],
+ "source_references": null,
+ "active_runtime_dependency": false
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "px.day1-ownership-reconcile/1.0",
+  "timestamp_utc": "2026-10-29T15:55:00Z",
+  "status": "PARTIAL_ESCALATED_OWNERSHIP_DECISION",
+  "authority": "User Option 1 with requirements 1-10. Session day1-ownership-reconcile-20261029; checkpoint ...36323, admission ...36324.",
+  "completed": {
+    "r1_checkpoint_admission": "Fresh checkpoint ...36323 and admission ...36324 created; prior day1-contract-corpus-ownership-20261029 session remains closed. read/write guards over both admitted roots and the execute guard each passed separately.",
+    "r2_restore": "contracts/workflow-model-group-node-config.schema.json restored from HEAD via git checkout. Working tree shows no modification; sha256 a437644949ff2eb00eb24dfeb05a935fac716139a7eede1658eb9b9b830857a5, 4627 bytes, matching the preserved inert copy.",
+    "r6_classification": "All 17 stale records classified individually in day1-ownership-classification-2026-10-29.json. Published image untouched: still 197 records over a 214-schema corpus. No record rewritten.",
+    "r7_runner": ".tmp/resume10/run_governance_external.py now resolves the CURRENT open PX-OS-1067 admission from the live ledger (PX_GOVERNANCE_ADMISSION override supported) instead of a stale evidence snapshot, verifies the external temp root is inside the admitted write scope, and prints the resolved admission. Verified live: it selected ...36324 and ran 16 guarded-caller tests."
+  },
+  "independent_repair": {
+    "requirement": "r5 - missing admitted-publication main() in scripts/build_contract_ownership_registry.py",
+    "defect": "The builder had no main(); its __main__ block wrote registry/contract_ownership.json directly, bypassing admission, scope lease, effect intent, resource custody and readback verification, while tests/test_guarded_projection_callers.py requires every guarded builder to publish through publish_guarded_registry_projection with an explicit admission.",
+    "red_proof": {
+      "method": "Loaded the HEAD builder source under a distinct module name and inspected it.",
+      "result": "has main: False; imports guarded publisher: False",
+      "artifact": ".tmp/resume10/owned/contract-ownership/head-red-proof.py"
+    },
+    "repair": "Added main(argv) mirroring the other seven guarded builders: --admission-event-id is required=True, --root defaults to the repository root, build() result is published only through publish_guarded_registry_projection. The bare direct-write path was removed.",
+    "measured_not_assumed": "All eight guarded builders were imported and inspected: build_contract_ownership_registry was the only one without a main(); the other seven already had a required admission and the guarded publisher.",
+    "green_proof": {
+      "test": "tests/test_guarded_projection_callers.py",
+      "result": "16 passed (8 callers x 2 cases)",
+      "evidence": "resume10-day1-ownership-guarded-callers-green.json/.log"
+    }
+  },
+  "escalation": {
+    "reason": "Requirement 4 conflict: the record cannot be added without an ownership assumption, and both available assumptions are contradicted or unsupported by evidence.",
+    "finding": "runtime/workflow_group_config.py is the module whose checks mirror this schema field-for-field, but it does not reference the schema at all. Its callers are runtime/studio_models.py (which builds the node and calls the parser inline), runtime/workflow_worker.py, runtime/workflow_studio.py and three tests. Neither the parser nor any caller consumes this contract document.",
+    "options": [
+      "A. Declare runtime/studio_models.py as owner/producer: it constructs the node config and is the only inline caller of the native parser. Honest about the schema's schema_version const, but no module reads the schema document, so the ownership claim is functional rather than literal.",
+      "B. Declare runtime/workflow_group_config.py as owner: correct in intent, but the module never names the schema, and the schema's docstring already defers enforcement to it, so the record would assert a relationship the code does not implement.",
+      "C. Leave it unruled: build() keeps refusing, tests/test_contract_ownership_registry.py keeps failing (5 tests), and the finding stays open for governed reconciliation."
+    ],
+    "blocking_effect": "While the path has no rule, build() raises for EVERY contract, so the five tests in tests/test_contract_ownership_registry.py fail regardless of the publication repair. This is the only reason the focused set is red."
+  },
+  "test_results": {
+    "tests/test_guarded_projection_callers.py": "16 passed",
+    "tests/test_contract_ownership_registry.py": "5 failed - all with ValueError: contract has no ownership rule: contracts/workflow-model-group-node-config.schema.json",
+    "conclusion": "The publication repair is verified. The remaining failures are the escalated ownership decision, not a publication or admission defect."
+  },
+  "not_done": [
+    "No ownership record was added for contracts/workflow-model-group-node-config.schema.json.",
+    "No stale ownership record was rewritten.",
+    "registry/contract_ownership.json was not regenerated.",
+    "No testing-governance section, full profile, validation, package, install, mesh or unrelated gate was run."
+  ],
+  "working_tree_after_session": [
+    "contracts/workflow-model-group-node-config.schema.json - restored, no diff",
+    "scripts/build_contract_ownership_registry.py - modified (admitted main())",
+    ".tmp/resume10/run_governance_external.py - modified (live admission resolution), not tracked by design"
+  ]
+}

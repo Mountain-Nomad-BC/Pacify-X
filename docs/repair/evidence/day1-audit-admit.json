@@ -1,0 +1,24 @@
+{
+  "gap_id": "PX-OS-1067",
+  "session_id": "day1-destination-audit-20261101",
+  "authority": "Owner selects Option 2 for B6: retain the reports/ grant definition as pending and audit the 84 unresolved scripts/ producers for destination compatibility. Read-only custody; no registration, no activation, no source change.",
+  "checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036461",
+  "expires_utc": "2026-11-04T06:06:22Z",
+  "expected_effect": "Every one of the 84 producers carries a destination classification grounded in its actual source, with the reports/ grant either finding legitimate candidates or reported as having none.",
+  "rollback": "Delete the audit tool, its JSON and the matrix. No source, registry or producer state changes.",
+  "effect_scopes": [
+    {"effect": "read", "scope": ["C:/Users/Ben/Documents/bootstrap_project/Pacify-X"]},
+    {"effect": "write", "scope": [
+      "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair/evidence"
+    ]},
+    {"effect": "execute", "scope": [
+      "Read-only destination audit of the 84 unresolved scripts/ producers, source tracing, evidence and matrix production, ledger checkpoint and close; no grant activation, no producer registration, no destination or default change, no guard or policy change, no registry publication, no commit/stage/push/merge/reset, no certification"
+    ]}
+  ],
+  "evidence": [
+    {
+      "claim": "Neither pilot candidate writes beneath reports/: quarantine_paths requires its destination to be outside the project, and compare_trees writes to an arbitrary caller path.",
+      "reference": "docs/repair/evidence/day1-b6-pilot-corrected.md"
+    }
+  ]
+}

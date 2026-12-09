@@ -1,0 +1,46 @@
+{
+ "approval_created": false,
+ "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+ "candidate_calls": [
+  {
+   "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects",
+   "expression": "config['expires_utc'].replace('Z', '+00:00')",
+   "line": 55
+  }
+ ],
+ "current_sha256": "00be2492426c6f5ce249fe6d1b53e7bfc8a1567143a2b40ebf78b873ba704b23",
+ "existing_predicate_evidence": null,
+ "historical_authority": {
+  "classification": "exempt",
+  "reason": "read_only_probe",
+  "sha256": "0dc837f3b0d21d0ee65b942444e48cf6fa7c92e4d9aaabbb9b7225cfb0086b3b"
+ },
+ "imports": [
+  "from .archive_io import reject_path_links",
+  "from .contracts import validate_instance",
+  "from .json_io import bounded_canonical_json_bytes, decode_json_object",
+  "from .paths import framework_root",
+  "from .remote_service_protocols import service_protocol, service_endpoint",
+  "from .secure_publish import read_physical_bytes",
+  "from .studio_authority import StudioAuthorityStore",
+  "from datetime import datetime, timezone",
+  "from pathlib import Path",
+  "from urllib.parse import urlsplit",
+  "import hashlib",
+  "import ipaddress",
+  "import re"
+ ],
+ "in_retained_unresolved_set": true,
+ "package": "fresh-pins/runtime__remote_provider_profiles",
+ "producer": "runtime/remote_provider_profiles.py",
+ "required_review": [
+  "Read complete source and called mutation helpers; do not equate imports with delegation.",
+  "Account for every durable/temp/reclamation effect and negative/error path.",
+  "Establish destination authority independently of the writer.",
+  "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+ ],
+ "review_status": "NOT_REVIEWED",
+ "superseded": true,
+ "superseded_reason": "Producer left the census population when a str.replace false positive was repaired. The package is retained for provenance and must not be presented as actionable.",
+ "superseded_utc": "2026-11-05"
+}

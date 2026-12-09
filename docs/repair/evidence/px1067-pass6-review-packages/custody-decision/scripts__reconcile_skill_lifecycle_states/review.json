@@ -1,0 +1,71 @@
+{
+  "producer": "scripts/reconcile_skill_lifecycle_states.py",
+  "current_sha256": "03df49e78863012fb7904bf91df133086dd7b6d5033d2a65d76a149df6c1c510",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "03df49e78863012fb7904bf91df133086dd7b6d5033d2a65d76a149df6c1c510"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "import argparse",
+    "import json",
+    "import re"
+  ],
+  "candidate_calls": [
+    {
+      "line": 15,
+      "expression": "path.write_text(json.dumps(value, indent=2) + \"\\n\", encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 88,
+      "expression": "catalog_path.write_text(\"\".join(rendered), encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [
+      "CONFINED_REPOSITORY_ROOT_DESTINATION",
+      "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+    ],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance"
+    ],
+    "producer": "scripts/reconcile_skill_lifecycle_states.py",
+    "unresolved_targets": [
+      {
+        "call": "catalog_path.write_text",
+        "line": 88,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "catalog_path"
+      }
+    ],
+    "write_calls": [
+      [
+        15,
+        "path.write_text(json.dumps(value, indent=2) + '\\n', encoding='utf-8', newline='\\n')"
+      ],
+      [
+        88,
+        "catalog_path.write_text(''.join(rendered), encoding='utf-8', newline='\\n')"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__reconcile_skill_lifecycle_states",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

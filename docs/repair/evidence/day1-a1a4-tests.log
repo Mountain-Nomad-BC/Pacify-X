@@ -1,0 +1,36 @@
+......FF...................F........................                     [100%]
+================================== FAILURES ===================================
+______________________ test_published_registry_is_valid _______________________
+
+    def test_published_registry_is_valid():
+        result = validate_registry(ROOT)
+>       assert result["valid"] is True, result["errors"]
+E       AssertionError: ['.px/skills/analyze-repository-intelligence/scripts/authoritative_agents_md_generator.py: no current source-backed cu...s/govern-operating-kernel/scripts/authoritative_claim_ledger.py: no current source-backed custody classification', ...]
+E       assert False is True
+
+tests\test_mutating_producer_registry.py:28: AssertionError
+________________ test_every_discovered_producer_is_classified _________________
+
+    def test_every_discovered_producer_is_classified():
+        built = build_registry(ROOT)
+>       assert built["unclassified"] == []
+E       AssertionError: assert ['.px/skills/...dger.py', ...] == []
+E         
+E         Left contains 160 more items, first extra item: '.px/skills/analyze-repository-intelligence/scripts/authoritative_agents_md_generator.py'
+E         Use -v to get more diff
+
+tests\test_mutating_producer_registry.py:34: AssertionError
+__________ test_every_executable_effect_surface_is_owned_and_bounded __________
+
+    def test_every_executable_effect_surface_is_owned_and_bounded() -> None:
+        result = validate_effect_surfaces(ROOT)
+>       assert result["valid"], result["errors"]
+E       AssertionError: ['effect-surface ownership registry is stale', 'mutating-producer: .px/skills/analyze-repository-intelligence/scripts/...ern-operating-kernel/scripts/authoritative_capability_router.py: no current source-backed custody classification', ...]
+E       assert False
+
+tests\test_effect_surface.py:59: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_mutating_producer_registry.py::test_published_registry_is_valid
+FAILED tests/test_mutating_producer_registry.py::test_every_discovered_producer_is_classified
+FAILED tests/test_effect_surface.py::test_every_executable_effect_surface_is_owned_and_bounded
+3 failed, 49 passed in 478.05s (0:07:58)

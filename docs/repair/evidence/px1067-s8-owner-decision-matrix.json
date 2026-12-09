@@ -1,0 +1,646 @@
+{
+  "matrix_sha256": "e3a476353957ff639595ec0a387925e763eaa53ebe22cc68e36328d1f6217043",
+  "registry_sha256": "1202c476e52f4b36c6355772cc2a3e319f7cb06c53b237fa6c96c23d58c0fac9",
+  "status_counts": {
+    "pending_decision": 3,
+    "pending_registration": 17
+  },
+  "method": "Set comparison of explicit recorded writer/reader matrix against registry group members; current source existence and byte hashes checked. No import inference, no owner registration.",
+  "limitations": [
+    "Matrix edges are inherited review assertions, not independently re-proven by this set comparison.",
+    "An outside reader is a candidate for review, not an approved owner."
+  ],
+  "resources": [
+    {
+      "resource_id": "configured-durable-state-migration",
+      "status": "pending_decision",
+      "matrix_found": true,
+      "resource": "caller-configured durable state file plus sibling .migrations/<name>/wal and .history/<name> sidecars",
+      "group_members": [
+        "runtime/recovery.py"
+      ],
+      "matrix_writers": [
+        "runtime/recovery.py"
+      ],
+      "matrix_readers": [
+        "runtime/recovery.py"
+      ],
+      "outside_group_writers": [],
+      "outside_group_readers": [],
+      "readers_not_writers": [],
+      "source_sha256": {
+        "runtime/recovery.py": "ec5a18f01fc1b62ae46ab314b96638838aa2cec8f88d9880940224490448a732"
+      },
+      "decision_required": "Name an existing verified outside accountable custodian, approve an ADR for multi-owner concurrency, or retain unresolved. This measurement registers nobody."
+    },
+    {
+      "resource_id": "delegated-persistent-mutation",
+      "status": "pending_decision",
+      "matrix_found": true,
+      "resource": "destination owned by the supplied evidence/package/publication authority",
+      "group_members": [
+        "runtime/cli.py",
+        "runtime/evidence_custody.py",
+        "runtime/gremlin/containment.py",
+        "runtime/gremlin/deviation.py",
+        "runtime/secure_publish.py",
+        "runtime/transcript_analysis.py"
+      ],
+      "matrix_writers": [
+        "runtime/cli.py",
+        "runtime/evidence_custody.py",
+        "runtime/gremlin/containment.py",
+        "runtime/gremlin/deviation.py",
+        "runtime/secure_publish.py",
+        "runtime/transcript_analysis.py"
+      ],
+      "matrix_readers": [
+        "runtime/cli.py",
+        "runtime/evidence_custody.py",
+        "runtime/gremlin/deviation.py",
+        "runtime/transcript_analysis.py"
+      ],
+      "outside_group_writers": [],
+      "outside_group_readers": [],
+      "readers_not_writers": [],
+      "source_sha256": {
+        "runtime/cli.py": "4953b7a4524da209bf8b33fee55b5fa012681640443d624c77484a933ccfb3ab",
+        "runtime/evidence_custody.py": "64137279f71d7a145bb1484693a989483aa39491a1f12690535dbe4932688010",
+        "runtime/gremlin/containment.py": "67759c8d8a24b17c3917da3fd2451ed43f3c53ff75a489d6ef8a968a90fe5aab",
+        "runtime/gremlin/deviation.py": "f8b6c6353af4417cc9415c26366160e24594a8f7184a7ddc34be9ca5c03f790c",
+        "runtime/secure_publish.py": "e9de12bcad2806f7d848d2da378be77634ea77e3da1171685bb8d9929af6e78c",
+        "runtime/transcript_analysis.py": "58fd56a719a503aadb9c1e40709455b3faaf231e36641158d12d6f72d4d8fc16"
+      },
+      "decision_required": "Name an existing verified outside accountable custodian, approve an ADR for multi-owner concurrency, or retain unresolved. This measurement registers nobody."
+    },
+    {
+      "resource_id": "execution-placement-state",
+      "status": "pending_registration",
+      "matrix_found": true,
+      "resource": "project-root/.agentic_engineering_os_px/runtime-core/placement",
+      "group_members": [
+        "runtime/execution_placement.py"
+      ],
+      "matrix_writers": [
+        "runtime/execution_placement.py"
+      ],
+      "matrix_readers": [
+        "runtime/execution_placement.py"
+      ],
+      "outside_group_writers": [],
+      "outside_group_readers": [],
+      "readers_not_writers": [],
+      "source_sha256": {
+        "runtime/execution_placement.py": "14183d044e8ae476fb7612f76504558879b0af7309842933838ce19b630afbbe"
+      },
+      "decision_required": "Name an existing verified outside accountable custodian, approve an ADR for multi-owner concurrency, or retain unresolved. This measurement registers nobody."
+    },
+    {
+      "resource_id": "fleet-session-state",
+      "status": "pending_registration",
+      "matrix_found": true,
+      "resource": "injected-store-root/registry.json and per-session state paths",
+      "group_members": [
+        "runtime/agent_fleet_controls.py"
+      ],
+      "matrix_writers": [
+        "runtime/agent_fleet_controls.py"
+      ],
+      "matrix_readers": [
+        "runtime/agent_fleet_controls.py"
+      ],
+      "outside_group_writers": [],
+      "outside_group_readers": [],
+      "readers_not_writers": [],
+      "source_sha256": {
+        "runtime/agent_fleet_controls.py": "95cb0d0e9130c6f92254d71d37faa083a1e5e6c2aaae720d0f9be384ea5687fc"
+      },
+      "decision_required": "Name an existing verified outside accountable custodian, approve an ADR for multi-owner concurrency, or retain unresolved. This measurement registers nobody."
+    },
+    {
+      "resource_id": "knowledge-foundry-state",
+      "status": "pending_registration",
+      "matrix_found": true,
+      "resource": "project-root/.agentic_engineering_os_px/runtime-core/knowledge-foundry",
+      "group_members": [
+        "runtime/knowledge_foundry.py"
+      ],
+      "matrix_writers": [
+        "runtime/knowledge_foundry.py"
+      ],
+      "matrix_readers": [
+        "runtime/knowledge_foundry.py"
+      ],
+      "outside_group_writers": [],
+      "outside_group_readers": [],
+      "readers_not_writers": [],
+      "source_sha256": {
+        "runtime/knowledge_foundry.py": "151f9dfa0ce25b4b1890192bf8caed2411c087d5abbcfea4e84a8538efcfb6dd"
+      },
+      "decision_required": "Name an existing verified outside accountable custodian, approve an ADR for multi-owner concurrency, or retain unresolved. This measurement registers nobody."
+    },
+    {
+      "resource_id": "memory-intelligence-state",
+      "status": "pending_registration",
+      "matrix_found": true,
+      "resource": ".memory-control/evidence, offload/objects, offload/pointers, and write-queue",
+      "group_members": [
+        "runtime/memory_intelligence.py"
+      ],
+      "matrix_writers": [
+        "runtime/memory_intelligence.py"
+      ],
+      "matrix_readers": [
+        "runtime/memory_intelligence.py",
+        "runtime/memory_vault.py",
+        "runtime/workspace_manager.py"
+      ],
+      "outside_group_writers": [],
+      "outside_group_readers": [
+        "runtime/memory_vault.py",
+        "runtime/workspace_manager.py"
+      ],
+      "readers_not_writers": [
+        "runtime/memory_vault.py",
+        "runtime/workspace_manager.py"
+      ],
+      "source_sha256": {
+        "runtime/memory_intelligence.py": "367751d48ad35c75885b8f7c5d05bc1ce6b5fc6bb01c595919eba2feb3990084",
+        "runtime/memory_vault.py": "8d3ed407735aa7fef6e69ddfcf2fb665d0c23e5b4a66fed965718f7b18e3b758",
+        "runtime/workspace_manager.py": "e2542da46c4331fdf6668b51d757eb31abeecdf2136212de3fe7872877607552"
+      },
+      "decision_required": "Name an existing verified outside accountable custodian, approve an ADR for multi-owner concurrency, or retain unresolved. This measurement registers nobody."
+    },
+    {
+      "resource_id": "operational-gap-ledger",
+      "status": "pending_registration",
+      "matrix_found": true,
+      "resource": "registry/operational_gap_ledger.* and evidence/operational-gap-ledger/migration",
+      "group_members": [
+        "runtime/operational_gap_ledger.py"
+      ],
+      "matrix_writers": [
+        "runtime/operational_gap_ledger.py"
+      ],
+      "matrix_readers": [
+        "ledger validation tools",
+        "runtime/operational_gap_ledger.py",
+        "runtime/producer_census.py"
+      ],
+      "outside_group_writers": [],
+      "outside_group_readers": [
+        "ledger validation tools",
+        "runtime/producer_census.py"
+      ],
+      "readers_not_writers": [
+        "ledger validation tools",
+        "runtime/producer_census.py"
+      ],
+      "source_sha256": {
+        "ledger validation tools": null,
+        "runtime/operational_gap_ledger.py": "8a5cf0bbdc96d2bf65055b2a51671b8c02a90d00209483c904e590d36f2f2332",
+        "runtime/producer_census.py": "b903559006fd60a09d22794be49c101a5aff4f3270e4c5165346de05a66ae202"
+      },
+      "decision_required": "Name an existing verified outside accountable custodian, approve an ADR for multi-owner concurrency, or retain unresolved. This measurement registers nobody."
+    },
+    {
+      "resource_id": "plan-registry-state",
+      "status": "pending_registration",
+      "matrix_found": true,
+      "resource": "registry/plan_corpus.json, punch_card_ledger.json, registry/planning/rev1xx/**, and project processing-order state",
+      "group_members": [
+        "runtime/plan_registry.py"
+      ],
+      "matrix_writers": [
+        "runtime/plan_registry.py"
+      ],
+      "matrix_readers": [
+        "runtime/plan_registry.py",
+        "runtime/release_repository_context.py",
+        "runtime/world_state.py"
+      ],
+      "outside_group_writers": [],
+      "outside_group_readers": [
+        "runtime/release_repository_context.py",
+        "runtime/world_state.py"
+      ],
+      "readers_not_writers": [
+        "runtime/release_repository_context.py",
+        "runtime/world_state.py"
+      ],
+      "source_sha256": {
+        "runtime/plan_registry.py": "30ad5e5275e11b2a8633065b92bcc304bfde19a1af24a5ef1bf03b8d0afd2bd3",
+        "runtime/release_repository_context.py": "60f0168f75859af785bc7a0600335940b4b693852daf7e7ffb17d361752199eb",
+        "runtime/world_state.py": "9cfe38e6fc133abcdaa9640ef1ae65bb1b5570524154c62315744c5752270228"
+      },
+      "decision_required": "Name an existing verified outside accountable custodian, approve an ADR for multi-owner concurrency, or retain unresolved. This measurement registers nobody."
+    },
+    {
+      "resource_id": "project-control-transactions",
+      "status": "pending_registration",
+      "matrix_found": true,
+      "resource": "caller-configured project roots/targets, transaction journals, rollback images, and quarantine",
+      "group_members": [
+        "runtime/project_control_plane.py"
+      ],
+      "matrix_writers": [
+        "runtime/project_control_plane.py"
+      ],
+      "matrix_readers": [
+        "runtime/project_control_plane.py"
+      ],
+      "outside_group_writers": [],
+      "outside_group_readers": [],
+      "readers_not_writers": [],
+      "source_sha256": {
+        "runtime/project_control_plane.py": "4c053d40ac4f36ec3d502c98526e527482d0adf042180c22f4c2feebcbfece4b"
+      },
+      "decision_required": "Name an existing verified outside accountable custodian, approve an ADR for multi-owner concurrency, or retain unresolved. This measurement registers nobody."
+    },
+    {
+      "resource_id": "project-intelligence-map",
+      "status": "pending_registration",
+      "matrix_found": true,
+      "resource": "project-root/.agentic_engineering_os_px/project-map and project-map-history",
+      "group_members": [
+        "runtime/project_intelligence.py"
+      ],
+      "matrix_writers": [
+        "runtime/project_intelligence.py"
+      ],
+      "matrix_readers": [
+        "runtime/project_intelligence.py",
+        "runtime/verification_inputs.py",
+        "runtime/world_state.py"
+      ],
+      "outside_group_writers": [],
+      "outside_group_readers": [
+        "runtime/verification_inputs.py",
+        "runtime/world_state.py"
+      ],
+      "readers_not_writers": [
+        "runtime/verification_inputs.py",
+        "runtime/world_state.py"
+      ],
+      "source_sha256": {
+        "runtime/project_intelligence.py": "2cef7ff5d870f4863572821915864c9c357c4a1b5560460a1b83aef1bc3ab3b1",
+        "runtime/verification_inputs.py": "c9b77be40e813e11cdd6ec57ae5d61340dbcf47d61ad72af18acd4b9c073928b",
+        "runtime/world_state.py": "9cfe38e6fc133abcdaa9640ef1ae65bb1b5570524154c62315744c5752270228"
+      },
+      "decision_required": "Name an existing verified outside accountable custodian, approve an ADR for multi-owner concurrency, or retain unresolved. This measurement registers nobody."
+    },
+    {
+      "resource_id": "project-management-tool-intake",
+      "status": "pending_registration",
+      "matrix_found": true,
+      "resource": "project-root/.agentic_engineering_os_px/project-management/{state.json,tool-intake.json,history/**}",
+      "group_members": [
+        "runtime/tool_intake.py",
+        "runtime/workspace_manager.py"
+      ],
+      "matrix_writers": [
+        "runtime/tool_intake.py",
+        "runtime/workspace_manager.py"
+      ],
+      "matrix_readers": [
+        "runtime/engineering_lifecycle.py",
+        "runtime/tool_intake.py",
+        "runtime/workspace_manager.py"
+      ],
+      "outside_group_writers": [],
+      "outside_group_readers": [
+        "runtime/engineering_lifecycle.py"
+      ],
+      "readers_not_writers": [
+        "runtime/engineering_lifecycle.py"
+      ],
+      "source_sha256": {
+        "runtime/engineering_lifecycle.py": "3772d387b0f51a8b7402a1f4175a9701dbeebfea9ee1dfbbf9b3de5523c534d2",
+        "runtime/tool_intake.py": "0dda93efa8bfa9670e839aaaf119b30d97490b3ffcc6e6a7fd28548c670a9c8e",
+        "runtime/workspace_manager.py": "e2542da46c4331fdf6668b51d757eb31abeecdf2136212de3fe7872877607552"
+      },
+      "decision_required": "Name an existing verified outside accountable custodian, approve an ADR for multi-owner concurrency, or retain unresolved. This measurement registers nobody."
+    },
+    {
+      "resource_id": "provider-routing-registry",
+      "status": "pending_registration",
+      "matrix_found": true,
+      "resource": "registry/provider_adapters.json and registry/provider_route_scan.json",
+      "group_members": [
+        "runtime/provider_gateway.py"
+      ],
+      "matrix_writers": [
+        "runtime/provider_gateway.py"
+      ],
+      "matrix_readers": [
+        "runtime/provider_gateway.py"
+      ],
+      "outside_group_writers": [],
+      "outside_group_readers": [],
+      "readers_not_writers": [],
+      "source_sha256": {
+        "runtime/provider_gateway.py": "ac2789762f19ad5bbdb966b5b3c88efb556aa9f596cd37874c6b3ef13737adf3"
+      },
+      "decision_required": "Name an existing verified outside accountable custodian, approve an ADR for multi-owner concurrency, or retain unresolved. This measurement registers nobody."
+    },
+    {
+      "resource_id": "release-control-and-evidence",
+      "status": "pending_registration",
+      "matrix_found": true,
+      "resource": ".agentic_engineering_os_px/processing-order, release locks/transactions, registry release projections, and evidence/releases",
+      "group_members": [
+        "runtime/release_artifacts.py",
+        "runtime/release_campaign.py",
+        "runtime/release_certification.py",
+        "runtime/release_preflight.py",
+        "runtime/release_process_custody.py"
+      ],
+      "matrix_writers": [
+        "runtime/release_artifacts.py",
+        "runtime/release_campaign.py",
+        "runtime/release_certification.py",
+        "runtime/release_preflight.py",
+        "runtime/release_process_custody.py"
+      ],
+      "matrix_readers": [
+        "runtime/release_campaign.py",
+        "runtime/release_certification.py",
+        "runtime/release_preflight.py",
+        "runtime/release_repository_context.py",
+        "runtime/world_state.py"
+      ],
+      "outside_group_writers": [],
+      "outside_group_readers": [
+        "runtime/release_repository_context.py",
+        "runtime/world_state.py"
+      ],
+      "readers_not_writers": [
+        "runtime/release_repository_context.py",
+        "runtime/world_state.py"
+      ],
+      "source_sha256": {
+        "runtime/release_artifacts.py": "75a607e4ffce6badf4f086080a30ca6d5cae9f6f585060ca4d4bca0df9d514b1",
+        "runtime/release_campaign.py": "40101119ac7aa5bae46a48140f47183735a8a1b6706134e47a537bd3400010d2",
+        "runtime/release_certification.py": "3a251b1ba4ebd5d3fae6f406e51cce4052dc7b88981b679d62b6c954ef0bda44",
+        "runtime/release_preflight.py": "779e58f129a321e105e676fd5f72008347d73f6fe037ba008ab5e0637b81d314",
+        "runtime/release_process_custody.py": "ee603c7c1245ce2196e96bf6eb3b42bf4c2815e57d2d7b37259e55b0a4e5c493",
+        "runtime/release_repository_context.py": "60f0168f75859af785bc7a0600335940b4b693852daf7e7ffb17d361752199eb",
+        "runtime/world_state.py": "9cfe38e6fc133abcdaa9640ef1ae65bb1b5570524154c62315744c5752270228"
+      },
+      "decision_required": "Name an existing verified outside accountable custodian, approve an ADR for multi-owner concurrency, or retain unresolved. This measurement registers nobody."
+    },
+    {
+      "resource_id": "remote-provider-profile-state",
+      "status": "pending_decision",
+      "matrix_found": true,
+      "resource": "project-root/.agentic_engineering_os_px/runtime-core/remote-models/profiles.json",
+      "group_members": [],
+      "matrix_writers": [],
+      "matrix_readers": [
+        "runtime/remote_provider_profiles.py"
+      ],
+      "outside_group_writers": [],
+      "outside_group_readers": [
+        "runtime/remote_provider_profiles.py"
+      ],
+      "readers_not_writers": [
+        "runtime/remote_provider_profiles.py"
+      ],
+      "source_sha256": {
+        "runtime/remote_provider_profiles.py": "00be2492426c6f5ce249fe6d1b53e7bfc8a1567143a2b40ebf78b873ba704b23"
+      },
+      "decision_required": "Name an existing verified outside accountable custodian, approve an ADR for multi-owner concurrency, or retain unresolved. This measurement registers nobody."
+    },
+    {
+      "resource_id": "retrieval-generation-store",
+      "status": "pending_registration",
+      "matrix_found": true,
+      "resource": "caller-configured state_root/{active.json, rollback.json, generations/**}",
+      "group_members": [
+        "runtime/retrieval_generation.py"
+      ],
+      "matrix_writers": [
+        "runtime/retrieval_generation.py"
+      ],
+      "matrix_readers": [
+        "runtime/admitted_fabric_integrations.py",
+        "runtime/retrieval_generation.py"
+      ],
+      "outside_group_writers": [],
+      "outside_group_readers": [
+        "runtime/admitted_fabric_integrations.py"
+      ],
+      "readers_not_writers": [
+        "runtime/admitted_fabric_integrations.py"
+      ],
+      "source_sha256": {
+        "runtime/admitted_fabric_integrations.py": "ecd325c3af20ae1cb7a459d1de7c5982e736aa2d792b9ead78fe4971c5383a72",
+        "runtime/retrieval_generation.py": "4912a9efb501a088716b864b70d0ac3366e23840d5966d77ea4cd5fa2437cb22"
+      },
+      "decision_required": "Name an existing verified outside accountable custodian, approve an ADR for multi-owner concurrency, or retain unresolved. This measurement registers nobody."
+    },
+    {
+      "resource_id": "run-scoped-resource-lifecycle",
+      "status": "pending_registration",
+      "matrix_found": true,
+      "resource": ".agentic_engineering_os_px/resource-lifecycle/ledger.json, cleanup receipts, and registered run workspaces",
+      "group_members": [
+        "runtime/agent_runtime.py",
+        "runtime/cli.py",
+        "runtime/knowledge_foundry.py",
+        "runtime/personal_record_store.py",
+        "runtime/plan_registry.py",
+        "runtime/process_supervisor.py",
+        "runtime/resource_lifecycle.py",
+        "runtime/studio_session_worker.py",
+        "runtime/studio_worker_launch.py",
+        "runtime/test_runner.py",
+        "runtime/tie_experience.py",
+        "runtime/usage_memory.py",
+        "runtime/workflow_studio.py"
+      ],
+      "matrix_writers": [
+        "runtime/agent_runtime.py",
+        "runtime/cli.py",
+        "runtime/knowledge_foundry.py",
+        "runtime/personal_record_store.py",
+        "runtime/plan_registry.py",
+        "runtime/process_supervisor.py",
+        "runtime/resource_lifecycle.py",
+        "runtime/studio_session_worker.py",
+        "runtime/studio_worker_launch.py",
+        "runtime/test_runner.py",
+        "runtime/tie_experience.py",
+        "runtime/usage_memory.py",
+        "runtime/workflow_studio.py"
+      ],
+      "matrix_readers": [
+        "runtime/agent_runtime.py",
+        "runtime/cli.py",
+        "runtime/knowledge_foundry.py",
+        "runtime/personal_record_store.py",
+        "runtime/plan_registry.py",
+        "runtime/process_supervisor.py",
+        "runtime/resource_lifecycle.py",
+        "runtime/studio_session_worker.py",
+        "runtime/test_runner.py",
+        "runtime/tie_experience.py",
+        "runtime/usage_memory.py",
+        "runtime/workflow_studio.py"
+      ],
+      "outside_group_writers": [],
+      "outside_group_readers": [],
+      "readers_not_writers": [],
+      "source_sha256": {
+        "runtime/agent_runtime.py": "fb363f7947ec039b738f924bbd665db1a1ced282300e64e7a531f744f5f67045",
+        "runtime/cli.py": "4953b7a4524da209bf8b33fee55b5fa012681640443d624c77484a933ccfb3ab",
+        "runtime/knowledge_foundry.py": "151f9dfa0ce25b4b1890192bf8caed2411c087d5abbcfea4e84a8538efcfb6dd",
+        "runtime/personal_record_store.py": "b9a0b70e1e515a59069ad74b44c75085d5d8774e7f84cebccd603217e2e38c33",
+        "runtime/plan_registry.py": "30ad5e5275e11b2a8633065b92bcc304bfde19a1af24a5ef1bf03b8d0afd2bd3",
+        "runtime/process_supervisor.py": "53bcabb997356f972db194edb7273157e4492036486f56c055f5dcb4965c0886",
+        "runtime/resource_lifecycle.py": "4b5fea7bf8fe9d5656d451a58bfbd7acb4929ef97c6c3d2567fcf6ae1b3989ea",
+        "runtime/studio_session_worker.py": "2896078def643c79ac7fd7b9321f631d5c340a9011cbf2f514b88bd006b7faca",
+        "runtime/studio_worker_launch.py": "248f8611751fbb71603a82aa24accac4667c410ed3097e176e3d424337879001",
+        "runtime/test_runner.py": "1b6a646addd0ef2dff56f5b75076666e0b1276d9119095d4632c5dee053eae00",
+        "runtime/tie_experience.py": "433d47dd098a75c000a56a27258b648224316ac9a058185fc98ef47971190487",
+        "runtime/usage_memory.py": "21312e893b26f3f492505a2f164d7ee5b16e3f65e8e51af91009444bd4703060",
+        "runtime/workflow_studio.py": "1589a1b8ad277be5c0d9277ee90adb117aa55bff7d62f05f9e2e0719e89ef84f"
+      },
+      "decision_required": "Name an existing verified outside accountable custodian, approve an ADR for multi-owner concurrency, or retain unresolved. This measurement registers nobody."
+    },
+    {
+      "resource_id": "skill-studio-and-projections",
+      "status": "pending_registration",
+      "matrix_found": true,
+      "resource": ".px/skills, .agentic_engineering_os_px/studios/skills, and skill-related registry projections",
+      "group_members": [
+        "runtime/skill_studio.py"
+      ],
+      "matrix_writers": [
+        "runtime/skill_studio.py"
+      ],
+      "matrix_readers": [
+        "runtime/semantic_surfaces.py",
+        "runtime/skill_studio.py",
+        "runtime/source_boundary.py"
+      ],
+      "outside_group_writers": [],
+      "outside_group_readers": [
+        "runtime/semantic_surfaces.py",
+        "runtime/source_boundary.py"
+      ],
+      "readers_not_writers": [
+        "runtime/semantic_surfaces.py",
+        "runtime/source_boundary.py"
+      ],
+      "source_sha256": {
+        "runtime/semantic_surfaces.py": "0f296868cc9b12d71c420b79990b9a8e011e10639e9f1fab8722f663668f1bfc",
+        "runtime/skill_studio.py": "2c79d422d65b681e82dc63f2fecd7883b685fae878c4fb4deb40930d20be3d8f",
+        "runtime/source_boundary.py": "e849aee9e9f46f2211a743b064e49161741120905f3e7e4a7fe233f15973d143"
+      },
+      "decision_required": "Name an existing verified outside accountable custodian, approve an ADR for multi-owner concurrency, or retain unresolved. This measurement registers nobody."
+    },
+    {
+      "resource_id": "studio-authored-skill-revisions",
+      "status": "pending_registration",
+      "matrix_found": true,
+      "resource": "project-root/.agentic_engineering_os_px/studios/skills/<identity>/revisions and .px/skills authored sources",
+      "group_members": [
+        "runtime/skill_studio.py",
+        "runtime/studio_models.py"
+      ],
+      "matrix_writers": [
+        "runtime/skill_studio.py",
+        "runtime/studio_models.py"
+      ],
+      "matrix_readers": [
+        "runtime/semantic_surfaces.py",
+        "runtime/skill_studio.py",
+        "runtime/source_boundary.py",
+        "runtime/studio_models.py"
+      ],
+      "outside_group_writers": [],
+      "outside_group_readers": [
+        "runtime/semantic_surfaces.py",
+        "runtime/source_boundary.py"
+      ],
+      "readers_not_writers": [
+        "runtime/semantic_surfaces.py",
+        "runtime/source_boundary.py"
+      ],
+      "source_sha256": {
+        "runtime/semantic_surfaces.py": "0f296868cc9b12d71c420b79990b9a8e011e10639e9f1fab8722f663668f1bfc",
+        "runtime/skill_studio.py": "2c79d422d65b681e82dc63f2fecd7883b685fae878c4fb4deb40930d20be3d8f",
+        "runtime/source_boundary.py": "e849aee9e9f46f2211a743b064e49161741120905f3e7e4a7fe233f15973d143",
+        "runtime/studio_models.py": "2ff364769370dba8f389da3bf61281735bc8eb18d5bc0c4346f343d7eb8ba771"
+      },
+      "decision_required": "Name an existing verified outside accountable custodian, approve an ADR for multi-owner concurrency, or retain unresolved. This measurement registers nobody."
+    },
+    {
+      "resource_id": "studio-knowledge-model-records",
+      "status": "pending_registration",
+      "matrix_found": true,
+      "resource": "project-root/.agentic_engineering_os_px/studios/{knowledge,models}/<identity>/revisions",
+      "group_members": [
+        "runtime/studio_models.py"
+      ],
+      "matrix_writers": [
+        "runtime/studio_models.py"
+      ],
+      "matrix_readers": [
+        "runtime/semantic_orchestration.py",
+        "runtime/studio_models.py"
+      ],
+      "outside_group_writers": [],
+      "outside_group_readers": [
+        "runtime/semantic_orchestration.py"
+      ],
+      "readers_not_writers": [
+        "runtime/semantic_orchestration.py"
+      ],
+      "source_sha256": {
+        "runtime/semantic_orchestration.py": "2e56f32f10873507a86c7645fae1fe4cbc4d859ac07405a134bf996508f93d3b",
+        "runtime/studio_models.py": "2ff364769370dba8f389da3bf61281735bc8eb18d5bc0c4346f343d7eb8ba771"
+      },
+      "decision_required": "Name an existing verified outside accountable custodian, approve an ADR for multi-owner concurrency, or retain unresolved. This measurement registers nobody."
+    },
+    {
+      "resource_id": "test-profile-and-run-state",
+      "status": "pending_registration",
+      "matrix_found": true,
+      "resource": "registry/test_profiles.json, registry/repair_campaign.json, project repair-campaign state, and run-scoped test work",
+      "group_members": [
+        "runtime/cli.py",
+        "runtime/test_profiles.py",
+        "runtime/test_runner.py"
+      ],
+      "matrix_writers": [
+        "runtime/cli.py",
+        "runtime/test_profiles.py",
+        "runtime/test_runner.py"
+      ],
+      "matrix_readers": [
+        "runtime/release_artifacts.py",
+        "runtime/test_profiles.py",
+        "runtime/verification_inputs.py"
+      ],
+      "outside_group_writers": [],
+      "outside_group_readers": [
+        "runtime/release_artifacts.py",
+        "runtime/verification_inputs.py"
+      ],
+      "readers_not_writers": [
+        "runtime/release_artifacts.py",
+        "runtime/verification_inputs.py"
+      ],
+      "source_sha256": {
+        "runtime/cli.py": "4953b7a4524da209bf8b33fee55b5fa012681640443d624c77484a933ccfb3ab",
+        "runtime/release_artifacts.py": "75a607e4ffce6badf4f086080a30ca6d5cae9f6f585060ca4d4bca0df9d514b1",
+        "runtime/test_profiles.py": "cd176e68f18ad436fc70eb814e2956dc17c8598ccb1a28df7dbcc0b1b92ef62e",
+        "runtime/test_runner.py": "1b6a646addd0ef2dff56f5b75076666e0b1276d9119095d4632c5dee053eae00",
+        "runtime/verification_inputs.py": "c9b77be40e813e11cdd6ec57ae5d61340dbcf47d61ad72af18acd4b9c073928b"
+      },
+      "decision_required": "Name an existing verified outside accountable custodian, approve an ADR for multi-owner concurrency, or retain unresolved. This measurement registers nobody."
+    }
+  ]
+}

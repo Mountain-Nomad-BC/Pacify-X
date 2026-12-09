@@ -1,0 +1,60 @@
+{
+  "producer": "scripts/inventory/merge_inventory_partitions.py",
+  "current_sha256": "29808e90511cb67c7e6ef8ac34f5f075e6f38b781b8776d9505849e256283f7f",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "5a4d1f077bf1c507a9d2097838520facb51f65a15debea088b8e5213c01632af"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from collections import Counter",
+    "from pathlib import Path",
+    "from pipeline_common import canonical_json",
+    "from runtime.archive_io import reject_path_links",
+    "from runtime.secure_publish import atomic_write_bytes, atomic_write_stream",
+    "import argparse",
+    "import hashlib",
+    "import heapq",
+    "import json",
+    "import sys"
+  ],
+  "candidate_calls": [
+    {
+      "line": 22,
+      "expression": "path.open(encoding=\"utf-8\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 99,
+      "expression": "handle.write(encoded)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 108,
+      "expression": "atomic_write_stream(output, write_inventory)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 128,
+      "expression": "atomic_write_bytes(summary_path, (json.dumps(summary, indent=2) + \"\\n\").encode(\"utf-8\"))",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "reachable-pins/scripts__inventory__merge_inventory_partitions",
+  "reviewed_revision": "b6d09e69eb65fb2ba3eb71ed527abd85be2619d0",
+  "reviewed_sha256": "5a4d1f077bf1c507a9d2097838520facb51f65a15debea088b8e5213c01632af",
+  "reviewed_blob_exact": true,
+  "diff_sha256": "ec95a8de48e5ff3b5163fadf27e927fb88de69012b513f07307f7236fa28dd85",
+  "lf_normalized_equal": false,
+  "in_retained_unresolved_set": true
+}

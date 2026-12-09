@@ -1,0 +1,127 @@
+{
+  "gate": {
+    "passed": false,
+    "execution_valid": false,
+    "failure_nodes": [
+      "tests/test_clean_source_export.py::test_current_source_archive_is_bounded_and_excludes_local_custody",
+      "tests/test_effect_surface.py::test_every_executable_effect_surface_is_owned_and_bounded",
+      "tests/test_test_profiles.py::test_certification_groups_are_exhaustive_exclusive_and_bounded",
+      "tests/test_test_profiles.py::test_group_status_is_receipt_driven_and_covers_every_test_file"
+    ],
+    "reused_chunks": []
+  },
+  "previous_failure_nodes_absent_in_current_run": [
+    "tests/test_cache_quarantine.py::CacheQuarantineTests::test_apply_moves_and_hash_verifies_without_hard_delete",
+    "tests/test_cache_quarantine.py::CacheQuarantineTests::test_external_runtime_caches_are_never_quarantined",
+    "tests/test_cache_quarantine.py::CacheQuarantineTests::test_generated_source_boundaries_stay_pruned_while_owned_cache_is_found",
+    "tests/test_cache_quarantine.py::CacheQuarantineTests::test_hostile_local_test_evidence_is_pruned_before_cache_discovery",
+    "tests/test_cache_quarantine.py::CacheQuarantineTests::test_preserved_skill_backups_are_never_quarantined",
+    "tests/test_cache_quarantine.py::CacheQuarantineTests::test_repository_root_pytest_cache_is_external_tool_custody",
+    "tests/test_cli_commands.py::CliCommandTests::test_audit_hygiene_is_dry_run_without_explicit_apply",
+    "tests/test_cli_commands.py::CliCommandTests::test_certification_hygiene_quarantines_startup_cache_recoverably",
+    "tests/test_mutating_producer_registry_hardening.py::test_reviewed_publication_delegation_requires_exact_caller_and_owner[parameters-redacted]",
+    "tests/test_release_artifacts.py::test_current_product_tree_identity_apply_is_a_fixed_point",
+    "tests/test_release_artifacts.py::test_materialized_release_source_is_bounded_and_complete",
+    "tests/test_release_artifacts.py::test_materialized_release_source_rejects_path_traversal"
+  ],
+  "source_sha256": {
+    "runtime/mutating_producer_registry.py": "455af9d2d6a04256c990a91609afde305837c8f599defdf19bb236faa2623c23",
+    "runtime/confined_output.py": "cad1709666043b59a2b789f0a19e200552214cb6a16f4c1e8757d1b8d8ca3a77",
+    "runtime/verification_inputs.py": "5d1211b62443f0e60046a38b5c6467ecb9b922c9354b50851f109b0b3a695514",
+    "scripts/cleanup_python_caches.py": "846617888519db382342ec78cfb516e4c8fa3f888df6363fa066f5470a906a09",
+    "tests/test_confined_output.py": "bd94561e887046248d1ff93db5fb311ab393b75c4b524699afcb58506214ac71",
+    "tests/test_cache_quarantine.py": "ba54e1c0c6fc3af655db8f220c5624e771d63e0279b8ee7d2db32a3e5d5a72c2",
+    "tests/test_verification_inputs.py": "004544a987469e9ee97e8a66a1a4b1dba579d13aba0dd307b0430704711e4f5a"
+  },
+  "proofs": {
+    "delegation": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-punchlist\\cleanup-receipts\\process-ce5d525bb5724a77a860ce7752a8a474.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-dfn7hv7k",
+      "log_sha256": "02934f3dd70f2deabbb31d2983d14477657ab8de2fa90d27770145d4518a265b"
+    },
+    "cache": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-punchlist\\cleanup-receipts\\process-6bd40fd53a1743a593dab2b27fc6dfd9.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-44y6_89y",
+      "log_sha256": "ec84cfb6e40bce8db43c9e464f75e7b75a35b16a59982c15ef8ae5aea32a28a0"
+    },
+    "cache-fix": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-punchlist\\cleanup-receipts\\process-95a420e16ead45999c3bc0eaa300ea33.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-33zaq7vu",
+      "log_sha256": "92612e172df746850b2713adab82b1c9c31c479761d67211a71903f31ed8891f"
+    },
+    "cache-regression": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-punchlist\\cleanup-receipts\\process-c79a46fb7fad4405a4a5394ddbc95df0.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-j5yiwemq",
+      "log_sha256": "9d629fbb8ffb905e8ecb2c3216c38801fea344ccdaa719622c3de73b2f84fd05"
+    },
+    "remaining": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-punchlist\\cleanup-receipts\\process-64620d85e5e94b8ca60abbf6bb6e20f3.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-gc25n0tr",
+      "log_sha256": "a25d1aa10d0ca7435a512c81c06798f218040ecf4b93e4b9fe8601939221ef18"
+    },
+    "dependency-fix": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-punchlist\\cleanup-receipts\\process-1f0fc5c59bff4b70bf3335670c053f1c.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-4uuevq86",
+      "log_sha256": "a374f35ce03a38c93ce646c0f436476e65aa8367380c337367b73449a910eb69"
+    },
+    "remaining-fix": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-punchlist\\cleanup-receipts\\process-d372e653a0744772b42232e8528878c8.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-iu0o2jpm",
+      "log_sha256": "22875a8135d81229300b33c1f95b46dbf81da09e7267b23c8c24ae31a0957a99"
+    },
+    "boundary-final": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-punchlist\\cleanup-receipts\\process-fc0c81b5fd6140e5ac42b6d0f4cdb049.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-2ccuadl3",
+      "log_sha256": "d66e7c11204aeba6ca3ff134cf6f960c5dcb1a3d514a2d054b7589cc61360426"
+    },
+    "gate-testing-governance": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-punchlist\\cleanup-receipts\\process-2c43428362eb4ca7a02dc75cec1fd00f.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-9dq6yf6z",
+      "log_sha256": "323a6fd436cedcf3e4580f3280425de2cc1829bfd3191d4f1151391b565e7c40"
+    }
+  },
+  "focused_results": {
+    "delegation_graph_helper": "44 passed",
+    "boundary_final": "38 passed",
+    "release_and_group_recheck": "3 passed; 2 failed on stale test-group index/parser identity"
+  },
+  "relocated_tools": 37,
+  "new_census_run": false,
+  "approvals_created": 0,
+  "fingerprints_refreshed": 0,
+  "limits": [
+    "No release readiness claimed.",
+    "Both sandbox observations were inherited successful runs matching current bytes, not new executions.",
+    "Changed cleanup source has stale grant and sandbox evidence; no automatic repin.",
+    "Restoring exact review checks may reduce producer classifications; no count claimed.",
+    "Relocated tools now participate in bootstrap source scanning; future census must attribute them. No exclusion or exemption added.",
+    "Retained diagnostic tools need output-path review before reuse; relocation manifest maps historical paths."
+  ]
+}

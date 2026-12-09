@@ -1,0 +1,229 @@
+.FF..........FF.......                                                   [100%]
+================================== FAILURES ===================================
+___ test_native_execute_scopes_use_physical_component_containment[absolute] ___
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-lnn3ivx2/pytest-of-Ben/pytest-0/test_native_execute_scopes_use1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000021C2C4BEE50>
+mode = 'absolute'
+
+    @pytest.mark.parametrize("mode", ["relative", "absolute", "mixed", "sibling"])
+    def test_native_execute_scopes_use_physical_component_containment(tmp_path, monkeypatch, mode):
+        from runtime.operational_gap_ledger import append_event
+        from tests.test_operational_gap_ledger import initialize, card, evidence
+    
+        initialize(tmp_path)
+        append_event(tmp_path, "card_discovered", card(), actor="unit")
+        checkpoint = append_event(tmp_path, "work_checkpoint", {
+            "active_gap_id": "PX-GAP-0001", "learned": "Native driver scope fixture.",
+            "next_action": card()["next_action"], "unresolved_branch_gap_ids": [],
+            "newly_discovered_gap_ids": [], "evidence": evidence("unit"),
+        }, actor="unit")
+        write = ["registry", ".agentic_engineering_os_px/runtime-core", ".agentic_engineering_os_px/resource-lifecycle"]
+        execute = ["scripts"]
+        if mode == "absolute":
+            write = [str(tmp_path / path) for path in write]
+            execute = [str(tmp_path / "scripts")]
+        elif mode == "mixed":
+            execute = [str(tmp_path / "scripts"), "unused"]
+        elif mode == "sibling":
+            execute = [str(tmp_path / "scripts-other")]
+        admission = append_event(tmp_path, "work_admitted", {
+            "gap_id": "PX-GAP-0001", "checkpoint_event_id": checkpoint["event_id"],
+            "session_id": "pxsession.driver-unit", "expires_utc": "2099-01-01T00:00:00Z",
+            "effect_scopes": [{"effect": "write", "scope": write}, {"effect": "execute", "scope": execute}],
+            "authority": "Disposable driver fixture only.", "expected_effect": "Check admission; no builders executed.",
+            "rollback": "Retain disposable test fixture until teardown.", "evidence": evidence("unit"),
+        }, actor="unit")
+        monkeypatch.setattr(driver, "ROOT", tmp_path)
+        if mode == "sibling":
+            with pytest.raises(ValueError, match="execute scope omits"):
+                driver.admit_driver(admission["event_id"])
+        else:
+>           driver.admit_driver(admission["event_id"])
+
+tests\test_regenerate_projections_admission.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+admission_event_id = 'gap-event:test-ledger:000000000004'
+
+    def admit_driver(admission_event_id: str) -> None:
+        """Validate caller-supplied native write/execute scopes without granting work."""
+        from runtime.guarded_registry_projection import _admit_projection_write
+        from runtime.operational_gap_ledger import read_snapshot, guard_work_admission
+        _admit_projection_write(ROOT, admission_event_id)
+        snapshot = read_snapshot(ROOT)
+        admission = next(row for row in snapshot["work_admissions"] if row["event_id"] == admission_event_id)
+        scope = next((row["scope"] for row in admission.get("effect_scopes", [])
+                      if row["effect"] == "execute"), None)
+        if scope is None:
+            raise ValueError("projection driver requires current execute admission")
+        guard_work_admission(snapshot, gap_id=admission["gap_id"], effect="execute",
+                             scope=scope, admission_event_id=admission_event_id)
+        for _, script, _, _ in PROJECTIONS:
+            if not any(script == str(item).rstrip("/") or
+                       script.startswith(str(item).rstrip("/") + "/") for item in scope):
+>               raise ValueError("projection driver execute scope omits " + script)
+E               ValueError: projection driver execute scope omits scripts/build_claims.py
+
+scripts\regenerate_projections.py:76: ValueError
+____ test_native_execute_scopes_use_physical_component_containment[mixed] _____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-lnn3ivx2/pytest-of-Ben/pytest-0/test_native_execute_scopes_use2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000021C2C2BDB90>
+mode = 'mixed'
+
+    @pytest.mark.parametrize("mode", ["relative", "absolute", "mixed", "sibling"])
+    def test_native_execute_scopes_use_physical_component_containment(tmp_path, monkeypatch, mode):
+        from runtime.operational_gap_ledger import append_event
+        from tests.test_operational_gap_ledger import initialize, card, evidence
+    
+        initialize(tmp_path)
+        append_event(tmp_path, "card_discovered", card(), actor="unit")
+        checkpoint = append_event(tmp_path, "work_checkpoint", {
+            "active_gap_id": "PX-GAP-0001", "learned": "Native driver scope fixture.",
+            "next_action": card()["next_action"], "unresolved_branch_gap_ids": [],
+            "newly_discovered_gap_ids": [], "evidence": evidence("unit"),
+        }, actor="unit")
+        write = ["registry", ".agentic_engineering_os_px/runtime-core", ".agentic_engineering_os_px/resource-lifecycle"]
+        execute = ["scripts"]
+        if mode == "absolute":
+            write = [str(tmp_path / path) for path in write]
+            execute = [str(tmp_path / "scripts")]
+        elif mode == "mixed":
+            execute = [str(tmp_path / "scripts"), "unused"]
+        elif mode == "sibling":
+            execute = [str(tmp_path / "scripts-other")]
+        admission = append_event(tmp_path, "work_admitted", {
+            "gap_id": "PX-GAP-0001", "checkpoint_event_id": checkpoint["event_id"],
+            "session_id": "pxsession.driver-unit", "expires_utc": "2099-01-01T00:00:00Z",
+            "effect_scopes": [{"effect": "write", "scope": write}, {"effect": "execute", "scope": execute}],
+            "authority": "Disposable driver fixture only.", "expected_effect": "Check admission; no builders executed.",
+            "rollback": "Retain disposable test fixture until teardown.", "evidence": evidence("unit"),
+        }, actor="unit")
+        monkeypatch.setattr(driver, "ROOT", tmp_path)
+        if mode == "sibling":
+            with pytest.raises(ValueError, match="execute scope omits"):
+                driver.admit_driver(admission["event_id"])
+        else:
+>           driver.admit_driver(admission["event_id"])
+
+tests\test_regenerate_projections_admission.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+admission_event_id = 'gap-event:test-ledger:000000000004'
+
+    def admit_driver(admission_event_id: str) -> None:
+        """Validate caller-supplied native write/execute scopes without granting work."""
+        from runtime.guarded_registry_projection import _admit_projection_write
+        from runtime.operational_gap_ledger import read_snapshot, guard_work_admission
+        _admit_projection_write(ROOT, admission_event_id)
+        snapshot = read_snapshot(ROOT)
+        admission = next(row for row in snapshot["work_admissions"] if row["event_id"] == admission_event_id)
+        scope = next((row["scope"] for row in admission.get("effect_scopes", [])
+                      if row["effect"] == "execute"), None)
+        if scope is None:
+            raise ValueError("projection driver requires current execute admission")
+        guard_work_admission(snapshot, gap_id=admission["gap_id"], effect="execute",
+                             scope=scope, admission_event_id=admission_event_id)
+        for _, script, _, _ in PROJECTIONS:
+            if not any(script == str(item).rstrip("/") or
+                       script.startswith(str(item).rstrip("/") + "/") for item in scope):
+>               raise ValueError("projection driver execute scope omits " + script)
+E               ValueError: projection driver execute scope omits scripts/build_claims.py
+
+scripts\regenerate_projections.py:76: ValueError
+___ test_configured_native_host_owns_release_context_and_cleanup[absolute] ____
+
+native_host_fixture = (namespace(_processes={}, _process_jobs={}, _failed_creation_custody={}, _supervision_failures={}, create_workspace=<f...ambda> at 0x0000021C2E6F3C40>, reclaim=<function native_host_fixture.<locals>.<lambda> at 0x0000021C2E6F3920>), [], {})
+
+    @pytest.mark.parametrize("native_host_fixture", ["relative", "absolute", "mixed"], indirect=True)
+    def test_configured_native_host_owns_release_context_and_cleanup(native_host_fixture):
+        manager, calls, capture = native_host_fixture
+>       result = driver.run("index", "scripts/owner.py", (), admission_event_id="fixture-admission")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_projection_process_custody.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+label = 'index', script = 'scripts/owner.py', argv = ()
+admission_event_id = 'fixture-admission'
+cancel_event = <threading.Event at 0x21c2c4d5450: unset>, deadline = None
+
+    def run(label: str, script: str, argv: tuple[str, ...], *, admission_event_id: str,
+            cancel_event: threading.Event | None = None, deadline: float | None = None) -> dict[str, object]:
+        """Retain exact native process/Job custody and enroll before OS release."""
+        from dataclasses import asdict
+        from runtime.execution_context import ExecutionContext
+        from runtime.gremlin.enrollment import enroll_supervised_process
+        from runtime.operational_gap_ledger import read_snapshot, guard_work_admission
+        from runtime.process_supervisor import ProcessBudgets, ProcessSupervisor
+        from runtime.resource_lifecycle import ResourceManager, ResourceStatus, RunState
+    
+        cancel_event = cancel_event if cancel_event is not None else threading.Event()
+        admit_driver(admission_event_id)
+        snapshot = read_snapshot(ROOT)
+        admission = next(row for row in snapshot["work_admissions"] if row["event_id"] == admission_event_id)
+        read_scope = next((row["scope"] for row in admission["effect_scopes"] if row["effect"] == "read"), None)
+        if read_scope is None:
+            raise ValueError("commissioned projection host requires read admission")
+        key_root = os.environ.get("PX_STUDIO_KEY_ROOT", "").strip()
+        if not key_root or not Path(key_root).is_absolute():
+            raise ValueError("projection host requires an explicit existing PX_STUDIO_KEY_ROOT binding")
+        for target in (".agentic_engineering_os_px/sandbox", ".agentic_engineering_os_px/runtime-core",
+                       ".agentic_engineering_os_px/studios/authority", Path(key_root).as_posix()):
+            if not any(target == str(item).rstrip("/") or target.startswith(str(item).rstrip("/") + "/") for item in read_scope):
+>               raise ValueError("commissioned projection host read scope omits " + target)
+E               ValueError: commissioned projection host read scope omits .agentic_engineering_os_px/sandbox
+
+scripts\regenerate_projections.py:136: ValueError
+_____ test_configured_native_host_owns_release_context_and_cleanup[mixed] _____
+
+native_host_fixture = (namespace(_processes={}, _process_jobs={}, _failed_creation_custody={}, _supervision_failures={}, create_workspace=<f...ambda> at 0x0000021C2E688EA0>, reclaim=<function native_host_fixture.<locals>.<lambda> at 0x0000021C2E689300>), [], {})
+
+    @pytest.mark.parametrize("native_host_fixture", ["relative", "absolute", "mixed"], indirect=True)
+    def test_configured_native_host_owns_release_context_and_cleanup(native_host_fixture):
+        manager, calls, capture = native_host_fixture
+>       result = driver.run("index", "scripts/owner.py", (), admission_event_id="fixture-admission")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_projection_process_custody.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+label = 'index', script = 'scripts/owner.py', argv = ()
+admission_event_id = 'fixture-admission'
+cancel_event = <threading.Event at 0x21c2c4f9790: unset>, deadline = None
+
+    def run(label: str, script: str, argv: tuple[str, ...], *, admission_event_id: str,
+            cancel_event: threading.Event | None = None, deadline: float | None = None) -> dict[str, object]:
+        """Retain exact native process/Job custody and enroll before OS release."""
+        from dataclasses import asdict
+        from runtime.execution_context import ExecutionContext
+        from runtime.gremlin.enrollment import enroll_supervised_process
+        from runtime.operational_gap_ledger import read_snapshot, guard_work_admission
+        from runtime.process_supervisor import ProcessBudgets, ProcessSupervisor
+        from runtime.resource_lifecycle import ResourceManager, ResourceStatus, RunState
+    
+        cancel_event = cancel_event if cancel_event is not None else threading.Event()
+        admit_driver(admission_event_id)
+        snapshot = read_snapshot(ROOT)
+        admission = next(row for row in snapshot["work_admissions"] if row["event_id"] == admission_event_id)
+        read_scope = next((row["scope"] for row in admission["effect_scopes"] if row["effect"] == "read"), None)
+        if read_scope is None:
+            raise ValueError("commissioned projection host requires read admission")
+        key_root = os.environ.get("PX_STUDIO_KEY_ROOT", "").strip()
+        if not key_root or not Path(key_root).is_absolute():
+            raise ValueError("projection host requires an explicit existing PX_STUDIO_KEY_ROOT binding")
+        for target in (".agentic_engineering_os_px/sandbox", ".agentic_engineering_os_px/runtime-core",
+                       ".agentic_engineering_os_px/studios/authority", Path(key_root).as_posix()):
+            if not any(target == str(item).rstrip("/") or target.startswith(str(item).rstrip("/") + "/") for item in read_scope):
+>               raise ValueError("commissioned projection host read scope omits " + target)
+E               ValueError: commissioned projection host read scope omits .agentic_engineering_os_px/sandbox
+
+scripts\regenerate_projections.py:136: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_regenerate_projections_admission.py::test_native_execute_scopes_use_physical_component_containment[absolute]
+FAILED tests/test_regenerate_projections_admission.py::test_native_execute_scopes_use_physical_component_containment[mixed]
+FAILED tests/test_projection_process_custody.py::test_configured_native_host_owns_release_context_and_cleanup[absolute]
+FAILED tests/test_projection_process_custody.py::test_configured_native_host_owns_release_context_and_cleanup[mixed]
+4 failed, 18 passed in 3.14s
+

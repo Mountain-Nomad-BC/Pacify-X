@@ -1,0 +1,29 @@
+{
+  "repair": "Ledger delta repair rejects array/null source records even with matching hashes, and handles source read and UTF-8 decode failures before publication. Four failures reproduced; 57 focused utility, delta persistence and secure-publication tests pass.",
+  "proofs": {
+    "reproduced": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-delta-source\\cleanup-receipts\\process-8e602d45cc744650b95a80e97e23b0d1.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-nxvqoumx",
+      "log_sha256": "ae99aa970cc0b4a8a28ee76b4d5a5e54ab2c5cfe0b382a9dde8aa640f10cd3ca"
+    },
+    "focused-final": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-delta-source\\cleanup-receipts\\process-e5fa91056dfa4dc8b9a3460421397587.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-8w0784fa",
+      "log_sha256": "1cd5f6a78e141a1749843e362903f2ac3ba13b994d84d928e8d21744124f4d28"
+    }
+  },
+  "source_sha256": {
+    "scripts/repair_operational_gap_ledger_delta.py": "62d4e35743b9a2a144d5311b8723bfa4b6f7429e3ade133ea447e3e79f889e08",
+    "tests/test_utility_secure_publication.py": "6081361cac300258e6fed3cd288bec53f36b39ac3793585ab67f091ed1d868dd"
+  },
+  "new_census_run": false,
+  "new_native_gate_run": false,
+  "fingerprints_refreshed": 0,
+  "bootstrap_note": "Admission and all effect guards completed before source/test edits and test execution."
+}

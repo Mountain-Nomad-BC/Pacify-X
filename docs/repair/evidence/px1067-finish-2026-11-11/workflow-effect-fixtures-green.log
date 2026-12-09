@@ -1,0 +1,189 @@
+..............FFF...................                                     [100%]
+================================== FAILURES ===================================
+_ test_group_effect_binding_requires_complete_native_provider_effects[write-workspace:group] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-0ct0uhgk/pytest-of-Ben/pytest-0/test_group_effect_binding_requ0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001D6CCAFAF50>
+effect = 'write', scope = 'workspace:group'
+
+    @pytest.mark.parametrize("effect,scope", [("write", "workspace:group"), ("execute", "runtime")])
+    def test_group_effect_binding_requires_complete_native_provider_effects(tmp_path, monkeypatch, effect, scope):
+        from runtime.workflow_worker import _verify_group_workflow_effect_receipt
+>       plan, task, spec, _ = _group_effect_admission_fixture(tmp_path, monkeypatch, [(effect, scope)])
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_workflow_worker.py:294: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_workflow_worker.py:288: in _group_effect_admission_fixture
+    return plan, task, worker._spec_for_group(task), bindings
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+runtime\workflow_worker.py:153: in _spec_for_group
+    canonical = validate_prepared_group_node_config(config)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = {'execution_mode': 'prepared-model-group', 'prepared_group_reference': {'schema_version': 'px.prepared-group-reference...on': '1.0.0', 'project_id': 'project-1', 'owner': 'workflow-owner', ...}, 'placements': {'model-0': {'device': 'cpu'}}}
+
+    def validate_prepared_group_node_config(value: Mapping) -> dict:
+        """Validate a closed declaration without reading or executing any plan.
+    
+        Canonical plan resolution, exact group-member denominator, placement/profile
+        integrity, approval and provider/containment admission remain native runtime
+        responsibilities. This parser accepts no filesystem path or raw branch array.
+        """
+        if not isinstance(value, Mapping) or set(value) != {
+                "execution_mode", "prepared_group_reference", "agent_spec", "placements"}:
+            raise ValueError("prepared-group node config requires its exact four fields")
+        image = bounded_canonical_json_bytes(dict(value), max_bytes=MAX_CONFIG_BYTES)
+        normalized = json.loads(image)
+        if normalized["execution_mode"] != EXECUTION_MODE:
+            raise ValueError("unsupported task execution mode")
+        reference = normalized["prepared_group_reference"]
+        if type(reference) is not dict or set(reference) != {"schema_version", "plan_id", "plan_sha256"}:
+            raise ValueError("exact versioned prepared-group reference required")
+        if (reference["schema_version"] != "px.prepared-group-reference/1.0"
+                or type(reference["plan_id"]) is not str
+                or re.fullmatch(r"task-plan-[0-9a-f]{24}", reference["plan_id"]) is None
+                or type(reference["plan_sha256"]) is not str
+                or re.fullmatch(r"[0-9a-f]{64}", reference["plan_sha256"]) is None):
+            raise ValueError("prepared-group reference identity/digest is invalid")
+        agent_spec_from_group_config(normalized["agent_spec"])
+        placements = normalized["placements"]
+        if type(placements) is not dict or not 1 <= len(placements) <= 12:
+            raise ValueError("prepared-group placements require between one and twelve members")
+        for model_id, placement in placements.items():
+            if (type(model_id) is not str or not model_id or len(model_id.encode("utf-8")) > 240
+                    or any(ord(char) < 32 for char in model_id)
+                    or type(placement) is not dict or not placement or len(placement) > 128):
+                raise ValueError("prepared-group placements require bounded model identities and objects")
+            if placement.get("model_id") != model_id:
+>               raise ValueError("placement identity differs from its exact model key")
+E               ValueError: placement identity differs from its exact model key
+
+runtime\workflow_group_config.py:84: ValueError
+_ test_group_effect_binding_requires_complete_native_provider_effects[execute-runtime] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-0ct0uhgk/pytest-of-Ben/pytest-0/test_group_effect_binding_requ1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001D6CCA84850>
+effect = 'execute', scope = 'runtime'
+
+    @pytest.mark.parametrize("effect,scope", [("write", "workspace:group"), ("execute", "runtime")])
+    def test_group_effect_binding_requires_complete_native_provider_effects(tmp_path, monkeypatch, effect, scope):
+        from runtime.workflow_worker import _verify_group_workflow_effect_receipt
+>       plan, task, spec, _ = _group_effect_admission_fixture(tmp_path, monkeypatch, [(effect, scope)])
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_workflow_worker.py:294: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_workflow_worker.py:288: in _group_effect_admission_fixture
+    return plan, task, worker._spec_for_group(task), bindings
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+runtime\workflow_worker.py:153: in _spec_for_group
+    canonical = validate_prepared_group_node_config(config)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = {'execution_mode': 'prepared-model-group', 'prepared_group_reference': {'schema_version': 'px.prepared-group-reference...on': '1.0.0', 'project_id': 'project-1', 'owner': 'workflow-owner', ...}, 'placements': {'model-0': {'device': 'cpu'}}}
+
+    def validate_prepared_group_node_config(value: Mapping) -> dict:
+        """Validate a closed declaration without reading or executing any plan.
+    
+        Canonical plan resolution, exact group-member denominator, placement/profile
+        integrity, approval and provider/containment admission remain native runtime
+        responsibilities. This parser accepts no filesystem path or raw branch array.
+        """
+        if not isinstance(value, Mapping) or set(value) != {
+                "execution_mode", "prepared_group_reference", "agent_spec", "placements"}:
+            raise ValueError("prepared-group node config requires its exact four fields")
+        image = bounded_canonical_json_bytes(dict(value), max_bytes=MAX_CONFIG_BYTES)
+        normalized = json.loads(image)
+        if normalized["execution_mode"] != EXECUTION_MODE:
+            raise ValueError("unsupported task execution mode")
+        reference = normalized["prepared_group_reference"]
+        if type(reference) is not dict or set(reference) != {"schema_version", "plan_id", "plan_sha256"}:
+            raise ValueError("exact versioned prepared-group reference required")
+        if (reference["schema_version"] != "px.prepared-group-reference/1.0"
+                or type(reference["plan_id"]) is not str
+                or re.fullmatch(r"task-plan-[0-9a-f]{24}", reference["plan_id"]) is None
+                or type(reference["plan_sha256"]) is not str
+                or re.fullmatch(r"[0-9a-f]{64}", reference["plan_sha256"]) is None):
+            raise ValueError("prepared-group reference identity/digest is invalid")
+        agent_spec_from_group_config(normalized["agent_spec"])
+        placements = normalized["placements"]
+        if type(placements) is not dict or not 1 <= len(placements) <= 12:
+            raise ValueError("prepared-group placements require between one and twelve members")
+        for model_id, placement in placements.items():
+            if (type(model_id) is not str or not model_id or len(model_id.encode("utf-8")) > 240
+                    or any(ord(char) < 32 for char in model_id)
+                    or type(placement) is not dict or not placement or len(placement) > 128):
+                raise ValueError("prepared-group placements require bounded model identities and objects")
+            if placement.get("model_id") != model_id:
+>               raise ValueError("placement identity differs from its exact model key")
+E               ValueError: placement identity differs from its exact model key
+
+runtime\workflow_group_config.py:84: ValueError
+____ test_group_effect_binding_accepts_complete_plan_and_rejects_rebinding ____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-0ct0uhgk/pytest-of-Ben/pytest-0/test_group_effect_binding_acce0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001D6CAD335D0>
+
+    def test_group_effect_binding_accepts_complete_plan_and_rejects_rebinding(tmp_path, monkeypatch):
+        from runtime.workflow_worker import _verify_group_workflow_effect_receipt
+>       plan, task, spec, bindings = _group_effect_admission_fixture(tmp_path, monkeypatch)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_workflow_worker.py:302: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_workflow_worker.py:288: in _group_effect_admission_fixture
+    return plan, task, worker._spec_for_group(task), bindings
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+runtime\workflow_worker.py:153: in _spec_for_group
+    canonical = validate_prepared_group_node_config(config)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = {'execution_mode': 'prepared-model-group', 'prepared_group_reference': {'schema_version': 'px.prepared-group-reference...on': '1.0.0', 'project_id': 'project-1', 'owner': 'workflow-owner', ...}, 'placements': {'model-0': {'device': 'cpu'}}}
+
+    def validate_prepared_group_node_config(value: Mapping) -> dict:
+        """Validate a closed declaration without reading or executing any plan.
+    
+        Canonical plan resolution, exact group-member denominator, placement/profile
+        integrity, approval and provider/containment admission remain native runtime
+        responsibilities. This parser accepts no filesystem path or raw branch array.
+        """
+        if not isinstance(value, Mapping) or set(value) != {
+                "execution_mode", "prepared_group_reference", "agent_spec", "placements"}:
+            raise ValueError("prepared-group node config requires its exact four fields")
+        image = bounded_canonical_json_bytes(dict(value), max_bytes=MAX_CONFIG_BYTES)
+        normalized = json.loads(image)
+        if normalized["execution_mode"] != EXECUTION_MODE:
+            raise ValueError("unsupported task execution mode")
+        reference = normalized["prepared_group_reference"]
+        if type(reference) is not dict or set(reference) != {"schema_version", "plan_id", "plan_sha256"}:
+            raise ValueError("exact versioned prepared-group reference required")
+        if (reference["schema_version"] != "px.prepared-group-reference/1.0"
+                or type(reference["plan_id"]) is not str
+                or re.fullmatch(r"task-plan-[0-9a-f]{24}", reference["plan_id"]) is None
+                or type(reference["plan_sha256"]) is not str
+                or re.fullmatch(r"[0-9a-f]{64}", reference["plan_sha256"]) is None):
+            raise ValueError("prepared-group reference identity/digest is invalid")
+        agent_spec_from_group_config(normalized["agent_spec"])
+        placements = normalized["placements"]
+        if type(placements) is not dict or not 1 <= len(placements) <= 12:
+            raise ValueError("prepared-group placements require between one and twelve members")
+        for model_id, placement in placements.items():
+            if (type(model_id) is not str or not model_id or len(model_id.encode("utf-8")) > 240
+                    or any(ord(char) < 32 for char in model_id)
+                    or type(placement) is not dict or not placement or len(placement) > 128):
+                raise ValueError("prepared-group placements require bounded model identities and objects")
+            if placement.get("model_id") != model_id:
+>               raise ValueError("placement identity differs from its exact model key")
+E               ValueError: placement identity differs from its exact model key
+
+runtime\workflow_group_config.py:84: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_workflow_worker.py::test_group_effect_binding_requires_complete_native_provider_effects[write-workspace:group]
+FAILED tests/test_workflow_worker.py::test_group_effect_binding_requires_complete_native_provider_effects[execute-runtime]
+FAILED tests/test_workflow_worker.py::test_group_effect_binding_accepts_complete_plan_and_rejects_rebinding
+3 failed, 33 passed in 8.33s
+

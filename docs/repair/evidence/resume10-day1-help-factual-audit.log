@@ -1,0 +1,53 @@
+{
+  "review_table_sha256": "b18c1a319984c63f4b9bbc20b6e0e5c1ce05528d52616332a916eb2cf20c9cf7",
+  "published_registry_sha256": "340e1d74a0252b4d5178851933b01502088f053afdc2af2325baf71fadd8c886",
+  "published_producer_count": 386,
+  "current_discovered": 397,
+  "resolved": 287,
+  "prior_mismatch_count": 114,
+  "prior_mismatches_with_reachable_history": 25,
+  "prior_mismatches_still_equal_head": 95,
+  "root_counts": {
+    "px": 10,
+    "runtime": 81,
+    "scripts": 23
+  },
+  "pipeline_discovered": [
+    {
+      "id": "d0facd523ba84509e9d3",
+      "path": "scripts/validate_certification_pipeline.py",
+      "line": 196,
+      "call": "subprocess.run",
+      "effect": "process",
+      "owner": "scripts",
+      "policy": "policies/contained-execution.json",
+      "approval": "required_for_material_or_external_effects",
+      "containment": "validated_path_and_bounded_scope",
+      "timeout": "60",
+      "shell": null,
+      "destructive": false
+    },
+    {
+      "id": "295e3ffc9a64a713daef",
+      "path": "scripts/validate_certification_pipeline.py",
+      "line": 189,
+      "call": "path.open",
+      "effect": "filesystem_mutation",
+      "owner": "scripts",
+      "policy": "policies/artifact-preservation.json",
+      "approval": "required_for_material_or_external_effects",
+      "containment": "validated_path_and_bounded_scope",
+      "timeout": null,
+      "shell": null,
+      "destructive": false,
+      "stream_discovery": "unresolved_open_receiver"
+    }
+  ],
+  "pipeline_published": {
+    "classification": "exempt",
+    "effects": "process",
+    "reason": "declared_output_target",
+    "source_sha256": "082f934e5d56d95ccf9fadcaca73b3d33b1e23f8bb13e0eb5114e18941af1aed"
+  }
+}
+

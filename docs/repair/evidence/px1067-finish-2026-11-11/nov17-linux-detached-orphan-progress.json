@@ -1,0 +1,46 @@
+{
+  "recorded_utc": "2026-11-17T07:31:24.226741+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036760",
+  "predecessor_checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036761",
+  "runs": {
+    "nov16-wsl-detached-orphan-prototype": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov16-wsl-detached-orphan-prototype.json",
+      "sha256": "1eb96fc5f99a99325caeefff664117f841c4ed7efe39a2747bc812ee89eb6733",
+      "source_sha256": "78fdcdd93c9f487c71e14350e41e4ff6bc5bb12666491d8faa085ab6ee74ac1f",
+      "guest_event_ledger_sha256": "901972e08d96c0f1a680c029c81e0c2be09aeb291ba836f5661e1e42b8515e98",
+      "process_receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-f95262be01b34bcdbb11b20df1ba68bc.json",
+      "fixture_passed": true,
+      "guest_fixture_scope_closed": true
+    },
+    "nov16-wsl-detached-orphan-exit-info-prototype": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov16-wsl-detached-orphan-exit-info-prototype.json",
+      "sha256": "2be71f8bab69affda6a1b3ba85c2bbed050a4656294e5c03afb1ad37433b0cc0",
+      "source_sha256": "2483495a68b380371d8a67f862961cb687d6e4690a12500db2d5cec83210b8ba",
+      "guest_event_ledger_sha256": "107d6e67e9892f48b9ae6bcd4cc0f3ba210dda6bb057847b785b2c344c83287e",
+      "process_receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-289365f358774a83b7706667d7e74ec5.json",
+      "fixture_passed": true,
+      "guest_fixture_scope_closed": true
+    }
+  },
+  "verified_claims": [
+    "Fixed detached setsid orphan enrolled with independently retained pidfd before release; middle reaped and orphan adopted by namespace init before trigger.",
+    "Refined fixture checks launcher/init/orphan liveness after durable death intent and immediately before launcher SIGKILL.",
+    "Kernel PIDFD_GET_INFO returned mask12, raw wait status9, interpreted exit code-9 for retained orphan pidfd after reaping; alarm exit124 excluded.",
+    "Windows wrapper and bounded guest scope closed; sources and fsynced creation ledgers retained."
+  ],
+  "limitations": [
+    "Fixed inspected topology only; no arbitrary workload",
+    "No production custody, broker isolation or network enforcement",
+    "No Windows disconnect, early creation race or restart recovery proof"
+  ],
+  "independent_review": {
+    "reviewer": "/root/review_deployment_path",
+    "result": "Refinement closes alarm-confounding gap for fixed kernel/topology only; compatibility checks required before reuse. No production custody approval."
+  },
+  "next_action": "Review refined exit-info evidence; exercise controlled pre-release death boundaries, then host disconnect and durable recovery.",
+  "unresolved": 112,
+  "intake_open": true,
+  "owner_packet_unsigned_unapplied": true,
+  "deployed": false,
+  "certified": false
+}

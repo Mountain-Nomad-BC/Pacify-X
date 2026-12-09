@@ -1,0 +1,56 @@
+{
+  "recorded_utc": "2026-11-15T20:11:27.620915+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036730",
+  "registered_cards": [
+    "PX-AUD-023",
+    "PX-AUD-037",
+    "PX-AUD-038"
+  ],
+  "source_images": {
+    "extension/src/agentHarness/harnessController.js": "c390cd08e9f748e1f0acde33b56e6e1f370138da414f12cd1a0abc90b9aa036c",
+    "extension/tests/task-state-custody.test.js": "98812d583e15dc115be680a4b272150b01f9ff957acfc86694ae8798ddbff1dc",
+    ".tmp/px1067-finish-run.py": "09f4092c2c1e5fcf7a7eb49e592f56a0b5e8c23a73b029c8597d493ea4ae0602"
+  },
+  "pre_source_sha256": "674d2c2e3f4268693c5e9e2cc254a13977ef757bfde160feafa4c81eaa2eb620",
+  "causal_failures": 3,
+  "red_log": "nov15-mesh-red.log",
+  "focused_passed": 72,
+  "focused_log": "nov15-mesh-final-focused.log",
+  "repairs": [
+    "Mesh branch conclusion hash binds complete text, not truncated4096 prefix.",
+    "All requested branches must succeed for terminal completion. Failed, partial and cancelled outcomes distinguished in convergence, event type/status/summary and run settlement. Partial is a failed run with visible partial outcome/answers, preserving existing RunStatus contract.",
+    "Whole-mesh support uses all requested branches; separately labeled agreementAmongCompleted. Explicit minimumSuccessfulBranches equals requested count; quorumMet reflects successful-completion quorum, not agreement or authority."
+  ],
+  "coverage": [
+    "actual controlled-adapter long branch text hash",
+    "two actual controlled adapter failures, terminal persisted failure, restart and no redispatch",
+    "all completed, mixed completed/failed, all cancelled, failed/cancelled, injected timeout failures",
+    "one success/eleven failures aggregation uses injected branch results; support1/12 vs agreement1",
+    "existing cancellation/settlement, stale identity, persistence and adapter stream tests"
+  ],
+  "runner_note": "Added exact-file Node test mode using the existing native ProcessSupervisor/ResourceManager. First red run log and process proof were retained before a cp1252 console-print error; stdout now uses backslash replacement for unsupported console characters, with original UTF8 logs preserved. No child left active.",
+  "source_review": {
+    "reviewer": "engineering-agent",
+    "kind": "complete_controller_source_plus_registered_card_delta",
+    "caller": "agentHarness/registerAgentConsole.js invokes sendMeshTurn; worker dispatch, TaskStore persistence and canonical event bus are downstream boundaries.",
+    "limits": [
+      "Controlled local adapters only; no live model/provider or installed UI acceptance.",
+      "Timeout coverage here is an injected adapter TimeoutError, not proof of native deadline enforcement.",
+      "Successful-completion quorum is all requested branches; agreement does not grant authority.",
+      "Task terminal reconciliation, native worker interruption identity and effect/event transaction ordering remain separate card boundaries."
+    ]
+  },
+  "governed_sections": [
+    "dashboard-extension",
+    "ui-event-integrity",
+    "agent-task-lifecycle",
+    "billing-settlement",
+    "agent-gateway-integration",
+    "billing-accounting"
+  ],
+  "gates_pending": true,
+  "owner_approval": false,
+  "source_pins_updated": false,
+  "findings_closed": false,
+  "deployed": false
+}

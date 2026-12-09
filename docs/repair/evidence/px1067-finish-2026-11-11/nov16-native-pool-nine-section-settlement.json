@@ -1,0 +1,174 @@
+{
+  "recorded_utc": "2026-11-17T02:37:11.221366+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036754",
+  "previous_checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036757",
+  "gates": {
+    "model-group-execution": {
+      "run": "nov16-native-pool-model-group-section",
+      "passed": true,
+      "input_current": true,
+      "input_sha256": "a04fa371ea6f4d0a8060f94da8ee38d9248aac0d2d382aff468dd35908cba07e",
+      "receipt_sha256": "9a98e05dfd2edf86e8f55169c341ac1904b8b5ef5c679758c29c11a43bf4e9a5",
+      "tree_closed": true,
+      "passed_chunks": 0,
+      "total_chunks": 0,
+      "failure_nodes": []
+    },
+    "hardware-routing": {
+      "run": "nov16-native-pool-hardware-section",
+      "passed": true,
+      "input_current": true,
+      "input_sha256": "91bfaed8aa3da2a7162f854642a7b5298351ff81f66bd712d7dfc1aba947ff7b",
+      "receipt_sha256": "ede0a247c2ce17dc2b348e2c75e7ce323eeb883ab79d929e384c9f328aa99079",
+      "tree_closed": true,
+      "passed_chunks": 0,
+      "total_chunks": 0,
+      "failure_nodes": []
+    },
+    "secure-persistence": {
+      "run": "nov16-pool-secure-persistence-section",
+      "passed": true,
+      "input_current": true,
+      "input_sha256": "e5ceb369e4e99abd92386db156315b81781f0630505765ed4a690855d1e5b7c5",
+      "receipt_sha256": "48813a271bf8129495a3adcd1512e5cbb00761e156c5b93000ac4d40221693ac",
+      "tree_closed": true,
+      "passed_chunks": 0,
+      "total_chunks": 0,
+      "failure_nodes": []
+    },
+    "event-integrity": {
+      "run": "nov16-pool-event-integrity-section",
+      "passed": true,
+      "input_current": true,
+      "input_sha256": "6fca7a6e3d59c88ce68e71d1fbef14ee4841e71f790c7ef3352b4dccadfda19b",
+      "receipt_sha256": "dfa2cb6c5a120be72a41bd0f474e2b42984fdd611baf4bf5cb1ff82606f6d8de",
+      "tree_closed": true,
+      "passed_chunks": 8,
+      "total_chunks": 8,
+      "failure_nodes": []
+    },
+    "host-containment": {
+      "run": "nov16-pool-host-containment-section",
+      "passed": true,
+      "input_current": true,
+      "input_sha256": "f96fd3bc5ae5b0dd97981915a8a4fdd7d9626456869bf8b1bf99dc95e4653eb4",
+      "receipt_sha256": "5e059a6ca0060e0db672d788b7a8cf228f1409675880de492c9298b01ff662ac",
+      "tree_closed": true,
+      "passed_chunks": 4,
+      "total_chunks": 4,
+      "failure_nodes": []
+    },
+    "release-lifecycle": {
+      "run": "nov16-pool-release-lifecycle-section",
+      "passed": true,
+      "input_current": true,
+      "input_sha256": "f50becb15a8578cc342e0cf411ae6b6519a386caea5a05b7dcad304b2caa564f",
+      "receipt_sha256": "2fed740bca8e95fee8ce505baea1ad868ea733ac2dce158c9ddd41a7b45e30eb",
+      "tree_closed": true,
+      "passed_chunks": 10,
+      "total_chunks": 10,
+      "failure_nodes": []
+    },
+    "studio-memory-graph": {
+      "run": "nov16-pool-studio-memory-graph-section",
+      "passed": true,
+      "input_current": true,
+      "input_sha256": "95ebc9cc23347c311603283923335add8d7a8e4234e4c2bfaa90761c10361f52",
+      "receipt_sha256": "6dc2d8a6f3853a70b83c9091c17b8315bac7e34b151c31911a7266f4a30636d1",
+      "tree_closed": true,
+      "passed_chunks": 12,
+      "total_chunks": 12,
+      "failure_nodes": []
+    },
+    "runtime-domain-contracts": {
+      "run": "nov16-pool-runtime-domain-contracts-section",
+      "passed": false,
+      "input_current": true,
+      "input_sha256": "3903a0e4b9711998e7acd7d380f22ab73ff5b6f9f4f545a129b42888e9e0f463",
+      "receipt_sha256": "792818e807160c20ee5db379b304cb905f3d923e92e5a685a784e754caef6d79",
+      "tree_closed": true,
+      "passed_chunks": 14,
+      "total_chunks": 16,
+      "failure_nodes": [
+        "tests/test_config_and_registry.py::ConfigAndRegistryTests::test_registry_is_canonical_and_cross_checked",
+        "tests/test_orchestrator.py::OrchestratorTests::test_failed_postcondition_is_not_complete",
+        "tests/test_orchestrator.py::OrchestratorTests::test_handler_exception_becomes_structured_failure_and_unloads",
+        "tests/test_orchestrator.py::OrchestratorTests::test_missing_inputs_blocks_before_activation",
+        "tests/test_orchestrator.py::OrchestratorTests::test_nested_px_executor_is_blocked_before_handler_resolution",
+        "tests/test_orchestrator.py::OrchestratorTests::test_runs_authorized_handler_and_verifies_result",
+        "tests/test_orchestrator.py::OrchestratorTests::test_unregistered_handler_fails_closed"
+      ]
+    },
+    "testing-governance": {
+      "run": "nov16-pool-testing-governance-section",
+      "passed": false,
+      "input_current": true,
+      "input_sha256": "00ac4ba46faa658b42fef31dca92287bf8ef82dd71be896886f4a761fe82286a",
+      "receipt_sha256": "e88b11e156835d62785bd6da9143879bc679dda041bc41304854d3a3ad5fa479",
+      "tree_closed": true,
+      "passed_chunks": 4,
+      "total_chunks": 7,
+      "failure_nodes": [
+        "tests/test_test_profiles.py::test_certification_groups_are_exhaustive_exclusive_and_bounded",
+        "tests/test_test_profiles.py::test_group_status_is_receipt_driven_and_covers_every_test_file",
+        "tests/test_effect_surface.py::test_every_executable_effect_surface_is_owned_and_bounded",
+        "tests/test_mutating_producer_registry_hardening.py::test_reviewed_publication_delegation_requires_exact_caller_and_owner[parameters-redacted]"
+      ]
+    }
+  },
+  "green_sections": 7,
+  "total_affected_sections_checked": 9,
+  "known_red_classes": [
+    "runtime-domain:7 failures all existing stale provider-route index",
+    "testing-governance:2 stale test-group membership assertions, effect ownership and4 exact caller/owner delegation cases"
+  ],
+  "clean_source_archive_check_passed_in_governance_chunk2": true,
+  "source_reconciliation_deferred_until_repair_freeze": true,
+  "native_pool_review": "nov16-native-pool-lifetime-review.json",
+  "remaining_production_review": "nov16-remaining-production-integration-review.json",
+  "linux_prerequisite_review": "nov16-linux-custody-prerequisite-review.json",
+  "root_owned_jobs_closed": true,
+  "inactive_retained_custody_directories_settled": [
+    {
+      "run_id": "nov15-archive-custody",
+      "resource_id": "path-0556b570fb4b4cfc9c8644d09aa6fdd7",
+      "retained_path": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.audit-handoff\\nov15-historical-receipt-custody",
+      "closure_proof": "nov15-historical-archive-custody.json",
+      "no_filesystem_deletion_or_move": true
+    },
+    {
+      "run_id": "nov16-archive-custody",
+      "resource_id": "path-2c0ed229578a4381bc640e0f696e8038",
+      "retained_path": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.audit-handoff\\nov16-historical-receipt-custody",
+      "closure_proof": "nov16-historical-archive-custody.json",
+      "no_filesystem_deletion_or_move": true
+    },
+    {
+      "run_id": "nov16-archive-custody2",
+      "resource_id": "path-607b7b18a37f43598e4c799b6c7824fb",
+      "retained_path": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.audit-handoff\\nov16b-historical-receipt-custody",
+      "closure_proof": "nov16-historical-archive-custody2.json",
+      "no_filesystem_deletion_or_move": true
+    }
+  ],
+  "retained_noncausal_launcher_attempts": [
+    "Initial model-group-runtime name was not registered; runner refused before child launch, allocated workspace retained under successful corrected model-group run.",
+    "Batch stdout redirect initially lacked reconfigure; refused before manager/process allocation, then corrected."
+  ],
+  "original_128_technical_source_hashes_current": true,
+  "owner_packet_revision4_sha256": "115c44cf476363fe9845f7308314ce3462acadc583f08188afb0b0f7ea3f74fa",
+  "owner_packet_source_images_current": true,
+  "owner_packet_unsigned_unapplied": true,
+  "intake_closure_question_pending": true,
+  "campaign": {
+    "phase": "repair",
+    "intake_open": true,
+    "unresolved": 112
+  },
+  "next_work": "After current-session closure, admit exact reversible self-map/private kernel namespace prototype effects. Implement native Linux custody as a new production-owner prototype; old namespace fixture cannot authorize it. No external network, guest root/service/globalinterop changes or arbitrary payload execution are authorized by the existing fixture scope.",
+  "source_pins_renewed": false,
+  "generated_reconciliation": false,
+  "findings_closed": false,
+  "deployed": false,
+  "certified": false
+}

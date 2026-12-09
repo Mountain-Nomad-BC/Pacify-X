@@ -1,0 +1,77 @@
+[
+  {
+    "schema_version": "px.operational-gap-ledger-event/1.0",
+    "sequence": 36373,
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036373",
+    "event_type": "work_checkpoint",
+    "timestamp": "2026-10-30T01:06:55.350952Z",
+    "actor": "codex",
+    "previous_event_sha256": "446de66baf3ac95450db2af53e4f5ca4e232111cfb93d10f2124c980f515a50d",
+    "payload": {
+      "active_gap_id": "PX-OS-1067",
+      "evidence": [
+        {
+          "artifact_sha256": "cb4e3a503b71fb07d2207195968c7641c6eb67ca5bd655aa5edb16be1f4c1823",
+          "artifact_size": 37501,
+          "claim": "Continue handoff repairs; prevent mesh replacement while prior same-task provider ownership remains unsettled.",
+          "reference": "docs/repair/REV1XX_DAY1_FULL_HANDOFF_2026-10-29.md"
+        }
+      ],
+      "learned": "Continue handoff repairs; prevent mesh replacement while prior same-task provider ownership remains unsettled.",
+      "newly_discovered_gap_ids": [],
+      "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+      "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036371",
+      "unresolved_branch_gap_ids": []
+    },
+    "event_sha256": "2fbd0ca9d41c579f42842099c18fffc2a2675e7e74710dc46efc5d5a028dbb5b"
+  },
+  {
+    "schema_version": "px.operational-gap-ledger-event/1.0",
+    "sequence": 36374,
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036374",
+    "event_type": "work_admitted",
+    "timestamp": "2026-10-30T01:06:55.868381Z",
+    "actor": "codex",
+    "previous_event_sha256": "2fbd0ca9d41c579f42842099c18fffc2a2675e7e74710dc46efc5d5a028dbb5b",
+    "payload": {
+      "authority": "User resumes full Day1 handoff; existing repair campaign and Codex host authority.",
+      "checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036373",
+      "effect_scopes": [
+        {
+          "effect": "read",
+          "scope": [
+            "C:/Users/Ben/Documents/bootstrap_project/Pacify-X",
+            "C:/Users/Ben/AppData/Local/Temp/Pacify-X-day1-owned"
+          ]
+        },
+        {
+          "effect": "write",
+          "scope": [
+            "C:/Users/Ben/Documents/bootstrap_project/Pacify-X",
+            "C:/Users/Ben/AppData/Local/Temp/Pacify-X-day1-owned"
+          ]
+        },
+        {
+          "effect": "execute",
+          "scope": [
+            "Bounded mesh task-wide active-owner dispatch fence repair, registered owned causal controller tests and affected section gates, evidence/handoff and preserve inherited source without broad staging; no network, install, service, deletion, generated refresh, full profile, package or certification"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_sha256": "cb4e3a503b71fb07d2207195968c7641c6eb67ca5bd655aa5edb16be1f4c1823",
+          "artifact_size": 37501,
+          "claim": "Continue handoff repairs; prevent mesh replacement while prior same-task provider ownership remains unsettled.",
+          "reference": "docs/repair/REV1XX_DAY1_FULL_HANDOFF_2026-10-29.md"
+        }
+      ],
+      "expected_effect": "Add task-wide mesh active-owner fence; prove cancelled unsettled mesh and single calls cannot be bypassed by new or explicit mesh runs; retain red/green and affected-section evidence.",
+      "expires_utc": "2026-10-30T03:06:52.799657+00:00",
+      "gap_id": "PX-OS-1067",
+      "rollback": "Revert only this disproved source change; preserve inherited work and failed proof; do not change generated projections.",
+      "session_id": "day1-mesh-owner-fence-20261029"
+    },
+    "event_sha256": "636da2b810561008c615421a461a66af37a32d61edd0683261065d9bbfcfd3f4"
+  }
+]

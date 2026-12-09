@@ -1,0 +1,72 @@
+{
+  "claim": "Continue execution: fix two stale native-custody fixture failures and verify enforcement mapping lifecycle; 34 graph/guard/custody, 28 index/driver admission and 44 grant-integrity tests pass. Both actual stale grants independently refuse current source with grant_source_drift. Product source and authority pins unchanged.",
+  "proofs": {
+    "graph-and-guard": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-route-verification\\cleanup-receipts\\process-8dec82e8f95f4c1ab8b4de456d6671b9.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-ulnw2pnz",
+      "log_sha256": "6052ab3967f8740b7d0acbe6095068251ca9bd64ecf8e73302e9a84bf2b8e54d"
+    },
+    "graph-and-guard-repaired": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-route-verification\\cleanup-receipts\\process-473af249e4b34c0dad34ee3ce03fa2f9.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-n0cum1jx",
+      "log_sha256": "08a437342b3f503d33727946bcf117e9b3ba6fb3272e4c243d047d6f4b2d1fb0"
+    },
+    "index-admission": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-route-verification\\cleanup-receipts\\process-13aad9f2fe6840129d23bd1da72e3bd0.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-vvxky809",
+      "log_sha256": "9a06ec9c865242288dc37892edde5142837b7b09dc450a31547ab089c7e05488"
+    },
+    "grant-integrity": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-route-verification\\cleanup-receipts\\process-2e11c1685f094de38782c87b331f08bd.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-lgvfzplp",
+      "log_sha256": "4a061028118172e3f505a4207774a823947d2bcf5a1edd0562c267ce561cfb4e"
+    }
+  },
+  "grant_checks": [
+    {
+      "producer": "scripts/cleanup_python_caches.py",
+      "current_sha256": "b03ff51ddffe5b30ff02b0df67523a550e96af60e38d193f3dc5b46314653631",
+      "recorded_sha256": "fabaa7fd05c0e9863ff6cf8fcd5d2d6925fee083d2ffacd79405a5ef068a1469",
+      "verdict": "grant_source_drift",
+      "grant_activated": false
+    },
+    {
+      "producer": "scripts/inventory/rehash_inventory_partitions.py",
+      "current_sha256": "a01dc6b91a8dcd3f88ccfbf68f0dc72e49afab3db2ca08efc4020c1c569246b7",
+      "recorded_sha256": "3fb78fe5a7fc925d4dc2cb3fb4dface0424274455b4904bf5f1286cfa2ee5cc6",
+      "verdict": "grant_source_drift",
+      "grant_activated": false
+    }
+  ],
+  "source_sha256": {
+    "scripts/generated_dependency_graph.py": "3d7d07b3ead06c5af82c84da8b575c20b0c2c8f84871878f450f6a038cef4a7b",
+    "scripts/build_test_group_index.py": "3358a43e48c956f6af7570c153533969353265ed8bfb36abc71d247b2708afc4",
+    "scripts/regenerate_projections.py": "6e01a93c14ab93458e90d82897762dad21a865bcba04109d9e79eef045bebdea",
+    "runtime/guarded_registry_projection.py": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+    "runtime/output_roots.py": "2ae62f3eae5e2f4930e116233bab39b7d382ac3d551b6989f5e09673f1cf7389",
+    "tests/test_projection_process_custody.py": "6eb7116b98325f20c3106fc9ccfe99bf29d4f2c443814cbc3d23b2538a3e2283"
+  },
+  "pass6_package_sources_unchanged": true,
+  "production_source_changed": false,
+  "authority_updates": 0,
+  "owner_acceptance": false,
+  "approvals_created": 0,
+  "pending_input": "D1 reviewer standard/identity and explicit permission for separate reviewer agents; async question pending, no implicit consent.",
+  "limits": [
+    "These are focused fixture/guard tests, not real commissioned-host operating acceptance.",
+    "No index regenerated, graph published, pin activated or stage advanced.",
+    "The first logging helper attempt had a Windows script-encoding error before execution; corrected UTF-8 helper wrote the result once."
+  ]
+}

@@ -1,0 +1,91 @@
+.F                                                                       [100%]
+================================== FAILURES ===================================
+_____ test_current_release_command_uses_real_job_observer_and_enforcement _____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-dtemhyou/pytest-of-Ben/pytest-0/test_current_release_command_u0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002275508A790>
+
+    @pytest.mark.skipif(__import__('os').name != 'nt',reason='real pre-release Windows Job custody')
+    def test_current_release_command_uses_real_job_observer_and_enforcement(tmp_path, monkeypatch):
+        import sys
+        from types import SimpleNamespace
+        from runtime import release_process_custody as native
+        from runtime.gremlin.composition import compose_gremlin_runtime
+        from tests.test_gremlin_composition import _identity_store
+        from scripts.run_release_candidate import LedgerCampaignGovernance
+        original=native.require_release_host
+        stage, automation, path, effects, calls, authority, gap = _current_realization_fixture(tmp_path,monkeypatch)
+        monkeypatch.setattr(native,'require_release_host',original)
+        store,identity=_identity_store(); hosts=[]
+        def no_recovery(*args):pytest.fail('fixture must never request or claim human recovery approval')
+        verifier=SimpleNamespace(verify=no_recovery)
+        monkeypatch.setattr(native,'resolve_recovery_verifier_from_environment',lambda:verifier)
+        def configured(root,**kwargs):
+            # Only protected credential/configuration resolution is replaced.
+            # Observation, enforcement, enrollment, Job custody and closure are real.
+            host=compose_gremlin_runtime(project_root=root,nanny_authority_id='nanny',
+                recovery_authority_id='fixture-independent-recovery',identity_store=store,runtime_identity=identity,
+                recovery_verifier=kwargs['recovery_verifier'],observers=kwargs['observers'],
+                supervisor_backend=kwargs['supervisor_backend'])
+            hosts.append(host);return host
+        monkeypatch.setattr(native,'load_configured_gremlin_runtime',configured)
+        admitted=LedgerCampaignGovernance(automation,gap).admit('validate')
+        monkeypatch.setenv('PX_RELEASE_ADMISSION_EVENT_ID',admitted['event_id'])
+>       result=native.run_release_command(stage,'validate',[sys.executable,'-B','-m','runtime.cli','validate'],timeout_seconds=60)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_release_stage_owner.py:1441: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+runtime\release_process_custody.py:140: in run_release_command
+    host = require_release_host(root, supervisor_lookup=native_job)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+runtime\release_process_custody.py:22: in require_release_host
+    policy = load_sandbox_policy(root)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+project_root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-dtemhyou/pytest-of-Ben/pytest-0/test_current_release_command_u0/project')
+
+    def load_sandbox_policy(project_root: Path) -> SandboxPolicy | None:
+        """Load and validate the exact workspace policy image, if one is persisted."""
+        root = Path(project_root).resolve(strict=True)
+        target = root / SANDBOX_POLICY_RELATIVE
+        for candidate in (
+            root / ".agentic_engineering_os_px",
+            root / ".agentic_engineering_os_px" / "sandbox",
+            target,
+        ):
+            if candidate.is_symlink():
+                raise SandboxPolicyError("persisted sandbox policy path must not contain symlinks")
+        if not target.exists():
+            return None
+        metadata = target.stat()
+        if not stat.S_ISREG(metadata.st_mode) or metadata.st_size > MAX_SANDBOX_POLICY_BYTES:
+            raise SandboxPolicyError("persisted sandbox policy must be a bounded regular file")
+        resolved_target = target.resolve(strict=True)
+        try:
+            resolved_target.relative_to(root)
+        except ValueError as error:
+            raise SandboxPolicyError("persisted sandbox policy escapes the project root") from error
+        try:
+            with target.open("rb") as stream:
+                raw = stream.read(MAX_SANDBOX_POLICY_BYTES + 1)
+            if len(raw) > MAX_SANDBOX_POLICY_BYTES:
+                raise SandboxPolicyError("persisted sandbox policy exceeds its byte bound")
+            value = json.loads(raw.decode("utf-8"))
+        except SandboxPolicyError:
+            raise
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as error:
+            raise SandboxPolicyError(f"persisted sandbox policy is unreadable: {error}") from error
+        if type(value) is not dict:
+            raise SandboxPolicyError("persisted sandbox policy must be a JSON object")
+        policy = sandbox_policy_from_dict(value)
+        if policy.scope_key != root.as_posix():
+>           raise SandboxPolicyError("persisted sandbox policy belongs to a different project scope")
+E           runtime.isolated_sandbox.SandboxPolicyError: persisted sandbox policy belongs to a different project scope
+
+runtime\isolated_sandbox.py:255: SandboxPolicyError
+=========================== short test summary info ===========================
+FAILED tests/test_release_stage_owner.py::test_current_release_command_uses_real_job_observer_and_enforcement
+1 failed, 1 passed, 60 deselected in 2.73s
+

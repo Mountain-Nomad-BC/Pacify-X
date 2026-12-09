@@ -1,0 +1,60 @@
+{
+  "producer": "scripts/declare_plan_corpus_count_owners.py",
+  "current_sha256": "93b92a787515033ad96ac00bdb3f8ff499e70dcbd35c061e99919b80269d829f",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "93b92a787515033ad96ac00bdb3f8ff499e70dcbd35c061e99919b80269d829f"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "import json"
+  ],
+  "candidate_calls": [
+    {
+      "line": 128,
+      "expression": "INVENTORY.write_text(\n        json.dumps(inventory, indent=2, sort_keys=True) + \"\\n\", encoding=\"utf-8\"\n    )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [
+      "CONFINED_REPOSITORY_ROOT_DESTINATION"
+    ],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance",
+      "evidence"
+    ],
+    "producer": "scripts/declare_plan_corpus_count_owners.py",
+    "unresolved_targets": [
+      {
+        "call": "INVENTORY.write_text",
+        "line": 128,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "INVENTORY"
+      }
+    ],
+    "write_calls": [
+      [
+        128,
+        "INVENTORY.write_text(json.dumps(inventory, indent=2, sort_keys=True) + '\\n', encoding='utf"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__declare_plan_corpus_count_owners",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

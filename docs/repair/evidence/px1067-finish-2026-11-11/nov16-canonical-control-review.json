@@ -1,0 +1,54 @@
+{
+  "recorded_utc": "2026-11-16T20:26:44.412623+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036754",
+  "registered_card": "PX-AUD-095",
+  "source_images": {
+    "runtime/cancellation_scope.py": "207b904ebc8d9d98cb9fcb3db610cbe71c32a0d9433ffdd50815e24fefbf56ad",
+    "runtime/agent_runtime.py": "41afef0aeae36074ab3a177f24e27fc27ebb6bff43b4f2a8d4c3a2dbf21f0482",
+    "tests/test_agent_governed_integration.py": "311d7d2f5ea96f5974a85698b8fa78ba67d62271adad47bd85d832107501700e"
+  },
+  "independent_reviewer": "/root/review_memory_query",
+  "independent_narrow_source_review": "APPROVED, pending current section gates; no card closure or owner acceptance.",
+  "causal_results": {
+    "nov16-canonical-control-red": {
+      "failed": 11,
+      "passed": 12,
+      "cause": "Failed/succeeded/queued/finalizing rejected, terminal preservation/precedence inconsistent."
+    },
+    "nov16-canonical-control-custody-red": {
+      "failed": 2,
+      "passed": 3,
+      "cause": "Actual failed child admitted sibling; actual corrupted signed child head was ignored."
+    }
+  },
+  "final_focused": {
+    "run": "nov16-canonical-control-green",
+    "passed": 128,
+    "tree_closed": true
+  },
+  "semantics": [
+    "Reuse durable RUN_STATES, TERMINAL_STATES and TRANSITIONS.",
+    "One canonical cancel > failed > pause mapping; expired deadline retains existing priority.",
+    "Succeeded, queued and finalizing are passive control inputs. Terminal descendants never resurrect.",
+    "adopt is desired control requiring legal transition adapter. blocked_adoptions explicitly reports impossible failure transitions; paused members never resumed to fail.",
+    "Native group retains running-root guard and sequence-checked request/terminal transitions.",
+    "Unreadable or malformed signed child custody raises and stops execution.",
+    "An admitted member execution that cannot return its receipt halts later sibling dispatch before effect-intent failure settlement."
+  ],
+  "meaningful_group_checks": [
+    "Failed/cancelled/paused child suppression, capacity release, persisted root reopen.",
+    "Corrupted real signed member head fails closed, no sibling dispatch, capacity empty and reopened root failed.",
+    "Successful children continue normally; missing independent attestation is never fabricated."
+  ],
+  "schema_note": "Existing cancellation-scope schema covers membership/as_dict, not resolution; no generated schema/pin reconciliation performed.",
+  "limits": [
+    "No deterministic CAS concurrency test.",
+    "No live installed multi-agent proof.",
+    "Current affected section gates pending after this source change; earlier seven green sections describe preceding source images."
+  ],
+  "owner_packet_unsigned_unapplied": true,
+  "original_128_technical_source_hashes_current": true,
+  "findings_closed": false,
+  "deployed": false,
+  "certified": false
+}

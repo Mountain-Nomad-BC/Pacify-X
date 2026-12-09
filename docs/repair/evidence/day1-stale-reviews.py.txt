@@ -1,0 +1,17 @@
+import json, sys
+sys.path.insert(0,".")
+from pathlib import Path
+import importlib.util
+p=Path(".px/skills/audit-incomplete-implementations/scripts/audit_incomplete.py")
+spec=importlib.util.spec_from_file_location("aip",p); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+r=m.audit(Path(".").resolve(), review_registry=Path("registry/incomplete_finding_reviews.json"))
+print("review_errors:", json.dumps(r.get("errors"), indent=1)[:800])
+reg=json.load(open("registry/incomplete_finding_reviews.json"))
+ids={x["id"] for x in reg["records"]}
+hist={x["id"] for x in reg.get("historical_records",[])}
+current={f["id"] for f in r["findings"]}
+stale=sorted(ids-current)
+print("stale review ids:", len(stale))
+for s in stale:
+    rec=next(x for x in reg["records"] if x["id"]==s)
+    print(" ", s, rec["path"], rec["line"], rec["rule"], "|", rec["classification"], "| in_historical:", s in hist)

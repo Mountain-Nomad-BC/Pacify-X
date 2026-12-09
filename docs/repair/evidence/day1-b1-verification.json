@@ -1,0 +1,89 @@
+{
+ "candidates": 7,
+ "owner": "runtime/guarded_registry_projection.py",
+ "owner_defines_function": true,
+ "owner_sha256": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+ "qualifying": 7,
+ "qualifying_paths": [
+  "scripts/build_artifact_reachability.py",
+  "scripts/build_cognitive_index.py",
+  "scripts/build_historical_external_references.py",
+  "scripts/build_provider_route_index.py",
+  "scripts/build_python_surface_ownership.py",
+  "scripts/build_registry_envelope_inventory.py",
+  "scripts/build_test_group_index.py"
+ ],
+ "rejected": [],
+ "rows": [
+  {
+   "direct_effects": [],
+   "direct_filesystem_mutation": false,
+   "imports_publication": true,
+   "path": "scripts/build_artifact_reachability.py",
+   "publication_call_lines": [
+    21
+   ],
+   "source_sha256": "a1d905a0d884affa295948508d753ed231fc91a911d97d58da17412005698b76"
+  },
+  {
+   "direct_effects": [],
+   "direct_filesystem_mutation": false,
+   "imports_publication": true,
+   "path": "scripts/build_cognitive_index.py",
+   "publication_call_lines": [
+    62
+   ],
+   "source_sha256": "3afd648f95c5c8d4e85fb7149f83bc00069f4e5ca46febcb5e6414b3cd6fb291"
+  },
+  {
+   "direct_effects": [],
+   "direct_filesystem_mutation": false,
+   "imports_publication": true,
+   "path": "scripts/build_historical_external_references.py",
+   "publication_call_lines": [
+    31
+   ],
+   "source_sha256": "fb583ff40ff155c728af7c685a524fd44d17b7a057bdc8a0162457a686930d27"
+  },
+  {
+   "direct_effects": [],
+   "direct_filesystem_mutation": false,
+   "imports_publication": true,
+   "path": "scripts/build_provider_route_index.py",
+   "publication_call_lines": [
+    22
+   ],
+   "source_sha256": "3d227a9b80adc93ce8581bc035a1bccb62acfe7b2feb747ba4cf08f0b14ba818"
+  },
+  {
+   "direct_effects": [],
+   "direct_filesystem_mutation": false,
+   "imports_publication": true,
+   "path": "scripts/build_python_surface_ownership.py",
+   "publication_call_lines": [
+    34
+   ],
+   "source_sha256": "e8203fa077667e01345d396e436d98b10f9c86c0c835963f98c11596b9975bd1"
+  },
+  {
+   "direct_effects": [],
+   "direct_filesystem_mutation": false,
+   "imports_publication": true,
+   "path": "scripts/build_registry_envelope_inventory.py",
+   "publication_call_lines": [
+    459
+   ],
+   "source_sha256": "ad54d8bc0b703b1adbd11ba61accda868d584c97dbdc3dd78ee7aab30638ef58"
+  },
+  {
+   "direct_effects": [],
+   "direct_filesystem_mutation": false,
+   "imports_publication": true,
+   "path": "scripts/build_test_group_index.py",
+   "publication_call_lines": [
+    25
+   ],
+   "source_sha256": "3358a43e48c956f6af7570c153533969353265ed8bfb36abc71d247b2708afc4"
+  }
+ ]
+}

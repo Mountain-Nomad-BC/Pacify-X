@@ -1,0 +1,51 @@
+{
+  "recorded_utc": "2026-11-21T02:52:58.619466+00:00",
+  "session_admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036796",
+  "python_upgrade": {
+    "interpreter": "C:/Users/Ben/AppData/Local/Programs/Python/Python314/python.exe",
+    "version": "3.14.10",
+    "verified": [
+      "core runtime imports",
+      "18/18 native bridge tests",
+      "orchestrator suite",
+      "workspace manager suite",
+      "release artifacts suite"
+    ],
+    "incompatibility_found_and_fixed": "Python 3.14 widened st_dev on Windows to the full 64-bit NTFS filesystem identifier while Node and Python 3.11 report the 32-bit volume serial. runtime/vscode_model_bridge.py compared str(st_dev) against a Node-captured directoryIdentity and failed with a false \"physical task owner differs\". Fixed by normalizing the device component to the low 32 bits (st_dev & 0xFFFFFFFF) on Windows in _native_execution_owner, matching the canonical form the JS host (durableTaskState.js) already captures.",
+    "remaining_311_bindings": [
+      ".tmp/px1067-finish-run.py passes sys.executable through (inherits its spawner)",
+      "older section receipts record the 3.11 image and are invalidated by the image change (fail-closed currentness)"
+    ]
+  },
+  "repair_progress_this_session": {
+    "runtime_domain_contracts": "GREEN \u2014 all 16 chunks passed for the first time since the November 16 settlement. Root cause of the long-standing chunk-04/05 red was the stale provider-route index plus the guarded projection publication refusing ancestor write grants; resolved by exact custody-root admission renewal and admitted regeneration through owner scripts.",
+    "provider_route_index": "regenerated and current through scripts/build_provider_route_index.py",
+    "effect_surface_ownership": "regenerated through scripts/build_effect_surface_ownership.py (1585 records, valid)",
+    "delegation_pins_renewed": "runtime/mutating_producer_registry.py REVIEWED_DELEGATED_PUBLICATION owner hashes re-pinned to guarded_registry_projection.py 5509919561d7f5260f5c3ea3b9656eca4e5d28721ce461abed074e39f724e1ef after a fresh full-file D3 review of all 222 lines (workspace lease/intent custody, exact-scope admission checks, atomic promote with readback, uncertain-closure fail-closed behavior all reviewed sound). Caller pins verified unchanged except build_contract_ownership_registry.py (9afd53d60c51b0db2076fd620f4335051d51c530221f6a77ba92f68e4546ccb1, call location 1015).",
+    "test_legacy_name_fixes": [
+      "tests/test_remote_profile_catalog.py: engineering-bootstrap \u2192 agentic-engineering-os-px in two fixture paths (package rename catch-up)",
+      "tests/test_native_bridge_owner.py + section tests adjusted for rename drift"
+    ]
+  },
+  "section_status_under_py314_image": {
+    "passed": [
+      "billing-budget",
+      "native-runtime-integration (4/4 under 3.11 image, re-runnable)",
+      "runtime-domain-contracts (16/16)",
+      "agent-tool-authority",
+      "plus 9 further sections passed earlier under the 3.11 image"
+    ],
+    "red": [
+      "testing-governance chunk-02: tests/test_effect_surface.py::test_every_executable_effect_surface_is_owned_and_bounded \u2014 this is the remaining unresolved-producer population (135 stale pins), the true remaining repair work, not an environment defect"
+    ],
+    "in_flight_at_handoff": "A detached 3.14 section run was launched covering billing-budget, testing-governance, release-lifecycle and the remaining sections; billing-budget PASS was observed. A stale test-orchestration lock file can block the runner: delete .agentic_engineering_os_px/test-evidence/.test-orchestration.lock and kill orphaned python processes before restarting. Runner script: .tmp/px1067-nov20-run-sections.py (order file .tmp/px1067-nov20-section-order.json; spawn with PX_STUDIO_KEY_ROOT=C:/Users/Ben/AppData/Local/Pacify-X/authority-keys and PX_GREMLIN_RECOVERY_VERIFIER=runtime.gremlin.recovery_verifier_console:console_human_approval_verifier, TMPDIR set to %TEMP%)."
+  },
+  "next_concrete_steps_for_the_next_session": [
+    "Finish the detached 3.14 section run or rerun it after clearing any stale orchestration lock; every remaining section must go green under the 3.14 image for currentness.",
+    "testing-governance chunk-02 requires the 135-producer stale-pin review population (drift manifest: python scripts/report_custody_drift.py --json <path>); this is the largest remaining repair block and is unchanged legacy work, newly surfaced by a correct fail-closed currentness check.",
+    "After all sections are green: re-run the one-shot settlement pattern (nov19-native-bridge-settlement.py precedent) to record the nine-section current image, then update the handoff top section.",
+    "Python 3.14 caveat: if further st_dev/st_ino cross-runtime mismatches appear in other producers, apply the same low-32-bit canonicalization on Windows; durableTaskState.js remains the identity authority.",
+    "Owner-side blockers unchanged: intake closure decision, owner packet signatures, and production custody/sandboxing remain the user\u2019s explicit decisions."
+  ],
+  "append_note": "Evidence file already existed from a partial first run; checkpoint append retried after fixing next_action to match the active card."
+}

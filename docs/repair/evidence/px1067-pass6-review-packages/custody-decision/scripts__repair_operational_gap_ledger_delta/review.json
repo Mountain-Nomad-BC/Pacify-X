@@ -1,0 +1,45 @@
+{
+  "producer": "scripts/repair_operational_gap_ledger_delta.py",
+  "current_sha256": "62d4e35743b9a2a144d5311b8723bfa4b6f7429e3ade133ea447e3e79f889e08",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": null,
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "from runtime.confined_output import confined_path",
+    "from runtime.operational_gap_ledger import DELTA_DIRECTORY_RELATIVE",
+    "from runtime.secure_publish import atomic_write_bytes",
+    "import hashlib",
+    "import json",
+    "import sys"
+  ],
+  "candidate_calls": [
+    {
+      "line": 88,
+      "expression": "delta_path_str.replace(\"\\\\\", \"/\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 120,
+      "expression": "jsonl_path.open(\"r\", encoding=\"utf-8\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 163,
+      "expression": "atomic_write_bytes(delta_path, delta_bytes)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__repair_operational_gap_ledger_delta",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

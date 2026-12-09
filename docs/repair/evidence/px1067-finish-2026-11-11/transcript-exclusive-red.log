@@ -1,0 +1,71 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_ test_transcript_publication_preserves_a_concurrently_created_file[records] __
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-n2_58kh0/pytest-of-Ben/pytest-0/test_transcript_publication_pr0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001956CDAAE10>
+operation = 'records'
+
+    @pytest.mark.parametrize("operation", ["records", "export"])
+    def test_transcript_publication_preserves_a_concurrently_created_file(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, operation: str
+    ) -> None:
+        run, source = _run(tmp_path)
+        if operation == "export":
+            write_canonical_records(ROOT, run, [_record(source)], apply=True)
+            target = tmp_path / "summary.csv"
+        else:
+            target = run / "data" / "records.jsonl"
+        original_exists = Path.exists
+        raced = False
+    
+        def concurrent_create(path: Path) -> bool:
+            nonlocal raced
+            if path == target and not raced:
+                raced = True
+                path.write_bytes(b"concurrent retained evidence\n")
+                return False
+            return original_exists(path)
+    
+        monkeypatch.setattr(Path, "exists", concurrent_create)
+>       with pytest.raises(FileExistsError):
+E       Failed: DID NOT RAISE FileExistsError
+
+tests\test_transcript_analysis.py:295: Failed
+__ test_transcript_publication_preserves_a_concurrently_created_file[export] __
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-n2_58kh0/pytest-of-Ben/pytest-0/test_transcript_publication_pr1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001956CB78750>
+operation = 'export'
+
+    @pytest.mark.parametrize("operation", ["records", "export"])
+    def test_transcript_publication_preserves_a_concurrently_created_file(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, operation: str
+    ) -> None:
+        run, source = _run(tmp_path)
+        if operation == "export":
+            write_canonical_records(ROOT, run, [_record(source)], apply=True)
+            target = tmp_path / "summary.csv"
+        else:
+            target = run / "data" / "records.jsonl"
+        original_exists = Path.exists
+        raced = False
+    
+        def concurrent_create(path: Path) -> bool:
+            nonlocal raced
+            if path == target and not raced:
+                raced = True
+                path.write_bytes(b"concurrent retained evidence\n")
+                return False
+            return original_exists(path)
+    
+        monkeypatch.setattr(Path, "exists", concurrent_create)
+>       with pytest.raises(FileExistsError):
+E       Failed: DID NOT RAISE FileExistsError
+
+tests\test_transcript_analysis.py:295: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_transcript_analysis.py::test_transcript_publication_preserves_a_concurrently_created_file[records]
+FAILED tests/test_transcript_analysis.py::test_transcript_publication_preserves_a_concurrently_created_file[export]
+2 failed, 15 deselected in 0.30s
+

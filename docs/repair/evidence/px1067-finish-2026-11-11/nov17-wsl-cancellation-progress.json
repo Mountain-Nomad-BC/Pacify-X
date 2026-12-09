@@ -1,0 +1,91 @@
+{
+  "recorded_utc": "2026-11-17T07:44:14.206602+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036760",
+  "predecessor_checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036763",
+  "runs": {
+    "nov17-wsl-wrapper-cancellation-prototype": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-wsl-wrapper-cancellation-prototype.json",
+      "sha256": "eefd642da7bd04e76ec77d9deffefe34f3c8afd8dcf063bbed3228afc49bf297"
+    },
+    "nov17-wsl-wrapper-cancellation-prototype2": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-wsl-wrapper-cancellation-prototype2.json",
+      "sha256": "400bdf896202a9e06b92c5b8a1a6b116d479ed75ff682079a5c3fb693fa1c455"
+    },
+    "nov17-wsl-wrapper-namespace-cancellation-prototype": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-wsl-wrapper-namespace-cancellation-prototype.json",
+      "sha256": "b5eea80f276fc0940092b0a66a2e045944bdaf6614a3ff5b470e9613c6c6ce28"
+    },
+    "nov17-wrapper-failure-reconciliation": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-wrapper-failure-reconciliation.json",
+      "sha256": "44330d3e6f4508cd02fb1e2a47479035034967c12690748f7e9b073805c638b1"
+    },
+    "nov17-wrapper-writer-state": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-wrapper-writer-state.json",
+      "sha256": "5a903477e1db6daa4b663eb22434b200944424121414c95dac20206b48fbb4eb"
+    },
+    "nov17-wsl-self-pid-view": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-wsl-self-pid-view.json",
+      "sha256": "0b3131894877c39e2b9edc3d5bd7f74b708cf411c28bce633c99712799092e3d"
+    },
+    "nov17-wsl-wrapper-namespace-cancellation-prototype2": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-wsl-wrapper-namespace-cancellation-prototype2.json",
+      "sha256": "afb0786439582748c7f498ac2bcd32a4dad547de1c809067c9d4ca0a2874145e"
+    },
+    "nov17-wsl-wrapper-namespace-cancellation-prototype3": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-wsl-wrapper-namespace-cancellation-prototype3.json",
+      "sha256": "bbb5b65bf5bb79cd740cf6e2f58ff8234bc1f3345c2b9464e105d90715a92953"
+    },
+    "nov17-wsl-wrapper-namespace-cancellation-prototype4": {
+      "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov17-wsl-wrapper-namespace-cancellation-prototype4.json",
+      "sha256": "01e36204908f3f984367711dae8ea6a379898d69ddaf5b018b064221c22f7cd5"
+    }
+  },
+  "verified_claims": [
+    "Independent guest observer retained writer pidfd before host cancellation and observed SIGHUP/reaping without cleanup in simple probe. Original -9 predicate false retained unchanged.",
+    "Integrated V2 and identity-hardened V4: distinct Windows Jobs, cancel writer only, independently observe writer SIGHUP/reaping, kill only owned launcher, prove init/orphan SIGKILL and reaping with retained pidfds.",
+    "V4 checks own getpid/procself PID, boot/start, pid/user/mount namespace consistency and pidfd fdinfo; success controls experiment exit separately from closure.",
+    "Owned Windows process trees and host threads closed/joined. No production source changed."
+  ],
+  "independent_review": {
+    "reviewers": [
+      "/root/review_memory_query",
+      "/root/review_deployment_path"
+    ],
+    "result": "Narrow simple probe and integrated V4 facts supported. No production custody or restart approval."
+  },
+  "retained_failures": [
+    "Initial zero grace refused before process creation; workspace settled failed/retained.",
+    "Combined V1 pidfd readiness preceded available EXIT field; runner failed closed. Original observer handles lost. Exact original guest custody remains UNRESOLVED.",
+    "Follow-up numeric PID absence check FAILED; later same boot but different PID namespace invalidates retrospective numeric identity reconciliation. Current PID437 was an unrelated task; no signals sent to it. Its broad status read was unnecessary for identity matching and supplies no closure proof.",
+    "V3 inaccessible /proc/1/ns/pid refused before fixture-child creation; natural exceptions/empty ledger independently reviewed and workspace settled failed/retained. No elevation attempted."
+  ],
+  "active_retained_fences": {
+    "px1067-finish-resources.json": [],
+    "px1067-native-prerequisites-resources.json": [],
+    "px1067-wrapper-writer-resources.json": [
+      {
+        "resource_id": "path-cd1685247e89486caf511ab35751e605",
+        "resource_type": "path",
+        "run_id": "nov17-wsl-wrapper-namespace-cancellation-prototype",
+        "path": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-9pblkhzh",
+        "run_state": "recoverable",
+        "retained_reason": "UNRESOLVED guest writer custody; Windows wrapper closure insufficient"
+      }
+    ],
+    "px1067-wrapper-observer-resources.json": []
+  },
+  "old_ambiguous_fence_settled": false,
+  "limitations": [
+    "Trusted fixed-fixture file handshakes are not authenticated production control",
+    "No stdin EOF, forced host death, heartbeat expiry or arbitrary payload claim",
+    "No restart recovery, exhaustive creation-race or broker/root/network isolation proof",
+    "Earlier ambiguous original namespace custody fence prevents complete closure/certification"
+  ],
+  "next_action": "Design and exercise a retained independent guest guardian with restart-safe namespace/process custody; keep ambiguous original fixture fenced. Complete confinement and production integration before release.",
+  "production_processes_active": false,
+  "unresolved": 112,
+  "intake_open": true,
+  "owner_packet_unsigned_unapplied": true,
+  "deployed": false,
+  "certified": false
+}

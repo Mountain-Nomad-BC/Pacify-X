@@ -1,0 +1,828 @@
+[
+ {
+  "path": "runtime/agent_fleet_controls.py",
+  "sites": 3,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/agent_handoff.py",
+  "sites": 3,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/agent_runtime.py",
+  "sites": 6,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/airllm_runtime.py",
+  "sites": 1,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/capability_routing.py",
+  "sites": 1,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/capability_scheduler.py",
+  "sites": 1,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/cli.py",
+  "sites": 2,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/cognitive_assurance.py",
+  "sites": 3,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/completion_controls.py",
+  "sites": 2,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/contracts.py",
+  "sites": 3,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/coverage_assurance.py",
+  "sites": 1,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/event_ledger.py",
+  "sites": 11,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/evidence_custody.py",
+  "sites": 18,
+  "destructive": 2,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/execution_placement.py",
+  "sites": 8,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/gremlin/admin.py",
+  "sites": 2,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/gremlin/containment.py",
+  "sites": 4,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/gremlin/recovery_verifier_console.py",
+  "sites": 1,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/isolated_sandbox.py",
+  "sites": 1,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/knowledge_foundry.py",
+  "sites": 5,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/knowledge_refinery.py",
+  "sites": 3,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/librarian_answer.py",
+  "sites": 1,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/llama_cpp_capabilities.py",
+  "sites": 3,
+  "destructive": 0,
+  "process": 1,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/member_execution.py",
+  "sites": 1,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/memory_broker.py",
+  "sites": 1,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/memory_intelligence.py",
+  "sites": 5,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/memory_vault.py",
+  "sites": 12,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/model_protocol_translate.py",
+  "sites": 2,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/nsai_knowledge.py",
+  "sites": 1,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/operational_event_bus.py",
+  "sites": 3,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/operational_gap_ledger.py",
+  "sites": 29,
+  "destructive": 2,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/personal_record_store.py",
+  "sites": 3,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/plan_registry.py",
+  "sites": 44,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/process_supervisor.py",
+  "sites": 8,
+  "destructive": 0,
+  "process": 2,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/project_control_plane.py",
+  "sites": 30,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/project_intelligence.py",
+  "sites": 25,
+  "destructive": 0,
+  "process": 1,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/project_revision_succession.py",
+  "sites": 7,
+  "destructive": 0,
+  "process": 1,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/provider_certification.py",
+  "sites": 5,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/provider_gateway.py",
+  "sites": 7,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/recovery.py",
+  "sites": 1,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/release_artifacts.py",
+  "sites": 6,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/release_campaign.py",
+  "sites": 17,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/release_certification.py",
+  "sites": 16,
+  "destructive": 0,
+  "process": 2,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/release_preflight.py",
+  "sites": 7,
+  "destructive": 0,
+  "process": 1,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/release_repository_context.py",
+  "sites": 2,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/remote_provider_profiles.py",
+  "sites": 1,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/remote_service_protocols.py",
+  "sites": 1,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/retrieval_generation.py",
+  "sites": 4,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/secure_publish.py",
+  "sites": 10,
+  "destructive": 1,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/semantic_authored_sources.py",
+  "sites": 1,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/semantic_entity.py",
+  "sites": 7,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/semantic_prefreeze_census.py",
+  "sites": 2,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/semantic_surfaces.py",
+  "sites": 4,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/session_context_guard.py",
+  "sites": 1,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/skill_studio.py",
+  "sites": 28,
+  "destructive": 3,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/source_boundary.py",
+  "sites": 2,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/source_freeze.py",
+  "sites": 5,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/studio_api.py",
+  "sites": 3,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/studio_models.py",
+  "sites": 12,
+  "destructive": 2,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/studio_worker_launch.py",
+  "sites": 2,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/test_profiles.py",
+  "sites": 25,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/test_runner.py",
+  "sites": 3,
+  "destructive": 0,
+  "process": 1,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/tie_experience.py",
+  "sites": 5,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/tool_intake.py",
+  "sites": 3,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/transcript_analysis.py",
+  "sites": 11,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/trusted_evidence.py",
+  "sites": 7,
+  "destructive": 0,
+  "process": 2,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/usage_memory.py",
+  "sites": 8,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/verification_inputs.py",
+  "sites": 1,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/vscode_model_bridge.py",
+  "sites": 6,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/workflow_studio.py",
+  "sites": 7,
+  "destructive": 0,
+  "process": 1,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/workspace_manager.py",
+  "sites": 37,
+  "destructive": 1,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/world_state.py",
+  "sites": 2,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "runtime/yaml_subject_files.py",
+  "sites": 4,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "scripts/archive_project_map_history.py",
+  "sites": 9,
+  "destructive": 2,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "scripts/benchmark_local_models.py",
+  "sites": 6,
+  "destructive": 1,
+  "process": 2,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "scripts/bootstrap_usage_memory.py",
+  "sites": 3,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "scripts/build_artifact_reachability.py",
+  "sites": 1,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "scripts/build_cognitive_index.py",
+  "sites": 1,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "scripts/build_historical_external_references.py",
+  "sites": 1,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "scripts/build_provider_route_index.py",
+  "sites": 1,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "scripts/build_python_surface_ownership.py",
+  "sites": 1,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "scripts/build_registry_envelope_inventory.py",
+  "sites": 1,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "scripts/build_release_successor_configs.py",
+  "sites": 6,
+  "destructive": 1,
+  "process": 1,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "scripts/build_test_group_index.py",
+  "sites": 1,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "scripts/certify_local_model_profiles.py",
+  "sites": 4,
+  "destructive": 1,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "scripts/clean_source_export.py",
+  "sites": 18,
+  "destructive": 0,
+  "process": 2,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "scripts/close_out_gap_dispositions.py",
+  "sites": 1,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "scripts/inventory_repair_reconciliation.py",
+  "sites": 5,
+  "destructive": 0,
+  "process": 1,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "scripts/pre_candidate_hygiene.py",
+  "sites": 10,
+  "destructive": 0,
+  "process": 1,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "scripts/probe_native_job_containment.py",
+  "sites": 5,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "scripts/record_custody_correction.py",
+  "sites": 2,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "scripts/record_gap_0008_provenance.py",
+  "sites": 1,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "scripts/record_gap_completion_evidence.py",
+  "sites": 1,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "scripts/record_gap_completion_evidence_2.py",
+  "sites": 1,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "scripts/record_gap_dispositions.py",
+  "sites": 1,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "scripts/regenerate_projections.py",
+  "sites": 1,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "scripts/rollout/compare_trees.py",
+  "sites": 2,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "scripts/rollout/integration_plan.py",
+  "sites": 2,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "scripts/run_installed_operational_owner.py",
+  "sites": 13,
+  "destructive": 1,
+  "process": 2,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "scripts/run_release_candidate.py",
+  "sites": 12,
+  "destructive": 0,
+  "process": 3,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "scripts/run_release_stage_owner.py",
+  "sites": 21,
+  "destructive": 1,
+  "process": 9,
+  "network": 1,
+  "policy_obligations": [
+   "network_effect"
+  ]
+ },
+ {
+  "path": "scripts/split_gap_0010.py",
+  "sites": 1,
+  "destructive": 0,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "scripts/validate_certification_pipeline.py",
+  "sites": 2,
+  "destructive": 0,
+  "process": 1,
+  "network": 0,
+  "policy_obligations": []
+ },
+ {
+  "path": "scripts/verify_release_publication.py",
+  "sites": 7,
+  "destructive": 2,
+  "process": 0,
+  "network": 0,
+  "policy_obligations": []
+ }
+]

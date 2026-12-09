@@ -1,0 +1,95 @@
+{
+  "recorded_utc": "2026-11-16T14:55:22.162086+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036751",
+  "source_images": {
+    "runtime/cancellation_scope.py": "f7dec1d87fdc18e102d68282e8cb10f7d354c04809f88e3efd17f1bc4a46d99e",
+    "runtime/agent_runtime.py": "f7371a92e865937daf3ec950961c7d17054fdf3fc7fbec54c9bb14153db24249",
+    "runtime/tool_intake.py": "c7020596fd9e41bda0ed9930db009cb066509a557698cc09e66411ddec38a26e",
+    "tests/test_agent_governed_integration.py": "9c16d9352a95cd23adfbd9554c1abb48a31f35ec189351a21049ce772cd99112",
+    "tests/test_tool_intake.py": "def68e7f49908994c68071c3b7abf6ef304ef5381ff55dbccd2950f77b58708d",
+    "registry/test_profiles.json": "d68207b76593b360bd0b38d524eca3c78f3929796d4c9749627aae565af915dc"
+  },
+  "component_repairs": [
+    "PX-AUD-095 stable paused/cancelled children propagate to group root using legal two-step CAS transitions; sibling dispatch stops and capacity releases.",
+    "PX-AUD-047 caller isolation assertions refused before scanner execution or public inventory. Explicit network allowance remains supported without isolation claims."
+  ],
+  "causal_runs": {
+    "nov16-stable-child-control-red": {
+      "failed": 5,
+      "passed": 8
+    },
+    "nov16-stable-child-control-green": {
+      "failed": 2,
+      "passed": 59,
+      "note": "Intermediate fix exposed illegal direct terminal transitions; repaired."
+    },
+    "nov16-scanner-isolation-red": {
+      "failed": 13,
+      "passed": 1
+    }
+  },
+  "final_focused": {
+    "run": "nov16-control-and-scanner-green",
+    "passed": 83,
+    "tree_closed": true
+  },
+  "independent_reviews": {
+    "reviewer": "/root/review_memory_query",
+    "approved": "Narrow 095 and scanner refusal deltas; no full card acceptance.",
+    "limits": [
+      "Concurrent CAS behavior source-reviewed, no deterministic race test.",
+      "No positive native network isolation backend."
+    ]
+  },
+  "custody": {
+    "completed": true,
+    "report": "nov16-preserved-evidence-relocation2.json",
+    "process_proof": "nov16-preserved-evidence-custody2.json",
+    "tree_closed": true,
+    "matching_full_tree_snapshots": 3,
+    "tree_sha256": "2b0520ebaee132e47341c14c354d169a8460775b218c1f12b5879ffc4ce75bac",
+    "entries": 479307,
+    "files": 395059,
+    "directories_links": 84248,
+    "original_settings_restored": true,
+    "settings_proof": "nov16-preserved-evidence-settings-restore2.json",
+    "bytes_changed_or_deleted": false
+  },
+  "source_export": {
+    "run": "nov16-source-export-after-custody",
+    "passed": 3,
+    "failed": 1,
+    "remaining": "Current archive capture exceeds120s deadline; inventory diagnosis fast1.53s for14899 files313085420bytes. Diagnosis ongoing."
+  },
+  "technical_review_rows_updated": [
+    "runtime/tool_intake.py",
+    "runtime/agent_runtime.py"
+  ],
+  "original_128_source_hashes_current": true,
+  "required_changed_sections_pending": [
+    "hardware-routing",
+    "host-containment",
+    "release-lifecycle",
+    "testing-governance",
+    "studio-memory-graph",
+    "runtime-domain-contracts",
+    "model-group-execution",
+    "secure-persistence",
+    "event-integrity"
+  ],
+  "campaign": {
+    "phase": "repair",
+    "intake_open": true,
+    "unresolved": 112
+  },
+  "owner_packet_unsigned_unapplied": true,
+  "remaining": [
+    "Native pool fresh factory/restart coordination defect retained in independent native-pool-reopen evidence.",
+    "Native Windows/Linux operational custody, effective sandbox, provider interruption and live memory/mesh wiring.",
+    "Owner exact delegation acceptance, remaining campaign criteria and explicit intake closure before ordered release stages."
+  ],
+  "findings_closed": false,
+  "generated_reconciliation": false,
+  "deployed": false,
+  "certified": false
+}

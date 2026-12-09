@@ -1,0 +1,129 @@
+{
+ "generated_utc": "2026-11-05",
+ "head": "33edd1ec",
+ "limits": [
+  "No pin refreshed, no registry published, no projection regenerated.",
+  "The gate remains invalid and is reported as invalid.",
+  "No producer gained a resolution; the change removed a false positive."
+ ],
+ "priority_1_never_audited": {
+  "action": "No classification was added. A is a predicate gap worth fixing; B and D need custody decisions. Recorded for D2.",
+  "classification": {
+   "scripts/archive_committed_wal.py": "D \u2014 durable application-owned state. Writes into the WAL journal root (`.agentic_engineering_os_px/operation-bus/wal/archives`).",
+   "scripts/audit_source_archive.py": "B \u2014 self-created temporary output. Writes only inside a ResourceManager-owned workspace (`create_workspace`), which owns the lifecycle.",
+   "scripts/benchmark_model_routes.py": "A \u2014 caller-directed output. Writes only to `args.output`, a required CLI parameter. The predicate missed it because the destination flows through `_atomic_write(path, text)` rather than being written inline."
+  },
+  "producers": [
+   {
+    "effects": [
+     "filesystem_mutation"
+    ],
+    "produced_destinations": [
+     "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+    ],
+    "producer": "scripts/archive_committed_wal.py",
+    "verdict": "rejected by the declared-output-target predicate"
+   },
+   {
+    "effects": [
+     "filesystem_mutation"
+    ],
+    "produced_destinations": [],
+    "producer": "scripts/audit_source_archive.py",
+    "verdict": "rejected by the declared-output-target predicate"
+   },
+   {
+    "effects": [
+     "filesystem_mutation"
+    ],
+    "produced_destinations": [
+     "path.parent"
+    ],
+    "producer": "scripts/benchmark_model_routes.py",
+    "verdict": "rejected by the declared-output-target predicate"
+   }
+  ]
+ },
+ "priority_2_foundational": {
+  "action": "Corrected the recognizer with a narrow comprehension-provenance proof. The module is no longer a producer at all.",
+  "finding": "runtime/declared_output_target.py had two effect records, both false positives: `value.lstrip('-').replace('-', '_')` on a `for` loop variable and `options[-1].lstrip('-').replace('-', '_')` on a list-comprehension element. Both are string operations on CLI option names. The module classifies; it never writes.",
+  "producers": [
+   {
+    "effects": [
+     "filesystem_mutation"
+    ],
+    "produced_destinations": [
+     "CONFINED_REPOSITORY_ROOT_DESTINATION"
+    ],
+    "producer": "runtime/secure_publish.py"
+   },
+   {
+    "effects": [
+     "filesystem_mutation"
+    ],
+    "produced_destinations": [
+     "CONFINED_REPOSITORY_ROOT_DESTINATION"
+    ],
+    "producer": "runtime/confined_output.py"
+   },
+   {
+    "effects": [
+     "filesystem_mutation"
+    ],
+    "produced_destinations": [],
+    "producer": "runtime/declared_output_target.py"
+   }
+  ],
+  "remaining": "runtime/secure_publish.py and runtime/confined_output.py still have no reviewed custody entry. They are the owners other producers delegate to, so this remains the highest-value custody gap."
+ },
+ "repairs": [
+  {
+   "change": "Added `_str_loop_variable` and `_str_list_subscript` to `_pure_string_replace_resolver`. Both require the comprehension to be filtered by `isinstance(..., ast.Constant) and type(...) is str`; an unfiltered comprehension or an arbitrary iterable refutes the proof.",
+   "defect": "Two `str.replace` calls on CLI option names were counted as filesystem mutations, making runtime/declared_output_target.py a mutating producer.",
+   "effect": "1 producer removed; effects 1652 -> 1650; findings 315 -> 314",
+   "id": "P4-1",
+   "invariant": "A `replace` is a string operation when its receiver is provably a str: a `for` loop variable over a list comprehension filtered to string-valued ast.Constant elements, or a subscript of such a list.",
+   "tests": "tests/test_string_provenance_from_comprehensions.py (9 tests)"
+  }
+ ],
+ "schema_version": "px.px1067-pass4-completion/1.0",
+ "source_sha256": {
+  "runtime/declared_output_target.py": "9457de0250e1e456a167b655c22684a6e607bdc6027fe882f05b20be1942c649",
+  "runtime/effect_surface.py": "af3b64b1c2da4000484b84f88249413d568f0be79dfaebd757b2015929d21b75"
+ },
+ "verification": {
+  "census_after": {
+   "effect_records": 1650,
+   "gate_findings": 314,
+   "gate_valid": false,
+   "mutating_producers": 372,
+   "producers_any_effect": 376,
+   "resolved": 241,
+   "unresolved": 131
+  },
+  "census_before": {
+   "effect_records": 1652,
+   "gate_findings": 315,
+   "gate_valid": false,
+   "mutating_producers": 373,
+   "producers_any_effect": 377,
+   "resolved": 241,
+   "unresolved": 132
+  },
+  "delta_attribution": {
+   "note": "Every delta is attributable to the single recognizer correction. No producer gained a resolution, so no approval was implied.",
+   "producers_added": [],
+   "producers_removed": [
+    "runtime/declared_output_target.py"
+   ],
+   "resolved_gained": [],
+   "resolved_lost": [],
+   "unresolved_removed": [
+    "runtime/declared_output_target.py"
+   ]
+  },
+  "gate_findings": 314,
+  "gate_valid": false,
+  "tests": "163 passed, 1 failed (the gate test that must stay red)"
+ }
+}

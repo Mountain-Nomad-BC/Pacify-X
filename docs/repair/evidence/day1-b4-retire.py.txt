@@ -1,0 +1,92 @@
+"""B4: additive retirement of the five verified stale reviews (Option 2).
+
+Follows the registry's own established convention, taken from its two existing historical
+records: the record moves to `historical_records` with its identity, path, line, rule,
+classification and rationale preserved verbatim, plus `owner`, `review_condition` and a
+`retired_reason`.
+
+Retirement is NOT approval. No review is written, no verdict is transferred, and the three
+affected sites become correctly unreviewed because no finding with these IDs exists any more.
+
+Run:  .venv-repair\\Scripts\\python.exe docs/repair/evidence/day1-b4-retire.py.txt
+"""
+from __future__ import annotations
+
+import json
+import shutil
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd().resolve()
+sys.path.insert(0, str(ROOT))
+EVIDENCE = ROOT / "docs/repair/evidence"
+REVIEWS = ROOT / "registry/incomplete_finding_reviews.json"
+BACKUP = EVIDENCE / "day1-b4-registry-backup.json"
+
+# The five, verified stale in day1-b4-precheck.json, with the reason each is retired.
+STALE = {
+    "8d51001e7fb188a71f61": ("relocated", "The reviewed body no longer exists at this path: "
+                             "px/py_cert/scripts/run_release_stage_owner.py is a 16-line "
+                             "compatibility shim and has no line 481."),
+    "e356fa8e9a2aeb263e98": ("relocated", "The reviewed body no longer exists at this path: "
+                             "the same 16-line compatibility shim has no line 482."),
+    "6ab059c47ec859a87ce6": ("relocated", "The reviewed body no longer exists at this path: "
+                             "the same 16-line compatibility shim has no line 1211."),
+    "6f12652da28305cf3d12": ("body_changed", "The reviewed pass body no longer exists at "
+                             "runtime/model_protocol_translate.py:546, which now raises a "
+                             "range-check ValueError."),
+    "ec4f7e301e5cc6ad0fdf": ("relocated", "The reviewed body no longer exists at this path: "
+                             "px/py_cert/scripts/validate_certification_pipeline.py is a 16-line "
+                             "compatibility shim and has no line 79."),
+}
+
+
+def main() -> int:
+    if not BACKUP.is_file():
+        shutil.copy2(REVIEWS, BACKUP)
+    registry = json.loads(REVIEWS.read_text(encoding="utf-8"))
+    before_records = len(registry["records"])
+    before_historical = len(registry.get("historical_records", []))
+
+    retired, kept = [], []
+    for row in registry["records"]:
+        entry = STALE.get(row["id"])
+        if entry is None:
+            kept.append(row)
+            continue
+        kind, reason = entry
+        retired.append({
+            **row,
+            "owner": row["path"].split("/")[0],
+            "review_condition": "review whenever this source path is restored or re-implemented",
+            "retired_reason": f"{reason} Retired under Option 2 (re-review) with the "
+                              f"historical record preserved; the site remains unreviewed and "
+                              f"no replacement review was written.",
+            "retirement_kind": kind,
+        })
+
+    if len(retired) != len(STALE):
+        raise SystemExit(
+            f"expected {len(STALE)} stale records, found {len(retired)}; refusing to write")
+
+    registry["records"] = kept
+    registry["historical_records"] = [*registry.get("historical_records", []), *retired]
+    REVIEWS.write_text(json.dumps(registry, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+
+    after = json.loads(REVIEWS.read_text(encoding="utf-8"))
+    assert len(after["records"]) == before_records - len(STALE)
+    assert len(after["historical_records"]) == before_historical + len(STALE)
+    # Every retired record keeps its original identity and payload.
+    historical = {row["id"]: row for row in after["historical_records"]}
+    for identifier in STALE:
+        assert identifier in historical, identifier
+        assert historical[identifier]["classification"], identifier
+
+    print(f"records {before_records} -> {len(after['records'])}")
+    print(f"historical {before_historical} -> {len(after['historical_records'])}")
+    print("retired:", sorted(STALE))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

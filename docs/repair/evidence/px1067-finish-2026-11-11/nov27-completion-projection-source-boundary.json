@@ -1,0 +1,31 @@
+{
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000037053",
+  "candidate_failed": "pacify-x-private-20261122-093n",
+  "terminal_report": ".tmp/093n-campaign-report.json",
+  "source_drift": ".tmp/093o-completion-source-drift.json",
+  "full_freeze_verification_observed": {
+    "valid": false,
+    "changed": [
+      "registry/completion_status.json"
+    ],
+    "missing": [],
+    "added": [],
+    "drift_count": 1,
+    "archive_sha_valid": true,
+    "recoverable": true
+  },
+  "full_freeze_verification_provenance": "Read-only unified execution50620 returned this observation before the boundary edit; retained tool transcript.",
+  "sources": {
+    "runtime/source_boundary.py": "4860b3d52a59f7e8b3b20eba387a3afcc50d45435e924332ade4fcd9d6001b55",
+    "tests/test_source_boundary.py": "3f9ccf94fba2f5971c1f55790e7148a9212f008b9dac020cb1f41905b7a59d80"
+  },
+  "review": [
+    "One exact generated current completion projection is runtime state, consistent with native CLI writer.",
+    "Policy neighbors, similarly named backups, builder source and all authored implementation remain hashed.",
+    "No currentness, source, process, lease, expiry, test or certification gate weakened.",
+    "No mutation target or cleanup implementation added; native producer classification remains subject to canonical revalidation."
+  ],
+  "owned_closure": ".tmp/093o-n-owned-closure.json",
+  "quarantine_closure": ".tmp/093o-n-quarantine-closure.json",
+  "focus_tests": ".tmp/093o-source-custody-tests.json"
+}

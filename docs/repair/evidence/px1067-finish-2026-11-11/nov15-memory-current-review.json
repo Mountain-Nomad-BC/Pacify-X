@@ -1,0 +1,81 @@
+{
+  "recorded_utc": "2026-11-15T20:29:38.265552+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036730",
+  "registered_card": "PX-AUD-072",
+  "source_images": {
+    "runtime/agent_runtime.py": "f6863f509084216a9bbd9f556fa5e9102f89a2f6ada6d8ac0e022a129f8db2ea",
+    "runtime/memory_vault.py": "9a3abcf7c0639de71f181a0fd5cea8f6be28cd029f5708c41a1467e1963d7a89",
+    "tests/test_agent_governed_integration.py": "739f3e271d3f7d23bb76e20eb764f7448552498942ec27caca36718ed38854b8",
+    "tests/test_memory_current_owner.py": "2d406e5bd104329772f8759ffd9287c7a515fff61960c4478a28ef06e1044476",
+    "registry/test_profiles.json": "7dff71cdc4c7b05e71e72695fd44b808ea0d5c8cd23ad8b46c09c4c3123ed7bc"
+  },
+  "pre_source_images": {
+    "runtime/agent_runtime.py": "f5b814a71008d1489278d01a64177f7529df7b7e930f9cbc4d8f3f806a947997",
+    "runtime/memory_vault.py": "8d3ed407735aa7fef6e69ddfcf2fb665d0c23e5b4a66fed965718f7b18e3b758",
+    "tests/test_agent_governed_integration.py": "89dbb27dccef2a3c7bf636a687b664342c853cd4b2f60f98f362d69e34fb0faf"
+  },
+  "causal_failures": {
+    "original_unconfigured_owner_governed_single_and_group": 2,
+    "intermediate_actor_or_task_mismatch_governed_single_and_group": 4
+  },
+  "red_logs": [
+    "nov15-memory-current-red.log",
+    "nov15-memory-identity-red.log"
+  ],
+  "source_image_note": "Original and final source images retained. Identity red ran after the canonical vault patch and before the two-line actor/subject guard; that intermediate source was not separately snapshotted.",
+  "focused_results": {
+    "broader_agent_suite_before_final_unavailable_vault_guard": {
+      "passed": 79,
+      "log": "nov15-memory-current-final-focused3.log"
+    },
+    "final_owner_and_governed_suite": {
+      "passed": 39,
+      "log": "nov15-memory-owner-settled-focused.log"
+    },
+    "additional_integrity_semantic_and_model_preparation_neighbors": {
+      "passed": 23,
+      "log": "nov15-memory-owner-integrity-neighbors.log"
+    }
+  },
+  "repairs": [
+    "AgentRuntimeController accepts only an exact canonical MemoryVault configured by its trusted host constructor; bindings fail closed when absent. Untrusted turn/plan cannot supply an owner.",
+    "Agent/project/binding identities plus actor==admitted spec owner and subject==current task plan are required.",
+    "MemoryVault derives independent memory source/dependency revisions from actual canonical record payloads and current validated lifecycle heads, not task-plan generation or query claims.",
+    "Revision validation and materialization run under the vault native writer lock, using current owner records. Caller records are only exact optional assertions. Native lifecycle state and supersession affect the owner image.",
+    "Missing owner store is not initialized by a probe; drive-root and observed linked lock/Knowledge paths refused before locking. Dedicated query tree preflight rejects links and caps files/directories/entries/bytes/depth and traversal time."
+  ],
+  "native_proof": [
+    "real append-only record revision invalidates old plan, fresh plan rejects stale asserted record and returns current summary",
+    "real lifecycle revocation invalidates old plan; fresh plan quarantines revoked content",
+    "reopened vault has same revisions; twelve concurrent readers produce one exact materialization receipt",
+    "reader queued behind actual vault lock rejects old plan after native writer commits revision2",
+    "real Windows file symlink lock refused with outside target unchanged",
+    "unavailable store probe leaves its path absent",
+    "governed CPU and model-group positive controls use real vault; stale source/deps, substituted records, missing owner and actor/task mismatch block before callbacks"
+  ],
+  "source_review": {
+    "reviewer": "engineering-agent",
+    "kind": "prior_complete_source_plus_exact_delta",
+    "configured_owner_is_trusted_host_configuration": true,
+    "revision_schema": "px.memory-vault-query-revisions/1.0; memory source is aggregate of canonical record/lifecycle dependencies, independent of task source/context generation.",
+    "effects": "New query API reads existing canonical vault and acquires its existing native coordination lock. No append, lifecycle transition, index rebuild, authority grant or model/provider launch during preview. Tests alone create/mutate fixture vaults.",
+    "limits": [
+      "No live owner automatically selected. Existing callers with memory bindings must explicitly configure their canonical vault; otherwise preview is blocked. Installed workspace/host wiring remains NOT VERIFIED.",
+      "Snapshot serializes cooperative native vault writers. No pinned-handle guarantee against external path replacement or cryptographic host commissioning asserted.",
+      "Traversal preflight ceilings:20,000 files,20,000 directories,40,000 entries,64MiB,depth64,10seconds. Existing record/lifecycle parsing remains the native vault implementation; no hard total CPU-time or large-vault performance proof.",
+      "Currentness established at locked materialization. It does not claim a distributed revocation transaction across later provider execution.",
+      "Existing vault publication/retention and broader agent authority findings remain separately open."
+    ]
+  },
+  "governed_sections_pending": [
+    "studio-memory-graph",
+    "model-group-execution",
+    "secure-persistence",
+    "testing-governance",
+    "runtime-domain-contracts"
+  ],
+  "owner_approval": false,
+  "source_pins_updated": false,
+  "findings_closed": false,
+  "deployed": false
+}

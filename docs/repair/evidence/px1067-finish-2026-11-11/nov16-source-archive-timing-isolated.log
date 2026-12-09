@@ -1,0 +1,38 @@
+{
+  "timings": {
+    "guard_seconds": 5.702788399910787,
+    "guard_calls": 29817,
+    "tar_seconds": 0.7171305989613757,
+    "tar_calls": 14908,
+    "tar_bytes": 313115414,
+    "total_seconds": 15.141380700020818
+  },
+  "result": {
+    "schema_version": "px.source-archive-audit/1.0",
+    "valid": true,
+    "revision": "current-preserved-source",
+    "worktree_attributes": false,
+    "archive_bytes": 324956160,
+    "maximum_archive_bytes": 1610612736,
+    "file_count": 14908,
+    "uncompressed_bytes": 313115414,
+    "maximum_uncompressed_bytes": 1610612736,
+    "forbidden_members": [],
+    "missing_required_members": [],
+    "errors": [],
+    "validation_basis": "current_implementation",
+    "historical_prerequisites": false,
+    "source_manifest_sha256": "dc4f2487fa26087a10c3287ca9bae703a8f6be6d2e2e5cc9ff902a9b2cfdc585",
+    "git_acceptance": {
+      "status": "explicitly_deferred_by_owner",
+      "satisfied": false
+    },
+    "workspace_cleanup": {
+      "cleanup_id": "cleanup-acd1a43653cf40daaa0f4c787c9cc30d",
+      "resources_reclaimed": 1,
+      "resources_failed": 0,
+      "errors": []
+    }
+  }
+}
+

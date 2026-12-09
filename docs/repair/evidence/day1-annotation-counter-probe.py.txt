@@ -1,0 +1,16 @@
+import json, sys
+sys.path.insert(0,".")
+from pathlib import Path
+# Walk the authoritative JSONL for PX-OS-1067 card_annotated events.
+rows=[]
+for line in Path("registry/operational_gap_ledger.jsonl").read_text(encoding="utf-8").splitlines():
+    if not line.strip(): continue
+    e=json.loads(line)
+    if e.get("event_type")=="card_annotated" and (e.get("payload") or {}).get("gap_id")=="PX-OS-1067":
+        rows.append((e["sequence"], e["timestamp"], (e["payload"].get("note") or "")[:75]))
+print("JSONL card_annotated events for PX-OS-1067:", len(rows))
+for r in rows: print("  ", r)
+snap=json.loads(Path("registry/operational_gap_ledger.snapshot.json").read_text(encoding="utf-8"))
+c=snap["cards"]["PX-OS-1067"]
+print("projection: annotation_count =", c.get("annotation_count"),
+      "| len(annotations) =", len(c.get("annotations", [])))

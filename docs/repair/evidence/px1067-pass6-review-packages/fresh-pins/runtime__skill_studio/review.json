@@ -1,0 +1,193 @@
+{
+  "producer": "runtime/skill_studio.py",
+  "current_sha256": "2c79d422d65b681e82dc63f2fecd7883b685fae878c4fb4deb40930d20be3d8f",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "owned_ephemeral_reclamation",
+    "sha256": "3c7a404e13b5ad0daef053e85a55ec7a0f295be045126b02d05732d22bdc9927"
+  },
+  "imports": [
+    "from .capability_maturity import evaluate_capability_maturity, load_maturity_policy",
+    "from .file_lock import FileLock",
+    "from .foundry_studio_bridge import build_skill_studio_draft",
+    "from .knowledge_foundry import validate_retained_foundry_candidate",
+    "from .native_skills import build_skill_index, validate_skill_index",
+    "from .resource_lifecycle import ResourceManager, RunState",
+    "from .semantic_index import build_semantic_index",
+    "from .studio_authority import StudioAuthorityStore",
+    "from .studio_filesystem import assert_exact_tree, publish_directory_no_replace",
+    "from .studio_models import SkillPackage, digest, revalidate_studio_version_allocation, studio_revision_lock, StudioVersionConflict, verify_safe_ancestors, write_json_atomic",
+    "from .wal_transaction import _replace_with_bounded_permission_retry",
+    "from __future__ import annotations",
+    "from dataclasses import asdict",
+    "from datetime import datetime, timezone",
+    "from pathlib import Path",
+    "from scripts.migration.sync_skill_packaging import render",
+    "from typing import Mapping",
+    "from uuid import uuid4",
+    "import ast",
+    "import hashlib",
+    "import json",
+    "import os",
+    "import re",
+    "import stat",
+    "import struct",
+    "import tomllib",
+    "import unicodedata",
+    "import yaml"
+  ],
+  "candidate_calls": [
+    {
+      "line": 84,
+      "expression": "datetime.now(timezone.utc)\n        .isoformat(timespec=\"milliseconds\")\n        .replace(\"+00:00\", \"Z\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 156,
+      "expression": "os.open(path, flags)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 447,
+      "expression": "target.mkdir(parents=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 455,
+      "expression": "destination.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 470,
+      "expression": "os.open(path, os.O_RDONLY | os.O_DIRECTORY)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 480,
+      "expression": "prepared.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 482,
+      "expression": "os.open(prepared, flags, 0o600)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 486,
+      "expression": "os.write(descriptor, payload[position:])",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 494,
+      "expression": "os.replace(prepared, path)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 498,
+      "expression": "prepared.unlink()",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 596,
+      "expression": "destination.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 761,
+      "expression": "prepared_root.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 776,
+      "expression": "destination.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1379,
+      "expression": "journal_root.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1382,
+      "expression": "transaction.mkdir()",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1393,
+      "expression": "(transaction / before_name).write_bytes(before)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1394,
+      "expression": "(transaction / after_name).write_bytes(after)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1511,
+      "expression": "target.unlink()",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1596,
+      "expression": "journal_root.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1600,
+      "expression": "preparing.mkdir()",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1774,
+      "expression": "displaced.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1775,
+      "expression": "os.replace(target, displaced)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1785,
+      "expression": "target.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1787,
+      "expression": "os.replace(prepared, target)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1821,
+      "expression": "artifact_target.unlink()",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1950,
+      "expression": "backup.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1958,
+      "expression": "_now().replace(':', '-')",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 2086,
+      "expression": "_now().replace(':', '-')",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/runtime__skill_studio",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

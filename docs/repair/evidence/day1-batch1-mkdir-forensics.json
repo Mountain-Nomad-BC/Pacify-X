@@ -1,0 +1,381 @@
+[
+ {
+  "content_write_lines": [
+   16
+  ],
+  "directory_create_lines": [],
+  "discovered_sites": [
+   [
+    16,
+    "write_text",
+    "mutate"
+   ]
+  ],
+  "path": ".px/skills/analyze-repository-intelligence/scripts/authoritative_agents_md_generator.py",
+  "predicate_reasons": [
+   "no caller-directed durable write found"
+  ],
+  "predicate_verdict": "unresolved",
+  "verdict_is_mkdir_only": false
+ },
+ {
+  "content_write_lines": [],
+  "directory_create_lines": [],
+  "discovered_sites": [
+   [
+    18,
+    "subprocess.check_output",
+    "mutate"
+   ]
+  ],
+  "path": ".px/skills/analyze-repository-intelligence/scripts/authoritative_patch_scope_guard.py",
+  "predicate_reasons": [
+   "no caller-directed durable write found"
+  ],
+  "predicate_verdict": "unresolved",
+  "verdict_is_mkdir_only": true
+ },
+ {
+  "content_write_lines": [
+   17,
+   20,
+   23
+  ],
+  "directory_create_lines": [
+   16
+  ],
+  "discovered_sites": [
+   [
+    16,
+    "root.mkdir",
+    "mutate"
+   ],
+   [
+    17,
+    "write_text",
+    "mutate"
+   ],
+   [
+    20,
+    "write_text",
+    "mutate"
+   ],
+   [
+    23,
+    "write_text",
+    "mutate"
+   ]
+  ],
+  "path": ".px/skills/analyze-repository-intelligence/scripts/authoritative_reproduction_scaffold.py",
+  "predicate_reasons": [
+   "no caller-directed durable write found"
+  ],
+  "predicate_verdict": "unresolved",
+  "verdict_is_mkdir_only": false
+ },
+ {
+  "content_write_lines": [
+   439,
+   982
+  ],
+  "directory_create_lines": [
+   437,
+   981
+  ],
+  "discovered_sites": [
+   [
+    428,
+    "path.open",
+    "mutate"
+   ],
+   [
+    437,
+    "path.parent.mkdir",
+    "mutate"
+   ],
+   [
+    439,
+    "temporary.write_text",
+    "mutate"
+   ],
+   [
+    440,
+    "os.replace",
+    "mutate"
+   ],
+   [
+    448,
+    "path.open",
+    "mutate"
+   ],
+   [
+    981,
+    "args.output.parent.mkdir",
+    "mutate"
+   ],
+   [
+    982,
+    "args.output.write_text",
+    "mutate"
+   ]
+  ],
+  "path": ".px/skills/audit-source-capabilities/scripts/audit_source_capabilities.py",
+  "predicate_reasons": [
+   "unresolved target(s): line 440 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "predicate_verdict": "unresolved",
+  "verdict_is_mkdir_only": false
+ },
+ {
+  "content_write_lines": [
+   338,
+   379
+  ],
+  "directory_create_lines": [
+   337,
+   378
+  ],
+  "discovered_sites": [
+   [
+    52,
+    "stem.replace",
+    "mutate"
+   ],
+   [
+    138,
+    "args.missing_csv.open",
+    "mutate"
+   ],
+   [
+    229,
+    "replace",
+    "mutate"
+   ],
+   [
+    276,
+    "replace",
+    "mutate"
+   ],
+   [
+    276,
+    "source_id.replace",
+    "mutate"
+   ],
+   [
+    337,
+    "args.output_json.parent.mkdir",
+    "mutate"
+   ],
+   [
+    338,
+    "args.output_json.write_text",
+    "mutate"
+   ],
+   [
+    378,
+    "args.output_markdown.parent.mkdir",
+    "mutate"
+   ],
+   [
+    379,
+    "args.output_markdown.write_text",
+    "mutate"
+   ]
+  ],
+  "path": ".px/skills/audit-source-capabilities/scripts/build_declared_suite_reconstruction.py",
+  "predicate_reasons": [
+   "unresolved target(s): line 338 target_origin_not_callable_to_parameter_or_temp; line 379 target_origin_not_callable_to_parameter_or_temp; line 138 target_origin_not_callable_to_parameter_or_temp; line 229 target_origin_not_callable_to_parameter_or_temp; line 276 target_origin_not_callable_to_parameter_or_temp; line 276 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "predicate_verdict": "unresolved",
+  "verdict_is_mkdir_only": false
+ },
+ {
+  "content_write_lines": [],
+  "directory_create_lines": [],
+  "discovered_sites": [
+   [
+    16,
+    "replace",
+    "mutate"
+   ],
+   [
+    24,
+    "replace",
+    "mutate"
+   ]
+  ],
+  "path": ".px/skills/govern-operating-kernel/scripts/authoritative_capability_router.py",
+  "predicate_reasons": [
+   "no caller-directed durable write found"
+  ],
+  "predicate_verdict": "unresolved",
+  "verdict_is_mkdir_only": true
+ },
+ {
+  "content_write_lines": [
+   15
+  ],
+  "directory_create_lines": [],
+  "discovered_sites": [
+   [
+    15,
+    "write_text",
+    "mutate"
+   ]
+  ],
+  "path": ".px/skills/govern-operating-kernel/scripts/authoritative_claim_ledger.py",
+  "predicate_reasons": [
+   "no caller-directed durable write found"
+  ],
+  "predicate_verdict": "unresolved",
+  "verdict_is_mkdir_only": false
+ },
+ {
+  "content_write_lines": [
+   46
+  ],
+  "directory_create_lines": [],
+  "discovered_sites": [
+   [
+    46,
+    "p.write_text",
+    "mutate"
+   ]
+  ],
+  "path": ".px/skills/govern-operating-kernel/scripts/authoritative_durable_state.py",
+  "predicate_reasons": [
+   "no caller-directed durable write found"
+  ],
+  "predicate_verdict": "unresolved",
+  "verdict_is_mkdir_only": false
+ },
+ {
+  "content_write_lines": [],
+  "directory_create_lines": [],
+  "discovered_sites": [
+   [
+    13,
+    "subprocess.run",
+    "mutate"
+   ]
+  ],
+  "path": ".px/skills/govern-runtime-protocol-deployment/scripts/authoritative_hardware_probe.py",
+  "predicate_reasons": [
+   "no caller-directed durable write found"
+  ],
+  "predicate_verdict": "unresolved",
+  "verdict_is_mkdir_only": true
+ },
+ {
+  "content_write_lines": [
+   54,
+   73
+  ],
+  "directory_create_lines": [],
+  "discovered_sites": [
+   [
+    54,
+    "p.write_text",
+    "mutate"
+   ],
+   [
+    73,
+    "p.write_text",
+    "mutate"
+   ]
+  ],
+  "path": ".px/skills/operate-memory-retrieval-observability/scripts/authoritative_scoped_memory.py",
+  "predicate_reasons": [
+   "no caller-directed durable write found"
+  ],
+  "predicate_verdict": "unresolved",
+  "verdict_is_mkdir_only": false
+ },
+ {
+  "content_write_lines": [
+   33
+  ],
+  "directory_create_lines": [],
+  "discovered_sites": [
+   [
+    33,
+    "p.write_text",
+    "mutate"
+   ]
+  ],
+  "path": ".px/skills/operate-memory-retrieval-observability/scripts/authoritative_trace_recorder.py",
+  "predicate_reasons": [
+   "no caller-directed durable write found"
+  ],
+  "predicate_verdict": "unresolved",
+  "verdict_is_mkdir_only": false
+ },
+ {
+  "content_write_lines": [
+   73,
+   76
+  ],
+  "directory_create_lines": [
+   72,
+   75
+  ],
+  "discovered_sites": [
+   [
+    23,
+    "value.replace",
+    "mutate"
+   ],
+   [
+    72,
+    "args.output.parent.mkdir",
+    "mutate"
+   ],
+   [
+    73,
+    "args.output.write_bytes",
+    "mutate"
+   ],
+   [
+    75,
+    "args.receipt.parent.mkdir",
+    "mutate"
+   ],
+   [
+    76,
+    "args.receipt.write_text",
+    "mutate"
+   ]
+  ],
+  "path": ".px/skills/repair-corrupted-text/scripts/repair_text.py",
+  "predicate_reasons": [
+   "unresolved target(s): line 76 target_origin_not_callable_to_parameter_or_temp"
+  ],
+  "predicate_verdict": "unresolved",
+  "verdict_is_mkdir_only": false
+ },
+ {
+  "content_write_lines": [
+   41,
+   43
+  ],
+  "directory_create_lines": [],
+  "discovered_sites": [
+   [
+    41,
+    "args.json_out.write_text",
+    "mutate"
+   ],
+   [
+    43,
+    "args.markdown_out.write_text",
+    "mutate"
+   ]
+  ],
+  "path": ".px/skills/validate-engineering-outcomes/scripts/audit_bootstrap.py",
+  "predicate_reasons": [
+   "no caller-directed durable write found"
+  ],
+  "predicate_verdict": "unresolved",
+  "verdict_is_mkdir_only": false
+ }
+]

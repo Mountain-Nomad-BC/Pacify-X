@@ -1,0 +1,75 @@
+{
+ "approval_created": false,
+ "candidate_calls": [
+  {
+   "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects",
+   "expression": "tarfile.open(archive_path, mode=\"r:*\")",
+   "line": 75
+  },
+  {
+   "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects",
+   "expression": "required.remove(\".agentic_engineering_os_px/project-registry.json\")",
+   "line": 115
+  },
+  {
+   "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects",
+   "expression": "tarfile.open(archive_path, \"x\")",
+   "line": 149
+  }
+ ],
+ "current_custody_case": true,
+ "current_sha256": "8c8c92f156c7e3b9fe237db1ff5ae161d90a22bbef0224047b6a72eeae9e9e53",
+ "decision_required": "Unresolved in pass-5 census but absent from the seven blocker population lists; reconcile classification before claiming exhaustive owner coverage.",
+ "effects": [
+  {
+   "call": "tarfile.open",
+   "effect": "filesystem_mutation",
+   "line": 167
+  },
+  {
+   "call": "tarfile.open",
+   "effect": "filesystem_mutation",
+   "line": 81
+  }
+ ],
+ "existing_predicate_evidence": null,
+ "historical_authority": {
+  "classification": "exempt",
+  "reason": "owned_ephemeral_reclamation",
+  "sha256": "6f6dc17afe5819fb3d6aa49bade9a20b748875a1608bae9a370adc8c0c77a84f"
+ },
+ "imports": [
+  "from __future__ import annotations",
+  "from collections.abc import Callable, Sequence",
+  "from pathlib import Path, PurePosixPath",
+  "from runtime.archive_io import reject_path_links",
+  "from runtime.plan_registry import _planning_object, _require_current_campaign",
+  "from runtime.process_supervisor import ProcessSupervisor",
+  "from runtime.resource_lifecycle import ResourceManager",
+  "from runtime.source_boundary import authored_paths",
+  "from typing import Any",
+  "from uuid import uuid4",
+  "import argparse",
+  "import hashlib",
+  "import io",
+  "import json",
+  "import shutil",
+  "import sys",
+  "import tarfile",
+  "import tempfile",
+  "import time"
+ ],
+ "in_retained_unresolved_set": true,
+ "package": "unallocated-unresolved/scripts__audit_source_archive",
+ "producer": "scripts/audit_source_archive.py",
+ "rebuilt_reason": "Source changed after the package was built (archive-auditor and benchmark collision-guard repairs). Rebuilt against current bytes; no approval implied.",
+ "rebuilt_utc": "2026-11-05",
+ "required_review": [
+  "Read complete source and called mutation helpers; do not equate imports with delegation.",
+  "Account for every durable/temp/reclamation effect and negative/error path.",
+  "Establish destination authority independently of the writer.",
+  "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+ ],
+ "review_status": "NOT_REVIEWED",
+ "superseded_sha256": "6f6dc17afe5819fb3d6aa49bade9a20b748875a1608bae9a370adc8c0c77a84f"
+}

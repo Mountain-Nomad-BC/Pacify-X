@@ -1,0 +1,57 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+__________ test_ingest_rejects_linked_input_before_resolving[False] ___________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-r7cxp_3_/pytest-of-Ben/pytest-0/test_ingest_rejects_linked_inp0')
+input_is_child = False
+
+    @pytest.mark.parametrize("input_is_child", [False, True])
+    def test_ingest_rejects_linked_input_before_resolving(
+        tmp_path: Path, input_is_child: bool
+    ) -> None:
+        source_dir = tmp_path / "original"
+        source_dir.mkdir()
+        source = source_dir / "conversation.txt"
+        source.write_text("Private source\n", encoding="utf-8")
+        linked = tmp_path / "linked"
+        if os.name == "nt":
+            import _winapi
+    
+            _winapi.CreateJunction(str(source_dir), str(linked))
+        else:
+            linked.symlink_to(source_dir, target_is_directory=True)
+        output = tmp_path / "output"
+>       with pytest.raises(ValueError, match="linked|symlink"):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_transcript_analysis.py:44: Failed
+___________ test_ingest_rejects_linked_input_before_resolving[True] ___________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-r7cxp_3_/pytest-of-Ben/pytest-0/test_ingest_rejects_linked_inp1')
+input_is_child = True
+
+    @pytest.mark.parametrize("input_is_child", [False, True])
+    def test_ingest_rejects_linked_input_before_resolving(
+        tmp_path: Path, input_is_child: bool
+    ) -> None:
+        source_dir = tmp_path / "original"
+        source_dir.mkdir()
+        source = source_dir / "conversation.txt"
+        source.write_text("Private source\n", encoding="utf-8")
+        linked = tmp_path / "linked"
+        if os.name == "nt":
+            import _winapi
+    
+            _winapi.CreateJunction(str(source_dir), str(linked))
+        else:
+            linked.symlink_to(source_dir, target_is_directory=True)
+        output = tmp_path / "output"
+>       with pytest.raises(ValueError, match="linked|symlink"):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_transcript_analysis.py:44: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_transcript_analysis.py::test_ingest_rejects_linked_input_before_resolving[False]
+FAILED tests/test_transcript_analysis.py::test_ingest_rejects_linked_input_before_resolving[True]
+2 failed, 11 deselected in 0.27s
+

@@ -1,0 +1,150 @@
+"""Batch 2: rebuild the reviewed overlay from HEAD and the batch audits.
+
+Round-tripping this file with text search and slices corrupted it, so it is rebuilt here
+from two authoritative inputs instead of being patched:
+
+* the committed table (``git show HEAD:...``), which is the generated baseline; and
+* the audit evidence each batch recorded —
+  ``day1-declared-output-target-reconciliation.json`` (batch 0),
+  ``day1-batch1-skills-predicate.json``, and ``day1-batch2-scripts-predicate.json``.
+
+Every qualified producer in an audit becomes a pinned entry (fingerprinted from its current
+source). Every other audited producer goes to precedence, so the generated table's stale
+`declared_output_target` labels cannot re-promote a producer the predicate rejected.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd().resolve()
+sys.path.insert(0, str(ROOT))
+EVIDENCE = ROOT / "docs/repair/evidence"
+TARGET = ROOT / "runtime/mutating_producer_custody_reviewed.py"
+
+AUDITS = (
+    ("batch 0", "day1-declared-output-target-reconciliation.json"),
+    ("batch 1", "day1-batch1-skills-predicate.json"),
+    ("batch 2", "day1-batch2-scripts-predicate.json"),
+)
+
+head = subprocess.run(
+    ["git", "show", "HEAD:runtime/mutating_producer_custody_reviewed.py"],
+    cwd=ROOT, capture_output=True, check=True).stdout.decode("utf-8")
+PUBLISHED = json.loads(
+    (ROOT / "registry/mutating_producers.json").read_text(encoding="utf-8"))["producers"]
+from runtime.mutating_producer_registry import (  # noqa: E402
+    REVIEWED_DELEGATED_PUBLICATION,
+    default_classification,
+)
+
+REVIEWED_DELEGATED = set(REVIEWED_DELEGATED_PUBLICATION)
+
+
+def _load(name: str) -> dict:
+    body = json.loads((EVIDENCE / name).read_text(encoding="utf-8"))
+    return body.get("producers", body)
+
+
+# Producers a later batch re-judged. The latest verdict supersedes the earlier one, so an
+# early batch's stale `qualified` cannot re-enter the table after a later batch rejected it.
+_all = {label: _load(name) for label, name in AUDITS}
+# The batch-2 evidence file enumerates every scripts/ producer, but this admission decided
+# only those it audited; the rest are not a later judgement of anything.
+_all["batch 2"] = {p: row for p, row in _all["batch 2"].items()
+                   if row.get("audited_by") == "day1-producer-evidence-batch2"}
+superseded: dict[str, str] = {}
+for label in ("batch 1", "batch 2"):
+    for path in _all[label]:
+        superseded[path] = label
+
+batches = []
+for label, name in AUDITS:
+    audit = _load(name)
+    if label == "batch 2":
+        # Only this batch's family belongs to batch 2; the file also carries every other
+        # scripts/ producer, which this admission did not decide.
+        audit = dict(_all["batch 2"])
+    qualified = {p: row for p, row in audit.items() if row["verdict"] == "qualified"}
+    rejected = sorted(p for p, row in audit.items() if row["verdict"] != "qualified")
+    if label == "batch 0":
+        # A producer a later batch judged belongs to that batch now: the later verdict is
+        # what the table must state, and the loop below emits it from that audit. Emitting
+        # both was not merely untidy — the two `update()` entries for one key silently
+        # disagreed about which call path established custody.
+        qualified = {p: row for p, row in qualified.items() if p not in superseded}
+        rejected = [p for p in rejected if p not in superseded]
+    batches.append((label, name, qualified, rejected))
+
+lines = [head.rstrip("\n"), "", "",
+         "# --- PX-OS-1067 declared_output_target reconciliation overlay ---",
+         "# A reviewed overlay, not a second effect owner. Each entry is the output of",
+         "# policies/declared-output-target.json predicate declared_output_target/2 over",
+         "# the producer's live effect surface, pinned to the exact bytes judged; any",
+         "# drift returns None. Precedence is decided before the generated table is",
+         "# consulted, so a stale `declared_output_target` label cannot re-promote a",
+         "# producer the predicate rejected.",
+         "#",
+         "# The committed table carries no reconciled overlay; it is declared here.",
+         "DECLARED_OUTPUT_TARGET_RECONCILED: dict[str, dict] = {}",
+         "DECLARED_OUTPUT_PRECEDENCE: frozenset[str] = frozenset()",
+         "# Which audit decided each producer. A later batch supersedes an earlier verdict,",
+         "# and the reconciliation tests read this to merge the audits in the same order.",
+         "DECLARED_OUTPUT_AUDIT_SOURCE: dict[str, str] = {}",
+         "",
+         "DECLARED_OUTPUT_TARGET_RECONCILED.update({"]
+
+total_qualified = 0
+total_rejected = 0
+for label, name, qualified, rejected in batches:
+    lines.append(f"    # --- {label} ({name}) ---")
+    for path in sorted(qualified):
+        row = qualified[path]
+        target = ROOT / path
+        if not target.is_file():
+            raise SystemExit(f"{path}: audited producer is absent from the tree")
+        digest = hashlib.sha256(target.read_bytes()).hexdigest()
+        lines.append(f"    {path!r}: {{")
+        lines.append("        'classification': 'exempt',")
+        lines.append("        'reason': 'declared_output_target',")
+        lines.append(f"        'sha256': '{digest}',")
+        lines.append(f"        'target_origin': {row.get('origins')!r},")
+        lines.append("    },")
+    total_qualified += len(qualified)
+    total_rejected += len(rejected)
+lines.append("})")
+lines.append("DECLARED_OUTPUT_AUDIT_SOURCE.update({")
+for label, name, qualified, rejected in batches:
+    lines.append(f"    # --- {label} ---")
+    for path in [*sorted(qualified), *sorted(rejected)]:
+        lines.append(f"    {path!r}: {name!r},")
+lines.append("})")
+lines.append("DECLARED_OUTPUT_PRECEDENCE = DECLARED_OUTPUT_PRECEDENCE | frozenset({")
+for label, name, qualified, rejected in batches:
+    # Precedence holds only the producers the predicate rejected. A producer that
+    # qualified is in the reconciled mapping above and must not also be withheld here,
+    # or it would be refused by its own entry.
+    # Every audited producer that is not reconciled is withheld, whatever else resolves
+    # it. Withholding is the conservative error: a producer resolved by a *different*
+    # reviewed contract — a separately reviewed delegated publication path, or a custody
+    # table keyed by source — is settled before precedence is ever consulted, so listing it
+    # changes nothing for it, while omitting it would silently let a stale generated label
+    # re-promote a producer the predicate rejected.
+    withheld = [path for path in rejected if path not in qualified]
+    # A producer whose complete publication path was reviewed as delegating to the guarded
+    # projection is `leased` on the strength of that call path, not of a stale label. The
+    # registry resolves it through that contract before precedence is consulted, so listing
+    # it here would only misdescribe why it is resolved.
+    lines.append(f"    # --- {label} ({name}) ---")
+    for path in withheld:
+        lines.append(f"    {path!r},")
+lines.append("})")
+lines.append("")
+
+TARGET.write_text("\n".join(lines), encoding="utf-8")
+print("reconciled:", total_qualified, "precedence:", total_rejected)
+for label, name, qualified, rejected in batches:
+    print(f"  {label}: qualified={len(qualified)} rejected={len(rejected)}")

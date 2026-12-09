@@ -1,0 +1,19 @@
+{
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000037032",
+  "sources": {
+    "runtime/release_campaign.py": "ef4e288e9d7cc7e5546c86568b3763d97aceaadccd2157574b63be6de5fcc692",
+    "runtime/revision_campaign_lifecycle.py": "0e95528c4cc4c86455ffadd276c6d7c7541d3d95c6fd2f202e707bbb82f9c6e5",
+    "runtime/verification_inputs.py": "da70bbc11be878e786ae12d1eecc33b14531fd57eb4e214308632c5f85e9d691",
+    "tests/test_verification_inputs.py": "7d34a2268621f0bf5b7f46c0893c97a01de7d3f52cc24c66ba85383e6dcbe85f",
+    "tests/test_revision_campaign_lifecycle.py": "9283cc587dc0b2ccb7b86afcadb71e9f2d53b25af20b7771266503d20c33d942"
+  },
+  "tests": ".tmp/093n-source-custody-tests.json",
+  "result": "173 passed in 17.93s; native process tree closed; managed workspace reclaimed",
+  "review": [
+    "Invalid-active rewind retains existing strict source-invalid contiguous passed-prefix preconditions.",
+    "Revision owner independently verifies active identity, apply_count=1, no claim, exact closed resolved predecessor phase and failing live source verification.",
+    "WAL updates revision campaign, validation binding and pointer together; legacy fallback is unchanged.",
+    "No retained release stage, report, controls or proof changed."
+  ],
+  "live_rewind": ".tmp/093n-rewind.json"
+}

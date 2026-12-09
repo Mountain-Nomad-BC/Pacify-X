@@ -1,0 +1,65 @@
+{
+  "schema_version": "px.current-configuration-repair-review/1.0",
+  "reviewed_at": "2026-11-14T23:52:54.792006+00:00",
+  "reviewer": "engineering-agent",
+  "owner_approval": false,
+  "pins_updated": false,
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036716",
+  "notes": {
+    "scripts/build_release_successor_configs.py": "Current spec/2 uses independently verified retained/live source freeze and exact frozen, closed, resolved campaign. Native derived control/config/install locators only; issued VSIX and existing private root preserved. Emits planned artifact/install without observed hashes or Git assertions; current template has deferred expected-sha slots and is CPU-validated before publication. Uses selected Python and host-specific Node command. Existing legacy generation retained only for legacy policy. Two publications remain exclusive; uncertainty retained, no deletion.",
+    "scripts/run_installed_operational_owner.py": "Current artifact identity hydrates from authenticated completed stage observations. Signed current receipts validated through shared canonical native claim/source/artifact reader; manual identity mixing and wrong artifact argument refused. Closed hash slot expansion validates expected-sha location; current command lengths bounded. Actual current campaign policy, not optional CLI marker, forbids legacy/raw execution before claim/output. Native current operational members still unimplemented; explicit refusal remains, including raw WSL bridge. No installed operational acceptance asserted.",
+    "runtime/release_source_identity.py": "New mode guard compares typed configuration mode with actual authoritative campaign policy. Current campaign cannot use legacy configuration/unsigned receipt readers, even if stage-config flag is absent. Current policy requires exact native authority. Four concrete downgrade cases reproduced; repaired and loader entry points tested.",
+    "runtime/certification_contract.py": "Stage-specific finite timeout limits: sections aggregate 43200 seconds, every other stage 14400. Required real sequential sections envelope is 27630; individual native command cap remains unchanged. Limits consumed by builder and candidate loader. Below-envelope and above-limit cases refused.",
+    "registry/test_profiles.json": "Authored release-lifecycle section now owns tests/test_release_source_identity.py in source patterns and command. Missing governed module coverage repaired; section now has ten chunks. No generated registry refresh."
+  },
+  "source_images": {
+    "scripts/build_release_successor_configs.py": "247a0c436e56477720a35fe363b7ad124754326a4fdcb9a01d127a8352729b45",
+    "scripts/run_release_candidate.py": "ba3e074801a405f6ad920ec7ae3bdd385adff5106bd3f9abd2bac35b42506f76",
+    "scripts/run_release_stage_owner.py": "723e34133bcbc48eba93e087e32ec7e174019802de34ca26d4471eedde9eccb7",
+    "scripts/run_installed_operational_owner.py": "4f95037b8a4956a55b75445ed95dc916ecb2bfada2394a30bf3a4d0701d1cd85",
+    "runtime/release_source_identity.py": "e18c85532acc83f7d0260a373d66543822c7f8d2f01cd41ee8bacf55e9037ecb",
+    "runtime/certification_contract.py": "3bf395c004c5787327b7f1de069ed2104801146b69034571b49f5c40c3ddcba3",
+    "registry/test_profiles.json": "7cef16cbb67c56f446eb0e22fd46f7a19f65c1fe8e7b8df0b4081c472d515744",
+    "tests/test_build_release_successor_configs.py": "90c8254e7f791984d594db6a0abecc8098dd44d50741bdbe519b12879938e57e",
+    "tests/test_release_stage_owner.py": "0e182c40ee70a9a1f2c16a0b5865a0ced0d70b2eb1b0b0a86ac093b485cfa02f",
+    "tests/test_run_installed_operational_owner.py": "ed45c25b3049f3bfc3715d414efc033ea903289979bf15b0f16b1ce89f39c784",
+    "tests/test_release_source_identity.py": "4fbecb2bd77f1ba13dea29c826e624d61b6cbd36acaf371b6ecde70d19f7e765"
+  },
+  "focused_checks": [
+    {
+      "reference": "nov14-current-builder-template-final.json",
+      "passed": 178
+    },
+    {
+      "reference": "nov14-current-mode-loader.json",
+      "passed": 3
+    },
+    {
+      "reference": "nov14-current-artifact-argument.json",
+      "passed": 1
+    }
+  ],
+  "causal_red": "nov14-current-mode-downgrade-red2.json",
+  "limits": [
+    "No live config generation, package, install, host commissioning, intake closure, owner signature or certification.",
+    "Current native installed operational custody/effect ownership remains blocked.",
+    "Final governed checks completed for this source image; testing governance remains red for ownership and exact delegation bindings."
+  ],
+  "governed_checks": {
+    "release_lifecycle": {
+      "passed_chunks": 10,
+      "total_chunks": 10,
+      "proof": "nov14-release-current-mode-final-gate.json"
+    },
+    "testing_governance": {
+      "passed_chunks": 5,
+      "total_chunks": 7,
+      "proof": "nov14-testing-current-mode-final-gate.json",
+      "failures": [
+        "effect surface ownership",
+        "exact publication delegation bindings"
+      ]
+    }
+  },
+  "settled_at": "2026-11-15T00:05:16.193671+00:00"
+}

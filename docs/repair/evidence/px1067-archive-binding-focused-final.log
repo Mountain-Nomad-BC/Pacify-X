@@ -1,0 +1,39 @@
+....................F................................................... [ 73%]
+..........................                                               [100%]
+================================== FAILURES ===================================
+_ test_archive_replacement_after_verification_preserves_history_sources[False] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-zamqqfp3/pytest-of-Ben/pytest-0/test_archive_replacement_after2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001FAC221C690>
+resume = False
+
+    @pytest.mark.parametrize('resume', [False, True])
+    def test_archive_replacement_after_verification_preserves_history_sources(tmp_path, monkeypatch, resume):
+        import scripts.archive_project_map_history as owner
+        history = _maps(tmp_path, 4)
+        if resume:
+            def interrupt(*args, **kwargs):
+                raise OSError('interrupt before reclamation')
+            with monkeypatch.context() as patch:
+                patch.setattr(owner, 'reclaim_archived_inventory', interrupt)
+                with pytest.raises(OSError, match='interrupt before reclamation'):
+                    owner.apply(tmp_path, keep_latest=1)
+        before = {p.relative_to(history): p.read_bytes() for p in history.rglob('*') if p.is_file()}
+        verify = owner._verify_archive
+    
+        def replace_verified_image(path, manifest):
+            digest = verify(path, manifest)
+            path.write_bytes(b'not the verified recovery archive')
+            return digest
+    
+        monkeypatch.setattr(owner, '_verify_archive', replace_verified_image)
+>       with pytest.raises(ValueError, match='archive.*changed'):
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'archive.*changed'
+E         Actual message: 'ZIP end record missing'
+
+tests\test_project_map_history_archive.py:61: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_project_map_history_archive.py::test_archive_replacement_after_verification_preserves_history_sources[False]
+1 failed, 97 passed in 35.13s
+

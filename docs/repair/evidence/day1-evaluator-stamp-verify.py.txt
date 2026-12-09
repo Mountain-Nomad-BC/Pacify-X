@@ -1,0 +1,18 @@
+import json
+from pathlib import Path
+E = Path("docs/repair/evidence")
+before = json.loads((E/".day1-batch2-scripts-predicate.before.json").read_text(encoding="utf-8"))
+after = json.loads((E/"day1-batch2-scripts-predicate.json").read_text(encoding="utf-8"))
+bd = json.loads((E/".day1-batch2-decided.before.json").read_text(encoding="utf-8"))
+ad = json.loads((E/"day1-batch2-scripts-predicate-decided.json").read_text(encoding="utf-8"))
+print("enumerated before/after:", len(before), len(after))
+print("judged before -> decided_count:", ad["decided_count"], ad["decided_verdicts"])
+print("carried:", len(ad["not_decided_by_this_batch"]))
+print("key sets equal:", set(before) == set(after))
+diff = [k for k in before if before[k] != after[k]]
+print("rows changed by re-run:", len(diff))
+for k in diff[:12]:
+    print("  ", k, "|", before[k].get("audited_by"), "->", after[k].get("audited_by"),
+          "|", before[k].get("verdict"), "->", after[k].get("verdict"))
+print("qualified rows whose verdict changed:",
+      [k for k in diff if before[k].get("verdict") != after[k].get("verdict")])

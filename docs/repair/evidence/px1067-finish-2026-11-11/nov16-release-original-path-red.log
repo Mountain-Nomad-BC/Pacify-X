@@ -1,0 +1,398 @@
+FFFFFFFFFFF                                                              [100%]
+================================== FAILURES ===================================
+__________ test_current_builder_rejects_original_path_aliases[root] ___________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-ht7vefai/pytest-of-Ben/pytest-0/test_current_builder_rejects_o0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017FDDB0A990>
+surface = 'root'
+
+    @pytest.mark.parametrize('surface', ['root', 'spec', 'code', 'automation-output', 'stage-output', 'artifact', 'installation'])
+    def test_current_builder_rejects_original_path_aliases(tmp_path, monkeypatch, surface):
+        spec, automation, stage, fixture = current_build_fixture(tmp_path, monkeypatch)
+        value = json.loads(spec.read_bytes())
+        root_alias = tmp_path / 'root-alias'
+        root_alias.symlink_to(fixture.root, target_is_directory=True)
+        if surface == 'root':
+            value['root'] = str(root_alias)
+        elif surface == 'spec':
+            alias = tmp_path / 'spec-alias.json'
+            alias.symlink_to(spec)
+            spec = alias
+        elif surface == 'code':
+            alias = tmp_path / 'Code-alias.exe'
+            alias.symlink_to(fixture.code_command)
+            value['install']['code_command'] = str(alias)
+        elif surface == 'automation-output':
+            automation = root_alias / automation.relative_to(fixture.root)
+        elif surface == 'stage-output':
+            stage = root_alias / stage.relative_to(fixture.root)
+        elif surface == 'artifact':
+            value['artifact'] = str(root_alias / value['artifact'])
+        elif surface == 'installation':
+            value['install']['directory'] = str(root_alias / Path(value['install']['directory']).relative_to(fixture.root))
+        if surface != 'spec':
+            spec.write_text(json.dumps(value), encoding='utf-8')
+>       with pytest.raises((owner.BuildBlocked, ValueError), match='link|reparse'):
+E       Failed: DID NOT RAISE any of (BuildBlocked, ValueError)
+
+tests\test_build_release_successor_configs.py:353: Failed
+__________ test_current_builder_rejects_original_path_aliases[spec] ___________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-ht7vefai/pytest-of-Ben/pytest-0/test_current_builder_rejects_o1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017FDE164850>
+surface = 'spec'
+
+    @pytest.mark.parametrize('surface', ['root', 'spec', 'code', 'automation-output', 'stage-output', 'artifact', 'installation'])
+    def test_current_builder_rejects_original_path_aliases(tmp_path, monkeypatch, surface):
+        spec, automation, stage, fixture = current_build_fixture(tmp_path, monkeypatch)
+        value = json.loads(spec.read_bytes())
+        root_alias = tmp_path / 'root-alias'
+        root_alias.symlink_to(fixture.root, target_is_directory=True)
+        if surface == 'root':
+            value['root'] = str(root_alias)
+        elif surface == 'spec':
+            alias = tmp_path / 'spec-alias.json'
+            alias.symlink_to(spec)
+            spec = alias
+        elif surface == 'code':
+            alias = tmp_path / 'Code-alias.exe'
+            alias.symlink_to(fixture.code_command)
+            value['install']['code_command'] = str(alias)
+        elif surface == 'automation-output':
+            automation = root_alias / automation.relative_to(fixture.root)
+        elif surface == 'stage-output':
+            stage = root_alias / stage.relative_to(fixture.root)
+        elif surface == 'artifact':
+            value['artifact'] = str(root_alias / value['artifact'])
+        elif surface == 'installation':
+            value['install']['directory'] = str(root_alias / Path(value['install']['directory']).relative_to(fixture.root))
+        if surface != 'spec':
+            spec.write_text(json.dumps(value), encoding='utf-8')
+>       with pytest.raises((owner.BuildBlocked, ValueError), match='link|reparse'):
+E       Failed: DID NOT RAISE any of (BuildBlocked, ValueError)
+
+tests\test_build_release_successor_configs.py:353: Failed
+__________ test_current_builder_rejects_original_path_aliases[code] ___________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-ht7vefai/pytest-of-Ben/pytest-0/test_current_builder_rejects_o2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017FDE1C2E90>
+surface = 'code'
+
+    @pytest.mark.parametrize('surface', ['root', 'spec', 'code', 'automation-output', 'stage-output', 'artifact', 'installation'])
+    def test_current_builder_rejects_original_path_aliases(tmp_path, monkeypatch, surface):
+        spec, automation, stage, fixture = current_build_fixture(tmp_path, monkeypatch)
+        value = json.loads(spec.read_bytes())
+        root_alias = tmp_path / 'root-alias'
+        root_alias.symlink_to(fixture.root, target_is_directory=True)
+        if surface == 'root':
+            value['root'] = str(root_alias)
+        elif surface == 'spec':
+            alias = tmp_path / 'spec-alias.json'
+            alias.symlink_to(spec)
+            spec = alias
+        elif surface == 'code':
+            alias = tmp_path / 'Code-alias.exe'
+            alias.symlink_to(fixture.code_command)
+            value['install']['code_command'] = str(alias)
+        elif surface == 'automation-output':
+            automation = root_alias / automation.relative_to(fixture.root)
+        elif surface == 'stage-output':
+            stage = root_alias / stage.relative_to(fixture.root)
+        elif surface == 'artifact':
+            value['artifact'] = str(root_alias / value['artifact'])
+        elif surface == 'installation':
+            value['install']['directory'] = str(root_alias / Path(value['install']['directory']).relative_to(fixture.root))
+        if surface != 'spec':
+            spec.write_text(json.dumps(value), encoding='utf-8')
+>       with pytest.raises((owner.BuildBlocked, ValueError), match='link|reparse'):
+E       Failed: DID NOT RAISE any of (BuildBlocked, ValueError)
+
+tests\test_build_release_successor_configs.py:353: Failed
+____ test_current_builder_rejects_original_path_aliases[automation-output] ____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-ht7vefai/pytest-of-Ben/pytest-0/test_current_builder_rejects_o3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017FDE1C01D0>
+surface = 'automation-output'
+
+    @pytest.mark.parametrize('surface', ['root', 'spec', 'code', 'automation-output', 'stage-output', 'artifact', 'installation'])
+    def test_current_builder_rejects_original_path_aliases(tmp_path, monkeypatch, surface):
+        spec, automation, stage, fixture = current_build_fixture(tmp_path, monkeypatch)
+        value = json.loads(spec.read_bytes())
+        root_alias = tmp_path / 'root-alias'
+        root_alias.symlink_to(fixture.root, target_is_directory=True)
+        if surface == 'root':
+            value['root'] = str(root_alias)
+        elif surface == 'spec':
+            alias = tmp_path / 'spec-alias.json'
+            alias.symlink_to(spec)
+            spec = alias
+        elif surface == 'code':
+            alias = tmp_path / 'Code-alias.exe'
+            alias.symlink_to(fixture.code_command)
+            value['install']['code_command'] = str(alias)
+        elif surface == 'automation-output':
+            automation = root_alias / automation.relative_to(fixture.root)
+        elif surface == 'stage-output':
+            stage = root_alias / stage.relative_to(fixture.root)
+        elif surface == 'artifact':
+            value['artifact'] = str(root_alias / value['artifact'])
+        elif surface == 'installation':
+            value['install']['directory'] = str(root_alias / Path(value['install']['directory']).relative_to(fixture.root))
+        if surface != 'spec':
+            spec.write_text(json.dumps(value), encoding='utf-8')
+>       with pytest.raises((owner.BuildBlocked, ValueError), match='link|reparse'):
+E       Failed: DID NOT RAISE any of (BuildBlocked, ValueError)
+
+tests\test_build_release_successor_configs.py:353: Failed
+______ test_current_builder_rejects_original_path_aliases[stage-output] _______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-ht7vefai/pytest-of-Ben/pytest-0/test_current_builder_rejects_o4')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017FDD86CA90>
+surface = 'stage-output'
+
+    @pytest.mark.parametrize('surface', ['root', 'spec', 'code', 'automation-output', 'stage-output', 'artifact', 'installation'])
+    def test_current_builder_rejects_original_path_aliases(tmp_path, monkeypatch, surface):
+        spec, automation, stage, fixture = current_build_fixture(tmp_path, monkeypatch)
+        value = json.loads(spec.read_bytes())
+        root_alias = tmp_path / 'root-alias'
+        root_alias.symlink_to(fixture.root, target_is_directory=True)
+        if surface == 'root':
+            value['root'] = str(root_alias)
+        elif surface == 'spec':
+            alias = tmp_path / 'spec-alias.json'
+            alias.symlink_to(spec)
+            spec = alias
+        elif surface == 'code':
+            alias = tmp_path / 'Code-alias.exe'
+            alias.symlink_to(fixture.code_command)
+            value['install']['code_command'] = str(alias)
+        elif surface == 'automation-output':
+            automation = root_alias / automation.relative_to(fixture.root)
+        elif surface == 'stage-output':
+            stage = root_alias / stage.relative_to(fixture.root)
+        elif surface == 'artifact':
+            value['artifact'] = str(root_alias / value['artifact'])
+        elif surface == 'installation':
+            value['install']['directory'] = str(root_alias / Path(value['install']['directory']).relative_to(fixture.root))
+        if surface != 'spec':
+            spec.write_text(json.dumps(value), encoding='utf-8')
+>       with pytest.raises((owner.BuildBlocked, ValueError), match='link|reparse'):
+E       Failed: DID NOT RAISE any of (BuildBlocked, ValueError)
+
+tests\test_build_release_successor_configs.py:353: Failed
+________ test_current_builder_rejects_original_path_aliases[artifact] _________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-ht7vefai/pytest-of-Ben/pytest-0/test_current_builder_rejects_o5')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017FDD896C90>
+surface = 'artifact'
+
+    @pytest.mark.parametrize('surface', ['root', 'spec', 'code', 'automation-output', 'stage-output', 'artifact', 'installation'])
+    def test_current_builder_rejects_original_path_aliases(tmp_path, monkeypatch, surface):
+        spec, automation, stage, fixture = current_build_fixture(tmp_path, monkeypatch)
+        value = json.loads(spec.read_bytes())
+        root_alias = tmp_path / 'root-alias'
+        root_alias.symlink_to(fixture.root, target_is_directory=True)
+        if surface == 'root':
+            value['root'] = str(root_alias)
+        elif surface == 'spec':
+            alias = tmp_path / 'spec-alias.json'
+            alias.symlink_to(spec)
+            spec = alias
+        elif surface == 'code':
+            alias = tmp_path / 'Code-alias.exe'
+            alias.symlink_to(fixture.code_command)
+            value['install']['code_command'] = str(alias)
+        elif surface == 'automation-output':
+            automation = root_alias / automation.relative_to(fixture.root)
+        elif surface == 'stage-output':
+            stage = root_alias / stage.relative_to(fixture.root)
+        elif surface == 'artifact':
+            value['artifact'] = str(root_alias / value['artifact'])
+        elif surface == 'installation':
+            value['install']['directory'] = str(root_alias / Path(value['install']['directory']).relative_to(fixture.root))
+        if surface != 'spec':
+            spec.write_text(json.dumps(value), encoding='utf-8')
+>       with pytest.raises((owner.BuildBlocked, ValueError), match='link|reparse'):
+E       Failed: DID NOT RAISE any of (BuildBlocked, ValueError)
+
+tests\test_build_release_successor_configs.py:353: Failed
+______ test_current_builder_rejects_original_path_aliases[installation] _______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-ht7vefai/pytest-of-Ben/pytest-0/test_current_builder_rejects_o6')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017FDE2B40D0>
+surface = 'installation'
+
+    @pytest.mark.parametrize('surface', ['root', 'spec', 'code', 'automation-output', 'stage-output', 'artifact', 'installation'])
+    def test_current_builder_rejects_original_path_aliases(tmp_path, monkeypatch, surface):
+        spec, automation, stage, fixture = current_build_fixture(tmp_path, monkeypatch)
+        value = json.loads(spec.read_bytes())
+        root_alias = tmp_path / 'root-alias'
+        root_alias.symlink_to(fixture.root, target_is_directory=True)
+        if surface == 'root':
+            value['root'] = str(root_alias)
+        elif surface == 'spec':
+            alias = tmp_path / 'spec-alias.json'
+            alias.symlink_to(spec)
+            spec = alias
+        elif surface == 'code':
+            alias = tmp_path / 'Code-alias.exe'
+            alias.symlink_to(fixture.code_command)
+            value['install']['code_command'] = str(alias)
+        elif surface == 'automation-output':
+            automation = root_alias / automation.relative_to(fixture.root)
+        elif surface == 'stage-output':
+            stage = root_alias / stage.relative_to(fixture.root)
+        elif surface == 'artifact':
+            value['artifact'] = str(root_alias / value['artifact'])
+        elif surface == 'installation':
+            value['install']['directory'] = str(root_alias / Path(value['install']['directory']).relative_to(fixture.root))
+        if surface != 'spec':
+            spec.write_text(json.dumps(value), encoding='utf-8')
+>       with pytest.raises((owner.BuildBlocked, ValueError), match='link|reparse'):
+E       Failed: DID NOT RAISE any of (BuildBlocked, ValueError)
+
+tests\test_build_release_successor_configs.py:353: Failed
+____________ test_stage_config_rejects_original_path_aliases[root] ____________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-ht7vefai/pytest-of-Ben/pytest-0/test_stage_config_rejects_orig0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017FDE1C0810>
+surface = 'root'
+
+    @pytest.mark.parametrize('surface', ['root', 'config', 'code', 'installation'])
+    def test_stage_config_rejects_original_path_aliases(tmp_path, monkeypatch, surface):
+        from scripts.run_release_stage_owner import Config, OwnerBlocked
+        spec, automation, stage, fixture = current_build_fixture(tmp_path, monkeypatch)
+        owner.build(spec, automation, stage)
+        value = json.loads(stage.read_bytes())
+        root_alias = tmp_path / 'root-alias'
+        root_alias.symlink_to(fixture.root, target_is_directory=True)
+        if surface == 'root':
+            value['root'] = str(root_alias)
+        elif surface == 'config':
+            alias = tmp_path / 'stage-alias.json'
+            alias.symlink_to(stage)
+            stage = alias
+        elif surface == 'code':
+            alias = tmp_path / 'Code-alias.exe'
+            alias.symlink_to(fixture.code_command)
+            value['install']['code_command'] = str(alias)
+        elif surface == 'installation':
+            value['install']['directory'] = str(root_alias / Path(value['install']['directory']).relative_to(fixture.root))
+        if surface != 'config':
+            stage.write_text(json.dumps(value), encoding='utf-8')
+>       with pytest.raises((OwnerBlocked, ValueError), match='link|reparse'):
+E       Failed: DID NOT RAISE any of (OwnerBlocked, ValueError)
+
+tests\test_build_release_successor_configs.py:380: Failed
+___________ test_stage_config_rejects_original_path_aliases[config] ___________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-ht7vefai/pytest-of-Ben/pytest-0/test_stage_config_rejects_orig1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017FDD8DDFD0>
+surface = 'config'
+
+    @pytest.mark.parametrize('surface', ['root', 'config', 'code', 'installation'])
+    def test_stage_config_rejects_original_path_aliases(tmp_path, monkeypatch, surface):
+        from scripts.run_release_stage_owner import Config, OwnerBlocked
+        spec, automation, stage, fixture = current_build_fixture(tmp_path, monkeypatch)
+        owner.build(spec, automation, stage)
+        value = json.loads(stage.read_bytes())
+        root_alias = tmp_path / 'root-alias'
+        root_alias.symlink_to(fixture.root, target_is_directory=True)
+        if surface == 'root':
+            value['root'] = str(root_alias)
+        elif surface == 'config':
+            alias = tmp_path / 'stage-alias.json'
+            alias.symlink_to(stage)
+            stage = alias
+        elif surface == 'code':
+            alias = tmp_path / 'Code-alias.exe'
+            alias.symlink_to(fixture.code_command)
+            value['install']['code_command'] = str(alias)
+        elif surface == 'installation':
+            value['install']['directory'] = str(root_alias / Path(value['install']['directory']).relative_to(fixture.root))
+        if surface != 'config':
+            stage.write_text(json.dumps(value), encoding='utf-8')
+>       with pytest.raises((OwnerBlocked, ValueError), match='link|reparse'):
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'link|reparse'
+E         Actual message: 'release configuration mode differs from authoritative current campaign policy'
+
+tests\test_build_release_successor_configs.py:380: AssertionError
+____________ test_stage_config_rejects_original_path_aliases[code] ____________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-ht7vefai/pytest-of-Ben/pytest-0/test_stage_config_rejects_orig2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017FDE0DEB90>
+surface = 'code'
+
+    @pytest.mark.parametrize('surface', ['root', 'config', 'code', 'installation'])
+    def test_stage_config_rejects_original_path_aliases(tmp_path, monkeypatch, surface):
+        from scripts.run_release_stage_owner import Config, OwnerBlocked
+        spec, automation, stage, fixture = current_build_fixture(tmp_path, monkeypatch)
+        owner.build(spec, automation, stage)
+        value = json.loads(stage.read_bytes())
+        root_alias = tmp_path / 'root-alias'
+        root_alias.symlink_to(fixture.root, target_is_directory=True)
+        if surface == 'root':
+            value['root'] = str(root_alias)
+        elif surface == 'config':
+            alias = tmp_path / 'stage-alias.json'
+            alias.symlink_to(stage)
+            stage = alias
+        elif surface == 'code':
+            alias = tmp_path / 'Code-alias.exe'
+            alias.symlink_to(fixture.code_command)
+            value['install']['code_command'] = str(alias)
+        elif surface == 'installation':
+            value['install']['directory'] = str(root_alias / Path(value['install']['directory']).relative_to(fixture.root))
+        if surface != 'config':
+            stage.write_text(json.dumps(value), encoding='utf-8')
+>       with pytest.raises((OwnerBlocked, ValueError), match='link|reparse'):
+E       Failed: DID NOT RAISE any of (OwnerBlocked, ValueError)
+
+tests\test_build_release_successor_configs.py:380: Failed
+________ test_stage_config_rejects_original_path_aliases[installation] ________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-ht7vefai/pytest-of-Ben/pytest-0/test_stage_config_rejects_orig3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017FDD8B20D0>
+surface = 'installation'
+
+    @pytest.mark.parametrize('surface', ['root', 'config', 'code', 'installation'])
+    def test_stage_config_rejects_original_path_aliases(tmp_path, monkeypatch, surface):
+        from scripts.run_release_stage_owner import Config, OwnerBlocked
+        spec, automation, stage, fixture = current_build_fixture(tmp_path, monkeypatch)
+        owner.build(spec, automation, stage)
+        value = json.loads(stage.read_bytes())
+        root_alias = tmp_path / 'root-alias'
+        root_alias.symlink_to(fixture.root, target_is_directory=True)
+        if surface == 'root':
+            value['root'] = str(root_alias)
+        elif surface == 'config':
+            alias = tmp_path / 'stage-alias.json'
+            alias.symlink_to(stage)
+            stage = alias
+        elif surface == 'code':
+            alias = tmp_path / 'Code-alias.exe'
+            alias.symlink_to(fixture.code_command)
+            value['install']['code_command'] = str(alias)
+        elif surface == 'installation':
+            value['install']['directory'] = str(root_alias / Path(value['install']['directory']).relative_to(fixture.root))
+        if surface != 'config':
+            stage.write_text(json.dumps(value), encoding='utf-8')
+>       with pytest.raises((OwnerBlocked, ValueError), match='link|reparse'):
+E       Failed: DID NOT RAISE any of (OwnerBlocked, ValueError)
+
+tests\test_build_release_successor_configs.py:380: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_build_release_successor_configs.py::test_current_builder_rejects_original_path_aliases[root]
+FAILED tests/test_build_release_successor_configs.py::test_current_builder_rejects_original_path_aliases[spec]
+FAILED tests/test_build_release_successor_configs.py::test_current_builder_rejects_original_path_aliases[code]
+FAILED tests/test_build_release_successor_configs.py::test_current_builder_rejects_original_path_aliases[automation-output]
+FAILED tests/test_build_release_successor_configs.py::test_current_builder_rejects_original_path_aliases[stage-output]
+FAILED tests/test_build_release_successor_configs.py::test_current_builder_rejects_original_path_aliases[artifact]
+FAILED tests/test_build_release_successor_configs.py::test_current_builder_rejects_original_path_aliases[installation]
+FAILED tests/test_build_release_successor_configs.py::test_stage_config_rejects_original_path_aliases[root]
+FAILED tests/test_build_release_successor_configs.py::test_stage_config_rejects_original_path_aliases[config]
+FAILED tests/test_build_release_successor_configs.py::test_stage_config_rejects_original_path_aliases[code]
+FAILED tests/test_build_release_successor_configs.py::test_stage_config_rejects_original_path_aliases[installation]
+11 failed, 17 deselected in 11.36s
+

@@ -1,0 +1,38 @@
+✔ failed synchronous save cannot publish a task mutation (3.5577ms)
+✔ cancelled task cannot return to implementation or start a run (0.3096ms)
+✔ only one live run can own a task (1.2817ms)
+✔ task and run identities cannot be rebound by an update (0.2747ms)
+✔ corrupt persisted state is refused rather than silently replaced with empty state (0.129ms)
+✔ persistence rejection prevents further dispatch-facing reads (0.3284ms)
+✔ stale disposable cannot delete a replacement worker registration (0.8121ms)
+✔ late health response cannot overwrite replacement worker health (0.2664ms)
+✔ controller does not dispatch before worker selection is durably acknowledged (13.7675ms)
+✔ cancellation settles usage but cannot publish completion or late deltas (2.3797ms)
+✔ controller rejects a run belonging to another task before dispatch (0.4418ms)
+✔ returned task values cannot mutate persisted ownership or constraints (0.2021ms)
+✔ restart cannot redispatch a worker-selected run with unknown previous effects (0.3491ms)
+✔ cancel request has a bound while unsettled adapter remains fenced from replacement (23.5282ms)
+✔ mesh cancellation bounds stalled interrupts and retains active ownership (33.5825ms)
+✔ mesh cancellation records acknowledged interrupt outcome (0.7539ms)
+✔ mesh cancellation records unsupported interrupt outcome (0.3845ms)
+✔ mesh cancellation records failed interrupt outcome (0.3602ms)
+✔ legacy running snapshot retains recovery custody across repeated loads (0.6437ms)
+✔ legacy waiting snapshot retains recovery custody across repeated loads (0.2902ms)
+✔ legacy blocked snapshot retains recovery custody across repeated loads (0.2946ms)
+✔ legacy cancelled snapshot retains recovery custody across repeated loads (0.3063ms)
+✔ partially marked dispatch snapshot refuses missing dispatchMode (0.4379ms)
+✔ partially marked dispatch snapshot refuses missing dispatchPending (0.2317ms)
+✔ legacy migration durably imports validated immutable rows and preserves recovery fences (32.9142ms)
+✔ legacy import rejects a malformed later row without exposing earlier rows (0.6316ms)
+✔ legacy import cannot attach a run to a conflicting native task (0.2962ms)
+✔ legacy migration awaits durable acknowledgement before publishing its receipt (11.7465ms)
+✔ native durable restart advances epoch and fences a real stale writer without changing bytes (45.1651ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 229.7981
+

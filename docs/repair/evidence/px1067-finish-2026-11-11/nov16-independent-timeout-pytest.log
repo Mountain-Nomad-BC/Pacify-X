@@ -1,0 +1,32 @@
+.F                                                                       [100%]
+================================== FAILURES ===================================
+_________ test_installed_owner_budget_covers_sequential_phases[4200] __________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-pmyv0mnq/pytest/test_installed_owner_budget_co1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001CF28893150>
+budget = 4200
+
+    @pytest.mark.parametrize('budget', [7200, 4200])
+    def test_installed_owner_budget_covers_sequential_phases(tmp_path, monkeypatch, budget):
+        spec, automation, stage, fixture = current_build_fixture(tmp_path, monkeypatch)
+        value = json.loads(spec.read_bytes())
+        value['smoke_timeout_seconds'] = 600
+        value['exhaustive_timeout_seconds'] = 4200
+        spec.write_text(json.dumps(value), encoding='utf-8')
+        monkeypatch.setattr(owner, '_timeout_map', lambda *args: {
+            step: budget if step == 'installed_operational' else 7200
+            for step in owner.STEP_ORDER
+        })
+        if budget >= 600 + 4200:
+            result = owner.build(spec, automation, stage)
+            assert result['valid']
+            assert json.loads(automation.read_bytes())['timeouts_seconds']['installed_operational'] == budget
+        else:
+>           with pytest.raises(owner.BuildBlocked, match='timeout|budget|sequential'):
+E           Failed: DID NOT RAISE BuildBlocked
+
+test_installed_owner_timeout_budget.py:25: Failed
+=========================== short test summary info ===========================
+FAILED test_installed_owner_timeout_budget.py::test_installed_owner_budget_covers_sequential_phases[4200]
+1 failed, 1 passed in 2.40s
+

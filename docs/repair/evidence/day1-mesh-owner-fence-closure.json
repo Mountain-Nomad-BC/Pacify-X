@@ -1,0 +1,52 @@
+[
+  {
+    "schema_version": "px.operational-gap-ledger-event/1.0",
+    "sequence": 36375,
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036375",
+    "event_type": "work_checkpoint",
+    "timestamp": "2026-10-30T01:09:21.441845Z",
+    "actor": "codex",
+    "previous_event_sha256": "636da2b810561008c615421a461a66af37a32d61edd0683261065d9bbfcfd3f4",
+    "payload": {
+      "active_gap_id": "PX-OS-1067",
+      "evidence": [
+        {
+          "artifact_sha256": "c2c803bdd22dbde25a9c453a153a8102d4d5508337f28a1ba438653c99661f16",
+          "artifact_size": 6603,
+          "claim": "Mesh task-wide active-owner fence proved with held-open provider regressions; focused39pass and six fresh valid native sections. Read-only custody provenance25/114 historical matches,89 unmatched; approvals unchanged. Inherited dirty tree preserved; persisted mesh recovery and full campaign still open.",
+          "reference": "docs/repair/REV1XX_DAY1_MESH_OWNER_HANDOFF_2026-10-30.md"
+        }
+      ],
+      "learned": "Mesh task-wide active-owner fence proved with held-open provider regressions; focused39pass and six fresh valid native sections. Read-only custody provenance25/114 historical matches,89 unmatched; approvals unchanged. Inherited dirty tree preserved; persisted mesh recovery and full campaign still open.",
+      "newly_discovered_gap_ids": [],
+      "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+      "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036373",
+      "unresolved_branch_gap_ids": []
+    },
+    "event_sha256": "7351941d958baddb560fdcc21c9a5c039f50d7694add4b50841f3dbce264d9eb"
+  },
+  {
+    "schema_version": "px.operational-gap-ledger-event/1.0",
+    "sequence": 36376,
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036376",
+    "event_type": "work_session_closed",
+    "timestamp": "2026-10-30T01:09:22.008558Z",
+    "actor": "codex",
+    "previous_event_sha256": "7351941d958baddb560fdcc21c9a5c039f50d7694add4b50841f3dbce264d9eb",
+    "payload": {
+      "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036374",
+      "evidence": [
+        {
+          "artifact_sha256": "c2c803bdd22dbde25a9c453a153a8102d4d5508337f28a1ba438653c99661f16",
+          "artifact_size": 6603,
+          "claim": "Mesh task-wide active-owner fence proved with held-open provider regressions; focused39pass and six fresh valid native sections. Read-only custody provenance25/114 historical matches,89 unmatched; approvals unchanged. Inherited dirty tree preserved; persisted mesh recovery and full campaign still open.",
+          "reference": "docs/repair/REV1XX_DAY1_MESH_OWNER_HANDOFF_2026-10-30.md"
+        }
+      ],
+      "gap_id": "PX-OS-1067",
+      "outcome": "completed",
+      "session_id": "day1-mesh-owner-fence-20261029"
+    },
+    "event_sha256": "491a33ba0748fee578d0e5711ff83d69c31542c069738c347d18d4cd06684c75"
+  }
+]

@@ -1,0 +1,97 @@
+"""B4 disposition: can each stale review be retired or must it be withdrawn?
+
+The five stale reviews reference sites whose bodies no longer exist. Two explanations are
+possible, and they have opposite dispositions:
+
+* the **work moved** (a shim now delegates to a canonical module) -> the review is orphaned by
+  relocation, and the finding belongs to the canonical module now;
+* the **work changed** (the code was rewritten) -> the old decision was about different behaviour
+  and cannot carry over.
+
+This gathers the evidence for each site. It does not retire anything; it produces the record the
+B4 decision needs.
+
+Run:  .venv-repair\\Scripts\\python.exe docs/repair/evidence/day1-b4-disposition.py.txt
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd().resolve()
+sys.path.insert(0, str(ROOT))
+EVIDENCE = ROOT / "docs/repair/evidence"
+REVIEWS = ROOT / "registry/incomplete_finding_reviews.json"
+
+STALE = (
+    "8d51001e7fb188a71f61",
+    "e356fa8e9a2aeb263e98",
+    "6ab059c47ec859a87ce6",
+    "6f12652da28305cf3d12",
+    "ec4f7e301e5cc6ad0fdf",
+)
+
+
+def main() -> int:
+    registry = json.loads(REVIEWS.read_text(encoding="utf-8"))
+    rows = []
+    for record in registry["records"]:
+        if record["id"] not in STALE:
+            continue
+        path = ROOT / record["path"]
+        source = path.read_text(encoding="utf-8") if path.is_file() else None
+        # A compatibility shim imports the canonical module and aliases it. That is a
+        # relocation signal, not a behavioural change.
+        shim_target = None
+        if source is not None:
+            for line in source.splitlines():
+                stripped = line.strip()
+                if stripped.startswith("from scripts import") or stripped.startswith(
+                        "from runtime import"):
+                    shim_target = stripped
+                    break
+        lines = source.splitlines() if source is not None else []
+        at_line = lines[record["line"] - 1].strip() if len(lines) >= record["line"] else None
+        rows.append({
+            "id": record["id"],
+            "recorded_path": record["path"],
+            "recorded_line": record["line"],
+            "recorded_rule": record["rule"],
+            "recorded_classification": record["classification"],
+            "file_exists": path.is_file(),
+            "file_lines": len(lines),
+            "current_source_sha256": (hashlib.sha256(path.read_bytes()).hexdigest()
+                                      if path.is_file() else None),
+            "statement_at_recorded_line": at_line,
+            "relocated_via": shim_target,
+            "disposition": ("relocated" if shim_target else
+                            ("body_changed" if path.is_file() else "removed")),
+        })
+
+    report = {
+        "stale_review_count": len(rows),
+        "relocated": sum(1 for row in rows if row["disposition"] == "relocated"),
+        "body_changed": sum(1 for row in rows if row["disposition"] == "body_changed"),
+        "removed": sum(1 for row in rows if row["disposition"] == "removed"),
+        "rows": rows,
+        "note": "A relocated review cannot be rebound to the canonical module automatically: "
+                "the canonical body is a different, larger unit and the recorded line is "
+                "meaningless there. Re-review is required, and that is Option 2's semantics.",
+    }
+    (EVIDENCE / "day1-b4-disposition.json").write_text(
+        json.dumps(report, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+
+    for row in rows:
+        print(f'{row["id"]} {row["disposition"]:12s} {row["recorded_path"]}:{row["recorded_line"]}')
+        print(f'    lines={row["file_lines"]} relocated_via={row["relocated_via"]}')
+        print(f'    at recorded line: {row["statement_at_recorded_line"]!r}')
+    print()
+    print(f'relocated={report["relocated"]} body_changed={report["body_changed"]} '
+          f'removed={report["removed"]}')
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

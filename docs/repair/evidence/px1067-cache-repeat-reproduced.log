@@ -1,0 +1,265 @@
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+____ CacheQuarantineTests.test_nested_cache_directories_are_relocated_once ____
+
+self = <tests.test_cache_quarantine.CacheQuarantineTests testMethod=test_nested_cache_directories_are_relocated_once>
+
+    def test_nested_cache_directories_are_relocated_once(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            paths = ["pkg/__pycache__/outer.pyc", "pkg/__pycache__/nested/__pycache__/inner.pyc"]
+            for relative in paths:
+                source = root / relative
+                source.parent.mkdir(parents=True, exist_ok=True)
+                source.write_bytes(relative.encode())
+>           result = MODULE.cleanup(root, apply=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_cache_quarantine.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-ibn2dgzt/tmp7hkky5wo')
+apply = True, quarantine_root = None
+
+    def cleanup(
+        root: Path, *, apply: bool = False, quarantine_root: Path | None = None
+    ) -> dict[str, object]:
+        resolved = root.resolve()
+        if not resolved.is_dir() or resolved == Path(resolved.anchor):
+            raise ValueError("root must be an explicit non-filesystem-root directory")
+        quarantine_base = (
+            quarantine_root
+            or (resolved / ".agentic_engineering_os_px" / "quarantine" / "disposable-cache")
+        ).resolve()
+        if quarantine_base == resolved or quarantine_base == Path(quarantine_base.anchor):
+            raise ValueError(
+                "quarantine root must be a bounded directory distinct from the workspace root"
+            )
+        # PX-OS-1067: the quarantine root receives every relocated cache, so it is a destination
+        # this producer writes. Confine it to the explicitly selected project, rather than the
+        # directory containing this installed tool. A managed project can live elsewhere.
+        from runtime.confined_output import confined_path, confined_move
+    
+        quarantine_base = confined_path(
+            resolved, quarantine_base, label="quarantine_root"
+        )
+        walk = bounded_walk(
+            resolved,
+            limits=WalkLimits(max_files=100_000, max_depth=128, max_bytes=2 * 1024**3),
+            symlink_policy="skip",
+            exclude=_is_cleanup_excluded,
+        )
+        directories = sorted(
+            (
+                entry.path
+                for entry in walk.entries
+                if entry.kind == "directory" and entry.path.name in CACHE_DIRECTORIES
+            ),
+            key=lambda path: len(path.parts),
+            reverse=True,
+        )
+        files = sorted(
+            entry.path
+            for entry in walk.files
+            if entry.path.suffix.casefold() in BYTECODE_SUFFIXES
+            and not any(parent in directories for parent in entry.path.parents)
+        )
+        for target in [*directories, *files]:
+            target.resolve().relative_to(resolved)
+        inventory = []
+        covered_files = sorted(
+            {
+                entry.path
+                for entry in walk.files
+                if any(parent in directories for parent in entry.path.parents)
+            }
+            | set(files)
+        )
+        for path in covered_files:
+            inventory.append(
+                {
+                    "path": path.relative_to(resolved).as_posix(),
+                    "sha256": _digest(path),
+                    "bytes": path.stat().st_size,
+                }
+            )
+        quarantine_destination = None
+        if apply and (directories or files):
+            stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
+            destination = quarantine_base / stamp
+            destination.mkdir(parents=True, exist_ok=False)
+            for directory in directories:
+                if directory.exists():
+                    target = destination / directory.relative_to(resolved)
+                    # Confined relocation: the target is re-checked against the repository before
+                    # anything moves, and the move is a rename rather than a partial copy.
+                    confined_move(directory, target, root=resolved, label="quarantine_target")
+            for path in files:
+                if path.exists():
+                    target = destination / path.relative_to(resolved)
+                    confined_move(path, target, root=resolved, label="quarantine_target")
+            for item in inventory:
+                active = resolved / str(item["path"])
+                quarantined = destination / str(item["path"])
+                if (
+                    active.exists()
+                    or not quarantined.is_file()
+                    or _digest(quarantined) != item["sha256"]
+                ):
+>                   raise RuntimeError(
+                        f"cache quarantine reconciliation failed: {item['path']}"
+                    )
+E                   RuntimeError: cache quarantine reconciliation failed: pkg/__pycache__/outer.pyc
+
+scripts\cleanup_python_caches.py:142: RuntimeError
+_ CacheQuarantineTests.test_quarantine_inside_cache_is_refused_before_any_move _
+
+    def move(src, dst, copy_function=copy2):
+        """Recursively move a file or directory to another location. This is
+        similar to the Unix "mv" command. Return the file or directory's
+        destination.
+    
+        If dst is an existing directory or a symlink to a directory, then src is
+        moved inside that directory. The destination path in that directory must
+        not already exist.
+    
+        If dst already exists but is not a directory, it may be overwritten
+        depending on os.rename() semantics.
+    
+        If the destination is on our current filesystem, then rename() is used.
+        Otherwise, src is copied to the destination and then removed. Symlinks are
+        recreated under the new name if os.rename() fails because of cross
+        filesystem renames.
+    
+        The optional `copy_function` argument is a callable that will be used
+        to copy the source or it will be delegated to `copytree`.
+        By default, copy2() is used, but any function that supports the same
+        signature (like copy()) can be used.
+    
+        A lot more could be done here...  A look at a mv.c shows a lot of
+        the issues this implementation glosses over.
+    
+        """
+        sys.audit("shutil.move", src, dst)
+        real_dst = dst
+        if os.path.isdir(dst):
+            if _samefile(src, dst) and not os.path.islink(src):
+                # We might be on a case insensitive filesystem,
+                # perform the rename anyway.
+                os.rename(src, dst)
+                return
+    
+            # Using _basename instead of os.path.basename is important, as we must
+            # ignore any trailing slash to avoid the basename returning ''
+            real_dst = os.path.join(dst, _basename(src))
+    
+            if os.path.exists(real_dst):
+                raise Error("Destination path '%s' already exists" % real_dst)
+        try:
+>           os.rename(src, real_dst)
+E           PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-ibn2dgzt\\tmpff11n_i6\\pkg\\__pycache__' -> 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-ibn2dgzt\\tmpff11n_i6\\pkg\\__pycache__\\retained\\20261105T013916.214862Z\\pkg\\__pycache__'
+
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\shutil.py:853: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.test_cache_quarantine.CacheQuarantineTests testMethod=test_quarantine_inside_cache_is_refused_before_any_move>
+
+    def test_quarantine_inside_cache_is_refused_before_any_move(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "pkg/__pycache__/module.pyc"
+            source.parent.mkdir(parents=True)
+            source.write_bytes(b"compiled")
+            quarantine = source.parent / "retained"
+            with self.assertRaisesRegex(ValueError, "quarantine.*inside.*cache"):
+>               MODULE.cleanup(root, apply=True, quarantine_root=quarantine)
+
+tests\test_cache_quarantine.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\cleanup_python_caches.py:129: in cleanup
+    confined_move(directory, target, root=resolved, label="quarantine_target")
+runtime\confined_output.py:65: in confined_move
+    _shutil.move(str(origin), str(target))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def move(src, dst, copy_function=copy2):
+        """Recursively move a file or directory to another location. This is
+        similar to the Unix "mv" command. Return the file or directory's
+        destination.
+    
+        If dst is an existing directory or a symlink to a directory, then src is
+        moved inside that directory. The destination path in that directory must
+        not already exist.
+    
+        If dst already exists but is not a directory, it may be overwritten
+        depending on os.rename() semantics.
+    
+        If the destination is on our current filesystem, then rename() is used.
+        Otherwise, src is copied to the destination and then removed. Symlinks are
+        recreated under the new name if os.rename() fails because of cross
+        filesystem renames.
+    
+        The optional `copy_function` argument is a callable that will be used
+        to copy the source or it will be delegated to `copytree`.
+        By default, copy2() is used, but any function that supports the same
+        signature (like copy()) can be used.
+    
+        A lot more could be done here...  A look at a mv.c shows a lot of
+        the issues this implementation glosses over.
+    
+        """
+        sys.audit("shutil.move", src, dst)
+        real_dst = dst
+        if os.path.isdir(dst):
+            if _samefile(src, dst) and not os.path.islink(src):
+                # We might be on a case insensitive filesystem,
+                # perform the rename anyway.
+                os.rename(src, dst)
+                return
+    
+            # Using _basename instead of os.path.basename is important, as we must
+            # ignore any trailing slash to avoid the basename returning ''
+            real_dst = os.path.join(dst, _basename(src))
+    
+            if os.path.exists(real_dst):
+                raise Error("Destination path '%s' already exists" % real_dst)
+        try:
+            os.rename(src, real_dst)
+        except OSError:
+            if os.path.islink(src):
+                linkto = os.readlink(src)
+                os.symlink(linkto, real_dst)
+                os.unlink(src)
+            elif os.path.isdir(src):
+                if _destinsrc(src, dst):
+>                   raise Error("Cannot move a directory '%s' into itself"
+                                " '%s'." % (src, dst))
+E                   shutil.Error: Cannot move a directory 'C:\Users\Ben\AppData\Local\Temp\Pacify-X-session8-owned\pacifyx-ibn2dgzt\tmpff11n_i6\pkg\__pycache__' into itself 'C:\Users\Ben\AppData\Local\Temp\Pacify-X-session8-owned\pacifyx-ibn2dgzt\tmpff11n_i6\pkg\__pycache__\retained\20261105T013916.214862Z\pkg\__pycache__'.
+
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\shutil.py:861: Error
+_ CacheQuarantineTests.test_repeat_run_preserves_custom_quarantine_and_its_receipt _
+
+self = <tests.test_cache_quarantine.CacheQuarantineTests testMethod=test_repeat_run_preserves_custom_quarantine_and_its_receipt>
+
+    def test_repeat_run_preserves_custom_quarantine_and_its_receipt(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "pkg/__pycache__/module.pyc"
+            source.parent.mkdir(parents=True)
+            source.write_bytes(b"compiled")
+            quarantine = root / "retained-cache"
+            first = MODULE.cleanup(root, apply=True, quarantine_root=quarantine)
+            destination = root / first["quarantine_destination"]
+            receipt = (destination / "receipt.json").read_bytes()
+            second = MODULE.cleanup(root, apply=True, quarantine_root=quarantine)
+>           self.assertEqual(second["inventoried_file_count"], 0)
+E           AssertionError: 1 != 0
+
+tests\test_cache_quarantine.py:29: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cache_quarantine.py::CacheQuarantineTests::test_nested_cache_directories_are_relocated_once
+FAILED tests/test_cache_quarantine.py::CacheQuarantineTests::test_quarantine_inside_cache_is_refused_before_any_move
+FAILED tests/test_cache_quarantine.py::CacheQuarantineTests::test_repeat_run_preserves_custom_quarantine_and_its_receipt
+3 failed, 7 deselected in 0.24s
+

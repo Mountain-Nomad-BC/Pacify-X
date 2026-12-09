@@ -1,0 +1,59 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+___________ test_failed_merge_preserves_published_output[duplicate] ___________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-77wi41w7/pytest-of-Ben/pytest-0/test_failed_merge_preserves_pu0')
+invalid = 'duplicate'
+
+    @pytest.mark.parametrize("invalid", ["duplicate", "malformed"])
+    def test_failed_merge_preserves_published_output(tmp_path, invalid):
+        record = {"id": "a", "source_tree": "source", "path": "a"}
+        source = _partition(tmp_path / "source.jsonl", [record, record])
+        if invalid == "malformed":
+            source.write_text(json.dumps(record) + "\n{\n", encoding="utf-8")
+        before = source.read_bytes()
+        output = tmp_path / "merged.jsonl"
+        summary = tmp_path / "summary.json"
+        output.write_bytes(b"previous output")
+        summary.write_bytes(b"previous summary")
+        with pytest.raises(ValueError):
+            merge([source], output, summary)
+        assert source.read_bytes() == before
+>       assert output.read_bytes() == b"previous output"
+E       assert b'{"id":"a","...":"source"}\n' == b'previous output'
+E         
+E         At index 0 diff: b'{' != b'p'
+E         Use -v to get more diff
+
+tests\test_inventory_merge_preservation.py:52: AssertionError
+___________ test_failed_merge_preserves_published_output[malformed] ___________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-77wi41w7/pytest-of-Ben/pytest-0/test_failed_merge_preserves_pu1')
+invalid = 'malformed'
+
+    @pytest.mark.parametrize("invalid", ["duplicate", "malformed"])
+    def test_failed_merge_preserves_published_output(tmp_path, invalid):
+        record = {"id": "a", "source_tree": "source", "path": "a"}
+        source = _partition(tmp_path / "source.jsonl", [record, record])
+        if invalid == "malformed":
+            source.write_text(json.dumps(record) + "\n{\n", encoding="utf-8")
+        before = source.read_bytes()
+        output = tmp_path / "merged.jsonl"
+        summary = tmp_path / "summary.json"
+        output.write_bytes(b"previous output")
+        summary.write_bytes(b"previous summary")
+        with pytest.raises(ValueError):
+            merge([source], output, summary)
+        assert source.read_bytes() == before
+>       assert output.read_bytes() == b"previous output"
+E       assert b'{"id":"a","...":"source"}\n' == b'previous output'
+E         
+E         At index 0 diff: b'{' != b'p'
+E         Use -v to get more diff
+
+tests\test_inventory_merge_preservation.py:52: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_inventory_merge_preservation.py::test_failed_merge_preserves_published_output[duplicate]
+FAILED tests/test_inventory_merge_preservation.py::test_failed_merge_preserves_published_output[malformed]
+2 failed, 4 deselected in 0.29s
+

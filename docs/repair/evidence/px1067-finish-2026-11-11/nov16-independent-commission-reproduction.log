@@ -1,0 +1,40 @@
+{
+  "kind": "independent_causal_review",
+  "source": "runtime/cli.py",
+  "source_sha256": "dfc446e824907a69da5e2b37ff175cc6f55e46a0dd92643b12d6cd127833fef1",
+  "actual_windows_directory_symlink": true,
+  "rejected": false,
+  "error": null,
+  "result": {
+    "schema_version": "px.gremlin-commissioning-result/1.0",
+    "project_root": "C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/nov15-independent-commission-root-alias-red-x9siiqh8/actual-project",
+    "backend_id": "test-only-protected-store",
+    "nanny_authority_id": "fixture-review-nanny",
+    "recovery_authority_id": "fixture-review-recovery",
+    "identity_id": "21552c65-5a3a-462d-b8af-13b0d2534e4f",
+    "identity_generation": 1,
+    "configuration_path": ".agentic_engineering_os_px/runtime-core/gremlin/host.json",
+    "recovery_verifier": "external-host-adapter-required"
+  },
+  "fixture_project_allocated_paths": [
+    ".agentic_engineering_os_px/runtime-core/gremlin/.ledger-authority/lifecycle-audit/anchors/00000001-df38b68a6e3a3dd658aa9aea67263c53118dc84761993dc08184f52132f6ba3f.json",
+    ".agentic_engineering_os_px/runtime-core/gremlin/.ledger-authority/lifecycle-audit/head-intents/66e64db336a124e38a04fecdffa0bc425a7aa3df07177e7ea2c78590aa472166-committed-source-5ff7818c318b45fa9a4b357b79add21d.json",
+    ".agentic_engineering_os_px/runtime-core/gremlin/.ledger-authority/lifecycle-audit/head-intents/66e64db336a124e38a04fecdffa0bc425a7aa3df07177e7ea2c78590aa472166-committed.json",
+    ".agentic_engineering_os_px/runtime-core/gremlin/.ledger-authority/lifecycle-audit/head.json",
+    ".agentic_engineering_os_px/runtime-core/gremlin/commission.lock",
+    ".agentic_engineering_os_px/runtime-core/gremlin/host.json",
+    ".agentic_engineering_os_px/runtime-core/gremlin/lifecycle-audit/.event-ledger.lock",
+    ".agentic_engineering_os_px/runtime-core/gremlin/lifecycle-audit/00000001-gremlin_identity_lifecycle-df38b68a6e3a.json",
+    ".agentic_engineering_os_px/studios/authority/project-identity.json"
+  ],
+  "fixture_credential_count": 1,
+  "fixture_key_root_exists": true,
+  "invariant": "linked original project rejected before any fixture authority allocation",
+  "production_keys_or_credentials_touched": false
+}
+
+Traceback (most recent call last):
+  File "C:\Users\Ben\AppData\Local\Temp\Pacify-X-finish-20261111\nov15-independent-commission-root-alias-red-x9siiqh8\reproduce-root-alias.py", line 24, in <module>
+    assert error is not None and not files and not backend.values and not keys.exists(),'original project alias was accepted and fixture authority allocated'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: original project alias was accepted and fixture authority allocated

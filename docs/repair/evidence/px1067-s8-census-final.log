@@ -1,0 +1,3 @@
+{"effect_records": 1684, "resolved": 248, "unresolved": 125, "gate_findings": 319, "gate_valid": false, "elapsed_seconds": 63.27}
+{"baseline_resolved": 248, "preserved_resolved": 248, "regressed": [], "resolved_no_longer_mutating": [], "newly_resolved": [], "new_mutating_producers": [], "removed_mutating_producers": [], "effect_delta": 0, "stdio_candidate_records": [{"id": "78bcc67b2ec7fd49e2ed", "path": "runtime/workflow_studio.py", "line": 1635, "call": "result.stderr.text.replace", "effect": "filesystem_mutation", "owner": "runtime", "policy": "policies/artifact-preservation.json", "approval": "required_for_material_or_external_effects", "containment": "validated_path_and_bounded_scope", "timeout": null, "shell": null, "destructive": false}]}
+

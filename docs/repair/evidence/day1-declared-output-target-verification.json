@@ -1,0 +1,58 @@
+{
+  "schema_version": "px.declared-output-target-verification/1.0",
+  "policy": "policies/declared-output-target.json",
+  "predicate": "declared_output_target/2",
+  "artifacts": {
+    "policies/declared-output-target.json": {
+      "role": "new policy contract",
+      "sha256": "dd8c91bdf5ddeecdf09fe6f4375d851b55702270ad99df17ca117203b088fc08"
+    },
+    "policies/policy_index.json": {
+      "role": "registered the new body",
+      "sha256": "eb3129f02c67a217b110229c319a3e0a0d91bbe9848d39ba9dda5e61c6111028"
+    },
+    "runtime/declared_output_target.py": {
+      "role": "deterministic predicate evaluator",
+      "sha256": "2eea7a29bf87d2daef1cb32c46ebbe3913d0c4549ba152130974b9d94a3f21c4"
+    },
+    "tests/test_declared_output_target.py": {
+      "role": "10 positive/negative regressions",
+      "sha256": "2e7216d8ba3ba238ad8b07c4d900f3bb656653160f8ef55346c80fe1ddd0dc15"
+    }
+  },
+  "population_a_ambiguity": {
+    "total": 88,
+    "qualified": 13,
+    "unresolved": 75
+  },
+  "population_b_existing_audit": {
+    "total": 151,
+    "revalidated": 25,
+    "rejected_by_predicate": 126,
+    "interpretation": "Prior publication is not evidence. Of the generated table's declared_output_target labels, only the revalidated count satisfies the predicate; the rest were labelled without an established target origin and must not be grandfathered."
+  },
+  "invariants_verified": {
+    "previously_valid_producers_preserved": 275,
+    "structural_policy_index_errors": [],
+    "non_producer_gate_errors": [
+      "effect-surface ownership registry is stale (expected: discovery changed when the evaluator module was added; publication is out of scope for this admission)"
+    ],
+    "no_registry_publication": true,
+    "no_fingerprint_renewal": true,
+    "guards_unchanged": true
+  },
+  "focused_tests": "tests/test_declared_output_target.py: 10 passed",
+  "rejected_cases": {
+    "self_owned_module_path": "STATE = Path('registry/state.json') write",
+    "literal_destination": "open('/var/tmp/report.json')",
+    "destructive_site": "unlink/rmtree/rmdir present",
+    "partial_coverage": "one self-resolved write beside a caller write",
+    "unknown_helper_origin": "location = compute_location()",
+    "unguarded_self_root": "self.root = root with no containment guard"
+  },
+  "remaining_blockers": [
+    "The producer registry stays refused while producers remain unresolved; the predicate now distinguishes which are truly unresolved rather than unlabelled.",
+    "Publishing classifications requires applying the verdicts to the reviewed table, which is out of scope for this admission.",
+    "The effect-surface registry is stale after adding the evaluator module; it needs its own authorised republication."
+  ]
+}

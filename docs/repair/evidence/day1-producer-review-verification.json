@@ -1,0 +1,132 @@
+{
+  "schema_version": "px.day1-producer-review-verification/1.0",
+  "repairs": [
+    {
+      "id": "secure-publish-failure-image-custody",
+      "source": "runtime/secure_publish.py",
+      "sha256": "e9de12bcad2806f7d848d2da378be77634ea77e3da1171685bb8d9929af6e78c",
+      "defect": "The failure path unlinked the prepared image unconditionally, deleting the only copy of what a failed writer produced. A later deletion refusal was then reported as a cleanup fault rather than a retention outcome.",
+      "repair": "A pre-replace failure names its image on the causal error with publication_cleanup {retained_image, retained, cleanup_verified, reason}. cleanup_verified is true only when the image is observably gone. Success still reclaims nothing because os.replace consumes the name.",
+      "red": "the new pre-replace-custody test failed before the change",
+      "green": "tests/test_secure_publish.py: 34 passed"
+    },
+    {
+      "id": "str-receiver-string-proof",
+      "source": "runtime/effect_surface.py",
+      "sha256": "1cc8e81cab44644d78a2109b79485b4eba8cd0a19e0ae5b0b45973db1a13f580",
+      "defect": "`str(x).replace(...)` was inventoried as a filesystem mutation although the built-in always returns str. This produced avoidable false positives in the producer census.",
+      "repair": "Admitted the zero-or-one-argument, keyword-free str() receiver as a proven string operation. An isinstance guard was considered and rejected: it does not cover the shapes in these files, so no dead inference was shipped.",
+      "measured": {
+        "false_positives_removed": 9,
+        "producers_before": 386,
+        "producers_after": 387
+      }
+    }
+  ],
+  "registry": {
+    "effect_surface_record_count": 1761,
+    "mutating_producer_count": 386,
+    "note": "The effect-surface registry is republished. The producer registry is NOT republished: publication refuses it while producers lack current source-backed classification, which is the correct fail-closed behaviour."
+  },
+  "remaining": {
+    "gate_errors": 219,
+    "discovered_producers": 387,
+    "unresolved_by_source": 107,
+    "unresolved_by_root": {
+      "runtime": 76,
+      "scripts": 31
+    },
+    "discovered_but_unpublished": [
+      "runtime/gremlin/recovery_verifier_console.py",
+      "runtime/memory_broker.py",
+      "runtime/model_protocol_translate.py",
+      "runtime/project_revision_succession.py",
+      "runtime/secure_publish.py",
+      "runtime/yaml_subject_files.py",
+      "scripts/inventory_repair_reconciliation.py",
+      "scripts/probe_native_job_containment.py",
+      "scripts/rollout/compare_trees.py",
+      "scripts/rollout/integration_plan.py"
+    ],
+    "unresolved_sample": [
+      "runtime/agent_fleet_controls.py",
+      "runtime/agent_handoff.py",
+      "runtime/agent_runtime.py",
+      "runtime/airllm_runtime.py",
+      "runtime/assurance_controls.py",
+      "runtime/capability_routing.py",
+      "runtime/capability_scheduler.py",
+      "runtime/cli.py",
+      "runtime/cognitive_assurance.py",
+      "runtime/completion_controls.py",
+      "runtime/contracts.py",
+      "runtime/coverage_assurance.py",
+      "runtime/engineering_os_paths.py",
+      "runtime/event_ledger.py",
+      "runtime/evidence_custody.py",
+      "runtime/execution_placement.py",
+      "runtime/gremlin/admin.py",
+      "runtime/gremlin/containment.py",
+      "runtime/gremlin/recovery_verifier_console.py",
+      "runtime/isolated_sandbox.py"
+    ]
+  },
+  "governed_section": {
+    "receipt_sha256": "7273526bc015bb48db5e97bcb4f76f2928be873cb3f9d01defe47d03f865fd72",
+    "passed": false,
+    "execution_valid": false,
+    "duration_seconds": 171.578,
+    "chunks": [
+      {
+        "chunk": "chunk-01",
+        "passed": true,
+        "reused": true,
+        "failure_nodes": []
+      },
+      {
+        "chunk": "chunk-02",
+        "passed": false,
+        "reused": false,
+        "failure_nodes": [
+          "tests/test_effect_surface.py::test_every_executable_effect_surface_is_owned_and_bounded"
+        ]
+      },
+      {
+        "chunk": "chunk-03",
+        "passed": true,
+        "reused": true,
+        "failure_nodes": []
+      },
+      {
+        "chunk": "chunk-04",
+        "passed": true,
+        "reused": true,
+        "failure_nodes": []
+      },
+      {
+        "chunk": "chunk-05",
+        "passed": true,
+        "reused": true,
+        "failure_nodes": []
+      },
+      {
+        "chunk": "chunk-06",
+        "passed": true,
+        "reused": true,
+        "failure_nodes": []
+      },
+      {
+        "chunk": "chunk-07",
+        "passed": true,
+        "reused": true,
+        "failure_nodes": []
+      }
+    ]
+  },
+  "not_performed": [
+    "producer fingerprint renewal",
+    "mutating producer registry republication",
+    "commit or staging",
+    "full profile, validation, package, install, certification, push"
+  ]
+}

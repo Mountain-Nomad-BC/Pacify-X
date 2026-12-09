@@ -1,0 +1,20 @@
+import subprocess, importlib.util, sys, collections
+from pathlib import Path
+root=Path(".").resolve(); sys.path.insert(0,".")
+import runtime
+m=importlib.util.module_from_spec(importlib.util.spec_from_loader("runtime._h5",loader=None)); m.__package__="runtime"
+sys.modules["runtime._h5"]=m
+try: exec(compile(subprocess.run(["git","show","HEAD:runtime/effect_surface.py"],capture_output=True,check=True).stdout.decode(),"H","exec"),m.__dict__)
+finally: sys.modules.pop("runtime._h5",None)
+from runtime import effect_surface as w
+from runtime.mutating_producer_registry import discover_mutating_producers as dmp
+hprop=dmp.__wrapped__ if hasattr(dmp,"__wrapped__") else None
+def by_file(mod):
+    by={}
+    for r in mod.discover_effect_surfaces(root): by.setdefault(r["path"],set()).add(r["effect"])
+    return by
+H=by_file(m); W=by_file(w)
+print("HEAD producers", len(H), "WORK producers", len(W))
+lost=sorted(set(H)-set(W)); gained=sorted(set(W)-set(H))
+print("lost", len(lost), lost)
+print("gained", len(gained), gained)

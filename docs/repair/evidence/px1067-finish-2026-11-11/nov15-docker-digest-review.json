@@ -1,0 +1,58 @@
+{
+  "recorded_utc": "2026-11-15T15:13:18.531289+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036730",
+  "registered_card": "PX-AUD-105",
+  "source_sha256": "e46db46dda4fb0fbd8d6075577b83552517b6f8635a1bac94f9342e2965fec95",
+  "test_sha256": "28c06440feb82808beab89da560bb903de17dae3697284e1902ac874eca8e23c",
+  "causal_failures": {
+    "schema_identity": 10,
+    "contradictory_digest_reference": 1
+  },
+  "positive_controls": [
+    "valid tagged model with unrelated config digest",
+    "valid exact digest-qualified untagged local model"
+  ],
+  "focused_passed": 58,
+  "focused_log": "nov15-docker-digest-final-focused.log",
+  "repair": "Replace recursive digest-string search with one strict bounded duplicate-rejecting native Model JSON object. Bind only id to planned manifest digest. Validate fields, timestamp, config, bounded unique tags, exact requested tag or immutable digest-qualified reference. Reject contradictory digest-qualified plans before command execution. No guessed tag normalization.",
+  "upstream_identity_trace": [
+    "native CLI inspect returns the typed Model JSON",
+    "Model wire fields id/tags/created/config; tags may be omitted",
+    "ToModel copies Model.ID into JSON id",
+    "store Model.ID delegates to partial.ID",
+    "partial.ID computes OCI SHA256 over exact raw manifest bytes"
+  ],
+  "primary_sources": [
+    "https://raw.githubusercontent.com/docker/model-runner/main/cmd/cli/commands/inspect.go",
+    "https://github.com/docker/model-runner/blob/cmd/cli/v1.0.12/cmd/cli/desktop/desktop.go",
+    "https://github.com/docker/model-runner/blob/v1.2.8/pkg/inference/models/api.go",
+    "https://raw.githubusercontent.com/docker/model-runner/v1.2.8/pkg/inference/models/adapter.go",
+    "https://github.com/docker/model-runner/blob/v1.2.9/pkg/distribution/internal/store/model.go",
+    "https://raw.githubusercontent.com/docker/model-runner/v1.2.9/pkg/distribution/internal/partial/partial.go"
+  ],
+  "fixture_note": "Synthetic Descriptor.digest fixtures were not authentic upstream schema; updated positive fixtures to documented typed fields, preserved beforeimages/red failures. No actual installed Docker CLI/schema/version or model capture is claimed.",
+  "governed_gate": {
+    "section": "hardware-routing",
+    "passed": true,
+    "receipt_sha256": "574e35c4491be0954e9fb02c3b4ea65b030177167e4d0e3dfdcb5b34a3c1d80d",
+    "process": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-f01ac0836fbe40bd929800de3014c269.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-w_u1zhhs"
+    }
+  },
+  "host_verified": false,
+  "docker_live_policy_enabled": false,
+  "native_docker_commands_run": false,
+  "classification_correction_required": true,
+  "remaining": [
+    "Native command/process/effect custody and independent unload postcondition",
+    "Installed Docker/ModelRunner version/schema and model operating acceptance if this disabled optional lane is commissioned",
+    "Independent source acceptance and owner classification; durable cross-instance/restart lease reconciliation"
+  ],
+  "owner_approval": false,
+  "source_pin_updated": false,
+  "finding_closed": false,
+  "deployed": false
+}

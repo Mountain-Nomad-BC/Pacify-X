@@ -1,0 +1,25 @@
+{
+  "gap_id": "PX-OS-1067",
+  "note": "B4 RESOLVED ON EVIDENCE: the five stale reviews cannot be carried forward, and that is a property of the source rather than of Option 2. Four point at 16-line compatibility shims whose recorded lines do not exist, and one points at a line that now raises a different error. Rebinding by path and line would attach verdicts about one body onto another, which the review-evidence contract exists to prevent. Option 2 applies as written. Retirement is evidenced but held pending one confirmation.",
+  "evidence": [
+    {
+      "claim": "Four of the five stale reviews reference px/py_cert shim files that are 16 lines long and delegate to the canonical scripts/ module; the recorded lines (481, 482, 1211, 79) do not exist in those files. The fifth references runtime/model_protocol_translate.py:546, which now raises a range-check ValueError rather than the reviewed pass body.",
+      "reference": "docs/repair/evidence/day1-b4-disposition.json"
+    },
+    {
+      "claim": "There is therefore no identity to preserve: the reviewed unit either no longer exists at that path or now does something else. Option 2's withdraw-and-require-fresh-review semantics is the correct reading, not a violation of provenance.",
+      "reference": "docs/repair/evidence/day1-b4-resolution.md"
+    },
+    {
+      "claim": "The mutable registry was NOT edited. Retirement would be additive via the existing historical_records channel, but the instruction conditions retirement on the versioned contract being implemented, and that module operates on new-format records only; the legacy entries carry no body_sha256 and cannot be validated by it.",
+      "reference": "registry/incomplete_finding_reviews.json"
+    }
+  ],
+  "patch": {
+    "completion_evidence": [
+      "B4 RESOLVED ON EVIDENCE: Option 2 applies as written. Four stale reviews are orphaned by relocation to a canonical module and one by a body change; none is rebindable and none was rebound, retired, deleted or rewritten.",
+      "The three affected sites become unreviewed, which is the correct end state under Option 2; the markers structural item remains red accordingly.",
+      "Structural and custody gates remain red; no review approved."
+    ]
+  }
+}

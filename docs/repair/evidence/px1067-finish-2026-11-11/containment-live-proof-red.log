@@ -1,0 +1,43 @@
+F..F                                                                     [100%]
+================================== FAILURES ===================================
+_ test_terminal_or_terminating_execution_has_no_live_containment_proof[TERMINATING] _
+
+state = 'TERMINATING'
+
+    @pytest.mark.parametrize("state", ["TERMINATING", "TERMINATED", "DEVIATION_SEALED", "ANALYSIS_PENDING"])
+    def test_terminal_or_terminating_execution_has_no_live_containment_proof(state):
+        nanny = make_nanny()
+        nanny.enroll(identity(), now=NOW)
+        nanny.release("exec-1")
+        assert nanny.containment_proof("exec-1").proven is True
+        nanny.registry.transition("exec-1", state)
+>       assert nanny.containment_proof("exec-1").proven is False
+E       AssertionError: assert True is False
+E        +  where True = ContainmentProof(agent_execution_id='exec-1', proven=True, receipt_id='gn-ack:3abc151dd9ad9c20b4395c2543edb3a1', greml...h_state='HEALTHY', reason='verified containment receipt and admissible containment health', sandbox_policy_sha256=None).proven
+E        +    where ContainmentProof(agent_execution_id='exec-1', proven=True, receipt_id='gn-ack:3abc151dd9ad9c20b4395c2543edb3a1', greml...h_state='HEALTHY', reason='verified containment receipt and admissible containment health', sandbox_policy_sha256=None) = containment_proof('exec-1')
+E        +      where containment_proof = <runtime.gremlin.containment.GremlinNanny object at 0x000001D9C3F43C50>.containment_proof
+
+tests\test_gremlin_containment.py:408: AssertionError
+_ test_terminal_or_terminating_execution_has_no_live_containment_proof[ANALYSIS_PENDING] _
+
+state = 'ANALYSIS_PENDING'
+
+    @pytest.mark.parametrize("state", ["TERMINATING", "TERMINATED", "DEVIATION_SEALED", "ANALYSIS_PENDING"])
+    def test_terminal_or_terminating_execution_has_no_live_containment_proof(state):
+        nanny = make_nanny()
+        nanny.enroll(identity(), now=NOW)
+        nanny.release("exec-1")
+        assert nanny.containment_proof("exec-1").proven is True
+        nanny.registry.transition("exec-1", state)
+>       assert nanny.containment_proof("exec-1").proven is False
+E       AssertionError: assert True is False
+E        +  where True = ContainmentProof(agent_execution_id='exec-1', proven=True, receipt_id='gn-ack:3abc151dd9ad9c20b4395c2543edb3a1', greml...h_state='HEALTHY', reason='verified containment receipt and admissible containment health', sandbox_policy_sha256=None).proven
+E        +    where ContainmentProof(agent_execution_id='exec-1', proven=True, receipt_id='gn-ack:3abc151dd9ad9c20b4395c2543edb3a1', greml...h_state='HEALTHY', reason='verified containment receipt and admissible containment health', sandbox_policy_sha256=None) = containment_proof('exec-1')
+E        +      where containment_proof = <runtime.gremlin.containment.GremlinNanny object at 0x000001D9C47B74D0>.containment_proof
+
+tests\test_gremlin_containment.py:408: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_gremlin_containment.py::test_terminal_or_terminating_execution_has_no_live_containment_proof[TERMINATING]
+FAILED tests/test_gremlin_containment.py::test_terminal_or_terminating_execution_has_no_live_containment_proof[ANALYSIS_PENDING]
+2 failed, 2 passed, 38 deselected in 0.33s
+

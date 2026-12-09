@@ -1,0 +1,29 @@
+{
+  "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036437",
+  "evidence": [
+    {
+      "claim": "D1-D5 each received an evidence-backed disposition. Ten of twelve findings and all five stale reviews remain unresolved owner decisions; two findings are demonstrably implemented; no review was written and no protocol contract asserted.",
+      "reference": "docs/repair/REV1XX_DAY1_ARCHITECTURE_DECISIONS_HANDOFF_2026-11-01.md"
+    },
+    {
+      "claim": "D2 established that the project record is written to a canonical literal and read only through canonical-resolving helpers, with no source reading the legacy copy; the legacy record's retention-or-removal status is not established by any contract, so both files remain untouched.",
+      "reference": "docs/repair/evidence/day1-d2-records.py.txt"
+    },
+    {
+      "claim": "D4 proved the population cannot be derived from the overlay (all 123 live scripts/ producers attributed to batch 2, none to an earlier audit) and stopped at formal ADR acceptance rather than implementing an unapproved contract.",
+      "reference": "docs/repair/evidence/day1-d4-adr-validation.py.txt"
+    },
+    {
+      "claim": "The annotation counter is correct: 6 authoritative events, annotation_count 6, len(annotations) 1 by the LATEST_HISTORY_LIMIT=1 projection. My prior suspicion was a misreading of a bounded projection, now corrected in the record.",
+      "reference": "docs/repair/evidence/day1-annotation-counter.json"
+    },
+    {
+      "claim": "Validation reproduced: 51 passed, 1 failed (expected effect-surface gate). No source or test file changed this session; no new failure introduced. Census 379 / 210 resolved / 169 unresolved.",
+      "reference": "docs/repair/evidence/day1-arch-decisions-tests.log"
+    }
+  ],
+  "gap_id": "PX-OS-1067",
+  "outcome": "completed",
+  "outcome_note": "The session's authorised scope was completed. The gap is NOT closed: it remains blocked on owner decisions D1 (finding classifications), D2 (legacy project-record retention or removal), D3 (review-evidence migration option and contract approval), D4 (pre-verdict population ADR approval before implementation) and D5 (producer ownership contracts). Ledger schema admits only completed/cancelled/superseded; partial/blocked is recorded here, in the checkpoint and in the handoff.",
+  "session_id": "day1-architecture-decisions-20261031"
+}

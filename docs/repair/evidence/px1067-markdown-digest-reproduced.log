@@ -1,0 +1,51 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_____ test_inventory_refuses_markdown_without_digest_before_any_rewrite[] _____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-2crb88jm/pytest-of-Ben/pytest-0/test_inventory_refuses_markdow0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001A35F7304D0>
+text = ''
+
+    @pytest.mark.parametrize("text", ["", "# Summary\nNo digest field\n"])
+    def test_inventory_refuses_markdown_without_digest_before_any_rewrite(tmp_path, monkeypatch, text):
+        root = tmp_path / "project"
+        summary = _inventory_fixture(root, monkeypatch)
+        later = root / "parts/z"
+        later.mkdir()
+        (later / "inventory.jsonl").write_bytes(b'{}\n')
+        second_summary = later / "file_inventory_summary.json"
+        second_summary.write_text('{"inventory_sha256":"previous"}\n')
+        markdown = later / "file_inventory_summary.md"
+        markdown.write_text(text)
+        original = {path: path.read_bytes() for path in (summary, second_summary, markdown)}
+>       with pytest.raises(ValueError, match="digest marker"):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_utility_secure_publication.py:88: Failed
+_ test_inventory_refuses_markdown_without_digest_before_any_rewrite[# Summary\nNo digest field\n] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-2crb88jm/pytest-of-Ben/pytest-0/test_inventory_refuses_markdow1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001A35F71E850>
+text = '# Summary\nNo digest field\n'
+
+    @pytest.mark.parametrize("text", ["", "# Summary\nNo digest field\n"])
+    def test_inventory_refuses_markdown_without_digest_before_any_rewrite(tmp_path, monkeypatch, text):
+        root = tmp_path / "project"
+        summary = _inventory_fixture(root, monkeypatch)
+        later = root / "parts/z"
+        later.mkdir()
+        (later / "inventory.jsonl").write_bytes(b'{}\n')
+        second_summary = later / "file_inventory_summary.json"
+        second_summary.write_text('{"inventory_sha256":"previous"}\n')
+        markdown = later / "file_inventory_summary.md"
+        markdown.write_text(text)
+        original = {path: path.read_bytes() for path in (summary, second_summary, markdown)}
+>       with pytest.raises(ValueError, match="digest marker"):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_utility_secure_publication.py:88: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_utility_secure_publication.py::test_inventory_refuses_markdown_without_digest_before_any_rewrite[]
+FAILED tests/test_utility_secure_publication.py::test_inventory_refuses_markdown_without_digest_before_any_rewrite[# Summary\nNo digest field\n]
+2 failed, 34 deselected in 0.25s
+

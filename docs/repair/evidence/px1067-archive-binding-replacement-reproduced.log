@@ -1,0 +1,131 @@
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+__ test_archive_replacement_after_verification_preserves_wal_sources[False] ___
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-yjo52g55/pytest-of-Ben/pytest-0/test_archive_replacement_after0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000243BCD3B4D0>
+resume = False
+
+    @pytest.mark.parametrize('resume', [False, True])
+    def test_archive_replacement_after_verification_preserves_wal_sources(tmp_path, monkeypatch, resume):
+        import scripts.archive_committed_wal as owner
+        _wal, committed = _real_transactions(tmp_path)
+        if resume:
+            def interrupt(*args, **kwargs):
+                raise OSError('interrupt before reclamation')
+            with monkeypatch.context() as patch:
+                patch.setattr(owner, 'reclaim_archived_inventory', interrupt)
+                with pytest.raises(OSError, match='interrupt before reclamation'):
+                    owner.apply(tmp_path, keep_latest=2)
+        before = {p.relative_to(committed): p.read_bytes() for p in committed.rglob('*') if p.is_file()}
+        verify = owner._verify_archive
+    
+        def replace_verified_image(path, manifest):
+            digest = verify(path, manifest)
+            path.write_bytes(b'not the verified recovery archive')
+            return digest
+    
+        monkeypatch.setattr(owner, '_verify_archive', replace_verified_image)
+>       with pytest.raises(ValueError, match='archive.*changed'):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_committed_wal_archive.py:45: Failed
+___ test_archive_replacement_after_verification_preserves_wal_sources[True] ___
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-yjo52g55/pytest-of-Ben/pytest-0/test_archive_replacement_after1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000243BCD96F90>
+resume = True
+
+    @pytest.mark.parametrize('resume', [False, True])
+    def test_archive_replacement_after_verification_preserves_wal_sources(tmp_path, monkeypatch, resume):
+        import scripts.archive_committed_wal as owner
+        _wal, committed = _real_transactions(tmp_path)
+        if resume:
+            def interrupt(*args, **kwargs):
+                raise OSError('interrupt before reclamation')
+            with monkeypatch.context() as patch:
+                patch.setattr(owner, 'reclaim_archived_inventory', interrupt)
+                with pytest.raises(OSError, match='interrupt before reclamation'):
+                    owner.apply(tmp_path, keep_latest=2)
+        before = {p.relative_to(committed): p.read_bytes() for p in committed.rglob('*') if p.is_file()}
+        verify = owner._verify_archive
+    
+        def replace_verified_image(path, manifest):
+            digest = verify(path, manifest)
+            path.write_bytes(b'not the verified recovery archive')
+            return digest
+    
+        monkeypatch.setattr(owner, '_verify_archive', replace_verified_image)
+>       with pytest.raises(ValueError, match='archive.*changed'):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_committed_wal_archive.py:45: Failed
+_ test_archive_replacement_after_verification_preserves_history_sources[False] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-yjo52g55/pytest-of-Ben/pytest-0/test_archive_replacement_after2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000243BCDE2E90>
+resume = False
+
+    @pytest.mark.parametrize('resume', [False, True])
+    def test_archive_replacement_after_verification_preserves_history_sources(tmp_path, monkeypatch, resume):
+        import scripts.archive_project_map_history as owner
+        history = _maps(tmp_path, 4)
+        if resume:
+            def interrupt(*args, **kwargs):
+                raise OSError('interrupt before reclamation')
+            with monkeypatch.context() as patch:
+                patch.setattr(owner, 'reclaim_archived_inventory', interrupt)
+                with pytest.raises(OSError, match='interrupt before reclamation'):
+                    owner.apply(tmp_path, keep_latest=1)
+        before = {p.relative_to(history): p.read_bytes() for p in history.rglob('*') if p.is_file()}
+        verify = owner._verify_archive
+    
+        def replace_verified_image(path, manifest):
+            digest = verify(path, manifest)
+            path.write_bytes(b'not the verified recovery archive')
+            return digest
+    
+        monkeypatch.setattr(owner, '_verify_archive', replace_verified_image)
+>       with pytest.raises(ValueError, match='archive.*changed'):
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'archive.*changed'
+E         Actual message: 'ZIP end record missing'
+
+tests\test_project_map_history_archive.py:61: AssertionError
+_ test_archive_replacement_after_verification_preserves_history_sources[True] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-yjo52g55/pytest-of-Ben/pytest-0/test_archive_replacement_after3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000243BCD3A0D0>
+resume = True
+
+    @pytest.mark.parametrize('resume', [False, True])
+    def test_archive_replacement_after_verification_preserves_history_sources(tmp_path, monkeypatch, resume):
+        import scripts.archive_project_map_history as owner
+        history = _maps(tmp_path, 4)
+        if resume:
+            def interrupt(*args, **kwargs):
+                raise OSError('interrupt before reclamation')
+            with monkeypatch.context() as patch:
+                patch.setattr(owner, 'reclaim_archived_inventory', interrupt)
+                with pytest.raises(OSError, match='interrupt before reclamation'):
+                    owner.apply(tmp_path, keep_latest=1)
+        before = {p.relative_to(history): p.read_bytes() for p in history.rglob('*') if p.is_file()}
+        verify = owner._verify_archive
+    
+        def replace_verified_image(path, manifest):
+            digest = verify(path, manifest)
+            path.write_bytes(b'not the verified recovery archive')
+            return digest
+    
+        monkeypatch.setattr(owner, '_verify_archive', replace_verified_image)
+>       with pytest.raises(ValueError, match='archive.*changed'):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_project_map_history_archive.py:61: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_committed_wal_archive.py::test_archive_replacement_after_verification_preserves_wal_sources[False]
+FAILED tests/test_committed_wal_archive.py::test_archive_replacement_after_verification_preserves_wal_sources[True]
+FAILED tests/test_project_map_history_archive.py::test_archive_replacement_after_verification_preserves_history_sources[False]
+FAILED tests/test_project_map_history_archive.py::test_archive_replacement_after_verification_preserves_history_sources[True]
+4 failed, 27 deselected in 6.28s
+

@@ -1,0 +1,29 @@
+{
+  "repair": "Inventory report aliases to JSONL input, JSON summary, markdown summary and hardlinked input are rejected before any rewrite. Four failures reproduced; 72 focused corpus, merge and utility tests pass.",
+  "proofs": {
+    "reproduced": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-inventory-alias\\cleanup-receipts\\process-3ca9bd4ce26e4c49a814c122e6c29b8c.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-d8y934df",
+      "log_sha256": "28b10b0142cc9bc9ea74f20f07c6a382f8f417384be54af12c160f2a5fd373f7"
+    },
+    "focused-final": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-inventory-alias\\cleanup-receipts\\process-6722e4b6056a417bb1ec55c5daf06fe4.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-1j2dn4s4",
+      "log_sha256": "e14ca66ee4b542fa02622ff3f1ee5588a8abb5138b7af8dd049ac95d31e8bb4a"
+    }
+  },
+  "source_sha256": {
+    "scripts/inventory/rehash_inventory_partitions.py": "d0b08aec76e1d76e1db4e78e84b4a1cf12e73c4d3254235181bec8df615dc306",
+    "tests/test_utility_secure_publication.py": "2cf7a88d775f61e0b9fd2578e1829700812346540a1643d012bba55a731de5cb"
+  },
+  "new_census_run": false,
+  "new_native_gate_run": false,
+  "fingerprints_refreshed": 0,
+  "bootstrap_note": "Admission and all effect guards completed before source/test edits and test execution."
+}

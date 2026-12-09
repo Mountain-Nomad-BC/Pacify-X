@@ -1,0 +1,74 @@
+{
+ "historical_records": 2,
+ "registry_records": 119,
+ "resurfaced_count": 0,
+ "rows": [
+  {
+   "classification": "protocol_contract",
+   "current_sha256": "09c01df3c34654e4b278d181127cbd87c03616f9da65ae06b5083d08734cbae9",
+   "file_exists": true,
+   "file_lines": 16,
+   "has_body_fingerprint": false,
+   "id": "8d51001e7fb188a71f61",
+   "line": 481,
+   "line_in_range": false,
+   "path": "px/py_cert/scripts/run_release_stage_owner.py",
+   "resurfaced": false,
+   "rule": "python-ellipsis-body"
+  },
+  {
+   "classification": "protocol_contract",
+   "current_sha256": "09c01df3c34654e4b278d181127cbd87c03616f9da65ae06b5083d08734cbae9",
+   "file_exists": true,
+   "file_lines": 16,
+   "has_body_fingerprint": false,
+   "id": "e356fa8e9a2aeb263e98",
+   "line": 482,
+   "line_in_range": false,
+   "path": "px/py_cert/scripts/run_release_stage_owner.py",
+   "resurfaced": false,
+   "rule": "python-ellipsis-body"
+  },
+  {
+   "classification": "safe_degradation",
+   "current_sha256": "09c01df3c34654e4b278d181127cbd87c03616f9da65ae06b5083d08734cbae9",
+   "file_exists": true,
+   "file_lines": 16,
+   "has_body_fingerprint": false,
+   "id": "6ab059c47ec859a87ce6",
+   "line": 1211,
+   "line_in_range": false,
+   "path": "px/py_cert/scripts/run_release_stage_owner.py",
+   "resurfaced": false,
+   "rule": "python-pass"
+  },
+  {
+   "classification": "expected_control_flow",
+   "current_sha256": "de7c1c2456a13fbfa7ba60d180241d7f4f84a8607549fd5878650419da049e6d",
+   "file_exists": true,
+   "file_lines": 655,
+   "has_body_fingerprint": false,
+   "id": "6f12652da28305cf3d12",
+   "line": 546,
+   "line_in_range": true,
+   "path": "runtime/model_protocol_translate.py",
+   "resurfaced": false,
+   "rule": "python-pass"
+  },
+  {
+   "classification": "expected_control_flow",
+   "current_sha256": "7dce695e063b3afb15f23e0cdacb3f3205170b24605672b72f3995e23ffce259",
+   "file_exists": true,
+   "file_lines": 16,
+   "has_body_fingerprint": false,
+   "id": "ec4f7e301e5cc6ad0fdf",
+   "line": 79,
+   "line_in_range": false,
+   "path": "px/py_cert/scripts/validate_certification_pipeline.py",
+   "resurfaced": false,
+   "rule": "python-pass"
+  }
+ ],
+ "safe_to_retire": true,
+ "stale_count": 5
+}

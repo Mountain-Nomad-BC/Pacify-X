@@ -1,0 +1,30 @@
+{
+  "active_gap_id": "PX-OS-1067",
+  "evidence": [
+    {
+      "claim": "Destination audit complete for all 84 unresolved scripts/ producers, asserted complete and duplicate-free. Compatible 0, conditionally compatible 7, different-root 33, unresolved 44. The pending reports/ grant has no eligible producer and remains unactivated.",
+      "reference": "docs/repair/evidence/day1-destination-audit.json"
+    },
+    {
+      "claim": "The audit tool initially reproduced the str.replace false positive already fixed in effect_surface, counting string transforms as filesystem writes; corrected before recording results, so the final counts exclude them.",
+      "reference": "docs/repair/evidence/day1-destination-audit.py.txt"
+    },
+    {
+      "claim": "Delegated-write coverage gap quantified for the first time: 9 of the 12 no-write producers publish exclusively through publish_guarded_registry_projection, so their writes belong to that owner and not to an output root.",
+      "reference": "docs/repair/evidence/day1-b6-destination-matrix.md"
+    },
+    {
+      "claim": "build_partition_campaign_report.py audited although not in the 84: --output is optional with no default, so it establishes no reports/ destination and was not modified.",
+      "reference": "docs/repair/evidence/day1-b6-destination-matrix.md"
+    },
+    {
+      "claim": "No grant activated, no producer registered, no destination or default changed, no guard or policy modified, no registry published.",
+      "reference": "docs/repair/evidence/day1-audit-annotation.json"
+    }
+  ],
+  "learned": "The pilot cannot succeed with the current producer pool, and this audit proves it rather than assuming it: nothing in the scripts/ family writes to a destination guaranteed beneath reports/. The most useful by-product is that the delegated-write gap is no longer qualitative - nine producers publish only through the guarded projection, so no output-root contract will ever cover them and they need their own disposition.",
+  "newly_discovered_gap_ids": [],
+  "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+  "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036461",
+  "unresolved_branch_gap_ids": []
+}

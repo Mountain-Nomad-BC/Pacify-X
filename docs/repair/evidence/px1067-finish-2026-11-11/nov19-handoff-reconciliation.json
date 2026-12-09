@@ -1,0 +1,241 @@
+{
+  "recorded_utc": "2026-11-19T13:26:58.833668+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036777",
+  "predecessor_checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036775",
+  "source_images_match_nov18_review": {
+    "extension/src/agentHarness/durableTaskState.js": true,
+    "extension/src/agentHarness/taskStore.js": true,
+    "extension/src/agentHarness/projectTaskStore.js": true,
+    "extension/src/agentHarness/budgetLedger.js": true,
+    "extension/src/agentHarness/projectBudgetLedger.js": true,
+    "extension/src/agentHarness/registerAgentConsole.js": true,
+    "extension/src/agentHarness/harnessController.js": true,
+    "extension/tests/task-store-generation-custody.test.js": true
+  },
+  "gates": {
+    "agent-task-lifecycle": {
+      "passed": true,
+      "current": true,
+      "sha256": "1ed87fc82dbe6696a8472a4483f6511d8eb6cb0b1d8d3d2ab5f524b4c9ae1f64"
+    },
+    "billing-settlement": {
+      "passed": true,
+      "current": true,
+      "sha256": "7e509ccc2d3f32fab83dfbcd1c2eb3ae6c5d626ae19dac736c397daf58a4d3ab"
+    },
+    "billing-accounting": {
+      "passed": true,
+      "current": true,
+      "sha256": "f2164a52729766266878858411c5cb4ac8afd03151d8090ec5f134c506c21405"
+    },
+    "agent-gateway-integration": {
+      "passed": true,
+      "current": true,
+      "sha256": "5baee15cc96cd955c98aa3a15b5d1e0bd42b4fba8c5febe0d776bab4d90a2dc5"
+    },
+    "agent-tool-authority": {
+      "passed": false,
+      "current": true,
+      "sha256": "e5cad8bc56f65328ea068c9a0dccea7c128d5970aecbf0d2684872078d54a3d4"
+    },
+    "ui-event-integrity": {
+      "passed": true,
+      "current": true,
+      "sha256": "e405da207b3b71822c5b8a8cf4663eb244aaab30317f3ace1c46f2668a37792a"
+    },
+    "dashboard-extension": {
+      "passed": true,
+      "current": true,
+      "sha256": "ffff8e0be2b89f729edb0e3474bec6f0e0d079c818edc6b62636772d95c9ce47"
+    }
+  },
+  "resource_ledgers": {
+    "px1067-finish-resources": {
+      "active": [],
+      "sha256": "8dc725e173969676ddd135fc5ae4c9d6f2fb7183eab0381a6090dbe69463c3c9"
+    },
+    "px1067-native-prerequisites-resources": {
+      "active": [],
+      "sha256": "ec64a875eb1299e2b59bddbe49d54a103d799690548217ff60f15dd5a0551a8a"
+    },
+    "px1067-wrapper-writer-resources": {
+      "active": [],
+      "sha256": "e1c4a6f54596d257285eab87a3946bf42b96dbb5564801e15afa6d33dcfbfbc4"
+    },
+    "px1067-wrapper-observer-resources": {
+      "active": [],
+      "sha256": "d7c4d2e5a7e3c9543f08bd33c394ff67a0b7897d522f44a7f3933d6ae0e9e15b"
+    },
+    "px1067-wrapper-guardian-resources": {
+      "active": [],
+      "sha256": "ece8d269fbc4dd6b2d453077dffe78125967982276131ddd79cd3e9f77be95a4"
+    },
+    "px1067-native-budget-parity-resources": {
+      "active": [],
+      "sha256": "aa06609187214fa44425d1418fd415b1011a88c25ef0f567d9369e97f5bc8cf7"
+    }
+  },
+  "active_campaign": {
+    "schema_version": "px.processing-order-status/1.0",
+    "valid": true,
+    "managed": true,
+    "campaign_id": "pacify-x-rev1xx-day1-20261029",
+    "project_id": "prj_pacify_x_rev1xx_day1_20261029",
+    "phase": "repair",
+    "intake_open": true,
+    "unresolved": [
+      "PX-AUD-005",
+      "PX-AUD-006",
+      "PX-AUD-007",
+      "PX-AUD-008",
+      "PX-AUD-009",
+      "PX-AUD-010",
+      "PX-AUD-011",
+      "PX-AUD-012",
+      "PX-AUD-016",
+      "PX-AUD-017",
+      "PX-AUD-018",
+      "PX-AUD-022",
+      "PX-AUD-031",
+      "PX-AUD-032",
+      "PX-AUD-033",
+      "PX-AUD-034",
+      "PX-AUD-035",
+      "PX-AUD-036",
+      "PX-AUD-046",
+      "PX-AUD-048",
+      "PX-AUD-059",
+      "PX-AUD-001",
+      "PX-AUD-002",
+      "PX-AUD-003",
+      "PX-AUD-004",
+      "PX-AUD-013",
+      "PX-AUD-019",
+      "PX-AUD-020",
+      "PX-AUD-047",
+      "PX-AUD-044",
+      "PX-AUD-045",
+      "PX-AUD-049",
+      "PX-AUD-066",
+      "PX-AUD-068",
+      "PX-AUD-084",
+      "PX-AUD-085",
+      "PX-AUD-086",
+      "PX-AUD-087",
+      "PX-AUD-088",
+      "PX-AUD-089",
+      "PX-AUD-024",
+      "PX-AUD-026",
+      "PX-AUD-050",
+      "PX-AUD-056",
+      "PX-AUD-063",
+      "PX-AUD-067",
+      "PX-AUD-078",
+      "PX-AUD-023",
+      "PX-AUD-025",
+      "PX-AUD-037",
+      "PX-AUD-038",
+      "PX-AUD-039",
+      "PX-AUD-041",
+      "PX-AUD-042",
+      "PX-AUD-043",
+      "PX-AUD-060",
+      "PX-AUD-061",
+      "PX-AUD-062",
+      "PX-AUD-065",
+      "PX-AUD-095",
+      "PX-AUD-027",
+      "PX-AUD-028",
+      "PX-AUD-052",
+      "PX-AUD-053",
+      "PX-AUD-054",
+      "PX-AUD-055",
+      "PX-AUD-057",
+      "PX-AUD-058",
+      "PX-AUD-064",
+      "PX-AUD-090",
+      "PX-AUD-091",
+      "PX-AUD-092",
+      "PX-AUD-093",
+      "PX-AUD-094",
+      "PX-AUD-040",
+      "PX-AUD-069",
+      "PX-AUD-070",
+      "PX-AUD-071",
+      "PX-AUD-072",
+      "PX-AUD-073",
+      "PX-AUD-100",
+      "PX-AUD-030",
+      "PX-AUD-074",
+      "PX-AUD-075",
+      "PX-AUD-076",
+      "PX-AUD-077",
+      "PX-AUD-079",
+      "PX-AUD-080",
+      "PX-AUD-081",
+      "PX-AUD-082",
+      "PX-AUD-083",
+      "PX-AUD-096",
+      "PX-AUD-097",
+      "PX-AUD-098",
+      "PX-AUD-099",
+      "PX-AUD-101",
+      "PX-AUD-102",
+      "PX-AUD-103",
+      "PX-AUD-104",
+      "PX-AUD-105",
+      "PX-AUD-014",
+      "PX-AUD-015",
+      "PX-AUD-021",
+      "PX-AUD-029",
+      "PX-AUD-051",
+      "DAY1-controller-cancellation",
+      "DAY1-selection-validation",
+      "DAY1-mesh-context-reserve",
+      "DAY1-controller-reconstruction-review",
+      "DAY1-console-catalog-currentness",
+      "DAY1-canonical-host-state-adoption",
+      "DAY1-verification-policy-capture"
+    ],
+    "unresolved_count": 112,
+    "blocked_stages": [
+      "operational_verification",
+      "revision_reconciliation",
+      "full_profile",
+      "validate",
+      "package",
+      "install",
+      "installed_operational_test",
+      "certify"
+    ],
+    "next_required_phase": "operational_verification",
+    "rule": "Repair intake and operational work freeze before revision reconciliation; downstream closure advances once in order."
+  },
+  "active_campaign_path": ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/repair-campaign.json",
+  "legacy_root_campaign": {
+    "phase": "installed_operational",
+    "intake_open": false,
+    "unresolved_count": 0,
+    "note": "Not the active revision campaign; do not infer current deployment from this file."
+  },
+  "owner_packet": {
+    "reference": "docs/repair/evidence/px1067-finish-2026-11-11/owner-acceptance-batch-1-revision4.json",
+    "state": "draft_not_signed_or_applied",
+    "sha256": "115c44cf476363fe9845f7308314ce3462acadc583f08188afb0b0f7ea3f74fa",
+    "approval": "No owner approval/signing/application in this session; prior technical pins are not re-certified current."
+  },
+  "observed_git": {
+    "head": "dbc6066281f43f2ad67ec3daaec1ee0b37ae398b",
+    "branch": "work/px-os-1067-b7-runtime-state",
+    "staged_paths": 0,
+    "tracked_worktree_changes_before_handoff_refresh": 0,
+    "note": "Read with git before this update; no commits/staging performed by this session."
+  },
+  "prior_handoff": {
+    "reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov19-handoff-before.source.txt",
+    "sha256": "f6d1814299e0b63457b22d731b9ae69b3800752caff62027f04290220e4360ec"
+  },
+  "independent_review": "/root/review_deployment_path identified stale banners, signer enrollment/receipt/fence/count/publication instructions; authoritative current section now replaces them; older text retained as historical only.",
+  "bridge_status": "CPU copied-state acceptance measured with actual JS context; model readiness stubbed; provider/network calls zero. Production bridge owner-binding fix not yet implemented.",
+  "private_deployment_complete": false
+}

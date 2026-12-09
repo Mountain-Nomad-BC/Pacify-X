@@ -1,0 +1,41 @@
+{
+  "gap_id": "PX-OS-1067",
+  "session_id": "day1-producer-evidence-batch2-20261030",
+  "authority": "Owner directs continuation of PX-OS-1067 producer evidence: investigate and reconcile the scripts/ generator family.",
+  "checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036425",
+  "expires_utc": "2026-11-01T06:06:22Z",
+  "expected_effect": "Every unresolved scripts/ producer is either classified by an existing enforceable policy with source-pinned evidence, or left unresolved with its precise failing condition and an explicit architectural contract gap.",
+  "rollback": "Revert only the batch-2 reviewed-table entries, evaluator fixes, precedence additions and tests.",
+  "effect_scopes": [
+    {
+      "effect": "read",
+      "scope": ["C:/Users/Ben/Documents/bootstrap_project/Pacify-X"]
+    },
+    {
+      "effect": "write",
+      "scope": [
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/runtime",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/tests",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair/evidence",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair",
+        "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/registry"
+      ]
+    },
+    {
+      "effect": "execute",
+      "scope": [
+        "Scripts generator-family producer evidence: live census reproduction, per-producer ownership investigation, declared_output_target/2 evaluation, discovery/evaluator defect fixes within the existing policy contract, reviewed-table reconciliation for that family only, focused tests, evidence, handoff and ledger checkpoint; no effect-surface or mutating-producer republish, no new policy, no runtime self-owned state classification, no guard weakening, no commit/stage/push/merge, no network, install, service or certification"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "Reproduced the live census (379 discovered, 208 resolved, 171 unresolved, 301 gate errors, registry stale) and established the exact scripts/ population as 92 unresolved producers, not the ~31 estimated in the batch-1 handoff.",
+      "reference": "docs/repair/evidence/day1-batch2-census.json"
+    },
+    {
+      "claim": "Inventoried all 92 scripts/ producers with effects, sites, destructive/process/network counts and existing published entries; 9 destructive sites, 23 process sites, 1 network site across the family.",
+      "reference": "docs/repair/evidence/day1-batch2-scripts-inventory.json"
+    }
+  ]
+}

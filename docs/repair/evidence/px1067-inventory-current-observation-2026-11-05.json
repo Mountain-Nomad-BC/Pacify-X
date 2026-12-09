@@ -1,0 +1,32 @@
+{
+  "claim": "Fresh inventory rehash observation completed for current source: JSON and markdown summaries agree with the actual input hash, and the report records one updated partition.",
+  "observations": [
+    {
+      "producer": "scripts/inventory/rehash_inventory_partitions.py",
+      "mode": "inventory",
+      "observed_source_sha256": "d0b08aec76e1d76e1db4e78e84b4a1cf12e73c4d3254235181bec8df615dc306",
+      "proof": {
+        "exit_code": 0,
+        "tree_closed": true,
+        "resource_inactive": true,
+        "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-current-observations\\cleanup-receipts\\process-152938731ec24ec5a532597a1efbb356.json",
+        "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-t3yl19xo",
+        "log_sha256": "531cd44cded8e0065cc622f8c1accf2fff7d98485f49622d27530d3fed888c9f"
+      },
+      "created": [
+        "reports/observation.json"
+      ],
+      "modified": [
+        "parts/a/file_inventory_summary.json",
+        "parts/a/file_inventory_summary.md"
+      ],
+      "removed": [],
+      "audited_effect_count": 17,
+      "existing_ancestor_mkdir_attempt_count": 21,
+      "full_input_manifest_and_effect_log": "docs/repair/evidence/px1067-current-observations-inventory-observed.log"
+    }
+  ],
+  "approved": false,
+  "grants_changed": false,
+  "limits": "Specific disposable runs observed through Python audit events and SHA snapshots; not an OS sandbox, independent review or universal confinement proof. Existing-ancestor mkdir attempts retained separately. Initial cleanup dry observation refused in the harness and is retained as a failed attempt."
+}

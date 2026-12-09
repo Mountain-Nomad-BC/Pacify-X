@@ -1,0 +1,59 @@
+{
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036760",
+  "exit_code": 0,
+  "windows_wrapper_tree_closed": true,
+  "process_receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-29766d35ce8c4c8aa8200c0a53a57e18.json",
+  "stdout": "{\"passed\": true, \"boundary\": \"before-descendant-release\", \"enrolled_roles\": [\"launcher\", \"namespace_init\", \"middle\", \"detached_orphan\"], \"observed_pidfd_exit\": {\"launcher\": true, \"namespace_init\": true, \"middle\": true, \"detached_orphan\": true}, \"retained_exit_info\": {\"launcher\": {\"mask\": 12, \"raw_wait_status\": 9, \"exit_code\": -9}, \"namespace_init\": {\"mask\": 12, \"raw_wait_status\": 9, \"exit_code\": -9}, \"middle\": {\"mask\": 12, \"raw_wait_status\": 9, \"exit_code\": -9}, \"detached_orphan\": {\"mask\": 12, \"raw_wait_status\": 9, \"exit_code\": -9}}, \"all_enrolled_tasks_reaped\": true, \"next_gate_not_released\": true, \"controlled_boundary_only\": true, \"exhaustive_creation_races_proved\": false, \"production_custody_proved\": false}\n",
+  "stderr": "",
+  "source_sha256": "63c7623f846def9dea7f3fe314b3befec6c4bf0bf8f817b730ce8d2b344765cf",
+  "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-99eae6kh",
+  "production_custody_proved": false,
+  "guest_events": [
+    {
+      "passed": true,
+      "boundary": "before-descendant-release",
+      "enrolled_roles": [
+        "launcher",
+        "namespace_init",
+        "middle",
+        "detached_orphan"
+      ],
+      "observed_pidfd_exit": {
+        "launcher": true,
+        "namespace_init": true,
+        "middle": true,
+        "detached_orphan": true
+      },
+      "retained_exit_info": {
+        "launcher": {
+          "mask": 12,
+          "raw_wait_status": 9,
+          "exit_code": -9
+        },
+        "namespace_init": {
+          "mask": 12,
+          "raw_wait_status": 9,
+          "exit_code": -9
+        },
+        "middle": {
+          "mask": 12,
+          "raw_wait_status": 9,
+          "exit_code": -9
+        },
+        "detached_orphan": {
+          "mask": 12,
+          "raw_wait_status": 9,
+          "exit_code": -9
+        }
+      },
+      "all_enrolled_tasks_reaped": true,
+      "next_gate_not_released": true,
+      "controlled_boundary_only": true,
+      "exhaustive_creation_races_proved": false,
+      "production_custody_proved": false
+    }
+  ],
+  "fixture_passed": true,
+  "guest_event_ledger_sha256": "77e3b1a8504172a36cf98d57fc9e888633614f16f97bf8b6e242083f595606b6",
+  "guest_fixture_scope_closed": true
+}

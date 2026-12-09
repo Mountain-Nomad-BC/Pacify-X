@@ -1,0 +1,32 @@
+{
+  "producer": "runtime/gremlin/recovery_verifier_console.py",
+  "current_sha256": "1cc1ee659d1d9f330c3d2b0d1a0b8657082a933f8022e4215c95991e0112ddf4",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": null,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import hashlib",
+    "import hmac",
+    "import sys"
+  ],
+  "candidate_calls": [
+    {
+      "line": 54,
+      "expression": "self._output.write(\n            \"\\n[PX recovery verification] A protected-execution recovery request requires \"\n            \"explicit human confirmation.\\n\"\n            f\"  challenge : {challenge.challenge_id}\\n\"\n            f\"  operation : {challenge.operation} ({challenge.reason_code})\\n\"\n            f\"  execution : {challenge.protected_execution_id}\\n\"\n            f\"  principal : {approval.principal_id} ({approval.auth_factor})\\n\"\n            f\"  approval  : {approval.approval_id}\\n\"\n            \"Type the approval id exactly to confirm; anything else refuses: \"\n        )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/runtime__gremlin__recovery_verifier_console",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

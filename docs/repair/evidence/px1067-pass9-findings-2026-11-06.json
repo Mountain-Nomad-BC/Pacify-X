@@ -1,0 +1,66 @@
+{
+ "authority_findings": {
+  "delegation_pin_mechanism": {
+   "consequence": "Re-pinning a delegation is a source edit, not a governed operation. Doing it without a recorded review is exactly the mechanical re-pin the campaign forbids.",
+   "finding": "REVIEWED_DELEGATED_PUBLICATION is a module-level literal. There is no function that updates it, no runtime writer, and no governed transition. Updating it means editing source."
+  },
+  "open_admission": {
+   "consequence": "The admission authorizes file writes but explicitly excludes the very transitions the blockers require. It cannot be used to re-pin or publish.",
+   "effects_guarded": [
+    "read",
+    "write",
+    "execute"
+   ],
+   "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036651",
+   "expected_effect_excludes": [
+    "authority creation",
+    "fingerprint refresh",
+    "pin activation",
+    "registry publication"
+   ],
+   "valid": true
+  },
+  "output_root_mechanism": {
+   "consequence": "The mechanism exists and is sound, but it cannot distinguish an authorized reviewer from an agent asserting authority. Using it would record an approval that no one granted.",
+   "finding": "output_roots.register and .revoke ARE governed operations: they validate the source hash, retain revocation history, and write the registry. But they accept any `granted_by` string."
+  },
+  "reviewed_custody_mechanism": {
+   "consequence": "Same as delegation: updating a reviewed pin is a source edit with no governed transition and no approval record.",
+   "finding": "mutating_producer_custody_reviewed.py has no writer at all: no write_text, no write_bytes, no open, no json.dump. Its tables are hand-maintained literals."
+  },
+  "reviewer_identity": {
+   "consequence": "There is no mechanism by which an agent could prove it is an authorized reviewer, and no mechanism by which a review could be recorded as approved. Any pin update would be an unverifiable self-assertion.",
+   "finding": "NO contract verifies a reviewer identity. `output_roots.register` takes `granted_by` as a free-text string and validates only that the source hash matches the file. `mutating_producer_registry` contains no reviewer, authorized_by, attest or signature concept."
+  }
+ },
+ "conclusion": "The remaining blockers are not blocked by missing engineering or missing evidence. They are blocked by the absence of a reviewer-identity contract. Every closure path either (a) has no governed mechanism at all (delegation and reviewed pins are source edits), or (b) has a mechanism that accepts any asserted identity (output-root grants). Executing any of them would produce an approval record that no authorized party issued.",
+ "discrepancy_1_stale_pin_count": {
+  "actual": "68 stale reviewed pins, split 15 reachable / 53 unreachable",
+  "corrected_split": {
+   "distinct_producers": 68,
+   "overlap": 2,
+   "stale_output_root_grant": 2,
+   "stale_reviewed_pin": 68
+  },
+  "double_counted": [
+   "scripts/cleanup_python_caches.py",
+   "scripts/inventory/rehash_inventory_partitions.py"
+  ],
+  "explanation": "The 66 figure came from a recount that claimed grant-stale producers first. Two producers are BOTH grant-stale and reviewed-pin-stale, so they were counted in the grant group and excluded from the reviewed-pin group. The 15/53 split was measured at pass 3 against a population of 68 and is still correct. The correct total is 68 reviewed-pin-stale producers, of which 2 are also grant-stale.",
+  "reported": "66 stale reviewed pins, split 15 reachable / 53 unreachable = 68"
+ },
+ "discrepancy_2_index_vs_census": {
+  "census_unresolved": 128,
+  "explanation": "The index covers more than the unresolved population. It also packages the delegation owner (a RESOLVED producer) and the 3 never-audited producers, and it retains 4 superseded packages for provenance. 131 is a package count, not a producer count. It is not a counting defect.",
+  "index_counts": {
+   "current": 127,
+   "superseded": 4,
+   "total": 131
+  },
+  "reported": "127 current + 4 superseded = 131 packages vs 128 unresolved"
+ },
+ "generated_utc": "2026-11-06",
+ "head": "33edd1ec",
+ "schema_version": "px.px1067-pass9-findings/1.0",
+ "what_this_means": "The correct next step is not another engineering pass. It is a governance decision: either designate a reviewer identity the contracts can verify, or explicitly accept that the repository owner is the reviewer and record that acceptance. Until one of those exists, no lawful closure is possible."
+}

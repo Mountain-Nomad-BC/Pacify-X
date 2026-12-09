@@ -1,0 +1,57 @@
+"""Is every effect-surface record's `line` actually the line of its call?
+
+The odd `.px/skills` results (a `replace` reported inside a f-string line, a `subprocess.run`
+at the line holding a multi-line f-string assignment) suggest line numbers are unreliable for
+some records. If so, every forensic conclusion drawn by reading `line` is suspect, and that
+matters far more than the individual cases.
+
+For each record: read the reported line from the file and check it mentions the reported call.
+Records that do not are counted by call name, so a systematic cause shows up as a cluster.
+
+Run:  .venv-repair\\Scripts\\python.exe -c "exec(open('docs/repair/evidence/day1-record-accuracy.py.txt',encoding='utf-8').read())"
+"""
+from __future__ import annotations
+
+import collections
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd().resolve()
+sys.path.insert(0, str(ROOT))
+
+from runtime.effect_surface import discover_effect_surfaces  # noqa: E402
+
+
+def main() -> int:
+    mismatches = []
+    for record in discover_effect_surfaces(ROOT):
+        path = ROOT / record["path"]
+        if not path.is_file():
+            continue
+        lines = path.read_text(encoding="utf-8-sig", errors="replace").splitlines()
+        line = int(record["line"])
+        if line < 1 or line > len(lines):
+            mismatches.append((record["path"], line, record["call"], "<out of range>"))
+            continue
+        text = lines[line - 1]
+        leaf = record["call"].rsplit(".", 1)[-1]
+        if leaf not in text and record["call"] not in text:
+            mismatches.append((record["path"], line, record["call"], text.strip()[:80]))
+
+    by_call = collections.Counter(item[2] for item in mismatches)
+    print("records checked:", len(discover_effect_surfaces(ROOT)))
+    print("line does not mention the reported call:", len(mismatches))
+    print("by call:", dict(by_call))
+    for item in mismatches[:40]:
+        print(" ", item[0], item[1], item[2], "|", item[3])
+    (ROOT / "docs/repair/evidence/day1-record-accuracy.json").write_text(
+        json.dumps({"mismatch_count": len(mismatches),
+                    "by_call": dict(by_call),
+                    "mismatches": [list(item) for item in mismatches]},
+                   indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

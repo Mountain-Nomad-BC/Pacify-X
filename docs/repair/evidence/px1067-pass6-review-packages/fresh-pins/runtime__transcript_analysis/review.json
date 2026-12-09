@@ -1,0 +1,95 @@
+{
+  "producer": "runtime/transcript_analysis.py",
+  "current_sha256": "58fd56a719a503aadb9c1e40709455b3faaf231e36641158d12d6f72d4d8fc16",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "leased",
+    "reason": "canonical_lease_intent_owner",
+    "sha256": "d9076d2bc435b0952bc431da42c49b83a08df0f1413932127f1481d064063338"
+  },
+  "imports": [
+    "from .contracts import ContractValidationError, validate_instance",
+    "from .json_io import load_json_object",
+    "from __future__ import annotations",
+    "from datetime import datetime, timezone",
+    "from pathlib import Path",
+    "from runtime.hash_utils import json_utf8_hash as _stable",
+    "from typing import Any, Iterable, Mapping, Sequence",
+    "import csv",
+    "import hashlib",
+    "import io",
+    "import json",
+    "import os",
+    "import re",
+    "import shutil",
+    "import uuid"
+  ],
+  "candidate_calls": [
+    {
+      "line": 261,
+      "expression": "target.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 263,
+      "expression": "stage.mkdir()",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 265,
+      "expression": "(stage / \"sources\").mkdir()",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 266,
+      "expression": "(stage / \"data\").mkdir()",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 282,
+      "expression": "(stage / \"run.json\").write_text(\n            json.dumps(manifest, indent=2, ensure_ascii=False) + \"\\n\",\n            encoding=\"utf-8\",\n            newline=\"\\n\",\n        )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 287,
+      "expression": "os.replace(stage, target)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 291,
+      "expression": "os.replace(stage, failure)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 410,
+      "expression": "target.write_text(rendered, encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 415,
+      "expression": "manifest_path.write_text(\n        json.dumps(manifest, indent=2, ensure_ascii=False) + \"\\n\",\n        encoding=\"utf-8\",\n        newline=\"\\n\",\n    )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 575,
+      "expression": "output.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 576,
+      "expression": "output.write_text(rendered, encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/runtime__transcript_analysis",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

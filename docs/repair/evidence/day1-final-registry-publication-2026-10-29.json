@@ -1,0 +1,66 @@
+{
+  "schema_version": "px.day1-final-publication/1.0",
+  "timestamp_utc": "2026-10-29T21:05:00Z",
+  "status": "PUBLISHED_AND_VERIFIED",
+  "authority": "Session day1-final-publish-20261029; checkpoint ...36345, admission ...36346; read/write/execute guards passed separately.",
+  "prepublication": {
+    "guard_intact": "runtime/guarded_registry_projection.py retains resolved-scope containment and exact-or-narrower selection",
+    "guard_tests": "tests/test_publication_custody_guard.py 16 passed, 1 skipped (Windows symlink elevation)",
+    "all_three_custody_targets_accepted": true,
+    "authored_candidate": "214 records / 214 declared / 214 corpus, exact corpus match, 214 unique contract ids, no missing owner, producer, consumer or test path, no unset enforcement"
+  },
+  "publication": {
+    "command": ".venv-repair/Scripts/python.exe scripts/build_contract_ownership_registry.py --admission-event-id gap-event:PX-OPERATIONAL-GAPS-20260816:000000036346",
+    "published_records": 214,
+    "published_sha256": "02cfa637b01af0b5358bb25b5d55a76564a5501d628a2600e8d0873d63f2ba0b",
+    "authored_sha256": "02cfa637b01af0b5358bb25b5d55a76564a5501d628a2600e8d0873d63f2ba0b",
+    "byte_identical_to_authored": true,
+    "records_equal_authored": true,
+    "unique_contract_ids": true,
+    "corpus_match": true,
+    "no_missing_or_duplicate_identities": true
+  },
+  "superseded_expected_hash": {
+    "previous_expected": "ff53ca8768fe6ab6dc3fab92b19412401f321a44d68d1efee1bab4e91ed5b46e",
+    "final": "02cfa637b01af0b5358bb25b5d55a76564a5501d628a2600e8d0873d63f2ba0b",
+    "reason": "Between recording ff53ca87 and publication, three ownership relationships were corrected after verification, all provoked by the suite and each checked against source rather than against the assertion:",
+    "changes": [
+      "projection-status producers now include runtime/librarian_semantic_map.py, which builds the status document through projection_status() using projection_gate's evaluation (:343-344).",
+      "context-generation-vector consumers no longer list librarian_semantic_map.py: it CONSTRUCTS the vector via context_vector_for_dependencies (:419-420), so it is a producer of that surface, not a consumer.",
+      "The same correction was applied to the execution-generation-vector compatibility record, which shares the surface."
+    ],
+    "why_acceptable": "The image was published only after these corrections, so the durable artifact matches the verified rules. The prior expected hash was a pre-correction prediction and is superseded, not violated."
+  },
+  "readback_verification": {
+    "remote_provider_enforcement": "signed_remote_profile_runtime_boundary",
+    "canonical_generation_owner": "runtime/context_generation.py",
+    "compat_generation_owner": "runtime/context_generation.py",
+    "compat_generation_enforcement": "versioned_compatibility_contract_shared_runtime_surface",
+    "generation_consumers_include_projection_gate": true,
+    "workflow_group_owner": "runtime/studio_models.py"
+  },
+  "postpublication_tests": {
+    "command": "pytest tests/test_publication_custody_guard.py tests/test_guarded_projection_callers.py tests/test_contract_ownership_registry.py tests/test_contract_runtime.py tests/test_context_generation.py tests/test_projection_gate.py tests/test_mutating_producer_registry_hardening.py",
+    "result": "104 passed, 4 failed, 1 skipped, 458 subtests passed",
+    "publication_dependent_now_passing": [
+      "test_generation_contract_ownership_survives_canonical_regeneration",
+      "test_every_shipped_contract_is_valid_owned_and_resolvable"
+    ],
+    "pre_existing_failures_untouched": {
+      "count": 4,
+      "tests": [
+        "test_reviewed_publication_delegation_requires_exact_caller_and_owner[scripts/build_effect_surface_ownership.py]",
+        "test_reviewed_publication_delegation_requires_exact_caller_and_owner[scripts/build_contract_ownership_registry.py]",
+        "test_reviewed_publication_delegation_requires_exact_caller_and_owner[scripts/build_agency_agent_graph.py]",
+        "test_reviewed_publication_delegation_requires_exact_caller_and_owner[scripts/build_semantic_capability_index.py]"
+      ],
+      "classification": "Pre-existing and independent of the custody guard and of this publication. Verified earlier by restoring the pre-repair guard: identical 4 failures. Not repaired or suppressed under this authorization."
+    },
+    "unverified_coverage": "test_symlink_escape_is_refused is skipped on Windows (directory symlink creation requires elevation). Not a pass; must run on a host that permits symlinks."
+  },
+  "state": {
+    "published_image": "registry/contract_ownership.json now holds 214 records",
+    "processes": "none running",
+    "not_done": "No reset, merge, push, unrelated change, full profile, section reconciliation, package, installation or certification."
+  }
+}

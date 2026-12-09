@@ -1,0 +1,146 @@
+{
+ "by_call": {
+  "replace": 23
+ },
+ "mismatch_count": 23,
+ "mismatches": [
+  [
+   ".px/skills/govern-operating-kernel/scripts/authoritative_capability_router.py",
+   24,
+   "replace",
+   "(c.get(\"id\", \"\") + \" \" + c.get(\"summary\", \"\") + \" \" + c.get(\"category\", \"\"))"
+  ],
+  [
+   ".px/skills/govern-operating-kernel/scripts/authoritative_capability_router.py",
+   16,
+   "replace",
+   "(task.get(\"task_type\", \"\") + \" \" + task.get(\"description\", \"\"))"
+  ],
+  [
+   "docs/architecture/tools/build_atlas.py",
+   1155,
+   "replace",
+   "+ (out / script)"
+  ],
+  [
+   "runtime/agent_runtime.py",
+   60,
+   "replace",
+   "datetime.now(timezone.utc)"
+  ],
+  [
+   "runtime/gremlin/recovery_authority.py",
+   575,
+   "replace",
+   "\"occurred_at_utc\": datetime.now(timezone.utc)"
+  ],
+  [
+   "runtime/gremlin/recovery_authority.py",
+   402,
+   "replace",
+   "expires_at_utc=(issued + timedelta(seconds=ttl_seconds))"
+  ],
+  [
+   "runtime/knowledge_core_controller.py",
+   114,
+   "replace",
+   "datetime.now(timezone.utc)"
+  ],
+  [
+   "runtime/operational_observers.py",
+   150,
+   "replace",
+   "datetime.now(timezone.utc)"
+  ],
+  [
+   "runtime/process_supervisor.py",
+   49,
+   "replace",
+   "datetime.now(timezone.utc)"
+  ],
+  [
+   "runtime/project_intelligence.py",
+   1253,
+   "replace",
+   "re.split(r\"[<>=!~\\[\\s;]\", raw.strip(), 1)[0]"
+  ],
+  [
+   "runtime/provider_gateway.py",
+   945,
+   "replace",
+   "datetime.now(timezone.utc)"
+  ],
+  [
+   "runtime/px_doctor.py",
+   43,
+   "replace",
+   "datetime.now(timezone.utc)"
+  ],
+  [
+   "runtime/release_identity.py",
+   148,
+   "replace",
+   "_image(root, \"runtime/version.py\", 65536)"
+  ],
+  [
+   "runtime/release_identity.py",
+   165,
+   "replace",
+   "_image(root, \"README.md\", 1024 * 1024)"
+  ],
+  [
+   "runtime/release_identity.py",
+   148,
+   "replace",
+   "_image(root, \"runtime/version.py\", 65536)"
+  ],
+  [
+   "runtime/release_identity.py",
+   165,
+   "replace",
+   "_image(root, \"README.md\", 1024 * 1024)"
+  ],
+  [
+   "runtime/semantic_powershell_source.py",
+   72,
+   "replace",
+   "script = r\"\"\""
+  ],
+  [
+   "runtime/skill_studio.py",
+   84,
+   "replace",
+   "datetime.now(timezone.utc)"
+  ],
+  [
+   "runtime/studio_models.py",
+   481,
+   "replace",
+   "\"observed_utc\": datetime.now(timezone.utc)"
+  ],
+  [
+   "runtime/studio_models.py",
+   563,
+   "replace",
+   "\"observed_utc\": datetime.now(timezone.utc)"
+  ],
+  [
+   "runtime/studio_run_control.py",
+   66,
+   "replace",
+   "datetime.now(timezone.utc)"
+  ],
+  [
+   "runtime/workflow_studio.py",
+   244,
+   "replace",
+   "datetime.now(timezone.utc)"
+  ],
+  [
+   "scripts/clean_source_export.py",
+   792,
+   "replace",
+   "datetime.fromtimestamp("
+  ]
+ ]
+}

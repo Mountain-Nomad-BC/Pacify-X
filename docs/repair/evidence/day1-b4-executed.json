@@ -1,0 +1,29 @@
+{
+  "gap_id": "PX-OS-1067",
+  "note": "B4 EXECUTED (Option 2 additive retirement). Five verified-stale reviews moved to historical_records with identity, path, line, rule, classification, rationale, and provenance preserved; each carries owner, review_condition, retired_reason and retirement_kind, following the registry's own two-record precedent. Records 119 to 114, historical 2 to 7. The stale_reviews error is gone. No review was approved, no replacement written, no verdict transferred.",
+  "evidence": [
+    {
+      "claim": "Pre-mutation verification: all five IDs are absent from current scanner output and none resurfaced. Four point at 16-line compatibility shims whose recorded lines do not exist; one at a line that now raises a different error.",
+      "reference": "docs/repair/evidence/day1-b4-precheck.json"
+    },
+    {
+      "claim": "Post-mutation verification: 114 active records, 7 historical, the five present only in historical_records with full payload, stale_reviews error absent, and a backup of the pre-change registry retained at day1-b4-registry-backup.json.",
+      "reference": "docs/repair/evidence/day1-b4-postcheck.py.txt"
+    },
+    {
+      "claim": "unreviewed_count rose from 12 to 13, not to three sites. That is correct: the scanner finds a current finding at a path one of the retired reviews pointed at, which previously had no review of its own. Retirement removed an outdated review, not a live one.",
+      "reference": "docs/repair/evidence/day1-b4-postcheck.log"
+    },
+    {
+      "claim": "Retirement is not approval: no review written, no decision transferred, the affected sites remain unreviewed and the markers structural item remains red.",
+      "reference": "registry/incomplete_finding_reviews.json"
+    }
+  ],
+  "patch": {
+    "completion_evidence": [
+      "B4 EXECUTED: five stale reviews retired additively under Option 2 with full provenance preserved and a pre-change backup retained. The stale_reviews error is cleared.",
+      "Unreviewed findings rose from 12 to 13 because a current finding at one affected path had no review; nothing was approved or transferred.",
+      "Structural and custody gates remain red."
+    ]
+  }
+}

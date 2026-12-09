@@ -1,0 +1,11 @@
+
+Traceback (most recent call last):
+  File "C:\Users\Ben\Documents\bootstrap_project\Pacify-X\.tmp\px1067-nov18-bridge-state.py", line 30, in <module>
+    request,adapter=bridge._request(root,destination,payload)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ben\Documents\bootstrap_project\Pacify-X\runtime\vscode_model_bridge.py", line 318, in _request
+    adapter = LlamaCppStreamingHttpAdapter(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ben\Documents\bootstrap_project\Pacify-X\runtime\provider_gateway.py", line 774, in __init__
+    raise ValueError("llama.cpp streaming session identity is invalid")
+ValueError: llama.cpp streaming session identity is invalid

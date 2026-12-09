@@ -1,0 +1,136 @@
+"""Batch 2 census probe: reproduce the producer census from live discovery.
+
+Run:  .venv-repair\\Scripts\\python.exe -c "exec(open('docs/repair/evidence/day1-batch2-census.py.txt',encoding='utf-8').read())"
+"""
+from __future__ import annotations
+
+import collections
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd().resolve()
+sys.path.insert(0, str(ROOT))
+
+from runtime.effect_surface import discover_effect_surfaces, validate_effect_surfaces  # noqa: E402
+from runtime.mutating_producer_registry import (  # noqa: E402
+    build_registry,
+    default_classification,
+    discover_mutating_producers,
+)
+
+
+def main() -> int:
+    discovery = discover_effect_surfaces(ROOT)
+    producers = discover_mutating_producers(ROOT)
+    built = build_registry(ROOT)
+    unresolved = built["unclassified"]
+
+    print("effect_surface_records", len(discovery))
+    print("discovered_producers", len(producers))
+    print("classified", len(built["producers"]))
+    print("unresolved", len(unresolved))
+
+    scripts = [p for p in unresolved if p.startswith("scripts/")]
+    print("unresolved_scripts", len(scripts))
+    # The reconciliation claims are only meaningful if they can be re-checked: the census
+    # states which producers each audit overlay resolves, and with which contract, so a
+    # later batch cannot quietly change an earlier batch's outcome without showing up here.
+    from runtime.mutating_producer_custody_reviewed import (  # noqa: E402
+        DECLARED_OUTPUT_AUDIT_SOURCE,
+        DECLARED_OUTPUT_TARGET_RECONCILED,
+    )
+
+    by_contract = collections.Counter()
+    for path in built["producers"]:
+        reason = default_classification(ROOT, path, producers.get(path, ()))
+        if reason is not None:
+            by_contract[reason["reason"]] += 1
+    overlays = collections.defaultdict(list)
+    for path in DECLARED_OUTPUT_TARGET_RECONCILED:
+        overlays[DECLARED_OUTPUT_AUDIT_SOURCE.get(path)].append(path)
+    for source, paths in sorted(overlays.items(), key=lambda kv: str(kv[0])):
+        print("OVERLAY", len(paths), source)
+    print("CONTRACT declared_output_target", by_contract["declared_output_target"])
+
+    findings = collections.Counter()
+    for p in unresolved:
+        findings[tuple(sorted(_findings(p, producers)))] += 1
+    for key, count in sorted(findings.items(), key=lambda kv: (-kv[1], kv[0])):
+        print("FINDING", count, list(key))
+
+    report = validate_effect_surfaces(ROOT)
+    gate = collections.Counter()
+    for error in report["errors"]:
+        if error.startswith("mutating-producer:"):
+            if "no current source-backed custody classification" in error:
+                gate["no_classification"] += 1
+            elif "published classification differs" in error:
+                gate["classification_differs"] += 1
+            elif "source custody evidence is missing or stale" in error:
+                gate["stale_fingerprint"] += 1
+            elif "declared effect denominator differs" in error:
+                gate["effect_denominator_differs"] += 1
+            elif "stale producer entry" in error:
+                gate["stale_producer_entry"] += 1
+            elif "unclassified mutating producer" in error:
+                gate["unclassified_by_discovery"] += 1
+            else:
+                gate["other_mutating_producer:" + error[:80]] += 1
+        elif error == "effect-surface ownership registry is stale":
+            gate["registry_stale"] += 1
+        else:
+            gate["other:" + error[:100]] += 1
+    print("gate_valid", report["valid"])
+    print("gate_errors", len(report["errors"]))
+    for key, count in sorted(gate.items(), key=lambda kv: (-kv[1], kv[0])):
+        print("GATE", count, key)
+
+    out = {
+        "effect_surface_records": len(discovery),
+        "discovered_producers": len(producers),
+        "classified": len(built["producers"]),
+        "unresolved": len(unresolved),
+        "unresolved_scripts": len(scripts),
+        "unresolved_paths": sorted(unresolved),
+        "classified_paths": sorted(built["producers"]),
+        "classification_reasons": dict(sorted(by_contract.items())),
+        "declared_output_target_by_audit": {
+            str(source): sorted(paths) for source, paths in overlays.items()
+        },
+        "gate_valid": report["valid"],
+        "gate_error_count": len(report["errors"]),
+        "gate": dict(gate),
+        "gate_errors": report["errors"],
+    }
+    (ROOT / "docs/repair/evidence/day1-batch2-census.json").write_text(
+        json.dumps(out, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    return 0
+
+
+def _findings(path: str, producers: dict[str, tuple[str, ...]]) -> list[str]:
+    result = ["no_classification"]
+    published = _published().get(path)
+    if isinstance(published, dict):
+        import hashlib
+
+        target = ROOT / path
+        if target.is_file() and published.get("source_sha256") != hashlib.sha256(
+            target.read_bytes()
+        ).hexdigest():
+            result.append("stale_fingerprint")
+    else:
+        result = ["unclassified_by_discovery"]
+    return result
+
+
+def _published() -> dict[str, object]:
+    path = ROOT / "registry/mutating_producers.json"
+    if not path.is_file():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8")).get("producers") or {}
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

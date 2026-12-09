@@ -1,0 +1,30 @@
+{
+  "active_gap_id": "PX-OS-1067",
+  "evidence": [
+    {
+      "claim": "The accepted output-root contract was exercised against the two eligible producers' real mutation sites rather than only synthetic fixtures. quarantine_paths writes through guard-enforced _inside checks at lines 50-67; rollout/compare_trees resolves its target before writing.",
+      "reference": "docs/repair/evidence/day1-b6-contract-validation.md"
+    },
+    {
+      "claim": "One real contract gap found and fixed before any grant was issued: contained_in treated the authorized root as contained in itself, so a grant over a directory root would have authorized writing onto the root entry rather than under it. Containment now requires the destination to be strictly below the root, with a named regression test.",
+      "reference": "tests/test_output_roots.py"
+    },
+    {
+      "claim": "Verified against real destinations: reports/out.json granted, reports/sub/out.json granted, reports/../etc/passwd refused as destination_outside_root, reports-archive/x.json refused as sibling prefix, and the root itself refused after the fix.",
+      "reference": "docs/repair/evidence/day1-b6-contract-validation.md"
+    },
+    {
+      "claim": "No grant was issued and no producer was registered. Testing the contract does not create authority to use it; both eligible producers remain unregistered pending an owner grant naming root, retention class and granting authority.",
+      "reference": "docs/repair/evidence/day1-b6-pilot-corrected.md"
+    },
+    {
+      "claim": "Validation: 49 passed, 1 failed (the expected effect-surface gate failure). test_output_roots is now 17 tests after the added containment case.",
+      "reference": "docs/repair/evidence/day1-pilot-tests.log"
+    }
+  ],
+  "learned": "Testing an accepted contract against real source was worth more than another review of it: the root-contains-itself gap is invisible on synthetic fixtures that always name a file below the root, and it would have widened every directory root in production. Authority to use the contract still does not exist, and testing did not create it.",
+  "newly_discovered_gap_ids": [],
+  "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+  "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036458",
+  "unresolved_branch_gap_ids": []
+}

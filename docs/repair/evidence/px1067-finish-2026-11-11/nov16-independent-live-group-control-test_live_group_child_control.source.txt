@@ -1,0 +1,59 @@
+import sys
+sys.path.insert(0,'C:/Users/Ben/Documents/bootstrap_project/Pacify-X')
+from dataclasses import replace
+from datetime import datetime,timezone
+import pytest
+from runtime.agent_runtime import AgentRuntimeController
+from runtime.model_attachment import build_model_attachment
+from runtime.model_group_preparation import prepare_model_group
+from runtime.execution_placement import route_hardware,PlacementCapacityLedger
+from runtime.hardware_routing import WorkloadProfile,WorkloadKind,HardwareProfile,BenchmarkEvidence
+from runtime.trusted_evidence import TrustedEvidenceResolver
+from tests.test_model_group_preparation import prepared,plan_for
+from tests.test_agent_runtime import fixtures
+
+@pytest.mark.parametrize('terminal_child',['cancelled','paused',None])
+def test_live_group_owner_adopts_already_terminal_child(tmp_path,monkeypatch,terminal_child):
+    root=tmp_path/'project';root.mkdir()
+    monkeypatch.setenv('PX_STUDIO_KEY_ROOT',str(tmp_path/'fixture-authority-keys'))
+    group,attachments,retrievals,_=prepared(2,root)
+    workload=WorkloadProfile(WorkloadKind.TEXT_ANALYSIS,5,1024,False,operation_id='studio-prepared-member')
+    hardware=HardwareProfile(False,None,None,None,0,0,16*1024**3,'windows',8,4,False,(),(),cuda_executor_available=False)
+    benchmark=BenchmarkEvidence(workload.operation_id,hardware.fingerprint,2.0,1.0,True,0,datetime.now(timezone.utc).isoformat(),workload_fingerprint=workload.fingerprint)
+    for model,old in tuple(attachments.items()):
+        attachments[model]=build_model_attachment(root,model_id=old.model_id,model_revision=old.model_revision,artifact_sha256=old.artifact_sha256,runtime=old.runtime,context_tokens=old.context_tokens,modalities=old.modalities,supports_tools=False,privacy=old.privacy,authority_class=old.authority_class,benchmark_revision=benchmark.revision,hardware_requirements=dict(old.hardware_requirements))
+    preparation=prepare_model_group(group,attachments,retrievals,root=root);plan=plan_for(group,preparation)
+    placements={model:route_hardware(plan.as_dict(),model_id=model,workload=workload,hardware=hardware,benchmark=benchmark,project_root=root) for model in group.model_ids}
+    body='Use only the prepared member context.';spec,binding,grant=fixtures(body);spec=replace(spec,project_id=plan.project_id)
+    controller=AgentRuntimeController(root);controller.create_candidate(spec,body)
+    assert controller.test_candidate(spec)['passed'] is True
+    controller.register_authority([binding],[grant]);assert controller.admit(spec)['decision']=='admitted'
+    store=root/'evidence-store';store.mkdir();policy=root/'trust-policy.json';policy.write_text('{}',encoding='utf-8')
+    seen=[];member_ids=[];injected=[]
+    def execute(invocation,**kwargs):
+        seen.append(invocation.model_id);member_ids.append(kwargs['execution_context'].execution_id)
+        return {'answer':'bounded real prepared member'}
+    original_release=PlacementCapacityLedger.release
+    def release_then_request(self,reservation,*,outcome_sha256):
+        result=original_release(self,reservation,outcome_sha256=outcome_sha256)
+        if terminal_child and not injected:
+            request='cancel_requested' if terminal_child=='cancelled' else 'pause_requested'
+            state=controller.run_control.transition(member_ids[-1],request,actor=spec.owner,approved=True,operation='fixture.external-control-after-native-capacity-release')
+            injected.append(state['run_id'])
+        return result
+    monkeypatch.setattr(PlacementCapacityLedger,'release',release_then_request)
+    result=controller.execute_governed_group(spec,task_plan=plan.as_dict(),placements=placements,approval=True,member_executor=execute,generation_observer=lambda:plan.context_generation,evidence_resolver=TrustedEvidenceResolver(store,policy),accepted_producers=set(),attestation_provider=None)
+    assert PlacementCapacityLedger(root)._read()['active']=={}
+    if terminal_child:
+        assert injected and controller.run_control.read(injected[0])['state']==terminal_child
+    print({'terminal_child':terminal_child,'root_state':result['control_state'],'seen':seen,'member_states':[controller.run_control.read(x)['state'] for x in member_ids],'released_capacity':True})
+    if terminal_child:
+        assert result['control_state']==terminal_child,'Group root ignored already-terminal native child'
+        assert seen==[group.model_ids[0]],'Sibling dispatched after child scope halt'
+        assert result['member_failures'][group.model_ids[1]]['state']=='not_admitted'
+        reopened=AgentRuntimeController(root)
+        assert reopened.run_control.read(result['group_run_id'])['state']==terminal_child
+    else:
+        assert seen==list(group.model_ids)
+        assert result['control_state']=='failed' # No independent attestation manufactured.
+        assert all(controller.run_control.read(x)['state']=='succeeded' for x in member_ids)

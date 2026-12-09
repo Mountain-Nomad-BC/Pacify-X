@@ -1,0 +1,4260 @@
+{
+ "runtime/agent_handoff.py": [
+  {
+   "line": 306,
+   "call": "path.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "path.parent",
+   "function": "persist_handoff_packet"
+  },
+  {
+   "line": 307,
+   "call": "path.open",
+   "kind": "caller_parameter",
+   "target": "path",
+   "function": "persist_handoff_packet"
+  },
+  {
+   "line": 309,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "persist_handoff_packet"
+  }
+ ],
+ "runtime/agent_runtime.py": [
+  {
+   "line": 551,
+   "call": "prepared_root.mkdir",
+   "kind": "local_or_module",
+   "target": "prepared_root",
+   "function": "_create_candidate_locked"
+  },
+  {
+   "line": 2215,
+   "call": "task_root.mkdir",
+   "kind": "local_or_module",
+   "target": "task_root",
+   "function": "_execute_session"
+  },
+  {
+   "line": 585,
+   "call": "revision.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "revision.parent",
+   "function": "_create_candidate_locked"
+  },
+  {
+   "line": 2732,
+   "call": "parent.deadline_utc.replace",
+   "kind": "caller_parameter",
+   "target": "parent.deadline_utc",
+   "function": "_plan_execution_context"
+  }
+ ],
+ "runtime/capability_routing.py": [
+  {
+   "line": 319,
+   "call": "item.replace",
+   "kind": "local_or_module",
+   "target": "item",
+   "function": "normalize_task"
+  }
+ ],
+ "runtime/capability_scheduler.py": [
+  {
+   "line": 241,
+   "call": "task.deadline.replace",
+   "kind": "caller_parameter",
+   "target": "task.deadline",
+   "function": "score"
+  }
+ ],
+ "runtime/cli.py": [
+  {
+   "line": 470,
+   "call": "config_path.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "config_path.parent",
+   "function": "_gremlin_command"
+  },
+  {
+   "line": 1693,
+   "call": "allowed_root.mkdir",
+   "kind": "local_or_module",
+   "target": "allowed_root",
+   "function": "main"
+  }
+ ],
+ "runtime/cognitive_assurance.py": [
+  {
+   "line": 370,
+   "call": "path.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "path.parent",
+   "function": "record"
+  },
+  {
+   "line": 371,
+   "call": "path.open",
+   "kind": "local_or_module",
+   "target": "path",
+   "function": "record"
+  },
+  {
+   "line": 373,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "record"
+  }
+ ],
+ "runtime/completion_controls.py": [
+  {
+   "line": 521,
+   "call": "datetime.min.replace",
+   "kind": "local_or_module",
+   "target": "datetime.min",
+   "function": "query_bitemporal_facts"
+  },
+  {
+   "line": 522,
+   "call": "datetime.max.replace",
+   "kind": "local_or_module",
+   "target": "datetime.max",
+   "function": "query_bitemporal_facts"
+  }
+ ],
+ "runtime/contracts.py": [],
+ "runtime/coverage_assurance.py": [
+  {
+   "line": 108,
+   "call": "path.replace",
+   "kind": "local_or_module",
+   "target": "path",
+   "function": "_evaluate_coverage_images"
+  }
+ ],
+ "runtime/event_ledger.py": [
+  {
+   "line": 217,
+   "call": "anchors.mkdir",
+   "kind": "local_or_module",
+   "target": "anchors",
+   "function": "_publish_head"
+  },
+  {
+   "line": 229,
+   "call": "head_path.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "head_path.parent",
+   "function": "_publish_head"
+  },
+  {
+   "line": 253,
+   "call": "ledger.mkdir",
+   "kind": "caller_parameter",
+   "target": "ledger",
+   "function": "append_chained_event"
+  },
+  {
+   "line": 267,
+   "call": "ledger.mkdir",
+   "kind": "caller_parameter",
+   "target": "ledger",
+   "function": "_append_chained_event_locked"
+  },
+  {
+   "line": 306,
+   "call": "ledger.mkdir",
+   "kind": "caller_parameter",
+   "target": "ledger",
+   "function": "recover_event_ledger"
+  },
+  {
+   "line": 322,
+   "call": "pending.rename",
+   "kind": "caller_parameter",
+   "target": "pending",
+   "function": "_finish_head_intent"
+  },
+  {
+   "line": 232,
+   "call": "history.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "history.parent",
+   "function": "_publish_head"
+  },
+  {
+   "line": 222,
+   "call": "anchor.open",
+   "kind": "local_or_module",
+   "target": "anchor",
+   "function": "_publish_head"
+  },
+  {
+   "line": 223,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "_publish_head"
+  },
+  {
+   "line": 235,
+   "call": "history.open",
+   "kind": "local_or_module",
+   "target": "history",
+   "function": "_publish_head"
+  },
+  {
+   "line": 236,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "_publish_head"
+  }
+ ],
+ "runtime/evidence_custody.py": [
+  {
+   "line": 62,
+   "call": "output_dir.mkdir",
+   "kind": "caller_parameter",
+   "target": "output_dir",
+   "function": "build_evidence_custody"
+  },
+  {
+   "line": 63,
+   "call": "work_dir.mkdir",
+   "kind": "caller_parameter",
+   "target": "work_dir",
+   "function": "build_evidence_custody"
+  },
+  {
+   "line": 219,
+   "call": "output_dir.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "output_dir.parent",
+   "function": "reconstruct_evidence_custody"
+  },
+  {
+   "line": 77,
+   "call": "bundle.open",
+   "kind": "local_or_module",
+   "target": "bundle",
+   "function": "build_evidence_custody"
+  },
+  {
+   "line": 229,
+   "call": "prepared.mkdir",
+   "kind": "local_or_module",
+   "target": "prepared",
+   "function": "reconstruct_evidence_custody"
+  },
+  {
+   "line": 274,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "reconstruct_evidence_custody"
+  },
+  {
+   "line": 84,
+   "call": "target.write_bytes",
+   "kind": "local_or_module",
+   "target": "target",
+   "function": "build_evidence_custody"
+  },
+  {
+   "line": 224,
+   "call": "bundle.open",
+   "kind": "local_or_module",
+   "target": "bundle",
+   "function": "reconstruct_evidence_custody"
+  },
+  {
+   "line": 284,
+   "call": "bundle.unlink",
+   "kind": "local_or_module",
+   "target": "bundle",
+   "function": "reconstruct_evidence_custody"
+  },
+  {
+   "line": 286,
+   "call": "shutil.rmtree",
+   "kind": "local_or_module",
+   "target": "shutil",
+   "function": "reconstruct_evidence_custody"
+  },
+  {
+   "line": 226,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "reconstruct_evidence_custody"
+  },
+  {
+   "line": 239,
+   "call": "row.filename.replace",
+   "kind": "local_or_module",
+   "target": "row.filename",
+   "function": "reconstruct_evidence_custody"
+  },
+  {
+   "line": 270,
+   "call": "target.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "target.parent",
+   "function": "reconstruct_evidence_custody"
+  },
+  {
+   "line": 268,
+   "call": "target.mkdir",
+   "kind": "local_or_module",
+   "target": "target",
+   "function": "reconstruct_evidence_custody"
+  },
+  {
+   "line": 271,
+   "call": "archive.open",
+   "kind": "local_or_module",
+   "target": "archive",
+   "function": "reconstruct_evidence_custody"
+  },
+  {
+   "line": 271,
+   "call": "target.open",
+   "kind": "local_or_module",
+   "target": "target",
+   "function": "reconstruct_evidence_custody"
+  },
+  {
+   "line": 266,
+   "call": "row.filename.replace",
+   "kind": "local_or_module",
+   "target": "row.filename",
+   "function": "reconstruct_evidence_custody"
+  },
+  {
+   "line": 273,
+   "call": "destination.write",
+   "kind": "local_or_module",
+   "target": "destination",
+   "function": "reconstruct_evidence_custody"
+  }
+ ],
+ "runtime/execution_placement.py": [
+  {
+   "line": 174,
+   "call": "self.directory.mkdir",
+   "kind": "self_attribute",
+   "target": "self.directory",
+   "function": "_write"
+  },
+  {
+   "line": 178,
+   "call": "prepared.write_text",
+   "kind": "local_or_module",
+   "target": "prepared",
+   "function": "_write"
+  },
+  {
+   "line": 181,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_write"
+  },
+  {
+   "line": 195,
+   "call": "self.directory.mkdir",
+   "kind": "self_attribute",
+   "target": "self.directory",
+   "function": "reserve"
+  },
+  {
+   "line": 234,
+   "call": "self.directory.mkdir",
+   "kind": "self_attribute",
+   "target": "self.directory",
+   "function": "release"
+  },
+  {
+   "line": 626,
+   "call": "target.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "target.parent",
+   "function": "publish"
+  },
+  {
+   "line": 628,
+   "call": "prepared.write_text",
+   "kind": "local_or_module",
+   "target": "prepared",
+   "function": "publish"
+  },
+  {
+   "line": 629,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "publish"
+  }
+ ],
+ "runtime/gremlin/admin.py": [
+  {
+   "line": 83,
+   "call": "replace",
+   "kind": "caller_parameter",
+   "target": "authorization",
+   "function": "sign_admin_authorization"
+  },
+  {
+   "line": 121,
+   "call": "self.expires_at_utc.replace",
+   "kind": "self_attribute",
+   "target": "self.expires_at_utc",
+   "function": "is_expired"
+  }
+ ],
+ "runtime/gremlin/containment.py": [
+  {
+   "line": 691,
+   "call": "package.write",
+   "kind": "local_or_module",
+   "target": "package",
+   "function": "_seal_deviation"
+  },
+  {
+   "line": 692,
+   "call": "package.write",
+   "kind": "local_or_module",
+   "target": "package",
+   "function": "_seal_deviation"
+  },
+  {
+   "line": 693,
+   "call": "package.write",
+   "kind": "local_or_module",
+   "target": "package",
+   "function": "_seal_deviation"
+  },
+  {
+   "line": 697,
+   "call": "package.write",
+   "kind": "local_or_module",
+   "target": "package",
+   "function": "_seal_deviation"
+  }
+ ],
+ "runtime/gremlin/recovery_verifier_console.py": [
+  {
+   "line": 54,
+   "call": "self._output.write",
+   "kind": "self_attribute",
+   "target": "self._output",
+   "function": "verify"
+  }
+ ],
+ "runtime/isolated_sandbox.py": [
+  {
+   "line": 242,
+   "call": "target.open",
+   "kind": "local_or_module",
+   "target": "target",
+   "function": "load_sandbox_policy"
+  }
+ ],
+ "runtime/knowledge_foundry.py": [
+  {
+   "line": 1001,
+   "call": "directory.mkdir",
+   "kind": "local_or_module",
+   "target": "directory",
+   "function": "materialize_candidate_bundle"
+  },
+  {
+   "line": 1015,
+   "call": "path.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "path.parent",
+   "function": "materialize_candidate_bundle"
+  },
+  {
+   "line": 1016,
+   "call": "path.open",
+   "kind": "local_or_module",
+   "target": "path",
+   "function": "materialize_candidate_bundle"
+  },
+  {
+   "line": 1017,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "materialize_candidate_bundle"
+  }
+ ],
+ "runtime/knowledge_refinery.py": [
+  {
+   "line": 569,
+   "call": "target.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "target.parent",
+   "function": "stage_merge_plan"
+  },
+  {
+   "line": 582,
+   "call": "target.open",
+   "kind": "local_or_module",
+   "target": "target",
+   "function": "stage_merge_plan"
+  },
+  {
+   "line": 583,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "stage_merge_plan"
+  }
+ ],
+ "runtime/librarian_answer.py": [
+  {
+   "line": 87,
+   "call": "right.replace",
+   "kind": "local_or_module",
+   "target": "right",
+   "function": "_specific_match_terms"
+  }
+ ],
+ "runtime/llama_cpp_capabilities.py": [
+  {
+   "line": 70,
+   "call": "subprocess.run",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "_default_runner"
+  }
+ ],
+ "runtime/member_execution.py": [
+  {
+   "line": 148,
+   "call": "execution_context.deadline_utc.replace",
+   "kind": "caller_parameter",
+   "target": "execution_context.deadline_utc",
+   "function": "member_executor"
+  }
+ ],
+ "runtime/memory_broker.py": [
+  {
+   "line": 28,
+   "call": "value.replace",
+   "kind": "caller_parameter",
+   "target": "value",
+   "function": "_aware_utc"
+  }
+ ],
+ "runtime/memory_intelligence.py": [
+  {
+   "line": 101,
+   "call": "path.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "path.parent",
+   "function": "_write_new"
+  },
+  {
+   "line": 102,
+   "call": "path.open",
+   "kind": "caller_parameter",
+   "target": "path",
+   "function": "_write_new"
+  },
+  {
+   "line": 103,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "_write_new"
+  },
+  {
+   "line": 1095,
+   "call": "completed.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "completed.parent",
+   "function": "flush"
+  },
+  {
+   "line": 1096,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "flush"
+  }
+ ],
+ "runtime/memory_vault.py": [
+  {
+   "line": 105,
+   "call": "path.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "path.parent",
+   "function": "_write_new"
+  },
+  {
+   "line": 111,
+   "call": "path.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "path.parent",
+   "function": "_write_replace"
+  },
+  {
+   "line": 117,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_write_replace"
+  },
+  {
+   "line": 106,
+   "call": "path.open",
+   "kind": "caller_parameter",
+   "target": "path",
+   "function": "_write_new"
+  },
+  {
+   "line": 107,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "_write_new"
+  },
+  {
+   "line": 113,
+   "call": "temporary.open",
+   "kind": "local_or_module",
+   "target": "temporary",
+   "function": "_write_replace"
+  },
+  {
+   "line": 114,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "_write_replace"
+  },
+  {
+   "line": 536,
+   "call": "anchors.mkdir",
+   "kind": "local_or_module",
+   "target": "anchors",
+   "function": "_append_lifecycle"
+  },
+  {
+   "line": 546,
+   "call": "head_path.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "head_path.parent",
+   "function": "_append_lifecycle"
+  },
+  {
+   "line": 549,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_append_lifecycle"
+  },
+  {
+   "line": 742,
+   "call": "directory.mkdir",
+   "kind": "local_or_module",
+   "target": "directory",
+   "function": "_build_index_locked"
+  },
+  {
+   "line": 681,
+   "call": "replace",
+   "kind": "local_or_module",
+   "target": "record",
+   "function": "retrieval_records"
+  }
+ ],
+ "runtime/model_protocol_translate.py": [
+  {
+   "line": 178,
+   "call": "text.replace",
+   "kind": "local_or_module",
+   "target": "text",
+   "function": "iter_sse_frames"
+  }
+ ],
+ "runtime/nsai_knowledge.py": [
+  {
+   "line": 112,
+   "call": "value.replace",
+   "kind": "caller_parameter",
+   "target": "value",
+   "function": "_safe_source_path"
+  }
+ ],
+ "runtime/operational_gap_ledger.py": [
+  {
+   "line": 779,
+   "call": "lock.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "lock.parent",
+   "function": "read_events"
+  },
+  {
+   "line": 2271,
+   "call": "target.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "target.parent",
+   "function": "_write_snapshot_unlocked"
+  },
+  {
+   "line": 3360,
+   "call": "directory.mkdir",
+   "kind": "local_or_module",
+   "target": "directory",
+   "function": "_write_recovery_receipt"
+  },
+  {
+   "line": 3436,
+   "call": "path.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "path.parent",
+   "function": "_append_bytes_unlocked"
+  },
+  {
+   "line": 3445,
+   "call": "os.open",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_append_bytes_unlocked"
+  },
+  {
+   "line": 3809,
+   "call": "lock.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "lock.parent",
+   "function": "append_events"
+  },
+  {
+   "line": 4021,
+   "call": "lock.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "lock.parent",
+   "function": "append_transition_admission_backfill"
+  },
+  {
+   "line": 4101,
+   "call": "lock.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "lock.parent",
+   "function": "write_snapshot"
+  },
+  {
+   "line": 4143,
+   "call": "directory.mkdir",
+   "kind": "local_or_module",
+   "target": "directory",
+   "function": "migrate_ledger_segments"
+  },
+  {
+   "line": 211,
+   "call": "path.open",
+   "kind": "caller_parameter",
+   "target": "path",
+   "function": "_read_bounded_regular"
+  },
+  {
+   "line": 2234,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_write_bytes_atomically"
+  },
+  {
+   "line": 2242,
+   "call": "prepared.unlink",
+   "kind": "local_or_module",
+   "target": "prepared",
+   "function": "_write_bytes_atomically"
+  },
+  {
+   "line": 2439,
+   "call": "digest.copy",
+   "kind": "local_or_module",
+   "target": "digest",
+   "function": "_ledger_fingerprint_after_append"
+  },
+  {
+   "line": 2625,
+   "call": "path.unlink",
+   "kind": "local_or_module",
+   "target": "path",
+   "function": "reclaim_delta_checkpoints"
+  },
+  {
+   "line": 2794,
+   "call": "path.open",
+   "kind": "local_or_module",
+   "target": "path",
+   "function": "_last_event_unlocked"
+  },
+  {
+   "line": 3425,
+   "call": "path.open",
+   "kind": "local_or_module",
+   "target": "path",
+   "function": "_recover_torn_tail_unlocked"
+  },
+  {
+   "line": 3426,
+   "call": "handle.write",
+   "kind": "local_or_module",
+   "target": "handle",
+   "function": "_recover_torn_tail_unlocked"
+  },
+  {
+   "line": 3470,
+   "call": "os.open",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_append_bytes_unlocked"
+  },
+  {
+   "line": 2230,
+   "call": "prepared.open",
+   "kind": "local_or_module",
+   "target": "prepared",
+   "function": "_write_bytes_atomically"
+  },
+  {
+   "line": 2231,
+   "call": "handle.write",
+   "kind": "local_or_module",
+   "target": "handle",
+   "function": "_write_bytes_atomically"
+  },
+  {
+   "line": 2236,
+   "call": "os.open",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_write_bytes_atomically"
+  },
+  {
+   "line": 2393,
+   "call": "path.open",
+   "kind": "local_or_module",
+   "target": "path",
+   "function": "_ledger_fingerprint"
+  },
+  {
+   "line": 2396,
+   "call": "digest.copy",
+   "kind": "local_or_module",
+   "target": "digest",
+   "function": "_ledger_fingerprint"
+  },
+  {
+   "line": 3462,
+   "call": "os.write",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_append_bytes_unlocked"
+  },
+  {
+   "line": 3410,
+   "call": "path.open",
+   "kind": "local_or_module",
+   "target": "path",
+   "function": "_recover_torn_tail_unlocked"
+  },
+  {
+   "line": 3941,
+   "call": "segment_path.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "segment_path.parent",
+   "function": "append_events"
+  }
+ ],
+ "runtime/personal_record_store.py": [
+  {
+   "line": 126,
+   "call": "parent.mkdir",
+   "kind": "local_or_module",
+   "target": "parent",
+   "function": "_publish"
+  },
+  {
+   "line": 135,
+   "call": "target.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "target.parent",
+   "function": "_publish"
+  },
+  {
+   "line": 137,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_publish"
+  }
+ ],
+ "runtime/plan_registry.py": [
+  {
+   "line": 81,
+   "call": "target.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "target.parent",
+   "function": "_write_digest_bound"
+  },
+  {
+   "line": 349,
+   "call": "directory.mkdir",
+   "kind": "local_or_module",
+   "target": "directory",
+   "function": "admit_current_requirement_trace"
+  },
+  {
+   "line": 514,
+   "call": "target.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "target.parent",
+   "function": "admit_card_manifest"
+  },
+  {
+   "line": 574,
+   "call": "path.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "path.parent",
+   "function": "admit_architecture_decision"
+  },
+  {
+   "line": 1474,
+   "call": "target.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "target.parent",
+   "function": "_foundation_owned_write"
+  },
+  {
+   "line": 1609,
+   "call": "lock.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "lock.parent",
+   "function": "register_foundation_readiness"
+  },
+  {
+   "line": 247,
+   "call": "target.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "target.parent",
+   "function": "admit_current_corpus"
+  },
+  {
+   "line": 772,
+   "call": "processing.mkdir",
+   "kind": "local_or_module",
+   "target": "processing",
+   "function": "_foundation_invariant_probe"
+  },
+  {
+   "line": 775,
+   "call": "source.write_bytes",
+   "kind": "local_or_module",
+   "target": "source",
+   "function": "_foundation_invariant_probe"
+  },
+  {
+   "line": 783,
+   "call": "changed.write_text",
+   "kind": "local_or_module",
+   "target": "changed",
+   "function": "_foundation_invariant_probe"
+  },
+  {
+   "line": 818,
+   "call": "current.write_text",
+   "kind": "local_or_module",
+   "target": "current",
+   "function": "_foundation_invariant_probe"
+  },
+  {
+   "line": 820,
+   "call": "legacy.write_bytes",
+   "kind": "local_or_module",
+   "target": "legacy",
+   "function": "_foundation_invariant_probe"
+  },
+  {
+   "line": 1487,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_foundation_owned_write"
+  },
+  {
+   "line": 1757,
+   "call": "archive.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "archive.parent",
+   "function": "begin_plan_campaign"
+  },
+  {
+   "line": 1768,
+   "call": "prepared.write_text",
+   "kind": "local_or_module",
+   "target": "prepared",
+   "function": "begin_plan_campaign"
+  },
+  {
+   "line": 1769,
+   "call": "prepared.replace",
+   "kind": "local_or_module",
+   "target": "prepared",
+   "function": "begin_plan_campaign"
+  },
+  {
+   "line": 1778,
+   "call": "target.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "target.parent",
+   "function": "begin_plan_campaign"
+  },
+  {
+   "line": 1780,
+   "call": "prepared.write_text",
+   "kind": "local_or_module",
+   "target": "prepared",
+   "function": "begin_plan_campaign"
+  },
+  {
+   "line": 1781,
+   "call": "prepared.replace",
+   "kind": "local_or_module",
+   "target": "prepared",
+   "function": "begin_plan_campaign"
+  },
+  {
+   "line": 248,
+   "call": "target.open",
+   "kind": "local_or_module",
+   "target": "target",
+   "function": "admit_current_corpus"
+  },
+  {
+   "line": 249,
+   "call": "output.write",
+   "kind": "local_or_module",
+   "target": "output",
+   "function": "admit_current_corpus"
+  },
+  {
+   "line": 372,
+   "call": "target.open",
+   "kind": "local_or_module",
+   "target": "target",
+   "function": "admit_current_requirement_trace"
+  },
+  {
+   "line": 373,
+   "call": "output.write",
+   "kind": "local_or_module",
+   "target": "output",
+   "function": "admit_current_requirement_trace"
+  },
+  {
+   "line": 516,
+   "call": "target.open",
+   "kind": "local_or_module",
+   "target": "target",
+   "function": "admit_card_manifest"
+  },
+  {
+   "line": 517,
+   "call": "handle.write",
+   "kind": "local_or_module",
+   "target": "handle",
+   "function": "admit_card_manifest"
+  },
+  {
+   "line": 579,
+   "call": "path.open",
+   "kind": "local_or_module",
+   "target": "path",
+   "function": "admit_architecture_decision"
+  },
+  {
+   "line": 580,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "admit_architecture_decision"
+  },
+  {
+   "line": 653,
+   "call": "history.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "history.parent",
+   "function": "write_admitted_card_ledger"
+  },
+  {
+   "line": 809,
+   "call": "current.write_text",
+   "kind": "local_or_module",
+   "target": "current",
+   "function": "_foundation_invariant_probe"
+  },
+  {
+   "line": 1087,
+   "call": "target.open",
+   "kind": "local_or_module",
+   "target": "target",
+   "function": "_evidence_paths"
+  },
+  {
+   "line": 1126,
+   "call": "status_path.open",
+   "kind": "caller_parameter",
+   "target": "status_path",
+   "function": "apply_status"
+  },
+  {
+   "line": 1366,
+   "call": "target.open",
+   "kind": "local_or_module",
+   "target": "target",
+   "function": "readiness_report"
+  },
+  {
+   "line": 1482,
+   "call": "temporary.open",
+   "kind": "local_or_module",
+   "target": "temporary",
+   "function": "_foundation_owned_write"
+  },
+  {
+   "line": 1483,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "_foundation_owned_write"
+  },
+  {
+   "line": 358,
+   "call": "target.open",
+   "kind": "local_or_module",
+   "target": "target",
+   "function": "admit_current_requirement_trace"
+  },
+  {
+   "line": 359,
+   "call": "output.write",
+   "kind": "local_or_module",
+   "target": "output",
+   "function": "admit_current_requirement_trace"
+  },
+  {
+   "line": 1762,
+   "call": "archive.open",
+   "kind": "local_or_module",
+   "target": "archive",
+   "function": "begin_plan_campaign"
+  },
+  {
+   "line": 1763,
+   "call": "handle.write",
+   "kind": "local_or_module",
+   "target": "handle",
+   "function": "begin_plan_campaign"
+  },
+  {
+   "line": 657,
+   "call": "history.open",
+   "kind": "local_or_module",
+   "target": "history",
+   "function": "write_admitted_card_ledger"
+  },
+  {
+   "line": 658,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "write_admitted_card_ledger"
+  }
+ ],
+ "runtime/process_supervisor.py": [
+  {
+   "line": 992,
+   "call": "path.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "path.parent",
+   "function": "_receipt"
+  },
+  {
+   "line": 1044,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_receipt"
+  },
+  {
+   "line": 1037,
+   "call": "temporary.open",
+   "kind": "local_or_module",
+   "target": "temporary",
+   "function": "_receipt"
+  },
+  {
+   "line": 1039,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "_receipt"
+  },
+  {
+   "line": 1366,
+   "call": "execution_context.deadline_utc.replace",
+   "kind": "caller_parameter",
+   "target": "execution_context.deadline_utc",
+   "function": "_run_with_custody"
+  },
+  {
+   "line": 1767,
+   "call": "subprocess.run",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "reconcile_persisted"
+  },
+  {
+   "line": 1156,
+   "call": "subprocess.run",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "_shutdown"
+  }
+ ],
+ "runtime/project_control_plane.py": [
+  {
+   "line": 59,
+   "call": "os.open",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_fsync_directory"
+  },
+  {
+   "line": 92,
+   "call": "transaction.mkdir",
+   "kind": "caller_parameter",
+   "target": "transaction",
+   "function": "_write_journal_record"
+  },
+  {
+   "line": 273,
+   "call": "destination.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "destination.parent",
+   "function": "import_transfer"
+  },
+  {
+   "line": 274,
+   "call": "shutil.copy2",
+   "kind": "local_or_module",
+   "target": "shutil",
+   "function": "import_transfer"
+  },
+  {
+   "line": 424,
+   "call": "transactions.mkdir",
+   "kind": "local_or_module",
+   "target": "transactions",
+   "function": "quarantine_candidates"
+  },
+  {
+   "line": 435,
+   "call": "quarantine.mkdir",
+   "kind": "local_or_module",
+   "target": "quarantine",
+   "function": "quarantine_candidates"
+  },
+  {
+   "line": 564,
+   "call": "target.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "target.parent",
+   "function": "promote_capability"
+  },
+  {
+   "line": 571,
+   "call": "shutil.copy2",
+   "kind": "local_or_module",
+   "target": "shutil",
+   "function": "promote_capability"
+  },
+  {
+   "line": 763,
+   "call": "destination.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "destination.parent",
+   "function": "guarded_change"
+  },
+  {
+   "line": 764,
+   "call": "shutil.copy2",
+   "kind": "local_or_module",
+   "target": "shutil",
+   "function": "guarded_change"
+  },
+  {
+   "line": 896,
+   "call": "transactions.mkdir",
+   "kind": "local_or_module",
+   "target": "transactions",
+   "function": "recover_incident"
+  },
+  {
+   "line": 908,
+   "call": "destination.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "destination.parent",
+   "function": "recover_incident"
+  },
+  {
+   "line": 50,
+   "call": "path.open",
+   "kind": "caller_parameter",
+   "target": "path",
+   "function": "_fsync_file"
+  },
+  {
+   "line": 102,
+   "call": "path.open",
+   "kind": "local_or_module",
+   "target": "path",
+   "function": "_write_journal_record"
+  },
+  {
+   "line": 104,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "_write_journal_record"
+  },
+  {
+   "line": 914,
+   "call": "shutil.copy2",
+   "kind": "local_or_module",
+   "target": "shutil",
+   "function": "recover_incident"
+  },
+  {
+   "line": 933,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "recover_incident"
+  },
+  {
+   "line": 967,
+   "call": "quarantine.mkdir",
+   "kind": "local_or_module",
+   "target": "quarantine",
+   "function": "recover_incident"
+  },
+  {
+   "line": 969,
+   "call": "quarantined_previous.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "quarantined_previous.parent",
+   "function": "recover_incident"
+  },
+  {
+   "line": 970,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "recover_incident"
+  },
+  {
+   "line": 451,
+   "call": "target.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "target.parent",
+   "function": "quarantine_candidates"
+  },
+  {
+   "line": 452,
+   "call": "shutil.move",
+   "kind": "local_or_module",
+   "target": "shutil",
+   "function": "quarantine_candidates"
+  },
+  {
+   "line": 873,
+   "call": "destination.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "destination.parent",
+   "function": "recover_incident"
+  },
+  {
+   "line": 874,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "recover_incident"
+  },
+  {
+   "line": 930,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "recover_incident"
+  },
+  {
+   "line": 950,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "recover_incident"
+  },
+  {
+   "line": 954,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "recover_incident"
+  },
+  {
+   "line": 468,
+   "call": "source.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "source.parent",
+   "function": "quarantine_candidates"
+  },
+  {
+   "line": 469,
+   "call": "shutil.move",
+   "kind": "local_or_module",
+   "target": "shutil",
+   "function": "quarantine_candidates"
+  },
+  {
+   "line": 952,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "recover_incident"
+  }
+ ],
+ "runtime/project_intelligence.py": [
+  {
+   "line": 295,
+   "call": "path.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "path.parent",
+   "function": "_write_json"
+  },
+  {
+   "line": 296,
+   "call": "path.write_text",
+   "kind": "caller_parameter",
+   "target": "path",
+   "function": "_write_json"
+  },
+  {
+   "line": 305,
+   "call": "path.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "path.parent",
+   "function": "_write_jsonl"
+  },
+  {
+   "line": 3010,
+   "call": "control.mkdir",
+   "kind": "local_or_module",
+   "target": "control",
+   "function": "_build_project_map_direct"
+  },
+  {
+   "line": 306,
+   "call": "path.open",
+   "kind": "caller_parameter",
+   "target": "path",
+   "function": "_write_jsonl"
+  },
+  {
+   "line": 401,
+   "call": "subprocess.run",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "_git_visible_paths"
+  },
+  {
+   "line": 530,
+   "call": "path.open",
+   "kind": "caller_parameter",
+   "target": "path",
+   "function": "_read_text"
+  },
+  {
+   "line": 3187,
+   "call": "stage_root.mkdir",
+   "kind": "local_or_module",
+   "target": "stage_root",
+   "function": "_build_project_map_direct"
+  },
+  {
+   "line": 3263,
+   "call": "output.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "output.parent",
+   "function": "_build_project_map_direct"
+  },
+  {
+   "line": 3264,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_build_project_map_direct"
+  },
+  {
+   "line": 308,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "_write_jsonl"
+  },
+  {
+   "line": 317,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "_write_jsonl"
+  },
+  {
+   "line": 3022,
+   "call": "lock.open",
+   "kind": "local_or_module",
+   "target": "lock",
+   "function": "_build_project_map_direct"
+  },
+  {
+   "line": 3024,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "_build_project_map_direct"
+  },
+  {
+   "line": 3257,
+   "call": "history.mkdir",
+   "kind": "local_or_module",
+   "target": "history",
+   "function": "_build_project_map_direct"
+  },
+  {
+   "line": 3262,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_build_project_map_direct"
+  },
+  {
+   "line": 3284,
+   "call": "failure.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "failure.parent",
+   "function": "_build_project_map_direct"
+  },
+  {
+   "line": 3291,
+   "call": "history.mkdir",
+   "kind": "local_or_module",
+   "target": "history",
+   "function": "_build_project_map_direct"
+  },
+  {
+   "line": 3286,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_build_project_map_direct"
+  },
+  {
+   "line": 3294,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_build_project_map_direct"
+  }
+ ],
+ "runtime/project_revision_succession.py": [
+  {
+   "line": 786,
+   "call": "self.lock_path.parent.mkdir",
+   "kind": "self_attribute",
+   "target": "self.lock_path.parent",
+   "function": "recover"
+  },
+  {
+   "line": 858,
+   "call": "self.lock_path.parent.mkdir",
+   "kind": "self_attribute",
+   "target": "self.lock_path.parent",
+   "function": "append_authorized"
+  },
+  {
+   "line": 935,
+   "call": "self.lock_path.parent.mkdir",
+   "kind": "self_attribute",
+   "target": "self.lock_path.parent",
+   "function": "activate_revision"
+  },
+  {
+   "line": 66,
+   "call": "value.replace",
+   "kind": "caller_parameter",
+   "target": "value",
+   "function": "_timestamp"
+  },
+  {
+   "line": 257,
+   "call": "allowed.write_text",
+   "kind": "local_or_module",
+   "target": "allowed",
+   "function": "verify_owner_authorization"
+  },
+  {
+   "line": 258,
+   "call": "sig.write_bytes",
+   "kind": "local_or_module",
+   "target": "sig",
+   "function": "verify_owner_authorization"
+  },
+  {
+   "line": 259,
+   "call": "subprocess.run",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "verify_owner_authorization"
+  }
+ ],
+ "runtime/provider_certification.py": [
+  {
+   "line": 92,
+   "call": "replace",
+   "kind": "caller_parameter",
+   "target": "config",
+   "function": "run_provider_isolation_suite"
+  },
+  {
+   "line": 186,
+   "call": "evidence_root.mkdir",
+   "kind": "caller_parameter",
+   "target": "evidence_root",
+   "function": "run_provider_isolation_suite"
+  },
+  {
+   "line": 189,
+   "call": "replace",
+   "kind": "local_or_module",
+   "target": "certificate",
+   "function": "run_provider_isolation_suite"
+  },
+  {
+   "line": 190,
+   "call": "path.open",
+   "kind": "local_or_module",
+   "target": "path",
+   "function": "run_provider_isolation_suite"
+  },
+  {
+   "line": 192,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "run_provider_isolation_suite"
+  }
+ ],
+ "runtime/provider_gateway.py": [
+  {
+   "line": 511,
+   "call": "self._opener.open",
+   "kind": "self_attribute",
+   "target": "self._opener",
+   "function": "invoke"
+  },
+  {
+   "line": 620,
+   "call": "self._opener.open",
+   "kind": "self_attribute",
+   "target": "self._opener",
+   "function": "invoke"
+  },
+  {
+   "line": 697,
+   "call": "self._opener.open",
+   "kind": "self_attribute",
+   "target": "self._opener",
+   "function": "invoke"
+  },
+  {
+   "line": 830,
+   "call": "self._opener.open",
+   "kind": "self_attribute",
+   "target": "self._opener",
+   "function": "stream"
+  },
+  {
+   "line": 881,
+   "call": "self._opener.open",
+   "kind": "self_attribute",
+   "target": "self._opener",
+   "function": "count_tokens"
+  },
+  {
+   "line": 1839,
+   "call": "replace",
+   "kind": "caller_parameter",
+   "target": "request",
+   "function": "invoke"
+  }
+ ],
+ "runtime/recovery.py": [
+  {
+   "line": 197,
+   "call": "path.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "path.parent",
+   "function": "persist_state"
+  }
+ ],
+ "runtime/release_artifacts.py": [
+  {
+   "line": 344,
+   "call": "path.open",
+   "kind": "local_or_module",
+   "target": "path",
+   "function": "acquire"
+  },
+  {
+   "line": 841,
+   "call": "output.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "output.parent",
+   "function": "materialize_release_source"
+  },
+  {
+   "line": 842,
+   "call": "output.open",
+   "kind": "local_or_module",
+   "target": "output",
+   "function": "materialize_release_source"
+  },
+  {
+   "line": 408,
+   "call": "path.open",
+   "kind": "local_or_module",
+   "target": "path",
+   "function": "digest_one"
+  },
+  {
+   "line": 844,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "materialize_release_source"
+  }
+ ],
+ "runtime/release_campaign.py": [
+  {
+   "line": 88,
+   "call": "path.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "path.parent",
+   "function": "_write"
+  },
+  {
+   "line": 97,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_write"
+  },
+  {
+   "line": 488,
+   "call": "archive_path.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "archive_path.parent",
+   "function": "supersede_invalid_release_identity"
+  },
+  {
+   "line": 810,
+   "call": "archive_path.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "archive_path.parent",
+   "function": "supersede_failed_release_campaign"
+  },
+  {
+   "line": 885,
+   "call": "archive_path.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "archive_path.parent",
+   "function": "supersede_consumed_cleared_release_campaign"
+  },
+  {
+   "line": 977,
+   "call": "archive_path.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "archive_path.parent",
+   "function": "supersede_invalid_active_release_campaign"
+  },
+  {
+   "line": 92,
+   "call": "temporary.open",
+   "kind": "local_or_module",
+   "target": "temporary",
+   "function": "_write"
+  },
+  {
+   "line": 94,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "_write"
+  },
+  {
+   "line": 489,
+   "call": "archive_path.open",
+   "kind": "local_or_module",
+   "target": "archive_path",
+   "function": "supersede_invalid_release_identity"
+  },
+  {
+   "line": 491,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "supersede_invalid_release_identity"
+  },
+  {
+   "line": 811,
+   "call": "archive_path.open",
+   "kind": "local_or_module",
+   "target": "archive_path",
+   "function": "supersede_failed_release_campaign"
+  },
+  {
+   "line": 813,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "supersede_failed_release_campaign"
+  },
+  {
+   "line": 886,
+   "call": "archive_path.open",
+   "kind": "local_or_module",
+   "target": "archive_path",
+   "function": "supersede_consumed_cleared_release_campaign"
+  },
+  {
+   "line": 888,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "supersede_consumed_cleared_release_campaign"
+  },
+  {
+   "line": 978,
+   "call": "archive_path.open",
+   "kind": "local_or_module",
+   "target": "archive_path",
+   "function": "supersede_invalid_active_release_campaign"
+  },
+  {
+   "line": 980,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "supersede_invalid_active_release_campaign"
+  }
+ ],
+ "runtime/release_certification.py": [
+  {
+   "line": 81,
+   "call": "path.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "path.parent",
+   "function": "_dump"
+  },
+  {
+   "line": 82,
+   "call": "path.write_text",
+   "kind": "caller_parameter",
+   "target": "path",
+   "function": "_dump"
+  },
+  {
+   "line": 504,
+   "call": "path.write_bytes",
+   "kind": "caller_parameter",
+   "target": "path",
+   "function": "_sanitize_junit_metadata"
+  },
+  {
+   "line": 606,
+   "call": "prepared.write_text",
+   "kind": "local_or_module",
+   "target": "prepared",
+   "function": "_compact_coverage_contexts"
+  },
+  {
+   "line": 609,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_compact_coverage_contexts"
+  },
+  {
+   "line": 622,
+   "call": "subprocess.run",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "_release_environment_gate"
+  },
+  {
+   "line": 884,
+   "call": "environment_quarantine.mkdir",
+   "kind": "local_or_module",
+   "target": "environment_quarantine",
+   "function": "run_release_gates"
+  },
+  {
+   "line": 890,
+   "call": "release_state.mkdir",
+   "kind": "local_or_module",
+   "target": "release_state",
+   "function": "run_release_gates"
+  },
+  {
+   "line": 964,
+   "call": "test_log.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "test_log.parent",
+   "function": "run_release_gates"
+  },
+  {
+   "line": 966,
+   "call": "test_log.write_text",
+   "kind": "local_or_module",
+   "target": "test_log",
+   "function": "run_release_gates"
+  },
+  {
+   "line": 1299,
+   "call": "release_quarantine.mkdir",
+   "kind": "local_or_module",
+   "target": "release_quarantine",
+   "function": "finalize_release"
+  },
+  {
+   "line": 1320,
+   "call": "subprocess.run",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "finalize_release"
+  },
+  {
+   "line": 1363,
+   "call": "evidence_dir.mkdir",
+   "kind": "local_or_module",
+   "target": "evidence_dir",
+   "function": "finalize_release"
+  },
+  {
+   "line": 721,
+   "call": "target.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "target.parent",
+   "function": "_commit_release_evidence"
+  },
+  {
+   "line": 723,
+   "call": "target.open",
+   "kind": "local_or_module",
+   "target": "target",
+   "function": "_commit_release_evidence"
+  },
+  {
+   "line": 725,
+   "call": "writer.write",
+   "kind": "local_or_module",
+   "target": "writer",
+   "function": "_commit_release_evidence"
+  }
+ ],
+ "runtime/release_preflight.py": [
+  {
+   "line": 69,
+   "call": "path.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "path.parent",
+   "function": "_atomic_json"
+  },
+  {
+   "line": 71,
+   "call": "prepared.write_text",
+   "kind": "local_or_module",
+   "target": "prepared",
+   "function": "_atomic_json"
+  },
+  {
+   "line": 1087,
+   "call": "subprocess.run",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "_node_version"
+  },
+  {
+   "line": 1377,
+   "call": "allowed.mkdir",
+   "kind": "local_or_module",
+   "target": "allowed",
+   "function": "run_preflight"
+  },
+  {
+   "line": 82,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_atomic_json"
+  }
+ ],
+ "runtime/release_repository_context.py": [
+  {
+   "line": 56,
+   "call": "archive.open",
+   "kind": "local_or_module",
+   "target": "archive",
+   "function": "verify_source_anchor"
+  },
+  {
+   "line": 69,
+   "call": "bundle.open",
+   "kind": "local_or_module",
+   "target": "bundle",
+   "function": "verify_source_anchor"
+  }
+ ],
+ "runtime/remote_provider_profiles.py": [],
+ "runtime/remote_service_protocols.py": [
+  {
+   "line": 34,
+   "call": "endpoint.replace",
+   "kind": "local_or_module",
+   "target": "endpoint",
+   "function": "service_endpoint"
+  }
+ ],
+ "runtime/retrieval_generation.py": [
+  {
+   "line": 58,
+   "call": "path.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "path.parent",
+   "function": "_atomic_json"
+  },
+  {
+   "line": 60,
+   "call": "prepared.write_bytes",
+   "kind": "local_or_module",
+   "target": "prepared",
+   "function": "_atomic_json"
+  },
+  {
+   "line": 61,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_atomic_json"
+  }
+ ],
+ "runtime/secure_publish.py": [
+  {
+   "line": 92,
+   "call": "os.open",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_posix_parent"
+  },
+  {
+   "line": 141,
+   "call": "os.open",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "atomic_write_stream"
+  },
+  {
+   "line": 100,
+   "call": "os.open",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_posix_parent"
+  },
+  {
+   "line": 117,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "atomic_write_bytes"
+  },
+  {
+   "line": 239,
+   "call": "os.open",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "read_physical_bytes"
+  },
+  {
+   "line": 166,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "atomic_write_stream"
+  },
+  {
+   "line": 69,
+   "call": "current.mkdir",
+   "kind": "local_or_module",
+   "target": "current",
+   "function": "_windows_parent"
+  },
+  {
+   "line": 97,
+   "call": "os.mkdir",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_posix_parent"
+  },
+  {
+   "line": 175,
+   "call": "os.unlink",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "atomic_write_stream"
+  },
+  {
+   "line": 155,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "atomic_write_stream"
+  }
+ ],
+ "runtime/semantic_authored_sources.py": [
+  {
+   "line": 631,
+   "call": "owner.extract",
+   "kind": "local_or_module",
+   "target": "owner",
+   "function": "extract_owned"
+  }
+ ],
+ "runtime/semantic_entity.py": [
+  {
+   "line": 573,
+   "call": "target.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "target.parent",
+   "function": "publish_registry"
+  },
+  {
+   "line": 337,
+   "call": "replace",
+   "kind": "local_or_module",
+   "target": "record",
+   "function": "transition"
+  },
+  {
+   "line": 341,
+   "call": "replace",
+   "kind": "local_or_module",
+   "target": "record",
+   "function": "transition"
+  },
+  {
+   "line": 348,
+   "call": "replace",
+   "kind": "local_or_module",
+   "target": "record",
+   "function": "transition"
+  },
+  {
+   "line": 153,
+   "call": "value.replace",
+   "kind": "local_or_module",
+   "target": "value",
+   "function": "normalize_qualifier"
+  }
+ ],
+ "runtime/semantic_prefreeze_census.py": [
+  {
+   "line": 81,
+   "call": "entity.source_path.replace",
+   "kind": "caller_parameter",
+   "target": "entity.source_path",
+   "function": "classify_subject"
+  }
+ ],
+ "runtime/semantic_surfaces.py": [
+  {
+   "line": 503,
+   "call": "path.open",
+   "kind": "local_or_module",
+   "target": "path",
+   "function": "collect_corpus_snapshot"
+  },
+  {
+   "line": 599,
+   "call": "path.open",
+   "kind": "local_or_module",
+   "target": "path",
+   "function": "collect_corpus_snapshot"
+  },
+  {
+   "line": 538,
+   "call": "path.open",
+   "kind": "local_or_module",
+   "target": "path",
+   "function": "collect_corpus_snapshot"
+  },
+  {
+   "line": 651,
+   "call": "entry.path.open",
+   "kind": "local_or_module",
+   "target": "entry.path",
+   "function": "collect_corpus_snapshot"
+  }
+ ],
+ "runtime/session_context_guard.py": [
+  {
+   "line": 87,
+   "call": "replace",
+   "kind": "caller_parameter",
+   "target": "current",
+   "function": "advance"
+  }
+ ],
+ "runtime/skill_studio.py": [
+  {
+   "line": 156,
+   "call": "os.open",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_read_bounded_regular_file"
+  },
+  {
+   "line": 447,
+   "call": "target.mkdir",
+   "kind": "caller_parameter",
+   "target": "target",
+   "function": "_copy_verified"
+  },
+  {
+   "line": 470,
+   "call": "os.open",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_fsync_directory"
+  },
+  {
+   "line": 480,
+   "call": "prepared.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "prepared.parent",
+   "function": "_atomic_bytes"
+  },
+  {
+   "line": 482,
+   "call": "os.open",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_atomic_bytes"
+  },
+  {
+   "line": 455,
+   "call": "destination.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "destination.parent",
+   "function": "_copy_verified"
+  },
+  {
+   "line": 494,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_atomic_bytes"
+  },
+  {
+   "line": 761,
+   "call": "prepared_root.mkdir",
+   "kind": "local_or_module",
+   "target": "prepared_root",
+   "function": "_stage_draft_locked"
+  },
+  {
+   "line": 1379,
+   "call": "journal_root.mkdir",
+   "kind": "local_or_module",
+   "target": "journal_root",
+   "function": "_commit_projection_transaction"
+  },
+  {
+   "line": 1382,
+   "call": "transaction.mkdir",
+   "kind": "local_or_module",
+   "target": "transaction",
+   "function": "_commit_projection_transaction"
+  },
+  {
+   "line": 1596,
+   "call": "journal_root.mkdir",
+   "kind": "local_or_module",
+   "target": "journal_root",
+   "function": "_prepare_lifecycle_transaction"
+  },
+  {
+   "line": 1600,
+   "call": "preparing.mkdir",
+   "kind": "local_or_module",
+   "target": "preparing",
+   "function": "_prepare_lifecycle_transaction"
+  },
+  {
+   "line": 486,
+   "call": "os.write",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_atomic_bytes"
+  },
+  {
+   "line": 498,
+   "call": "prepared.unlink",
+   "kind": "local_or_module",
+   "target": "prepared",
+   "function": "_atomic_bytes"
+  },
+  {
+   "line": 776,
+   "call": "destination.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "destination.parent",
+   "function": "_stage_draft_locked"
+  },
+  {
+   "line": 1785,
+   "call": "target.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "target.parent",
+   "function": "_roll_lifecycle_transaction_forward"
+  },
+  {
+   "line": 1787,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_roll_lifecycle_transaction_forward"
+  },
+  {
+   "line": 596,
+   "call": "destination.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "destination.parent",
+   "function": "preserve_originals"
+  },
+  {
+   "line": 1511,
+   "call": "target.unlink",
+   "kind": "local_or_module",
+   "target": "target",
+   "function": "_restore_projection_transaction"
+  },
+  {
+   "line": 1774,
+   "call": "displaced.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "displaced.parent",
+   "function": "_roll_lifecycle_transaction_forward"
+  },
+  {
+   "line": 1775,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_roll_lifecycle_transaction_forward"
+  },
+  {
+   "line": 1821,
+   "call": "artifact_target.unlink",
+   "kind": "local_or_module",
+   "target": "artifact_target",
+   "function": "_roll_lifecycle_transaction_forward"
+  },
+  {
+   "line": 1950,
+   "call": "backup.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "backup.parent",
+   "function": "promote"
+  }
+ ],
+ "runtime/source_boundary.py": [
+  {
+   "line": 844,
+   "call": "target.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "target.parent",
+   "function": "write_boundary"
+  },
+  {
+   "line": 508,
+   "call": "relative.replace",
+   "kind": "local_or_module",
+   "target": "relative",
+   "function": "agent_experience_directories"
+  }
+ ],
+ "runtime/source_freeze.py": [
+  {
+   "line": 179,
+   "call": "archive_path.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "archive_path.parent",
+   "function": "freeze_source"
+  },
+  {
+   "line": 242,
+   "call": "target.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "target.parent",
+   "function": "freeze_source"
+  },
+  {
+   "line": 344,
+   "call": "target.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "target.parent",
+   "function": "restore_from_freeze"
+  },
+  {
+   "line": 345,
+   "call": "target.open",
+   "kind": "local_or_module",
+   "target": "target",
+   "function": "restore_from_freeze"
+  },
+  {
+   "line": 346,
+   "call": "output.write",
+   "kind": "local_or_module",
+   "target": "output",
+   "function": "restore_from_freeze"
+  }
+ ],
+ "runtime/studio_api.py": [
+  {
+   "line": 1509,
+   "call": "sys.stderr.write",
+   "kind": "local_or_module",
+   "target": "sys.stderr",
+   "function": "main"
+  },
+  {
+   "line": 1527,
+   "call": "sys.stderr.write",
+   "kind": "local_or_module",
+   "target": "sys.stderr",
+   "function": "main"
+  }
+ ],
+ "runtime/studio_models.py": [
+  {
+   "line": 101,
+   "call": "path.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "path.parent",
+   "function": "write_json_atomic"
+  },
+  {
+   "line": 103,
+   "call": "prepared.write_text",
+   "kind": "local_or_module",
+   "target": "prepared",
+   "function": "write_json_atomic"
+  },
+  {
+   "line": 108,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "write_json_atomic"
+  },
+  {
+   "line": 1224,
+   "call": "revisions.mkdir",
+   "kind": "local_or_module",
+   "target": "revisions",
+   "function": "write_versioned_record"
+  },
+  {
+   "line": 1229,
+   "call": "prepared.write_text",
+   "kind": "local_or_module",
+   "target": "prepared",
+   "function": "write_versioned_record"
+  },
+  {
+   "line": 1242,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "write_versioned_record"
+  },
+  {
+   "line": 1244,
+   "call": "prepared.unlink",
+   "kind": "local_or_module",
+   "target": "prepared",
+   "function": "write_versioned_record"
+  },
+  {
+   "line": 1235,
+   "call": "target.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "target.parent",
+   "function": "write_versioned_record"
+  },
+  {
+   "line": 745,
+   "call": "self.expires_utc.replace",
+   "kind": "self_attribute",
+   "target": "self.expires_utc",
+   "function": "__post_init__"
+  },
+  {
+   "line": 1247,
+   "call": "target.parent.rmdir",
+   "kind": "local_or_module",
+   "target": "target.parent",
+   "function": "write_versioned_record"
+  }
+ ],
+ "runtime/studio_worker_launch.py": [
+  {
+   "line": 277,
+   "call": "request_root.mkdir",
+   "kind": "local_or_module",
+   "target": "request_root",
+   "function": "launch_studio_worker"
+  }
+ ],
+ "runtime/test_profiles.py": [
+  {
+   "line": 221,
+   "call": "path.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "path.parent",
+   "function": "initialize_project_repair_campaign"
+  },
+  {
+   "line": 242,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "initialize_project_repair_campaign"
+  },
+  {
+   "line": 312,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "reopen_invalid_repair_campaign"
+  },
+  {
+   "line": 371,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "reopen_pre_freeze_repair_campaign"
+  },
+  {
+   "line": 416,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "begin_repair_phase"
+  },
+  {
+   "line": 466,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "resolve_repair_findings"
+  },
+  {
+   "line": 521,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "register_repair_findings"
+  },
+  {
+   "line": 601,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "close_repair_intake"
+  },
+  {
+   "line": 726,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "freeze_repair_campaign"
+  },
+  {
+   "line": 234,
+   "call": "temporary.open",
+   "kind": "local_or_module",
+   "target": "temporary",
+   "function": "initialize_project_repair_campaign"
+  },
+  {
+   "line": 236,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "initialize_project_repair_campaign"
+  },
+  {
+   "line": 307,
+   "call": "temporary.open",
+   "kind": "local_or_module",
+   "target": "temporary",
+   "function": "reopen_invalid_repair_campaign"
+  },
+  {
+   "line": 309,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "reopen_invalid_repair_campaign"
+  },
+  {
+   "line": 366,
+   "call": "temporary.open",
+   "kind": "local_or_module",
+   "target": "temporary",
+   "function": "reopen_pre_freeze_repair_campaign"
+  },
+  {
+   "line": 368,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "reopen_pre_freeze_repair_campaign"
+  },
+  {
+   "line": 411,
+   "call": "temporary.open",
+   "kind": "local_or_module",
+   "target": "temporary",
+   "function": "begin_repair_phase"
+  },
+  {
+   "line": 413,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "begin_repair_phase"
+  },
+  {
+   "line": 461,
+   "call": "temporary.open",
+   "kind": "local_or_module",
+   "target": "temporary",
+   "function": "resolve_repair_findings"
+  },
+  {
+   "line": 463,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "resolve_repair_findings"
+  },
+  {
+   "line": 516,
+   "call": "temporary.open",
+   "kind": "local_or_module",
+   "target": "temporary",
+   "function": "register_repair_findings"
+  },
+  {
+   "line": 518,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "register_repair_findings"
+  },
+  {
+   "line": 596,
+   "call": "temporary.open",
+   "kind": "local_or_module",
+   "target": "temporary",
+   "function": "close_repair_intake"
+  },
+  {
+   "line": 598,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "close_repair_intake"
+  },
+  {
+   "line": 721,
+   "call": "temporary.open",
+   "kind": "local_or_module",
+   "target": "temporary",
+   "function": "freeze_repair_campaign"
+  },
+  {
+   "line": 723,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "freeze_repair_campaign"
+  }
+ ],
+ "runtime/test_runner.py": [
+  {
+   "line": 61,
+   "call": "subprocess.run",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "_terminate_tree"
+  },
+  {
+   "line": 218,
+   "call": "process_temp_path.mkdir",
+   "kind": "local_or_module",
+   "target": "process_temp_path",
+   "function": "run_test_command"
+  },
+  {
+   "line": 221,
+   "call": "pytest_path.mkdir",
+   "kind": "local_or_module",
+   "target": "pytest_path",
+   "function": "run_test_command"
+  }
+ ],
+ "runtime/tie_experience.py": [
+  {
+   "line": 232,
+   "call": "staging_root.mkdir",
+   "kind": "local_or_module",
+   "target": "staging_root",
+   "function": "_publish_migration_receipt"
+  },
+  {
+   "line": 245,
+   "call": "target.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "target.parent",
+   "function": "_publish_migration_receipt"
+  },
+  {
+   "line": 248,
+   "call": "os.link",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_publish_migration_receipt"
+  },
+  {
+   "line": 236,
+   "call": "prepared.open",
+   "kind": "local_or_module",
+   "target": "prepared",
+   "function": "_publish_migration_receipt"
+  },
+  {
+   "line": 237,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "_publish_migration_receipt"
+  }
+ ],
+ "runtime/tool_intake.py": [
+  {
+   "line": 380,
+   "call": "target_root.mkdir",
+   "kind": "local_or_module",
+   "target": "target_root",
+   "function": "record_tool_intake"
+  },
+  {
+   "line": 217,
+   "call": "relative.replace",
+   "kind": "local_or_module",
+   "target": "relative",
+   "function": "_inventory"
+  }
+ ],
+ "runtime/transcript_analysis.py": [
+  {
+   "line": 261,
+   "call": "target.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "target.parent",
+   "function": "ingest_transcripts"
+  },
+  {
+   "line": 263,
+   "call": "stage.mkdir",
+   "kind": "local_or_module",
+   "target": "stage",
+   "function": "ingest_transcripts"
+  },
+  {
+   "line": 410,
+   "call": "target.write_text",
+   "kind": "local_or_module",
+   "target": "target",
+   "function": "write_canonical_records"
+  },
+  {
+   "line": 415,
+   "call": "manifest_path.write_text",
+   "kind": "local_or_module",
+   "target": "manifest_path",
+   "function": "write_canonical_records"
+  },
+  {
+   "line": 287,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "ingest_transcripts"
+  },
+  {
+   "line": 575,
+   "call": "output.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "output.parent",
+   "function": "export_selected_summary"
+  },
+  {
+   "line": 576,
+   "call": "output.write_text",
+   "kind": "caller_parameter",
+   "target": "output",
+   "function": "export_selected_summary"
+  },
+  {
+   "line": 291,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "ingest_transcripts"
+  }
+ ],
+ "runtime/trusted_evidence.py": [
+  {
+   "line": 242,
+   "call": "signature_path.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "signature_path.parent",
+   "function": "sign_evidence_record"
+  },
+  {
+   "line": 245,
+   "call": "payload.write_bytes",
+   "kind": "local_or_module",
+   "target": "payload",
+   "function": "sign_evidence_record"
+  },
+  {
+   "line": 246,
+   "call": "subprocess.run",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "sign_evidence_record"
+  },
+  {
+   "line": 263,
+   "call": "signature_path.write_bytes",
+   "kind": "caller_parameter",
+   "target": "signature_path",
+   "function": "sign_evidence_record"
+  },
+  {
+   "line": 298,
+   "call": "captured_signature.write_bytes",
+   "kind": "local_or_module",
+   "target": "captured_signature",
+   "function": "_verify_signature"
+  },
+  {
+   "line": 299,
+   "call": "allowed.write_text",
+   "kind": "local_or_module",
+   "target": "allowed",
+   "function": "_verify_signature"
+  },
+  {
+   "line": 303,
+   "call": "subprocess.run",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "_verify_signature"
+  }
+ ],
+ "runtime/usage_memory.py": [
+  {
+   "line": 151,
+   "call": "workspace_root.mkdir",
+   "kind": "local_or_module",
+   "target": "workspace_root",
+   "function": "_publish_stats"
+  },
+  {
+   "line": 118,
+   "call": "memory.mkdir",
+   "kind": "caller_parameter",
+   "target": "memory",
+   "function": "_mutate_memory"
+  },
+  {
+   "line": 169,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_publish_stats"
+  },
+  {
+   "line": 159,
+   "call": "prepared.open",
+   "kind": "local_or_module",
+   "target": "prepared",
+   "function": "_publish_stats"
+  },
+  {
+   "line": 160,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "_publish_stats"
+  },
+  {
+   "line": 448,
+   "call": "log_path.open",
+   "kind": "local_or_module",
+   "target": "log_path",
+   "function": "append"
+  },
+  {
+   "line": 449,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "append"
+  },
+  {
+   "line": 467,
+   "call": "log.open",
+   "kind": "local_or_module",
+   "target": "log",
+   "function": "reconcile"
+  }
+ ],
+ "runtime/verification_inputs.py": [
+  {
+   "line": 92,
+   "call": "value.replace",
+   "kind": "caller_parameter",
+   "target": "value",
+   "function": "_pattern"
+  }
+ ],
+ "runtime/vscode_model_bridge.py": [
+  {
+   "line": 236,
+   "call": "state.mkdir",
+   "kind": "local_or_module",
+   "target": "state",
+   "function": "_gateway"
+  },
+  {
+   "line": 393,
+   "call": "state_root.mkdir",
+   "kind": "local_or_module",
+   "target": "state_root",
+   "function": "set_sandbox_mode"
+  },
+  {
+   "line": 411,
+   "call": "sys.stdout.write",
+   "kind": "local_or_module",
+   "target": "sys.stdout",
+   "function": "stream_chat"
+  },
+  {
+   "line": 408,
+   "call": "sys.stdout.write",
+   "kind": "local_or_module",
+   "target": "sys.stdout",
+   "function": "emit"
+  },
+  {
+   "line": 445,
+   "call": "sys.stdout.write",
+   "kind": "local_or_module",
+   "target": "sys.stdout",
+   "function": "<module>"
+  },
+  {
+   "line": 283,
+   "call": "execution_context.deadline_utc.replace",
+   "kind": "local_or_module",
+   "target": "execution_context.deadline_utc",
+   "function": "_request"
+  }
+ ],
+ "runtime/workflow_studio.py": [
+  {
+   "line": 627,
+   "call": "prepared_root.mkdir",
+   "kind": "local_or_module",
+   "target": "prepared_root",
+   "function": "_save_revision_locked"
+  },
+  {
+   "line": 1374,
+   "call": "task_root.mkdir",
+   "kind": "local_or_module",
+   "target": "task_root",
+   "function": "_run_node_attempt_inner"
+  },
+  {
+   "line": 116,
+   "call": "subprocess.run",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "_python_startup_margin"
+  },
+  {
+   "line": 684,
+   "call": "revision.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "revision.parent",
+   "function": "_save_revision_locked"
+  },
+  {
+   "line": 1635,
+   "call": "result.stderr.text.replace",
+   "kind": "local_or_module",
+   "target": "result.stderr.text",
+   "function": "_run_node_attempt_inner"
+  }
+ ],
+ "runtime/workspace_manager.py": [
+  {
+   "line": 179,
+   "call": "path.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "path.parent",
+   "function": "_write_new"
+  },
+  {
+   "line": 203,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_snapshot_and_replace"
+  },
+  {
+   "line": 220,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_replace_text_control"
+  },
+  {
+   "line": 591,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_bind_project_management"
+  },
+  {
+   "line": 759,
+   "call": "paths.root.mkdir",
+   "kind": "local_or_module",
+   "target": "paths.root",
+   "function": "initialize_workspace"
+  },
+  {
+   "line": 3100,
+   "call": "transaction.mkdir",
+   "kind": "local_or_module",
+   "target": "transaction",
+   "function": "rebuild_workspace_projections"
+  },
+  {
+   "line": 3101,
+   "call": "prepared.mkdir",
+   "kind": "local_or_module",
+   "target": "prepared",
+   "function": "rebuild_workspace_projections"
+  },
+  {
+   "line": 3102,
+   "call": "rollback.mkdir",
+   "kind": "local_or_module",
+   "target": "rollback",
+   "function": "rebuild_workspace_projections"
+  },
+  {
+   "line": 3108,
+   "call": "prepared_sessions.mkdir",
+   "kind": "local_or_module",
+   "target": "prepared_sessions",
+   "function": "rebuild_workspace_projections"
+  },
+  {
+   "line": 180,
+   "call": "path.open",
+   "kind": "caller_parameter",
+   "target": "path",
+   "function": "_write_new"
+  },
+  {
+   "line": 181,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "_write_new"
+  },
+  {
+   "line": 558,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_refresh_dashboard"
+  },
+  {
+   "line": 616,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_bind_project_management"
+  },
+  {
+   "line": 627,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_replace_seal"
+  },
+  {
+   "line": 629,
+   "call": "prepared.unlink",
+   "kind": "local_or_module",
+   "target": "prepared",
+   "function": "_replace_seal"
+  },
+  {
+   "line": 773,
+   "call": "directory.mkdir",
+   "kind": "local_or_module",
+   "target": "directory",
+   "function": "initialize_workspace"
+  },
+  {
+   "line": 897,
+   "call": "state_root.mkdir",
+   "kind": "local_or_module",
+   "target": "state_root",
+   "function": "_discover_projects_direct"
+  },
+  {
+   "line": 899,
+   "call": "memory.mkdir",
+   "kind": "local_or_module",
+   "target": "memory",
+   "function": "_discover_projects_direct"
+  },
+  {
+   "line": 1051,
+   "call": "project.mkdir",
+   "kind": "local_or_module",
+   "target": "project",
+   "function": "create_project"
+  },
+  {
+   "line": 3168,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "rebuild_workspace_projections"
+  },
+  {
+   "line": 3174,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "rebuild_workspace_projections"
+  },
+  {
+   "line": 623,
+   "call": "prepared.open",
+   "kind": "local_or_module",
+   "target": "prepared",
+   "function": "_replace_seal"
+  },
+  {
+   "line": 624,
+   "call": "handle.write",
+   "kind": "local_or_module",
+   "target": "handle",
+   "function": "_replace_seal"
+  },
+  {
+   "line": 1693,
+   "call": "replace",
+   "kind": "local_or_module",
+   "target": "SourceArtifact.from_path(path)",
+   "function": "ingest_memory"
+  },
+  {
+   "line": 2265,
+   "call": "destination.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "destination.parent",
+   "function": "reconcile_memory"
+  },
+  {
+   "line": 2266,
+   "call": "shutil.move",
+   "kind": "local_or_module",
+   "target": "shutil",
+   "function": "reconcile_memory"
+  },
+  {
+   "line": 3186,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "rebuild_workspace_projections"
+  },
+  {
+   "line": 2388,
+   "call": "replace",
+   "kind": "local_or_module",
+   "target": "SourceArtifact.from_path(path)",
+   "function": "_materialize_workflow_payload"
+  },
+  {
+   "line": 3197,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "rebuild_workspace_projections"
+  }
+ ],
+ "runtime/world_state.py": [
+  {
+   "line": 264,
+   "call": "prepared.write_text",
+   "kind": "local_or_module",
+   "target": "prepared",
+   "function": "write_world_state"
+  },
+  {
+   "line": 267,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "write_world_state"
+  }
+ ],
+ "runtime/yaml_subject_files.py": [
+  {
+   "line": 252,
+   "call": "path.write_bytes",
+   "kind": "caller_parameter",
+   "target": "path",
+   "function": "_write_idempotent"
+  },
+  {
+   "line": 326,
+   "call": "manifest_dir.mkdir",
+   "kind": "local_or_module",
+   "target": "manifest_dir",
+   "function": "ensure_yaml_subject_files"
+  },
+  {
+   "line": 271,
+   "call": "subject_root.mkdir",
+   "kind": "local_or_module",
+   "target": "subject_root",
+   "function": "ensure_yaml_subject_files"
+  }
+ ],
+ "scripts/archive_project_map_history.py": [
+  {
+   "line": 342,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_write_archive"
+  },
+  {
+   "line": 318,
+   "call": "temporary.open",
+   "kind": "local_or_module",
+   "target": "temporary",
+   "function": "_write_archive"
+  },
+  {
+   "line": 164,
+   "call": "path.unlink",
+   "kind": "local_or_module",
+   "target": "path",
+   "function": "reclaim_archived_inventory"
+  },
+  {
+   "line": 172,
+   "call": "path.rmdir",
+   "kind": "local_or_module",
+   "target": "path",
+   "function": "reclaim_archived_inventory"
+  },
+  {
+   "line": 380,
+   "call": "archive.open",
+   "kind": "local_or_module",
+   "target": "archive",
+   "function": "_verify_archive"
+  },
+  {
+   "line": 455,
+   "call": "archive_root.mkdir",
+   "kind": "local_or_module",
+   "target": "archive_root",
+   "function": "apply"
+  },
+  {
+   "line": 495,
+   "call": "retained_lock.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "retained_lock.parent",
+   "function": "apply"
+  },
+  {
+   "line": 498,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "apply"
+  },
+  {
+   "line": 386,
+   "call": "archive.open",
+   "kind": "local_or_module",
+   "target": "archive",
+   "function": "_verify_archive"
+  }
+ ],
+ "scripts/benchmark_local_models.py": [
+  {
+   "line": 53,
+   "call": "path.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "path.parent",
+   "function": "_write_json_atomic"
+  },
+  {
+   "line": 56,
+   "call": "temporary.write_text",
+   "kind": "local_or_module",
+   "target": "temporary",
+   "function": "_write_json_atomic"
+  },
+  {
+   "line": 57,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_write_json_atomic"
+  },
+  {
+   "line": 72,
+   "call": "subprocess.run",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "_bench_supports_threads_batch"
+  },
+  {
+   "line": 84,
+   "call": "subprocess.Popen",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "_run_bounded"
+  },
+  {
+   "line": 60,
+   "call": "temporary.unlink",
+   "kind": "local_or_module",
+   "target": "temporary",
+   "function": "_write_json_atomic"
+  }
+ ],
+ "scripts/bootstrap_usage_memory.py": [
+  {
+   "line": 77,
+   "call": "normalized.replace",
+   "kind": "local_or_module",
+   "target": "normalized",
+   "function": "registry_subjects"
+  },
+  {
+   "line": 99,
+   "call": "base.mkdir",
+   "kind": "local_or_module",
+   "target": "base",
+   "function": "bootstrap"
+  }
+ ],
+ "scripts/build_artifact_reachability.py": [
+  {
+   "line": 21,
+   "call": "publish_guarded_registry_projection",
+   "kind": "local_or_module",
+   "target": "ROOT",
+   "function": "main"
+  }
+ ],
+ "scripts/build_cognitive_index.py": [
+  {
+   "line": 62,
+   "call": "publish_guarded_registry_projection",
+   "kind": "local_or_module",
+   "target": "root",
+   "function": "main"
+  }
+ ],
+ "scripts/build_historical_external_references.py": [
+  {
+   "line": 31,
+   "call": "publish_guarded_registry_projection",
+   "kind": "local_or_module",
+   "target": "ROOT",
+   "function": "main"
+  }
+ ],
+ "scripts/build_provider_route_index.py": [
+  {
+   "line": 22,
+   "call": "publish_guarded_registry_projection",
+   "kind": "local_or_module",
+   "target": "ROOT",
+   "function": "main"
+  }
+ ],
+ "scripts/build_python_surface_ownership.py": [
+  {
+   "line": 34,
+   "call": "publish_guarded_registry_projection",
+   "kind": "local_or_module",
+   "target": "root",
+   "function": "main"
+  }
+ ],
+ "scripts/build_registry_envelope_inventory.py": [
+  {
+   "line": 459,
+   "call": "publish_guarded_registry_projection",
+   "kind": "local_or_module",
+   "target": "args.root.resolve()",
+   "function": "main"
+  }
+ ],
+ "scripts/build_release_successor_configs.py": [
+  {
+   "line": 82,
+   "call": "subprocess.run",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "_git"
+  },
+  {
+   "line": 123,
+   "call": "path.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "path.parent",
+   "function": "_write_new"
+  },
+  {
+   "line": 124,
+   "call": "path.write_text",
+   "kind": "caller_parameter",
+   "target": "path",
+   "function": "_write_new"
+  },
+  {
+   "line": 703,
+   "call": "stage_output.unlink",
+   "kind": "caller_parameter",
+   "target": "stage_output",
+   "function": "build"
+  }
+ ],
+ "scripts/build_test_group_index.py": [
+  {
+   "line": 25,
+   "call": "publish_guarded_registry_projection",
+   "kind": "local_or_module",
+   "target": "ROOT",
+   "function": "main"
+  }
+ ],
+ "scripts/certify_local_model_profiles.py": [
+  {
+   "line": 47,
+   "call": "path.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "path.parent",
+   "function": "_write_json_atomic"
+  },
+  {
+   "line": 50,
+   "call": "temporary.write_text",
+   "kind": "local_or_module",
+   "target": "temporary",
+   "function": "_write_json_atomic"
+  },
+  {
+   "line": 51,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_write_json_atomic"
+  },
+  {
+   "line": 54,
+   "call": "temporary.unlink",
+   "kind": "local_or_module",
+   "target": "temporary",
+   "function": "_write_json_atomic"
+  }
+ ],
+ "scripts/clean_source_export.py": [
+  {
+   "line": 387,
+   "call": "path.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "path.parent",
+   "function": "_write_json"
+  },
+  {
+   "line": 388,
+   "call": "path.write_text",
+   "kind": "caller_parameter",
+   "target": "path",
+   "function": "_write_json"
+  },
+  {
+   "line": 611,
+   "call": "subprocess.run",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "_run_candidate_command"
+  },
+  {
+   "line": 873,
+   "call": "output.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "output.parent",
+   "function": "create_clean_export"
+  },
+  {
+   "line": 488,
+   "call": "target.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "target.parent",
+   "function": "_rebuild_candidate_projections_unlocked"
+  },
+  {
+   "line": 489,
+   "call": "target.write_bytes",
+   "kind": "local_or_module",
+   "target": "target",
+   "function": "_rebuild_candidate_projections_unlocked"
+  },
+  {
+   "line": 737,
+   "call": "target.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "target.parent",
+   "function": "_materialize_candidate"
+  },
+  {
+   "line": 747,
+   "call": "target.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "target.parent",
+   "function": "_materialize_candidate"
+  },
+  {
+   "line": 974,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "create_clean_export"
+  },
+  {
+   "line": 996,
+   "call": "receipt_prepared.write_text",
+   "kind": "local_or_module",
+   "target": "receipt_prepared",
+   "function": "create_clean_export"
+  },
+  {
+   "line": 1001,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "create_clean_export"
+  },
+  {
+   "line": 664,
+   "call": "subprocess.run",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "query"
+  },
+  {
+   "line": 952,
+   "call": "archive.extractall",
+   "kind": "local_or_module",
+   "target": "archive",
+   "function": "create_clean_export"
+  }
+ ],
+ "scripts/close_out_gap_dispositions.py": [
+  {
+   "line": 174,
+   "call": "path.write_text",
+   "kind": "local_or_module",
+   "target": "path",
+   "function": "main"
+  }
+ ],
+ "scripts/inventory_repair_reconciliation.py": [
+  {
+   "line": 20,
+   "call": "subprocess.check_output",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "git"
+  },
+  {
+   "line": 96,
+   "call": "options.output.open",
+   "kind": "local_or_module",
+   "target": "options.output",
+   "function": "main"
+  },
+  {
+   "line": 98,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "main"
+  },
+  {
+   "line": 70,
+   "call": "right.replace",
+   "kind": "local_or_module",
+   "target": "right",
+   "function": "inventory"
+  }
+ ],
+ "scripts/pre_candidate_hygiene.py": [
+  {
+   "line": 132,
+   "call": "path.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "path.parent",
+   "function": "_atomic_json"
+  },
+  {
+   "line": 139,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_atomic_json"
+  },
+  {
+   "line": 690,
+   "call": "subprocess.run",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "_git"
+  },
+  {
+   "line": 134,
+   "call": "temporary.open",
+   "kind": "local_or_module",
+   "target": "temporary",
+   "function": "_atomic_json"
+  },
+  {
+   "line": 136,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "_atomic_json"
+  },
+  {
+   "line": 554,
+   "call": "quarantine_root.mkdir",
+   "kind": "local_or_module",
+   "target": "quarantine_root",
+   "function": "quarantine"
+  },
+  {
+   "line": 620,
+   "call": "destination.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "destination.parent",
+   "function": "quarantine"
+  },
+  {
+   "line": 621,
+   "call": "shutil.move",
+   "kind": "local_or_module",
+   "target": "shutil",
+   "function": "quarantine"
+  }
+ ],
+ "scripts/probe_native_job_containment.py": [
+  {
+   "line": 26,
+   "call": "owned.mkdir",
+   "kind": "local_or_module",
+   "target": "owned",
+   "function": "run_probe"
+  },
+  {
+   "line": 32,
+   "call": "child.write_text",
+   "kind": "local_or_module",
+   "target": "child",
+   "function": "run_probe"
+  },
+  {
+   "line": 35,
+   "call": "workload.write_text",
+   "kind": "local_or_module",
+   "target": "workload",
+   "function": "run_probe"
+  },
+  {
+   "line": 148,
+   "call": "destination.open",
+   "kind": "local_or_module",
+   "target": "destination",
+   "function": "run_probe"
+  },
+  {
+   "line": 150,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "run_probe"
+  }
+ ],
+ "scripts/record_custody_correction.py": [
+  {
+   "line": 156,
+   "call": "target.write_text",
+   "kind": "local_or_module",
+   "target": "target",
+   "function": "main"
+  },
+  {
+   "line": 145,
+   "call": "path.write_text",
+   "kind": "local_or_module",
+   "target": "path",
+   "function": "main"
+  }
+ ],
+ "scripts/record_gap_0008_provenance.py": [
+  {
+   "line": 111,
+   "call": "path.write_text",
+   "kind": "local_or_module",
+   "target": "path",
+   "function": "main"
+  }
+ ],
+ "scripts/record_gap_completion_evidence.py": [
+  {
+   "line": 201,
+   "call": "path.write_text",
+   "kind": "local_or_module",
+   "target": "path",
+   "function": "main"
+  }
+ ],
+ "scripts/record_gap_completion_evidence_2.py": [
+  {
+   "line": 113,
+   "call": "path.write_text",
+   "kind": "local_or_module",
+   "target": "path",
+   "function": "main"
+  }
+ ],
+ "scripts/record_gap_dispositions.py": [
+  {
+   "line": 200,
+   "call": "path.write_text",
+   "kind": "local_or_module",
+   "target": "path",
+   "function": "main"
+  }
+ ],
+ "scripts/regenerate_projections.py": [
+  {
+   "line": 177,
+   "call": "workspace_parent.mkdir",
+   "kind": "local_or_module",
+   "target": "workspace_parent",
+   "function": "run"
+  }
+ ],
+ "scripts/rollout/compare_trees.py": [
+  {
+   "line": 79,
+   "call": "args.output.parent.mkdir",
+   "kind": "local_or_module",
+   "target": "args.output.parent",
+   "function": "main"
+  },
+  {
+   "line": 80,
+   "call": "args.output.write_text",
+   "kind": "local_or_module",
+   "target": "args.output",
+   "function": "main"
+  }
+ ],
+ "scripts/rollout/integration_plan.py": [
+  {
+   "line": 91,
+   "call": "owned.mkdir",
+   "kind": "local_or_module",
+   "target": "owned",
+   "function": "apply_plan"
+  },
+  {
+   "line": 132,
+   "call": "args.output.open",
+   "kind": "local_or_module",
+   "target": "args.output",
+   "function": "main"
+  }
+ ],
+ "scripts/run_installed_operational_owner.py": [
+  {
+   "line": 73,
+   "call": "path.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "path.parent",
+   "function": "_write_json"
+  },
+  {
+   "line": 83,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_write_json"
+  },
+  {
+   "line": 252,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "advance"
+  },
+  {
+   "line": 255,
+   "call": "paths.log.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "paths.log.parent",
+   "function": "start"
+  },
+  {
+   "line": 256,
+   "call": "paths.log.open",
+   "kind": "caller_parameter",
+   "target": "paths.log",
+   "function": "start"
+  },
+  {
+   "line": 78,
+   "call": "prepared.open",
+   "kind": "local_or_module",
+   "target": "prepared",
+   "function": "_write_json"
+  },
+  {
+   "line": 80,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "_write_json"
+  },
+  {
+   "line": 86,
+   "call": "prepared.unlink",
+   "kind": "local_or_module",
+   "target": "prepared",
+   "function": "_write_json"
+  },
+  {
+   "line": 247,
+   "call": "prepared.open",
+   "kind": "local_or_module",
+   "target": "prepared",
+   "function": "advance"
+  },
+  {
+   "line": 249,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "advance"
+  },
+  {
+   "line": 258,
+   "call": "subprocess.Popen",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "start"
+  },
+  {
+   "line": 191,
+   "call": "subprocess.run",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "wait"
+  }
+ ],
+ "scripts/run_release_candidate.py": [
+  {
+   "line": 63,
+   "call": "subprocess.run",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "_git_tag_target"
+  },
+  {
+   "line": 102,
+   "call": "subprocess.run",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "_validate_empty_git_index"
+  },
+  {
+   "line": 118,
+   "call": "subprocess.run",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "_git_output"
+  },
+  {
+   "line": 172,
+   "call": "path.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "path.parent",
+   "function": "_atomic_json"
+  },
+  {
+   "line": 181,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_atomic_json"
+  },
+  {
+   "line": 176,
+   "call": "temporary.open",
+   "kind": "local_or_module",
+   "target": "temporary",
+   "function": "_atomic_json"
+  },
+  {
+   "line": 178,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "_atomic_json"
+  },
+  {
+   "line": 1066,
+   "call": "self.config.log_root.mkdir",
+   "kind": "self_attribute",
+   "target": "self.config.log_root",
+   "function": "run"
+  },
+  {
+   "line": 738,
+   "call": "text.replace",
+   "kind": "local_or_module",
+   "target": "text",
+   "function": "_iso_utc"
+  },
+  {
+   "line": 1081,
+   "call": "log.open",
+   "kind": "local_or_module",
+   "target": "log",
+   "function": "run"
+  }
+ ],
+ "scripts/run_release_stage_owner.py": [
+  {
+   "line": 94,
+   "call": "path.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "path.parent",
+   "function": "atomic_json"
+  },
+  {
+   "line": 103,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "atomic_json"
+  },
+  {
+   "line": 98,
+   "call": "prepared.open",
+   "kind": "local_or_module",
+   "target": "prepared",
+   "function": "atomic_json"
+  },
+  {
+   "line": 100,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "atomic_json"
+  },
+  {
+   "line": 543,
+   "call": "path.parent.mkdir",
+   "kind": "caller_parameter",
+   "target": "path.parent",
+   "function": "probe_output"
+  },
+  {
+   "line": 590,
+   "call": "config.log_dir.mkdir",
+   "kind": "caller_parameter",
+   "target": "config.log_dir",
+   "function": "command"
+  },
+  {
+   "line": 651,
+   "call": "subprocess.run",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "git"
+  },
+  {
+   "line": 668,
+   "call": "subprocess.run",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "git_add_paths"
+  },
+  {
+   "line": 680,
+   "call": "subprocess.run",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "git_add_paths"
+  },
+  {
+   "line": 703,
+   "call": "subprocess.run",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "git_add_paths"
+  },
+  {
+   "line": 592,
+   "call": "log.open",
+   "kind": "local_or_module",
+   "target": "log",
+   "function": "command"
+  },
+  {
+   "line": 593,
+   "call": "subprocess.Popen",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "command"
+  },
+  {
+   "line": 712,
+   "call": "subprocess.run",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "git_add_paths"
+  },
+  {
+   "line": 970,
+   "call": "subprocess.run",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "list_installed_extensions"
+  },
+  {
+   "line": 548,
+   "call": "probe.open",
+   "kind": "local_or_module",
+   "target": "probe",
+   "function": "probe_output"
+  },
+  {
+   "line": 549,
+   "call": "stream.write",
+   "kind": "local_or_module",
+   "target": "stream",
+   "function": "probe_output"
+  },
+  {
+   "line": 554,
+   "call": "probe.unlink",
+   "kind": "local_or_module",
+   "target": "probe",
+   "function": "probe_output"
+  },
+  {
+   "line": 1134,
+   "call": "socket.gethostname",
+   "kind": "local_or_module",
+   "target": "socket",
+   "function": "execute"
+  },
+  {
+   "line": 609,
+   "call": "subprocess.run",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "command"
+  },
+  {
+   "line": 629,
+   "call": "subprocess.run",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "command"
+  }
+ ],
+ "scripts/split_gap_0010.py": [
+  {
+   "line": 127,
+   "call": "path.write_text",
+   "kind": "local_or_module",
+   "target": "path",
+   "function": "main"
+  }
+ ],
+ "scripts/validate_certification_pipeline.py": [
+  {
+   "line": 196,
+   "call": "subprocess.run",
+   "kind": "local_or_module",
+   "target": "subprocess",
+   "function": "_git"
+  },
+  {
+   "line": 189,
+   "call": "path.open",
+   "kind": "caller_parameter",
+   "target": "path",
+   "function": "_sha256"
+  }
+ ],
+ "scripts/verify_release_publication.py": [
+  {
+   "line": 74,
+   "call": "parent.mkdir",
+   "kind": "local_or_module",
+   "target": "parent",
+   "function": "_restore_release_tree"
+  },
+  {
+   "line": 79,
+   "call": "shutil.copytree",
+   "kind": "local_or_module",
+   "target": "shutil",
+   "function": "_restore_release_tree"
+  },
+  {
+   "line": 85,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_restore_release_tree"
+  },
+  {
+   "line": 83,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_restore_release_tree"
+  },
+  {
+   "line": 87,
+   "call": "shutil.rmtree",
+   "kind": "local_or_module",
+   "target": "shutil",
+   "function": "_restore_release_tree"
+  },
+  {
+   "line": 94,
+   "call": "shutil.rmtree",
+   "kind": "local_or_module",
+   "target": "shutil",
+   "function": "_restore_release_tree"
+  },
+  {
+   "line": 90,
+   "call": "os.replace",
+   "kind": "local_or_module",
+   "target": "os",
+   "function": "_restore_release_tree"
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+"""Attribute the `_digest_file` / `_file_sha256` duplicate-logic group: why 0, not 1.
+
+The focused test expects exactly one group whose locations contain `_digest_file` and
+`_file_sha256` across runtime/local_model_runtime.py and runtime/provider_gateway.py. The
+audit returns none. This traces every stage so the stage where it disappears is named, not
+guessed:
+
+  files -> AST parse -> function inclusion (len(body) >= 3) -> digest -> grouping -> classification
+
+Run:  .venv-repair\\Scripts\\python.exe -c "exec(open('docs/repair/evidence/day1-structural-digest-attribution.py.txt',encoding='utf-8').read())"
+"""
+from __future__ import annotations
+
+import ast
+import hashlib
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd().resolve()
+sys.path.insert(0, str(ROOT))
+
+from runtime.structural_integrity import (  # noqa: E402
+    _is_inactive_derived_path,
+    _stable_ast,
+    _structural_files,
+    audit_structural_integrity,
+)
+
+WANTED_FILES = ("runtime/local_model_runtime.py", "runtime/provider_gateway.py")
+WANTED_NAMES = {"_digest_file", "_file_sha256"}
+
+
+def main() -> int:
+    files = _structural_files(ROOT)
+    relative = {path.relative_to(ROOT).as_posix(): path for path in files}
+    print("== stage 1: discovery")
+    for name in WANTED_FILES:
+        present = name in relative
+        inactive = present and _is_inactive_derived_path(relative[name], ROOT)
+        print(f"  {name}: in _structural_files={present} inactive_derived={inactive}")
+
+    print("\n== stage 2: every function defined in the wanted files")
+    by_name: dict[str, list[str]] = {}
+    for name in WANTED_FILES:
+        path = relative.get(name)
+        if path is None:
+            continue
+        tree = ast.parse(path.read_text(encoding="utf-8-sig"))
+        for node in ast.walk(tree):
+            if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                continue
+            body = len(node.body)
+            digest = hashlib.sha256(
+                repr(_stable_ast(node, function_root=True)).encode()).hexdigest()
+            by_name.setdefault(node.name, []).append(digest)
+            print(f"  {name}:{node.lineno}:{node.name} body_stmts={body} digest={digest[:12]}")
+
+    print("\n== stage 3: each wanted name -- is it even defined there?")
+    for wanted in sorted(WANTED_NAMES):
+        owners = sorted(
+            path for path, node in _functions(relative) if node.name == wanted)
+        print(f"  {wanted}: defined in {owners or 'NO FILE'}")
+
+    print("\n== stage 4: grouping over the whole tree")
+    groups: dict[str, list[str]] = {}
+    for path in files:
+        if path.suffix.casefold() != ".py":
+            continue
+        if "__pycache__" in path.parts or _is_inactive_derived_path(path, ROOT):
+            continue
+        try:
+            tree = ast.parse(path.read_text(encoding="utf-8-sig"))
+        except (OSError, UnicodeError, SyntaxError):
+            continue
+        for node in ast.walk(tree):
+            if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                continue
+            if len(node.body) < 3:
+                continue
+            digest = hashlib.sha256(
+                repr(_stable_ast(node, function_root=True)).encode()).hexdigest()
+            groups.setdefault(digest, []).append(
+                f"{path.relative_to(ROOT).as_posix()}:{node.lineno}:{node.name}")
+    multi = {d: locs for d, locs in groups.items() if len(locs) > 1}
+    print(f"  multi-location digests: {len(multi)}")
+    hits = {d: locs for d, locs in multi.items()
+            if {loc.rsplit(':', 1)[-1] for loc in locs} & WANTED_NAMES}
+    print(f"  multi-location digests naming {sorted(WANTED_NAMES)}: {len(hits)}")
+    for digest, locs in sorted(hits.items()):
+        print(f"    {digest[:12]}: {locs}")
+
+    print("\n== stage 5: what the audit classified")
+    result = audit_structural_integrity(ROOT)
+    found = [
+        group for group in result["duplicate_logic_groups"]
+        if {loc.rsplit(":", 1)[-1] for loc in group["locations"]} & WANTED_NAMES
+    ]
+    print(f"  groups from audit touching a wanted name: {len(found)}")
+    for group in found:
+        print(f"    {group['classification']}: {group['locations']}")
+    return 0
+
+
+def _functions(relative: dict[str, Path]):
+    for name, path in relative.items():
+        if path.suffix.casefold() != ".py":
+            continue
+        try:
+            tree = ast.parse(path.read_text(encoding="utf-8-sig"))
+        except (OSError, UnicodeError, SyntaxError):
+            continue
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                yield name, node
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

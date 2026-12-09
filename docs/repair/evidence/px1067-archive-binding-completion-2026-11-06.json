@@ -1,0 +1,103 @@
+{
+  "status": "completed_focused_validated_section_result_retained",
+  "reproduced_failures": 4,
+  "focused_passed": 98,
+  "review_freshness_passed": 9,
+  "sources": {
+    "scripts/archive_committed_wal.py": "ddf5b49b80428e44ca7bcbfe98e80340394a95d5a7fbd5f16f0d61cef5e1682a",
+    "scripts/archive_project_map_history.py": "db8a98dc110c3afb207306523afb50b55d4040f4a23d776fce1418c5016e0839",
+    "tests/test_committed_wal_archive.py": "90213f4e9d9529b79a61ad5ba6ebdcbb06334cccfffee92eca119daff01b8cb2",
+    "tests/test_project_map_history_archive.py": "0ede0dd03b5618fea6b5d711e14a234eb66775b0cb5c990741c043a6fa3acc4e"
+  },
+  "change": "Return SHA256 of the exact bounded ZIP image whose manifest/members passed verification. Bind fresh intent and resumed intent comparison to that digest; use bounded physical-path recheck immediately before exact-entry reclamation.",
+  "limits": [
+    "No live archive/reclamation executed; only owned disposable fixtures.",
+    "No immutable/exclusive archive custody claim across the entire cleanup interval; a mutation after final check remains outside this bounded repair.",
+    "No custody assignment, reviewed pin or grant activation.",
+    "Earlier wording-only failed assertions retained; actual refusal/source preservation is the invariant."
+  ],
+  "review_packages": "px1067-archive-binding-review-2026-11-06",
+  "proofs": {
+    "replacement-reproduced": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-archive-binding\\cleanup-receipts\\process-c6496be018494acda42a88f98197652c.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-yjo52g55",
+      "log_sha256": "da711a9fa6814f5be30570a802bf9b3919adb52f8bbcc99b0b8e3946e8fae4b5"
+    },
+    "replacement-repaired": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-archive-binding\\cleanup-receipts\\process-92f239f68f9349b08a972dac5c497018.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-lkipqdcx",
+      "log_sha256": "4d6254909f6f656f0ddf56ac416c00f69f20d83f655af3a61fb6030c361f3b90"
+    },
+    "focused-final": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-archive-binding\\cleanup-receipts\\process-23089c0b5c72415382dd6d9ab7dab2fc.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-zamqqfp3",
+      "log_sha256": "0fc6513833306b3b1c3f7bf7a131c4960b0910a8ba575d1c881519c1661b28d3"
+    },
+    "focused-validated": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-archive-binding\\cleanup-receipts\\process-32377785106c4cc2b5391a8ff6a3525a.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-wnhmb7jy",
+      "log_sha256": "1591a4a9a4cfd6043a14f968fd79625d79f2295788a51e5600ad4438c56af3d1"
+    },
+    "review-freshness": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-archive-binding\\cleanup-receipts\\process-74e641e392254bbdb0c2213759967cd8.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-pcmfjqmg",
+      "log_sha256": "a7ccd446938c856cb88fa779d9442b8907f8e48caa48b46175e06a6b7d4bb9e3"
+    },
+    "gate-testing-governance": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-archive-binding\\cleanup-receipts\\process-4e57ebccddb44b6ea312f35b7b3314e8.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-tn62n95s",
+      "log_sha256": "23fc0dfa222395568a3e610a68973586bdec26850691952e349c12b96525dbab"
+    }
+  },
+  "required_section": {
+    "passed": false,
+    "execution_valid": false,
+    "failures": [
+      {
+        "chunk_id": "chunk-01",
+        "exit_code": 1,
+        "output_evidence": {
+          "stdout_sha256": "cf36c51b9ae5ec13b17a21f5058c7a0c8d9933ee416dafb36609570ba6145a75",
+          "stdout_bytes": 6233,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 0,
+          "failure_nodes": [
+            "tests/test_test_profiles.py::test_certification_groups_are_exhaustive_exclusive_and_bounded",
+            "tests/test_test_profiles.py::test_group_status_is_receipt_driven_and_covers_every_test_file"
+          ]
+        }
+      },
+      {
+        "chunk_id": "chunk-02",
+        "exit_code": 1,
+        "output_evidence": {
+          "stdout_sha256": "563d1330524f105323f0c268a04c66631eaa007dee4c0f86c53fab87df3fea5f",
+          "stdout_bytes": 89594,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 0,
+          "failure_nodes": [
+            "diagnostics:attribution-truncated"
+          ]
+        }
+      }
+    ]
+  }
+}

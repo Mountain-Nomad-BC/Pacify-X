@@ -1,0 +1,33 @@
+{
+  "gap_id": "PX-OS-1067",
+  "session_id": "day1-governance-implementation-20261101",
+  "authority": "Owner approves B1 (review-evidence contract acceptance), B3 (retain legacy project record), B6 (output-root and revocation contract acceptance, six-producer pilot). B4 is explicitly escalated and not part of this session. B2, B5, B7, B8 remain open.",
+  "checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036448",
+  "expires_utc": "2026-11-04T06:06:22Z",
+  "expected_effect": "B1, B3 and B6 are recorded through the ledger and implemented only to the extent each producer independently satisfies the accepted contracts. No review is approved and no producer is classified without individual evidence.",
+  "rollback": "Revert the review-evidence module, the output-root registry and predicate, and their tests. Governance acceptance annotations are append-only and are superseded, never deleted.",
+  "effect_scopes": [
+    {"effect": "read", "scope": ["C:/Users/Ben/Documents/bootstrap_project/Pacify-X"]},
+    {"effect": "write", "scope": [
+      "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/runtime",
+      "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/tests",
+      "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/registry/producer_output_roots.json",
+      "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair",
+      "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair/evidence",
+      "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/adr"
+    ]},
+    {"effect": "execute", "scope": [
+      "B1 review-evidence contract acceptance and schema module, B3 retention record, B6 output-root registry and revocation predicate with six-producer pilot, focused and broader tests, ledger checkpoint close; no review approval, no producer classification without individual evidence, no republish of effect-surface or mutating-producer registries, no project-record mutation, no commit/stage/push/merge/reset, no certification"
+    ]}
+  ],
+  "evidence": [
+    {
+      "claim": "B4 escalated: the approved Option 2 withdraws review standing rather than migrating representation, so the instruction's 'preserve identity and old-to-new mapping' requirement cannot be met under it.",
+      "reference": "docs/adr/ADR-REV1XX-REVIEW-EVIDENCE-001.md"
+    },
+    {
+      "claim": "All five stale review records carry no body fingerprint, so they cannot be converted into the versioned format truthfully.",
+      "reference": "registry/incomplete_finding_reviews.json"
+    }
+  ]
+}

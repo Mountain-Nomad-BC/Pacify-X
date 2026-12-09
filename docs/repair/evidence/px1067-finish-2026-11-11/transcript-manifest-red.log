@@ -1,0 +1,85 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+___ test_run_refuses_manifest_source_outside_run_without_reading_it[False] ____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-fmk0lp7a/pytest-of-Ben/pytest-0/test_run_refuses_manifest_sour0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000255B27BD2D0>
+absolute = False
+
+    @pytest.mark.parametrize("absolute", [False, True])
+    def test_run_refuses_manifest_source_outside_run_without_reading_it(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, absolute: bool
+    ) -> None:
+        from runtime.hash_utils import json_utf8_hash
+    
+        run, source = _run(tmp_path)
+        external = tmp_path / "outside.txt"
+        external.write_bytes(Path(str(source["source_file"])).read_bytes())
+        manifest_path = run / "run.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest["sources"][0]["ingested_copy"] = (
+            str(external) if absolute else os.path.relpath(external, run)
+        )
+        manifest["run_manifest_sha256"] = json_utf8_hash(
+            {key: value for key, value in manifest.items() if key != "run_manifest_sha256"}
+        )
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        original_read = Path.read_bytes
+        reads: list[Path] = []
+    
+        def record_read(path: Path) -> bytes:
+            reads.append(path.resolve())
+            return original_read(path)
+    
+        monkeypatch.setattr(Path, "read_bytes", record_read)
+        result = validate_run(ROOT, run)
+>       assert external.resolve() not in reads
+E       AssertionError: assert WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-fmk0lp7a/pytest-of-Ben/pytest-0/test_run_refuses_manifest_sour0/outside.txt') not in [WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-fmk0lp7a/pytest-of-Ben/pytest-0/test_run_refuses_manifest_sour0/outside.txt')]
+E        +  where WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-fmk0lp7a/pytest-of-Ben/pytest-0/test_run_refuses_manifest_sour0/outside.txt') = resolve()
+E        +    where resolve = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-fmk0lp7a/pytest-of-Ben/pytest-0/test_run_refuses_manifest_sour0/outside.txt').resolve
+
+tests\test_transcript_analysis.py:300: AssertionError
+____ test_run_refuses_manifest_source_outside_run_without_reading_it[True] ____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-fmk0lp7a/pytest-of-Ben/pytest-0/test_run_refuses_manifest_sour1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000255B27D8ED0>
+absolute = True
+
+    @pytest.mark.parametrize("absolute", [False, True])
+    def test_run_refuses_manifest_source_outside_run_without_reading_it(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, absolute: bool
+    ) -> None:
+        from runtime.hash_utils import json_utf8_hash
+    
+        run, source = _run(tmp_path)
+        external = tmp_path / "outside.txt"
+        external.write_bytes(Path(str(source["source_file"])).read_bytes())
+        manifest_path = run / "run.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest["sources"][0]["ingested_copy"] = (
+            str(external) if absolute else os.path.relpath(external, run)
+        )
+        manifest["run_manifest_sha256"] = json_utf8_hash(
+            {key: value for key, value in manifest.items() if key != "run_manifest_sha256"}
+        )
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        original_read = Path.read_bytes
+        reads: list[Path] = []
+    
+        def record_read(path: Path) -> bytes:
+            reads.append(path.resolve())
+            return original_read(path)
+    
+        monkeypatch.setattr(Path, "read_bytes", record_read)
+        result = validate_run(ROOT, run)
+>       assert external.resolve() not in reads
+E       AssertionError: assert WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-fmk0lp7a/pytest-of-Ben/pytest-0/test_run_refuses_manifest_sour1/outside.txt') not in [WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-fmk0lp7a/pytest-of-Ben/pytest-0/test_run_refuses_manifest_sour1/outside.txt')]
+E        +  where WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-fmk0lp7a/pytest-of-Ben/pytest-0/test_run_refuses_manifest_sour1/outside.txt') = resolve()
+E        +    where resolve = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-fmk0lp7a/pytest-of-Ben/pytest-0/test_run_refuses_manifest_sour1/outside.txt').resolve
+
+tests\test_transcript_analysis.py:300: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_transcript_analysis.py::test_run_refuses_manifest_source_outside_run_without_reading_it[False]
+FAILED tests/test_transcript_analysis.py::test_run_refuses_manifest_source_outside_run_without_reading_it[True]
+2 failed, 13 deselected in 0.31s
+

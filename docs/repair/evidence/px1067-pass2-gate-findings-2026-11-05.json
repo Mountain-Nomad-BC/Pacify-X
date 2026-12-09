@@ -1,0 +1,97 @@
+{
+ "by_cause": {
+  "declared effect denominator differs from discovery": {
+   "count": 2,
+   "distinct_producers": 2,
+   "examples": [
+    "mutating-producer: runtime/mutating_producer_registry.py: declared effect denominator differs from discovery",
+    "mutating-producer: scripts/validate_certification_pipeline.py: declared effect denominator differs from discovery"
+   ],
+   "producers_currently_resolved": 2,
+   "producers_currently_unresolved": 0
+  },
+  "no current source-backed custody classification": {
+   "count": 123,
+   "distinct_producers": 123,
+   "examples": [
+    "mutating-producer: runtime/agent_fleet_controls.py: no current source-backed custody classification",
+    "mutating-producer: runtime/airllm_runtime.py: no current source-backed custody classification",
+    "mutating-producer: runtime/capability_routing.py: no current source-backed custody classification"
+   ],
+   "producers_currently_resolved": 0,
+   "producers_currently_unresolved": 123
+  },
+  "published classification differs from current source authority": {
+   "count": 38,
+   "distinct_producers": 38,
+   "examples": [
+    "mutating-producer: .px/skills/analyze-repository-intelligence/scripts/authoritative_agents_md_generator.py: published classification differs from current source authority",
+    "mutating-producer: .px/skills/analyze-repository-intelligence/scripts/authoritative_reproduction_scaffold.py: published classification differs from current source authority",
+    "mutating-producer: .px/skills/audit-source-capabilities/scripts/audit_source_capabilities.py: published classification differs from current source authority"
+   ],
+   "producers_currently_resolved": 38,
+   "producers_currently_unresolved": 0
+  },
+  "source custody evidence is missing or stale": {
+   "count": 104,
+   "distinct_producers": 104,
+   "examples": [
+    "mutating-producer: runtime/agent_fleet_controls.py: source custody evidence is missing or stale",
+    "mutating-producer: runtime/agent_handoff.py: source custody evidence is missing or stale",
+    "mutating-producer: runtime/agent_runtime.py: source custody evidence is missing or stale"
+   ],
+   "producers_currently_resolved": 38,
+   "producers_currently_unresolved": 66
+  },
+  "stale producer entry": {
+   "count": 29,
+   "distinct_producers": 29,
+   "examples": [
+    "mutating-producer: .px/skills/analyze-repository-intelligence/scripts/authoritative_patch_scope_guard.py: stale producer entry",
+    "mutating-producer: .px/skills/govern-runtime-protocol-deployment/scripts/authoritative_hardware_probe.py: stale producer entry",
+    "mutating-producer: .px/skills/secure-agent-supply-chain/scripts/authoritative_deterministic_archive.py: stale producer entry"
+   ],
+   "producers_currently_resolved": 29,
+   "producers_currently_unresolved": 0
+  },
+  "unclassified mutating producer": {
+   "count": 16,
+   "distinct_producers": 16,
+   "examples": [
+    "mutating-producer: runtime/certification_state.py: unclassified mutating producer (filesystem_mutation)",
+    "mutating-producer: runtime/confined_output.py: unclassified mutating producer (filesystem_mutation)",
+    "mutating-producer: runtime/declared_output_target.py: unclassified mutating producer (filesystem_mutation)"
+   ],
+   "producers_currently_resolved": 7,
+   "producers_currently_unresolved": 9
+  }
+ },
+ "correction_to_prior_claim": "The prior report described 312 findings as 'stale published-registry' and 4 as 'pre-existing non-producer'. That is imprecise. The 312 producer findings are five distinct causes, and 114 of them name producers that are currently RESOLVED \u2014 they are stale published entries, not unresolved custody. The 4 non-producer findings are three hard-delete surfaces plus one stale effect-surface ownership registry.",
+ "gate_valid": false,
+ "generated_utc": "2026-11-05",
+ "non_producer_findings": [
+  "effect-surface ownership registry is stale",
+  "runtime/confined_output.py:86: hard-delete surface is prohibited",
+  "scripts/inventory/rehash_inventory_partitions.py:50: hard-delete surface is prohibited",
+  "scripts/repair_operational_gap_ledger_delta.py:147: hard-delete surface is prohibited"
+ ],
+ "publication_contract": {
+  "authorized": false,
+  "function": "runtime.mutating_producer_registry.publish_registry",
+  "reason": "Publication requires every producer classified. Regenerating the registry now would either fail or, if forced, publish a projection that hides 132 unresolved producers. Neither is lawful.",
+  "refusal": "publish_registry raises MutatingProducerError while any discovered producer is unclassified. With 132 unresolved producers, publication is structurally blocked."
+ },
+ "schema_version": "px.px1067-gate-findings/1.0",
+ "total_findings": 316,
+ "unresolved_producer_groups": {
+  "count": 6,
+  "reviewed_delegation_stale_owner_pin": [
+   "scripts/build_artifact_reachability.py",
+   "scripts/build_historical_external_references.py",
+   "scripts/build_provider_route_index.py",
+   "scripts/build_python_surface_ownership.py",
+   "scripts/build_registry_envelope_inventory.py",
+   "scripts/build_test_group_index.py"
+  ]
+ }
+}

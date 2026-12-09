@@ -1,0 +1,208 @@
+{
+  "schema_version": "px.day1-startup-custody-verification/1.0",
+  "head": "a4bddfdeec0e0d47a95546ebf1aba443e58be96b",
+  "staged_empty": true,
+  "committed": false,
+  "admission": {
+    "session_1": {
+      "checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036362",
+      "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036363",
+      "session_id": "day1-startup-custody-20261029",
+      "scopes": {
+        "read": [
+          "repository",
+          "external-owned-temp"
+        ],
+        "write": [
+          "repository",
+          "external-owned-temp"
+        ],
+        "execute": [
+          "bounded repair description"
+        ]
+      },
+      "closed_before_scope_expansion": true
+    },
+    "session_2": {
+      "checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036365",
+      "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036366",
+      "session_id": "day1-publication-scope-20261029",
+      "scopes": {
+        "read": [
+          "repository",
+          "external-owned-temp"
+        ],
+        "write": [
+          "registry",
+          ".agentic_engineering_os_px/runtime-core",
+          ".agentic_engineering_os_px/resource-lifecycle"
+        ],
+        "execute": [
+          "bounded repair description"
+        ]
+      }
+    }
+  },
+  "repairs": [
+    {
+      "id": "startup-world-state-conformance",
+      "source": "runtime/world_state.py",
+      "source_sha256": "9cfe38e6fc133abcdaa9640ef1ae65bb1b5570524154c62315744c5752270228",
+      "defect": "load_world_state_for_startup treated a missing projection as UNVERIFIED but raised on a project-held image whose canonical detail locators differ (a project holds no Pacify-X release campaign). `runtime.cli startup --project <project>` therefore failed for any project carrying its own or a foreign copy.",
+      "repair": "WorldStateRejected (a ValueError subclass) marks only the 'cannot be attributed to this owner' rejections (schema, detail locators). Startup discards those exactly like a missing image: UNVERIFIED, reason world_state_unusable, world_state=None. stale_source and hash remain plain ValueError and still fail closed with no fallback.",
+      "red": "tests/test_world_state.py::test_startup_discards_a_project_held_image_that_cannot_hydrate failed before the change",
+      "green": "passes; 17 neighbouring world-state/effect tests pass",
+      "verified_operation": "python -m runtime.cli startup --project <fresh empty temp dir> returned valid=true (was exit 1)"
+    },
+    {
+      "id": "secure-publish-owned-prepared-custody",
+      "source": "runtime/effect_surface.py",
+      "source_sha256": "934cfecb7f21d8a6acdd7a1a713920b85b8a4c55a061a8d687f794fcecb6aff6",
+      "defect": "runtime/secure_publish.py:166 removes its own random unpublished '.<name>.<uuid>.prepared' image in finally; the effect owner refused it as an unregistered hard-delete surface.",
+      "repair": "Registered runtime/secure_publish.py in RECOVERABLE_RECLAMATION_OWNERS under policies/artifact-preservation.json, matching workspace_manager and the other atomic-write owners. The destination image is never deleted and the classification rule itself is unchanged.",
+      "red": "tests/test_effect_surface.py::test_secure_publish_owned_prepared_cleanup_is_recoverable_reclamation failed (KeyError)",
+      "green": "passes"
+    },
+    {
+      "id": "reviewed-ast-denominator",
+      "source": "runtime/verification_inputs.py",
+      "source_sha256": "c9b77be40e813e11cdd6ec57ae5d61340dbcf47d61ad72af18acd4b9c073928b",
+      "defect": "The reviewed 2,100,000-node bound was already exhausted: the live closure is 2,112,900 nodes over 1,346 files, so the capture failed at file 1,586 of 2,581 and no test group index could be rebuilt at all. Historical headline counts were reused receipts, not live runs.",
+      "measured": {
+        "live_ast_nodes": 2112900,
+        "captured_python_files": 1346,
+        "previous_bound": 2100000,
+        "new_bound": 2150000,
+        "headroom": 37100
+      },
+      "repair": "Raised once to 2,150,000 with the measurement recorded beside the bound. No validator, file, byte, entry or membership bound was relaxed; no custody root was excluded."
+    }
+  ],
+  "generated_projection_action": {
+    "target": "registry/test_group_index.json",
+    "command": "scripts/build_test_group_index.py --admission-event-id gap-event:PX-OPERATIONAL-GAPS-20260816:000000036366",
+    "guarded_publication": true,
+    "test_file_count": 566,
+    "tracked_python_file_count": 1346,
+    "dependency_parser": {
+      "python": "3.11.9",
+      "source_sha256": "c9b77be40e813e11cdd6ec57ae5d61340dbcf47d61ad72af18acd4b9c073928b",
+      "version": "px.static-local-import-closure/2"
+    },
+    "sha256": "e6760877347155fddeb93f1bf35fa5c803730cee134f98a19ce5ad7761b9d415",
+    "note": "This is the single revision/generated-projection reconciliation for the test-group index only. No other projection, ownership registry, revision, producer fingerprint or campaign state was refreshed."
+  },
+  "governed_section": {
+    "section": "testing-governance",
+    "receipt_sha256": "cd55604fd65f8783cfa62dbb09e47aaeb8b6824474d608875cc5afa8cfee0619",
+    "passed": false,
+    "execution_valid": false,
+    "duration_seconds": 334.531,
+    "chunks": [
+      {
+        "chunk": "chunk-01",
+        "members": 8,
+        "passed": true,
+        "execution_valid": true,
+        "reused": true,
+        "duration_seconds": 100.531,
+        "failure_nodes": []
+      },
+      {
+        "chunk": "chunk-02",
+        "members": 8,
+        "passed": false,
+        "execution_valid": false,
+        "reused": false,
+        "duration_seconds": 165.625,
+        "failure_nodes": [
+          "tests/test_effect_surface.py::test_every_executable_effect_surface_is_owned_and_bounded"
+        ]
+      },
+      {
+        "chunk": "chunk-03",
+        "members": 8,
+        "passed": true,
+        "execution_valid": true,
+        "reused": false,
+        "duration_seconds": 8.719,
+        "failure_nodes": []
+      },
+      {
+        "chunk": "chunk-04",
+        "members": 8,
+        "passed": true,
+        "execution_valid": true,
+        "reused": false,
+        "duration_seconds": 24.5,
+        "failure_nodes": []
+      },
+      {
+        "chunk": "chunk-05",
+        "members": 8,
+        "passed": true,
+        "execution_valid": true,
+        "reused": false,
+        "duration_seconds": 16.547,
+        "failure_nodes": []
+      },
+      {
+        "chunk": "chunk-06",
+        "members": 8,
+        "passed": true,
+        "execution_valid": true,
+        "reused": false,
+        "duration_seconds": 107.563,
+        "failure_nodes": []
+      },
+      {
+        "chunk": "chunk-07",
+        "members": 1,
+        "passed": true,
+        "execution_valid": true,
+        "reused": false,
+        "duration_seconds": 3.953,
+        "failure_nodes": []
+      }
+    ],
+    "chunk_02_stdout": {
+      "failure_nodes": [
+        "tests/test_effect_surface.py::test_every_executable_effect_surface_is_owned_and_bounded"
+      ],
+      "stdout_sha256": "f4c7bf6c2956611940852859cc12cb2d68eddf75cf4aa4acabde9e662205360d",
+      "summary_line_from_raw_log": "1 failed, 191 passed, 1 skipped in 162.37s"
+    },
+    "interpretation": "chunk-01 is a reused input-bound receipt (not re-executed this run); chunks 02-07 executed live. The section still fails on exactly one node. Test counts are computed by the owner; only the one failure node is asserted here."
+  },
+  "published_contract_registry_sha256": "02cfa637b01af0b5358bb25b5d55a76564a5501d628a2600e8d0873d63f2ba0b",
+  "still_failing": {
+    "tests/test_effect_surface.py::test_every_executable_effect_surface_is_owned_and_bounded": "Authored producer-custody review: dozens of producers have no current source-backed classification, some are unclassified by discovery, and the effect-surface and mutating-producer registries are generated projections that remain stale. Renewing fingerprints without individual source review would be mechanical replacement and is refused."
+  },
+  "not_performed": [
+    "mechanical fingerprint renewal",
+    "effect-surface or mutating-producer registry republish",
+    "commit or staging",
+    "revision reconciliation",
+    "full profile, validation, package, install, certification",
+    "push"
+  ],
+  "proofs": {
+    "resume10-day1-startup-custody-testing-governance": {
+      "command": [
+        "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.venv-repair\\Scripts\\python.exe",
+        "-m",
+        "runtime.cli",
+        "test-section",
+        "run",
+        "testing-governance"
+      ],
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\resume10\\owned\\cleanup-receipts\\process-434c665df972449eb3bf6c2b31c306c4.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-day1-owned\\pacifyx-v1yodvag",
+      "log": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\docs\\repair\\evidence\\resume10-day1-startup-custody-testing-governance.log",
+      "log_sha256": "14cd81f88c451e13200d13f00fc4ddc51693792a9b86b9aa3993098719fa1150"
+    }
+  }
+}

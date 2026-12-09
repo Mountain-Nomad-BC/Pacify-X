@@ -1,0 +1,91 @@
+{
+  "schema_version": "px.test-section/1.0",
+  "valid": true,
+  "section": "context-provenance",
+  "description": "Exact context digests, instruction-inclusive bounded admission, and lower-trust retrieval roles across actual provider message consumers; no live-model injection-proof claim.",
+  "dependencies": [],
+  "inputs": [
+    ".agentic_engineering_os_px/processing-order/active-revision.json",
+    ".agentic_engineering_os_px/project-revisions/prj_pacify_x_rev1xx_day1_20261029/validation-policy.json",
+    "extension/src/agentHarness/adapters/base.js",
+    "extension/src/agentHarness/adapters/codexAppServer.js",
+    "extension/src/agentHarness/adapters/copilotSdk.js",
+    "extension/src/agentHarness/adapters/mock.js",
+    "extension/src/agentHarness/adapters/ollama.js",
+    "extension/src/agentHarness/adapters/openaiCompatible.js",
+    "extension/src/agentHarness/adapters/pxProviderGateway.js",
+    "extension/src/agentHarness/adapters/streamCustody.js",
+    "extension/src/agentHarness/contextCompiler.js",
+    "extension/src/agentHarness/pxProviderInvoker.js",
+    "extension/tests/agent-harness-core.test.js",
+    "extension/tests/context-provenance-audit.test.js",
+    "registry/test_profiles.json"
+  ],
+  "input_sha256": "5f59564f47a049d4d0669cd9491625d858d77fb2b4baebc63742b08067e8a356",
+  "command": [
+    "node",
+    "--test",
+    "tests/context-provenance-audit.test.js",
+    "tests/agent-harness-core.test.js"
+  ],
+  "cwd": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\extension",
+  "cwd_relative": "extension",
+  "timeout_seconds": 172.6090000000113,
+  "chunks": [],
+  "max_parallel_chunks": 1,
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "0"
+  },
+  "dependency_analysis": {
+    "kind": "static-local-python-plus-declared-assets",
+    "unresolved_dynamic_imports": {},
+    "runtime_coverage_complete": false
+  },
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 30.359,
+  "stdout": "\u2714 worker registry accepts an explicit provider profile and only declared latency classes (4.4641ms)\n\u2714 canonical event bus is bounded and monotonic (9.0656ms)\n\u2714 router never selects a deterministically rejected worker (3.3106ms)\n\u2714 context compiler dedupes and honors budget (2.6837ms)\n\u2714 context compiler rejects a budget smaller than the task instruction (0.7519ms)\n\u2714 context compiler reserves request message, output, and protocol tokens before selecting refs (0.3298ms)\n\u2714 context compiler rejects request reservations beyond the task budget (0.3733ms)\n\u2714 context compiler rejects a non-integer or non-finite request reservation (0.5242ms)\n\u2714 tiny librarian fallback produces visible structured classification (2.2605ms)\n\u2714 completion requires execution evidence and ignores prose (3.1887ms)\n\u2714 claimed reference digest must match exact content, including empty and Unicode data (5.8614ms)\n\u2714 declared token estimates cannot shrink reference admission below its payload (0.529ms)\n\u2714 task instruction and selected metadata fit the same context budget (0.2044ms)\n\u2714 legacy and structured retrieval remain user-role evidence instead of provider policy (0.4281ms)\n\u2714 provider message boundary independently rejects a reference digest mismatch (0.2976ms)\n\u2139 tests 15\n\u2139 suites 0\n\u2139 pass 15\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 300.9348\n",
+  "stderr": "",
+  "process_tree_terminated": true,
+  "execution_started": true,
+  "termination": null,
+  "resource_id": "process-e3004059f52f4917ae0f27c3c5afbd0d",
+  "supervision_receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.agentic_engineering_os_px\\resource-lifecycle\\cleanup-receipts\\process-2d7561a52c624f769bf811b4b54c1a74.json",
+  "supervision_status": "exited",
+  "disk_consumption_limit_bytes": 8589934592,
+  "test_workspace": {
+    "kind": "managed_process_temp",
+    "path": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-xxgv_sdv\\pacify-x-process-4vf2fs4v",
+    "resource_id": "path-9a2deedf88f84243abac1933ee6536a7",
+    "cleanup_id": "cleanup-48bb95754a244dfb82f8f4b607deefed",
+    "reclaimed": true,
+    "errors": []
+  },
+  "section_receipt": {
+    "schema_version": "px.test-section-receipt/1.2",
+    "input_sha256": "5f59564f47a049d4d0669cd9491625d858d77fb2b4baebc63742b08067e8a356",
+    "execution_valid": true,
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_seconds": 20.672,
+    "section": "context-provenance",
+    "dependencies": [],
+    "command": [
+      "node",
+      "--test",
+      "tests/context-provenance-audit.test.js",
+      "tests/agent-harness-core.test.js"
+    ],
+    "cwd": "extension",
+    "chunks": [],
+    "receipt_sha256": "1b0dd5a58f8ee46f95e67453f6ddf585f3d6bcc91668908e7174f75f7e609607"
+  },
+  "receipt_path": "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.agentic_engineering_os_px/test-evidence/sections/context-provenance.json",
+  "receipt_published": true,
+  "secondary_errors": [],
+  "deadline_exceeded_seconds": 0,
+  "deadline_scope": "section resolution, admission, scheduling, execution and observed closure; OS calls and cleanup remain cooperative"
+}
+

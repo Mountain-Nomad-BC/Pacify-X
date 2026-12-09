@@ -1,0 +1,152 @@
+{
+  "recorded_utc": "2026-11-15T15:05:43.329290+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036730",
+  "namespace_capability": {
+    "self_only_unshare_succeeded": true,
+    "detached_setsid_orphan_fixture_passed": true,
+    "exact_pidfd_exit_observations": {
+      "namespace-init": true,
+      "detached-orphan": true
+    },
+    "guest_filesystem_writes": false,
+    "id_maps_written": false,
+    "root_invoked": false,
+    "linux_production_custody_proved": false,
+    "report": "nov15-wsl-namespace-closure.json"
+  },
+  "publication_repair": {
+    "recorded_utc": "2026-11-15T14:51:09.721104+00:00",
+    "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036730",
+    "source": "scripts/run_installed_operational_owner.py",
+    "source_sha256": "b496396aee7177ed9a954205919703aa56815b7a662471a85b56b2d510730955",
+    "test_sha256": "bc54b7f6d60b96927b22e3d43a8318231ab556a0822b5c65d59e1bc07c1a35b5",
+    "causal_failures": 3,
+    "focused_passed": 30,
+    "repair": "Validate and fully serialize bounded strict JSON before directory creation; reject observed linked paths; exclusively create final receipt, flush and fsync. A concurrent final receipt is preserved. Partial failed publication remains as evidence; no temporary unlink or replacement. Component checks do not claim pinned-handle immunity to ancestor replacement.",
+    "still_open": [
+      "Current installed operational native process/effect custody remains blocked; no guard removed.",
+      "Original path provenance in _inside and legacy raw launch/reclamation remain independent source findings."
+    ],
+    "gate_receipt": ".agentic_engineering_os_px/test-evidence/sections/release-lifecycle.json",
+    "gate_receipt_sha256": "1e1815ecbf1fd9685639943f9f7ee062381f03e6f23589f676c2c8a89d42f344",
+    "gate_process_proof": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-f4dc5e983e2346c3b81c3efc6504470a.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-32ven7y9"
+    },
+    "owner_approval": false,
+    "source_pins_updated": false,
+    "deployed": false,
+    "source_sha256_superseded_by_original_path_repair": true
+  },
+  "technical_review_currentness": {
+    "rows": 128,
+    "changed": 0,
+    "owner_approval": false
+  },
+  "campaign": {
+    "phase": "repair",
+    "intake_open": true,
+    "unresolved": 112
+  },
+  "deployed": false,
+  "certified": false,
+  "remaining": [
+    "Integrate native installed-operational effect/process custody; kernel fixture is not a production backend.",
+    "Commission live host and sandbox using owner-supplied authority names; decision pending.",
+    "Owner review packet revision4 acceptance, independent source approvals and ownership registrations.",
+    "Resolve actual registered campaign findings and explicit user intake closure.",
+    "Ordered freeze/reconciliation/current sections/full profile/validation/package/private install/installed operational proof/certification."
+  ],
+  "original_path_repair": {
+    "recorded_utc": "2026-11-15T14:55:59.916036+00:00",
+    "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036730",
+    "source": "scripts/run_installed_operational_owner.py",
+    "source_sha256": "19fe36cf684c99c04f12348da6d810c6d4acd8a96b988cae3467bcc9611155e8",
+    "tests_sha256": "477e49a0b47db9fca91ceb11f05f2567eceb8d867fb3a5d08cf660e9af87c220",
+    "causal_failures": 2,
+    "real_windows_directory_symlinks_used": true,
+    "focused_owner_and_builder_passed": 44,
+    "repair": "Reject observed original linked/reparse components before resolving member paths, including missing final outputs. Check original CLI root before resolution. Does not claim pinned handles against concurrent ancestor replacement.",
+    "gate_receipt": ".agentic_engineering_os_px/test-evidence/sections/release-lifecycle.json",
+    "gate_sha256": "237f5d230020b2246f4ccfdbf145c852fcc48e75765b86cb244983ec6ace91fb",
+    "gate_process": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-5397578b72d649d189aef05cb9fada51.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-8cocjsl8"
+    },
+    "owner_approval": false,
+    "source_pin_updated": false,
+    "deployed": false
+  },
+  "registered_card_source_map": "nov15-registered-card-source-map.json",
+  "docker_lease_repair": {
+    "recorded_utc": "2026-11-15T15:05:43.300817+00:00",
+    "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036730",
+    "registered_cards": [
+      "PX-AUD-101",
+      "PX-AUD-102"
+    ],
+    "acceptance_map": "nov15-registered-card-source-map.json",
+    "source_images": {
+      "runtime/docker_model_runtime.py": "be7c9a602823d22821b0110ccbe77a303fb2f383f628b8174d6c6f8bd6d743d4",
+      "runtime/model_resource_interlock.py": "8f4420f721ac9961e94145691d66e938355f4a8e138f8ae734f13fc21e5d34f3",
+      "runtime/local_model_runtime.py": "8cb8312335262c5c2be04371e3e86ba10ef581fa80532cf4db46ea2cff115960",
+      "tests/test_docker_model_runtime.py": "727ff4ea69a5f505bffc793517a05c0e362ed4c048ddc6bce5ed99596a3a3921",
+      "tests/test_model_resource_interlock.py": "9775075d5bf7aac9f26b4ee5013e8d2f68b953a9bfc7c47dfb5ab3b828f22721",
+      "registry/test_profiles.json": "988c9688ab626b2f8f9cee279750df48e575e5721e9f1da1822bcd8154c60f3e",
+      "models/external-runtime-policy.json": "f262d98da1ec85d750061b550cb6032cba077336bd43104116e81dd43535d052"
+    },
+    "first_red_fixture_invalid_need": true,
+    "corrected_red_failures": 7,
+    "corrected_red_log": "nov15-docker-lease-red2.log",
+    "focused_passed": 28,
+    "focused_log": "nov15-docker-lease-focused.log",
+    "repair": [
+      "Validate timeout and resource need before cache command/resource acquisition.",
+      "Reserve plan operation under a lock before cache inspection; reject overlapping prewarm/unload; never overwrite same-plan lease.",
+      "Release reservation on cache failure and every settled operation; preserve exact lease when cleanup fails, allow explicit unload retry."
+    ],
+    "coverage": [
+      "six invalid timeout forms",
+      "controlled simultaneous identical prewarm",
+      "overlapping prewarm/unload and unload/unload",
+      "cache failure retry",
+      "failed cleanup retains exact lease and unload retry frees it",
+      "existing successful lifecycle and interlock tests"
+    ],
+    "gate": {
+      "receipt": ".agentic_engineering_os_px/test-evidence/sections/hardware-routing.json",
+      "sha256": "ef58388a33a5043bab25072870602c4f78fb75011931c3dffc724c859857db23",
+      "passed": true,
+      "process": {
+        "exit_code": 0,
+        "tree_closed": true,
+        "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-a16d8039255a495b8360d8df8b4652d3.json",
+        "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-5crvgcnq"
+      }
+    },
+    "coverage_metadata": "Existing hardware-routing gate now explicitly includes Docker adapter/interlock source, policy and their tests. No existing test removed, no timeout increased. Other section receipts may be stale from authored profile metadata; obtain final current receipts after freeze.",
+    "caller": "runtime/local_model_runtime.py:LocalModelRuntime.open_docker_model_runtime",
+    "boundary": "In-process plan reservations plus shared ModelResourceInterlock; per-instance concurrency only, not durable restart recovery or cross-instance single flight. Existing command runner/native Docker custody and independent unload verification remain separate open work.",
+    "live_globally_enabled": false,
+    "live_docker_enabled": false,
+    "live_docker_commands_executed": false,
+    "independent_review_approved": false,
+    "host_acceptance": false,
+    "findings_closed": false,
+    "source_pins_updated": false,
+    "deployed": false,
+    "remaining_docker_digest_finding": "PX-AUD-105 remains open; recursive digest search unchanged. Official Docker inspect/model source research confirms current API schema differs from synthetic Descriptor fixtures; do not infer acceptance from those fixtures.",
+    "official_research_sources": [
+      "https://docs.docker.com/reference/cli/docker/model/inspect/",
+      "https://raw.githubusercontent.com/docker/model-runner/main/cmd/cli/commands/inspect.go",
+      "https://github.com/docker/model-runner/blob/cmd/cli/v1.0.12/cmd/cli/desktop/desktop.go",
+      "https://github.com/docker/model-runner/blob/v1.2.8/pkg/inference/models/api.go",
+      "https://raw.githubusercontent.com/docker/model-runner/v1.2.8/pkg/inference/models/adapter.go"
+    ]
+  },
+  "all_section_receipts_current": false
+}

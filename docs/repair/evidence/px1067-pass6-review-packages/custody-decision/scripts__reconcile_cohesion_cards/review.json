@@ -1,0 +1,156 @@
+{
+ "approval_created": false,
+ "candidate_calls": [
+  {
+   "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects",
+   "expression": "claimed.replace(\"Z\", \"+00:00\")",
+   "line": 1004
+  },
+  {
+   "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects",
+   "expression": "finished.replace(\"Z\", \"+00:00\")",
+   "line": 1005
+  },
+  {
+   "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects",
+   "expression": "started.replace(\"Z\", \"+00:00\")",
+   "line": 1142
+  },
+  {
+   "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects",
+   "expression": "finished.replace(\"Z\", \"+00:00\")",
+   "line": 1143
+  },
+  {
+   "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects",
+   "expression": "card_started.replace(\"Z\", \"+00:00\")",
+   "line": 1171
+  },
+  {
+   "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects",
+   "expression": "card_finished.replace(\"Z\", \"+00:00\")",
+   "line": 1185
+  }
+ ],
+ "current_custody_case": true,
+ "current_sha256": "2ea9852391098e8746916fcbaedaa77842145a23b3a8c4f75b037f5ece44170a",
+ "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+ "existing_predicate_evidence": {
+  "destinations": [],
+  "effects": [
+   "filesystem_mutation",
+   "process"
+  ],
+  "failing_conditions": [
+   "target_provenance",
+   "evidence"
+  ],
+  "producer": "scripts/reconcile_cohesion_cards.py",
+  "unresolved_targets": [
+   {
+    "call": "card_started.replace",
+    "line": 1171,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "card_started"
+   },
+   {
+    "call": "claimed.replace",
+    "line": 1004,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "claimed"
+   },
+   {
+    "call": "finished.replace",
+    "line": 1005,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "finished"
+   },
+   {
+    "call": "started.replace",
+    "line": 1142,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "started"
+   },
+   {
+    "call": "finished.replace",
+    "line": 1143,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "finished"
+   },
+   {
+    "call": "card_finished.replace",
+    "line": 1185,
+    "reason": "target_origin_not_callable_to_parameter_or_temp",
+    "target": "card_finished"
+   }
+  ],
+  "write_calls": [
+   [
+    1171,
+    "card_started.replace('Z', '+00:00')"
+   ],
+   [
+    1004,
+    "claimed.replace('Z', '+00:00')"
+   ],
+   [
+    1005,
+    "finished.replace('Z', '+00:00')"
+   ],
+   [
+    1142,
+    "started.replace('Z', '+00:00')"
+   ],
+   [
+    1143,
+    "finished.replace('Z', '+00:00')"
+   ],
+   [
+    1185,
+    "card_finished.replace('Z', '+00:00')"
+   ]
+  ]
+ },
+ "historical_authority": {
+  "classification": "exempt",
+  "reason": "declared_output_target",
+  "sha256": "2ea9852391098e8746916fcbaedaa77842145a23b3a8c4f75b037f5ece44170a"
+ },
+ "imports": [
+  "from __future__ import annotations",
+  "from contextlib import ExitStack",
+  "from contextvars import ContextVar",
+  "from datetime import datetime, timezone",
+  "from functools import wraps",
+  "from pathlib import Path",
+  "from runtime.archive_io import reject_path_links",
+  "from runtime.certification_contract import RELEASE_STAGES, STEP_ORDER",
+  "from runtime.input_files import read_file_image",
+  "from runtime.json_io import decode_json_object",
+  "from runtime.resource_lifecycle import ResourceRecord, resource_status_from_image, _resource_status_records",
+  "from runtime.resource_storage import selected_storage",
+  "from runtime.wal_transaction import JsonTextArtifact, JsonTransition, JsonWal, TextArtifact",
+  "from typing import Any, Callable, Iterable, Mapping",
+  "import argparse",
+  "import hashlib",
+  "import json",
+  "import os",
+  "import re",
+  "import subprocess",
+  "import sys",
+  "import time"
+ ],
+ "in_retained_unresolved_set": true,
+ "package": "custody-decision/scripts__reconcile_cohesion_cards",
+ "producer": "scripts/reconcile_cohesion_cards.py",
+ "required_review": [
+  "Read complete source and called mutation helpers; do not equate imports with delegation.",
+  "Account for every durable/temp/reclamation effect and negative/error path.",
+  "Establish destination authority independently of the writer.",
+  "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+ ],
+ "review_status": "NOT_REVIEWED",
+ "superseded": true,
+ "superseded_reason": "Producer left the census population when a str.replace false positive was repaired. The package is retained for provenance and must not be presented as actionable.",
+ "superseded_utc": "2026-11-05"
+}

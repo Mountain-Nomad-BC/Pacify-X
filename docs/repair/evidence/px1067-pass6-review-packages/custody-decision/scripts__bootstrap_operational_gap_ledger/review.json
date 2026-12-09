@@ -1,0 +1,60 @@
+{
+  "producer": "scripts/bootstrap_operational_gap_ledger.py",
+  "current_sha256": "8a54e6e46d60d3701deab87c4a1a7da6b679e73375e10bf8d0ae8398f170e102",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "8a54e6e46d60d3701deab87c4a1a7da6b679e73375e10bf8d0ae8398f170e102"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "from runtime.operational_gap_ledger import LEDGER_RELATIVE, append_events, blank_interaction_chain, read_snapshot",
+    "import json",
+    "import re"
+  ],
+  "candidate_calls": [
+    {
+      "line": 94,
+      "expression": "surface_id.replace(\"-\", \" \")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance",
+      "evidence"
+    ],
+    "producer": "scripts/bootstrap_operational_gap_ledger.py",
+    "unresolved_targets": [
+      {
+        "call": "surface_id.replace",
+        "line": 94,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "surface_id"
+      }
+    ],
+    "write_calls": [
+      [
+        94,
+        "surface_id.replace('-', ' ')"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__bootstrap_operational_gap_ledger",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

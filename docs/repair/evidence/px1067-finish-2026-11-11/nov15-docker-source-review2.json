@@ -1,0 +1,13 @@
+{
+  "source": "runtime/docker_model_runtime.py",
+  "source_sha256": "e46db46dda4fb0fbd8d6075577b83552517b6f8635a1bac94f9342e2965fec95",
+  "review_kind": "complete_source_plus_registered101102_delta",
+  "reviewer": "engineering-agent",
+  "owner_approval": false,
+  "source_pin_updated": false,
+  "status": "classification_correction_and_findings_pending",
+  "review": "Complete original source review plus registered101102/105 deltas. Raw-manifest identity now uses strict native id/reference schema, not arbitrary nested digests;58 focused and final hardware gate passed. Still a process/model/operator-pull/resource owner, not read-only probe. Raw subprocess capture/custody, boolean authority vs native effect admission, independent cleanup proof and durable cross-instance/restart ownership remain open; live Docker disabled, no actual Docker host commands.",
+  "delta": "nov15-docker-lease-review.json",
+  "supersedes": "nov15-docker-source-review.json",
+  "digest_delta_review": "nov15-docker-digest-review.json"
+}

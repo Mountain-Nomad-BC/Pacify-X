@@ -1,0 +1,24 @@
+"""What filesystem mutation does each delegation candidate actually have?"""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, ".")
+from runtime.effect_surface import discover_effect_surfaces
+
+root = Path(".").resolve()
+candidates = {
+    "scripts/build_artifact_reachability.py",
+    "scripts/build_cognitive_index.py",
+    "scripts/build_historical_external_references.py",
+    "scripts/build_provider_route_index.py",
+    "scripts/build_python_surface_ownership.py",
+    "scripts/build_registry_envelope_inventory.py",
+    "scripts/build_test_group_index.py",
+}
+for record in discover_effect_surfaces(root):
+    if record["path"] not in candidates:
+        continue
+    lines = (root / record["path"]).read_text(encoding="utf-8-sig").splitlines()
+    line = int(record["line"])
+    text = lines[line - 1].strip()[:90] if line <= len(lines) else "<oob>"
+    print(f'{record["path"]:52s} {line:5d} {record["call"]:12s} {record["effect"]:20s} | {text}')

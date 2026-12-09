@@ -1,0 +1,20 @@
+{
+  "schema_version": "px.producer-source-review/1.0",
+  "recorded_utc": "2026-11-21T05:09:46.4135625Z",
+  "path": "runtime/local_model_runtime.py",
+  "reviewer": "engineering-agent",
+  "review_kind": "exact_historical_differential",
+  "historical_revision": "9e4f7d2b2b85b46c3db666d837f0a959ad3b237b",
+  "historical_sha256": "8cb8312335262c5c2be04371e3e86ba10ef581fa80532cf4db46ea2cff115960",
+  "source_sha256": "5cedaf478b258bd8db6976bcff5629d3d9c17560316e3eef95db66ca29e483a7",
+  "change_summary": "Reviewed the complete 173-line addition and 7-line removal. The delta adds a per-resource owner lock and append-only pool-owner epochs; stale or unclosed epochs fail closed; explicit load, unload, stop, and recovery operations use the lock; native pool closure requires no active leases, explicit teardown input, and observed unloaded inventory. A failed closure publication leaves the durable epoch unresolved. Unknown router state is no longer treated as unloaded.",
+  "classification_assessment": "The current leased classification is consistent with the cooperative per-resource lock and durable owner-epoch fence. The supplied_authority and supplied_teardown_authority booleans are caller assertions, not independently authenticated authorization. This review does not establish production custody or deployment safety.",
+  "validation": {
+    "python": "3.14.10",
+    "command": "python -m pytest tests/test_local_model_runtime.py tests/test_model_pool.py -q",
+    "result": "52 passed"
+  },
+  "status": "differential_review_complete_owner_acceptance_pending",
+  "owner_approval": false,
+  "pin_updated": false
+}

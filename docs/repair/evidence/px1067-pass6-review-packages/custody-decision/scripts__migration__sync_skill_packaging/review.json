@@ -1,0 +1,78 @@
+{
+  "producer": "scripts/migration/sync_skill_packaging.py",
+  "current_sha256": "e4030b312339a5b4b87354f6a1f8bfdcc39f9502d0930879fbb5b13af7673476",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "e4030b312339a5b4b87354f6a1f8bfdcc39f9502d0930879fbb5b13af7673476"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from collections import defaultdict",
+    "from pathlib import Path",
+    "from typing import Mapping",
+    "from uuid import uuid4",
+    "import tomllib"
+  ],
+  "candidate_calls": [
+    {
+      "line": 142,
+      "expression": "prepared.write_text(rendered, encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 143,
+      "expression": "prepared.replace(PYPROJECT)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [
+      "CONFINED_REPOSITORY_ROOT_DESTINATION"
+    ],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance",
+      "evidence"
+    ],
+    "producer": "scripts/migration/sync_skill_packaging.py",
+    "unresolved_targets": [
+      {
+        "call": "prepared.write_text",
+        "line": 142,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "prepared"
+      },
+      {
+        "call": "prepared.replace",
+        "line": 143,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "prepared"
+      }
+    ],
+    "write_calls": [
+      [
+        142,
+        "prepared.write_text(rendered, encoding='utf-8', newline='\\n')"
+      ],
+      [
+        143,
+        "prepared.replace(PYPROJECT)"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__migration__sync_skill_packaging",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

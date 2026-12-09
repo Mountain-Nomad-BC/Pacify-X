@@ -1,0 +1,58 @@
+{
+  "recorded_utc": "2026-11-16T10:11:06.781126+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036751",
+  "operation": "historical_archive_custody_and_nonexecutable_reproduction_evidence",
+  "records": [
+    {
+      "source": "docs/repair/evidence/px1067-finish-2026-11-11/historical-receipt-original-directory.zip",
+      "destination": ".audit-handoff/nov16-final2-historical-receipt-custody/historical-receipt-original-directory.zip",
+      "sha256": "d86a90909ee0d588a631b387112220ffba3da909c67061dc7164124f2d680798",
+      "bytes": 369214,
+      "historical_all_nine_member_hashes_verified": true
+    },
+    {
+      "source": "docs/repair/evidence/px1067-finish-2026-11-11/nov16-independent-commission-reproduce-root-alias.py",
+      "destination": "docs/repair/evidence/px1067-finish-2026-11-11/nov16-independent-commission-reproduce-root-alias.source.txt",
+      "sha256": "559d6431e22543f48755bfecdee956aed5878a8831bae93e7cb13d4237f3601d",
+      "bytes": 2052,
+      "resource_id": "path-1363d0b239ab4d50b5d234b65283b02e"
+    },
+    {
+      "source": "docs/repair/evidence/px1067-finish-2026-11-11/nov16-independent-router-test_native_router_omission.py",
+      "destination": "docs/repair/evidence/px1067-finish-2026-11-11/nov16-independent-router-test_native_router_omission.source.txt",
+      "sha256": "0e064335a11d05fbf8d5fd0669cebd28e359a703a028cba8e82d0a4b4968f012",
+      "bytes": 3052,
+      "resource_id": "path-91cb0450a0ac450ab754f04605339cac"
+    },
+    {
+      "source": "docs/repair/evidence/px1067-finish-2026-11-11/nov16-independent-timeout-test_installed_owner_timeout_budget.py",
+      "destination": "docs/repair/evidence/px1067-finish-2026-11-11/nov16-independent-timeout-test_installed_owner_timeout_budget.source.txt",
+      "sha256": "1c97da57646f5a9f9cc06c1817f68d2eae379875b8a50290144f8db140db14ac",
+      "bytes": 1112,
+      "resource_id": "path-8511b47078a84455996b78954b9fd2da"
+    }
+  ],
+  "hard_delete": false,
+  "bytes_changed": false,
+  "policy_changed": false,
+  "two_full_snapshots_equal": true,
+  "immediate_pre_move_full_snapshot_equal": true,
+  "snapshots": [
+    {
+      "path": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-7fxij8eh\\source-evidence-full-tree-1.json",
+      "sha256": "ff795f5e46c3980af37a1db1e60f89ddfbca8622cd2a5a4fb65fc342cacabdc4",
+      "tree_sha256": "2b0520ebaee132e47341c14c354d169a8460775b218c1f12b5879ffc4ce75bac"
+    },
+    {
+      "path": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-7fxij8eh\\source-evidence-full-tree-2.json",
+      "sha256": "0343bb9a2ff53293ff08689970573e6647b580be22f0a011e2a0aee19393f9ff",
+      "tree_sha256": "2b0520ebaee132e47341c14c354d169a8460775b218c1f12b5879ffc4ce75bac"
+    },
+    {
+      "path": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-7fxij8eh\\source-evidence-full-tree-immediate-pre-move.json",
+      "sha256": "2caaef41ff3270056cf002e593b814934d5241a6a4365eaab4a1bb20347d9729",
+      "tree_sha256": "2b0520ebaee132e47341c14c354d169a8460775b218c1f12b5879ffc4ce75bac"
+    }
+  ],
+  "rollback": "Rename each exact retained text-evidence path back to its recorded original only if original is absent and current bytes match recorded SHA."
+}

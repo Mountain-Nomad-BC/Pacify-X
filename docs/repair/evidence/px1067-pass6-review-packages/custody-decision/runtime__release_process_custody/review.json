@@ -1,0 +1,89 @@
+{
+  "producer": "runtime/release_process_custody.py",
+  "current_sha256": "ee603c7c1245ce2196e96bf6eb3b42bf4c2815e57d2d7b37259e55b0a4e5c493",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "ee603c7c1245ce2196e96bf6eb3b42bf4c2815e57d2d7b37259e55b0a4e5c493"
+  },
+  "imports": [
+    "from .archive_io import reject_path_links",
+    "from .effect_intent import EffectIntentLedger",
+    "from .execution_context import ExecutionContext",
+    "from .gremlin.enrollment import enroll_supervised_process",
+    "from .gremlin.host_configuration import resolve_recovery_verifier_from_environment, load_configured_gremlin_runtime",
+    "from .isolated_sandbox import load_sandbox_policy",
+    "from .operational_gap_ledger import read_snapshot, guard_work_admission",
+    "from .process_supervisor import ProcessSupervisor",
+    "from .release_campaign import release_campaign_status",
+    "from .release_source_identity import capture_release_source_identity",
+    "from .resource_lifecycle import ResourceManager",
+    "from .scope_lease import ScopeLeaseStore",
+    "from .studio_authority import StudioAuthorityStore",
+    "from .studio_models import digest",
+    "from datetime import datetime, timedelta, timezone",
+    "from pathlib import Path",
+    "import hashlib, re",
+    "import os"
+  ],
+  "candidate_calls": [
+    {
+      "line": 126,
+      "expression": "config.log_dir.mkdir(parents=True,exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 127,
+      "expression": "log.open(\"x\",encoding=\"utf-8\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 127,
+      "expression": "stream.write(result.stdout.text+result.stderr.text)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [
+      "config.log_dir"
+    ],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance",
+      "evidence"
+    ],
+    "producer": "runtime/release_process_custody.py",
+    "unresolved_targets": [
+      {
+        "call": "log.open",
+        "line": 127,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "log"
+      }
+    ],
+    "write_calls": [
+      [
+        126,
+        "config.log_dir.mkdir(parents=True, exist_ok=True)"
+      ],
+      [
+        127,
+        "log.open('x', encoding='utf-8')"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/runtime__release_process_custody",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

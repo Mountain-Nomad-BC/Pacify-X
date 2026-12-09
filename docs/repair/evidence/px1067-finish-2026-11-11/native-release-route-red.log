@@ -1,0 +1,187 @@
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+____ test_current_stage_command_refuses_uncommissioned_host_before_effects ____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-2vmvtddb/pytest-of-Ben/pytest-0/test_current_stage_command_ref0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000169D7338590>
+
+    def test_current_stage_command_refuses_uncommissioned_host_before_effects(tmp_path, monkeypatch):
+        from dataclasses import replace
+        value = replace(fixture(tmp_path, "package"), identity_kind="standalone_current_campaign")
+        monkeypatch.delenv("PX_GREMLIN_RECOVERY_VERIFIER", raising=False)
+        before = {p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
+        def forbidden(*args, **kwargs):
+            pytest.fail("current release reached legacy unsupervised process launch")
+        monkeypatch.setattr("scripts.run_release_stage_owner.subprocess.Popen", forbidden)
+        with pytest.raises(PermissionError, match="commissioned Gremlin host verifier"):
+>           ProductionEffects().command(value, "package-build", ["node", "fixture.js"], timeout_seconds=60)
+
+tests\test_release_stage_owner.py:1119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\run_release_stage_owner.py:591: in command
+    process = subprocess.Popen(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = (['node', 'fixture.js'],)
+kwargs = {'cwd': WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-2vmvtddb/pytest-of-Ben/pytest-0/...-certification-20260905-final100-single-package-build.log' mode='x' encoding='utf-8'>, 'stderr': -2, 'text': True, ...}
+
+    def forbidden(*args, **kwargs):
+>       pytest.fail("current release reached legacy unsupervised process launch")
+E       Failed: current release reached legacy unsupervised process launch
+
+tests\test_release_stage_owner.py:1116: Failed
+______ test_current_stage_command_dispatches_exact_native_custody_owner _______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-2vmvtddb/pytest-of-Ben/pytest-0/test_current_stage_command_dis0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000169D72FFC10>
+
+    def test_current_stage_command_dispatches_exact_native_custody_owner(tmp_path, monkeypatch):
+        from dataclasses import replace
+        value = replace(fixture(tmp_path, "package"), identity_kind="standalone_current_campaign")
+        seen = []
+        expected = {"valid": True, "fixture_only": True}
+        def native(*args, **kwargs):
+            seen.append((args, kwargs))
+            return expected
+        monkeypatch.setattr("runtime.release_process_custody.run_release_command", native)
+>       result = ProductionEffects().command(value, "package-build", ["node", "fixture.js"], timeout_seconds=60)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_release_stage_owner.py:1133: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <scripts.run_release_stage_owner.ProductionEffects object at 0x00000169D72A4950>
+config = Config(root=WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-2vmvtddb/pytest-of-Ben/pytes...one, artifact_state='committed_legacy', artifact_type='vsix', artifact_build_owner='', install_state='observed_legacy')
+name = 'package-build', argv = ['node', 'fixture.js'], timeout_seconds = 60
+
+    def command(
+        self,
+        config: Config,
+        name: str,
+        argv: list[str],
+        *,
+        timeout_seconds: int,
+    ) -> dict[str, Any]:
+        config.log_dir.mkdir(parents=True, exist_ok=True)
+        log = config.log_dir / f"{config.candidate_id}-{name}.log"
+        with log.open("x", encoding="utf-8", newline="\n") as stream:
+            process = subprocess.Popen(
+                argv,
+                cwd=config.root,
+                stdout=stream,
+                stderr=subprocess.STDOUT,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                shell=False,
+                start_new_session=os.name != "nt",
+                env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"},
+            )
+            try:
+                returncode = process.wait(timeout=timeout_seconds)
+            except subprocess.TimeoutExpired as error:
+                if os.name == "nt":
+                    cleanup = subprocess.run(
+                        ["taskkill", "/PID", str(process.pid), "/T", "/F"],
+                        capture_output=True,
+                        text=True,
+                        encoding="utf-8",
+                        errors="replace",
+                        shell=False,
+                        check=False,
+                        timeout=30,
+                    )
+                    if cleanup.returncode not in {0, 128} and process.poll() is None:
+                        raise OwnerBlocked(
+                            f"{name} timed out and its process tree did not close"
+                        ) from error
+                else:
+                    os.killpg(process.pid, signal.SIGTERM)
+                try:
+                    process.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    if os.name == "nt":
+                        subprocess.run(
+                            ["taskkill", "/PID", str(process.pid), "/T", "/F"],
+                            capture_output=True,
+                            shell=False,
+                            check=False,
+                            timeout=30,
+                        )
+                    else:
+                        os.killpg(process.pid, signal.SIGKILL)
+                    process.wait(timeout=10)
+                raise OwnerBlocked(
+                    f"{name} timed out after {timeout_seconds} seconds"
+                ) from error
+        if returncode:
+>           raise OwnerBlocked(f"{name} exited {returncode}")
+E           scripts.run_release_stage_owner.OwnerBlocked: package-build exited 1
+
+scripts\run_release_stage_owner.py:641: OwnerBlocked
+______ test_environment_recovery_binding_rejects_unbound_verifier_class _______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000169D6B708D0>
+
+    def test_environment_recovery_binding_rejects_unbound_verifier_class(monkeypatch):
+        from runtime.gremlin.host_configuration import resolve_recovery_verifier_from_environment
+        monkeypatch.setenv("PX_GREMLIN_RECOVERY_VERIFIER", "runtime.gremlin.recovery_verifier_console:ConsoleHumanApprovalVerifier")
+>       with pytest.raises(ValueError, match="instance"):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_gremlin_host_configuration.py:41: Failed
+_________ test_console_recovery_adapter_is_a_bound_explicit_instance __________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000169D6B725D0>
+
+    def test_console_recovery_adapter_is_a_bound_explicit_instance(monkeypatch):
+        from runtime.gremlin.host_configuration import resolve_recovery_verifier_from_environment
+        from runtime.gremlin.recovery_verifier_console import ConsoleHumanApprovalVerifier
+        import inspect
+        monkeypatch.setenv("PX_GREMLIN_RECOVERY_VERIFIER", "runtime.gremlin.recovery_verifier_console:console_human_approval_verifier")
+>       adapter = resolve_recovery_verifier_from_environment()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_gremlin_host_configuration.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def resolve_recovery_verifier_from_environment():
+        """Resolve the host-supplied independent recovery verifier adapter.
+    
+        Gremlin composition refuses to sign containment without an independent
+        recovery verifier. The host supplies the concrete adapter module through an
+        admitted environment binding (``module:attribute``); a local token, a JSON
+        blob, or a synthetic callable is never an independent human authenticator.
+        An absent binding is an explicit unavailable state, not a substituted one.
+        """
+        import importlib
+        import os as _os
+        specification = _os.environ.get(RECOVERY_VERIFIER_ENVIRONMENT, "")
+        if not specification.strip():
+            return None
+        module_name, separator, attribute = specification.partition(":")
+        if (
+            not separator
+            or not module_name.strip()
+            or not attribute.strip()
+        ):
+            raise ValueError(
+                RECOVERY_VERIFIER_ENVIRONMENT + " must bind 'module:attribute'"
+            )
+        adapter = getattr(
+            importlib.import_module(module_name.strip()), attribute.strip(), None
+        )
+        if adapter is None or not callable(getattr(adapter, "verify", None)):
+>           raise ValueError(
+                "the bound recovery verifier has no concrete verify operation"
+            )
+E           ValueError: the bound recovery verifier has no concrete verify operation
+
+runtime\gremlin\host_configuration.py:47: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_release_stage_owner.py::test_current_stage_command_refuses_uncommissioned_host_before_effects
+FAILED tests/test_release_stage_owner.py::test_current_stage_command_dispatches_exact_native_custody_owner
+FAILED tests/test_gremlin_host_configuration.py::test_environment_recovery_binding_rejects_unbound_verifier_class
+FAILED tests/test_gremlin_host_configuration.py::test_console_recovery_adapter_is_a_bound_explicit_instance
+4 failed in 0.65s
+

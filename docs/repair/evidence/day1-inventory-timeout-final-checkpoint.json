@@ -1,0 +1,55 @@
+{
+  "commit": "fa97c1c030451801f35f34c9b8b7884aebb7126e",
+  "events": [
+    {
+      "schema_version": "px.operational-gap-ledger-event/1.0",
+      "sequence": 36313,
+      "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036313",
+      "event_type": "work_checkpoint",
+      "timestamp": "2026-10-29T13:41:17.583184Z",
+      "actor": "codex",
+      "previous_event_sha256": "d36093f86d1c8100442152f8bc7df2cdfbbcdd6f575154acbaa4efc7c2bc0bad",
+      "payload": {
+        "active_gap_id": "PX-OS-1067",
+        "evidence": [
+          {
+            "artifact_sha256": "10414d61f4be8a2e1d8d55fc0cbb824d6d86aac7950a076d36c825ea031262c8",
+            "artifact_size": 12454,
+            "claim": "One requested follow-up completed in fa97c1c030451801f35f34c9b8b7884aebb7126e: diagnostic Git calls timeout30; causal scanner red then green, injected timeout propagation and real Git success; governed source-inventory25pass. Three raw evidence hashes verified. All owned runs closed; inherited work retained, no generated refresh or release claim.",
+            "reference": "docs/repair/REV1XX_DAY1_GOVERNANCE_REPAIR_HANDOFF_2026-10-29.md"
+          }
+        ],
+        "learned": "One requested follow-up completed in fa97c1c030451801f35f34c9b8b7884aebb7126e: diagnostic Git calls timeout30; causal scanner red then green, injected timeout propagation and real Git success; governed source-inventory25pass. Three raw evidence hashes verified. All owned runs closed; inherited work retained, no generated refresh or release claim.",
+        "newly_discovered_gap_ids": [],
+        "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+        "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036311",
+        "unresolved_branch_gap_ids": []
+      },
+      "event_sha256": "82fb45e270a8b51ae2d3d5683777eb3241d762db590fc9e574e04cb984210613"
+    },
+    {
+      "schema_version": "px.operational-gap-ledger-event/1.0",
+      "sequence": 36314,
+      "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036314",
+      "event_type": "work_session_closed",
+      "timestamp": "2026-10-29T13:41:18.142557Z",
+      "actor": "codex",
+      "previous_event_sha256": "82fb45e270a8b51ae2d3d5683777eb3241d762db590fc9e574e04cb984210613",
+      "payload": {
+        "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036312",
+        "evidence": [
+          {
+            "artifact_sha256": "10414d61f4be8a2e1d8d55fc0cbb824d6d86aac7950a076d36c825ea031262c8",
+            "artifact_size": 12454,
+            "claim": "One requested follow-up completed in fa97c1c030451801f35f34c9b8b7884aebb7126e: diagnostic Git calls timeout30; causal scanner red then green, injected timeout propagation and real Git success; governed source-inventory25pass. Three raw evidence hashes verified. All owned runs closed; inherited work retained, no generated refresh or release claim.",
+            "reference": "docs/repair/REV1XX_DAY1_GOVERNANCE_REPAIR_HANDOFF_2026-10-29.md"
+          }
+        ],
+        "gap_id": "PX-OS-1067",
+        "outcome": "completed",
+        "session_id": "day1-inventory-timeout-20261029"
+      },
+      "event_sha256": "cde0fccb8ce27f41994737eeea2bb702982cac56ed474a19c7555071676ee8bb"
+    }
+  ]
+}

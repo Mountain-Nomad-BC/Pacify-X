@@ -1,0 +1,120 @@
+{
+  "schema_version": "px.causal-repair-review/1.0",
+  "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000037097",
+  "problem": "Actual Windows reboot18->19 interrupted p sections; no owner survived to publish Job-zero proof. Same-boot absence alone remains insufficient.",
+  "implementation": "Native resource owner emits distinct signed physical-process-tree-closure/2.0 proof only for strict same-host increasing Windows boot; reader rechecks observed/current boot and exact custody identity. Existing Job-zero/1.0 contract preserved. No process killed/adopted and no execution authority granted.",
+  "source_sha256": {
+    "runtime/resource_lifecycle.py": "61a94c8ca71dac8bf509caafc900463c7cace74da7188ff82958f255400e0bea",
+    "tests/test_scope_quarantine.py": "fd3160b6e0350f93bd4e186de040d5ba7483221df31658e1e925557cbdd25bdc"
+  },
+  "tests": {
+    "result": ".tmp/093q-reboot-final-tests.json",
+    "sha256": "c8852db2b7de242684819983d9a73202b669047f8cf418717c8e959480d0631d",
+    "stdout": "..................................................                       [100%]\r\n50 passed in 14.32s\r\n",
+    "native_tree_closed": true,
+    "workspace_reclaimed": true
+  },
+  "actual_native_transition_proof": {
+    "authority_granted": false,
+    "closure_method": "native-windows-boot-transition",
+    "identity": {
+      "creator": "native-release-owner",
+      "host_boot_generation": "windows:desktop-8jv854d:18",
+      "job_object_id": "871433870dcf4023872fbc010685830f",
+      "lane_id": "sections-studio-memory-graph",
+      "manager_state_path": ".agentic_engineering_os_px/runtime-core/release/processes/61d0c41a90ff9f2b87f3114a7cace41869d820d74f2c394f04fcdb464bd43301/resources.json",
+      "pid": 9812,
+      "process_identity": "process-start:f8cd1d944e453af204c298bb153e8a9b0652606e4c6b5e300b3d03207623d173",
+      "project_id": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X",
+      "resource_id": "process-59b4ed16c4594044b8388e870441d7a2",
+      "resource_type": "process",
+      "run_id": "release-command-61d0c41a90ff9f2b87f3114a7cace41869d820d74f2c394f04fcdb464bd43301"
+    },
+    "observed_boot_generation": "windows:desktop-8jv854d:19",
+    "receipt_sha256": "69a0da446b0d0856114b0aff8dfefb9e7b0882e05dc94019a9e052217cc02e1d",
+    "schema_version": "px.physical-process-tree-closure/2.0",
+    "verified_utc": "2026-11-27T22:33:53.720785+00:00"
+  },
+  "actual_settlement": ".tmp/093q-p-interruption-settlement.json",
+  "actual_native_receipts": {
+    "outer_process": {
+      "cleanup_id": "cleanup-6c7f98a158214cd7a43d9b10125b319f",
+      "project_id": "pacify-x",
+      "run_id": "pacify-x-private-20261122-093p",
+      "lane_id": "sections-01",
+      "start_time": "2026-11-27T22:33:56.329632+00:00",
+      "end_time": "2026-11-27T22:33:56.865866+00:00",
+      "reason": "persisted_owned_process_absence_reconciliation",
+      "validated_roots": [],
+      "workers": 1,
+      "priority_mode": "identity_conservative_process_reconciliation",
+      "resources_considered": 1,
+      "resources_reclaimed": 1,
+      "resources_skipped": 0,
+      "resources_failed": 0,
+      "files_removed": 0,
+      "directories_removed": 0,
+      "bytes_reclaimed": 0,
+      "retained_artifacts": [],
+      "promoted_artifacts": [],
+      "links_encountered": 0,
+      "orphan_processes_reaped": 0,
+      "errors": [],
+      "remaining_owned_ephemeral_resources": 13,
+      "dry_run": false
+    },
+    "published_receipt_preparation": {
+      "cleanup_id": "cleanup-47fc5fc90131449f8808ec0e269fcf8b",
+      "project_id": "verification",
+      "run_id": "receipt-7dc2c392ae7a4ddfa2dfef7a87d6e177",
+      "lane_id": "verification-receipt",
+      "start_time": "2026-11-27T22:33:58.490201+00:00",
+      "end_time": "2026-11-27T22:34:00.055202+00:00",
+      "reason": "published_verification_receipt_recovered_after_host_reboot",
+      "validated_roots": [
+        "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.agentic_engineering_os_px\\test-evidence\\section-chunks\\studio-memory-graph"
+      ],
+      "workers": 1,
+      "priority_mode": "conservative_sequential",
+      "resources_considered": 1,
+      "resources_reclaimed": 1,
+      "resources_skipped": 0,
+      "resources_failed": 0,
+      "files_removed": 0,
+      "directories_removed": 0,
+      "bytes_reclaimed": 0,
+      "retained_artifacts": [],
+      "promoted_artifacts": [],
+      "links_encountered": 0,
+      "orphan_processes_reaped": 0,
+      "errors": [],
+      "remaining_owned_ephemeral_resources": 12,
+      "dry_run": false
+    },
+    "rewind": {
+      "schema_version": "px.failed-release-campaign-repair-rewind/1.0",
+      "campaign_id": "pacify-x-private-20261122-093p",
+      "failed_stage": "sections",
+      "prior_phase": "revision_reconciled",
+      "phase": "repair_frozen",
+      "valid": true
+    },
+    "resource_status": {
+      "valid": true,
+      "resource_count": 7644,
+      "classifications": {
+        "protected": 0,
+        "evidence": 0,
+        "quarantine": 0,
+        "ephemeral": 7644,
+        "unknown": 0
+      },
+      "active_processes": 0,
+      "active_paths": 0,
+      "reclaimable_paths": 0,
+      "cleanup_pending": 0,
+      "cleanup_failures": 0
+    }
+  },
+  "review": "No new output destination; proof stays in existing native process-tree-closures namespace, signed by existing native authority. Schema-specific verification rejects missing/same/older/foreign host, tampering and rollback; no Job-zero claim fabricated."
+}

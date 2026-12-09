@@ -1,0 +1,78 @@
+{
+  "producer": "scripts/build_typed_operational_surface_inventory.py",
+  "current_sha256": "0a27814ea062236124f33080f37f228b852a69cac01fd15d3dc5d0cd8ac7637a",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "0a27814ea062236124f33080f37f228b852a69cac01fd15d3dc5d0cd8ac7637a"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "import argparse",
+    "import hashlib",
+    "import json",
+    "import re"
+  ],
+  "candidate_calls": [
+    {
+      "line": 349,
+      "expression": "surface_id.replace(\"-\", \" \")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 389,
+      "expression": "target.write_bytes(encoded)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [
+      "UNRESOLVED_RELATIVE_TO_PROCESS_CWD"
+    ],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance",
+      "evidence"
+    ],
+    "producer": "scripts/build_typed_operational_surface_inventory.py",
+    "unresolved_targets": [
+      {
+        "call": "target.write_bytes",
+        "line": 389,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "target"
+      },
+      {
+        "call": "surface_id.replace",
+        "line": 349,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "surface_id"
+      }
+    ],
+    "write_calls": [
+      [
+        389,
+        "target.write_bytes(encoded)"
+      ],
+      [
+        349,
+        "surface_id.replace('-', ' ')"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__build_typed_operational_surface_inventory",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

@@ -1,0 +1,64 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+______ test_current_realization_build_install_and_authenticated_readback ______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-rg7eh5mp/pytest-of-Ben/pytest-0/test_current_realization_build0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002AC92391B90>
+
+    def test_current_realization_build_install_and_authenticated_readback(tmp_path, monkeypatch):
+        from types import SimpleNamespace
+        from runtime.release_process_custody import require_release_admission
+        from scripts import run_release_candidate as driver
+        from scripts.run_release_stage_owner import private_installation_root, observe_completed_stages
+>       stage, automation, path, effects, calls, authority, gap = _current_realization_fixture(tmp_path, monkeypatch)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_release_stage_owner.py:1293: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_release_stage_owner.py:1223: in _current_realization_fixture
+    phase('revision_reconciled'); apply_release_identity(root,source_freeze_reference=ref)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-rg7eh5mp/pytest-of-Ben/pytest-0/test_current_realization_build0/project')
+source_freeze_reference = {'path': 'registry/source-freeze/current-campaign/b245a60d0c17d86140fce6306d8dffecee0060dbdbadf0a067f07f4b61c0edd7/rec...b2c41840697234b5a9f7ae1ee657b2ffd6.json', 'sha256': '0611fa280c4b74c491bffd458b7922ce6351c0b0d0eef99bd6b66d86381ae158'}
+
+    def apply_release_identity(root: Path, *, source_freeze_reference: dict | None = None) -> dict[str, Any]:
+        """Apply exactly one source identity to the already-cleared campaign."""
+    
+        root = root.resolve(strict=True)
+        repair = _repair_campaign(root)
+        if (
+            repair.get("phase") != "revision_reconciled"
+            or repair.get("intake_open") is not False
+            or repair.get("unresolved") != []
+        ):
+            raise ReleaseCampaignBlocked(
+                "release identity apply requires one reconciled, zero-unresolved revision"
+            )
+        path = root / release_state_relative(root)
+        value = _validate(json.loads(path.read_text(encoding="utf-8")))
+        if value.get("repair_campaign_id") != repair["campaign_id"]:
+            raise ReleaseCampaignBlocked("cleared identity belongs to another repair campaign")
+        if value["state"] != "cleared" or value["apply_count"] != 0:
+            raise ReleaseCampaignBlocked("release identity was already applied")
+        from .release_source_identity import current_campaign
+        final_reference = None
+        if current_campaign(root):
+            from .release_repository_context import verify_source_anchor
+            final_reference = verify_source_anchor(root, source_freeze_reference, require_live=True)["reference"]
+        elif source_freeze_reference is not None:
+            raise ReleaseCampaignBlocked("standalone source reference requires current owner campaign")
+        classification = classify_tree(root)
+        if not classification["valid"] or not classification["product_valid"]:
+>           raise ReleaseCampaignBlocked(
+                "release source classification failed: "
+                + "; ".join(classification["errors"][:8])
+            )
+E           runtime.release_campaign.ReleaseCampaignBlocked: release source classification failed: unclassified release artifact: .agentic_engineering_os_px/processing-order/current-campaigns/2d5ece8477bdbecf74e4dbb6863dc1f4a71082eef7da8e0b4e49d35695f9a19b/release-identity.json; unclassified release artifact: .agentic_engineering_os_px/processing-order/repair-campaign.json
+
+runtime\release_campaign.py:393: ReleaseCampaignBlocked
+=========================== short test summary info ===========================
+FAILED tests/test_release_stage_owner.py::test_current_realization_build_install_and_authenticated_readback
+1 failed, 54 deselected in 2.12s
+

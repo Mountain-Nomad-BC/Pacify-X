@@ -1,0 +1,26 @@
+{
+  "method": "Reachable --all history, exact original path, raw blob SHA256; CRLF-only variants separately labeled. No approval or registry changed.",
+  "limits": {
+    "git_command_timeout_seconds": 90,
+    "object_budget": 50000,
+    "blob_byte_budget": 134217728
+  },
+  "head": "a4bddfdeec0e0d47a95546ebf1aba443e58be96b",
+  "review_table_sha256": "b18c1a319984c63f4b9bbc20b6e0e5c1ce05528d52616332a916eb2cf20c9cf7",
+  "review_table_history": [
+    "f7e8fd940215a1f61b72e47d2ddcadf933d2e10b Checkpoint unfinished repair integration and causal operating evidence",
+    "9e4f7d2b2b85b46c3db666d837f0a959ad3b237b Integrate Rev1xx source and document Day 1 rollout repairs"
+  ],
+  "reviewed_entries": 392,
+  "mismatched_or_missing": 114,
+  "reachable_blobs_checked": 604,
+  "reachable_blob_bytes": 27191661,
+  "historical_exact_path_matches": 25,
+  "current_lf_matches": 5,
+  "limitations": [
+    "Reachability is not review authenticity or approval validity.",
+    "Unreachable objects, filesystem archives, renamed paths, and alternate repositories not searched.",
+    "Mirror byte equality does not prove generated status or permit retirement."
+  ]
+}
+

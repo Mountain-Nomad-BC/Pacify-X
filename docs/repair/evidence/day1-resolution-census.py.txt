@@ -1,0 +1,23 @@
+"""Live census for the resolution brief. Prints one line; no files are written."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, ".")
+from runtime.effect_surface import discover_effect_surfaces, validate_effect_surfaces
+from runtime.mutating_producer_registry import build_registry
+from runtime.structural_integrity import audit_structural_integrity
+
+root = Path(".").resolve()
+built = build_registry(root)
+gate = validate_effect_surfaces(root)
+structural = audit_structural_integrity(root)
+print(
+    "producers", len(built["producers"]) + len(built["unclassified"]),
+    "resolved", len(built["producers"]),
+    "unresolved", len(built["unclassified"]),
+    "records", len(discover_effect_surfaces(root)),
+    "gate_errors", len(gate["errors"]),
+    "structural_errors", len(structural["errors"]),
+    "structural_items_failed",
+    sum(1 for item in structural["audit_items"].values() if not item["passed"]),
+)

@@ -1,0 +1,442 @@
+{
+ "proven": [
+  "runtime/recovery.py",
+  "scripts/validate_certification_pipeline.py"
+ ],
+ "refuted": [
+  "runtime/agent_fleet_controls.py",
+  "runtime/agent_runtime.py",
+  "runtime/airllm_runtime.py",
+  "runtime/capability_routing.py",
+  "runtime/capability_scheduler.py",
+  "runtime/cli.py",
+  "runtime/cognitive_assurance.py",
+  "runtime/completion_controls.py",
+  "runtime/coverage_assurance.py",
+  "runtime/event_ledger.py",
+  "runtime/evidence_custody.py",
+  "runtime/execution_placement.py",
+  "runtime/gremlin/admin.py",
+  "runtime/isolated_sandbox.py",
+  "runtime/knowledge_foundry.py",
+  "runtime/knowledge_refinery.py",
+  "runtime/librarian_answer.py",
+  "runtime/member_execution.py",
+  "runtime/memory_broker.py",
+  "runtime/memory_intelligence.py",
+  "runtime/memory_vault.py",
+  "runtime/model_protocol_translate.py",
+  "runtime/nsai_knowledge.py",
+  "runtime/operational_event_bus.py",
+  "runtime/operational_gap_ledger.py",
+  "runtime/personal_record_store.py",
+  "runtime/plan_registry.py",
+  "runtime/process_supervisor.py",
+  "runtime/project_control_plane.py",
+  "runtime/project_intelligence.py",
+  "runtime/project_revision_succession.py",
+  "runtime/provider_certification.py",
+  "runtime/provider_gateway.py",
+  "runtime/release_artifacts.py",
+  "runtime/release_campaign.py",
+  "runtime/release_certification.py",
+  "runtime/release_preflight.py",
+  "runtime/release_repository_context.py",
+  "runtime/remote_service_protocols.py",
+  "runtime/retrieval_generation.py",
+  "runtime/secure_publish.py",
+  "runtime/semantic_entity.py",
+  "runtime/semantic_prefreeze_census.py",
+  "runtime/semantic_surfaces.py",
+  "runtime/session_context_guard.py",
+  "runtime/skill_studio.py",
+  "runtime/source_boundary.py",
+  "runtime/source_freeze.py",
+  "runtime/studio_models.py",
+  "runtime/studio_worker_launch.py",
+  "runtime/test_profiles.py",
+  "runtime/test_runner.py",
+  "runtime/tie_experience.py",
+  "runtime/tool_intake.py",
+  "runtime/transcript_analysis.py",
+  "runtime/trusted_evidence.py",
+  "runtime/usage_memory.py",
+  "runtime/verification_inputs.py",
+  "runtime/vscode_model_bridge.py",
+  "runtime/workflow_studio.py",
+  "runtime/workspace_manager.py",
+  "runtime/world_state.py",
+  "runtime/yaml_subject_files.py",
+  "scripts/archive_project_map_history.py",
+  "scripts/benchmark_local_models.py",
+  "scripts/bootstrap_usage_memory.py",
+  "scripts/certify_local_model_profiles.py",
+  "scripts/clean_source_export.py",
+  "scripts/close_out_gap_dispositions.py",
+  "scripts/inventory_repair_reconciliation.py",
+  "scripts/pre_candidate_hygiene.py",
+  "scripts/probe_native_job_containment.py",
+  "scripts/record_custody_correction.py",
+  "scripts/record_gap_0008_provenance.py",
+  "scripts/record_gap_completion_evidence.py",
+  "scripts/record_gap_completion_evidence_2.py",
+  "scripts/record_gap_dispositions.py",
+  "scripts/regenerate_projections.py",
+  "scripts/rollout/compare_trees.py",
+  "scripts/rollout/integration_plan.py",
+  "scripts/run_installed_operational_owner.py",
+  "scripts/run_release_candidate.py",
+  "scripts/run_release_stage_owner.py",
+  "scripts/split_gap_0010.py",
+  "scripts/verify_release_publication.py"
+ ],
+ "undecidable": {
+  "runtime/agent_fleet_controls.py": [
+   "self.root in register_session",
+   "self.root in reconstruct_session"
+  ],
+  "runtime/agent_handoff.py": [
+   "handle write"
+  ],
+  "runtime/agent_runtime.py": [
+   "prepared_root in _create_candidate_locked",
+   "task_root in _execute_session"
+  ],
+  "runtime/airllm_runtime.py": [
+   "opener in _http_ready"
+  ],
+  "runtime/capability_routing.py": [
+   "item in normalize_task"
+  ],
+  "runtime/capability_scheduler.py": [
+   "task.deadline in score"
+  ],
+  "runtime/cli.py": [
+   "config_path.parent in _gremlin_command",
+   "allowed_root in main"
+  ],
+  "runtime/cognitive_assurance.py": [
+   "path.parent in record",
+   "path in record"
+  ],
+  "runtime/completion_controls.py": [
+   "datetime.min in query_bitemporal_facts",
+   "datetime.max in query_bitemporal_facts"
+  ],
+  "runtime/contracts.py": [
+   "call not resolvable",
+   "call not resolvable"
+  ],
+  "runtime/coverage_assurance.py": [
+   "path in _evaluate_coverage_images"
+  ],
+  "runtime/event_ledger.py": [
+   "anchors in _publish_head",
+   "head_path.parent in _publish_head"
+  ],
+  "runtime/evidence_custody.py": [
+   "bundle in build_evidence_custody",
+   "prepared in reconstruct_evidence_custody"
+  ],
+  "runtime/execution_placement.py": [
+   "prepared in _write",
+   "os in _write"
+  ],
+  "runtime/gremlin/admin.py": [
+   "authorization in sign_admin_authorization",
+   "self.expires_at_utc in is_expired"
+  ],
+  "runtime/gremlin/containment.py": [
+   "handle write",
+   "handle write"
+  ],
+  "runtime/gremlin/recovery_verifier_console.py": [
+   "handle write"
+  ],
+  "runtime/isolated_sandbox.py": [
+   "target in load_sandbox_policy"
+  ],
+  "runtime/knowledge_foundry.py": [
+   "directory in materialize_candidate_bundle",
+   "path.parent in materialize_candidate_bundle"
+  ],
+  "runtime/knowledge_refinery.py": [
+   "target.parent in stage_merge_plan",
+   "target in stage_merge_plan"
+  ],
+  "runtime/librarian_answer.py": [
+   "right in _specific_match_terms"
+  ],
+  "runtime/llama_cpp_capabilities.py": [
+   "call not resolvable",
+   "call not resolvable"
+  ],
+  "runtime/member_execution.py": [
+   "execution_context.deadline_utc in member_executor"
+  ],
+  "runtime/memory_broker.py": [
+   "value in _aware_utc"
+  ],
+  "runtime/memory_intelligence.py": [
+   "completed.parent in flush",
+   "os in flush"
+  ],
+  "runtime/memory_vault.py": [
+   "os in _write_replace",
+   "temporary in _write_replace"
+  ],
+  "runtime/model_protocol_translate.py": [
+   "text in iter_sse_frames"
+  ],
+  "runtime/nsai_knowledge.py": [
+   "value in _safe_source_path"
+  ],
+  "runtime/operational_event_bus.py": [
+   "self.root in _read_publication",
+   "self.root in _publish_with_projection"
+  ],
+  "runtime/operational_gap_ledger.py": [
+   "lock.parent in read_events",
+   "target.parent in _write_snapshot_unlocked"
+  ],
+  "runtime/personal_record_store.py": [
+   "parent in _publish",
+   "target.parent in _publish"
+  ],
+  "runtime/plan_registry.py": [
+   "directory in admit_current_requirement_trace",
+   "target.parent in admit_card_manifest"
+  ],
+  "runtime/process_supervisor.py": [
+   "path.parent in _receipt",
+   "os in _receipt"
+  ],
+  "runtime/project_control_plane.py": [
+   "os in _fsync_directory",
+   "shutil in import_transfer"
+  ],
+  "runtime/project_intelligence.py": [
+   "control in _build_project_map_direct",
+   "stage_root in _build_project_map_direct"
+  ],
+  "runtime/project_revision_succession.py": [
+   "value in _timestamp",
+   "allowed in verify_owner_authorization"
+  ],
+  "runtime/provider_certification.py": [
+   "config in run_provider_isolation_suite",
+   "evidence_root in run_provider_isolation_suite"
+  ],
+  "runtime/provider_gateway.py": [
+   "self._opener in invoke",
+   "self._opener in invoke"
+  ],
+  "runtime/release_artifacts.py": [
+   "path in acquire",
+   "output.parent in materialize_release_source"
+  ],
+  "runtime/release_campaign.py": [
+   "os in _write",
+   "archive_path.parent in supersede_invalid_release_identity"
+  ],
+  "runtime/release_certification.py": [
+   "prepared in _compact_coverage_contexts",
+   "os in _compact_coverage_contexts"
+  ],
+  "runtime/release_preflight.py": [
+   "prepared in _atomic_json",
+   "allowed in run_preflight"
+  ],
+  "runtime/release_repository_context.py": [
+   "archive in verify_source_anchor",
+   "bundle in verify_source_anchor"
+  ],
+  "runtime/remote_provider_profiles.py": [
+   "call not resolvable"
+  ],
+  "runtime/remote_service_protocols.py": [
+   "endpoint in service_endpoint"
+  ],
+  "runtime/retrieval_generation.py": [
+   "prepared in _atomic_json",
+   "os in _atomic_json"
+  ],
+  "runtime/secure_publish.py": [
+   "os in _posix_parent",
+   "os in atomic_write_stream"
+  ],
+  "runtime/semantic_entity.py": [
+   "target.parent in publish_registry",
+   "record in transition"
+  ],
+  "runtime/semantic_prefreeze_census.py": [
+   "entity.source_path in classify_subject"
+  ],
+  "runtime/semantic_surfaces.py": [
+   "path in collect_corpus_snapshot",
+   "path in collect_corpus_snapshot"
+  ],
+  "runtime/session_context_guard.py": [
+   "current in advance"
+  ],
+  "runtime/skill_studio.py": [
+   "os in _read_bounded_regular_file",
+   "os in _fsync_directory"
+  ],
+  "runtime/source_boundary.py": [
+   "target.parent in write_boundary",
+   "relative in agent_experience_directories"
+  ],
+  "runtime/source_freeze.py": [
+   "archive_path.parent in freeze_source",
+   "target.parent in freeze_source"
+  ],
+  "runtime/studio_api.py": [
+   "handle write",
+   "handle write"
+  ],
+  "runtime/studio_models.py": [
+   "prepared in write_json_atomic",
+   "os in write_json_atomic"
+  ],
+  "runtime/studio_worker_launch.py": [
+   "request_root in launch_studio_worker"
+  ],
+  "runtime/test_profiles.py": [
+   "path.parent in initialize_project_repair_campaign",
+   "os in initialize_project_repair_campaign"
+  ],
+  "runtime/test_runner.py": [
+   "process_temp_path in run_test_command",
+   "pytest_path in run_test_command"
+  ],
+  "runtime/tie_experience.py": [
+   "staging_root in _publish_migration_receipt",
+   "target.parent in _publish_migration_receipt"
+  ],
+  "runtime/tool_intake.py": [
+   "target_root in record_tool_intake",
+   "relative in _inventory"
+  ],
+  "runtime/transcript_analysis.py": [
+   "target.parent in ingest_transcripts",
+   "stage in ingest_transcripts"
+  ],
+  "runtime/trusted_evidence.py": [
+   "payload in sign_evidence_record",
+   "captured_signature in _verify_signature"
+  ],
+  "runtime/usage_memory.py": [
+   "workspace_root in _publish_stats",
+   "memory in _mutate_memory"
+  ],
+  "runtime/verification_inputs.py": [
+   "value in _pattern"
+  ],
+  "runtime/vscode_model_bridge.py": [
+   "state in _gateway",
+   "state_root in set_sandbox_mode"
+  ],
+  "runtime/workflow_studio.py": [
+   "prepared_root in _save_revision_locked",
+   "task_root in _run_node_attempt_inner"
+  ],
+  "runtime/workspace_manager.py": [
+   "os in _snapshot_and_replace",
+   "os in _replace_text_control"
+  ],
+  "runtime/world_state.py": [
+   "prepared in write_world_state",
+   "os in write_world_state"
+  ],
+  "runtime/yaml_subject_files.py": [
+   "manifest_dir in ensure_yaml_subject_files",
+   "subject_root in ensure_yaml_subject_files"
+  ],
+  "scripts/archive_project_map_history.py": [
+   "os in _write_archive",
+   "temporary in _write_archive"
+  ],
+  "scripts/benchmark_local_models.py": [
+   "temporary in _write_json_atomic",
+   "os in _write_json_atomic"
+  ],
+  "scripts/bootstrap_usage_memory.py": [
+   "normalized in registry_subjects",
+   "base in bootstrap"
+  ],
+  "scripts/build_release_successor_configs.py": [
+   "call not resolvable",
+   "call not resolvable"
+  ],
+  "scripts/certify_local_model_profiles.py": [
+   "temporary in _write_json_atomic",
+   "os in _write_json_atomic"
+  ],
+  "scripts/clean_source_export.py": [
+   "target.parent in _rebuild_candidate_projections_unlocked",
+   "target in _rebuild_candidate_projections_unlocked"
+  ],
+  "scripts/close_out_gap_dispositions.py": [
+   "path in main"
+  ],
+  "scripts/inventory_repair_reconciliation.py": [
+   "options.output in main",
+   "right in inventory"
+  ],
+  "scripts/pre_candidate_hygiene.py": [
+   "os in _atomic_json",
+   "temporary in _atomic_json"
+  ],
+  "scripts/probe_native_job_containment.py": [
+   "owned in run_probe",
+   "child in run_probe"
+  ],
+  "scripts/record_custody_correction.py": [
+   "target in main",
+   "path in main"
+  ],
+  "scripts/record_gap_0008_provenance.py": [
+   "path in main"
+  ],
+  "scripts/record_gap_completion_evidence.py": [
+   "path in main"
+  ],
+  "scripts/record_gap_completion_evidence_2.py": [
+   "path in main"
+  ],
+  "scripts/record_gap_dispositions.py": [
+   "path in main"
+  ],
+  "scripts/regenerate_projections.py": [
+   "workspace_parent in run"
+  ],
+  "scripts/rollout/compare_trees.py": [
+   "args.output.parent in main",
+   "args.output in main"
+  ],
+  "scripts/rollout/integration_plan.py": [
+   "owned in apply_plan",
+   "args.output in main"
+  ],
+  "scripts/run_installed_operational_owner.py": [
+   "os in _write_json",
+   "os in advance"
+  ],
+  "scripts/run_release_candidate.py": [
+   "os in _atomic_json",
+   "temporary in _atomic_json"
+  ],
+  "scripts/run_release_stage_owner.py": [
+   "os in atomic_json",
+   "prepared in atomic_json"
+  ],
+  "scripts/split_gap_0010.py": [
+   "path in main"
+  ],
+  "scripts/verify_release_publication.py": [
+   "parent in _restore_release_tree",
+   "shutil in _restore_release_tree"
+  ]
+ }
+}

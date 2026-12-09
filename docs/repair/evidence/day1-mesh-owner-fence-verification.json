@@ -1,0 +1,103 @@
+{
+  "head": "a4bddfdeec0e0d47a95546ebf1aba443e58be96b",
+  "staged_empty": true,
+  "focused_tests": 39,
+  "new_regressions": 4,
+  "proofs": {
+    "red": {
+      "proof": "resume10-day1-mesh-owner-fence-red.json",
+      "log_sha256": "27f6c895517369ad2e02a00de8568ddec6cc7fd39023099b1bdea1400ffb3f4d",
+      "tree_closed": true,
+      "resource_inactive": true
+    },
+    "red-corrected": {
+      "proof": "resume10-day1-mesh-owner-fence-red-corrected.json",
+      "log_sha256": "972bf46eb5ec8c286a21cf103887523a42f9b980b03ececb6bfefdab590a02dd",
+      "tree_closed": true,
+      "resource_inactive": true
+    },
+    "green": {
+      "proof": "resume10-day1-mesh-owner-fence-green.json",
+      "log_sha256": "d061a008d574f45373c7d003e88f9f4ee4c5159938093e0ae688ea1aaa9c97ad",
+      "tree_closed": true,
+      "resource_inactive": true
+    },
+    "ui-event-integrity": {
+      "proof": "resume10-day1-mesh-owner-fence-ui-event-integrity.json",
+      "log_sha256": "520d1bf9a1a1f646e0e68a6477c87b40ff9d5e98a44780f2ca2a734a3fe1688d",
+      "tree_closed": true,
+      "resource_inactive": true,
+      "passed": true,
+      "execution_valid": true,
+      "reused_chunks": [],
+      "receipt_sha256": "66f1d4782cf8768c4af2d8454a489da44f430b480216f0227cf4898ea917acf3",
+      "fresh_test_count": 31
+    },
+    "agent-task-lifecycle": {
+      "proof": "resume10-day1-mesh-owner-fence-agent-task-lifecycle.json",
+      "log_sha256": "d04ab3a345b70de3aabf38ae85e35fe90971644a5f1cdc4f8122bb41fa53be45",
+      "tree_closed": true,
+      "resource_inactive": true,
+      "passed": true,
+      "execution_valid": true,
+      "reused_chunks": [],
+      "receipt_sha256": "183aeb1b7a53bb1c2c97072b5abf80977ce87c1cf7fd582f4c07efb924b46d06",
+      "fresh_test_count": 43
+    },
+    "billing-settlement": {
+      "proof": "resume10-day1-mesh-owner-fence-billing-settlement.json",
+      "log_sha256": "b983bbf7ac38b45940fdf437ef5e144634cd874f21cb55e6cd9e640e4a5d5c54",
+      "tree_closed": true,
+      "resource_inactive": true,
+      "passed": true,
+      "execution_valid": true,
+      "reused_chunks": [],
+      "receipt_sha256": "50e14da8d8d5b3d94b9b990883778e010f456b579d7627ecc5abf1cec2dc351b",
+      "fresh_test_count": 22
+    },
+    "agent-gateway-integration": {
+      "proof": "resume10-day1-mesh-owner-fence-agent-gateway-integration.json",
+      "log_sha256": "d6aaa788059112795a0888e5621271644d4348b245ae61cc234110a6c8947b6c",
+      "tree_closed": true,
+      "resource_inactive": true,
+      "passed": true,
+      "execution_valid": true,
+      "reused_chunks": [],
+      "receipt_sha256": "dba4d05fa42774e76105fe41a3e79e1e085191d9bddfc963fd7b93defe926bc1",
+      "fresh_test_count": 59
+    },
+    "agent-tool-authority": {
+      "proof": "resume10-day1-mesh-owner-fence-agent-tool-authority.json",
+      "log_sha256": "a6c13cd232d6529eed6aafa23e829044cb228de199948b3ee1a201e4eeb6253b",
+      "tree_closed": true,
+      "resource_inactive": true,
+      "passed": true,
+      "execution_valid": true,
+      "reused_chunks": [],
+      "receipt_sha256": "c5cc9c033332bbfebd2afd59b48e5c7c8fea036484a1a827cbf2fe23f4ce9420",
+      "fresh_test_count": 67
+    },
+    "billing-accounting": {
+      "proof": "resume10-day1-mesh-owner-fence-billing-accounting.json",
+      "log_sha256": "06a33dd34b090824fda6e93eb7566fa837245e4fad7271ffded3700b5df250f5",
+      "tree_closed": true,
+      "resource_inactive": true,
+      "passed": true,
+      "execution_valid": true,
+      "reused_chunks": [],
+      "receipt_sha256": "a4fd551691ab0d1ba08b1ce89e6cc5b5be6748a0d4d62b042f0f71c095ef2d17",
+      "fresh_test_count": 36
+    }
+  },
+  "source_sha256": {
+    "extension/src/agentHarness/harnessController.js": "d59210273228bfe098b7d1e316ae62d0e7c7f8390bd171aff5b9b15abc492a79",
+    "extension/tests/agent-service-model-selection.test.js": "242406bd4f270e522ad54e29d26f5b67616f7208ade0067e05ac6593d9af16b9"
+  },
+  "limitations": [
+    "Process-local task-wide fence only; persisted mesh restart recovery remains unresolved.",
+    "Two mesh regressions demonstrated actual provider replay; single-run cases additionally enforce consistent pre-allocation rejection.",
+    "First red invocation included a bad explicit single-run test setup, corrected before product repair; both proofs retained."
+  ],
+  "generated_registry_changed": false,
+  "committed": false
+}

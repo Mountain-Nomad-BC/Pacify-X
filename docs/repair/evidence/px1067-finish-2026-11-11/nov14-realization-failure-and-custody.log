@@ -1,0 +1,69 @@
+...F...                                                                  [100%]
+================================== FAILURES ===================================
+______ test_native_release_setup_failure_releases_only_unlaunched_leases ______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-5i65j2xb/pytest-of-Ben/pytest-0/test_native_release_setup_fail0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001D9059D9890>
+
+    def test_native_release_setup_failure_releases_only_unlaunched_leases(tmp_path, monkeypatch):
+        import sys
+        from types import SimpleNamespace
+        from scripts.run_release_candidate import LedgerCampaignGovernance
+        from runtime.release_process_custody import run_release_command
+        from runtime.scope_lease import ScopeLeaseStore
+        from runtime.effect_intent import EffectIntentLedger
+        stage, automation, path, effects, calls, authority, gap = _current_realization_fixture(tmp_path,monkeypatch)
+        admitted=LedgerCampaignGovernance(automation,gap).admit('validate')
+        monkeypatch.setenv('PX_RELEASE_ADMISSION_EVENT_ID',admitted['event_id'])
+        monkeypatch.setattr('runtime.release_process_custody.require_release_host',
+            lambda root:SimpleNamespace(nanny=SimpleNamespace(gremlin_revision='fixture-prelaunch-only')))
+        acquire=ScopeLeaseStore.acquire
+        def fail_log(self, **kwargs):
+            if kwargs['effect']=='write':raise RuntimeError('controlled prelaunch log lease failure')
+            return acquire(self,**kwargs)
+        monkeypatch.setattr(ScopeLeaseStore,'acquire',fail_log)
+        monkeypatch.setattr('runtime.process_supervisor.ProcessSupervisor.run',
+            lambda *args,**kwargs:pytest.fail('setup failure must precede process launch'))
+        with pytest.raises(RuntimeError,match='controlled prelaunch'):
+>           run_release_command(stage,'validate',[sys.executable,'-B','-m','runtime.cli','validate'],timeout_seconds=60)
+
+tests\test_release_stage_owner.py:1394: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+runtime\release_process_custody.py:154: in run_release_command
+    context = ExecutionContext(execution, None, execution, str(root), config.candidate_id, 1, 1, None,
+<string>:25: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = ExecutionContext(execution_id='release-command-dc3b9b914441ce08fa9bd6ca66e212c38bed667b42c1568565c39e82fa2da312', pare...re-prelaunch-only', network_policy_revision=None, workflow_adapter_revision=None, lease_id=None, effect_intent_id=None)
+
+    def __post_init__(self):
+        for field in ("execution_id", "root_execution_id", "project_id", "session_id", "cancellation_scope_id", "actor_id", "trace_root_id"):
+            value = getattr(self, field)
+            if type(value) is not str or not value.strip() or len(value) > 512 or any(ord(c) < 32 for c in value):
+                raise ValueError("execution identity must be bounded nonempty text")
+        for field in ("parent_execution_id", "provider_id"):
+            value = getattr(self, field)
+            if value is not None and (type(value) is not str or not value.strip() or len(value) > 512 or any(ord(c) < 32 for c in value)):
+                raise ValueError("invalid optional execution identity")
+        for field in ("revision", "epoch"):
+            if type(getattr(self, field)) is not int or not 1 <= getattr(self, field) <= 2147483647:
+                raise ValueError("execution revision/epoch must be positive bounded integers")
+        for field in ("generation_vector_sha256", "authority_reference_sha256", "effect_budget_sha256"):
+            value = getattr(self, field)
+            if field == "generation_vector_sha256" and value is None: continue
+            if type(value) is not str or re.fullmatch("[0-9a-f]{64}", value) is None:
+                raise ValueError("execution references must be exact SHA256 identities")
+        for field in self._DIGEST_FIELDS:
+            value = getattr(self, field)
+            if value is None:
+                continue
+            if type(value) is not str or re.fullmatch("[0-9a-f]{64}", value) is None:
+>               raise ValueError(f"execution lineage reference {field} must be an exact SHA256 identity")
+E               ValueError: execution lineage reference gremlin_revision must be an exact SHA256 identity
+
+runtime\execution_context.py:76: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_release_stage_owner.py::test_native_release_setup_failure_releases_only_unlaunched_leases
+1 failed, 6 passed, 54 deselected in 8.65s
+

@@ -1,0 +1,191 @@
+{
+  "purpose": "Move executable diagnostics out of non-executable evidence custody without changing release policy or source bytes. Historical paths map here; these are retained diagnostic tools, not product or fresh acceptance evidence.",
+  "records": [
+    {
+      "original": "docs/repair/evidence/_pending.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/_pending.py",
+      "sha256": "0a7aaa0f72f250411b4afba86d4c475279663220953979bddb6228ba07ba2e2a"
+    },
+    {
+      "original": "docs/repair/evidence/_trace.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/_trace.py",
+      "sha256": "3b87126a681c43d3bc2ddef75894605de0107c067ae876a0dce9ebb9f8b17e33"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-accept-owners.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-accept-owners.py",
+      "sha256": "fdf252ed72e4e513da0936914db61668d661c635b7071545bb93d28ecc60c523"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-attach-custody.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-attach-custody.py",
+      "sha256": "fe0866f9b7f937d3b91dd0dc5534e3b821f23a83437669bc783897b788e772aa"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-attribute-effect-delta.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-attribute-effect-delta.py",
+      "sha256": "d1409ee0d2ad30accda611a0828c03e846cff6b5c7e36b17adbecca10f999f1c"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-break-ties.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-break-ties.py",
+      "sha256": "2d262fd25e8c68812f13408396d9dca0375268b9fc300e043f6979fa91653ba8"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-build-registries.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-build-registries.py",
+      "sha256": "3f45333fa13189016cde967e4b26a9d7fcf7c04336c868e0a003d2f50ed422ba"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-census-detached.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-census-detached.py",
+      "sha256": "419bea978863efa6394f5ddcc69a67cd77750fb52cdcb44302d010332c27fa93"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-checkpoint-pass.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-checkpoint-pass.py",
+      "sha256": "2a7bf94cda88c7117c92833700cf1597478e7e834386ffd68d2b4ef317ed349d"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-close-session.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-close-session.py",
+      "sha256": "23771bd4e8fbd1a2a70963dbd59ae3067aacf31df7a867ad192bd9b21792edfc"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-close-session6.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-close-session6.py",
+      "sha256": "0c345c3898811370d81d2332fc10639435796ce2daff90fbb7ce04cbe27aa601"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-fingerprint-reachability.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-fingerprint-reachability.py",
+      "sha256": "b6b9823c3cde24a6d57c50a8321fea8b5c5ac955066a11471cea0f785f2c3a99"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-grant-confined-outputs.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-grant-confined-outputs.py",
+      "sha256": "97d4f2783096117de0ff7cc169fc375a79e1155bf9be4b8f63080726207c7b5e"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-lawful-route-audit.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-lawful-route-audit.py",
+      "sha256": "09d310cf268a75f93ed5bfca950f8a5f44df12789cd077c2583ead364ea2b86f"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-open-session6.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-open-session6.py",
+      "sha256": "3bbcdab5e0dbe43646d2405847832360441bb8600c93258341b74d17b5230365"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-open-session7.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-open-session7.py",
+      "sha256": "ededaf9f7896e840f2ee618f7163c1472332c26a43828a51f775b49901888c04"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-output-guarantee-audit.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-output-guarantee-audit.py",
+      "sha256": "bc75868108f6c7117ed61d68b278f26e8953315dd4db54c380ccf4525dc484ef"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-probe-destinations.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-probe-destinations.py",
+      "sha256": "70fb8539b689e2de3711acedb823f915c3d2184cdf0dde6abff42d0804d50950"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-probe-px-verdicts.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-probe-px-verdicts.py",
+      "sha256": "a9e78ea03399a9e313a45a685196814ba54d8b45002e47d0fd9bba3af893119b"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-probe-verdict.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-probe-verdict.py",
+      "sha256": "27c0f00ddd70b09f9306791bc060a1a6d0fc50e010e4ed57845d5a9a0e76f8d5"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-publish-registry.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-publish-registry.py",
+      "sha256": "fefbec817e2a1af130facbe2f3f362c5bc2a64e5ccfcf672f78e45f35a7fb7ae"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-px-skills-owner-audit.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-px-skills-owner-audit.py",
+      "sha256": "d53bc45064d816f79dbd3bbe6112243ff314e2afde2d9c4a70c7a3464d9301bf"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-px-skills-packaging.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-px-skills-packaging.py",
+      "sha256": "6d3f4a4f828d3642c661f19fa00198fc11333a1d4048810b5af2211c4e98c1f0"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-record-progress.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-record-progress.py",
+      "sha256": "b0935b27f8e874db93bb8bb23b844dba4f9b40a47f80a79be6aa8c0cc438ad8e"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-register-custodians.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-register-custodians.py",
+      "sha256": "a5bd5402f69f494f92dbee0cd568d9262cf9d60995063fcf94450bb3d29afa31"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-repin-grants.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-repin-grants.py",
+      "sha256": "5a3d698880d987767bda2772348f5039f018e5d5f98a4cc31a16f9be1dc3ad37"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-repin-sanitize-grant.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-repin-sanitize-grant.py",
+      "sha256": "769a334795b27baf8680a8e77ac97308457e0c899989a2532807a694d0716ed1"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-residual-measure.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-residual-measure.py",
+      "sha256": "89b90fc1f00570ca1ca9dbb63dd067367754bc6209b87f05b03af9cd36d6047b"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-run-census.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-run-census.py",
+      "sha256": "b17b081416839b91864f2ebea9d1accf4e184b7e7d0cd04f987fa6285539d61d"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-run-tests-detached.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-run-tests-detached.py",
+      "sha256": "3028d9f8c3917116488e8c08be7a77bfc539115c02166661e88116d3e9889df1"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-sandbox-evidence.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-sandbox-evidence.py",
+      "sha256": "72bbec864747e203fffe1ff563e9dd0fb0570119fcadef94c316b5ea8bff0c45"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-sandbox-run.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-sandbox-run.py",
+      "sha256": "57a89162d91a628fbf6bbc6af681035761f77da77758ae7888c34f9796a023a9"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-scripts-confinement.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-scripts-confinement.py",
+      "sha256": "72b2a699d3e69369ac00e07bbb01abc6790b257e118ca960e246d493c21a5510"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-scripts-coverage.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-scripts-coverage.py",
+      "sha256": "c28514c93024e3856c83ed21c71edab9ddf26583d2f51c3855c43f0b39faeee9"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-simulate-grant.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-simulate-grant.py",
+      "sha256": "4720331c73282987c37ec17f162238e770786ae7d66c7507b52f33b319aa54b3"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-validate-registries.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-validate-registries.py",
+      "sha256": "f6e1eb31cc04d99d7d7ef4225cfbc2ec8156a57351cfe278b70aa2628d89215d"
+    },
+    {
+      "original": "docs/repair/evidence/px-os-1067-wrapper-probe.py",
+      "retained": ".engineering-bootstrap/repair-tools/scripts/px-os-1067-wrapper-probe.py",
+      "sha256": "266b4c527f1cee57271577dc773e5bb9066ca1f5e87751638b6764930c167c28"
+    }
+  ],
+  "completed": true
+}

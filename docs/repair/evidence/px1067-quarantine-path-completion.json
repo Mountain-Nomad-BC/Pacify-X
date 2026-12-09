@@ -1,0 +1,30 @@
+{
+  "repair": "Relative quarantine destinations now resolve against the selected project, independent of cwd; escaping traversal remains refused before cache moves. Regression reproduced before fix; 27 relevant tests pass afterward.",
+  "before": "1 failed, 1 passed",
+  "after": "27 passed, 40 deselected",
+  "proofs": {
+    "reproduced": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-quarantine-path\\cleanup-receipts\\process-289c7b71f73d445199afd2226ae6120b.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-7k_7k_my",
+      "log_sha256": "1b990cec5d267b4086c9a0c1e1cb2350baa146e01795a396f02e700639ef7c60"
+    },
+    "repaired": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-quarantine-path\\cleanup-receipts\\process-27f63e39add0441aa5e9a64e97310e18.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-rk2aedob",
+      "log_sha256": "0fb5ff42d7d80066561a8fba4d3979ddf30aed0f2de0991814e5820d0094700d"
+    }
+  },
+  "source_sha256": {
+    "scripts/cleanup_python_caches.py": "4d7bf7cc5e582335cf74d9190c072da301afc345d12b10a9d58cc9a51491d3d6",
+    "tests/test_cache_quarantine.py": "e6952634574bff34ee2da7c964296dea18fbc2cc04733dd983bf0e5c5d1eb6d6"
+  },
+  "control_plane_changed": false,
+  "new_section_gate_run": false,
+  "limits": "Focused utility repair; earlier section receipts predate this source change. No grant/fingerprint refresh, custody approval, producer resolution, census or release claim."
+}

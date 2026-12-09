@@ -1,0 +1,84 @@
+{
+  "producer": "scripts/reconcile_capability_map.py",
+  "current_sha256": "36a7abe155de4b516ce9879ed6022a25317c0a185fd36b568cb337a4305658fb",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "36a7abe155de4b516ce9879ed6022a25317c0a185fd36b568cb337a4305658fb"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "from uuid import uuid4",
+    "import argparse",
+    "import hashlib",
+    "import json",
+    "import os",
+    "import re",
+    "import sys",
+    "import tomllib"
+  ],
+  "candidate_calls": [
+    {
+      "line": 75,
+      "expression": "prepared.write_bytes(encoded)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 76,
+      "expression": "os.replace(prepared, path)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 178,
+      "expression": "contracts_dir.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [
+      "CONFINED_REPOSITORY_ROOT_DESTINATION"
+    ],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance"
+    ],
+    "producer": "scripts/reconcile_capability_map.py",
+    "unresolved_targets": [
+      {
+        "call": "os.replace",
+        "line": 76,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "os"
+      }
+    ],
+    "write_calls": [
+      [
+        75,
+        "prepared.write_bytes(encoded)"
+      ],
+      [
+        76,
+        "os.replace(prepared, path)"
+      ],
+      [
+        178,
+        "contracts_dir.mkdir(parents=True, exist_ok=True)"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__reconcile_capability_map",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

@@ -1,0 +1,26 @@
+{
+  "recorded_utc": "2026-11-16T09:49:57.987518+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036748",
+  "result": {
+    "schema_version": "px.gremlin-commissioning-result/1.0",
+    "project_root": "C:/Users/Ben/Documents/bootstrap_project/Pacify-X",
+    "backend_id": "windows-credential-manager",
+    "nanny_authority_id": "pacify-x-local-nanny",
+    "recovery_authority_id": "pacify-x-owner",
+    "identity_id": "a4e19aaa-df3c-40bf-bdca-f5f65c0b9963",
+    "identity_generation": 1,
+    "configuration_path": ".agentic_engineering_os_px/runtime-core/gremlin/host.json",
+    "recovery_verifier": "external-host-adapter-required"
+  },
+  "signed_host_configuration": ".agentic_engineering_os_px/runtime-core/gremlin/host.json",
+  "signed_host_configuration_sha256": "f51f7a8ad13af9a437d1492f86c82b7a01d7f8eb21b9f6ca5617dd863eecd4e2",
+  "signature_verified": true,
+  "native_protected_identity_resolved": true,
+  "host_key_root": "C:\\Users\\Ben\\AppData\\Local\\Pacify-X\\authority-keys",
+  "fixture_key_storage_used": false,
+  "recovery_verifier": "runtime.gremlin.recovery_verifier_console:console_human_approval_verifier",
+  "recovery_approval_created": false,
+  "sandbox_policy_applied": false,
+  "deployed": false,
+  "certified": false
+}

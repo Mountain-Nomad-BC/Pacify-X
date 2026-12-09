@@ -1,0 +1,42 @@
+.................................................F..                     [100%]
+================================== FAILURES ===================================
+_ RuntimeWave4Tests.test_scheduler_serializes_heavy_lane_and_detects_pressure_and_lost_worker _
+
+self = <tests.test_runtime_wave4.RuntimeWave4Tests testMethod=test_scheduler_serializes_heavy_lane_and_detects_pressure_and_lost_worker>
+
+    def test_scheduler_serializes_heavy_lane_and_detects_pressure_and_lost_worker(
+        self,
+    ) -> None:
+        scheduler = ResourceScheduler(
+            ResourcePolicy(
+                max_agents=2,
+                max_light_lanes=2,
+                max_heavy_lanes=1,
+                lost_worker_seconds=10,
+            )
+        )
+        self.assertTrue(
+>           scheduler.admit(
+                "one", "heavy", {"agents": 0, "memory_percent": 20, "gpu_percent": 0}
+            ).admitted
+        )
+
+tests\test_runtime_wave4.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+runtime\scheduler.py:76: in admit
+    wsl_memory_percent = _finite_pressure_value(snapshot.get("wsl_memory_percent"), "wsl_memory_percent")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = None, field_name = 'wsl_memory_percent'
+
+    def _finite_pressure_value(value, field_name):
+        if value is None:
+>           raise ValueError(f"{field_name} is required")
+E           ValueError: wsl_memory_percent is required
+
+runtime\scheduler.py:14: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_runtime_wave4.py::RuntimeWave4Tests::test_scheduler_serializes_heavy_lane_and_detects_pressure_and_lost_worker
+1 failed, 51 passed in 17.94s
+

@@ -1,0 +1,94 @@
+{
+  "producer": "scripts/archive_project_map_history.py",
+  "current_sha256": "43bdf83675029bace24f79994d2e1772d2612a72091954e3e4b6390c3d365e05",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "owned_ephemeral_reclamation",
+    "sha256": "3df8a23d056fdcd63b1f07e498a8bdc7dc6aa639b057ae2bbc8597d49375d9eb"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from datetime import datetime, timezone",
+    "from pathlib import Path",
+    "from runtime.archive_io import ArchiveLimits, read_archive_bytes, read_stream_bytes, validated_zip",
+    "from runtime.archive_io import BoundedArchiveWriter, reject_path_links",
+    "from runtime.archive_io import member_identity, portable_member_name",
+    "from runtime.archive_io import portable_member_name",
+    "from runtime.hash_utils import file_sha256",
+    "from runtime.json_io import bounded_canonical_json_bytes",
+    "from runtime.json_io import decode_json_object",
+    "from runtime.project_intelligence import _stable_hash",
+    "from runtime.wal_transaction import _atomic_replace, _reject_nominal_link_chain, _write_new, _attach_outcome",
+    "from runtime.wal_transaction import _bounded_image",
+    "from runtime.wal_transaction import _bounded_image, _reject_nominal_link_chain",
+    "from runtime.wal_transaction import _reject_nominal_link_chain",
+    "import argparse",
+    "import hashlib",
+    "import json",
+    "import os",
+    "import stat",
+    "import sys",
+    "import time",
+    "import uuid",
+    "import zipfile"
+  ],
+  "candidate_calls": [
+    {
+      "line": 164,
+      "expression": "path.unlink()",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 172,
+      "expression": "path.rmdir()",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 318,
+      "expression": "temporary.open('xb')",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 342,
+      "expression": "os.replace(temporary, target)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 380,
+      "expression": "archive.open('MANIFEST.json')",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 386,
+      "expression": "archive.open(name)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 455,
+      "expression": "archive_root.mkdir(exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 495,
+      "expression": "retained_lock.parent.mkdir(exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 498,
+      "expression": "os.replace(lock, retained_lock)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/scripts__archive_project_map_history",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

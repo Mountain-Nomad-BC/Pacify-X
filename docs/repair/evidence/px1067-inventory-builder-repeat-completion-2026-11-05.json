@@ -1,0 +1,24 @@
+{
+  "repair": "Exclude only this invocation's four explicit output artifacts from its corpus input scan, preserving repeat determinism when output is inside a source root. Default/custom cases failed before repair; six builder/corpus tests pass. An ordinary file with an unused default-summary name remains indexed. No canonical producer-census exclusions changed.",
+  "proofs": {
+    "repeat-reproduced": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-inventory-builder\\cleanup-receipts\\process-52ba55af22a443d5891eff17e0a82596.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-bd168ajd",
+      "log_sha256": "fa4a90d072f020b9795019956c9e82694ed10613e32ef2b17d529400a47da0e2"
+    },
+    "repeat-repaired": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-inventory-builder\\cleanup-receipts\\process-9b39104dc0f64a34914dd5e4eab8fa21.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-mu73a6g2",
+      "log_sha256": "e3a49225483b78adcd06dac334b7a9794f8ba6fccc9be5ee07a8292d474ca6d8"
+    }
+  },
+  "source_sha256": "b065d04e2d979405d070e5511b9fc288e3790ecd80e5746130275089ee78930e",
+  "new_native_gate_run": false,
+  "authoritative_corpus_changed": false
+}

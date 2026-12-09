@@ -1,0 +1,11 @@
+{
+  "source": "runtime/docker_model_runtime.py",
+  "source_sha256": "be7c9a602823d22821b0110ccbe77a303fb2f383f628b8174d6c6f8bd6d743d4",
+  "review_kind": "complete_source_plus_registered101102_delta",
+  "reviewer": "engineering-agent",
+  "owner_approval": false,
+  "source_pin_updated": false,
+  "status": "classification_correction_and_findings_pending",
+  "review": "Module reads policy and executes inspect/run/unload/operator pull via injected or raw subprocess runner, owns ModelResourceInterlock leases and in-memory per-plan operation reservation. Not a read-only probe.101102 timing/duplicate lease bugs have causal repair evidence.105 recursive arbitrary digest search remains unsound, output memory bound is checked after subprocess capture, boolean supplied_authority is not a native work admission, raw subprocess custody and independent cleanup proof remain open. No Docker host command executed.",
+  "delta": "nov15-docker-lease-review.json"
+}

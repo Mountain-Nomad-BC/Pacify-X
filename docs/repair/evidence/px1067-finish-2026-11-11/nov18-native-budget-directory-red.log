@@ -1,0 +1,53 @@
+✔ registered native host persists project-owned budget history and preserves outstanding spend across restart (158.0798ms)
+✔ failed initial task snapshot cannot publish a usable owner or create budget state (2.4488ms)
+✔ legacy unbound task migration cannot adopt an existing bound budget (62.088ms)
+✔ well-formed hashed native budget cannot introduce an unattributed financial owner (78.1685ms)
+✔ copied native task or budget state cannot adopt another physical project (115.0766ms)
+✖ copied native state after same-path directory replacement cannot reuse live or restarted authority (63.297ms)
+✔ missing native budget after earlier spend fences historical tasks even with a valid Memento ledger (101.3436ms)
+✔ a task published before known-zero enrollment stays quarantined after restart (70.5855ms)
+✔ competing native budget writer cannot replace a newer reservation (91.3716ms)
+✔ budget persistence failure prevents actual registered provider dispatch (103.0578ms)
+✔ native financial mutations reject unknown free owners without writes while quarantined local usage remains supported (84.4044ms)
+✔ workspace switch rejects new reservations while original owned settlement persists (70.1112ms)
+✔ valid native state takes precedence over corrupt legacy data even at registration (24.1409ms)
+✔ native state appearing at actual load cannot replay legacy-only tasks (24.2378ms)
+✔ native preexisting tasks with absent usage history are fenced while newly created tasks remain distinct (60.68ms)
+✔ missing-history quarantine persists and a failed persistence owner refuses further admission (0.4307ms)
+✔ registered production host defers project writes then publishes native task authority (54.2211ms)
+✔ native preparation preserves attributed legacy data and never replays it over native state (105.0593ms)
+✔ unattributed legacy tasks and absent or multiple project roots fail before publication (2.2366ms)
+✔ native corruption cannot fall back to workspace storage or replace original bytes (4.0564ms)
+✔ workspace switch during awaited refresh blocks provider dispatch and preserves old state (55.8522ms)
+✔ root changes forbid new actions while owned cancellation can settle the original run (45.1054ms)
+✔ actual registered host publishes the exact native run generation before adapter dispatch (111.4707ms)
+✔ native durable restart advances epoch and fences a real stale writer without changing bytes (40.7546ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 23
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1746.6334
+
+✖ failing tests:
+
+test at tests\task-store-generation-custody.test.js:102:1
+✖ copied native state after same-path directory replacement cannot reuse live or restarted authority (63.297ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (C:\Users\Ben\Documents\bootstrap_project\Pacify-X\extension\tests\task-store-generation-custody.test.js:108:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /project.*(changed|binding)/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+

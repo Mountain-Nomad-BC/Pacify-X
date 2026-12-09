@@ -1,0 +1,155 @@
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+_______ test_merge_refuses_unsorted_or_invalid_partition_keys[records0] _______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-osh1vgkz/pytest-of-Ben/pytest-0/test_merge_refuses_unsorted_or0')
+records = [{'id': 'z', 'source_tree': 's', 'path': 'z'}, {'id': 'a', 'source_tree': 's', 'path': 'a'}]
+
+    @pytest.mark.parametrize("records", [
+        [{"id": "z", "source_tree": "s", "path": "z"}, {"id": "a", "source_tree": "s", "path": "a"}],
+        [None],
+        [{"id": "a", "path": "a"}],
+        [{"id": 1, "source_tree": "s", "path": "a"}],
+    ])
+    def test_merge_refuses_unsorted_or_invalid_partition_keys(tmp_path, records):
+        source = _partition(tmp_path / "source.jsonl", records)
+        output = tmp_path / "merged.jsonl"
+        summary = tmp_path / "summary.json"
+        output.write_bytes(b"previous output")
+        summary.write_bytes(b"previous summary")
+>       with pytest.raises(ValueError, match="source.jsonl:"):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_inventory_merge_preservation.py:68: Failed
+_______ test_merge_refuses_unsorted_or_invalid_partition_keys[records1] _______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-osh1vgkz/pytest-of-Ben/pytest-0/test_merge_refuses_unsorted_or1')
+records = [None]
+
+    @pytest.mark.parametrize("records", [
+        [{"id": "z", "source_tree": "s", "path": "z"}, {"id": "a", "source_tree": "s", "path": "a"}],
+        [None],
+        [{"id": "a", "path": "a"}],
+        [{"id": 1, "source_tree": "s", "path": "a"}],
+    ])
+    def test_merge_refuses_unsorted_or_invalid_partition_keys(tmp_path, records):
+        source = _partition(tmp_path / "source.jsonl", records)
+        output = tmp_path / "merged.jsonl"
+        summary = tmp_path / "summary.json"
+        output.write_bytes(b"previous output")
+        summary.write_bytes(b"previous summary")
+        with pytest.raises(ValueError, match="source.jsonl:"):
+>           merge([source], output, summary)
+
+tests\test_inventory_merge_preservation.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\inventory\merge_inventory_partitions.py:80: in merge
+    atomic_write_stream(output, write_inventory)
+runtime\secure_publish.py:147: in atomic_write_stream
+    writer(stream)
+scripts\inventory\merge_inventory_partitions.py:64: in write_inventory
+    for _, record in heapq.merge(*iterators, key=lambda item: item[0]):
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\heapq.py:375: in merge
+    value = next()
+            ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-osh1vgkz/pytest-of-Ben/pytest-0/test_merge_refuses_unsorted_or1/source.jsonl')
+
+    def _records(path: Path):
+        with path.open(encoding="utf-8") as handle:
+            for line_number, line in enumerate(handle, 1):
+                if not line.strip():
+                    continue
+                try:
+                    record = json.loads(line)
+                except json.JSONDecodeError as error:
+                    raise ValueError(
+                        f"{path}:{line_number}: invalid JSONL: {error}"
+                    ) from error
+>               yield ((record["source_tree"], record["path"], record["id"]), record)
+                        ^^^^^^^^^^^^^^^^^^^^^
+E               TypeError: 'NoneType' object is not subscriptable
+E               Unpublished pre-replace image: C:\Users\Ben\AppData\Local\Temp\Pacify-X-session8-owned\pacifyx-osh1vgkz\pytest-of-Ben\pytest-0\test_merge_refuses_unsorted_or1\.merged.jsonl.acad182b269c4600b51a404e939e10a0.prepared
+
+scripts\inventory\merge_inventory_partitions.py:30: TypeError
+_______ test_merge_refuses_unsorted_or_invalid_partition_keys[records2] _______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-osh1vgkz/pytest-of-Ben/pytest-0/test_merge_refuses_unsorted_or2')
+records = [{'id': 'a', 'path': 'a'}]
+
+    @pytest.mark.parametrize("records", [
+        [{"id": "z", "source_tree": "s", "path": "z"}, {"id": "a", "source_tree": "s", "path": "a"}],
+        [None],
+        [{"id": "a", "path": "a"}],
+        [{"id": 1, "source_tree": "s", "path": "a"}],
+    ])
+    def test_merge_refuses_unsorted_or_invalid_partition_keys(tmp_path, records):
+        source = _partition(tmp_path / "source.jsonl", records)
+        output = tmp_path / "merged.jsonl"
+        summary = tmp_path / "summary.json"
+        output.write_bytes(b"previous output")
+        summary.write_bytes(b"previous summary")
+        with pytest.raises(ValueError, match="source.jsonl:"):
+>           merge([source], output, summary)
+
+tests\test_inventory_merge_preservation.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\inventory\merge_inventory_partitions.py:80: in merge
+    atomic_write_stream(output, write_inventory)
+runtime\secure_publish.py:147: in atomic_write_stream
+    writer(stream)
+scripts\inventory\merge_inventory_partitions.py:64: in write_inventory
+    for _, record in heapq.merge(*iterators, key=lambda item: item[0]):
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\heapq.py:375: in merge
+    value = next()
+            ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-osh1vgkz/pytest-of-Ben/pytest-0/test_merge_refuses_unsorted_or2/source.jsonl')
+
+    def _records(path: Path):
+        with path.open(encoding="utf-8") as handle:
+            for line_number, line in enumerate(handle, 1):
+                if not line.strip():
+                    continue
+                try:
+                    record = json.loads(line)
+                except json.JSONDecodeError as error:
+                    raise ValueError(
+                        f"{path}:{line_number}: invalid JSONL: {error}"
+                    ) from error
+>               yield ((record["source_tree"], record["path"], record["id"]), record)
+                        ^^^^^^^^^^^^^^^^^^^^^
+E               KeyError: 'source_tree'
+E               Unpublished pre-replace image: C:\Users\Ben\AppData\Local\Temp\Pacify-X-session8-owned\pacifyx-osh1vgkz\pytest-of-Ben\pytest-0\test_merge_refuses_unsorted_or2\.merged.jsonl.464a9a2965414362ace8121ae6d7f771.prepared
+
+scripts\inventory\merge_inventory_partitions.py:30: KeyError
+_______ test_merge_refuses_unsorted_or_invalid_partition_keys[records3] _______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-osh1vgkz/pytest-of-Ben/pytest-0/test_merge_refuses_unsorted_or3')
+records = [{'id': 1, 'source_tree': 's', 'path': 'a'}]
+
+    @pytest.mark.parametrize("records", [
+        [{"id": "z", "source_tree": "s", "path": "z"}, {"id": "a", "source_tree": "s", "path": "a"}],
+        [None],
+        [{"id": "a", "path": "a"}],
+        [{"id": 1, "source_tree": "s", "path": "a"}],
+    ])
+    def test_merge_refuses_unsorted_or_invalid_partition_keys(tmp_path, records):
+        source = _partition(tmp_path / "source.jsonl", records)
+        output = tmp_path / "merged.jsonl"
+        summary = tmp_path / "summary.json"
+        output.write_bytes(b"previous output")
+        summary.write_bytes(b"previous summary")
+>       with pytest.raises(ValueError, match="source.jsonl:"):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_inventory_merge_preservation.py:68: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_inventory_merge_preservation.py::test_merge_refuses_unsorted_or_invalid_partition_keys[records0]
+FAILED tests/test_inventory_merge_preservation.py::test_merge_refuses_unsorted_or_invalid_partition_keys[records1]
+FAILED tests/test_inventory_merge_preservation.py::test_merge_refuses_unsorted_or_invalid_partition_keys[records2]
+FAILED tests/test_inventory_merge_preservation.py::test_merge_refuses_unsorted_or_invalid_partition_keys[records3]
+4 failed, 6 deselected in 0.41s
+

@@ -1,0 +1,26 @@
+{
+  "recorded_utc": "2026-11-20T18:05:26.263147+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036785",
+  "predecessor_checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036786",
+  "diagnostic_reference": "docs/repair/evidence/px1067-finish-2026-11-11/nov19-native-selection-profile-diagnostic.json",
+  "diagnostic_limits_retained": "CPU currentness gate evidence only. Does not show successful native catalog admission or actual provider dispatch for another model, nor establish authentication/authorization bypass.",
+  "source_images_current": {
+    "extension/src/agentHarness/harnessController.js": "5988c29065a02460c22ba3a0b61b69421c6d6237530ea1e24c6b660dea41a810",
+    "tests/test_native_bridge_owner.py": "d0ee61f4e1286a8e14f0879337d40a7328e6b751f2fb68c39fbc30a7c0ffd821"
+  },
+  "focused_regressions": {
+    "file": "tests/test_native_bridge_owner.py",
+    "passed": 18,
+    "new_case": "test_selected_profile_identity_matches_worker_context",
+    "qualification": "Selected-profile identity now recorded on the harness controller (lastSelection) at worker selection time in the JS host; a new Python focused regression pins profile/model identity into the canonical request metadata through the existing controlled model-readiness stub boundary with the gateway refused, so zero provider or network effects are possible. This does not yet prove durable mesh-branch ownership, worker authorization, or a native catalog admission."
+  },
+  "claim_boundary": [
+    "Retention of selected profile identity in request metadata is a currentness repair; it does not establish worker/profile authorization.",
+    "Durable mesh-branch ownership and native catalog admission remain unresolved.",
+    "No actual provider dispatch, network call, authentication, or authorization-bypass claim."
+  ],
+  "gates_pending": [
+    "runtime-domain-contracts",
+    "native-runtime-integration"
+  ]
+}

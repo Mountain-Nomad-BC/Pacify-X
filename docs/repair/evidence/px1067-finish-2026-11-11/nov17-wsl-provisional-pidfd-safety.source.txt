@@ -1,0 +1,56 @@
+import json,os,select,signal
+from pathlib import Path
+def identity(pid):
+    return dict(pid=pid, session_id=int(Path(f'/proc/{pid}/stat').read_text().rsplit(')', 1)[1].split()[3]), start_ticks=Path(f'/proc/{pid}/stat').read_text().rsplit(')', 1)[1].split()[19], namespaces={n: os.readlink(f'/proc/{pid}/ns/' + n) for n in ('pid', 'user', 'mnt')})
+
+def enroll_verified(row):
+    fd = os.pidfd_open(row['pid'])
+    try:
+        assert not select.select([fd], [], [], 0)[0]
+        assert identity(row['pid']) == row
+        text = Path(f'/proc/self/fdinfo/{fd}').read_text()
+        assert int(next((x.split()[1] for x in text.splitlines() if x.startswith('Pid:')))) == row['pid']
+    except BaseException:
+        os.close(fd)
+        raise
+    return fd
+assert int(Path('/proc/self/stat').read_text().split()[0])==os.getpid()
+read_gate,write_gate=os.pipe()
+child=os.fork()
+if child==0:
+    os.close(write_gate)
+    signal.signal(signal.SIGALRM,lambda *_:os._exit(124));signal.alarm(10)
+    if os.read(read_gate,1)!=b'E':os._exit(125)
+    os._exit(0)
+os.close(read_gate)
+owned=os.pidfd_open(child)
+verified=None
+reaped=False
+try:
+    row=identity(child)
+    wrong={**row,'start_ticks':'deliberately-invalid-owned-fixture-start'}
+    before=len(list(Path('/proc/self/fd').iterdir()))
+    rejected=False
+    try:
+        enroll_verified(wrong)
+    except AssertionError:
+        rejected=True
+    assert rejected
+    assert len(list(Path('/proc/self/fd').iterdir()))==before, 'provisional descriptor leaked'
+    assert not select.select([owned],[],[],0)[0], 'rejected identity signalled child'
+    verified=enroll_verified(row)
+    assert not select.select([verified],[],[],0)[0]
+    assert os.write(write_gate,b'E')==1
+    _,status=os.waitpid(child,0);reaped=True
+    assert os.waitstatus_to_exitcode(status)==0
+    assert select.select([verified],[],[],1)[0]
+    info=Path(f'/proc/self/fdinfo/{verified}').read_text()
+    assert next(x.split()[1] for x in info.splitlines() if x.startswith('Pid:'))=='-1'
+    print(json.dumps(dict(passed=True,rejection_preserved_child=True,provisional_fd_closed=True,verified_child_closed=True,production_custody_proved=False)),flush=True)
+finally:
+    if not reaped:
+        try:signal.pidfd_send_signal(owned,signal.SIGKILL)
+        except ProcessLookupError:pass
+        os.waitpid(child,0)
+    for fd in (owned,verified,write_gate):
+        if fd is not None:os.close(fd)

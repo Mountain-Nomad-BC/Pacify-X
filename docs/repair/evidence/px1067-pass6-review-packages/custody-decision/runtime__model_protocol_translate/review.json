@@ -1,0 +1,40 @@
+{
+  "producer": "runtime/model_protocol_translate.py",
+  "current_sha256": "de7c1c2456a13fbfa7ba60d180241d7f4f84a8607549fd5878650419da049e6d",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": null,
+  "imports": [
+    "from .gemini_protocol import request_payload",
+    "from .gemini_protocol import stream_events",
+    "from .model_protocol import CanonicalModelEvent, CanonicalModelRequest, MAX_EVENT_BYTES, MAX_TOOL_ARGUMENT_BYTES, canonical_json_bytes, validate_protocol_surface",
+    "from __future__ import annotations",
+    "from dataclasses import dataclass",
+    "from typing import Iterable, Iterator, Mapping",
+    "import codecs",
+    "import json"
+  ],
+  "candidate_calls": [
+    {
+      "line": 178,
+      "expression": "text.replace(\"\\r\\n\", \"\\n\").replace(\"\\r\", \"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 178,
+      "expression": "text.replace(\"\\r\\n\", \"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/runtime__model_protocol_translate",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

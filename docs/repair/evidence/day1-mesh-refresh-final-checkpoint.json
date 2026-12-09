@@ -1,0 +1,55 @@
+{
+  "head": "a4bddfdeec0e0d47a95546ebf1aba443e58be96b",
+  "events": [
+    {
+      "schema_version": "px.operational-gap-ledger-event/1.0",
+      "sequence": 36351,
+      "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036351",
+      "event_type": "work_checkpoint",
+      "timestamp": "2026-10-29T19:07:37.270229Z",
+      "actor": "codex",
+      "previous_event_sha256": "0399b07fdd42a5fc85c0a9a7f48a1f89e24a76bcfd2ec21e72c5bfb50c36dab3",
+      "payload": {
+        "active_gap_id": "PX-OS-1067",
+        "evidence": [
+          {
+            "artifact_sha256": "5ed3ee9bf4b12025d3df6519e67b1b58e1918c7ac5a4fc3bed070a2a696d4101",
+            "artifact_size": 18799,
+            "claim": "Mesh entry awaits worker admission refresh; causal3fail then focused35pass; five affected governed sections all pass. Eight owned runs closed and raw hashes verified. Registry hash unchanged. Source delta isolated, no stage/commit or projection refresh; persisted mesh recovery and producer review remain open.",
+            "reference": "docs/repair/REV1XX_DAY1_FULL_HANDOFF_2026-10-29.md"
+          }
+        ],
+        "learned": "Mesh entry awaits worker admission refresh; causal3fail then focused35pass; five affected governed sections all pass. Eight owned runs closed and raw hashes verified. Registry hash unchanged. Source delta isolated, no stage/commit or projection refresh; persisted mesh recovery and producer review remain open.",
+        "newly_discovered_gap_ids": [],
+        "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+        "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036349",
+        "unresolved_branch_gap_ids": []
+      },
+      "event_sha256": "9e8eff36f03ebb787e5bc2b6edf474a21dccf4629c8cf35d578199b20172174e"
+    },
+    {
+      "schema_version": "px.operational-gap-ledger-event/1.0",
+      "sequence": 36352,
+      "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036352",
+      "event_type": "work_session_closed",
+      "timestamp": "2026-10-29T19:07:37.618913Z",
+      "actor": "codex",
+      "previous_event_sha256": "9e8eff36f03ebb787e5bc2b6edf474a21dccf4629c8cf35d578199b20172174e",
+      "payload": {
+        "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036350",
+        "evidence": [
+          {
+            "artifact_sha256": "5ed3ee9bf4b12025d3df6519e67b1b58e1918c7ac5a4fc3bed070a2a696d4101",
+            "artifact_size": 18799,
+            "claim": "Mesh entry awaits worker admission refresh; causal3fail then focused35pass; five affected governed sections all pass. Eight owned runs closed and raw hashes verified. Registry hash unchanged. Source delta isolated, no stage/commit or projection refresh; persisted mesh recovery and producer review remain open.",
+            "reference": "docs/repair/REV1XX_DAY1_FULL_HANDOFF_2026-10-29.md"
+          }
+        ],
+        "gap_id": "PX-OS-1067",
+        "outcome": "completed",
+        "session_id": "day1-mesh-refresh-20261029"
+      },
+      "event_sha256": "79547e140c6a6b7513b9118cf5f2b00be294792e36cb7edcc50d71f6d1a65def"
+    }
+  ]
+}

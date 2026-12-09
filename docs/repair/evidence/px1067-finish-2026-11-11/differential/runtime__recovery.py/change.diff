@@ -1,0 +1,32 @@
+--- reviewed
+
++++ current
+
+@@ -579,11 +579,11 @@
+
+             if not callbacks:
+                 components.append(self._component(label, "healthy", configured=False))
+             for index, callback in enumerate(callbacks):
+                 try:
+                     detail = dict(callback(apply))
+-                    status = "healthy" if detail.get("valid", True) else "blocked"
++                    status = "healthy" if detail.get("valid") is True else "blocked"
+                     components.append(
+                         self._component(f"{label}[{index}]", status, detail=detail)
+                     )
+                 except (OSError, ValueError, RuntimeError) as error:
+                     components.append(
+@@ -593,11 +593,11 @@
+
+         if not self.configuration.resource_reconcilers:
+             components.append(self._component("resources", "healthy", configured=False))
+         for index, callback in enumerate(self.configuration.resource_reconcilers):
+             try:
+                 detail = dict(callback(apply))
+-                status = "healthy" if detail.get("valid", True) else "degraded"
++                status = "healthy" if detail.get("valid") is True else "degraded"
+                 if int(detail.get("cleanup_failures", 0)):
+                     status = "blocked"
+                 components.append(
+                     self._component(f"resources[{index}]", status, detail=detail)
+                 )

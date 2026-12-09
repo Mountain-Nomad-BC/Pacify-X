@@ -1,0 +1,40 @@
+{
+  "recorded_utc": "2026-11-15T15:25:27.824921+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036730",
+  "registered_card": "PX-AUD-100",
+  "source_images": {
+    "runtime/query_planner.py": "5b9c35adc358da8e1cab1557add675f0e8c7bdf53987e51f7e80d70526112cd1",
+    "runtime/retrieval.py": "2c72ed0e527740400c2086fe3e4e1e030e4647bba805b1c389ab3df0f5fbdd7b",
+    "tests/test_query_plan_provenance.py": "8fe0d06b67701404fee29628d25bc5d7a1406b8289386dd5e99d3b312de4f32c",
+    "tests/test_query_plan_regression.py": "f5236e46e9dec3d10a9753bfb3c2b932fd4f4f135705c4750306a309df9d569d",
+    "registry/test_profiles.json": "5057125937c7727640396ef8581afbd3c535597767b6db13cdb302359d87133e"
+  },
+  "causal_failures": 8,
+  "red_log": "nov15-query-plan-red.log",
+  "focused_passed": 53,
+  "focused_log": "nov15-query-plan-final-focused.log",
+  "repair": "Retrieval rederives the full plan from its actual query and separately configured exact QueryPlanner (empty lexicon by default); compares all fields after digest validation, strictly rejects authority_granted other than False, and scores from the newly derived snapshot. Custom lexicons require explicit trusted caller configuration. Metadata export now checks its digest but does not claim issuer authority.",
+  "caller_review": "No production query_plan= caller of runtime.retrieval found; current typed plan consumers are tests. memory_broker.QueryPlan is a separate contract. Existing query_planner tests and neighboring retrieval integrations exercised.",
+  "coverage": [
+    "resealed exact identifiers, expansions, normalization, stale lexicon, raw-query substitution and malformed authority",
+    "different actual query",
+    "custom configured lexicon and invisible exact target filtering",
+    "changed lexicon and resealed mutable facets",
+    "recreated equivalent planner and sixteen concurrent exact matches"
+  ],
+  "source_review": {
+    "reviewer": "engineering-agent",
+    "kind": "complete_two_module_source_plus_delta",
+    "effect": "Pure planning and caller-supplied index ranking; no process, network, persistence or authorization granted",
+    "limits": [
+      "Configured planner is trusted application context, not an identity supplied by the untrusted plan. No cryptographic publisher identity asserted.",
+      "Explicit exact_source_ids remains existing trusted caller API and visibility still filters before ranking.",
+      "Actual private installed caller activation and independent review NOT VERIFIED."
+    ]
+  },
+  "governed_gate": "runtime-domain-contracts running; final receipt captured separately",
+  "owner_approval": false,
+  "source_pins_updated": false,
+  "findings_closed": false,
+  "deployed": false
+}

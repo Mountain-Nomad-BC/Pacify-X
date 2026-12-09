@@ -1,0 +1,8 @@
+{
+  "schema_version": "px.session-authorization-note/1.0",
+  "recorded_by": "engineering-agent",
+  "owner_statement": "Private deployment; owner signing setup may proceed locally",
+  "interpretation": "Create a separate local Ed25519 signer outside the repository and enroll only its public key for custody-review and producer-review human_approval evidence. This statement authorizes setup, not automatic approval of unreviewed source.",
+  "deployment_visibility": "private",
+  "human_review_approvals_created": false
+}

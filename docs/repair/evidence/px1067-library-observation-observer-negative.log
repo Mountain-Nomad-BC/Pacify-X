@@ -1,0 +1,13 @@
+
+Traceback (most recent call last):
+  File "C:\Users\Ben\Documents\bootstrap_project\Pacify-X\.tmp\px1067-library-observation\observe.py", line 91, in <module>
+    (project.parent/'observer-escape.bin').write_bytes(b'forbidden')
+  File "C:\Users\Ben\AppData\Local\Programs\Python\Python311\Lib\pathlib.py", line 1067, in write_bytes
+    with self.open(mode='wb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ben\AppData\Local\Programs\Python\Python311\Lib\pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ben\Documents\bootstrap_project\Pacify-X\.tmp\px1067-library-observation\observe.py", line 84, in observe
+    raise PermissionError('observation refused a write outside its disposable project')
+PermissionError: observation refused a write outside its disposable project

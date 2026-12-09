@@ -1,0 +1,89 @@
+{
+  "repair": "Eight additional implementation repairs completed and individually logged: inventory report/batch preflight, report/input aliases, merge aliases, failure preservation, sorted typed records, original-path link refusal and safe rename preflight. Latest focused suite: 106 passing tests; required native section result retained without waiver.",
+  "proofs": {
+    "links-reproduced": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-confined-paths\\cleanup-receipts\\process-ced13571f3b54990ae33f361ba376c4f.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-isfbdf_v",
+      "log_sha256": "aad657ba5107766a5617d1e2886ef664b5e8bd3d8bf6bc469f6df83588de5643"
+    },
+    "links-repaired": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-confined-paths\\cleanup-receipts\\process-847105be672e4995b28629971417e859.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-ogyuc491",
+      "log_sha256": "70d3b5bfe615351c75054004d3525897283de2a1577c999c1fc2f8bf0284a5eb"
+    },
+    "moves-reproduced": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-confined-paths\\cleanup-receipts\\process-9dabc41b70b7467db8c2f7f7396d1681.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-bpjez0my",
+      "log_sha256": "48ad9d567c1a0b7d644141dff7e555a270614586ed37309418b58bee80cfdd46"
+    },
+    "moves-reproduced-final": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-confined-paths\\cleanup-receipts\\process-79aa224e22b44b4281de8423e29420cf.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-mp6o8l7t",
+      "log_sha256": "7ab004e6424f303d1a13cb2501da1b123d80aa7d8d775b85eab433ebcf085cc5"
+    },
+    "moves-repaired": {
+      "exit_code": 4,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-confined-paths\\cleanup-receipts\\process-f1fa5f16f569479cb788962647506cef.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-zc02f97z",
+      "log_sha256": "aa0a6db82eb8612d89203c2706097779b1a0486c3a00a2a763d96591c0b1d8c6"
+    },
+    "moves-focused-final": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-confined-paths\\cleanup-receipts\\process-802fa64ed5a8479f8e2070c11cd1eefc.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-ax12xy67",
+      "log_sha256": "75f59ffb4cde1127c8ad97d8a901aa918cbfdab1669fdc43132b06d414908799"
+    },
+    "gate-testing-governance": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-confined-paths\\cleanup-receipts\\process-b44531b7766045a8832282b8cbd090d8.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-droi3xbp",
+      "log_sha256": "af13a36c8e1a30670bddfec3d10ab4880a8eb551e07e9bf3d7d4436c3cbd1f5b"
+    }
+  },
+  "gate": {
+    "passed": false,
+    "execution_valid": false,
+    "failure_nodes": [
+      "tests/test_effect_surface.py::test_every_executable_effect_surface_is_owned_and_bounded",
+      "tests/test_test_profiles.py::test_certification_groups_are_exhaustive_exclusive_and_bounded",
+      "tests/test_test_profiles.py::test_group_status_is_receipt_driven_and_covers_every_test_file"
+    ],
+    "reused_chunks": []
+  },
+  "source_sha256": {
+    "runtime/confined_output.py": "1a3fdd560aee8dfb98bdfcf6de51c1b2a9e61fbac325fdac3dc7bac2a332d63c",
+    "scripts/inventory/rehash_inventory_partitions.py": "d0b08aec76e1d76e1db4e78e84b4a1cf12e73c4d3254235181bec8df615dc306",
+    "scripts/inventory/merge_inventory_partitions.py": "5837bb9327fe8cce2e754aa45c048eb0400aacd40da71359d862b7d5766c0c26",
+    "tests/test_confined_output.py": "f71b8fece79724491c89e114b04b3d1f132f04cb57b1911dd3e0b05b371c8659",
+    "tests/test_utility_secure_publication.py": "2cf7a88d775f61e0b9fd2578e1829700812346540a1643d012bba55a731de5cb",
+    "tests/test_inventory_merge_preservation.py": "d15cf1994ed3d27db47aaabb6477f95594c627a715773e2262587b719eb7aae5"
+  },
+  "new_census_run": false,
+  "fingerprints_refreshed": 0,
+  "limitations": [
+    "Publication is atomic per file, not a multi-file transaction.",
+    "Move/path preflight does not provide concurrent-writer exclusion or pinned physical move handles.",
+    "Unresolved custody counts in older cards are historical, not current measurements.",
+    "Review/owner decisions and campaign-stage generated reconciliation remain open.",
+    "An initial next-session admission attempt refused while the prior session was still closing; no effects under that refused attempt.",
+    "The first move test command included a nonexistent filename and collected no tests; exit-4 evidence is retained, not counted as passing."
+  ]
+}

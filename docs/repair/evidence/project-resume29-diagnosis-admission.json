@@ -1,0 +1,101 @@
+[
+  {
+    "schema_version": "px.operational-gap-ledger-event/1.0",
+    "sequence": 36289,
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036289",
+    "event_type": "work_session_closed",
+    "timestamp": "2026-10-29T02:56:56.977757Z",
+    "actor": "codex",
+    "previous_event_sha256": "6f87843c5b4cddfa12c89c47db52a762fa8e855076dff56cf26ac14b33a42f15",
+    "payload": {
+      "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036288",
+      "evidence": [
+        {
+          "artifact_sha256": "72073434a0629ee6daa7f5effa9725441b510ec1565f32807df3b234a0dcc74a",
+          "artifact_size": 8413,
+          "claim": "User resumed from handoff; controller reconstruction unverified and legacy processing-order discrepancy requires diagnosis.",
+          "reference": "docs/repair/HANDOFF_PROJECT_REPAIR_2026-10-29.md"
+        }
+      ],
+      "gap_id": "PX-OS-1067",
+      "outcome": "superseded",
+      "session_id": "project-console-catalog-resume-20261028"
+    },
+    "event_sha256": "249bf93edb6c4f5fcdc597e92c645780b3ff559da1beff7d167f92ff4710f6fd"
+  },
+  {
+    "schema_version": "px.operational-gap-ledger-event/1.0",
+    "sequence": 36290,
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036290",
+    "event_type": "work_checkpoint",
+    "timestamp": "2026-10-29T02:56:57.511557Z",
+    "actor": "codex",
+    "previous_event_sha256": "249bf93edb6c4f5fcdc597e92c645780b3ff559da1beff7d167f92ff4710f6fd",
+    "payload": {
+      "active_gap_id": "PX-OS-1067",
+      "evidence": [
+        {
+          "artifact_sha256": "72073434a0629ee6daa7f5effa9725441b510ec1565f32807df3b234a0dcc74a",
+          "artifact_size": 8413,
+          "claim": "User resumed from handoff; controller reconstruction unverified and legacy processing-order discrepancy requires diagnosis.",
+          "reference": "docs/repair/HANDOFF_PROJECT_REPAIR_2026-10-29.md"
+        }
+      ],
+      "learned": "October29 handoff reports unverified controller reconstruction. Current CLI reports unmanaged while legacy project record/campaign installed_operational remain. Diagnose and prepare reviewable recovery without bypassing historical campaign or fabricating successor authority.",
+      "newly_discovered_gap_ids": [],
+      "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+      "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036287",
+      "unresolved_branch_gap_ids": []
+    },
+    "event_sha256": "a76fed88e87fb27ce1755a63293cf8dc4c3b684a507db14a352e9d0bafffea17"
+  },
+  {
+    "schema_version": "px.operational-gap-ledger-event/1.0",
+    "sequence": 36291,
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036291",
+    "event_type": "work_admitted",
+    "timestamp": "2026-10-29T02:56:58.005985Z",
+    "actor": "codex",
+    "previous_event_sha256": "a76fed88e87fb27ce1755a63293cf8dc4c3b684a507db14a352e9d0bafffea17",
+    "payload": {
+      "authority": "User resumes October29 handoff; scoped reversible diagnosis and review preparation under Codex host authority.",
+      "checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036290",
+      "effect_scopes": [
+        {
+          "effect": "read",
+          "scope": [
+            "C:/Users/Ben/Documents/bootstrap_project/Pacify-X"
+          ]
+        },
+        {
+          "effect": "write",
+          "scope": [
+            "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair",
+            "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.audit-handoff/git-unify-20261028",
+            "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/.tmp/resume10"
+          ]
+        },
+        {
+          "effect": "execute",
+          "scope": [
+            "Read-only processing-order and namespace diagnosis; preserve inherited diff; prepare candidate repair patch and handoff evidence without modifying product source, running tests, network, release actions or historical campaign state"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_sha256": "72073434a0629ee6daa7f5effa9725441b510ec1565f32807df3b234a0dcc74a",
+          "artifact_size": 8413,
+          "claim": "User resumed from handoff; controller reconstruction unverified and legacy processing-order discrepancy requires diagnosis.",
+          "reference": "docs/repair/HANDOFF_PROJECT_REPAIR_2026-10-29.md"
+        }
+      ],
+      "expected_effect": "Retain current dirty state and produce precise governance finding and candidate patch; preserve historical authority.",
+      "expires_utc": "2026-10-29T06:56:54.839894+00:00",
+      "gap_id": "PX-OS-1067",
+      "rollback": "All inherited bytes retained; no product/campaign mutation, network or destructive cleanup.",
+      "session_id": "project-resume29-governance-diagnosis"
+    },
+    "event_sha256": "de43cdab668f638c03e25a0474f78e19a4839af092e853aacce12dacbe4d7b74"
+  }
+]

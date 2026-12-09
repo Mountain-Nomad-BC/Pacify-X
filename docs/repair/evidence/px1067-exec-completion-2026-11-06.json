@@ -1,0 +1,90 @@
+{
+ "admission_scope_note": "The admission guards read/write/execute but its expected_effect excludes authority creation, fingerprint refresh, pin activation, registry publication and custody assignment. It authorized the observation re-run and nothing more.",
+ "admission_used": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036674",
+ "exact_next_action": {
+  "D1": "Decide the reviewer-of-record mechanism. It requires BOTH a recorded identity AND a contract that reads it. The ledger event alone is insufficient.",
+  "D2": "Decide durable-state ownership for the 51 custody producers. The foundational pair are publication primitives, not root enforcers.",
+  "D3": "Mint an admission with all three write roots for the index.",
+  "D4": "Adopt a line-ending normalization policy for the 4 provable fingerprints.",
+  "D5": "Supply external artifacts for the 99 unrecoverable fingerprints.",
+  "D6": "Accept the graph route."
+ },
+ "executed": [
+  {
+   "consequence": "A reviewer-of-record ledger event would be inert. It could be appended, but nothing would consult it, so it would authorize nothing.",
+   "id": "E1",
+   "plan_correction": "The resolution plan's option B said one ledger event would unblock 77 producers. That is wrong: option B needs the event AND a contract that reads it. The reading contract is the missing piece.",
+   "result": "NO. EVENT_TYPES is closed; the only review-shaped member is `card_evidence_attested`, which attests card evidence, not a source pin. No custody contract reads the ledger at all \u2014 mutating_producer_registry, mutating_producer_custody_reviewed and output_roots never import it.",
+   "work": "Established whether the ledger supports a verifiable reviewer identity."
+  },
+  {
+   "consequence": "The observation method is now current for both foundational components. It remains evidence, not custody assignment.",
+   "evidence": {
+    "confined_output": {
+     "assertions": [
+      "relative JSON publication",
+      "confined move"
+     ],
+     "current_source_sha256": "e29379ea12beeff8b72cae0a2d3922e1fbf1b2737625d75d9e47ed83568f68b0",
+     "escaping_paths": [],
+     "exit_code": 0,
+     "matches_current": true,
+     "observed_source_sha256": "e29379ea12beeff8b72cae0a2d3922e1fbf1b2737625d75d9e47ed83568f68b0",
+     "producer": "runtime/confined_output.py"
+    },
+    "secure_publish": {
+     "assertions": [
+      "bytes publication and physical read",
+      "stream publication"
+     ],
+     "current_source_sha256": "e9de12bcad2806f7d848d2da378be77634ea77e3da1171685bb8d9929af6e78c",
+     "escaping_paths": [],
+     "exit_code": 0,
+     "matches_current": true,
+     "observed_source_sha256": "e9de12bcad2806f7d848d2da378be77634ea77e3da1171685bb8d9929af6e78c",
+     "producer": "runtime/secure_publish.py"
+    }
+   },
+   "id": "E2",
+   "result": "Both cases now match current source. runtime/confined_output.py had changed since the pass-9 observation (the campaign's own link-rejection and root-parameter repair), so that observation was stale. Re-ran both under the open admission 036674.",
+   "work": "Re-ran the direct-library observations against current bytes."
+  }
+ ],
+ "generated_utc": "2026-11-06",
+ "head": "33edd1ec",
+ "not_executed": {
+  "custody_blockers": {
+   "count": 51,
+   "reason": "The durable-state ownership decision has not been made. The observations prove confinement, not ownership."
+  },
+  "fingerprint_blockers": {
+   "count": 77,
+   "reason": "No reviewer identity exists and no contract reads one. Updating a pin would be an unverifiable self-assertion."
+  },
+  "graph_route": {
+   "reason": "Requires reviewed-authority acceptance."
+  },
+  "inert_fingerprints": {
+   "reason": "4 need a normalization policy; 99 need external artifacts."
+  },
+  "test_group_index": {
+   "reason": "Requires an admission with all three exact write roots; none exists."
+  }
+ },
+ "outcome": "PARTIAL \u2014 one stale evidence set refreshed; no closure executed.",
+ "schema_version": "px.px1067-exec-completion/1.0",
+ "verification": {
+  "census": {
+   "effect_records": 1581,
+   "gate_findings": 323,
+   "gate_valid": false,
+   "mutating_producers": 359,
+   "producers_any_effect": 365,
+   "resolved": 231,
+   "unresolved": 128
+  },
+  "census_unchanged": true,
+  "tests": "144 passed, 1 failed (the gate test that must stay red)",
+  "why_unchanged": "No product source was modified; only evidence was refreshed."
+ }
+}

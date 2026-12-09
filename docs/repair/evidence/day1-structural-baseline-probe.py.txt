@@ -1,0 +1,118 @@
+"""Independent structural-audit baseline: HEAD's module against the current tree, and the
+working tree's module against a HEAD checkout.
+
+Why this exists: the focused tests mix two roots (the live tree and a clone of it), and the
+audit's answer depends on both the module and the tree. Comparing only "before/after on the
+live tree" cannot separate a pre-existing failure from one the uncommitted edit introduced.
+
+Three independent observations, none of them requiring a commit:
+
+  1. HEAD behaviour: `git show HEAD:runtime/structural_integrity.py` written to a temp path,
+     imported by file location, run against the *current* tree.
+  2. Working behaviour: the imported working module, run against the current tree (identical
+     output in-tree, printed for comparison).
+  3. HEAD tree: the same working module run against `git archive HEAD` extracted to a temp
+     directory, so the tree's own pre-existing state is measured without the edit.
+
+Run:  .venv-repair\\Scripts\\python.exe -c "exec(open('docs/repair/evidence/day1-structural-baseline-probe.py.txt',encoding='utf-8').read())"
+"""
+from __future__ import annotations
+
+import importlib.util
+import json
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+from pathlib import Path
+
+ROOT = Path.cwd().resolve()
+sys.path.insert(0, str(ROOT))
+EVIDENCE = ROOT / "docs/repair/evidence"
+
+
+def _load_head_module() -> object:
+    """Import HEAD's module *inside* the runtime package so its relative imports resolve.
+
+    Loading it standalone would break on `from .bounded_walk import ...`, and loading it
+    under the package name would overwrite the working module already in sys.modules. It
+    is imported under a private name in the same package, which gives it the identical
+    relative-import resolution while leaving `runtime.structural_integrity` untouched.
+    """
+    import runtime
+
+    name = "runtime._head_structural_integrity_probe"
+    source = subprocess.run(
+        ["git", "show", "HEAD:runtime/structural_integrity.py"],
+        cwd=ROOT, capture_output=True, check=True).stdout.decode("utf-8")
+    module = importlib.util.module_from_spec(
+        importlib.util.spec_from_loader(name, loader=None))
+    module.__package__ = "runtime"
+    sys.modules[name] = module
+    try:
+        exec(compile(source, "<HEAD:runtime/structural_integrity.py>", "exec"),
+             module.__dict__)
+    finally:
+        sys.modules.pop(name, None)
+    return module
+
+
+def _summary(result: dict) -> dict:
+    return {
+        "error_count": len(result["errors"]),
+        "audit_items_failed": sorted(
+            key for key, value in result["audit_items"].items() if not value["passed"]),
+        "categories_failed": sorted(
+            key for key, value in result["categories"].items() if not value["passed"]),
+        "duplicate_file_groups": len(result["duplicate_file_groups"]),
+        "duplicate_logic_groups": len(result["duplicate_logic_groups"]),
+        "errors": result["errors"],
+    }
+
+
+def main() -> int:
+    report: dict[str, object] = {}
+
+    # 1. HEAD module, current tree.
+    head_module = _load_head_module()
+    try:
+        report["head_module_current_tree"] = _summary(
+            head_module.audit_structural_integrity(ROOT))
+    except Exception as error:  # the pre-edit module failed at this exact point
+        report["head_module_current_tree"] = {
+            "raised": type(error).__name__, "message": str(error)[:400]}
+
+    # 2. Working module, current tree.
+    from runtime.structural_integrity import audit_structural_integrity
+    report["working_module_current_tree"] = _summary(
+        audit_structural_integrity(ROOT))
+
+    # 3. Working module, HEAD tree. Observation only: a HEAD tree cannot be read for its
+    #    control state (git does not track it), so this is reported, not raised.
+    with tempfile.TemporaryDirectory(prefix="px-head-tree-") as temp:
+        archive = Path(temp) / "head.tar"
+        with archive.open("wb") as handle:
+            handle.write(subprocess.run(
+                ["git", "archive", "HEAD"], cwd=ROOT, capture_output=True,
+                check=True).stdout)
+        checkout = Path(temp) / "tree"
+        checkout.mkdir()
+        with tarfile.open(archive) as tar:
+            tar.extractall(checkout)
+        try:
+            report["working_module_head_tree"] = _summary(
+                audit_structural_integrity(checkout))
+        except Exception as error:
+            report["working_module_head_tree"] = {
+                "raised": type(error).__name__, "message": str(error)[:400],
+                "note": "HEAD tracks no control-directory state; see the handoff"}
+
+    print(json.dumps(report, indent=1)[:4000])
+    (EVIDENCE / "day1-structural-baseline-probe.json").write_text(
+        json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

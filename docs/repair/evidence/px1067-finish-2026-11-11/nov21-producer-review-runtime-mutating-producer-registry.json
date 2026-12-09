@@ -1,0 +1,25 @@
+{
+  "schema_version": "px.producer-source-review/1.0",
+  "recorded_utc": "2026-11-21T06:20:21.402Z",
+  "path": "runtime/mutating_producer_registry.py",
+  "reviewer": "engineering-agent",
+  "review_kind": "complete_source_fresh_review",
+  "historical_revision": null,
+  "historical_sha256": null,
+  "historical_comparison": "unavailable; pinned Git blob is unreachable",
+  "source_sha256": "037fcdcfe5f3f8de682bfafc980cdd7a1d0655f7d7c608c0416f1e1063ce001d",
+  "change_summary": "Reviewed the complete current 846-line producer registry and its guarded publication path. Classification is source-derived and unresolved producers remain unclassified; publication requires a guarded projection admission. No registry publication or pin update was attempted.",
+  "classification_assessment": "The registry is a producer-classification and guarded-publication authority, not a basis for blindly refreshing stale custody pins. Findings remain for owner disposition: approved-resource validation is invoked without an approval resolver, so a nonempty approval-event ID is treated as text rather than verified approval; packaging-inertness checks can accept AST forms whose class bodies, decorators, defaults, or main-guard else branches execute at import time; and source/ownership reads do not uniformly apply size and link checks.",
+  "validation": {
+    "python": "3.14.10",
+    "command": "python -m pytest tests/test_mutating_producer_registry.py tests/test_mutating_producer_registry_hardening.py tests/test_runtime_state_ownership_approved.py -q",
+    "result": "40 passed, 2 failed in 154.27s",
+    "failures": [
+      "test_published_registry_is_valid: published classifications differ from current source authority",
+      "test_every_discovered_producer_is_classified: 120 producers remain unclassified"
+    ]
+  },
+  "status": "fresh_source_review_complete_owner_acceptance_pending",
+  "owner_approval": false,
+  "pin_updated": false
+}

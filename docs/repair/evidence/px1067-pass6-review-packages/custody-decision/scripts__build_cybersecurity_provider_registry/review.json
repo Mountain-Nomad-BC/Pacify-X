@@ -1,0 +1,121 @@
+{
+  "producer": "scripts/build_cybersecurity_provider_registry.py",
+  "current_sha256": "a73f4939318a1336cf15e530378ec8ea121db2523a670799908d8b931cb2ac12",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "a73f4939318a1336cf15e530378ec8ea121db2523a670799908d8b931cb2ac12"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "from runtime.cybersecurity_provider import EXPECTED_SOURCE_CATALOG_SHA256, EXPECTED_PROJECTED_CATALOG_SHA256, EXPECTED_GRAPH_SHA256, MAX_ARCHIVE_BYTES, decode_security_jsonl, validate_security_metadata, validate_security_declarations, _preflight_archive",
+    "from runtime.evidence_portability import rewrite_reference_literals",
+    "from runtime.json_io import load_json_object, read_bounded_bytes",
+    "import argparse",
+    "import hashlib",
+    "import json",
+    "import re",
+    "import sys",
+    "import yaml"
+  ],
+  "candidate_calls": [
+    {
+      "line": 298,
+      "expression": "path.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 299,
+      "expression": "path.write_bytes(content)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 419,
+      "expression": "domain.replace(\"-\", \" \")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 582,
+      "expression": "ledger_path.write_text(_render(ledger), encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 596,
+      "expression": "catalog_path.write_text(\n                catalog_text.rstrip() + \"\\n\" + block, encoding=\"utf-8\", newline=\"\\n\"\n            )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 616,
+      "expression": "bindings_path.write_text(_render(bindings), encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 637,
+      "expression": "orchestrations_path.write_text(\n                _render(orchestrations), encoding=\"utf-8\", newline=\"\\n\"\n            )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [
+      "CONFINED_REPOSITORY_ROOT_DESTINATION"
+    ],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance"
+    ],
+    "producer": "scripts/build_cybersecurity_provider_registry.py",
+    "unresolved_targets": [
+      {
+        "call": "domain.replace",
+        "line": 419,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "domain"
+      }
+    ],
+    "write_calls": [
+      [
+        298,
+        "path.parent.mkdir(parents=True, exist_ok=True)"
+      ],
+      [
+        299,
+        "path.write_bytes(content)"
+      ],
+      [
+        582,
+        "ledger_path.write_text(_render(ledger), encoding='utf-8', newline='\\n')"
+      ],
+      [
+        596,
+        "catalog_path.write_text(catalog_text.rstrip() + '\\n' + block, encoding='utf-8', newline='\\"
+      ],
+      [
+        616,
+        "bindings_path.write_text(_render(bindings), encoding='utf-8', newline='\\n')"
+      ],
+      [
+        637,
+        "orchestrations_path.write_text(_render(orchestrations), encoding='utf-8', newline='\\n')"
+      ],
+      [
+        419,
+        "domain.replace('-', ' ')"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__build_cybersecurity_provider_registry",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

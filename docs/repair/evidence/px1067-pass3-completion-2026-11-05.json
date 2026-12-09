@@ -1,0 +1,98 @@
+{
+ "blocked_by_missing_evidence": [
+  "99 inert fingerprints with no recoverable reviewed source"
+ ],
+ "downstream": {
+  "registry_publication": "Clears only when unresolved reaches zero. Now 132, down from 135."
+ },
+ "executed": [
+  {
+   "change": "Added the three omitted entries using their existing reviewed pins.",
+   "defect": "Three producers were audited `qualified` by the declared-output-target predicate but omitted from DECLARED_OUTPUT_TARGET_RECONCILED. Because DECLARED_OUTPUT_PRECEDENCE is consulted first, they resolved to nothing despite having current reviewed pins and caller-parameter origins.",
+   "effect": "3 producers resolved; unresolved 135 -> 132",
+   "id": "P3-1",
+   "invariant": "A qualified producer with a current reviewed pin must reach the reconciled table.",
+   "tests": "tests/test_declared_output_reconciliation_completeness.py (7 tests)"
+  },
+  {
+   "change": "Raised MAX_AST_NODES to 2,300,000 with a measured justification comment.",
+   "defect": "MAX_AST_NODES was 2,150,000 but the governed capture consumes 2,205,908 nodes over 1,436 files, so build_test_group_index raised 'source AST node budget exhausted' and the index could not be rebuilt at all.",
+   "effect": "Index builder completes; failure moves to the known parser-identity staleness",
+   "id": "P3-2",
+   "invariant": "The AST budget must exceed live consumption with real headroom.",
+   "tests": "tests/test_ast_node_budget_headroom.py (4 tests)"
+  }
+ ],
+ "generated_utc": "2026-11-05",
+ "head": "33edd1ec",
+ "limits": [
+  "No pin refreshed, no registry published, no projection regenerated.",
+  "The gate remains invalid and is reported as invalid.",
+  "The AST budget raise is a measured capacity correction, not a validator relaxation."
+ ],
+ "pending_approval": [
+  "6 stale delegation pins",
+  "3 stale reviewed pins",
+  "1 stale output-root grant",
+  "4 line-ending-only inert fingerprints (needs a normalization policy)",
+  "99 remaining inert fingerprints (needs external artifacts)",
+  "graph route acceptance"
+ ],
+ "prepared": {
+  "inert_fingerprints": {
+   "by_disposition": {
+    "BLOCKED_ORIGINAL_SOURCE_UNAVAILABLE": 80,
+    "REVIEW_REQUIRED_LINE_ENDING_ONLY": 4,
+    "REVIEW_REQUIRED_SOURCE_DELTA": 19
+   },
+   "line_ending_only_verified": 4,
+   "note": "Four rows are provably line-ending-only: exact reviewed blob recovered, LF-normalized content identical, AST identical. They need an authorized normalization policy, which does not exist in policies/.",
+   "total": 103
+  },
+  "test_group_index": {
+   "blocker": "parser identity stale; regeneration requires a governed admission",
+   "content_digest_valid": true,
+   "note": "The budget defect that made regeneration impossible is now fixed."
+  }
+ },
+ "root_cause_groups_after": {
+  "never_audited": 2,
+  "no_custody_contract": 2,
+  "predicate_unresolved": 2,
+  "qualified_but_dropped_from_reconciled_table": 2,
+  "stale_delegation_pin": 2,
+  "stale_output_root_grant": 2,
+  "stale_reviewed_pin": 2
+ },
+ "schema_version": "px.px1067-pass3-completion/1.0",
+ "verified": {
+  "census": {
+   "effect_records": 1652,
+   "gate_findings": 315,
+   "gate_valid": false,
+   "mutating_producers": 373,
+   "producers_any_effect": 377,
+   "resolved": 241,
+   "unresolved": 132
+  },
+  "gained_resolutions": [
+   "scripts/build_reclamation_learning_promotion.py",
+   "scripts/migration/build_external_requirement_disposition.py",
+   "scripts/migration/plan_behavior_skill_admission.py"
+  ],
+  "gate_by_cause": {
+   "declared effect denominator differs from discovery": 2,
+   "no current source-backed custody classification": 123,
+   "published classification differs from current source authority": 37,
+   "source custody evidence is missing or stale": 107,
+   "stale producer entry": 29,
+   "unclassified mutating producer": 16
+  },
+  "lost_resolutions": [],
+  "non_producer_findings": [
+   "effect-surface ownership registry is stale"
+  ],
+  "producer_population_unchanged": true,
+  "tests": "133 passed"
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "approval_created": false,
+ "candidate_calls": [
+  {
+   "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects",
+   "expression": "options[-1].lstrip(\"-\").replace(\"-\", \"_\")",
+   "line": 406
+  },
+  {
+   "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects",
+   "expression": "value.lstrip(\"-\").replace(\"-\", \"_\")",
+   "line": 459
+  }
+ ],
+ "current_custody_case": false,
+ "current_sha256": "9457de0250e1e456a167b655c22684a6e607bdc6027fe882f05b20be1942c649",
+ "decision_required": "Historical package only: absent from pass-5 producer/unresolved population. Do not assign current custody on this package.",
+ "existing_predicate_evidence": null,
+ "historical_authority": null,
+ "imports": [
+  "from __future__ import annotations",
+  "from pathlib import Path",
+  "from typing import Any",
+  "import ast",
+  "import re"
+ ],
+ "in_retained_unresolved_set": false,
+ "package": "custody-decision/runtime__declared_output_target",
+ "producer": "runtime/declared_output_target.py",
+ "required_review": [
+  "Read complete source and called mutation helpers; do not equate imports with delegation.",
+  "Account for every durable/temp/reclamation effect and negative/error path.",
+  "Establish destination authority independently of the writer.",
+  "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+ ],
+ "review_status": "NOT_REVIEWED",
+ "superseded": true,
+ "superseded_reason": "Producer left the census population when a str.replace false positive was repaired. The package is retained for provenance and must not be presented as actionable.",
+ "superseded_utc": "2026-11-05"
+}

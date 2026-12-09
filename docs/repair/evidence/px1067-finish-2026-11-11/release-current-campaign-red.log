@@ -1,0 +1,66 @@
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+_____________ test_release_owners_read_current_revision_campaign ______________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-2yfkhbw5/pytest-of-Ben/pytest-0/test_release_owners_read_curre0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001D7B91756D0>
+
+    def test_release_owners_read_current_revision_campaign(tmp_path, monkeypatch):
+        from scripts import run_release_candidate, run_release_stage_owner
+        config = fixture(tmp_path, "package")
+        current = tmp_path / "revision" / "repair-campaign.json"
+        current.parent.mkdir()
+        expected = {"campaign_id": "current", "phase": "validated", "intake_open": False, "unresolved": []}
+        current.write_text(json.dumps(expected), encoding="utf-8")
+        monkeypatch.setattr("runtime.project_revision_succession.current_campaign_path", lambda root: current)
+>       assert run_release_stage_owner.repair(config) == expected
+E       AssertionError: assert {'campaign_id...resolved': []} == {'campaign_id...resolved': []}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {'campaign_id': 'pacify-x-cohesion-closure-repair12-20260905'} != {'campaign_id': 'current'}
+E         Use -v to get more diff
+
+tests\test_release_stage_owner.py:57: AssertionError
+_____ test_stage_owner_advances_current_revision_without_touching_legacy ______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-2yfkhbw5/pytest-of-Ben/pytest-0/test_stage_owner_advances_curr0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001D7B9119350>
+
+    def test_stage_owner_advances_current_revision_without_touching_legacy(tmp_path, monkeypatch):
+        config = fixture(tmp_path, "package")
+        legacy = tmp_path / ".agentic_engineering_os_px/processing-order/repair-campaign.json"
+        before = legacy.read_bytes()
+        current = tmp_path / "revision" / "repair-campaign.json"
+        current.parent.mkdir()
+        current.write_text(json.dumps({"phase": "validated", "intake_open": False, "unresolved": []}), encoding="utf-8")
+        monkeypatch.setattr("runtime.project_revision_succession.current_campaign_path", lambda root: current)
+        ProductionEffects().advance(config, "validated", "packaged")
+>       assert json.loads(current.read_text())["phase"] == "packaged"
+E       AssertionError: assert 'validated' == 'packaged'
+E         
+E         - packaged
+E         + validated
+
+tests\test_release_stage_owner.py:70: AssertionError
+_____ test_release_owners_do_not_fall_back_from_missing_current_campaign ______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-2yfkhbw5/pytest-of-Ben/pytest-0/test_release_owners_do_not_fal0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001D7B896C490>
+
+    def test_release_owners_do_not_fall_back_from_missing_current_campaign(tmp_path, monkeypatch):
+        from scripts import run_release_candidate, run_release_stage_owner
+        config = fixture(tmp_path, "package")
+        current = tmp_path / "missing-current.json"
+        monkeypatch.setattr("runtime.project_revision_succession.current_campaign_path", lambda root: current)
+        for reader in (run_release_stage_owner.repair, run_release_candidate._repair):
+>           with pytest.raises(OSError):
+E           Failed: DID NOT RAISE OSError
+
+tests\test_release_stage_owner.py:80: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_release_stage_owner.py::test_release_owners_read_current_revision_campaign
+FAILED tests/test_release_stage_owner.py::test_stage_owner_advances_current_revision_without_touching_legacy
+FAILED tests/test_release_stage_owner.py::test_release_owners_do_not_fall_back_from_missing_current_campaign
+3 failed, 33 deselected in 0.36s
+

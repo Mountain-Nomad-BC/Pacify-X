@@ -1,0 +1,24 @@
+{
+  "gap_id": "PX-OS-1067",
+  "note": "B2 RECORDED (refused, current-contract restriction). runtime/group_provider_adapters.py supports exactly two provider shapes and rejects every other kind with ValueError. Owner decision: this is a current-contract restriction, not a permanent prohibition. Supporting additional kinds requires a separate architectural change and tests; no review is written and no behaviour changed.",
+  "evidence": [
+    {
+      "claim": "The validator accepts only (kind='llama_cpp_router' and adapter_id='llama-cpp-stream') or a remote row whose kind is 'remote_provider' or adapter_id is 'custom-openai-chat'; every other structurally valid row raises ValueError('configured group provider path is not implemented').",
+      "reference": "runtime/group_provider_adapters.py"
+    },
+    {
+      "claim": "The refusal is bounded by the schema check at line 111, which already confirms the row is well-formed before the capability check rejects it, so the message means 'unsupported kind', not 'malformed row'.",
+      "reference": "runtime/group_provider_adapters.py"
+    },
+    {
+      "claim": "Finding b161c45343f815d36873 remains unresolved pending a review whose authority names this decision; no review was written, so no review approval is implied.",
+      "reference": "docs/repair/REV1XX_DAY1_CONTRACT_HARDENING_HANDOFF_2026-11-01.md"
+    }
+  ],
+  "patch": {
+    "completion_evidence": [
+      "B2 RECORDED: unsupported provider kinds are refused under the current contract. This is a restriction, not a permanent prohibition; extending it requires a separate architectural change and tests.",
+      "No source change, no review written, no producer classified."
+    ]
+  }
+}

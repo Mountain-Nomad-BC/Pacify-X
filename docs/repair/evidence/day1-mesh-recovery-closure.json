@@ -1,0 +1,52 @@
+[
+  {
+    "schema_version": "px.operational-gap-ledger-event/1.0",
+    "sequence": 36379,
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036379",
+    "event_type": "work_checkpoint",
+    "timestamp": "2026-10-30T01:19:03.150476Z",
+    "actor": "codex",
+    "previous_event_sha256": "903c51a12ebfc6537e98788e401b6208c550f986480f51c0e5fc176d8427f57e",
+    "payload": {
+      "active_gap_id": "PX-OS-1067",
+      "evidence": [
+        {
+          "artifact_sha256": "fe8f78317c36f23099abd23db7f2d3976af4b4ddfb872debb59678fa10ecb3e7",
+          "artifact_size": 8411,
+          "claim": "Persisted mesh pending-dispatch custody and immutable kind prevent task-wide replay after native cold restart, including cancellation. Focused51pass; six fresh native section passes; six cold processes closed. Legacy unknowns quarantined. No provider termination or installed recovery certification; inherited dirty tree and open campaign retained.",
+          "reference": "docs/repair/REV1XX_DAY1_MESH_RECOVERY_HANDOFF_2026-10-30.md"
+        }
+      ],
+      "learned": "Persisted mesh pending-dispatch custody and immutable kind prevent task-wide replay after native cold restart, including cancellation. Focused51pass; six fresh native section passes; six cold processes closed. Legacy unknowns quarantined. No provider termination or installed recovery certification; inherited dirty tree and open campaign retained.",
+      "newly_discovered_gap_ids": [],
+      "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+      "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036377",
+      "unresolved_branch_gap_ids": []
+    },
+    "event_sha256": "3a62515713dca01582c510b2a43ff240b0887a4b29803b303e3988b1c5af4ca8"
+  },
+  {
+    "schema_version": "px.operational-gap-ledger-event/1.0",
+    "sequence": 36380,
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036380",
+    "event_type": "work_session_closed",
+    "timestamp": "2026-10-30T01:19:03.562609Z",
+    "actor": "codex",
+    "previous_event_sha256": "3a62515713dca01582c510b2a43ff240b0887a4b29803b303e3988b1c5af4ca8",
+    "payload": {
+      "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036378",
+      "evidence": [
+        {
+          "artifact_sha256": "fe8f78317c36f23099abd23db7f2d3976af4b4ddfb872debb59678fa10ecb3e7",
+          "artifact_size": 8411,
+          "claim": "Persisted mesh pending-dispatch custody and immutable kind prevent task-wide replay after native cold restart, including cancellation. Focused51pass; six fresh native section passes; six cold processes closed. Legacy unknowns quarantined. No provider termination or installed recovery certification; inherited dirty tree and open campaign retained.",
+          "reference": "docs/repair/REV1XX_DAY1_MESH_RECOVERY_HANDOFF_2026-10-30.md"
+        }
+      ],
+      "gap_id": "PX-OS-1067",
+      "outcome": "completed",
+      "session_id": "day1-mesh-recovery-20261029"
+    },
+    "event_sha256": "f9ddd6d18d77c8359f904fa536b0a23ce2cb453816c083149ea05529154661db"
+  }
+]

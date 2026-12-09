@@ -1,0 +1,74 @@
+{
+  "producer": "scripts/record_recovery_round.py",
+  "current_sha256": "a7215dae39ce6939aa5dd5c8a8294f5c8f76abf7bed810d61187bb57d436b26c",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "a7215dae39ce6939aa5dd5c8a8294f5c8f76abf7bed810d61187bb57d436b26c"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from datetime import datetime, timezone",
+    "from pathlib import Path",
+    "import json"
+  ],
+  "candidate_calls": [
+    {
+      "line": 25,
+      "expression": "datetime.now(timezone.utc).isoformat().replace(\"+00:00\", \"Z\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 195,
+      "expression": "REGISTER.write_text(\n        json.dumps(register, indent=2, ensure_ascii=False) + \"\\n\", encoding=\"utf-8\"\n    )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [
+      "CONFINED_REPOSITORY_ROOT_DESTINATION"
+    ],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance",
+      "evidence"
+    ],
+    "producer": "scripts/record_recovery_round.py",
+    "unresolved_targets": [
+      {
+        "line": 25,
+        "reason": "call_not_resolved"
+      },
+      {
+        "call": "REGISTER.write_text",
+        "line": 195,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "REGISTER"
+      }
+    ],
+    "write_calls": [
+      [
+        25,
+        "datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z')"
+      ],
+      [
+        195,
+        "REGISTER.write_text(json.dumps(register, indent=2, ensure_ascii=False) + '\\n', encoding='u"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__record_recovery_round",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

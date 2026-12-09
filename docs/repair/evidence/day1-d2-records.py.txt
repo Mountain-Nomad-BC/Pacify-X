@@ -1,0 +1,15 @@
+import subprocess, json
+from pathlib import Path
+for p in [".agentic_engineering_os_px/project-record.json",".engineering-bootstrap/project-record.json"]:
+    q=Path(p)
+    print(p,"exists:",q.is_file(),"size:",q.stat().st_size if q.is_file() else None)
+    tracked=subprocess.run(["git","ls-files",p],capture_output=True).stdout.decode().strip()
+    print("   tracked:", bool(tracked))
+    log=subprocess.run(["git","log","--oneline","-3","--",p],capture_output=True).stdout.decode().strip()
+    print("   git log:", log if log else "<never committed>")
+    ign=subprocess.run(["git","check-ignore","-v",p],capture_output=True).stdout.decode().strip()
+    print("   ignored:", ign if ign else "no")
+print()
+a=Path(".agentic_engineering_os_px/project-record.json").read_bytes()
+b=Path(".engineering-bootstrap/project-record.json").read_bytes()
+print("byte identical:", a==b, "| first key:", list(json.loads(a))[:6])

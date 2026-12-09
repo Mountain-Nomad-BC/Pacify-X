@@ -1,0 +1,30 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+__ test_stream_resolver_initialization_uses_a_constant_number_of_tree_walks ___
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000023F298EEDD0>
+
+    def test_stream_resolver_initialization_uses_a_constant_number_of_tree_walks(monkeypatch):
+        import ast
+        from runtime.effect_surface import _stream_effect_resolver
+        original = ast.walk
+        counts = []
+        for size in (5, 100):
+            tree = ast.parse('\n'.join(f'value_{i} = {i}' for i in range(size)))
+            calls = []
+            def walk(node):
+                calls.append(node)
+                return original(node)
+            with monkeypatch.context() as patch:
+                patch.setattr(ast, 'walk', walk)
+                _stream_effect_resolver(tree)
+            counts.append(len(calls))
+>       assert counts[1] <= counts[0] + 1, counts
+E       AssertionError: [24, 404]
+E       assert 404 <= (24 + 1)
+
+tests\test_effect_stream_discovery.py:103: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_effect_stream_discovery.py::test_stream_resolver_initialization_uses_a_constant_number_of_tree_walks
+1 failed, 35 deselected in 0.25s
+

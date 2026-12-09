@@ -1,0 +1,15 @@
+F.                                                                       [100%]
+================================== FAILURES ===================================
+__ test_digest_qualified_model_reference_cannot_contradict_planned_manifest ___
+
+    def test_digest_qualified_model_reference_cannot_contradict_planned_manifest():
+        runtime = DockerModelRuntime(ROOT, interlock=ModelResourceInterlock(max_ram_commit_bytes=1,
+                                    max_vram_commit_bytes=1), policy=_enabled_policy(), command_runner=Runner())
+>       with pytest.raises(ValueError, match="reference.*digest|digest.*reference"):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_docker_model_runtime.py:131: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_docker_model_runtime.py::test_digest_qualified_model_reference_cannot_contradict_planned_manifest
+1 failed, 1 passed, 27 deselected in 0.28s
+

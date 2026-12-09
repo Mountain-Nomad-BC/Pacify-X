@@ -1,0 +1,26 @@
+{
+  "gap_id": "PX-OS-1067",
+  "session_id": "day1-b1-delegated-publication-20261101",
+  "authority": "Owner accepts B1: formalise delegated_publication, requiring verified delegation, an identifiable publication owner, existing guarded publication authorization, and evidence that the caller does not independently own the published filesystem mutation. Each producer verified individually.",
+  "checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036485",
+  "expires_utc": "2026-11-05T06:06:22Z",
+  "expected_effect": "The delegated-publication classification is implemented against the existing guarded-projection mechanism with positive and negative tests, and each of the seven producers is evaluated individually rather than classified as a block.",
+  "rollback": "Remove the EXEMPTION_REASONS entry and the evaluation function. No review, registry publication or producer verdict outside the delegated class is touched.",
+  "effect_scopes": [
+    {"effect": "read", "scope": ["C:/Users/Ben/Documents/bootstrap_project/Pacify-X"]},
+    {"effect": "write", "scope": [
+      "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/runtime",
+      "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/tests",
+      "C:/Users/Ben/Documents/bootstrap_project/Pacify-X/docs/repair/evidence"
+    ]},
+    {"effect": "execute", "scope": [
+      "Implement delegated_publication with per-producer evaluation, positive and negative regression tests, and ledger checkpoint close; no blanket classification, no review written, no ownership registry publication, no commit/stage/push/merge/reset, no certification"
+    ]}
+  ],
+  "evidence": [
+    {
+      "claim": "Seven producers call publish_guarded_registry_projection and perform no direct filesystem write; two others previously grouped with them are not delegations.",
+      "reference": "docs/repair/REV1XX_DAY1_DELEGATION_CONTRACT_DESIGN_HANDOFF_2026-11-01.md"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+.F                                                                       [100%]
+================================== FAILURES ===================================
+_ test_malformed_archive_returns_invalid_instead_of_crashing[truncated_gzip] __
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-qieqb9xo/pytest-of-Ben/pytest-0/test_malformed_archive_returns1')
+invalid = 'truncated_gzip'
+
+    @pytest.mark.parametrize('invalid', ['invalid_name_encoding', 'truncated_gzip'])
+    def test_malformed_archive_returns_invalid_instead_of_crashing(tmp_path, invalid):
+        path = tmp_path / 'fixture.tar.gz'
+        if invalid == 'invalid_name_encoding':
+            _archive(path, [(b'invalid-\xff'.decode('utf-8', errors='surrogateescape'), b'x')])
+        else:
+            path.write_bytes(b'\x1f\x8b\x08')
+>       result = auditor._inspect_archive(path, revision='disposable', worktree_attributes=False)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_source_archive_member_safety.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\audit_source_archive.py:81: in _inspect_archive
+    with tarfile.open(archive_path, mode="r:*") as archive:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\tarfile.py:1805: in open
+    return func(name, "r", fileobj, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\tarfile.py:1878: in gzopen
+    t = cls.taropen(name, mode, fileobj, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\tarfile.py:1855: in taropen
+    return cls(name, mode, fileobj, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\tarfile.py:1715: in __init__
+    self.firstmember = self.next()
+                       ^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\tarfile.py:2633: in next
+    raise e
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\tarfile.py:2606: in next
+    tarinfo = self.tarinfo.fromtarfile(self)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\tarfile.py:1293: in fromtarfile
+    buf = tarfile.fileobj.read(BLOCKSIZE)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\gzip.py:301: in read
+    return self._buffer.read(size)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\_compression.py:68: in readinto
+    data = self.read(len(byte_view))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\gzip.py:499: in read
+    if not self._read_gzip_header():
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\gzip.py:468: in _read_gzip_header
+    last_mtime = _read_gzip_header(self._fp)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\gzip.py:430: in _read_gzip_header
+    (method, flag, last_mtime) = struct.unpack("<BBIxx", _read_exact(fp, 8))
+                                                         ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fp = <gzip._PaddedFile object at 0x00000264B12D66D0>, n = 8
+
+    def _read_exact(fp, n):
+        '''Read exactly *n* bytes from `fp`
+    
+        This method is required because fp may be unbuffered,
+        i.e. return short reads.
+        '''
+        data = fp.read(n)
+        while len(data) < n:
+            b = fp.read(n - len(data))
+            if not b:
+>               raise EOFError("Compressed file ended before the "
+                               "end-of-stream marker was reached")
+E               EOFError: Compressed file ended before the end-of-stream marker was reached
+
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\gzip.py:412: EOFError
+=========================== short test summary info ===========================
+FAILED tests/test_source_archive_member_safety.py::test_malformed_archive_returns_invalid_instead_of_crashing[truncated_gzip]
+1 failed, 1 passed, 16 deselected in 0.33s
+

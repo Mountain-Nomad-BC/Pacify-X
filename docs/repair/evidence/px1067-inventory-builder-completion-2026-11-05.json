@@ -1,0 +1,76 @@
+{
+  "claim": "Seven more inventory repairs completed and individually logged: rehash path preflight, streaming hash, linked-input refusal; merge destination preflight; builder repeat determinism, output collision refusal and failure-safe publication. 96 final focused tests pass; final-code rehash observation refreshed. No approval or generated-state updates.",
+  "proofs": {
+    "repeat-reproduced": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-inventory-builder\\cleanup-receipts\\process-52ba55af22a443d5891eff17e0a82596.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-bd168ajd",
+      "log_sha256": "fa4a90d072f020b9795019956c9e82694ed10613e32ef2b17d529400a47da0e2"
+    },
+    "repeat-repaired": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-inventory-builder\\cleanup-receipts\\process-9b39104dc0f64a34914dd5e4eab8fa21.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-mu73a6g2",
+      "log_sha256": "e3a49225483b78adcd06dac334b7a9794f8ba6fccc9be5ee07a8292d474ca6d8"
+    },
+    "collisions-reproduced": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-inventory-builder\\cleanup-receipts\\process-30ef7aac4c324ad8a8668b23809214f5.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-4ji61sq2",
+      "log_sha256": "fa6aa83c2595731fe52b25f7c081754941268a433d728cf4a1e9faa2464c6ef8"
+    },
+    "collisions-repaired": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-inventory-builder\\cleanup-receipts\\process-ced5bc28d19f461490c8348bc40306f4.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-ku8jsvlp",
+      "log_sha256": "39567d460ba639b4ee327e07bc9b87ba1a36019b58e519b4919d0372d0b8b228"
+    },
+    "publication-reproduced": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-inventory-builder\\cleanup-receipts\\process-f7d9fa9af2b44d36b6e6ccfddcfadcfa.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-00p9ytpa",
+      "log_sha256": "b2977b99cffae0717c2a75a2639ed8fda91b34fd724b35a53dd757fcb73b86be"
+    },
+    "publication-repaired": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-inventory-builder\\cleanup-receipts\\process-6a8606af68a14f66bce25712a025b040.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-dmmfas9a",
+      "log_sha256": "29a2dc21d2d6e8af87ea16c3745d179a721fe97782875cfc47c318487590c614"
+    }
+  },
+  "source_sha256": {
+    "scripts/inventory/rehash_inventory_partitions.py": "e28211139117f28c1cdfbd629a36c7268a1db6e1b360174d6e52a37a508ec177",
+    "scripts/inventory/merge_inventory_partitions.py": "29808e90511cb67c7e6ef8ac34f5f075e6f38b781b8776d9505849e256283f7f",
+    "scripts/inventory/build_file_inventory.py": "b113a4c31bc0af692ae6e24f13ecdcfbc3fa69d1f79a5be725625c4416fb2195",
+    "tests/test_utility_secure_publication.py": "5c609e8fc307c36768b7b3e74bc85ad73b3da642a11d7239c9ca6f0c5b213856",
+    "tests/test_inventory_merge_preservation.py": "9803b6e7ea7bb66e2cfff63f24acc071232b29e4dd38e834b0a5219c1335a867",
+    "tests/test_inventory_builder_safety.py": "bc7b06ada6b0ec3ccb5854b4da9f8db3a41729a4c0bbb3792eca1696314702cb"
+  },
+  "native_gate_run": false,
+  "prior_native_result": "docs/repair/evidence/px1067-confined-paths-completion-2026-11-05.json",
+  "prior_native_predates_current_utilities": true,
+  "related_evidence": [
+    "px1067-inventory-guards-completion-2026-11-05.json",
+    "px1067-merge-preflight-destinations-completion-2026-11-05.json"
+  ],
+  "census_run": false,
+  "approved_fingerprints_refreshed": 0,
+  "limits": [
+    "Atomic per file, not a multi-file transaction; runtime move preflight is not concurrent-writer exclusion.",
+    "No numerical producer-resolution improvement is asserted without a fresh census and required approvals.",
+    "Current inventory observation proves only its specific fixture/mode and recorded source/dependencies.",
+    "An initial merge logging command had an incorrect generated path and refused before writing; corrected logging retained passing/failing proofs."
+  ]
+}

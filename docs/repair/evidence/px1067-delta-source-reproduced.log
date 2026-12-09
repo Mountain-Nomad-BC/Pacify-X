@@ -1,0 +1,200 @@
+..FFFF........                                                           [100%]
+================================== FAILURES ===================================
+_______________ test_delta_repair_rejects_invalid_source[array] _______________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-nxvqoumx/pytest-of-Ben/pytest-0/test_delta_repair_rejects_inva0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000219B2081D10>
+invalid = 'array'
+
+    @pytest.mark.parametrize("invalid", ["array", "null", "invalid_utf8", "unreadable"])
+    def test_delta_repair_rejects_invalid_source(tmp_path, monkeypatch, invalid):
+        target, unrelated, _ = _delta_fixture(tmp_path)
+        source = tmp_path / "registry/operational_gap_ledger.jsonl"
+        head_path = tmp_path / "registry/operational_gap_ledger.head.json"
+        if invalid in {"array", "null"}:
+            event = [] if invalid == "array" else None
+            image = delta._encode_event_canonically(event)
+            source.write_bytes(image)
+            head = json.loads(head_path.read_text())
+            head["delta_projection"]["sha256"] = hashlib.sha256(image).hexdigest()
+            head_path.write_text(json.dumps(head))
+        elif invalid == "invalid_utf8":
+            source.write_bytes(b"\xff\n")
+        else:
+            original_open = type(source).open
+            def denied(path, *args, **kwargs):
+                if path == source:
+                    raise PermissionError("controlled source read denial")
+                return original_open(path, *args, **kwargs)
+            monkeypatch.setattr(type(source), "open", denied)
+        monkeypatch.chdir(tmp_path)
+>       assert delta.main() == 1
+E       assert 0 == 1
+E        +  where 0 = <function main at 0x00000219B201FC40>()
+E        +    where <function main at 0x00000219B201FC40> = delta.main
+
+C:\Users\Ben\Documents\bootstrap_project\Pacify-X\tests\test_utility_secure_publication.py:53: AssertionError
+---------------------------- Captured stdout call -----------------------------
+Delta reference: registry/operational_gap_ledger.deltas/fixture-delta.jsonl
+Expected SHA256: 37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570
+Expected event count: 1
+Rebuilding missing delta: fixture-delta.jsonl
+Loaded 1 events from jsonl
+Canonical encoding: 3 bytes from 1 events
+SUCCESS: Delta rebuilt and verified
+  Path: C:\Users\Ben\AppData\Local\Temp\Pacify-X-session8-owned\pacifyx-nxvqoumx\pytest-of-Ben\pytest-0\test_delta_repair_rejects_inva0\registry\operational_gap_ledger.deltas\fixture-delta.jsonl
+  Size: 3 bytes
+  SHA256: 37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570
+_______________ test_delta_repair_rejects_invalid_source[null] ________________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-nxvqoumx/pytest-of-Ben/pytest-0/test_delta_repair_rejects_inva1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000219B228CD50>
+invalid = 'null'
+
+    @pytest.mark.parametrize("invalid", ["array", "null", "invalid_utf8", "unreadable"])
+    def test_delta_repair_rejects_invalid_source(tmp_path, monkeypatch, invalid):
+        target, unrelated, _ = _delta_fixture(tmp_path)
+        source = tmp_path / "registry/operational_gap_ledger.jsonl"
+        head_path = tmp_path / "registry/operational_gap_ledger.head.json"
+        if invalid in {"array", "null"}:
+            event = [] if invalid == "array" else None
+            image = delta._encode_event_canonically(event)
+            source.write_bytes(image)
+            head = json.loads(head_path.read_text())
+            head["delta_projection"]["sha256"] = hashlib.sha256(image).hexdigest()
+            head_path.write_text(json.dumps(head))
+        elif invalid == "invalid_utf8":
+            source.write_bytes(b"\xff\n")
+        else:
+            original_open = type(source).open
+            def denied(path, *args, **kwargs):
+                if path == source:
+                    raise PermissionError("controlled source read denial")
+                return original_open(path, *args, **kwargs)
+            monkeypatch.setattr(type(source), "open", denied)
+        monkeypatch.chdir(tmp_path)
+>       assert delta.main() == 1
+E       assert 0 == 1
+E        +  where 0 = <function main at 0x00000219B201FC40>()
+E        +    where <function main at 0x00000219B201FC40> = delta.main
+
+C:\Users\Ben\Documents\bootstrap_project\Pacify-X\tests\test_utility_secure_publication.py:53: AssertionError
+---------------------------- Captured stdout call -----------------------------
+Delta reference: registry/operational_gap_ledger.deltas/fixture-delta.jsonl
+Expected SHA256: 38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed
+Expected event count: 1
+Rebuilding missing delta: fixture-delta.jsonl
+Loaded 1 events from jsonl
+Canonical encoding: 5 bytes from 1 events
+SUCCESS: Delta rebuilt and verified
+  Path: C:\Users\Ben\AppData\Local\Temp\Pacify-X-session8-owned\pacifyx-nxvqoumx\pytest-of-Ben\pytest-0\test_delta_repair_rejects_inva1\registry\operational_gap_ledger.deltas\fixture-delta.jsonl
+  Size: 5 bytes
+  SHA256: 38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed
+___________ test_delta_repair_rejects_invalid_source[invalid_utf8] ____________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-nxvqoumx/pytest-of-Ben/pytest-0/test_delta_repair_rejects_inva2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000219B2260D10>
+invalid = 'invalid_utf8'
+
+    @pytest.mark.parametrize("invalid", ["array", "null", "invalid_utf8", "unreadable"])
+    def test_delta_repair_rejects_invalid_source(tmp_path, monkeypatch, invalid):
+        target, unrelated, _ = _delta_fixture(tmp_path)
+        source = tmp_path / "registry/operational_gap_ledger.jsonl"
+        head_path = tmp_path / "registry/operational_gap_ledger.head.json"
+        if invalid in {"array", "null"}:
+            event = [] if invalid == "array" else None
+            image = delta._encode_event_canonically(event)
+            source.write_bytes(image)
+            head = json.loads(head_path.read_text())
+            head["delta_projection"]["sha256"] = hashlib.sha256(image).hexdigest()
+            head_path.write_text(json.dumps(head))
+        elif invalid == "invalid_utf8":
+            source.write_bytes(b"\xff\n")
+        else:
+            original_open = type(source).open
+            def denied(path, *args, **kwargs):
+                if path == source:
+                    raise PermissionError("controlled source read denial")
+                return original_open(path, *args, **kwargs)
+            monkeypatch.setattr(type(source), "open", denied)
+        monkeypatch.chdir(tmp_path)
+>       assert delta.main() == 1
+               ^^^^^^^^^^^^
+
+C:\Users\Ben\Documents\bootstrap_project\Pacify-X\tests\test_utility_secure_publication.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Ben\Documents\bootstrap_project\Pacify-X\scripts\repair_operational_gap_ledger_delta.py:120: in main
+    for i, line in enumerate(f):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <encodings.utf_8.IncrementalDecoder object at 0x00000219B22607D0>
+input = b'\xff\n', final = False
+
+>   ???
+E   UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte
+
+<frozen codecs>:322: UnicodeDecodeError
+---------------------------- Captured stdout call -----------------------------
+Delta reference: registry/operational_gap_ledger.deltas/fixture-delta.jsonl
+Expected SHA256: a9e55ff2f7ad8056ac8a25fcde0eebc3a6648ca30cc92082a00d8350789086e7
+Expected event count: 1
+Rebuilding missing delta: fixture-delta.jsonl
+____________ test_delta_repair_rejects_invalid_source[unreadable] _____________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-nxvqoumx/pytest-of-Ben/pytest-0/test_delta_repair_rejects_inva3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000219B3CA4610>
+invalid = 'unreadable'
+
+    @pytest.mark.parametrize("invalid", ["array", "null", "invalid_utf8", "unreadable"])
+    def test_delta_repair_rejects_invalid_source(tmp_path, monkeypatch, invalid):
+        target, unrelated, _ = _delta_fixture(tmp_path)
+        source = tmp_path / "registry/operational_gap_ledger.jsonl"
+        head_path = tmp_path / "registry/operational_gap_ledger.head.json"
+        if invalid in {"array", "null"}:
+            event = [] if invalid == "array" else None
+            image = delta._encode_event_canonically(event)
+            source.write_bytes(image)
+            head = json.loads(head_path.read_text())
+            head["delta_projection"]["sha256"] = hashlib.sha256(image).hexdigest()
+            head_path.write_text(json.dumps(head))
+        elif invalid == "invalid_utf8":
+            source.write_bytes(b"\xff\n")
+        else:
+            original_open = type(source).open
+            def denied(path, *args, **kwargs):
+                if path == source:
+                    raise PermissionError("controlled source read denial")
+                return original_open(path, *args, **kwargs)
+            monkeypatch.setattr(type(source), "open", denied)
+        monkeypatch.chdir(tmp_path)
+>       assert delta.main() == 1
+               ^^^^^^^^^^^^
+
+C:\Users\Ben\Documents\bootstrap_project\Pacify-X\tests\test_utility_secure_publication.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Ben\Documents\bootstrap_project\Pacify-X\scripts\repair_operational_gap_ledger_delta.py:119: in main
+    with jsonl_path.open("r", encoding="utf-8") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-nxvqoumx/pytest-of-Ben/pytest-0/test_delta_repair_rejects_inva3/registry/operational_gap_ledger.jsonl')
+args = ('r',), kwargs = {'encoding': 'utf-8'}
+
+    def denied(path, *args, **kwargs):
+        if path == source:
+>           raise PermissionError("controlled source read denial")
+E           PermissionError: controlled source read denial
+
+C:\Users\Ben\Documents\bootstrap_project\Pacify-X\tests\test_utility_secure_publication.py:49: PermissionError
+---------------------------- Captured stdout call -----------------------------
+Delta reference: registry/operational_gap_ledger.deltas/fixture-delta.jsonl
+Expected SHA256: a9e55ff2f7ad8056ac8a25fcde0eebc3a6648ca30cc92082a00d8350789086e7
+Expected event count: 1
+Rebuilding missing delta: fixture-delta.jsonl
+=========================== short test summary info ===========================
+FAILED tests/test_utility_secure_publication.py::test_delta_repair_rejects_invalid_source[array]
+FAILED tests/test_utility_secure_publication.py::test_delta_repair_rejects_invalid_source[null]
+FAILED tests/test_utility_secure_publication.py::test_delta_repair_rejects_invalid_source[invalid_utf8]
+FAILED tests/test_utility_secure_publication.py::test_delta_repair_rejects_invalid_source[unreadable]
+4 failed, 10 passed in 0.61s
+

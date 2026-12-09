@@ -1,0 +1,43 @@
+[
+  {
+    "scenario": "active",
+    "phase": "seed",
+    "exit_code": 0,
+    "stdout": "{\"phase\":\"seed\",\"scenario\":\"active\",\"pid\":22232,\"run\":{\"schemaVersion\":\"px.agent-run/1.0\",\"epoch\":1,\"revision\":1,\"runId\":\"run-4979d6e2-daf5-48f0-a26b-a92fcb4e8c98\",\"taskId\":\"task-56c30bdd-920f-4304-88c8-3886b3a1c001\",\"createdAt\":\"2026-10-30T01:16:01.222Z\",\"updatedAt\":\"2026-10-30T01:16:01.222Z\",\"status\":\"running\",\"activeWorkerId\":null,\"providerSessionRef\":null,\"routeHistory\":[],\"round\":0,\"lastError\":null}}\n",
+    "stderr": "",
+    "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\resume10\\owned\\cleanup-receipts\\process-17c92ed9c6114d519b7fb5cab3eac466.json",
+    "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-day1-owned\\pacifyx-6xpsaz_l\\pacifyx-ud624qcx",
+    "tree_closed": true
+  },
+  {
+    "scenario": "active",
+    "phase": "verify",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "AssertionError [ERR_ASSERTION]: native cold image must quarantine unknown prior provider custody\n\nfalse !== true\n\n    at main (C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\resume10\\mesh_cold_phase.js:46:10)\n    at Object.<anonymous> (C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\resume10\\mesh_cold_phase.js:59:1)\n    at Module._compile (node:internal/modules/cjs/loader:1854:14)\n    at Object..js (node:internal/modules/cjs/loader:1985:10)\n    at Module.load (node:internal/modules/cjs/loader:1577:32)\n    at Module._load (node:internal/modules/cjs/loader:1379:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n",
+    "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\resume10\\owned\\cleanup-receipts\\process-ec3398d5c27243d785cf1ea5f9fe5f27.json",
+    "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-day1-owned\\pacifyx-6xpsaz_l\\pacifyx-ud624qcx",
+    "tree_closed": true
+  },
+  {
+    "scenario": "cancelled",
+    "phase": "seed",
+    "exit_code": 0,
+    "stdout": "{\"phase\":\"seed\",\"scenario\":\"cancelled\",\"pid\":3272,\"run\":{\"schemaVersion\":\"px.agent-run/1.0\",\"epoch\":1,\"revision\":2,\"runId\":\"run-13fef81b-ab5a-4575-b9a6-d8fd0e19772a\",\"taskId\":\"task-1d9919a3-3a5b-455b-9f7c-5d67781a24b6\",\"createdAt\":\"2026-10-30T01:16:02.614Z\",\"updatedAt\":\"2026-10-30T01:16:02.626Z\",\"status\":\"cancelled\",\"activeWorkerId\":null,\"providerSessionRef\":null,\"routeHistory\":[],\"round\":0,\"lastError\":\"Cancellation requested by operator.\"}}\n",
+    "stderr": "",
+    "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\resume10\\owned\\cleanup-receipts\\process-80edf9c343eb499b8c21416fcb07aac6.json",
+    "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-day1-owned\\pacifyx-6xpsaz_l\\pacifyx-h4r7kqmp",
+    "tree_closed": true
+  },
+  {
+    "scenario": "cancelled",
+    "phase": "verify",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "AssertionError [ERR_ASSERTION]: native cold image must quarantine unknown prior provider custody\n\nfalse !== true\n\n    at main (C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\resume10\\mesh_cold_phase.js:46:10)\n    at Object.<anonymous> (C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\resume10\\mesh_cold_phase.js:59:1)\n    at Module._compile (node:internal/modules/cjs/loader:1854:14)\n    at Object..js (node:internal/modules/cjs/loader:1985:10)\n    at Module.load (node:internal/modules/cjs/loader:1577:32)\n    at Module._load (node:internal/modules/cjs/loader:1379:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n",
+    "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\resume10\\owned\\cleanup-receipts\\process-14023fdaaa994487ab280fb043917bfe.json",
+    "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-day1-owned\\pacifyx-6xpsaz_l\\pacifyx-h4r7kqmp",
+    "tree_closed": true
+  }
+]
+

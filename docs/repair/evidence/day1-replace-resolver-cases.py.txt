@@ -1,0 +1,29 @@
+import ast, sys, tempfile
+sys.path.insert(0,".")
+from pathlib import Path
+from runtime.effect_surface import _pure_string_replace_resolver
+
+cases = {
+ "name_from_loop": '''
+def f(items):
+    for surface_id in items:
+        print(surface_id.replace("-", " "))
+''',
+ "call_chain_isoformat": '''
+from datetime import datetime, timezone
+def f():
+    return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+''',
+ "literal": '''def f(): return "a-b".replace("-", "_")''',
+ "str_of": '''def f(x): return str(x).replace("a", "b")''',
+ "annotated_str": '''def f(s: str): return s.replace("a", "b")''',
+ "unknown_name": '''def f(obj): return obj.replace("a", "b")''',
+ "record_attrs": '''def f(rec, k, v): return rec.replace(k, v)''',
+}
+for name, src in cases.items():
+    tree = ast.parse(src)
+    resolver = _pure_string_replace_resolver(tree)
+    calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call)
+             and isinstance(n.func, ast.Attribute) and n.func.attr == "replace"]
+    for call in calls:
+        print(f'{name:24s} proven_str={resolver(call)!s:6s} {ast.unparse(call)[:70]}')

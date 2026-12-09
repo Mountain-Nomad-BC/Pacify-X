@@ -1,0 +1,247 @@
+{
+  "producer": "runtime/test_profiles.py",
+  "current_sha256": "cd176e68f18ad436fc70eb814e2956dc17c8598ccb1a28df7dbcc0b1b92ef62e",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "read_only_classifier",
+    "sha256": "f232f2f68230efaa09f9261355ba91f6609754aaf36d31a118a49f771c1ef7a0"
+  },
+  "imports": [
+    "from .archive_io import reject_path_links",
+    "from .numeric_inputs import bounded_integer",
+    "from .operational_gap_ledger import guard_work_admission, read_snapshot",
+    "from .project_revision_succession import current_campaign_path",
+    "from .project_revision_succession import current_revision_root",
+    "from .project_revision_succession import current_revision_root, current_campaign_path",
+    "from .release_campaign import release_campaign_status",
+    "from .revision_campaign_lifecycle import RevisionCampaignBlocked, begin_repair",
+    "from .revision_campaign_lifecycle import RevisionCampaignBlocked, register_findings as revision_register_findings",
+    "from .revision_campaign_lifecycle import RevisionCampaignBlocked, resolve_findings as revision_resolve_findings",
+    "from .revision_campaign_lifecycle import close_intake",
+    "from .revision_campaign_lifecycle import freeze_repair",
+    "from .test_runner import aggregate_test_disk_consumption_limit, validate_timeout",
+    "from .verification_inputs import CapturedInputs",
+    "from .verification_inputs import local_python_dependencies",
+    "from .verification_inputs import resolve_test_section as resolve",
+    "from .verification_receipts import make_receipt",
+    "from .verification_receipts import read",
+    "from .verification_receipts import receipt_path",
+    "from .verification_receipts import write",
+    "from .verification_status import build_index",
+    "from .verification_status import group_status as status",
+    "from .verification_status import resolve_groups",
+    "from .verification_status import section_status as status",
+    "from .verification_status import structural_scan",
+    "from .work_admission import RuntimeWorkPlane",
+    "from __future__ import annotations",
+    "from datetime import datetime, timezone",
+    "from pathlib import Path",
+    "from typing import Any, Mapping",
+    "import fnmatch",
+    "import hashlib",
+    "import json",
+    "import math",
+    "import os",
+    "import re",
+    "import sys"
+  ],
+  "candidate_calls": [
+    {
+      "line": 95,
+      "expression": "str(item).strip().replace(\"\\\\\", \"/\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 221,
+      "expression": "path.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 234,
+      "expression": "temporary.open(\"x\", encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 235,
+      "expression": "json.dump(campaign, stream, indent=2)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 236,
+      "expression": "stream.write(\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 242,
+      "expression": "os.replace(temporary, path)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 307,
+      "expression": "temporary.open(\"x\", encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 308,
+      "expression": "json.dump(state, stream, indent=2)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 309,
+      "expression": "stream.write(\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 312,
+      "expression": "os.replace(temporary, path)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 366,
+      "expression": "temporary.open(\"x\", encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 367,
+      "expression": "json.dump(state, stream, indent=2)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 368,
+      "expression": "stream.write(\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 371,
+      "expression": "os.replace(temporary, path)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 411,
+      "expression": "temporary.open(\"x\", encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 412,
+      "expression": "json.dump(state, stream, indent=2)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 413,
+      "expression": "stream.write(\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 416,
+      "expression": "os.replace(temporary, path)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 461,
+      "expression": "temporary.open(\"x\", encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 462,
+      "expression": "json.dump(state, stream, indent=2)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 463,
+      "expression": "stream.write(\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 466,
+      "expression": "os.replace(temporary, path)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 516,
+      "expression": "temporary.open(\"x\", encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 517,
+      "expression": "json.dump(state, stream, indent=2)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 518,
+      "expression": "stream.write(\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 521,
+      "expression": "os.replace(temporary, path)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 596,
+      "expression": "temporary.open(\"x\", encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 597,
+      "expression": "json.dump(state, stream, indent=2)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 598,
+      "expression": "stream.write(\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 601,
+      "expression": "os.replace(temporary, path)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 721,
+      "expression": "temporary.open(\"x\", encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 722,
+      "expression": "json.dump(state, stream, indent=2)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 723,
+      "expression": "stream.write(\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 726,
+      "expression": "os.replace(temporary, path)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1136,
+      "expression": "write(root, 'chunk', receipt)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1141,
+      "expression": "write(root, 'section', receipt)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1339,
+      "expression": "write(root, 'group', receipt)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/runtime__test_profiles",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

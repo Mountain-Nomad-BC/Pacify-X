@@ -1,0 +1,65 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_______ test_current_driver_admission_has_real_native_filesystem_scopes _______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-y_et43gc/pytest-of-Ben/pytest-0/test_current_driver_admission_0')
+
+    def test_current_driver_admission_has_real_native_filesystem_scopes(tmp_path):
+        from dataclasses import replace
+        from tests.test_publication_custody_guard import _root, _checkpoint, GAP
+        from scripts.run_release_candidate import LedgerCampaignGovernance
+        from runtime.release_process_custody import require_release_admission
+        root = _root(tmp_path)
+        _checkpoint(root)
+        source = root / "source-freeze.json"
+        source.write_text('{"fixture": "admission source locator only"}')
+        value = replace(config(root), identity_kind="standalone_current_campaign", artifact_state="planned",
+                        artifact_sha256="", artifact_size=0, artifact_mtime_ns=0,
+                        source_freeze_reference={"path":source.name,"sha256":hashlib.sha256(source.read_bytes()).hexdigest()})
+        admission = LedgerCampaignGovernance(value, GAP).admit("full_profile")
+>       row = require_release_admission(root, admission["event_id"], (
+            ("read", "policies"), ("execute", "runtime"),
+            ("write", ".agentic_engineering_os_px/runtime-core"),
+            ("write", str(value.log_root / "current-full_profile.log"))))
+
+tests\test_release_candidate_driver.py:997: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-y_et43gc/pytest-of-Ben/pytest-0/test_current_driver_admission_0/project')
+admission_event_id = 'gap-event:custody-guard-fixture:000000000004'
+targets = (('read', 'policies'), ('execute', 'runtime'), ('write', '.agentic_engineering_os_px/runtime-core'), ('write', 'C:\\Us...\pacifyx-y_et43gc\\pytest-of-Ben\\pytest-0\\test_current_driver_admission_0\\project\\logs\\current-full_profile.log'))
+
+    def require_release_admission(root,admission_event_id,targets):
+        from .operational_gap_ledger import read_snapshot,guard_work_admission
+        if type(admission_event_id) is not str or not admission_event_id:
+            raise PermissionError("current release requires explicit current work admission")
+        snapshot=read_snapshot(root)
+        admission=next((row for row in snapshot.get("work_admissions",[]) if row["event_id"]==admission_event_id),None)
+        if admission is None:raise PermissionError("release work admission is unavailable")
+        for row in admission["effect_scopes"]:
+            guard_work_admission(snapshot,gap_id=admission["gap_id"],effect=row["effect"],scope=row["scope"],admission_event_id=admission_event_id)
+        for effect,target in targets:
+            allowed=next((row["scope"] for row in admission["effect_scopes"] if row["effect"]==effect),())
+            from pathlib import Path
+            from .archive_io import reject_path_links
+            def physical(value):
+                if type(value) is not str or not value.strip() or "\0" in value:
+                    raise PermissionError("release scope must be a nonempty physical path")
+                path = Path(value)
+                path = path if path.is_absolute() else Path(root) / path
+                try:
+                    reject_path_links(path)
+                    return path.resolve()
+                except (OSError, ValueError) as error:
+                    raise PermissionError("release scope traverses an unsafe path") from error
+            target_path = physical(target)
+            if not any(target_path == (scope_path := physical(scope)) or target_path.is_relative_to(scope_path)
+                       for scope in allowed):
+>               raise PermissionError("release command lacks exact "+effect+" authority for "+target)
+E               PermissionError: release command lacks exact read authority for policies
+
+runtime\release_process_custody.py:40: PermissionError
+=========================== short test summary info ===========================
+FAILED tests/test_release_candidate_driver.py::test_current_driver_admission_has_real_native_filesystem_scopes
+1 failed, 27 deselected in 0.97s
+

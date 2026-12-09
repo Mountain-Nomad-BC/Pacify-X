@@ -1,0 +1,42 @@
+..FF.....                                                                [100%]
+================================== FAILURES ===================================
+____________ test_every_current_package_matches_live_source_bytes _____________
+
+    def test_every_current_package_matches_live_source_bytes() -> None:
+        index = _index()
+        drifted = []
+        for entry in index["current"]:
+            path = ROOT / entry["producer"]
+            if not path.is_file():
+                drifted.append((entry["producer"], "missing"))
+                continue
+            if _sha(path) != entry["recorded_sha256"]:
+                drifted.append((entry["producer"], "hash mismatch"))
+>       assert not drifted, f"current packages have drifted sources: {drifted}"
+E       AssertionError: current packages have drifted sources: [('scripts/benchmark_model_routes.py', 'hash mismatch')]
+E       assert not [('scripts/benchmark_model_routes.py', 'hash mismatch')]
+
+tests\test_review_package_freshness.py:61: AssertionError
+__ test_current_packages_contain_the_source_image_their_metadata_identifies ___
+
+    def test_current_packages_contain_the_source_image_their_metadata_identifies() -> None:
+        mismatches = []
+        for entry in _index()["current"]:
+            package = ROOT / entry["package"]
+            metadata = json.loads(package.read_text(encoding="utf-8"))
+            image = package.parent / "current-source.bin"
+            if (not image.is_file()
+                    or _sha(image) != entry["recorded_sha256"]
+                    or metadata.get("current_sha256") != entry["recorded_sha256"]
+                    or metadata.get("producer") != entry["producer"]):
+                mismatches.append(entry["producer"])
+>       assert not mismatches, f"review packages identify different retained source images: {mismatches}"
+E       AssertionError: review packages identify different retained source images: ['scripts/audit_source_archive.py', 'scripts/benchmark_model_routes.py']
+E       assert not ['scripts/audit_source_archive.py', 'scripts/benchmark_model_routes.py']
+
+tests\test_review_package_freshness.py:75: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_review_package_freshness.py::test_every_current_package_matches_live_source_bytes
+FAILED tests/test_review_package_freshness.py::test_current_packages_contain_the_source_image_their_metadata_identifies
+2 failed, 7 passed in 0.20s
+

@@ -1,0 +1,25 @@
+{
+  "timings": {
+    "guard_seconds": 3.200803399871802,
+    "guard_calls": 14903,
+    "tar_seconds": 0.8383239996910561,
+    "tar_calls": 14902,
+    "tar_bytes": 313091289,
+    "total_seconds": 34.79795629999717
+  },
+  "result": {
+    "schema_version": "px.source-archive-audit/1.0",
+    "valid": false,
+    "validation_basis": "current_implementation",
+    "errors": [
+      "current source inventory changed during capture"
+    ],
+    "workspace_cleanup": {
+      "cleanup_id": "cleanup-d6d8208fec144e538111767b09ac56f5",
+      "resources_reclaimed": 1,
+      "resources_failed": 0,
+      "errors": []
+    }
+  }
+}
+

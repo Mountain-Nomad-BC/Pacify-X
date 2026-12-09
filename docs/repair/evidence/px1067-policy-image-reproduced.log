@@ -1,0 +1,111 @@
+FF.....                                                                  [100%]
+================================== FAILURES ===================================
+____ test_benchmark_identity_binds_policy_image_used_for_scoring[replace] _____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-f_bhusxh/pytest-of-Ben/pytest-0/test_benchmark_identity_binds_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000029754673090>
+change = 'replace'
+
+    @pytest.mark.parametrize('change', ['replace', 'remove'])
+    def test_benchmark_identity_binds_policy_image_used_for_scoring(tmp_path, monkeypatch, change):
+        policy = tmp_path / 'models/benchmark-policy.json'
+        policy.parent.mkdir()
+        image = json.dumps({'model_routing': {
+            'route_stability': {'max_jensen_shannon_bits_before_review': 0.2,
+                                'minimum_top1_agreement_before_review': 0.8,
+                                'minimum_top3_overlap_before_review': 0.9},
+            'domain_floors': {'required': True},
+            'complexity_tax': {'materiality_source': 'registered_benchmark_manifest'},
+        }}).encode()
+        policy.write_bytes(image)
+    
+        def score(*args, **kwargs):
+            assert kwargs['max_js_bits'] == 0.2
+            assert kwargs['min_top1_agreement'] == 0.8
+            assert kwargs['min_top3_overlap'] == 0.9
+            if change == 'remove':
+                policy.unlink()
+            else:
+                policy.write_bytes(b'{"different_policy":true}')
+            return {'authority_granted': False}
+    
+        monkeypatch.setattr(cli, 'benchmark_route_outcomes', score)
+        result = cli.benchmark_payload(tmp_path, {
+            'schema_version': 'px.model-route-benchmark-input/1.0',
+            'fixture_sha256': 'a' * 64, 'domain_floors': {'coding': 0.5},
+            'materiality': {}, 'incumbent': [], 'candidate': [],
+        })
+>       assert result['benchmark_policy_sha256'] == hashlib.sha256(image).hexdigest()
+E       AssertionError: assert '639e2e02ec88...ce013306deb66' == '5fea45665217...d2de43010bdc5'
+E         
+E         - 5fea4566521773bab633062f079c594ff07d72ea398290e1f48d2de43010bdc5
+E         + 639e2e02ec88515bfed52f2ee86e518470db6e950fb193cde1ace013306deb66
+
+tests\test_model_route_benchmark_safety.py:40: AssertionError
+_____ test_benchmark_identity_binds_policy_image_used_for_scoring[remove] _____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-f_bhusxh/pytest-of-Ben/pytest-0/test_benchmark_identity_binds_1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000029750DDEA90>
+change = 'remove'
+
+    @pytest.mark.parametrize('change', ['replace', 'remove'])
+    def test_benchmark_identity_binds_policy_image_used_for_scoring(tmp_path, monkeypatch, change):
+        policy = tmp_path / 'models/benchmark-policy.json'
+        policy.parent.mkdir()
+        image = json.dumps({'model_routing': {
+            'route_stability': {'max_jensen_shannon_bits_before_review': 0.2,
+                                'minimum_top1_agreement_before_review': 0.8,
+                                'minimum_top3_overlap_before_review': 0.9},
+            'domain_floors': {'required': True},
+            'complexity_tax': {'materiality_source': 'registered_benchmark_manifest'},
+        }}).encode()
+        policy.write_bytes(image)
+    
+        def score(*args, **kwargs):
+            assert kwargs['max_js_bits'] == 0.2
+            assert kwargs['min_top1_agreement'] == 0.8
+            assert kwargs['min_top3_overlap'] == 0.9
+            if change == 'remove':
+                policy.unlink()
+            else:
+                policy.write_bytes(b'{"different_policy":true}')
+            return {'authority_granted': False}
+    
+        monkeypatch.setattr(cli, 'benchmark_route_outcomes', score)
+>       result = cli.benchmark_payload(tmp_path, {
+            'schema_version': 'px.model-route-benchmark-input/1.0',
+            'fixture_sha256': 'a' * 64, 'domain_floors': {'coding': 0.5},
+            'materiality': {}, 'incumbent': [], 'candidate': [],
+        })
+
+tests\test_model_route_benchmark_safety.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\benchmark_model_routes.py:91: in benchmark_payload
+    "benchmark_policy_sha256": _sha256_file(benchmark_policy_path),
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\benchmark_model_routes.py:31: in _sha256_file
+    with path.open("rb") as stream:
+         ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-f_bhusxh/pytest-of-Ben/pytest-0/test_benchmark_identity_binds_1/models/benchmark-policy.json')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-f_bhusxh\\pytest-of-Ben\\pytest-0\\test_benchmark_identity_binds_1\\models\\benchmark-policy.json'
+
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1044: FileNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/test_model_route_benchmark_safety.py::test_benchmark_identity_binds_policy_image_used_for_scoring[replace]
+FAILED tests/test_model_route_benchmark_safety.py::test_benchmark_identity_binds_policy_image_used_for_scoring[remove]
+2 failed, 5 passed in 0.29s
+

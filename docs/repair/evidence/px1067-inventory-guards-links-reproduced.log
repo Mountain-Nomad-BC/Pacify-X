@@ -1,0 +1,203 @@
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+________ test_inventory_rejects_links_before_reading_input[inventory] _________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-fqwg0hdc/pytest-of-Ben/pytest-0/test_inventory_rejects_links_b0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000225FBFBFC10>
+linked = 'inventory'
+
+    @pytest.mark.parametrize("linked", ["inventory", "summary", "markdown", "parts_root"])
+    def test_inventory_rejects_links_before_reading_input(tmp_path, monkeypatch, linked):
+        root = tmp_path / "project"
+        summary = _inventory_fixture(root, monkeypatch)
+        before = summary.read_bytes()
+        parts = root / "parts"
+        if linked == "parts_root":
+            parts = root / "parts-link"
+            parts.symlink_to(root / "parts", target_is_directory=True)
+            link = parts
+            target = root / "parts"
+        else:
+            link = summary.with_name("inventory.jsonl") if linked == "inventory" else summary if linked == "summary" else summary.with_suffix(".md")
+            if link.exists():
+                link.unlink()
+            target = tmp_path / "external-input"
+            target.write_bytes(b'{"inventory_sha256":"external"}\n')
+            link.symlink_to(target)
+        original_open = type(link).open
+    
+        def refuse_link_read(path, *args, **kwargs):
+            assert path != link, "linked input must be rejected before opening it"
+            return original_open(path, *args, **kwargs)
+    
+        monkeypatch.setattr(type(link), "open", refuse_link_read)
+        with pytest.raises(ValueError):
+>           inventory.rehash(parts)
+
+tests\test_utility_secure_publication.py:178: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\inventory\rehash_inventory_partitions.py:83: in rehash
+    digest = _inventory_sha256(inventory)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\inventory\rehash_inventory_partitions.py:50: in _inventory_sha256
+    with path.open("rb") as stream:
+         ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-fqwg0hdc/pytest-of-Ben/pytest-0/test_inventory_rejects_links_b0/project/parts/a/inventory.jsonl')
+args = ('rb',), kwargs = {}
+
+    def refuse_link_read(path, *args, **kwargs):
+>       assert path != link, "linked input must be rejected before opening it"
+E       AssertionError: linked input must be rejected before opening it
+E       assert WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-fqwg0hdc/pytest-of-Ben/pytest-0/test_inventory_rejects_links_b0/project/parts/a/inventory.jsonl') != WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-fqwg0hdc/pytest-of-Ben/pytest-0/test_inventory_rejects_links_b0/project/parts/a/inventory.jsonl')
+
+tests\test_utility_secure_publication.py:173: AssertionError
+_________ test_inventory_rejects_links_before_reading_input[summary] __________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-fqwg0hdc/pytest-of-Ben/pytest-0/test_inventory_rejects_links_b1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000225FB67A350>
+linked = 'summary'
+
+    @pytest.mark.parametrize("linked", ["inventory", "summary", "markdown", "parts_root"])
+    def test_inventory_rejects_links_before_reading_input(tmp_path, monkeypatch, linked):
+        root = tmp_path / "project"
+        summary = _inventory_fixture(root, monkeypatch)
+        before = summary.read_bytes()
+        parts = root / "parts"
+        if linked == "parts_root":
+            parts = root / "parts-link"
+            parts.symlink_to(root / "parts", target_is_directory=True)
+            link = parts
+            target = root / "parts"
+        else:
+            link = summary.with_name("inventory.jsonl") if linked == "inventory" else summary if linked == "summary" else summary.with_suffix(".md")
+            if link.exists():
+                link.unlink()
+            target = tmp_path / "external-input"
+            target.write_bytes(b'{"inventory_sha256":"external"}\n')
+            link.symlink_to(target)
+        original_open = type(link).open
+    
+        def refuse_link_read(path, *args, **kwargs):
+            assert path != link, "linked input must be rejected before opening it"
+            return original_open(path, *args, **kwargs)
+    
+        monkeypatch.setattr(type(link), "open", refuse_link_read)
+        with pytest.raises(ValueError):
+>           inventory.rehash(parts)
+
+tests\test_utility_secure_publication.py:178: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\inventory\rehash_inventory_partitions.py:84: in rehash
+    payload = json.loads(summary.read_text(encoding="utf-8"))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-fqwg0hdc/pytest-of-Ben/pytest-0/test_inventory_rejects_links_b1/project/parts/a/file_inventory_summary.json')
+args = (), kwargs = {'mode': 'r', 'encoding': 'utf-8', 'errors': None}
+
+    def refuse_link_read(path, *args, **kwargs):
+>       assert path != link, "linked input must be rejected before opening it"
+E       AssertionError: linked input must be rejected before opening it
+E       assert WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-fqwg0hdc/pytest-of-Ben/pytest-0/test_inventory_rejects_links_b1/project/parts/a/file_inventory_summary.json') != WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-fqwg0hdc/pytest-of-Ben/pytest-0/test_inventory_rejects_links_b1/project/parts/a/file_inventory_summary.json')
+
+tests\test_utility_secure_publication.py:173: AssertionError
+_________ test_inventory_rejects_links_before_reading_input[markdown] _________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-fqwg0hdc/pytest-of-Ben/pytest-0/test_inventory_rejects_links_b2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000225FB5C0D50>
+linked = 'markdown'
+
+    @pytest.mark.parametrize("linked", ["inventory", "summary", "markdown", "parts_root"])
+    def test_inventory_rejects_links_before_reading_input(tmp_path, monkeypatch, linked):
+        root = tmp_path / "project"
+        summary = _inventory_fixture(root, monkeypatch)
+        before = summary.read_bytes()
+        parts = root / "parts"
+        if linked == "parts_root":
+            parts = root / "parts-link"
+            parts.symlink_to(root / "parts", target_is_directory=True)
+            link = parts
+            target = root / "parts"
+        else:
+            link = summary.with_name("inventory.jsonl") if linked == "inventory" else summary if linked == "summary" else summary.with_suffix(".md")
+            if link.exists():
+                link.unlink()
+            target = tmp_path / "external-input"
+            target.write_bytes(b'{"inventory_sha256":"external"}\n')
+            link.symlink_to(target)
+        original_open = type(link).open
+    
+        def refuse_link_read(path, *args, **kwargs):
+            assert path != link, "linked input must be rejected before opening it"
+            return original_open(path, *args, **kwargs)
+    
+        monkeypatch.setattr(type(link), "open", refuse_link_read)
+        with pytest.raises(ValueError):
+>           inventory.rehash(parts)
+
+tests\test_utility_secure_publication.py:178: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\inventory\rehash_inventory_partitions.py:90: in rehash
+    lines = markdown.read_text(encoding="utf-8").splitlines()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-fqwg0hdc/pytest-of-Ben/pytest-0/test_inventory_rejects_links_b2/project/parts/a/file_inventory_summary.md')
+args = (), kwargs = {'mode': 'r', 'encoding': 'utf-8', 'errors': None}
+
+    def refuse_link_read(path, *args, **kwargs):
+>       assert path != link, "linked input must be rejected before opening it"
+E       AssertionError: linked input must be rejected before opening it
+E       assert WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-fqwg0hdc/pytest-of-Ben/pytest-0/test_inventory_rejects_links_b2/project/parts/a/file_inventory_summary.md') != WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-fqwg0hdc/pytest-of-Ben/pytest-0/test_inventory_rejects_links_b2/project/parts/a/file_inventory_summary.md')
+
+tests\test_utility_secure_publication.py:173: AssertionError
+________ test_inventory_rejects_links_before_reading_input[parts_root] ________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-fqwg0hdc/pytest-of-Ben/pytest-0/test_inventory_rejects_links_b3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000225FB48FCD0>
+linked = 'parts_root'
+
+    @pytest.mark.parametrize("linked", ["inventory", "summary", "markdown", "parts_root"])
+    def test_inventory_rejects_links_before_reading_input(tmp_path, monkeypatch, linked):
+        root = tmp_path / "project"
+        summary = _inventory_fixture(root, monkeypatch)
+        before = summary.read_bytes()
+        parts = root / "parts"
+        if linked == "parts_root":
+            parts = root / "parts-link"
+            parts.symlink_to(root / "parts", target_is_directory=True)
+            link = parts
+            target = root / "parts"
+        else:
+            link = summary.with_name("inventory.jsonl") if linked == "inventory" else summary if linked == "summary" else summary.with_suffix(".md")
+            if link.exists():
+                link.unlink()
+            target = tmp_path / "external-input"
+            target.write_bytes(b'{"inventory_sha256":"external"}\n')
+            link.symlink_to(target)
+        original_open = type(link).open
+    
+        def refuse_link_read(path, *args, **kwargs):
+            assert path != link, "linked input must be rejected before opening it"
+            return original_open(path, *args, **kwargs)
+    
+        monkeypatch.setattr(type(link), "open", refuse_link_read)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_utility_secure_publication.py:177: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_utility_secure_publication.py::test_inventory_rejects_links_before_reading_input[inventory]
+FAILED tests/test_utility_secure_publication.py::test_inventory_rejects_links_before_reading_input[summary]
+FAILED tests/test_utility_secure_publication.py::test_inventory_rejects_links_before_reading_input[markdown]
+FAILED tests/test_utility_secure_publication.py::test_inventory_rejects_links_before_reading_input[parts_root]
+4 failed, 30 deselected in 0.24s
+

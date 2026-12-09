@@ -1,0 +1,94 @@
+{
+ "generated_utc": "2026-11-05",
+ "head": "33edd1ec",
+ "limits": [
+  "No pin refreshed, no registry published, no projection regenerated.",
+  "The gate remains invalid and is reported as invalid.",
+  "No producer gained a resolution; the change removed false positives.",
+  "The findings rise (315 -> 322) is the stale published entries for the removed producers."
+ ],
+ "repairs": [
+  {
+   "change": "Added `_isoformat_argument` to `_pure_string_replace_resolver`. Also extended `_proven_datetime_receiver` to accept the module-level `datetime.now()` form, which `from datetime import datetime` makes a classmethod.",
+   "defect": "`datetime.fromisoformat(stamp.replace(\"Z\", \"+00:00\"))` was counted as a filesystem mutation. `fromisoformat` accepts only a str, so the replace is a string operation whatever the receiver's declared type is.",
+   "effect": "10 producers left the population; effects 1644 -> 1597",
+   "id": "P6-1",
+   "invariant": "A `replace` that is the sole argument of `datetime.fromisoformat` is a string operation. The proof is positional and exact.",
+   "tests": "tests/test_isoformat_argument_provenance.py (8 tests)"
+  }
+ ],
+ "reviewed_prior_work": {
+  "archive_auditor": "Four defects repaired and logged by the prior pass: expanded-byte preflight, unsafe/colliding/special member refusal, member-count ceiling, and compressed EOF/I-O diagnostics. 88 focused archive tests pass. Verified present in scripts/audit_source_archive.py.",
+  "benchmark_model_routes": "Input/policy collision guard added before computation, covering direct paths and hardlink aliases. Four failures reproduced, 20 focused tests pass. Verified present at scripts/benchmark_model_routes.py:129-136."
+ },
+ "schema_version": "px.px1067-pass6-completion/1.0",
+ "source_sha256": {
+  "runtime/effect_surface.py": "dbee2380769ecec1fbfe6b7034d37df9a17e42d7d8ad67221cd84e4fbba42848"
+ },
+ "verification": {
+  "census_after": {
+   "effect_records": 1597,
+   "gate_findings": 322,
+   "gate_valid": false,
+   "mutating_producers": 359,
+   "producers_any_effect": 365,
+   "resolved": 231,
+   "unresolved": 128
+  },
+  "census_before": {
+   "effect_records": 1644,
+   "gate_findings": 315,
+   "gate_valid": false,
+   "mutating_producers": 371,
+   "producers_any_effect": 375,
+   "resolved": 240,
+   "unresolved": 131
+  },
+  "delta_attribution": {
+   "explanation": "All ten removed producers had ONLY `replace` effects, and every one was a string operation on a `fromisoformat` argument. Verified individually: each old effect was a replace, and each current file has zero effects. The resolved count fell because those producers left the population entirely; they cannot be 'resolved' if they are not producers. Unresolved fell 131 -> 128 because three of them were unresolved.",
+   "producers_added": [],
+   "producers_removed": [
+    "runtime/capability_scheduler.py",
+    "runtime/governed_exception.py",
+    "runtime/gremlin/audit.py",
+    "runtime/iterative_subgraph.py",
+    "runtime/member_execution.py",
+    "runtime/release_evidence.py",
+    "runtime/remote_member_execution.py",
+    "runtime/remote_provider_profiles.py",
+    "runtime/semantic_locator.py",
+    "runtime/shared_contributions.py"
+   ],
+   "resolved_gained": [],
+   "resolved_lost": [
+    "runtime/capability_scheduler.py",
+    "runtime/governed_exception.py",
+    "runtime/gremlin/audit.py",
+    "runtime/hardware_routing.py",
+    "runtime/iterative_subgraph.py",
+    "runtime/release_evidence.py",
+    "runtime/remote_member_execution.py",
+    "runtime/semantic_locator.py",
+    "runtime/shared_contributions.py"
+   ],
+   "unresolved_removed": [
+    "runtime/member_execution.py",
+    "runtime/remote_provider_profiles.py",
+    "scripts/reconcile_cohesion_cards.py"
+   ]
+  },
+  "gate_by_cause": {
+   "declared effect denominator differs from discovery": 2,
+   "no current source-backed custody classification": 120,
+   "published classification differs from current source authority": 36,
+   "source custody evidence is missing or stale": 106,
+   "stale producer entry": 42,
+   "unclassified mutating producer": 15
+  },
+  "gate_valid": false,
+  "non_producer_findings": [
+   "effect-surface ownership registry is stale"
+  ],
+  "tests": "209 passed, 1 failed (the gate test that must stay red)"
+ }
+}

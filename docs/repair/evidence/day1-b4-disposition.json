@@ -1,0 +1,74 @@
+{
+ "body_changed": 1,
+ "note": "A relocated review cannot be rebound to the canonical module automatically: the canonical body is a different, larger unit and the recorded line is meaningless there. Re-review is required, and that is Option 2's semantics.",
+ "relocated": 4,
+ "removed": 0,
+ "rows": [
+  {
+   "current_source_sha256": "09c01df3c34654e4b278d181127cbd87c03616f9da65ae06b5083d08734cbae9",
+   "disposition": "relocated",
+   "file_exists": true,
+   "file_lines": 16,
+   "id": "8d51001e7fb188a71f61",
+   "recorded_classification": "protocol_contract",
+   "recorded_line": 481,
+   "recorded_path": "px/py_cert/scripts/run_release_stage_owner.py",
+   "recorded_rule": "python-ellipsis-body",
+   "relocated_via": "from scripts import run_release_stage_owner as _canonical",
+   "statement_at_recorded_line": null
+  },
+  {
+   "current_source_sha256": "09c01df3c34654e4b278d181127cbd87c03616f9da65ae06b5083d08734cbae9",
+   "disposition": "relocated",
+   "file_exists": true,
+   "file_lines": 16,
+   "id": "e356fa8e9a2aeb263e98",
+   "recorded_classification": "protocol_contract",
+   "recorded_line": 482,
+   "recorded_path": "px/py_cert/scripts/run_release_stage_owner.py",
+   "recorded_rule": "python-ellipsis-body",
+   "relocated_via": "from scripts import run_release_stage_owner as _canonical",
+   "statement_at_recorded_line": null
+  },
+  {
+   "current_source_sha256": "09c01df3c34654e4b278d181127cbd87c03616f9da65ae06b5083d08734cbae9",
+   "disposition": "relocated",
+   "file_exists": true,
+   "file_lines": 16,
+   "id": "6ab059c47ec859a87ce6",
+   "recorded_classification": "safe_degradation",
+   "recorded_line": 1211,
+   "recorded_path": "px/py_cert/scripts/run_release_stage_owner.py",
+   "recorded_rule": "python-pass",
+   "relocated_via": "from scripts import run_release_stage_owner as _canonical",
+   "statement_at_recorded_line": null
+  },
+  {
+   "current_source_sha256": "de7c1c2456a13fbfa7ba60d180241d7f4f84a8607549fd5878650419da049e6d",
+   "disposition": "body_changed",
+   "file_exists": true,
+   "file_lines": 655,
+   "id": "6f12652da28305cf3d12",
+   "recorded_classification": "expected_control_flow",
+   "recorded_line": 546,
+   "recorded_path": "runtime/model_protocol_translate.py",
+   "recorded_rule": "python-pass",
+   "relocated_via": null,
+   "statement_at_recorded_line": "raise ValueError(\"Anthropic content block index is out of range\")"
+  },
+  {
+   "current_source_sha256": "7dce695e063b3afb15f23e0cdacb3f3205170b24605672b72f3995e23ffce259",
+   "disposition": "relocated",
+   "file_exists": true,
+   "file_lines": 16,
+   "id": "ec4f7e301e5cc6ad0fdf",
+   "recorded_classification": "expected_control_flow",
+   "recorded_line": 79,
+   "recorded_path": "px/py_cert/scripts/validate_certification_pipeline.py",
+   "recorded_rule": "python-pass",
+   "relocated_via": "from scripts import validate_certification_pipeline as _canonical",
+   "statement_at_recorded_line": null
+  }
+ ],
+ "stale_review_count": 5
+}

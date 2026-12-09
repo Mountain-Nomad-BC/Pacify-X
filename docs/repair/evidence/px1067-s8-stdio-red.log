@@ -1,0 +1,89 @@
+FF..FF                                                                   [100%]
+================================== FAILURES ===================================
+_ test_stdio_spelling_without_current_provenance_keeps_mutation[def publish(other):\n    other.stdout.write('file bytes')] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-pkulcki4/pytest-of-Ben/pytest-0/test_stdio_spelling_without_cu0')
+source = "def publish(other):\n    other.stdout.write('file bytes')"
+
+    @pytest.mark.parametrize('source', [
+        "def publish(other):\n    other.stdout.write('file bytes')",
+        "def publish(other):\n    other.stderr.write('file bytes')",
+        "sys.stdout.write('unknown sys')",
+        "import sys\ndef publish(sys):\n    sys.stdout.write('shadow')",
+        "import sys as other\nsys.stdout.write('unbound sys')",
+        "import sys\nsys.stdout = sink\nsys.stdout.write('redirected')",
+    ])
+    def test_stdio_spelling_without_current_provenance_keeps_mutation(tmp_path, source):
+        records = scan(tmp_path, source)
+>       assert any(row['effect'] == 'filesystem_mutation' for row in records)
+E       assert False
+E        +  where False = any(<generator object test_stdio_spelling_without_current_provenance_keeps_mutation.<locals>.<genexpr> at 0x0000021069F15CB0>)
+
+tests\test_effect_stream_discovery.py:78: AssertionError
+_ test_stdio_spelling_without_current_provenance_keeps_mutation[def publish(other):\n    other.stderr.write('file bytes')] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-pkulcki4/pytest-of-Ben/pytest-0/test_stdio_spelling_without_cu1')
+source = "def publish(other):\n    other.stderr.write('file bytes')"
+
+    @pytest.mark.parametrize('source', [
+        "def publish(other):\n    other.stdout.write('file bytes')",
+        "def publish(other):\n    other.stderr.write('file bytes')",
+        "sys.stdout.write('unknown sys')",
+        "import sys\ndef publish(sys):\n    sys.stdout.write('shadow')",
+        "import sys as other\nsys.stdout.write('unbound sys')",
+        "import sys\nsys.stdout = sink\nsys.stdout.write('redirected')",
+    ])
+    def test_stdio_spelling_without_current_provenance_keeps_mutation(tmp_path, source):
+        records = scan(tmp_path, source)
+>       assert any(row['effect'] == 'filesystem_mutation' for row in records)
+E       assert False
+E        +  where False = any(<generator object test_stdio_spelling_without_current_provenance_keeps_mutation.<locals>.<genexpr> at 0x0000021069FCF100>)
+
+tests\test_effect_stream_discovery.py:78: AssertionError
+_ test_stdio_spelling_without_current_provenance_keeps_mutation[import sys as other\nsys.stdout.write('unbound sys')] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-pkulcki4/pytest-of-Ben/pytest-0/test_stdio_spelling_without_cu4')
+source = "import sys as other\nsys.stdout.write('unbound sys')"
+
+    @pytest.mark.parametrize('source', [
+        "def publish(other):\n    other.stdout.write('file bytes')",
+        "def publish(other):\n    other.stderr.write('file bytes')",
+        "sys.stdout.write('unknown sys')",
+        "import sys\ndef publish(sys):\n    sys.stdout.write('shadow')",
+        "import sys as other\nsys.stdout.write('unbound sys')",
+        "import sys\nsys.stdout = sink\nsys.stdout.write('redirected')",
+    ])
+    def test_stdio_spelling_without_current_provenance_keeps_mutation(tmp_path, source):
+        records = scan(tmp_path, source)
+>       assert any(row['effect'] == 'filesystem_mutation' for row in records)
+E       assert False
+E        +  where False = any(<generator object test_stdio_spelling_without_current_provenance_keeps_mutation.<locals>.<genexpr> at 0x0000021069F75630>)
+
+tests\test_effect_stream_discovery.py:78: AssertionError
+_ test_stdio_spelling_without_current_provenance_keeps_mutation[import sys\nsys.stdout = sink\nsys.stdout.write('redirected')] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-pkulcki4/pytest-of-Ben/pytest-0/test_stdio_spelling_without_cu5')
+source = "import sys\nsys.stdout = sink\nsys.stdout.write('redirected')"
+
+    @pytest.mark.parametrize('source', [
+        "def publish(other):\n    other.stdout.write('file bytes')",
+        "def publish(other):\n    other.stderr.write('file bytes')",
+        "sys.stdout.write('unknown sys')",
+        "import sys\ndef publish(sys):\n    sys.stdout.write('shadow')",
+        "import sys as other\nsys.stdout.write('unbound sys')",
+        "import sys\nsys.stdout = sink\nsys.stdout.write('redirected')",
+    ])
+    def test_stdio_spelling_without_current_provenance_keeps_mutation(tmp_path, source):
+        records = scan(tmp_path, source)
+>       assert any(row['effect'] == 'filesystem_mutation' for row in records)
+E       assert False
+E        +  where False = any(<generator object test_stdio_spelling_without_current_provenance_keeps_mutation.<locals>.<genexpr> at 0x0000021069FCEA80>)
+
+tests\test_effect_stream_discovery.py:78: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_effect_stream_discovery.py::test_stdio_spelling_without_current_provenance_keeps_mutation[def publish(other):\n    other.stdout.write('file bytes')]
+FAILED tests/test_effect_stream_discovery.py::test_stdio_spelling_without_current_provenance_keeps_mutation[def publish(other):\n    other.stderr.write('file bytes')]
+FAILED tests/test_effect_stream_discovery.py::test_stdio_spelling_without_current_provenance_keeps_mutation[import sys as other\nsys.stdout.write('unbound sys')]
+FAILED tests/test_effect_stream_discovery.py::test_stdio_spelling_without_current_provenance_keeps_mutation[import sys\nsys.stdout = sink\nsys.stdout.write('redirected')]
+4 failed, 2 passed, 27 deselected in 0.30s
+

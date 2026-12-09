@@ -1,0 +1,24 @@
+{
+  "schema_version": "px.owner-signer-enrollment/1.0",
+  "identity": "pacify-x-owner",
+  "fingerprint": "SHA256:yd2qwXPDiONsH6+ICVq2hgv1fYDj2DV0R0s9kc6xdGU",
+  "private_key_path": "C:\\Users\\Ben\\.ssh\\pacify-x-owner-review-20261111\\id_ed25519",
+  "private_key_contents_retained_in_repository": false,
+  "public_key_enrolled": true,
+  "owner_review_approvals_created": false,
+  "trust_policy_sha256": "79f3940278e4b6d8e64ce3d2c2b963101ac9b310ef10a2c705b6609d0b7326c7",
+  "runs": [
+    {
+      "run": "owner-key-possession-sign",
+      "exit_code": 0,
+      "tree_closed": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-7015ed99f63c4e1e9976e4be2a4f71c3.json"
+    },
+    {
+      "run": "owner-key-possession-verify",
+      "exit_code": 0,
+      "tree_closed": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-7caa76e9a3ae4f70b65b4d9b212c8084.json"
+    }
+  ]
+}

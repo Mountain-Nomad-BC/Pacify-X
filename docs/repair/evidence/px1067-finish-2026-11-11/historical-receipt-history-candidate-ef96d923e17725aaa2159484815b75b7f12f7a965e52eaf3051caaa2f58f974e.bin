@@ -1,0 +1,64 @@
+{
+  "schema_version": "px.rev1xx-repair-receipt/1.0",
+  "increment_id": "PROJECT_MAP_BRIDGE_CANONICAL_IDENTITY",
+  "wave": "W1",
+  "active_gap_id": "PX-GAP-0011",
+  "acceptance_boundary": "Scoped SEM-001 consumer integration verified. SEM-001 is NOT accepted and whole W1 is NOT accepted. semantic_revision, semantic_provenance, semantic_query_receipts, dependency_invalidation, the three registry indexes, .engineering-bootstrap/project-map and the rename dry-run invariance gate remain open.",
+  "owner_holds_respected": {
+    "builds_packages_installs_certification": "OWNER_HOLD, not run",
+    "git_and_history": "DEFERRED_BY_OWNER, not touched"
+  },
+  "measured_gap_before": "runtime/semantic_project_map_bridge.py query_project_map_evidence derived its evidence source_id from stable_id('atlas', project_id, hit_id, revision) and carried locator as a raw filesystem path, with no canonical entity identity anywhere in the emitted SemanticEvidence. Every downstream consumer of this evidence therefore had only a path-shaped and revision-shaped value available to treat as identity, which is exactly the defect the canonical registry exists to prevent.",
+  "implementation": {
+    "changed_file": "runtime/semantic_project_map_bridge.py",
+    "sha256": "1ed7f6c2caeb172b72969449ecc16dfe9654bf87f9d266c00748d1d41da89e2f",
+    "size": 6088,
+    "added": {
+      "_resolve_canonical": "resolves a hit through SemanticMap.resolve_reference, trying the declared hit id first and the path only as a fallback reference, returning canonical identity plus an explicit resolved/ambiguous/unresolved/not_attempted status and the full candidate set",
+      "semantic_map parameter": "the canonical owner is supplied by the caller; without one resolution is explicitly not_attempted rather than silently absent",
+      "evidence metadata": "canonical_entity_id, canonical_resolution and canonical_candidates now travel with each normalized evidence item",
+      "include_history parameter": "history is opt-in and must be an explicit boolean"
+    },
+    "identity_domain_separation": "The versioned evidence source_id is deliberately UNCHANGED. It remains stable_id('atlas', project_id, hit_id, revision) and still binds the revision. Canonical entity identity is attached alongside it as a separate field rather than replacing it, so historical evidence keeps the identity it was produced under and no consumer has to treat a path or a revision as identity. A dedicated test asserts source_id, revision and locator are byte-identical with and without a canonical map attached.",
+    "safety": [
+      "ambiguity reports every candidate and never picks a winner",
+      "an unresolved reference is explicit and the evidence is still delivered; it is marked unowned, not dropped",
+      "a reference the current reference policy refuses is treated as unresolved and never aborts retrieval or becomes an owner",
+      "resolution is opt-in through an explicitly supplied owner",
+      "no evidence identity, revision or locator value was rewritten"
+    ]
+  },
+  "verification": {
+    "real_owner_reachability": "Verified against the real load_semantic_map instance, not only a stub: a hit whose declared id is a live canonical entity resolved to that entity's canonical_entity_id with status resolved, while the versioned evidence source_id remained its own separate value.",
+    "focused_suite": {
+      "result": "291 passed, 6 skipped, exit 0",
+      "note": "skips are native PowerShell parser unavailability"
+    },
+    "governed_section": {
+      "command": "C:/Python314/python.exe -B -m runtime.cli test-section run runtime-domain-contracts",
+      "valid": true,
+      "timed_out": false,
+      "duration_seconds": 266.484113,
+      "exit_code": 0,
+      "chunks": "14/14 passed",
+      "no_budget_change": "timeout_seconds 900, chunk_timeout_seconds 300, chunk_size 8 and max_parallel_chunks 1 unchanged; no validator or acceptance criterion weakened",
+      "artifact_sha256": "37f51a59405bc5bb7f2a0c182e7c1b9e272222b508ac0a8637e349ca1ca877f0",
+      "artifact_size": 360404
+    },
+    "tests_added": 8,
+    "test_file_sha256": "43474f1a38b299631377be9fca8314ff73d11e210bb99f85f57e1452a469f1e4"
+  },
+  "preservation": ".engineering-bootstrap/test-evidence/rev1xx-w1-project-map-bridge-identity/pre-change.zip with pre-change.json, independently read back and hash verified",
+  "authority_events": {
+    "checkpoint": "gap-event:px-rev1xx-2026-10-01:000000000304",
+    "admission": "gap-event:px-rev1xx-2026-10-01:000000000305",
+    "session_id": "rev1xx-w1-project-map-bridge-identity"
+  },
+  "remaining_work": [
+    "SEM-001 remaining consumers: semantic_revision, semantic_provenance, semantic_query_receipts, dependency_invalidation, registry/cognitive_map_index.json, registry/capability_map.json, registry/source_map_index.json, .engineering-bootstrap/project-map",
+    "SEM-001 rename dry-run invariance gate",
+    "SEM-002 production durable locator publication and typed relations across all consumers",
+    "SEM-003 controlled semantic dimension allocation, SEM-004 generation vectors, SEM-005 universal ProjectionGate, SEM-006 coverage and ambiguity ledger",
+    "Shared agent-parent T.I.E. journal isolation defect remains open"
+  ]
+}

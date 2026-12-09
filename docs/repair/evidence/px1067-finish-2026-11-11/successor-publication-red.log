@@ -1,0 +1,224 @@
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+_______ test_successor_binds_current_campaign_date_version_and_artifact _______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-j4sqpv_5/pytest-of-Ben/pytest-0/test_successor_binds_current_c0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000218EFD21510>
+
+    def test_successor_binds_current_campaign_date_version_and_artifact(
+        tmp_path: Path, monkeypatch,
+    ) -> None:
+        root = tmp_path / "repo"
+        root.mkdir()
+    
+        artifact = root / "extension" / "dist" / "product-1.0.1.vsix"
+        _make_vsix(artifact)
+    
+        installed = root / "installed" / "product-1.0.1"
+        installed.mkdir(parents=True)
+        (installed / "package.json").write_text(
+            json.dumps({"name": "product", "version": "1.0.1"}),
+            encoding="utf-8",
+        )
+        (installed / "extension.js").write_text(
+            "module.exports = {};\n",
+            encoding="utf-8",
+        )
+        (installed / ".vsixmanifest").write_text(
+            "<PackageManifest />",
+            encoding="utf-8",
+        )
+    
+        code_command = root / "code.cmd"
+        code_command.write_text("@echo off\n", encoding="utf-8")
+    
+        cohesion_dag = root / "cohesion-dag.json"
+        cohesion_dag.write_text("{}\n", encoding="utf-8")
+    
+        wheelhouse = root / "wheelhouse"
+        wheelhouse.mkdir()
+    
+        artifact_dir = root / "release-artifacts"
+        artifact_dir.mkdir()
+    
+        signing_key = root / "signing.key"
+        signing_key.write_text("test-key\n", encoding="utf-8")
+    
+        spec = {
+            "schema_version": owner.SPEC_SCHEMA,
+            "root": str(root),
+            "candidate_id": "candidate-20260919-new",
+            "candidate_date": "20260919",
+            "predecessor_campaign_id": "candidate-old",
+            "repair_campaign_id": "repair-current",
+            "evidence_prefix": "final-new",
+            "release_version": "1.0.1",
+            "artifact": "extension/dist/product-1.0.1.vsix",
+            "install": {
+                "directory": str(installed),
+                "code_command": str(code_command),
+            },
+            "cohesion_dag": str(cohesion_dag),
+            "finalize": {
+                "wheelhouse": str(wheelhouse),
+                "artifact_dir": str(artifact_dir),
+                "signing_key": str(signing_key),
+            },
+        }
+    
+        spec_path = root / "spec.json"
+        automation_output = root / "state" / "successor-automation.json"
+        stage_output = root / "state" / "successor-stage.json"
+        spec_path.write_text(json.dumps(spec), encoding="utf-8")
+    
+        monkeypatch.setattr(
+            owner,
+            "_validate_frozen_source",
+            lambda candidate_root: ("a" * 40, "origin/main", "a" * 40),
+        )
+        monkeypatch.setattr(
+            owner,
+            "_release_version",
+            lambda candidate_root, expected: "1.0.1",
+        )
+        monkeypatch.setattr(
+            owner,
+            "_git",
+            lambda candidate_root, *args: (
+                "f" * 40
+                if args == ("rev-list", "-n", "1", "v1.0.1")
+                else (_ for _ in ()).throw(
+                    AssertionError(f"unexpected git call: {args!r}")
+                )
+            ),
+        )
+        monkeypatch.setattr(
+            owner,
+            "_timeout_map",
+            lambda candidate_root, overrides: {
+                step: owner.DEFAULT_TIMEOUTS[step]
+                for step in owner.STEP_ORDER
+            },
+        )
+    
+        result = owner.build(
+            spec_path,
+            automation_output,
+            stage_output,
+        )
+    
+        assert result["valid"] is True
+    
+        automation = json.loads(
+            automation_output.read_text(encoding="utf-8")
+        )
+        stage = json.loads(
+            stage_output.read_text(encoding="utf-8")
+        )
+    
+        assert automation["candidate_date"] == "20260919"
+        assert automation["repair_campaign_id"] == "repair-current"
+        assert automation["candidate_id"] == stage["candidate_id"] == (
+            "candidate-20260919-new"
+        )
+        assert automation["predecessor_campaign_id"] == "candidate-old"
+    
+        assert stage["artifact"]["path"] == (
+            "extension/dist/product-1.0.1.vsix"
+        )
+        assert stage["install"]["directory"] == str(installed.resolve())
+        assert stage["install"]["version"] == "1.0.1"
+    
+        combined = (
+            automation_output.read_text(encoding="utf-8")
+            + stage_output.read_text(encoding="utf-8")
+        )
+        for stale in (
+            "final-old",
+            "product-1.0.0.vsix",
+            "repair-old",
+        ):
+            assert stale not in combined
+    
+        # A failed second publication must retain the first image, even if another
+        # writer has replaced it; cleanup has no authority over that replacement.
+        failed_stage = root / "state" / "failed-stage.json"
+        failed_automation = root / "state" / "failed-automation.json"
+        original_write = owner._write_new
+    
+        def fail_second(path, value):
+            if path == failed_automation:
+                failed_stage.write_text("replacement evidence", encoding="utf-8")
+                raise OSError("second publication failed")
+            original_write(path, value)
+    
+        monkeypatch.setattr(owner, "_write_new", fail_second)
+        with pytest.raises(OSError, match="second publication failed"):
+            owner.build(spec_path, failed_automation, failed_stage)
+>       assert failed_stage.read_text(encoding="utf-8") == "replacement evidence"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_build_release_successor_configs.py:173: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-j4sqpv_5/pytest-of-Ben/pytest-0/test_successor_binds_current_c0/repo/state/failed-stage.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-j4sqpv_5\\pytest-of-Ben\\pytest-0\\test_successor_binds_current_c0\\repo\\state\\failed-stage.json'
+
+..\..\..\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1044: FileNotFoundError
+_____________ test_new_control_file_preserves_concurrent_creation _____________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-j4sqpv_5/pytest-of-Ben/pytest-0/test_new_control_file_preserve0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000218EFC23C90>
+
+    def test_new_control_file_preserves_concurrent_creation(tmp_path, monkeypatch):
+        path = tmp_path / "control.json"
+        original_exists = Path.exists
+    
+        def concurrent_exists(selected):
+            if selected == path and not original_exists(selected):
+                selected.write_text("concurrent evidence", encoding="utf-8")
+                return False
+            return original_exists(selected)
+    
+        monkeypatch.setattr(Path, "exists", concurrent_exists)
+>       with pytest.raises(owner.BuildBlocked, match="overwrite"):
+E       Failed: DID NOT RAISE BuildBlocked
+
+tests\test_build_release_successor_configs.py:188: Failed
+________ test_control_serialization_fails_before_creating_directories _________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-j4sqpv_5/pytest-of-Ben/pytest-0/test_control_serialization_fai0')
+
+    def test_control_serialization_fails_before_creating_directories(tmp_path):
+        path = tmp_path / "not-created" / "control.json"
+        with pytest.raises(TypeError):
+            owner._write_new(path, {"invalid": object()})
+>       assert not path.parent.exists()
+E       AssertionError: assert not True
+E        +  where True = exists()
+E        +    where exists = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-j4sqpv_5/pytest-of-Ben/pytest-0/test_control_serialization_fai0/not-created').exists
+E        +      where WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-j4sqpv_5/pytest-of-Ben/pytest-0/test_control_serialization_fai0/not-created') = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-j4sqpv_5/pytest-of-Ben/pytest-0/test_control_serialization_fai0/not-created/control.json').parent
+
+tests\test_build_release_successor_configs.py:197: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_build_release_successor_configs.py::test_successor_binds_current_campaign_date_version_and_artifact
+FAILED tests/test_build_release_successor_configs.py::test_new_control_file_preserves_concurrent_creation
+FAILED tests/test_build_release_successor_configs.py::test_control_serialization_fails_before_creating_directories
+3 failed in 0.44s
+

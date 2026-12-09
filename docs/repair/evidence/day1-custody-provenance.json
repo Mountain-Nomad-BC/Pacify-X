@@ -1,0 +1,1091 @@
+{
+  "method": "Reachable --all history, exact original path, raw blob SHA256; CRLF-only variants separately labeled. No approval or registry changed.",
+  "limits": {
+    "git_command_timeout_seconds": 90,
+    "object_budget": 50000,
+    "blob_byte_budget": 134217728
+  },
+  "head": "a4bddfdeec0e0d47a95546ebf1aba443e58be96b",
+  "review_table_sha256": "b18c1a319984c63f4b9bbc20b6e0e5c1ce05528d52616332a916eb2cf20c9cf7",
+  "review_table_history": [
+    "f7e8fd940215a1f61b72e47d2ddcadf933d2e10b Checkpoint unfinished repair integration and causal operating evidence",
+    "9e4f7d2b2b85b46c3db666d837f0a959ad3b237b Integrate Rev1xx source and document Day 1 rollout repairs"
+  ],
+  "reviewed_entries": 392,
+  "mismatched_or_missing": 114,
+  "reachable_blobs_checked": 604,
+  "reachable_blob_bytes": 27191661,
+  "historical_exact_path_matches": 25,
+  "current_lf_matches": 5,
+  "limitations": [
+    "Reachability is not review authenticity or approval validity.",
+    "Unreachable objects, filesystem archives, renamed paths, and alternate repositories not searched.",
+    "Mirror byte equality does not prove generated status or permit retirement."
+  ],
+  "rows": [
+    {
+      "path": "px/py_cert/runtime/release_campaign.py",
+      "status": "drift",
+      "reviewed_sha256": "d81b28d9eddea59900aee15aa5f32fb305314287084b03f1c88a4233aa9bb62f",
+      "current_sha256": "f2633b72dafa8a72c05c1cb062baf4927fa4754575dd19e594c13c46411b6c32",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "px/py_cert/scripts/build_release_successor_configs.py",
+      "status": "drift",
+      "reviewed_sha256": "b2c9d0bf617ff3a76836d28bdea10a6b19bbbb65541ce2c0f759b4a77f565a7b",
+      "current_sha256": "4f9510ff36c001cdb84c6750c7b6139a025e90872dea9148ffa0d3b21d80a6da",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": [],
+      "scripts_mirror": "scripts/build_release_successor_configs.py",
+      "mirror_raw_equal": false,
+      "mirror_lf_equal": false
+    },
+    {
+      "path": "px/py_cert/scripts/pre_candidate_hygiene.py",
+      "status": "drift",
+      "reviewed_sha256": "0cc312874c40e6c26265b68e838db6106a9d11e18f04239dd931ab388b19e5a3",
+      "current_sha256": "09e219f8b67cb81e8a6be6dec2ac6b7e1fab2125cf6a87f836f3f3a10631c12c",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": [],
+      "scripts_mirror": "scripts/pre_candidate_hygiene.py",
+      "mirror_raw_equal": false,
+      "mirror_lf_equal": false
+    },
+    {
+      "path": "px/py_cert/scripts/reconcile_cohesion_cards.py",
+      "status": "drift",
+      "reviewed_sha256": "16ca8b9c4900a948c4df26b749d9733612fd0a934ebdb4d8b06775f5d397bd3c",
+      "current_sha256": "9a49be2a52f060c36c729c653e65673962b85076db3fbb5a225d4e9434d45837",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": [],
+      "scripts_mirror": "scripts/reconcile_cohesion_cards.py",
+      "mirror_raw_equal": false,
+      "mirror_lf_equal": false
+    },
+    {
+      "path": "px/py_cert/scripts/reconcile_unverified_operational_controls.py",
+      "status": "drift",
+      "reviewed_sha256": "de44f77a0d4b5063709590f6e1c401e698ba13a55420df0b845c24b1ed7e6069",
+      "current_sha256": "5048c32a9c9494c10665408c30a41043fde7b09f7c0563429df5eac14edb80ae",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": [],
+      "scripts_mirror": "scripts/reconcile_unverified_operational_controls.py",
+      "mirror_raw_equal": false,
+      "mirror_lf_equal": false
+    },
+    {
+      "path": "px/py_cert/scripts/run_installed_operational_owner.py",
+      "status": "drift",
+      "reviewed_sha256": "fda2d674c0a23a1d01720dfffff10b63548f83893163b9cc300d3e821d016bb5",
+      "current_sha256": "67acccb16d9ba2535aa72fba426986fab10682b612871bfb6301abeb598c82b1",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": [],
+      "scripts_mirror": "scripts/run_installed_operational_owner.py",
+      "mirror_raw_equal": false,
+      "mirror_lf_equal": false
+    },
+    {
+      "path": "px/py_cert/scripts/run_release_candidate.py",
+      "status": "drift",
+      "reviewed_sha256": "7259d5264575a084d63482c70a3eb4bed1d51849571c0e85859dd7ec431a4f65",
+      "current_sha256": "af75cdfe95644ad01f505c7f54b0b12c7606201a14967e79182a4c1f18427548",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": [],
+      "scripts_mirror": "scripts/run_release_candidate.py",
+      "mirror_raw_equal": false,
+      "mirror_lf_equal": false
+    },
+    {
+      "path": "px/py_cert/scripts/run_release_candidate_dry.py",
+      "status": "drift",
+      "reviewed_sha256": "b660f87fc688a075fbc90a3dc6196abc68ce4c5e802172f9ef26c6d7cbfe0e28",
+      "current_sha256": "a399e80f25cbd45a77ab43c59036a5eba0b668d770de81f85d6e8af456895431",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": [],
+      "scripts_mirror": "scripts/run_release_candidate_dry.py",
+      "mirror_raw_equal": false,
+      "mirror_lf_equal": false
+    },
+    {
+      "path": "px/py_cert/scripts/run_release_stage_owner.py",
+      "status": "drift",
+      "reviewed_sha256": "dd98d9a37930e4b13e2cbce4f7edab2961751ebc44f46a03cb76655bf632b46e",
+      "current_sha256": "09c01df3c34654e4b278d181127cbd87c03616f9da65ae06b5083d08734cbae9",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": [],
+      "scripts_mirror": "scripts/run_release_stage_owner.py",
+      "mirror_raw_equal": false,
+      "mirror_lf_equal": false
+    },
+    {
+      "path": "px/py_cert/scripts/validate_certification_pipeline.py",
+      "status": "drift",
+      "reviewed_sha256": "20bebb95bf8a99b41edde396c4a9898b773131ee9d7c7fe8dc074ac91868408b",
+      "current_sha256": "7dce695e063b3afb15f23e0cdacb3f3205170b24605672b72f3995e23ffce259",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": [],
+      "scripts_mirror": "scripts/validate_certification_pipeline.py",
+      "mirror_raw_equal": false,
+      "mirror_lf_equal": false
+    },
+    {
+      "path": "runtime/agent_fleet_controls.py",
+      "status": "drift",
+      "reviewed_sha256": "86f2a11bbd34aba738d2809d7f6915b21175cdb625f05eeabe54fe2dc64269ed",
+      "current_sha256": "95cb0d0e9130c6f92254d71d37faa083a1e5e6c2aaae720d0f9be384ea5687fc",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/agent_handoff.py",
+      "status": "drift",
+      "reviewed_sha256": "64c9d7c546e05cf1b07cbde99bf0a3455ad987e16c82b264df9a4d74f711fa6d",
+      "current_sha256": "e83a8654d49d27fff803acb646ef55436839aa5127ac514b8aafce6c154e64f8",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/agent_runtime.py",
+      "status": "drift",
+      "reviewed_sha256": "5130a1120e7026dea870561b316095945502349b6801a65a244a383f7162ef1d",
+      "current_sha256": "fb363f7947ec039b738f924bbd665db1a1ced282300e64e7a531f744f5f67045",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/airllm_runtime.py",
+      "status": "drift",
+      "reviewed_sha256": "5e79bdda1d44cb65e5f3796af734bc7802fe5dadef060ffb185264dff4a68512",
+      "current_sha256": "04e478f982a487c557882aea203005683675915d268edbf7483478a01f4ec387",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/assurance_controls.py",
+      "status": "drift",
+      "reviewed_sha256": "c4728c424298536bc5cc5f234994b3a9fcdb6a1b58d21e74d40adef32e676f93",
+      "current_sha256": "c1f0d562a0356abe06899a03ccc62fb92b97ae688df951f255a99e08b6ec936f",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/authoritative_json.py",
+      "status": "drift",
+      "reviewed_sha256": "3a8f494bce5960dc8aae305421fcd067152567c08f246a90b8c1ec6dafba0aa6",
+      "current_sha256": "91180cd3bc5b52e2d3f6c77fc4c7772358abec0f53415f23b0b02f14593a343e",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": [
+        {
+          "git_blob": "61f0f552a4720cc2d776b5cbd46dd2ff31542bbd",
+          "normalization": "raw"
+        }
+      ]
+    },
+    {
+      "path": "runtime/capability_routing.py",
+      "status": "drift",
+      "reviewed_sha256": "f32d12baa354be924e275f6d4c0ab8c49be4ecc45cf0fcd51a02be7ee43a8514",
+      "current_sha256": "1651e6b532ce785ea3982dc9648b675162fca2700902a90beb34c107ed1d61d3",
+      "current_lf_matches": true,
+      "reachable_same_path_matches": [
+        {
+          "git_blob": "0e8d522005debe933dcd58f7668a33a98f19eb2d",
+          "normalization": "raw"
+        }
+      ]
+    },
+    {
+      "path": "runtime/capability_scheduler.py",
+      "status": "drift",
+      "reviewed_sha256": "9f54fec47dc6b85b1c18ab0c9e03222c30241d32812ed9bfd3e364b81e374889",
+      "current_sha256": "662b12de9a39797664842da772562e55cf4f118ccef2c836dabf6f00fc176144",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": [
+        {
+          "git_blob": "61f63a444db106af00c36a30f78b57376661de19",
+          "normalization": "raw"
+        }
+      ]
+    },
+    {
+      "path": "runtime/cli.py",
+      "status": "drift",
+      "reviewed_sha256": "0a3ef8a844a65ade2c6ac1366bcf60c6f3e3c513a881a883f9f80c65af890644",
+      "current_sha256": "4953b7a4524da209bf8b33fee55b5fa012681640443d624c77484a933ccfb3ab",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/cognitive_assurance.py",
+      "status": "drift",
+      "reviewed_sha256": "24bdd1dea581cecba8dacee435b54d18602280f2c503122bbadd54379c7eb68a",
+      "current_sha256": "c397fa39843fa087f6528478405113776711af11f23747cd26c7a2e55a48fd58",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/completion_controls.py",
+      "status": "drift",
+      "reviewed_sha256": "1a8903496dc0035aa0ea5dc2ba04a088e66b68f7151f08738f94792b1b746a52",
+      "current_sha256": "a6ec88f2ca858d460793af7d72c040e3c2c510685bff35eabc426222feb6500c",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/contracts.py",
+      "status": "drift",
+      "reviewed_sha256": "39685372b7c611489fa64212296cc622a796cd58bc87f77e66262caf9d4f8d92",
+      "current_sha256": "47ba42b38766c170dfa2072de422f58dce6fc3148214e7acad9bebe3f8496f19",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/coverage_assurance.py",
+      "status": "drift",
+      "reviewed_sha256": "0ea9d2af2b818beade6d1f4018d304fdd41bcefb1dada9941e095523163c9dee",
+      "current_sha256": "eda4ce8844d3a78cc033444af81347600c008dd00de4365d42686c758019128e",
+      "current_lf_matches": true,
+      "reachable_same_path_matches": [
+        {
+          "git_blob": "4001c6904c7b5d3fec9ef1c5b9e3f4ca7f82f5b2",
+          "normalization": "raw"
+        }
+      ]
+    },
+    {
+      "path": "runtime/data_inventory.py",
+      "status": "drift",
+      "reviewed_sha256": "824312403c8ab14de21cd343e216b7040ae3f9d03fc4144dc87da3770d3e9e4d",
+      "current_sha256": "a9dc4d1a11c2e58d03095b108e2483e799dd02336daf3dbff3c2d8c40bc7542f",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/data_subject_records.py",
+      "status": "drift",
+      "reviewed_sha256": "57f6e882e37604f5bb9a5a22fa9eac10abab42c91475cc30b81e72b6c29eb5da",
+      "current_sha256": "0e1b596f06ad0280f4ec63de9ba999046a3973dd2c5857098501ac3f9c37f59f",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/effect_intent.py",
+      "status": "drift",
+      "reviewed_sha256": "96e9a39718cae6993fff1e93f2c17219ab6dd6db393cd5d65f5ce4ad30df064c",
+      "current_sha256": "b4654b46403a5c8758aa899b171b515584100f42c90443d819e166d778fd2fa8",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/engineering_os_paths.py",
+      "status": "drift",
+      "reviewed_sha256": "7d50d633fa7c4fe34a59e06bea191e02674b469cb22b8cbef785748dba6d803c",
+      "current_sha256": "a6b4b3deb953ecdb150a3f33dd0c38932a65fb3378c0e02e7a48d701e8f50937",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": [
+        {
+          "git_blob": "160b8ebc6e3e12171eac442c3b113ac951448684",
+          "normalization": "raw"
+        }
+      ]
+    },
+    {
+      "path": "runtime/event_ledger.py",
+      "status": "drift",
+      "reviewed_sha256": "92c45b8ed4c4c33f3de484e3a07df6e8144289df9df8280d58e03d1b6bed4ed3",
+      "current_sha256": "07629381dbee6418c39f43862cc126198f612511cd2af1461152993f766824c2",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": [
+        {
+          "git_blob": "635ee740c63ed91717814be8ee33be0890de83d1",
+          "normalization": "raw"
+        }
+      ]
+    },
+    {
+      "path": "runtime/evidence_custody.py",
+      "status": "drift",
+      "reviewed_sha256": "e960f5e7ee3bfa448c9af666174dae83fa24a11e4cdbcf518db77713149d93d1",
+      "current_sha256": "64137279f71d7a145bb1484693a989483aa39491a1f12690535dbe4932688010",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": [
+        {
+          "git_blob": "98d50514d4ab8d05fc55a610645cc725c6bdde37",
+          "normalization": "raw"
+        }
+      ]
+    },
+    {
+      "path": "runtime/execution_placement.py",
+      "status": "drift",
+      "reviewed_sha256": "90a610223c34bb3e5dbf91926c5a65d05b2669c7edcd0320c0ec1c8bb1990ea9",
+      "current_sha256": "14183d044e8ae476fb7612f76504558879b0af7309842933838ce19b630afbbe",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/file_lock.py",
+      "status": "drift",
+      "reviewed_sha256": "035cf057a34b8a669f587f9ab805c21cf257a20865e494c78d7005a6d4602b95",
+      "current_sha256": "4bc466db4a12e723db3c957f172b54f14797ff33a123dd6fb4b55ab60ad8e943",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": [
+        {
+          "git_blob": "a39fec45de12a1eced28c078831a79d8f35b05f0",
+          "normalization": "raw"
+        }
+      ]
+    },
+    {
+      "path": "runtime/gremlin/admin.py",
+      "status": "drift",
+      "reviewed_sha256": "5fdbb0fb70ea0426f49dd7220dd1b51632b80c0feb4bb009e2d1402678ee56cd",
+      "current_sha256": "4792f40c2f1e64af47f599848156ce40f9c1c263b812e893095ddfb74ed5d4ed",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/gremlin/containment.py",
+      "status": "drift",
+      "reviewed_sha256": "ebeb73be3cf467c46200aaab886b8212d486929dd82e4909223ac90db863063f",
+      "current_sha256": "67759c8d8a24b17c3917da3fd2451ed43f3c53ff75a489d6ef8a968a90fe5aab",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/isolated_sandbox.py",
+      "status": "drift",
+      "reviewed_sha256": "b3136a2403b7868d4d1d1c37c9bae0ccf68cc3ac7e4602e1d0c221db5d42917f",
+      "current_sha256": "455ed98e1a28261902587442493c942f93597cb9d39836c20e7e40656c12021b",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/knowledge_foundry.py",
+      "status": "drift",
+      "reviewed_sha256": "0fdb414e1121c0cc1c4e088ceeee9f1eda3ffce11b2bd0f0d912c7f100303fc4",
+      "current_sha256": "151f9dfa0ce25b4b1890192bf8caed2411c087d5abbcfea4e84a8538efcfb6dd",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/knowledge_refinery.py",
+      "status": "drift",
+      "reviewed_sha256": "88ec6e8ba4d270a4237854977b9cba28284597d59929152de0921c4230215de6",
+      "current_sha256": "a0e45057915f87295287fa4188e4cbd6602e571367c5e330c1ed8f75ddb2a918",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/librarian_answer.py",
+      "status": "drift",
+      "reviewed_sha256": "5f1a025a10065de05625c742ef12a17820ba76afb8681909b138a410c0fcc03e",
+      "current_sha256": "41288625c260372cda8ed6824ac8b4e20c0dde22cbe58c378d484def6f33a78f",
+      "current_lf_matches": true,
+      "reachable_same_path_matches": [
+        {
+          "git_blob": "02ad129b220f09e2d37b9f1a49ebb5b5c1a0c986",
+          "normalization": "raw"
+        }
+      ]
+    },
+    {
+      "path": "runtime/llama_cpp_capabilities.py",
+      "status": "drift",
+      "reviewed_sha256": "70397bf94026062139ad35183bc2d5a70146c2e4a4c66658fc7ad985a28da424",
+      "current_sha256": "5abf55d246788a1cdeb5b2ce60a32b7f229f56ab07004524a1dbad1831befde7",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/member_execution.py",
+      "status": "drift",
+      "reviewed_sha256": "31276f2af267286c1d47a80ec88a413e537cf12c08efd5bc2a389b441e0de6f4",
+      "current_sha256": "dcdc43e6f9bcc2b3dfb03a9f6554ff9052245d166c3dbbff12b9ed7e97d35f9e",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/memory_intelligence.py",
+      "status": "drift",
+      "reviewed_sha256": "923d9566bb074140871a8b6f768fa4bc12cff01073c2d3eb1e7c5c014e717834",
+      "current_sha256": "367751d48ad35c75885b8f7c5d05bc1ce6b5fc6bb01c595919eba2feb3990084",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/memory_vault.py",
+      "status": "drift",
+      "reviewed_sha256": "0b915f59fb5960bef93b1b2630699287f060115151f66aa48cbb369aed33d239",
+      "current_sha256": "8d3ed407735aa7fef6e69ddfcf2fb665d0c23e5b4a66fed965718f7b18e3b758",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": [
+        {
+          "git_blob": "6919d7f17f4d2c93c79ffbec669108e31b4d7ff1",
+          "normalization": "raw"
+        }
+      ]
+    },
+    {
+      "path": "runtime/model_branch_artifacts.py",
+      "status": "drift",
+      "reviewed_sha256": "7c9577b35454944d4260b800ff6a2884891c46d4710f5ff4130fb655bf194619",
+      "current_sha256": "abc6de4f843edb88b53e975df47bcdae75d8b8d45a98a4f760cb57d5b6603d97",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/model_branch_contracts.py",
+      "status": "drift",
+      "reviewed_sha256": "613c5cbff9cc6a4e4b7cb55017732a092385772dc359e64560f88c8552c21460",
+      "current_sha256": "32a0e1c1569e5678dc9a4e33082b15bdea0b13b4271c901eab6acc7be145e2b3",
+      "current_lf_matches": true,
+      "reachable_same_path_matches": [
+        {
+          "git_blob": "970895f8dc5cef33cd5c9dc3faf9a18f964363a6",
+          "normalization": "raw"
+        }
+      ]
+    },
+    {
+      "path": "runtime/mutating_producer_registry.py",
+      "status": "drift",
+      "reviewed_sha256": "2a1382dcdac258c09f677e8e40cabdb923f830ad97d9291a678a149563a8b782",
+      "current_sha256": "a9e0aef9ad1f717303f880adbfbabda913c5dab6dc736675dad18789a7821e37",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/mutation_queue.py",
+      "status": "drift",
+      "reviewed_sha256": "8f5b04c7c6d39206ea4c09bd1088b36cf14e054f419396657d022bff74a0eefb",
+      "current_sha256": "85814ffe5f9e5224046bbc5ffc1f00d6873c06a8008335b9cc2601c42ade28d3",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": [
+        {
+          "git_blob": "b508b1679e4e42df13cf9a685e1eeae08ab19142",
+          "normalization": "raw"
+        }
+      ]
+    },
+    {
+      "path": "runtime/nsai_knowledge.py",
+      "status": "drift",
+      "reviewed_sha256": "5c8453a73dfab036e9b77ac6df79fb32a9f6ef2fb1d6fd43684c32072f90e274",
+      "current_sha256": "3193e22d59e748cad88a0d2925290cca82c436bdd60b365ffa7578f69c236dca",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": [
+        {
+          "git_blob": "6610ae3bdb7ce44af71d48ed6926f97398452235",
+          "normalization": "raw"
+        }
+      ]
+    },
+    {
+      "path": "runtime/operational_event_bus.py",
+      "status": "drift",
+      "reviewed_sha256": "ab8c3574af97c6d892e53ab5bf14c97269ec894065323675336d63281f7c1b35",
+      "current_sha256": "f750f4d7b45c2de284b53a01c833f633a76a60105a96bcc25583265b9e05d3d5",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": [
+        {
+          "git_blob": "ed119411202c99872c2d3aaa86efd20b6c44d8ac",
+          "normalization": "raw"
+        }
+      ]
+    },
+    {
+      "path": "runtime/operational_gap_ledger.py",
+      "status": "drift",
+      "reviewed_sha256": "61b4dd084307a9de4acd68ec794510835259d2bf55a8b1741db64ddaab35540e",
+      "current_sha256": "8a5cf0bbdc96d2bf65055b2a51671b8c02a90d00209483c904e590d36f2f2332",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": [
+        {
+          "git_blob": "f3cdb179d26879ab8829a0ccf94467e1d1aef04a",
+          "normalization": "raw"
+        }
+      ]
+    },
+    {
+      "path": "runtime/personal_record_store.py",
+      "status": "drift",
+      "reviewed_sha256": "acc2963eb51a37eec1a0c58283569379597f6cd3572fad927a39c6f25b478f12",
+      "current_sha256": "b9a0b70e1e515a59069ad74b44c75085d5d8774e7f84cebccd603217e2e38c33",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/plan_registry.py",
+      "status": "drift",
+      "reviewed_sha256": "ee7e27896dcb6f4fb03f315e1d6643bfedb523566da481001d597199ecf5a538",
+      "current_sha256": "30ad5e5275e11b2a8633065b92bcc304bfde19a1af24a5ef1bf03b8d0afd2bd3",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/process_supervisor.py",
+      "status": "drift",
+      "reviewed_sha256": "990b30784fc2ae3a8deb0c09f0524c8ec426ad78b69da699b0fda89b378cf08f",
+      "current_sha256": "53bcabb997356f972db194edb7273157e4492036486f56c055f5dcb4965c0886",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/project_control_plane.py",
+      "status": "drift",
+      "reviewed_sha256": "667b1e3eb84e4b9601985b3b662c6d4d126f1bda6934dc23140b6b7e44fd5cfd",
+      "current_sha256": "4c053d40ac4f36ec3d502c98526e527482d0adf042180c22f4c2feebcbfece4b",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/project_intelligence.py",
+      "status": "drift",
+      "reviewed_sha256": "d7e3856f73234006b5c247a57f745ff5919a16c03ade9ae09a090f2e9471c43f",
+      "current_sha256": "2cef7ff5d870f4863572821915864c9c357c4a1b5560460a1b83aef1bc3ab3b1",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/provider_certification.py",
+      "status": "drift",
+      "reviewed_sha256": "b866adc2d75ad7881bc789b5d37920d8f5cc7aba90c9fccf2685d8d968bae591",
+      "current_sha256": "175126df42cb4ecce760ebbca21254ff19c189d1944ccabacc666f185416a0ee",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/provider_gateway.py",
+      "status": "drift",
+      "reviewed_sha256": "d03efe779ccb45fbfec73f8d74e198f52d9d7aca532b1a086eea8d1e0c854d25",
+      "current_sha256": "ac2789762f19ad5bbdb966b5b3c88efb556aa9f596cd37874c6b3ef13737adf3",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/recovery.py",
+      "status": "drift",
+      "reviewed_sha256": "665b1f2cd8925f7b86e94aa12c169b7f1022dc5c487261539b0d23bb89ca2013",
+      "current_sha256": "ec5a18f01fc1b62ae46ab314b96638838aa2cec8f88d9880940224490448a732",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": [
+        {
+          "git_blob": "c231a3a4d7ccdd123f490822bbca5b6c6fbe5b05",
+          "normalization": "raw"
+        }
+      ]
+    },
+    {
+      "path": "runtime/release_artifacts.py",
+      "status": "drift",
+      "reviewed_sha256": "1923f0a0a01d9463365e638ca3f2b745f6364a7d112f8f4efe308facaefa7112",
+      "current_sha256": "75a607e4ffce6badf4f086080a30ca6d5cae9f6f585060ca4d4bca0df9d514b1",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/release_campaign.py",
+      "status": "drift",
+      "reviewed_sha256": "a8bc49d64edb8477a32cbe629611cac73a270986ea66a32928b8ca84e1f143e4",
+      "current_sha256": "40101119ac7aa5bae46a48140f47183735a8a1b6706134e47a537bd3400010d2",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/release_certification.py",
+      "status": "drift",
+      "reviewed_sha256": "0f72d1f220f1031c7235a97750df27c9d8727f3b5df0ede76319a09321fc0367",
+      "current_sha256": "3a251b1ba4ebd5d3fae6f406e51cce4052dc7b88981b679d62b6c954ef0bda44",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/release_preflight.py",
+      "status": "drift",
+      "reviewed_sha256": "939639231372694b03622306b53249bb3cfc297a8b2a4569aaef2161ab133de0",
+      "current_sha256": "779e58f129a321e105e676fd5f72008347d73f6fe037ba008ab5e0637b81d314",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/release_repository_context.py",
+      "status": "drift",
+      "reviewed_sha256": "a55fd2adef818aeaaa7289307f79a6e8886d46b9e04dcdc82466afbd2d0b1c27",
+      "current_sha256": "60f0168f75859af785bc7a0600335940b4b693852daf7e7ffb17d361752199eb",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/remote_provider_profiles.py",
+      "status": "drift",
+      "reviewed_sha256": "0dc837f3b0d21d0ee65b942444e48cf6fa7c92e4d9aaabbb9b7225cfb0086b3b",
+      "current_sha256": "00be2492426c6f5ce249fe6d1b53e7bfc8a1567143a2b40ebf78b873ba704b23",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/remote_service_protocols.py",
+      "status": "drift",
+      "reviewed_sha256": "2efc606b6a9236bf246450494d441595712a685922e4d176d444af9babe51b78",
+      "current_sha256": "7e00d913d198450db65368d3ac00bc8e94f4ad30e9674ed3695fbab1671ae682",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/resource_lifecycle.py",
+      "status": "drift",
+      "reviewed_sha256": "deed450179e7fabe02caa0ee60d1474b399d876eceb119e3d83305a1f30fed58",
+      "current_sha256": "4b5fea7bf8fe9d5656d451a58bfbd7acb4929ef97c6c3d2567fcf6ae1b3989ea",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/retrieval_generation.py",
+      "status": "drift",
+      "reviewed_sha256": "979b0c59ad85a0b88d68e7ce51efe329886e5921a4ef2897a6f50d47069cfb84",
+      "current_sha256": "4912a9efb501a088716b864b70d0ac3366e23840d5966d77ea4cd5fa2437cb22",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/scheduler.py",
+      "status": "drift",
+      "reviewed_sha256": "46c679c876d0c56af4b5fb3fe078ef1b875e23cdf652287b8c17d4f4565d6091",
+      "current_sha256": "027fe797b62e78790c78a32304b80fd0047fa7074086b22235e4a4aba79a40c7",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": [
+        {
+          "git_blob": "c3b3e9729d9ca1c453ec22de153ec267a1176dee",
+          "normalization": "raw"
+        }
+      ]
+    },
+    {
+      "path": "runtime/scope_lease.py",
+      "status": "drift",
+      "reviewed_sha256": "8deaad745a5121f5ae06a33da35fd1b34d94ca614e3a8fc588ea82f4cd27d128",
+      "current_sha256": "61337e6e272f5fe7b7576305ee11dbb66b69d93ee885dba340bad77b253bd746",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/semantic_authored_sources.py",
+      "status": "drift",
+      "reviewed_sha256": "22635200cb2a55f0b9d934b26534b1e231ea4baa4609b399da721358e5e0a58c",
+      "current_sha256": "aa9b8dad7d0faafd9f8e381c71a04cc6693014d65fe187f6f4bbc9ce7c3c994b",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/semantic_entity.py",
+      "status": "drift",
+      "reviewed_sha256": "8ecd0e19dd469bf584cccf93b1ff8a01e9b3498c2dc4ff1a89b6d56b80bf19a7",
+      "current_sha256": "92258bece569cfd88e657ef0fecac99ddbead2a496ff6d7e74d221a6cfd16016",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": [
+        {
+          "git_blob": "0df2dc6ddb3421ad00382a986b94792566d4aca5",
+          "normalization": "raw"
+        }
+      ]
+    },
+    {
+      "path": "runtime/semantic_prefreeze_census.py",
+      "status": "drift",
+      "reviewed_sha256": "607ca2fb46ec044a1073a1281e1f0bf78b421fecd4b6a250721fcc242aff90cf",
+      "current_sha256": "ef1053548d870093f42fdc8186722a7eb01ad8efc81d9caa81f47f6a22e398ee",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/semantic_surfaces.py",
+      "status": "drift",
+      "reviewed_sha256": "5fb907a16e863c1d9213a641effb7ad3a9b448d338e38e2dc6ebc785f815d64b",
+      "current_sha256": "0f296868cc9b12d71c420b79990b9a8e011e10639e9f1fab8722f663668f1bfc",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/session_context_guard.py",
+      "status": "drift",
+      "reviewed_sha256": "48cf538356b5c32e6da3408a6ff3a449828dcc67c80bb40ba9cc36da618d3957",
+      "current_sha256": "e5aed67f48f7dfee2fa41f0d3e9b250ab8f34a46437b85fc181fbf2571528d5b",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/skill_studio.py",
+      "status": "drift",
+      "reviewed_sha256": "3c7a404e13b5ad0daef053e85a55ec7a0f295be045126b02d05732d22bdc9927",
+      "current_sha256": "2c79d422d65b681e82dc63f2fecd7883b685fae878c4fb4deb40930d20be3d8f",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/source_boundary.py",
+      "status": "drift",
+      "reviewed_sha256": "73e39818a558f64ba9040cfd23b92ad668926bcd51120cfd5bb400aaccceb72a",
+      "current_sha256": "e849aee9e9f46f2211a743b064e49161741120905f3e7e4a7fe233f15973d143",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/source_freeze.py",
+      "status": "drift",
+      "reviewed_sha256": "e0b400e25b0d67f979a36f155ceb4c02f4cb1b7c6566da67923d41dfc7e0908b",
+      "current_sha256": "5c70b4dee5c49e7032256ba58ea623b498c8be5195e74e316145f09db15c9b09",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/studio_api.py",
+      "status": "drift",
+      "reviewed_sha256": "61f742b864ecee42a4b4e003f583edc626d938e5a1634bd060a6bc5b9056f402",
+      "current_sha256": "4fb48c3cae636257f9465e6d5aff761022d6bd7db47f3ccb40fd2bd3ffdfba7d",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/studio_authority.py",
+      "status": "drift",
+      "reviewed_sha256": "9fbc08d30e51fa0e9c7e35372d9d0a0bc3e495c224687202d2a7bf24915c4532",
+      "current_sha256": "02ba9a2efe85ff567a55bd24aefe1321059692401daee67a64fba1e2e839696f",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/studio_models.py",
+      "status": "drift",
+      "reviewed_sha256": "e211b8fdbde658bccb19f7bd406285b57dd22860d25fd13b76809e161f381a65",
+      "current_sha256": "2ff364769370dba8f389da3bf61281735bc8eb18d5bc0c4346f343d7eb8ba771",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/studio_worker_launch.py",
+      "status": "drift",
+      "reviewed_sha256": "191541ea23612cb68be9d9a979acced12c5a1c7e1345067fde7225d55a35cb2f",
+      "current_sha256": "248f8611751fbb71603a82aa24accac4667c410ed3097e176e3d424337879001",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": [
+        {
+          "git_blob": "30479ea66e50ca4f705e9344f46b992731f1d40e",
+          "normalization": "raw"
+        }
+      ]
+    },
+    {
+      "path": "runtime/test_profiles.py",
+      "status": "drift",
+      "reviewed_sha256": "f232f2f68230efaa09f9261355ba91f6609754aaf36d31a118a49f771c1ef7a0",
+      "current_sha256": "cd176e68f18ad436fc70eb814e2956dc17c8598ccb1a28df7dbcc0b1b92ef62e",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/test_runner.py",
+      "status": "drift",
+      "reviewed_sha256": "1d0ad66b2668f85c464eb8003cb01b2cf146efb271e51c08952b3ff04a9cfbca",
+      "current_sha256": "1b6a646addd0ef2dff56f5b75076666e0b1276d9119095d4632c5dee053eae00",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": [
+        {
+          "git_blob": "7240361a348c81f3e99f6bfd02448d28b5e7c8f6",
+          "normalization": "raw"
+        }
+      ]
+    },
+    {
+      "path": "runtime/tie_experience.py",
+      "status": "drift",
+      "reviewed_sha256": "d131e15f011f7a3ba07c324d993f0b169fcc215a968516f892232a5dde292ece",
+      "current_sha256": "433d47dd098a75c000a56a27258b648224316ac9a058185fc98ef47971190487",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/tool_intake.py",
+      "status": "drift",
+      "reviewed_sha256": "ade2582cb7cd3551cce184ce4a4dd042bea0b75cbd7e75f2f0fbf6ffc398a22d",
+      "current_sha256": "0dda93efa8bfa9670e839aaaf119b30d97490b3ffcc6e6a7fd28548c670a9c8e",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": [
+        {
+          "git_blob": "ce799321309ae6567652d558c42ecc8e92c8bc39",
+          "normalization": "raw"
+        }
+      ]
+    },
+    {
+      "path": "runtime/transcript_analysis.py",
+      "status": "drift",
+      "reviewed_sha256": "d9076d2bc435b0952bc431da42c49b83a08df0f1413932127f1481d064063338",
+      "current_sha256": "58fd56a719a503aadb9c1e40709455b3faaf231e36641158d12d6f72d4d8fc16",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/trusted_evidence.py",
+      "status": "drift",
+      "reviewed_sha256": "3d1079f224cad11d5c109f5d0f991ffb21d3250b8e665580d64c9c9a6f297e92",
+      "current_sha256": "c76a163e3ce753553dbd01e11a60f93598fe3acf2f91c73ab5daa8f5f2c27558",
+      "current_lf_matches": true,
+      "reachable_same_path_matches": [
+        {
+          "git_blob": "1ce9de0aa9566cc0d5a061fce9476a5cc2b7ca83",
+          "normalization": "raw"
+        }
+      ]
+    },
+    {
+      "path": "runtime/usage_memory.py",
+      "status": "drift",
+      "reviewed_sha256": "4574f4999bdb6aea35cca32a2738e2f1746617806ba14709ca5f280e671ac383",
+      "current_sha256": "21312e893b26f3f492505a2f164d7ee5b16e3f65e8e51af91009444bd4703060",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/verification_inputs.py",
+      "status": "drift",
+      "reviewed_sha256": "44b31218c8c1ab424cfd5ca677cd9c41972910c60706a6a27e705e25e88dafe2",
+      "current_sha256": "c9b77be40e813e11cdd6ec57ae5d61340dbcf47d61ad72af18acd4b9c073928b",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/vscode_model_bridge.py",
+      "status": "drift",
+      "reviewed_sha256": "303d5e236a31cf17d81f04efa71e3152fd7fca29b00543ec2125541b6d5ea6eb",
+      "current_sha256": "f224a88155011acb631c0c7d9f15833c9f081046a45b08109b8819341c6352c0",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/workflow_studio.py",
+      "status": "drift",
+      "reviewed_sha256": "32e38e86d07ea439559f9d3170c19d5ba6f8c0fafcea1ae08d989dc49fdfe494",
+      "current_sha256": "1589a1b8ad277be5c0d9277ee90adb117aa55bff7d62f05f9e2e0719e89ef84f",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/workspace_manager.py",
+      "status": "drift",
+      "reviewed_sha256": "dbcf8cf5f686f05f72444c712a2277497c710ed87ad9b86a2c20301214e511ef",
+      "current_sha256": "e2542da46c4331fdf6668b51d757eb31abeecdf2136212de3fe7872877607552",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "runtime/world_state.py",
+      "status": "drift",
+      "reviewed_sha256": "5a166827cf38eaffd37f084ee2fbd3e3d99dea713fd7d15fbba8b08429004e1f",
+      "current_sha256": "9cfe38e6fc133abcdaa9640ef1ae65bb1b5570524154c62315744c5752270228",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": [
+        {
+          "git_blob": "3d31587f3668d047e248396834b5b848f3ff3349",
+          "normalization": "raw"
+        }
+      ]
+    },
+    {
+      "path": "scripts/archive_project_map_history.py",
+      "status": "drift",
+      "reviewed_sha256": "3df8a23d056fdcd63b1f07e498a8bdc7dc6aa639b057ae2bbc8597d49375d9eb",
+      "current_sha256": "43bdf83675029bace24f79994d2e1772d2612a72091954e3e4b6390c3d365e05",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "scripts/benchmark_local_models.py",
+      "status": "drift",
+      "reviewed_sha256": "0e07e82ac8617add11cd9b30a26812b54b2e6cefcb243aaf8b3b7448fe5d3949",
+      "current_sha256": "7cf9fe083645e2c42e9ad585e7f3941c4b3cd6a69272102f92873ca278cad62d",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "scripts/bootstrap_usage_memory.py",
+      "status": "drift",
+      "reviewed_sha256": "bf545298d70190d6faaf99d435f43e258b4129d57a3adc4b4428ea3cc90136a6",
+      "current_sha256": "c938c8ab047f483394dfa2fc05b490ec3f819962e5a0cd8d7f7a45dc53edbe1d",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "scripts/build_cognitive_index.py",
+      "status": "drift",
+      "reviewed_sha256": "e8bbeb15e26efe5b74db9f786650631d220656ee9fd3d7f89829287ddd4bb1a0",
+      "current_sha256": "3afd648f95c5c8d4e85fb7149f83bc00069f4e5ca46febcb5e6414b3cd6fb291",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": [
+        {
+          "git_blob": "1b6dd31cb810301e2db5eef7dd455024420fe891",
+          "normalization": "raw"
+        }
+      ]
+    },
+    {
+      "path": "scripts/build_contract_ownership_registry.py",
+      "status": "drift",
+      "reviewed_sha256": "a83bebc1f37296b96fabe0d785f50e7a52363d864de62bd6e6647ed5b49b2ecd",
+      "current_sha256": "1997de2a898cccecd9f34892efaa3a8628688a35dfe45da293300bc4ecb1df03",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "scripts/build_release_successor_configs.py",
+      "status": "drift",
+      "reviewed_sha256": "3f3b6012271452acc66fdfcbc9106bdb1143cbf0239fbe68c6e435a726622439",
+      "current_sha256": "f585c1209778bae0eafcc0832a973e690bc63140695c017e89a451c8f662a31d",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "scripts/certify_local_model_profiles.py",
+      "status": "drift",
+      "reviewed_sha256": "027c4d2d149d23014494d10a343c213f7bf44e7ea04a7005fd1653ac1c98e306",
+      "current_sha256": "6b9442ea22b25712c803c18f1e03ce31c281786e5fb57a7348dd9021a61f49c7",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "scripts/clean_source_export.py",
+      "status": "drift",
+      "reviewed_sha256": "438eb240a0d49cc1d7427d6caa4abc21e9fbc2b7056b645a355b55d82d3af043",
+      "current_sha256": "2c068cd26f5db3e465b5c2e433d57adf3613ff295b2dc8cef8a4ed1ac6c1bfb6",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": [
+        {
+          "git_blob": "c75a98ac2bf1d8e777268adaf969a7b015870593",
+          "normalization": "raw"
+        }
+      ]
+    },
+    {
+      "path": "scripts/close_out_gap_dispositions.py",
+      "status": "drift",
+      "reviewed_sha256": "8e544bcd85176d83df43256a236532c5fa9f79270f0c4406d9a92cf66b4b7a66",
+      "current_sha256": "b176ac9e6982ed00d4dafc4cb8a212963d5857c15fb86e5b6eb59bdb9a85ee91",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "scripts/pre_candidate_hygiene.py",
+      "status": "drift",
+      "reviewed_sha256": "ecb667cde457a31932a276e7b4dedb9dc7d10ca0150586f18a1cf17598fd434d",
+      "current_sha256": "157dd101ff79040ed68d5f41f6fc436c8691fdcd1c78545f47bc16baf0205ec7",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "scripts/reconcile_studio_operation_projections.py",
+      "status": "drift",
+      "reviewed_sha256": "998a05acb46a69507aa6de3f316adfa0fe3a51283e9b02dca5412d8e7bec0233",
+      "current_sha256": "4fa067ac4c1d8be1d60811bcfebefc9f1312d9b65222933803c7eeb78bbb41d0",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "scripts/record_custody_correction.py",
+      "status": "drift",
+      "reviewed_sha256": "dd3b2a306d8be9b0528b622454e20944110ceda42a2cdaac289ec4ad760bb79f",
+      "current_sha256": "cba35bdf827b9912a782ebbd4c564bb4494b7411d073c4e0a79fa2fc566c2006",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "scripts/record_gap_0008_provenance.py",
+      "status": "drift",
+      "reviewed_sha256": "1eaa7cef71f632503c3a2dc861967bd55f50c5c01c1b06c5864626f21628aa8d",
+      "current_sha256": "0f444ce5064976ed24d57f7296ceee655da0a474faaebf76758a03d24ee51ec8",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "scripts/record_gap_completion_evidence.py",
+      "status": "drift",
+      "reviewed_sha256": "df7bc9f40789c858bc196bd232895b090b6e2e533cf538b9187cda75ae7a172a",
+      "current_sha256": "1f272fbef7d0ad76ae2aed82099d8b7e9e9837df0f1243f62312019965c14808",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "scripts/record_gap_completion_evidence_2.py",
+      "status": "drift",
+      "reviewed_sha256": "44bc99c81b05112d72a91d05c31bdc5fbccc74eab91cae9fb54990303495e714",
+      "current_sha256": "bc24479fc7a85f88a68174652cc18d28763612cdda6a2db81670ae2bef1ca753",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "scripts/record_gap_dispositions.py",
+      "status": "drift",
+      "reviewed_sha256": "51e1f9624c6704077a117e2034d1ac588734cc9196f0b0e1f776c480329c7b08",
+      "current_sha256": "9f1d5cca2476749bd382fa36617b9b256497a62fa349408d9215ba7034f35163",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "scripts/regenerate_projections.py",
+      "status": "drift",
+      "reviewed_sha256": "d29b96506a7656f96926d1ba3edc52033232899bfe79a8e8764dc4bb37082820",
+      "current_sha256": "6e01a93c14ab93458e90d82897762dad21a865bcba04109d9e79eef045bebdea",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "scripts/run_installed_operational_owner.py",
+      "status": "drift",
+      "reviewed_sha256": "d4c9843a73b86a6ac555294544c8b2786f0802a9780113cff4d298d2bea1bc6b",
+      "current_sha256": "cdee1403cfe7e628c2c03f89938d19debc4525f12e02bef80ef64b41d115be96",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "scripts/run_release_candidate.py",
+      "status": "drift",
+      "reviewed_sha256": "ce3aa4d3978e4ce56f81ac5b71574f07759a7e9b43a34c364d7dec77eb54aa05",
+      "current_sha256": "71ba12c294f30c9465092177f104caad19cf9f98b9e3d1bffe8aa36fc883ca60",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "scripts/run_release_stage_owner.py",
+      "status": "drift",
+      "reviewed_sha256": "ae48da55d19a6232d07299795ac7beb5f5cd5027d2bc94d58289dfc5b93305f3",
+      "current_sha256": "91617e29aef2596ceffd7a3f6d2f56d9c266c070ec85229c8a5f2a73730607dd",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "scripts/split_gap_0010.py",
+      "status": "drift",
+      "reviewed_sha256": "0c542fa56e66fdbedd7188c2cd64ac935d1d5906b51706f49b0f4d28cd127a6a",
+      "current_sha256": "32aaf9abacd76980c816e79705e1810b3bbc5379eb8fee11b4885eed8874a42d",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "scripts/validate_certification_pipeline.py",
+      "status": "drift",
+      "reviewed_sha256": "082f934e5d56d95ccf9fadcaca73b3d33b1e23f8bb13e0eb5114e18941af1aed",
+      "current_sha256": "8edef242dd263346c2d0d5c5d17fa3289bde3062461e3dae52271e8734c3e19c",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    },
+    {
+      "path": "scripts/verify_release_publication.py",
+      "status": "drift",
+      "reviewed_sha256": "b4e27c95263902394634874bab7e9ba01ca1f16a44cc8b4e859f77e6ff504c80",
+      "current_sha256": "75983d02c4e50862aa5f86e83a9be44d07a9f055af1f708fd1e7bdb2b054bc60",
+      "current_lf_matches": false,
+      "reachable_same_path_matches": []
+    }
+  ]
+}

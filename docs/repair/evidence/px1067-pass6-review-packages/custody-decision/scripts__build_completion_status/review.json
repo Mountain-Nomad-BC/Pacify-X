@@ -1,0 +1,129 @@
+{
+  "producer": "scripts/build_completion_status.py",
+  "current_sha256": "e6fd9af64a4722284889fd606bbf044d55b962dd99b4ae22c13b738cc5910456",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "e6fd9af64a4722284889fd606bbf044d55b962dd99b4ae22c13b738cc5910456"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from collections import Counter",
+    "from pathlib import Path",
+    "from runtime.engine_identity import validate_engine_identity",
+    "from runtime.operational_gap_ledger import read_head, read_snapshot",
+    "from runtime.release_certification import verify_release_certificate",
+    "from runtime.test_profiles import group_status, section_status",
+    "import argparse",
+    "import hashlib",
+    "import json",
+    "import os",
+    "import re",
+    "import sys"
+  ],
+  "candidate_calls": [
+    {
+      "line": 391,
+      "expression": "temporary.write_text(\n        json.dumps(value, indent=2) + \"\\n\", encoding=\"utf-8\", newline=\"\\n\"\n    )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 394,
+      "expression": "os.replace(temporary, target)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 416,
+      "expression": "target.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 418,
+      "expression": "temporary.write_text(\n        json.dumps(value, indent=2) + \"\\n\", encoding=\"utf-8\", newline=\"\\n\"\n    )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 421,
+      "expression": "os.replace(temporary, target)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 431,
+      "expression": "write(root)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [
+      "CONFINED_REPOSITORY_ROOT_DESTINATION"
+    ],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance",
+      "evidence"
+    ],
+    "producer": "scripts/build_completion_status.py",
+    "unresolved_targets": [
+      {
+        "call": "temporary.write_text",
+        "line": 391,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "temporary"
+      },
+      {
+        "call": "os.replace",
+        "line": 394,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "os"
+      },
+      {
+        "call": "temporary.write_text",
+        "line": 418,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "temporary"
+      },
+      {
+        "call": "os.replace",
+        "line": 421,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "os"
+      }
+    ],
+    "write_calls": [
+      [
+        391,
+        "temporary.write_text(json.dumps(value, indent=2) + '\\n', encoding='utf-8', newline='\\n')"
+      ],
+      [
+        394,
+        "os.replace(temporary, target)"
+      ],
+      [
+        416,
+        "target.parent.mkdir(parents=True, exist_ok=True)"
+      ],
+      [
+        418,
+        "temporary.write_text(json.dumps(value, indent=2) + '\\n', encoding='utf-8', newline='\\n')"
+      ],
+      [
+        421,
+        "os.replace(temporary, target)"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__build_completion_status",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

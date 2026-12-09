@@ -1,0 +1,97 @@
+"""Batch 1 residual: were the `.px/skills` `mkdir`/read-only producers overclassified?
+
+Batch 1 left 13 `.px/skills` producers unresolved and guessed that 10 of them "write nothing
+durable at all (their mutation sites are mkdir/read-only)". That guess was never checked
+against the discovered sites. This checks it, per producer, per site:
+
+  discovered site -> the exact source line -> is there a file-content write anywhere else
+  in the file -> what the predicate said -> whether an existing ownership policy covers it
+
+The answer is deliberately allowed to be "the producer really does write files", in which
+case the batch-1 explanation is wrong and the producer stays unresolved for its own reason.
+`mkdir` is never exempted: the question is only whether it was the *whole* mutation surface.
+
+Run:  .venv-repair\\Scripts\\python.exe -c "exec(open('docs/repair/evidence/day1-batch1-mkdir-forensics.py.txt',encoding='utf-8').read())"
+"""
+from __future__ import annotations
+
+import ast
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd().resolve()
+sys.path.insert(0, str(ROOT))
+EVIDENCE = ROOT / "docs/repair/evidence"
+
+from runtime.effect_surface import DESTRUCTIVE_NAMES, discover_effect_surfaces  # noqa: E402
+
+# Call names that write file content. `mkdir` is deliberately absent: creating a directory
+# earns no authorization from the caller's intent to name a file.
+CONTENT_WRITES = {
+    "write_text", "write_bytes", "writelines", "dump", "write", "copy2", "copyfile",
+    "copytree", "move", "extract", "extractall", "touch",
+}
+
+
+def main() -> int:
+    batch1 = json.loads((EVIDENCE / "day1-batch1-skills-predicate.json").read_text(
+        encoding="utf-8"))
+    batch1 = batch1.get("producers", batch1)
+    records: dict[str, list[dict]] = {}
+    for record in discover_effect_surfaces(ROOT):
+        records.setdefault(record["path"], []).append(record)
+
+    rows = []
+    for path, verdict in sorted(batch1.items()):
+        if verdict["verdict"] == "qualified":
+            continue
+        sites = records.get(path, [])
+        source = (ROOT / path).read_text(encoding="utf-8-sig")
+        tree = ast.parse(source)
+        content_sites = sorted({
+            node.lineno for node in ast.walk(tree)
+            if isinstance(node, ast.Call)
+            and _leaf(node) in CONTENT_WRITES
+        })
+        directory_sites = sorted({
+            node.lineno for node in ast.walk(tree)
+            if isinstance(node, ast.Call) and _leaf(node) in {"mkdir", "makedirs"}
+        })
+        discovered = sorted(
+            (site["line"], site["call"], "destructive" if site.get("destructive") else "mutate")
+            for site in sites
+        )
+        only_directory = bool(discovered) and not content_sites
+        rows.append({
+            "path": path,
+            "predicate_verdict": verdict["verdict"],
+            "predicate_reasons": verdict["reasons"],
+            "discovered_sites": discovered,
+            "content_write_lines": content_sites,
+            "directory_create_lines": directory_sites,
+            "verdict_is_mkdir_only": only_directory,
+        })
+
+    print(json.dumps(rows, indent=1)[:12000])
+    (EVIDENCE / "day1-batch1-mkdir-forensics.json").write_text(
+        json.dumps(rows, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    mkdir_only = [row["path"] for row in rows if row["verdict_is_mkdir_only"]]
+    real_writes = [row["path"] for row in rows if row["content_write_lines"]]
+    print("\nunresolved .px/skills:", len(rows))
+    print("mkdir-only (batch-1 claim):", len(mkdir_only))
+    print("actually write content  :", len(real_writes))
+    return 0
+
+
+def _leaf(node: ast.Call) -> str:
+    func = node.func
+    if isinstance(func, ast.Attribute):
+        return func.attr
+    if isinstance(func, ast.Name):
+        return func.id
+    return ""
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

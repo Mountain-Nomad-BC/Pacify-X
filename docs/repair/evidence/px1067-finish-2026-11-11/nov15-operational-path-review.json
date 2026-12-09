@@ -1,0 +1,22 @@
+{
+  "recorded_utc": "2026-11-15T14:55:59.916036+00:00",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036730",
+  "source": "scripts/run_installed_operational_owner.py",
+  "source_sha256": "19fe36cf684c99c04f12348da6d810c6d4acd8a96b988cae3467bcc9611155e8",
+  "tests_sha256": "477e49a0b47db9fca91ceb11f05f2567eceb8d867fb3a5d08cf660e9af87c220",
+  "causal_failures": 2,
+  "real_windows_directory_symlinks_used": true,
+  "focused_owner_and_builder_passed": 44,
+  "repair": "Reject observed original linked/reparse components before resolving member paths, including missing final outputs. Check original CLI root before resolution. Does not claim pinned handles against concurrent ancestor replacement.",
+  "gate_receipt": ".agentic_engineering_os_px/test-evidence/sections/release-lifecycle.json",
+  "gate_sha256": "237f5d230020b2246f4ccfdbf145c852fcc48e75765b86cb244983ec6ace91fb",
+  "gate_process": {
+    "exit_code": 0,
+    "tree_closed": true,
+    "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-5397578b72d649d189aef05cb9fada51.json",
+    "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-8cocjsl8"
+  },
+  "owner_approval": false,
+  "source_pin_updated": false,
+  "deployed": false
+}

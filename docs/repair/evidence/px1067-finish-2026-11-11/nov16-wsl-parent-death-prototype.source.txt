@@ -1,0 +1,200 @@
+"""Fixed three-role Linux parent-death fixture; never executes workload code."""
+import ctypes
+import json
+import os
+from pathlib import Path
+import select
+import signal
+import sys
+import time
+
+target = Path(sys.argv[1])
+if not target.is_absolute() or not target.is_dir() or target.is_symlink():
+    raise ValueError('Existing registered private mountpoint required')
+ledger = (target.parent / 'kernel-events.jsonl').open('x', encoding='utf-8')
+libc = ctypes.CDLL(None, use_errno=True)
+libc.unshare.argtypes = [ctypes.c_int]
+libc.unshare.restype = ctypes.c_int
+libc.prctl.argtypes = [ctypes.c_int, ctypes.c_ulong, ctypes.c_ulong, ctypes.c_ulong, ctypes.c_ulong]
+libc.prctl.restype = ctypes.c_int
+libc.mount.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_char_p, ctypes.c_ulong, ctypes.c_void_p]
+libc.mount.restype = ctypes.c_int
+
+
+def checked(value, label):
+    if value < 0:
+        error = ctypes.get_errno()
+        raise OSError(error, label + ': ' + os.strerror(error))
+
+
+def durable(kind, **fields):
+    image = json.dumps(dict(kind=kind, **fields)) + '\n'
+    ledger.write(image)
+    ledger.flush()
+    os.fsync(ledger.fileno())
+
+
+def send(descriptor, **fields):
+    image = (json.dumps(fields) + '\n').encode()
+    assert len(image) < 4096
+    assert os.write(descriptor, image) == len(image)
+
+
+def receive(descriptor):
+    if not select.select([descriptor], [], [], 8)[0]:
+        raise TimeoutError('fixture control enrollment timed out')
+    image = os.read(descriptor, 4096)
+    if not image.endswith(b'\n') or image.count(b'\n') != 1:
+        raise RuntimeError('invalid fixture control frame')
+    return json.loads(image)
+
+
+def kernel_identity(pid):
+    return dict(pid=pid, start_ticks=Path(f'/proc/{pid}/stat').read_text().rsplit(')', 1)[1].split()[19],
+        namespaces={name:os.readlink(f'/proc/{pid}/ns/' + name) for name in ('user', 'mnt', 'pid')})
+
+
+uid, gid = os.getuid(), os.getgid()
+original = kernel_identity(os.getpid())
+boot = Path('/proc/sys/kernel/random/boot_id').read_text().strip()
+checked(libc.prctl(36, 1, 0, 0, 0), 'owned orphan subreaper')
+signal.signal(signal.SIGCHLD, signal.SIG_DFL)
+observer_fd = os.pidfd_open(os.getpid())
+data_read, data_write = os.pipe()
+gate_read, gate_write = os.pipe()
+launcher_fd = init_fd = None
+launcher = init = None
+launcher_reaped = init_reaped = False
+
+
+def expire(*_):
+    for descriptor in (init_fd, launcher_fd):
+        if descriptor is not None:
+            try:
+                signal.pidfd_send_signal(descriptor, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+    os._exit(124)
+
+
+signal.signal(signal.SIGALRM, expire)
+signal.alarm(30)
+durable('scope', uid=uid, gid=gid, boot=boot, max_fixture_children=2,
+        workload_execution=False, network_effects=False, production_custody_proved=False)
+durable('creation-intent', role='trusted-launcher')
+launcher = os.fork()
+if launcher == 0:
+    os.close(data_read)
+    os.close(gate_write)
+    signal.signal(signal.SIGALRM, lambda *_: os._exit(124))
+    signal.alarm(25)
+    checked(libc.prctl(1, signal.SIGKILL, 0, 0, 0), 'launcher parent-death')
+    if select.select([observer_fd], [], [], 0)[0] or os.read(gate_read, 1) != b'L':
+        os._exit(125)
+    checked(libc.unshare(0x10000000 | 0x00020000 | 0x20000000), 'private namespaces')
+    Path('/proc/self/setgroups').write_text('deny\n')
+    Path('/proc/self/uid_map').write_text(f'0 {uid} 1\n')
+    Path('/proc/self/gid_map').write_text(f'0 {gid} 1\n')
+    checked(libc.prctl(1, signal.SIGKILL, 0, 0, 0), 'launcher parent-death after maps')
+    if select.select([observer_fd], [], [], 0)[0]:
+        os._exit(125)
+    checked(libc.mount(None, b'/', None, (1 << 14) | (1 << 18), None), 'private propagation')
+    launcher_self_fd = os.pidfd_open(os.getpid())
+    child_gate_read, child_gate_write = os.pipe()
+    child_data_read, child_data_write = os.pipe()
+    durable('creation-intent', role='trusted-namespace-init', parent=kernel_identity(os.getpid()))
+    child = os.fork()
+    if child == 0:
+        ledger.close()
+        os.close(child_gate_write)
+        os.close(child_data_read)
+        os.close(data_write)
+        os.close(gate_read)
+        os.close(observer_fd)
+        signal.signal(signal.SIGALRM, lambda *_: os._exit(124))
+        signal.alarm(20)
+        checked(libc.prctl(1, signal.SIGKILL, 0, 0, 0), 'init parent-death')
+        if select.select([launcher_self_fd], [], [], 0)[0] or os.read(child_gate_read, 1) != b'I':
+            os._exit(125)
+        os.close(child_gate_read)
+        assert os.getpid() == 1
+        checked(libc.mount(b'proc', os.fsencode(target), b'proc', 1 | 2 | 4 | 8, None), 'fresh proc')
+        assert os.statvfs(target).f_flag & os.ST_RDONLY
+        send(child_data_write, ready=True, namespace_pid=1,
+             pid_namespace=os.readlink(target / 'self/ns/pid'),
+             launcher_pidfd_live=not bool(select.select([launcher_self_fd], [], [], 0)[0]))
+        while True:
+            signal.pause()
+    os.close(child_gate_read)
+    os.close(child_data_write)
+    # The creating launcher keeps its child unreaped until observation/kill;
+    # the outside observer can therefore acquire its pidfd without PID reuse.
+    child_fd = os.pidfd_open(child)
+    assert not select.select([child_fd], [], [], 0)[0]
+    child_identity = kernel_identity(child)
+    send(data_write, kind='init-enrollment', identity=child_identity)
+    if os.read(gate_read, 1) != b'I':
+        os._exit(125)
+    assert os.write(child_gate_write, b'I') == 1
+    os.close(child_gate_write)
+    ready = receive(child_data_read)
+    send(data_write, kind='init-ready', **ready)
+    while True:
+        signal.pause()
+
+os.close(data_write)
+os.close(gate_read)
+try:
+    launcher_fd = os.pidfd_open(launcher)
+    assert not select.select([launcher_fd], [], [], 0)[0]
+    durable('kernel-enrolled', role='trusted-launcher', identity=kernel_identity(launcher))
+    assert os.write(gate_write, b'L') == 1
+    enrollment = receive(data_read)
+    assert enrollment['kind'] == 'init-enrollment'
+    init = enrollment['identity']['pid']
+    init_fd = os.pidfd_open(init)
+    assert not select.select([init_fd], [], [], 0)[0]
+    assert kernel_identity(init) == enrollment['identity']
+    assert enrollment['identity']['namespaces']['pid'] != original['namespaces']['pid']
+    durable('kernel-enrolled', role='trusted-namespace-init', identity=enrollment['identity'],
+            outside_observer_pidfd_before_release=True)
+    assert os.write(gate_write, b'I') == 1
+    ready = receive(data_read)
+    assert ready['kind'] == 'init-ready' and ready['ready'] is True and ready['launcher_pidfd_live'] is True
+    assert ready['pid_namespace'] == enrollment['identity']['namespaces']['pid']
+    durable('controller-death-intent', target='exact-owned-launcher', init_live=True)
+    signal.pidfd_send_signal(launcher_fd, signal.SIGKILL)
+    exited = {role:bool(select.select([descriptor], [], [], 5)[0])
+              for role,descriptor in [('launcher',launcher_fd),('namespace_init',init_fd)]}
+    assert all(exited.values())
+    _, launcher_status = os.waitpid(launcher, 0)
+    launcher_reaped = True
+    _, init_status = os.waitpid(init, 0)
+    init_reaped = True
+    assert os.waitstatus_to_exitcode(launcher_status) == -signal.SIGKILL
+    assert os.waitstatus_to_exitcode(init_status) == -signal.SIGKILL
+    durable('fixture-complete', passed=True, observed_pidfd_exit=exited,
+            launcher_reaped=True, init_reaped_by_outside_subreaper=True,
+            self_only_identity_maps=True, production_custody_proved=False)
+    print(json.dumps(dict(passed=True, observed_pidfd_exit=exited,
+        launcher_reaped=True, init_reaped=True, source='fixed-linux-controller-death-fixture',
+        host_disconnect_proved=False, creation_races_proved=False,
+        restart_reconciliation_proved=False, broker_isolation_proved=False,
+        production_custody_proved=False)), flush=True)
+finally:
+    for descriptor in (init_fd,launcher_fd):
+        if descriptor is not None:
+            try:
+                signal.pidfd_send_signal(descriptor, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+    if launcher is not None and not launcher_reaped:
+        os.waitpid(launcher, 0)
+    if init is not None and not init_reaped:
+        # After the launcher is reaped, its owned init is our adopted child.
+        os.waitpid(init, 0)
+    for descriptor in (data_read,gate_write,launcher_fd,init_fd,observer_fd):
+        if descriptor is not None:
+            os.close(descriptor)
+    signal.alarm(0)
+    ledger.close()

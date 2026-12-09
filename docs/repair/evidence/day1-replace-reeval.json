@@ -1,0 +1,94 @@
+{
+ "no_longer_producers": 2,
+ "rows": [
+  {
+   "calls": [
+    "surface_id.replace"
+   ],
+   "current_classification": null,
+   "effects": [
+    "filesystem_mutation"
+   ],
+   "path": "scripts/bootstrap_operational_gap_ledger.py",
+   "records": [
+    {
+     "call": "surface_id.replace",
+     "effect": "filesystem_mutation",
+     "line": 94
+    }
+   ],
+   "still_a_producer": true
+  },
+  {
+   "calls": [],
+   "current_classification": null,
+   "effects": [],
+   "path": "scripts/reconcile_live_walk_reports.py",
+   "records": [],
+   "still_a_producer": false
+  },
+  {
+   "calls": [],
+   "current_classification": null,
+   "effects": [],
+   "path": "scripts/reconcile_unverified_operational_controls.py",
+   "records": [],
+   "still_a_producer": false
+  },
+  {
+   "calls": [
+    "card_finished.replace",
+    "card_started.replace",
+    "claimed.replace",
+    "finished.replace",
+    "started.replace",
+    "subprocess.run"
+   ],
+   "current_classification": null,
+   "effects": [
+    "filesystem_mutation",
+    "process"
+   ],
+   "path": "scripts/reconcile_cohesion_cards.py",
+   "records": [
+    {
+     "call": "subprocess.run",
+     "effect": "process",
+     "line": 1303
+    },
+    {
+     "call": "card_started.replace",
+     "effect": "filesystem_mutation",
+     "line": 1171
+    },
+    {
+     "call": "claimed.replace",
+     "effect": "filesystem_mutation",
+     "line": 1004
+    },
+    {
+     "call": "finished.replace",
+     "effect": "filesystem_mutation",
+     "line": 1005
+    },
+    {
+     "call": "started.replace",
+     "effect": "filesystem_mutation",
+     "line": 1142
+    },
+    {
+     "call": "finished.replace",
+     "effect": "filesystem_mutation",
+     "line": 1143
+    },
+    {
+     "call": "card_finished.replace",
+     "effect": "filesystem_mutation",
+     "line": 1185
+    }
+   ],
+   "still_a_producer": true
+  }
+ ],
+ "still_producers": 2
+}

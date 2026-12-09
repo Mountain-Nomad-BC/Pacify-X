@@ -1,0 +1,53 @@
+{
+  "schema_version": "px.operational-gap-ledger-event/1.0",
+  "sequence": 36432,
+  "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036432",
+  "event_type": "work_session_closed",
+  "timestamp": "2026-11-01T00:10:57.518246Z",
+  "actor": "codex",
+  "previous_event_sha256": "ba53dffe001992d852cad9ff1c605e2d17c23cac85efb24085f69424d689f4aa",
+  "payload": {
+    "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036430",
+    "evidence": [
+      {
+        "artifact_sha256": "992a20e7b274b96e82a2734715e019ff8f55658bf973ef92bdf1577c7d98e436",
+        "artifact_size": 19399,
+        "claim": "CORRECTION RECORDED: the batch-2 handoff, checkpoint gap-event:PX-OPERATIONAL-GAPS-20260816:000000036428 and closure gap-event:PX-OPERATIONAL-GAPS-20260816:000000036429 asserted 'structural policy errors: 0 / []'. That value was inherited from batch 1's baseline column and never measured in either session. The original events are unedited; a card annotation supersedes them on that claim only.",
+        "reference": "docs/repair/REV1XX_DAY1_STRUCTURAL_EVIDENCE_CORRECTION_HANDOFF_2026-10-31.md"
+      },
+      {
+        "artifact_sha256": "a8e53a1f91bbede1e31fb2f163069addc8c34d0c9e596a9f811a4503e26fdab8",
+        "artifact_size": 4457,
+        "claim": "Measured, not asserted: at HEAD the structural audit raises FileNotFoundError on .agentic_engineering_os_px/project-management/state.json and reports nothing, because HEAD tracks no control-directory state; with the uncommitted runtime/structural_integrity.py edits it reports 21 errors and 17 of 21 required audit items failing. Structural integrity is NOT clean.",
+        "reference": "docs/repair/evidence/day1-structural-baseline-probe.json"
+      },
+      {
+        "claim": "Duplicate-logic attribution: the _digest_file/_file_sha256 group does not exist in this tree - runtime/provider_gateway.py defines neither function. The expectation is stale evidence, not an audit defect. No test edit and no audit change were made for it.",
+        "reference": "docs/repair/evidence/day1-structural-digest-attribution.json"
+      },
+      {
+        "artifact_sha256": "78a6d5afd0679382ba5301e9c5aa9f042e187b1d21930df6fd037d9c277df151",
+        "artifact_size": 7428,
+        "claim": "Ten .px/skills producers re-inspected per site: four do write file content (batch 1's 'write nothing durable' guess is wrong for them), one is a genuine str.replace overclassification, one has a stale record line. No producer was reclassified, exempted, or moved to declared_output_target.",
+        "reference": "docs/repair/evidence/day1-batch1-mkdir-forensics.json"
+      },
+      {
+        "artifact_sha256": "e6bac0a44e1cdf608c86593e2e608ddc186f789ab4e6958148e73b1915f882c9",
+        "artifact_size": 44234,
+        "claim": "Producer census established with two independent observations: 380 producers / 176 unresolved under HEAD discovery, 379 / 169 under the working discovery, every difference attributed by name. Registry unchanged and stale.",
+        "reference": "docs/repair/evidence/day1-batch2-census-baseline.json"
+      },
+      {
+        "artifact_sha256": "a8d9d1c6a5c8e38354205faebb5369e26f385d87b7b39298b72d90b1b83b203a",
+        "artifact_size": 36475,
+        "claim": "Validation: 7 failed, 206 passed over the nine applicable suites. 8 pre-existing FileNotFoundError failures were fixed; 6 remain, all attributed (5 stale expectation / owner-blocked structural items, 1 gate failure, 1 pre-existing missing fixture). No newly introduced failure identified.",
+        "reference": "docs/repair/evidence/day1-correction-suites.log"
+      }
+    ],
+    "gap_id": "PX-OS-1067",
+    "outcome": "completed",
+    "outcome_note": "The session's scope was completed: the false evidence was corrected and the five tasks were investigated and repaired where independently justified. The gap itself is NOT closed - remaining failures are owner-blocked and preserved in the handoff, and the correction annotation sets completion_evidence to the partial/blocked verdict. Ledger schema admits only completed/cancelled/superseded for this field; 'partial/blocked' is recorded in the annotation and the handoff, not invented as a new status.",
+    "session_id": "day1-batch2-residual-20261031"
+  },
+  "event_sha256": "3907b1a37050535d6c517c6813e0172fbd88aa001f7c7deafbcabaeb6d0d1f37"
+}

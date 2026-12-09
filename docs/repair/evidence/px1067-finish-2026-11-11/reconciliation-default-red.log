@@ -1,0 +1,19 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+__ test_e01_empty_authority_configuration_cannot_reconcile_abandoned_intent ___
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-ize811e6/pytest-of-Ben/pytest-0/test_e01_empty_authority_confi0')
+
+    def test_e01_empty_authority_configuration_cannot_reconcile_abandoned_intent(tmp_path):
+        ledger = EffectIntentLedger(tmp_path)
+        ledger.intend(idempotency_key="unknown", execution_id="exec-1", effect="write_file", scopes=["out/x"])
+        ledger.reclaim_in_flight(execution_id="exec-1")
+        digest = "c" * 64
+>       with pytest.raises(EffectIntentError, match="authority"):
+E       Failed: DID NOT RAISE EffectIntentError
+
+tests\test_audit_regressions_rounds_1_5.py:566: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_audit_regressions_rounds_1_5.py::test_e01_empty_authority_configuration_cannot_reconcile_abandoned_intent
+1 failed, 28 deselected in 0.42s
+

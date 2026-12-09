@@ -1,0 +1,84 @@
+{
+  "producer": "scripts/reconcile_nested_skill_source_hashes.py",
+  "current_sha256": "a44b6fcf8d887218539598fedd2bc91854787f5560908e40c6a4f555e0de05d0",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "a44b6fcf8d887218539598fedd2bc91854787f5560908e40c6a4f555e0de05d0"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "from runtime.archive_io import reject_path_links",
+    "from runtime.bounded_walk import WalkLimits, bounded_walk",
+    "from runtime.input_files import check_deadline, contained_file, cooperative_deadline, read_file_image",
+    "from runtime.json_io import decode_json_object",
+    "from uuid import uuid4",
+    "import argparse",
+    "import hashlib",
+    "import json",
+    "import os",
+    "import time"
+  ],
+  "candidate_calls": [
+    {
+      "line": 145,
+      "expression": "prepared.write_bytes(payload)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 146,
+      "expression": "os.replace(prepared, path)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [
+      "CONFINED_REPOSITORY_ROOT_DESTINATION"
+    ],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance",
+      "evidence"
+    ],
+    "producer": "scripts/reconcile_nested_skill_source_hashes.py",
+    "unresolved_targets": [
+      {
+        "call": "prepared.write_bytes",
+        "line": 145,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "prepared"
+      },
+      {
+        "call": "os.replace",
+        "line": 146,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "os"
+      }
+    ],
+    "write_calls": [
+      [
+        145,
+        "prepared.write_bytes(payload)"
+      ],
+      [
+        146,
+        "os.replace(prepared, path)"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__reconcile_nested_skill_source_hashes",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

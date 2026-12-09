@@ -1,0 +1,59 @@
+'use strict';
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const root = process.cwd();
+const load = name => require(path.join(root, 'extension/src/agentHarness', name));
+const { TaskStore } = load('taskStore');
+const { DurableTaskState } = load('durableTaskState');
+const { HarnessController } = load('harnessController');
+const { WorkerRegistry } = load('workerRegistry');
+const { CanonicalEventBus } = load('eventBus');
+const { BudgetLedger } = load('budgetLedger');
+const { ContextCompiler } = load('contextCompiler');
+const { TinyLibrarian } = load('tinyLibrarian');
+const [phase, project, scenario] = process.argv.slice(2);
+const taskStore = new TaskStore({ persistence: new DurableTaskState(project) });
+const registry = new WorkerRegistry();
+let calls = 0, host;
+registry.register({ workerId: 'cold-worker', adapterId: 'fixture', providerId: 'cold-service', modelId: 'cold-model', displayName: 'cold fixture',
+  costClass: 'local', contextLimit: 16384, locality: 'local', enabled: true, reliability: 1, latencyClass: 'fast', supportedEffectClass: 'READ_ONLY',
+  capabilities: { coding: 1, planning: 1, review: 1, classification: 1 }, bridge: { lane: 'fixture', maxOutputTokens: 128 } }, {
+  interrupt: async () => true,
+  runTurn: async request => {
+    calls++;
+    if (phase !== 'seed') throw new Error('UNSAFE COLD REPLAY');
+    if (scenario === 'cancelled') await host.cancelRun(request.run.runId);
+    await taskStore.flush();
+    const run = taskStore.requireRun(request.run.runId);
+    assert.equal(run.activeWorkerId, null);
+    assert.equal(run.status, scenario === 'cancelled' ? 'cancelled' : 'running');
+    console.log(JSON.stringify({ phase, scenario, pid: process.pid, run }));
+    // Exit the host from inside the invoked adapter, before it returns or the
+    // controller can publish completion. The next phase is a separate process.
+    process.exit(0);
+  }
+});
+host = new HarnessController({ projectId: 'cold-proof', taskStore, workerRegistry: registry,
+  eventBus: new CanonicalEventBus(), budgetLedger: new BudgetLedger(), contextCompiler: new ContextCompiler(), tinyLibrarian: new TinyLibrarian() });
+async function main() {
+  const selection = { message: 'inspect', branches: [{ workerId: 'cold-worker' }] };
+  if (phase === 'seed') {
+    await host.sendMeshTurn({ ...selection, goal: 'cold custody', mode: 'ASK', maxEffectClass: 'READ_ONLY', contextBudgetTokens: 2000 });
+    throw new Error('seed returned without reaching adapter');
+  }
+  assert.equal(phase, 'verify');
+  const task = taskStore.listTasks()[0], run = taskStore.listRuns(task.taskId)[0];
+  assert.equal(taskStore.requiresRecovery(run.runId), true, 'native cold image must quarantine unknown prior provider custody');
+  assert.equal(run.dispatchMode, 'mesh');
+  assert.equal(run.dispatchPending, true);
+  for (const mode of ['single', 'mesh']) for (const explicit of [false, true]) {
+    const input = { ...selection, taskId: task.taskId, resume: true, ...(explicit ? { runId: run.runId } : {}) };
+    await assert.rejects(mode === 'mesh' ? host.sendMeshTurn(input) : host.sendTurn(input), /recovery-required/);
+  }
+  assert.equal(calls, 0);
+  assert.equal(taskStore.listRuns(task.taskId).length, 1);
+  await taskStore.flush();
+  console.log(JSON.stringify({ phase, scenario, pid: process.pid, epoch: taskStore.epoch, calls, recoveryRequired: true }));
+  host.dispose();
+}
+main().catch(error => { console.error(error); process.exitCode = 1; });

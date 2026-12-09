@@ -1,0 +1,22 @@
+--- retained-prior-source
++++ scripts/benchmark_model_routes.py
+@@ -18,7 +18,7 @@
+ if str(ROOT) not in sys.path:
+     sys.path.insert(0, str(ROOT))
+ 
+-from runtime.archive_io import reject_path_links
++from runtime.archive_io import portable_member_name, reject_path_links
+ from runtime.json_io import bounded_json_text, decode_json_object, load_json_object, read_bounded_bytes
+ from runtime.model_routing_observability import RouteOutcome, benchmark_route_outcomes, content_sha256
+ 
+@@ -93,6 +93,10 @@
+ 
+ 
+ def _atomic_write(path: Path, text: str) -> None:
++    # Windows normalizes trailing dots/spaces, including ancestor components.
++    # Reject aliases before mkdir or staging can affect a differently named file.
++    for component in path.absolute().parts[1:]:
++        portable_member_name(component, allow_directory=False)
+     reject_path_links(path)
+     reject_path_links(path.parent)
+     path.parent.mkdir(parents=True, exist_ok=True)

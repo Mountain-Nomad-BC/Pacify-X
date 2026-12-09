@@ -1,0 +1,77 @@
+[
+  {
+    "schema_version": "px.operational-gap-ledger-event/1.0",
+    "sequence": 36358,
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036358",
+    "event_type": "work_checkpoint",
+    "timestamp": "2026-10-29T19:36:05.483215Z",
+    "actor": "codex",
+    "previous_event_sha256": "819410f26342ebdfcf1525ad5865f716606dc87dae06623dca61c0926bc42382",
+    "payload": {
+      "active_gap_id": "PX-OS-1067",
+      "evidence": [
+        {
+          "artifact_sha256": "6d4289f40b13a647c0cbefd2648899ceec8bafcc389b83ea5aa30f21c8ded4b1",
+          "artifact_size": 25763,
+          "claim": "User continues remaining repairs; reconcile the evidence-copy test expectation with the existing manifest and reference-only validation policy without changing shipped inputs.",
+          "reference": "docs/repair/REV1XX_DAY1_FULL_HANDOFF_2026-10-29.md"
+        }
+      ],
+      "learned": "User continues remaining repairs; reconcile the evidence-copy test expectation with the existing manifest and reference-only validation policy without changing shipped inputs.",
+      "newly_discovered_gap_ids": [],
+      "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+      "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036356",
+      "unresolved_branch_gap_ids": []
+    },
+    "event_sha256": "b87643c86e65da9c921e394937f7e7589e910f6f0fecbf3d7362611f9f508dce"
+  },
+  {
+    "schema_version": "px.operational-gap-ledger-event/1.0",
+    "sequence": 36359,
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036359",
+    "event_type": "work_admitted",
+    "timestamp": "2026-10-29T19:36:05.850084Z",
+    "actor": "codex",
+    "previous_event_sha256": "b87643c86e65da9c921e394937f7e7589e910f6f0fecbf3d7362611f9f508dce",
+    "payload": {
+      "authority": "User resumes full Day1 handoff; existing repair campaign and Codex host authority.",
+      "checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036358",
+      "effect_scopes": [
+        {
+          "effect": "read",
+          "scope": [
+            "C:/Users/Ben/Documents/bootstrap_project/Pacify-X",
+            "C:/Users/Ben/AppData/Local/Temp/Pacify-X-day1-owned"
+          ]
+        },
+        {
+          "effect": "write",
+          "scope": [
+            "C:/Users/Ben/Documents/bootstrap_project/Pacify-X",
+            "C:/Users/Ben/AppData/Local/Temp/Pacify-X-day1-owned"
+          ]
+        },
+        {
+          "effect": "execute",
+          "scope": [
+            "Bounded packaged-reference expectation review and fixture repair, registered owned source-materialization checks and testing-governance gate, evidence/handoff; preserve inherited source without staging; no network, install, service, deletion, generated refresh, full profile, package or certification"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_sha256": "6d4289f40b13a647c0cbefd2648899ceec8bafcc389b83ea5aa30f21c8ded4b1",
+          "artifact_size": 25763,
+          "claim": "User continues remaining repairs; reconcile the evidence-copy test expectation with the existing manifest and reference-only validation policy without changing shipped inputs.",
+          "reference": "docs/repair/REV1XX_DAY1_FULL_HANDOFF_2026-10-29.md"
+        }
+      ],
+      "expected_effect": "Review manifest-selected reference inputs and historical-evidence authority; correct the explicit fixture expectation and prove byte completeness, bounded source copying and current gate outcomes without packaging or generated changes.",
+      "expires_utc": "2026-10-29T21:36:03.373211+00:00",
+      "gap_id": "PX-OS-1067",
+      "rollback": "Revert only this disproved source change; preserve inherited work and failed proof; do not change generated projections.",
+      "session_id": "day1-package-reference-20261029"
+    },
+    "event_sha256": "d797ed5b92198720cea48982533d4498432bc08cf8ae82395a0959de9762fe0b"
+  }
+]

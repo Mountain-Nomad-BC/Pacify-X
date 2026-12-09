@@ -1,0 +1,29 @@
+{
+  "gap_id": "PX-OS-1067",
+  "note": "B1 IMPLEMENTED. delegated_publication added to the exemption vocabulary and evaluated from each caller's live source: canonical import, actual call, owner still defines the function, and no filesystem mutation outside the publication call site. Ten producers now resolve as delegated_publication (six of the seven named, plus four pre-existing table entries). The seven were verified individually. A table defect was found: REVIEWED_DELEGATED_PUBLICATION carries two different owner fingerprints for the same owner module (98e24c... on six entries, 7320e6... current on four), which made the stale entries unresolvable; delegation is now evaluated before that pinned table.",
+  "evidence": [
+    {
+      "claim": "All seven candidates import publish_guarded_registry_projection from the canonical module, call it, and have zero direct filesystem mutation of their own. Verified individually rather than as a group.",
+      "reference": "docs/repair/evidence/day1-b1-verification.json"
+    },
+    {
+      "claim": "Eleven tests cover the contract: pure delegation resolves; a caller with one owned write is refused; import-without-call refused; non-canonical import refused; missing owner refused; owner no longer defining the function refused; missing caller refused; and each of the seven asserted individually on the real tree.",
+      "reference": "tests/test_delegated_publication.py"
+    },
+    {
+      "claim": "Census after B1: 373 mutating producers, 216 resolved, 157 unresolved, with delegated_publication accounting for 10 resolutions. Unresolved by family: .px 11, runtime 68, scripts 78.",
+      "reference": "docs/repair/evidence/day1-b1-census.json"
+    },
+    {
+      "claim": "TABLE DEFECT: REVIEWED_DELEGATED_PUBLICATION holds two different owner_sha256 values for runtime/guarded_registry_projection.py. Six entries carry a stale hash and would never resolve; the classification is therefore evaluated from live source before the pinned table, which is stricter than the table rather than a weakening of it.",
+      "reference": "runtime/mutating_producer_registry.py"
+    }
+  ],
+  "patch": {
+    "completion_evidence": [
+      "B1 IMPLEMENTED: delegated_publication is a closed vocabulary reason, verified per caller from live source with eleven tests.",
+      "Ten producers resolve as delegated_publication; the seven candidates were verified individually with zero direct filesystem mutation each.",
+      "A table defect was found and worked around without editing fingerprints: six entries carried a stale owner hash, so delegation is evaluated from source before the pinned table."
+    ]
+  }
+}

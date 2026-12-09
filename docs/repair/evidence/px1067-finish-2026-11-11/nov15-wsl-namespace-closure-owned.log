@@ -1,0 +1,56 @@
+{
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036730",
+  "exit_code": 0,
+  "windows_wrapper_tree_closed": true,
+  "process_receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-e0b8e99a345742e9a19858e29e9a50e8.json",
+  "stdout": "{\"kind\": \"creation_intent\", \"role\": \"launcher\", \"max_fixture_children\": 4, \"root\": false, \"guest_filesystem_writes\": false}\n{\"native_linux_custody_proved\": false, \"production_workload\": false, \"guest_filesystem_writes\": false, \"id_maps_written\": false, \"passed\": true, \"exact_pidfd_exit_observations\": {\"namespace-init\": true, \"detached-orphan\": true}, \"setsid_orphan_reparented_to_namespace_init\": true, \"launcher_reaped\": true, \"fixture_records\": [{\"kind\": \"creation_intent\", \"role\": \"namespace-init\"}, {\"kind\": \"namespace-init\", \"host_pid\": 546, \"namespace_pid\": 1, \"namespace_ppid\": 0, \"session_id\": 0, \"start_ticks\": \"474\", \"pid_namespace\": \"pid:[4026532228]\"}, {\"kind\": \"creation_intent\", \"role\": \"session-middle\"}, {\"kind\": \"creation_intent\", \"role\": \"detached-orphan\"}, {\"kind\": \"detached-orphan\", \"host_pid\": 548, \"namespace_pid\": 3, \"namespace_ppid\": 1, \"session_id\": 3, \"start_ticks\": \"475\", \"pid_namespace\": \"pid:[4026532228]\"}]}\n",
+  "stderr": "",
+  "linux_custody_proved": false,
+  "installation_performed": false,
+  "guest_metadata": {
+    "native_linux_custody_proved": false,
+    "production_workload": false,
+    "guest_filesystem_writes": false,
+    "id_maps_written": false,
+    "passed": true,
+    "exact_pidfd_exit_observations": {
+      "namespace-init": true,
+      "detached-orphan": true
+    },
+    "setsid_orphan_reparented_to_namespace_init": true,
+    "launcher_reaped": true,
+    "fixture_records": [
+      {
+        "kind": "creation_intent",
+        "role": "namespace-init"
+      },
+      {
+        "kind": "namespace-init",
+        "host_pid": 546,
+        "namespace_pid": 1,
+        "namespace_ppid": 0,
+        "session_id": 0,
+        "start_ticks": "474",
+        "pid_namespace": "pid:[4026532228]"
+      },
+      {
+        "kind": "creation_intent",
+        "role": "session-middle"
+      },
+      {
+        "kind": "creation_intent",
+        "role": "detached-orphan"
+      },
+      {
+        "kind": "detached-orphan",
+        "host_pid": 548,
+        "namespace_pid": 3,
+        "namespace_ppid": 1,
+        "session_id": 3,
+        "start_ticks": "475",
+        "pid_namespace": "pid:[4026532228]"
+      }
+    ]
+  }
+}
+

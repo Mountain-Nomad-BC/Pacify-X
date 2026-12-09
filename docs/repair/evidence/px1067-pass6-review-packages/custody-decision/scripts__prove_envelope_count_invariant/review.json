@@ -1,0 +1,106 @@
+{
+  "producer": "scripts/prove_envelope_count_invariant.py",
+  "current_sha256": "f3899f8e5ba5249d5f1c34efb38a47521cc99f48b85e786904f13d595c7c1399",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "f3899f8e5ba5249d5f1c34efb38a47521cc99f48b85e786904f13d595c7c1399"
+  },
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "from runtime.registry_envelope import validate_registry_envelopes",
+    "from runtime.resource_lifecycle import ResourceManager",
+    "from uuid import uuid4",
+    "import json",
+    "import shutil",
+    "import sys",
+    "import tempfile"
+  ],
+  "candidate_calls": [
+    {
+      "line": 60,
+      "expression": "shutil.copytree(ROOT / \"registry\", root / \"registry\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 70,
+      "expression": "target.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 72,
+      "expression": "target.write_bytes((ROOT / relative).read_bytes())",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 115,
+      "expression": "path.write_text(json.dumps(payload, indent=2) + \"\\n\", encoding=\"utf-8\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [
+      "UNRESOLVED_RELATIVE_TO_PROCESS_CWD",
+      "target.parent"
+    ],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance",
+      "evidence"
+    ],
+    "producer": "scripts/prove_envelope_count_invariant.py",
+    "unresolved_targets": [
+      {
+        "call": "shutil.copytree",
+        "line": 60,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "shutil"
+      },
+      {
+        "call": "path.write_text",
+        "line": 115,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "path"
+      },
+      {
+        "call": "target.write_bytes",
+        "line": 72,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "target"
+      }
+    ],
+    "write_calls": [
+      [
+        60,
+        "shutil.copytree(ROOT / 'registry', root / 'registry')"
+      ],
+      [
+        70,
+        "target.parent.mkdir(parents=True, exist_ok=True)"
+      ],
+      [
+        115,
+        "path.write_text(json.dumps(payload, indent=2) + '\\n', encoding='utf-8')"
+      ],
+      [
+        72,
+        "target.write_bytes((ROOT / relative).read_bytes())"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/scripts__prove_envelope_count_invariant",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

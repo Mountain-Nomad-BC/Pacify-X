@@ -1,0 +1,86 @@
+{
+  "producer": "runtime/process_supervisor.py",
+  "current_sha256": "53bcabb997356f972db194edb7273157e4492036486f56c055f5dcb4965c0886",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "leased",
+    "reason": "canonical_lease_intent_owner",
+    "sha256": "990b30784fc2ae3a8deb0c09f0524c8ec426ad78b69da699b0fda89b378cf08f"
+  },
+  "imports": [
+    "from .assurance_controls import supervise_action",
+    "from .execution_context import ExecutionContext",
+    "from .file_lock import _process_exists, _process_start_fingerprint",
+    "from .numeric_inputs import bounded_integer, finite_number",
+    "from .numeric_inputs import bounded_mapping, bounded_integer, finite_number",
+    "from .resource_lifecycle import ResourceManager, ResourceStatus, RunState, VerifiedJobMembership",
+    "from __future__ import annotations",
+    "from ctypes import wintypes",
+    "from dataclasses import asdict, dataclass",
+    "from datetime import datetime, timezone",
+    "from pathlib import Path",
+    "from typing import Callable, Mapping, Sequence",
+    "from uuid import uuid4",
+    "import ctypes",
+    "import hashlib",
+    "import inspect",
+    "import json",
+    "import math",
+    "import os",
+    "import select",
+    "import shutil",
+    "import signal",
+    "import subprocess",
+    "import sys",
+    "import threading",
+    "import time"
+  ],
+  "candidate_calls": [
+    {
+      "line": 49,
+      "expression": "datetime.now(timezone.utc)\n        .isoformat(timespec=\"milliseconds\")\n        .replace(\"+00:00\", \"Z\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 992,
+      "expression": "path.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1037,
+      "expression": "temporary.open(\"x\", encoding=\"utf-8\", newline=\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1038,
+      "expression": "json.dump(payload, stream, sort_keys=True, indent=2)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1039,
+      "expression": "stream.write(\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1044,
+      "expression": "os.replace(temporary, path)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1366,
+      "expression": "execution_context.deadline_utc.replace(\"Z\", \"+00:00\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/runtime__process_supervisor",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

@@ -1,0 +1,843 @@
+{
+  "orphan_pins": [
+    {
+      "census_mutating": false,
+      "censused": false,
+      "disposition": "NOT A PRODUCER \u2014 carries a custody pin but declares no effect; stale pin is inert and does not affect the producer gate",
+      "effective": false,
+      "effects": [],
+      "path": "px/py_cert/runtime/release_campaign.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": false,
+      "disposition": "NOT A PRODUCER \u2014 carries a custody pin but declares no effect; stale pin is inert and does not affect the producer gate",
+      "effective": false,
+      "effects": [],
+      "path": "px/py_cert/scripts/build_release_successor_configs.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": false,
+      "disposition": "NOT A PRODUCER \u2014 carries a custody pin but declares no effect; stale pin is inert and does not affect the producer gate",
+      "effective": false,
+      "effects": [],
+      "path": "px/py_cert/scripts/pre_candidate_hygiene.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": false,
+      "disposition": "NOT A PRODUCER \u2014 carries a custody pin but declares no effect; stale pin is inert and does not affect the producer gate",
+      "effective": false,
+      "effects": [],
+      "path": "px/py_cert/scripts/reconcile_cohesion_cards.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": false,
+      "disposition": "NOT A PRODUCER \u2014 carries a custody pin but declares no effect; stale pin is inert and does not affect the producer gate",
+      "effective": false,
+      "effects": [],
+      "path": "px/py_cert/scripts/reconcile_unverified_operational_controls.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": false,
+      "disposition": "NOT A PRODUCER \u2014 carries a custody pin but declares no effect; stale pin is inert and does not affect the producer gate",
+      "effective": false,
+      "effects": [],
+      "path": "px/py_cert/scripts/run_installed_operational_owner.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": false,
+      "disposition": "NOT A PRODUCER \u2014 carries a custody pin but declares no effect; stale pin is inert and does not affect the producer gate",
+      "effective": false,
+      "effects": [],
+      "path": "px/py_cert/scripts/run_release_candidate.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": false,
+      "disposition": "NOT A PRODUCER \u2014 carries a custody pin but declares no effect; stale pin is inert and does not affect the producer gate",
+      "effective": false,
+      "effects": [],
+      "path": "px/py_cert/scripts/run_release_candidate_dry.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": false,
+      "disposition": "NOT A PRODUCER \u2014 carries a custody pin but declares no effect; stale pin is inert and does not affect the producer gate",
+      "effective": false,
+      "effects": [],
+      "path": "px/py_cert/scripts/run_release_stage_owner.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": false,
+      "disposition": "NOT A PRODUCER \u2014 carries a custody pin but declares no effect; stale pin is inert and does not affect the producer gate",
+      "effective": false,
+      "effects": [],
+      "path": "px/py_cert/scripts/validate_certification_pipeline.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "runtime/agent_handoff.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "runtime/agent_runtime.py",
+      "pinned_classification": "leased"
+    },
+    {
+      "census_mutating": false,
+      "censused": false,
+      "disposition": "NOT A PRODUCER \u2014 carries a custody pin but declares no effect; stale pin is inert and does not affect the producer gate",
+      "effective": false,
+      "effects": [],
+      "path": "runtime/assurance_controls.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "runtime/authoritative_json.py",
+      "pinned_classification": "leased"
+    },
+    {
+      "census_mutating": false,
+      "censused": false,
+      "disposition": "NOT A PRODUCER \u2014 carries a custody pin but declares no effect; stale pin is inert and does not affect the producer gate",
+      "effective": false,
+      "effects": [],
+      "path": "runtime/capability_scheduler.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "runtime/cognitive_assurance.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": false,
+      "disposition": "NOT A PRODUCER \u2014 carries a custody pin but declares no effect; stale pin is inert and does not affect the producer gate",
+      "effective": false,
+      "effects": [],
+      "path": "runtime/data_inventory.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": false,
+      "disposition": "NOT A PRODUCER \u2014 carries a custody pin but declares no effect; stale pin is inert and does not affect the producer gate",
+      "effective": false,
+      "effects": [],
+      "path": "runtime/data_subject_records.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "runtime/effect_intent.py",
+      "pinned_classification": "leased"
+    },
+    {
+      "census_mutating": false,
+      "censused": false,
+      "disposition": "NOT A PRODUCER \u2014 carries a custody pin but declares no effect; stale pin is inert and does not affect the producer gate",
+      "effective": false,
+      "effects": [],
+      "path": "runtime/engineering_os_paths.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "runtime/event_ledger.py",
+      "pinned_classification": "leased"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation",
+        "network",
+        "process"
+      ],
+      "path": "runtime/file_lock.py",
+      "pinned_classification": "leased"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "runtime/knowledge_refinery.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": false,
+      "disposition": "NOT A PRODUCER \u2014 carries a custody pin but declares no effect; stale pin is inert and does not affect the producer gate",
+      "effective": false,
+      "effects": [],
+      "path": "runtime/member_execution.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "runtime/memory_vault.py",
+      "pinned_classification": "leased"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "runtime/model_branch_artifacts.py",
+      "pinned_classification": "leased"
+    },
+    {
+      "census_mutating": false,
+      "censused": false,
+      "disposition": "NOT A PRODUCER \u2014 carries a custody pin but declares no effect; stale pin is inert and does not affect the producer gate",
+      "effective": false,
+      "effects": [],
+      "path": "runtime/model_branch_contracts.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation",
+        "process"
+      ],
+      "path": "runtime/mutating_producer_registry.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "runtime/mutation_queue.py",
+      "pinned_classification": "leased"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "runtime/nsai_knowledge.py",
+      "pinned_classification": "leased"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "runtime/operational_event_bus.py",
+      "pinned_classification": "leased"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "runtime/provider_certification.py",
+      "pinned_classification": "leased"
+    },
+    {
+      "census_mutating": false,
+      "censused": false,
+      "disposition": "NOT A PRODUCER \u2014 carries a custody pin but declares no effect; stale pin is inert and does not affect the producer gate",
+      "effective": false,
+      "effects": [],
+      "path": "runtime/remote_provider_profiles.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation",
+        "process"
+      ],
+      "path": "runtime/resource_lifecycle.py",
+      "pinned_classification": "leased"
+    },
+    {
+      "census_mutating": false,
+      "censused": false,
+      "disposition": "NOT A PRODUCER \u2014 carries a custody pin but declares no effect; stale pin is inert and does not affect the producer gate",
+      "effective": false,
+      "effects": [],
+      "path": "runtime/scheduler.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "runtime/scope_lease.py",
+      "pinned_classification": "leased"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "runtime/semantic_entity.py",
+      "pinned_classification": "leased"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "runtime/session_context_guard.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "runtime/source_boundary.py",
+      "pinned_classification": "leased"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "runtime/source_freeze.py",
+      "pinned_classification": "leased"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "runtime/studio_authority.py",
+      "pinned_classification": "leased"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "runtime/studio_models.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "runtime/tie_experience.py",
+      "pinned_classification": "leased"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation",
+        "process"
+      ],
+      "path": "runtime/trusted_evidence.py",
+      "pinned_classification": "leased"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "runtime/usage_memory.py",
+      "pinned_classification": "leased"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "runtime/vscode_model_bridge.py",
+      "pinned_classification": "leased"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation",
+        "process"
+      ],
+      "path": "runtime/workflow_studio.py",
+      "pinned_classification": "leased"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "runtime/workspace_manager.py",
+      "pinned_classification": "leased"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "runtime/world_state.py",
+      "pinned_classification": "leased"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "scripts/audit_sanitization.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "scripts/bootstrap_usage_memory.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "scripts/build_contract_ownership_registry.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": false,
+      "disposition": "NOT A PRODUCER \u2014 carries a custody pin but declares no effect; stale pin is inert and does not affect the producer gate",
+      "effective": false,
+      "effects": [],
+      "path": "scripts/build_integration_disposition.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "scripts/cleanup_python_caches.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "scripts/import_adversarial_reaudit.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "scripts/inventory/rehash_inventory_partitions.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": false,
+      "disposition": "NOT A PRODUCER \u2014 carries a custody pin but declares no effect; stale pin is inert and does not affect the producer gate",
+      "effective": false,
+      "effects": [],
+      "path": "scripts/reconcile_studio_operation_projections.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation"
+      ],
+      "path": "scripts/sanitize_tree.py",
+      "pinned_classification": "exempt"
+    },
+    {
+      "census_mutating": false,
+      "censused": true,
+      "disposition": "REQUIRES REVIEW",
+      "effective": true,
+      "effects": [
+        "filesystem_mutation",
+        "process"
+      ],
+      "path": "scripts/validate_certification_pipeline.py",
+      "pinned_classification": "exempt"
+    }
+  ],
+  "schema_version": "px.px1067.orphan-disposition/1.0",
+  "summary": {
+    "orphan_pins": 59,
+    "orphan_pins_declaring_effects": 38,
+    "unresolved_without_stale_pin": 53,
+    "unresolved_without_stale_pin_by_stage": {
+      "delegation_owner_stale": 6,
+      "no_pin": 8,
+      "predicate_rejected": 39
+    }
+  },
+  "unresolved_without_stale_pin": [
+    {
+      "path": "runtime/confined_output.py",
+      "stage": "no_pin"
+    },
+    {
+      "path": "runtime/gremlin/deviation.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "runtime/gremlin/recovery_verifier_console.py",
+      "stage": "no_pin"
+    },
+    {
+      "path": "runtime/model_protocol_translate.py",
+      "stage": "no_pin"
+    },
+    {
+      "path": "runtime/release_process_custody.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "runtime/secure_publish.py",
+      "stage": "no_pin"
+    },
+    {
+      "path": "runtime/semantic_code_service.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "runtime/semantic_lsp_transport.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/admit_semantic_ownership.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/assemble_operational_control_evidence.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/audit_validations_tree.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/benchmark_operational_gap_ledger.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/bootstrap_operational_gap_ledger.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/build_artifact_reachability.py",
+      "stage": "delegation_owner_stale"
+    },
+    {
+      "path": "scripts/build_claims.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/build_completion_status.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/build_cybersecurity_provider_registry.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/build_historical_external_references.py",
+      "stage": "delegation_owner_stale"
+    },
+    {
+      "path": "scripts/build_operation_health_snapshot.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/build_operational_control_proof_matrix.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/build_provider_route_index.py",
+      "stage": "delegation_owner_stale"
+    },
+    {
+      "path": "scripts/build_pxos102_automation_config.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/build_pxos103_automation_config.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/build_python_dependency_ownership.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/build_python_surface_ownership.py",
+      "stage": "delegation_owner_stale"
+    },
+    {
+      "path": "scripts/build_registry_envelope_inventory.py",
+      "stage": "delegation_owner_stale"
+    },
+    {
+      "path": "scripts/build_test_group_index.py",
+      "stage": "delegation_owner_stale"
+    },
+    {
+      "path": "scripts/build_typed_operational_surface_inventory.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/declare_plan_corpus_count_owners.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/extract_structured_text.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/inventory/build_archive_inventory.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/inventory_repair_reconciliation.py",
+      "stage": "no_pin"
+    },
+    {
+      "path": "scripts/map_archives.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/migrate_px_skills.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/migrate_resource_ledger.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/migrate_resource_storage_v3.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/migration/admit_capability_mining_skills.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/migration/extract_behavior_contracts.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/migration/sync_skill_packaging.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/prove_envelope_count_invariant.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/px_install.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/reconcile_active_capability_hashes.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/reconcile_capability_map.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/reconcile_declared_tool_hashes.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/reconcile_nested_skill_source_hashes.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/reconcile_punch_card_evidence.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/reconcile_reference_candidate_admission.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/reconcile_skill_contract_links.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/reconcile_skill_lifecycle_states.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/record_recovery_round.py",
+      "stage": "predicate_rejected"
+    },
+    {
+      "path": "scripts/repair_operational_gap_ledger_delta.py",
+      "stage": "no_pin"
+    },
+    {
+      "path": "scripts/report_custody_drift.py",
+      "stage": "no_pin"
+    },
+    {
+      "path": "scripts/resolve_operational_gap_ledger_orphan.py",
+      "stage": "no_pin"
+    }
+  ]
+}

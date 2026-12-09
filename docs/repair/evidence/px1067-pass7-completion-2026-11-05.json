@@ -1,0 +1,87 @@
+{
+ "deliberately_not_admitted": {
+  "reason": "Each returns str only when its receiver or argument is already str. Admitting them would be type inference on an unproven receiver, which the campaign forbids. Negative tests pin every one.",
+  "shapes": [
+   "str.casefold/lower/strip/removeprefix/removesuffix/upper/title",
+   "os.path.relpath",
+   "slice x[:-3]",
+   "re.Pattern.sub",
+   "imported `-> str` functions (cross-module)"
+  ]
+ },
+ "exhaustion_hypothesis": {
+  "claim": "The previous pass reported the engineering surface exhausted.",
+  "evidence": "25 `replace` effect sites remained in unresolved producers. Three were provably string operations by API contract (bytes.decode) or grammar (f-strings) and were not recognized. The other 22 are correctly unresolved because proving them would require receiver-type inference.",
+  "verdict": "FALSE \u2014 two sound recognizer gaps remained."
+ },
+ "generated_utc": "2026-11-05",
+ "head": "33edd1ec",
+ "limits": [
+  "No pin refreshed, no registry published, no projection regenerated.",
+  "The gate remains invalid and is reported as invalid.",
+  "No producer gained a resolution; the change removed false positives only."
+ ],
+ "repairs": [
+  {
+   "change": "Added `decode` to `_STR_RETURNING_FOR_ANY_RECEIVER`, and scoped the keyword-receiver guard so `decode`'s `encoding`/`errors` keywords are admitted while `isoformat`'s still require a proven datetime receiver.",
+   "defect": "`raw.decode('utf-8').replace(...)` was counted as a filesystem mutation. `bytes.decode` is documented to return str for every bytes object, so the replace is a string operation regardless of which bytes object it is.",
+   "id": "P7-1",
+   "invariant": "A method whose documented return type is str for any receiver needs no receiver-type proof.",
+   "tests": "tests/test_sound_string_provenance.py"
+  },
+  {
+   "change": "Admitted `ast.JoinedStr` receivers in `proven` and `_str_source`.",
+   "defect": "`f'{a}/{b}'.replace(...)` was counted as a filesystem mutation. An f-string is always str, whatever its interpolated parts are.",
+   "id": "P7-2",
+   "invariant": "A JoinedStr receiver is str by grammar, not by inference.",
+   "tests": "tests/test_sound_string_provenance.py"
+  }
+ ],
+ "schema_version": "px.px1067-pass7-completion/1.0",
+ "source_sha256": {
+  "runtime/effect_surface.py": "69d984a2461f80984cd000647eef7cda93af157f40e2f7c09b4980119dc19cdd"
+ },
+ "verification": {
+  "census_after": {
+   "effect_records": 1582,
+   "gate_findings": 322,
+   "gate_valid": false,
+   "mutating_producers": 359,
+   "producers_any_effect": 365,
+   "resolved": 231,
+   "unresolved": 128
+  },
+  "census_before": {
+   "effect_records": 1597,
+   "gate_findings": 322,
+   "gate_valid": false,
+   "mutating_producers": 359,
+   "producers_any_effect": 365,
+   "resolved": 231,
+   "unresolved": 128
+  },
+  "delta_attribution": {
+   "effect_records": -15,
+   "explanation": "15 false-positive effect sites removed. No producer left the population, no classification changed, and no genuine mutation was suppressed. The affected producers have other effects, so they remain producers.",
+   "mutating_added": [],
+   "mutating_removed": [],
+   "producers_added": [],
+   "producers_removed": [],
+   "resolved_changed": [],
+   "unresolved_changed": []
+  },
+  "gate_by_cause": {
+   "declared effect denominator differs from discovery": 2,
+   "no current source-backed custody classification": 120,
+   "published classification differs from current source authority": 36,
+   "source custody evidence is missing or stale": 106,
+   "stale producer entry": 42,
+   "unclassified mutating producer": 15
+  },
+  "gate_valid": false,
+  "non_producer_findings": [
+   "effect-surface ownership registry is stale"
+  ],
+  "tests": "226 passed, 1 failed (the gate test that must stay red)"
+ }
+}

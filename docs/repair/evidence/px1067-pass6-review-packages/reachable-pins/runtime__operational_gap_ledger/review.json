@@ -1,0 +1,195 @@
+{
+  "producer": "runtime/operational_gap_ledger.py",
+  "current_sha256": "8a5cf0bbdc96d2bf65055b2a51671b8c02a90d00209483c904e590d36f2f2332",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "owned_ephemeral_reclamation",
+    "sha256": "61b4dd084307a9de4acd68ec794510835259d2bf55a8b1741db64ddaab35540e"
+  },
+  "imports": [
+    "from .evidence_claims import feature_acceptance_for_card, validate_feature_acceptance, validate_feature_acceptance_requirements",
+    "from .file_lock import FileLock",
+    "from __future__ import annotations",
+    "from collections import Counter",
+    "from datetime import datetime, timezone",
+    "from itertools import islice",
+    "from pathlib import Path",
+    "from typing import Any, Iterable, Mapping",
+    "from uuid import uuid4",
+    "import base64",
+    "import hashlib",
+    "import json",
+    "import os",
+    "import re",
+    "import stat",
+    "import time"
+  ],
+  "candidate_calls": [
+    {
+      "line": 186,
+      "expression": "datetime.now(timezone.utc).isoformat().replace(\"+00:00\", \"Z\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 211,
+      "expression": "path.open(\"rb\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 779,
+      "expression": "lock.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 2230,
+      "expression": "prepared.open(\"xb\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 2231,
+      "expression": "handle.write(data)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 2234,
+      "expression": "os.replace(prepared, target)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 2236,
+      "expression": "os.open(str(target.parent), os.O_RDONLY | os.O_DIRECTORY)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 2242,
+      "expression": "prepared.unlink(missing_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 2271,
+      "expression": "target.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 2390,
+      "expression": "cached[1].copy()",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 2393,
+      "expression": "path.open(\"rb\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 2396,
+      "expression": "digest.copy()",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 2437,
+      "expression": "cached[1].copy()",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 2439,
+      "expression": "digest.copy()",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 2625,
+      "expression": "path.unlink()",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 2794,
+      "expression": "path.open(\"rb\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 3074,
+      "expression": "str(value).strip().replace(\"\\\\\", \"/\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 3360,
+      "expression": "directory.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 3410,
+      "expression": "path.open(\"r+b\", buffering=0)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 3425,
+      "expression": "path.open(\"ab\", buffering=0)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 3426,
+      "expression": "handle.write(b\"\\n\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 3436,
+      "expression": "path.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 3445,
+      "expression": "os.open(str(path), flags, 0o600)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 3462,
+      "expression": "os.write(descriptor, data[position:])",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 3470,
+      "expression": "os.open(str(path.parent), os.O_RDONLY | os.O_DIRECTORY)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 3809,
+      "expression": "lock.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 3941,
+      "expression": "segment_path.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 4021,
+      "expression": "lock.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 4101,
+      "expression": "lock.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 4143,
+      "expression": "directory.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "reachable-pins/runtime__operational_gap_ledger",
+  "reviewed_revision": "9e4f7d2b2b85b46c3db666d837f0a959ad3b237b",
+  "reviewed_sha256": "61b4dd084307a9de4acd68ec794510835259d2bf55a8b1741db64ddaab35540e",
+  "reviewed_blob_exact": true,
+  "diff_sha256": "cebe22c685bbbcc6f3a292e09c989dbe4747231c62ad8e92092317413c875b3c",
+  "lf_normalized_equal": false,
+  "in_retained_unresolved_set": true
+}

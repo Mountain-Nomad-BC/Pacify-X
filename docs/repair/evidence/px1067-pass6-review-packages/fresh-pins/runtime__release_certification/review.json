@@ -1,0 +1,185 @@
+{
+  "producer": "runtime/release_certification.py",
+  "current_sha256": "3a251b1ba4ebd5d3fae6f406e51cce4052dc7b88981b679d62b6c954ef0bda44",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "leased",
+    "reason": "canonical_lease_intent_owner",
+    "sha256": "0f72d1f220f1031c7235a97750df27c9d8727f3b5df0ede76319a09321fc0367"
+  },
+  "imports": [
+    "from .archive_io import member_identity, portable_member_name, reject_path_links",
+    "from .archive_io import portable_member_name",
+    "from .archive_io import reject_path_links",
+    "from .bounded_walk import WalkLimits, bounded_walk",
+    "from .contracts import validate_contract_corpus",
+    "from .corrective_release import validate_corrective_ledger",
+    "from .coverage_assurance import validate_coverage_evidence",
+    "from .dependency_audit import validate_dependency_closure",
+    "from .effect_surface import validate_effect_surfaces",
+    "from .evidence_portability import validate_evidence_portability",
+    "from .exact_tool_certification import certify_exact_tools",
+    "from .external_evidence import validate_external_evidence",
+    "from .file_lock import FileLock",
+    "from .full_repair import validate_full_repair_ledger",
+    "from .generated_artifacts import validate_generated_artifacts",
+    "from .graph_registry import validate_graph_artifacts",
+    "from .input_files import contained_file, cooperative_deadline, directory_root, read_file_image",
+    "from .input_files import contained_file, cooperative_deadline, read_file_image",
+    "from .input_files import directory_root",
+    "from .input_files import independent_file, read_file_image, cooperative_deadline",
+    "from .input_files import relative_source_path, contained_file",
+    "from .integration_registry import validate_integrations",
+    "from .json_io import decode_json_object",
+    "from .licensing import validate_licensing",
+    "from .numeric_inputs import bounded_json_value",
+    "from .numeric_inputs import bounded_json_value, bounded_text",
+    "from .numeric_inputs import bounded_text",
+    "from .registry import validate_registry",
+    "from .registry_envelope import validate_registry_envelopes",
+    "from .release_artifacts import classify_tree, materialize_release_source, verify_frozen_product",
+    "from .release_audit import audit_framework",
+    "from .release_boundary import copy_clean_product",
+    "from .release_current_acceptance import current_certification_acceptance",
+    "from .release_distribution import bind_artifact_set, build_release_artifacts_once, install_exact_wheel, verify_artifact_records",
+    "from .release_environment import build_wheelhouse_manifest, certification_platform_binding, offline_install_command, scrub_release_environment, toolchain_identity, validate_certification_platform",
+    "from .release_evidence import build_evidence_manifest, verify_evidence_manifest",
+    "from .release_identity import EXPECTED_REPOSITORY, _recorded_git_identity, _root, _version",
+    "from .release_identity import authoritative_version, capture_git_identity, validate_version_surfaces, verify_recorded_git_identity",
+    "from .release_preflight import prepare_release_test_completion_projection",
+    "from .release_preflight import record_coverage_gap",
+    "from .release_preflight import validate_preflight_receipt",
+    "from .release_repository_context import RELEASE_GATE_REQUIRED_REPOSITORY_CONTEXT, validate_release_gate_repository_context",
+    "from .release_signing import sign_certificate, verify_certificate_signature",
+    "from .release_skip_policy import _junit_image_inventory, _junit_skip_inventory_gate",
+    "from .release_skip_policy import _validated_junit_image",
+    "from .release_skip_policy import junit_case_inventory",
+    "from .release_skip_policy import junit_skip_policy_gate as _junit_skip_policy_gate",
+    "from .release_source_identity import capture_release_source_identity",
+    "from .release_source_identity import source_identity_record, provenance_source, SCHEMA as SOURCE_IDENTITY_SCHEMA",
+    "from .release_source_identity import verify_release_source_identity, SCHEMA as SOURCE_IDENTITY_SCHEMA, current_campaign",
+    "from .sanitation_assurance import build_sanitation_summary",
+    "from .structural_integrity import audit_structural_integrity",
+    "from .test_profiles import resolve_test_profile",
+    "from .test_runner import run_test_command",
+    "from __future__ import annotations",
+    "from datetime import datetime, timezone",
+    "from pathlib import Path",
+    "from scripts.audit_sanitization import audit as audit_sanitization",
+    "from scripts.build_completion_status import write_runtime",
+    "from typing import Any, Callable",
+    "import hashlib",
+    "import json",
+    "import os",
+    "import re",
+    "import subprocess",
+    "import tempfile",
+    "import time",
+    "import uuid",
+    "import venv",
+    "import xml.etree.ElementTree as ET"
+  ],
+  "candidate_calls": [
+    {
+      "line": 81,
+      "expression": "path.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 82,
+      "expression": "path.write_text(\n        json.dumps(value, indent=2, sort_keys=True) + \"\\n\",\n        encoding=\"utf-8\",\n        newline=\"\\n\",\n    )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 332,
+      "expression": "(evidence_dir / name).open(\"xb\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 333,
+      "expression": "stream.write(raw)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 504,
+      "expression": "path.write_bytes(rendered)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 556,
+      "expression": "str(module).replace(\"\\\\\", \"/\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 585,
+      "expression": "str(name).replace(\"\\\\\", \"/\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 606,
+      "expression": "prepared.write_text(\n        json.dumps(coverage, separators=(\",\", \":\")) + \"\\n\", encoding=\"utf-8\"\n    )",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 609,
+      "expression": "os.replace(prepared, coverage_path)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 721,
+      "expression": "target.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 723,
+      "expression": "target.open(\"xb\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 725,
+      "expression": "writer.write(raw)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 884,
+      "expression": "environment_quarantine.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 890,
+      "expression": "release_state.mkdir(parents=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 964,
+      "expression": "test_log.parent.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 966,
+      "expression": "test_log.write_text(test_log_text, encoding=\"utf-8\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1299,
+      "expression": "release_quarantine.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    },
+    {
+      "line": 1363,
+      "expression": "evidence_dir.mkdir(parents=True, exist_ok=True)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/runtime__release_certification",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

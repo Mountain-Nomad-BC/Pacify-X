@@ -1,0 +1,64 @@
+[
+  {
+    "schema_version": "px.operational-gap-ledger-event/1.0",
+    "sequence": 36298,
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036298",
+    "event_type": "work_checkpoint",
+    "timestamp": "2026-10-29T03:20:31.306737Z",
+    "actor": "codex",
+    "previous_event_sha256": "b10518180c756ded423a193e2b778b6ab45c96e95ce9b20352128ddda63fb31d",
+    "payload": {
+      "active_gap_id": "PX-OS-1067",
+      "evidence": [
+        {
+          "artifact_sha256": "538fc5fd3f97989312a9520a2eb78dc47257ec1409cd37db2f23c78b0eddec80",
+          "artifact_size": 15272,
+          "claim": "Complete stopped Day1 state and next steps, including actual gateway timeout and uncommitted changes.",
+          "reference": "docs/repair/REV1XX_DAY1_HANDOFF.md"
+        },
+        {
+          "artifact_sha256": "3bcfbb4b7827f222f96cf703a0a1e5e2784844348c811576e5eb470a6d73d734",
+          "artifact_size": 32426,
+          "claim": "Exact final outcomes; three gates pass, gateway timed out, two gates pending; no acceptance claim.",
+          "reference": "docs/repair/evidence/project-day1-final-verification.json"
+        }
+      ],
+      "learned": "User stopped Day1 repair continuation. Real signed local Rev1.xx successor is active in repair with open intake and112unresolved findings; predecessor campaign bytes unchanged. Controller focused62pass; verification focused180pass. Governed UI/event, task-lifecycle, billing-settlement pass. Gateway integration timed out180.375s, execution_valid=false; runner tree closed/resource inactive. Agent-tool-authority and testing-governance remain pending. HEAD d8e48384 ahead origin by2; all Day1 changes uncommitted and unstaged. Full handoff:docs/repair/REV1XX_DAY1_HANDOFF.md; final machine report:evidence/project-day1-final-verification.json. No certification or independent closure.",
+      "newly_discovered_gap_ids": [],
+      "next_action": "Run the single revision/generated-projection reconciliation, make every governed section current, then execute exactly one full profile, validation, package, install, installed-system operational test, and certification in registered order.",
+      "previous_checkpoint_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036296",
+      "unresolved_branch_gap_ids": []
+    },
+    "event_sha256": "97fde15ee0e694a2424ee2c7a900b65e4af13e55190f2ccda57b40679e67ce6a"
+  },
+  {
+    "schema_version": "px.operational-gap-ledger-event/1.0",
+    "sequence": 36299,
+    "event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036299",
+    "event_type": "work_session_closed",
+    "timestamp": "2026-10-29T03:20:31.770020Z",
+    "actor": "codex",
+    "previous_event_sha256": "97fde15ee0e694a2424ee2c7a900b65e4af13e55190f2ccda57b40679e67ce6a",
+    "payload": {
+      "admission_event_id": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036297",
+      "evidence": [
+        {
+          "artifact_sha256": "538fc5fd3f97989312a9520a2eb78dc47257ec1409cd37db2f23c78b0eddec80",
+          "artifact_size": 15272,
+          "claim": "Complete stopped Day1 state and next steps, including actual gateway timeout and uncommitted changes.",
+          "reference": "docs/repair/REV1XX_DAY1_HANDOFF.md"
+        },
+        {
+          "artifact_sha256": "3bcfbb4b7827f222f96cf703a0a1e5e2784844348c811576e5eb470a6d73d734",
+          "artifact_size": 32426,
+          "claim": "Exact final outcomes; three gates pass, gateway timed out, two gates pending; no acceptance claim.",
+          "reference": "docs/repair/evidence/project-day1-final-verification.json"
+        }
+      ],
+      "gap_id": "PX-OS-1067",
+      "outcome": "cancelled",
+      "session_id": "project-day1-console-and-verification-capture"
+    },
+    "event_sha256": "243c504f5f8771a6f9db846dacd9a1e24bf19808912e20582b28d9ce98bf418b"
+  }
+]

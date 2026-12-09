@@ -1,0 +1,68 @@
+{
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036760",
+  "checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036763",
+  "memberships": {
+    "observer": {
+      "parent_resource_id": "process-713166682cfe4f7ab9c7c2b469b66a3a",
+      "job_object_id": "1b5b6af48e974cb486a4519468c88ff4",
+      "member_pid": 25080,
+      "member_process_start_identity": "process-start:6cc6afc7b1f74c3c8e43f70e653f5e203fcf4e67ebba34702e77307f7061d579",
+      "verified_at_utc": "2026-11-17T07:37:03.059487+00:00"
+    },
+    "writer": {
+      "parent_resource_id": "process-3493367476ee4839960940d4cd601c17",
+      "job_object_id": "ad7b67dfb1e74fe6bb7849f324c428da",
+      "member_pid": 17704,
+      "member_process_start_identity": "process-start:f943f2ff0b6d5035499f49caa767c98b559271edc5ac7433bdfa232f7e5605e4",
+      "verified_at_utc": "2026-11-17T07:37:03.076578+00:00"
+    }
+  },
+  "orchestration_failure": null,
+  "failures": {},
+  "threads_joined": true,
+  "results": {
+    "writer": {
+      "exit_code": 3221225786,
+      "status": "cancelled",
+      "tree_closed": true,
+      "shutdown_mode": "graceful",
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-a4442319b5344f2385c8b4d0a751a6c6.json",
+      "stdout": "",
+      "stderr": ""
+    },
+    "observer": {
+      "exit_code": 0,
+      "status": "exited",
+      "tree_closed": true,
+      "shutdown_mode": "natural",
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-a9025cee7d6342f6b0fa39e76e035eaf.json",
+      "stdout": "{\"writer_identity\": {\"pid\": 443, \"start_ticks\": \"421\", \"boot\": \"926124a6-aa8a-4212-a1b7-ffd2cfcda933\"}, \"writer_pidfd_exit_before_observer_cleanup\": true, \"observer_cleanup_needed\": false, \"writer_reaped\": true, \"mask\": 12, \"raw_wait_status\": 1, \"exit_code\": -1, \"guest_scope_closed\": true, \"production_custody_proved\": false, \"stdin_eof_proved\": false}\n",
+      "stderr": ""
+    }
+  },
+  "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-p5_pfp2m",
+  "source_sha256": {
+    "writer": "5dd1db049b7279af75b33db4c1ddbfccca2c0e2dc4626b3d66463da7f01dbc4e",
+    "observer": "fd7097912e5e9c8e33354cbdf507cfad73d1a403d1d76a3906d14e3d9312f252"
+  },
+  "production_custody_proved": false,
+  "stdin_eof_proved": false,
+  "guest_observation": {
+    "writer_identity": {
+      "pid": 443,
+      "start_ticks": "421",
+      "boot": "926124a6-aa8a-4212-a1b7-ffd2cfcda933"
+    },
+    "writer_pidfd_exit_before_observer_cleanup": true,
+    "observer_cleanup_needed": false,
+    "writer_reaped": true,
+    "mask": 12,
+    "raw_wait_status": 1,
+    "exit_code": -1,
+    "guest_scope_closed": true,
+    "production_custody_proved": false,
+    "stdin_eof_proved": false
+  },
+  "guest_fixture_scope_closed": true,
+  "wrapper_cancellation_guest_exit_observed": false
+}

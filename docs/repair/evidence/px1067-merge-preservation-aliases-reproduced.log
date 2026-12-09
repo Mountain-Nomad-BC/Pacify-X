@@ -1,0 +1,113 @@
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+_____ test_merge_refuses_aliases_without_changing_any_bytes[output_input] _____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-pgpegcle/pytest-of-Ben/pytest-0/test_merge_refuses_aliases_wit0')
+alias = 'output_input'
+
+    @pytest.mark.parametrize("alias", ["output_input", "summary_input", "summary_output", "hardlink_input"])
+    def test_merge_refuses_aliases_without_changing_any_bytes(tmp_path, alias):
+        source = _partition(tmp_path / "source.jsonl")
+        output = tmp_path / "merged.jsonl"
+        summary = tmp_path / "summary.json"
+        output.write_bytes(b"previous output")
+        summary.write_bytes(b"previous summary")
+        if alias == "output_input":
+            output = source
+        elif alias == "summary_input":
+            summary = source
+        elif alias == "summary_output":
+            summary = output
+        else:
+            output = tmp_path / "alias.jsonl"
+            os.link(source, output)
+        originals = {p: p.read_bytes() for p in {source, output, summary}}
+>       with pytest.raises(ValueError, match="distinct"):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_inventory_merge_preservation.py:33: Failed
+____ test_merge_refuses_aliases_without_changing_any_bytes[summary_input] _____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-pgpegcle/pytest-of-Ben/pytest-0/test_merge_refuses_aliases_wit1')
+alias = 'summary_input'
+
+    @pytest.mark.parametrize("alias", ["output_input", "summary_input", "summary_output", "hardlink_input"])
+    def test_merge_refuses_aliases_without_changing_any_bytes(tmp_path, alias):
+        source = _partition(tmp_path / "source.jsonl")
+        output = tmp_path / "merged.jsonl"
+        summary = tmp_path / "summary.json"
+        output.write_bytes(b"previous output")
+        summary.write_bytes(b"previous summary")
+        if alias == "output_input":
+            output = source
+        elif alias == "summary_input":
+            summary = source
+        elif alias == "summary_output":
+            summary = output
+        else:
+            output = tmp_path / "alias.jsonl"
+            os.link(source, output)
+        originals = {p: p.read_bytes() for p in {source, output, summary}}
+>       with pytest.raises(ValueError, match="distinct"):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_inventory_merge_preservation.py:33: Failed
+____ test_merge_refuses_aliases_without_changing_any_bytes[summary_output] ____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-pgpegcle/pytest-of-Ben/pytest-0/test_merge_refuses_aliases_wit2')
+alias = 'summary_output'
+
+    @pytest.mark.parametrize("alias", ["output_input", "summary_input", "summary_output", "hardlink_input"])
+    def test_merge_refuses_aliases_without_changing_any_bytes(tmp_path, alias):
+        source = _partition(tmp_path / "source.jsonl")
+        output = tmp_path / "merged.jsonl"
+        summary = tmp_path / "summary.json"
+        output.write_bytes(b"previous output")
+        summary.write_bytes(b"previous summary")
+        if alias == "output_input":
+            output = source
+        elif alias == "summary_input":
+            summary = source
+        elif alias == "summary_output":
+            summary = output
+        else:
+            output = tmp_path / "alias.jsonl"
+            os.link(source, output)
+        originals = {p: p.read_bytes() for p in {source, output, summary}}
+>       with pytest.raises(ValueError, match="distinct"):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_inventory_merge_preservation.py:33: Failed
+____ test_merge_refuses_aliases_without_changing_any_bytes[hardlink_input] ____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-pgpegcle/pytest-of-Ben/pytest-0/test_merge_refuses_aliases_wit3')
+alias = 'hardlink_input'
+
+    @pytest.mark.parametrize("alias", ["output_input", "summary_input", "summary_output", "hardlink_input"])
+    def test_merge_refuses_aliases_without_changing_any_bytes(tmp_path, alias):
+        source = _partition(tmp_path / "source.jsonl")
+        output = tmp_path / "merged.jsonl"
+        summary = tmp_path / "summary.json"
+        output.write_bytes(b"previous output")
+        summary.write_bytes(b"previous summary")
+        if alias == "output_input":
+            output = source
+        elif alias == "summary_input":
+            summary = source
+        elif alias == "summary_output":
+            summary = output
+        else:
+            output = tmp_path / "alias.jsonl"
+            os.link(source, output)
+        originals = {p: p.read_bytes() for p in {source, output, summary}}
+>       with pytest.raises(ValueError, match="distinct"):
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_inventory_merge_preservation.py:33: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_inventory_merge_preservation.py::test_merge_refuses_aliases_without_changing_any_bytes[output_input]
+FAILED tests/test_inventory_merge_preservation.py::test_merge_refuses_aliases_without_changing_any_bytes[summary_input]
+FAILED tests/test_inventory_merge_preservation.py::test_merge_refuses_aliases_without_changing_any_bytes[summary_output]
+FAILED tests/test_inventory_merge_preservation.py::test_merge_refuses_aliases_without_changing_any_bytes[hardlink_input]
+4 failed, 2 deselected in 0.28s
+

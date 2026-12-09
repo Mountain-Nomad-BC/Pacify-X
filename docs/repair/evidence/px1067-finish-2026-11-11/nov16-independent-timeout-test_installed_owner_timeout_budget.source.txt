@@ -1,0 +1,26 @@
+import json
+
+import pytest
+
+from scripts import build_release_successor_configs as owner
+from tests.test_build_release_successor_configs import current_build_fixture
+
+
+@pytest.mark.parametrize('budget', [7200, 4200])
+def test_installed_owner_budget_covers_sequential_phases(tmp_path, monkeypatch, budget):
+    spec, automation, stage, fixture = current_build_fixture(tmp_path, monkeypatch)
+    value = json.loads(spec.read_bytes())
+    value['smoke_timeout_seconds'] = 600
+    value['exhaustive_timeout_seconds'] = 4200
+    spec.write_text(json.dumps(value), encoding='utf-8')
+    monkeypatch.setattr(owner, '_timeout_map', lambda *args: {
+        step: budget if step == 'installed_operational' else 7200
+        for step in owner.STEP_ORDER
+    })
+    if budget >= 600 + 4200:
+        result = owner.build(spec, automation, stage)
+        assert result['valid']
+        assert json.loads(automation.read_bytes())['timeouts_seconds']['installed_operational'] == budget
+    else:
+        with pytest.raises(owner.BuildBlocked, match='timeout|budget|sequential'):
+            owner.build(spec, automation, stage)

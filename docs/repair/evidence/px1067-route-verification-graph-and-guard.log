@@ -1,0 +1,68 @@
+...........................F.F....                                       [100%]
+================================== FAILURES ===================================
+________ test_configured_native_host_owns_release_context_and_cleanup _________
+
+native_host_fixture = (namespace(_processes={}, _process_jobs={}, _failed_creation_custody={}, _supervision_failures={}, create_workspace=<f...Data/Local/Temp/Pacify-X-session8-owned/pacifyx-ulnw2pnz/pytest-of-Ben/pytest-0/test_configured_native_host_ow0', ...})
+
+    def test_configured_native_host_owns_release_context_and_cleanup(native_host_fixture):
+        manager, calls, capture = native_host_fixture
+>       result = driver.run("index", "scripts/owner.py", (), admission_event_id="fixture-admission")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_projection_process_custody.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\regenerate_projections.py:208: in run
+    result = supervisor.run([sys.executable, script, *argv], cwd=ROOT,
+tests\test_projection_process_custody.py:44: in run
+    kwargs["before_release"](SimpleNamespace(parent_resource_id="process-id"))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+custody = namespace(parent_resource_id='process-id')
+
+    def before_release(custody):
+        nonlocal enrollment, resource_id, enforcement_job_id
+        assert_current(context)
+        resource_id = custody.parent_resource_id
+        from runtime.gremlin.host_enforcement_backend import ProcessSupervisorEnforcementBackend
+>       enforcement_job_id = str(custody.job_object_id or "")
+                                 ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'types.SimpleNamespace' object has no attribute 'job_object_id'
+
+scripts\regenerate_projections.py:197: AttributeError
+_____ test_uncertain_native_custody_retains_real_owner_and_blocks_cleanup _____
+
+native_host_fixture = (namespace(_processes={}, _process_jobs={}, _failed_creation_custody={}, _supervision_failures={'actual-retained-owner...Data/Local/Temp/Pacify-X-session8-owned/pacifyx-ulnw2pnz/pytest-of-Ben/pytest-0/test_uncertain_native_custody_0', ...})
+
+    def test_uncertain_native_custody_retains_real_owner_and_blocks_cleanup(native_host_fixture):
+        manager, calls, _ = native_host_fixture
+        manager._supervision_failures["actual-retained-owner"] = object()
+        try:
+            with pytest.raises(RuntimeError, match="retained process custody"):
+>               driver.run("index", "scripts/owner.py", (), admission_event_id="fixture-admission")
+
+tests\test_projection_process_custody.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\regenerate_projections.py:208: in run
+    result = supervisor.run([sys.executable, script, *argv], cwd=ROOT,
+tests\test_projection_process_custody.py:44: in run
+    kwargs["before_release"](SimpleNamespace(parent_resource_id="process-id"))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+custody = namespace(parent_resource_id='process-id')
+
+    def before_release(custody):
+        nonlocal enrollment, resource_id, enforcement_job_id
+        assert_current(context)
+        resource_id = custody.parent_resource_id
+        from runtime.gremlin.host_enforcement_backend import ProcessSupervisorEnforcementBackend
+>       enforcement_job_id = str(custody.job_object_id or "")
+                                 ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'types.SimpleNamespace' object has no attribute 'job_object_id'
+E       Projection custody closure remains uncertain: RuntimeError
+
+scripts\regenerate_projections.py:197: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_projection_process_custody.py::test_configured_native_host_owns_release_context_and_cleanup
+FAILED tests/test_projection_process_custody.py::test_uncertain_native_custody_retains_real_owner_and_blocks_cleanup
+2 failed, 32 passed in 12.29s
+

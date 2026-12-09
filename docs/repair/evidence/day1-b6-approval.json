@@ -1,0 +1,25 @@
+{
+  "gap_id": "PX-OS-1067",
+  "note": "DECISION B6 APPROVED: owner accepts the output-root contract and its ten revocation requirements, and authorizes implementation for a bounded pilot of verified scripts/ generators only. Contract acceptance is NOT producer classification: each producer must independently satisfy the accepted predicate.",
+  "evidence": [
+    {
+      "claim": "Owner instruction 2026-11-01 approves B6: create registry/producer_output_roots.json per the accepted contract, register only producers whose destination, ownership, authorization and revocation behaviour are verified, enforce all ten revocation points, preserve artifact-preservation, contained-execution, resource-lifecycle and recoverable-reclamation safeguards, and do not expand automatically to the remaining 78.",
+      "reference": "docs/adr/ADR-REV1XX-PRODUCER-OUTPUT-ROOT-001.md"
+    },
+    {
+      "claim": "Per-producer evidence gathered for all 34 batch-2-qualified scripts/ producers. 12 satisfy every contract term at once: caller-supplied destination, containment guard before every write, no destructive site, no defaulted option. 18 satisfy the mechanical terms; the pilot set is a strict subset.",
+      "reference": "docs/repair/evidence/day1-b6-pilot-evidence.json"
+    },
+    {
+      "claim": "Of the six generators named in the instruction, only two (quarantine_paths.py, rollout/compare_trees.py) satisfy every term. certify_capability_queries.py has a defaulted --root, inventory/build_partition_campaign_report.py a defaulted --output, and pipeline_common.py plus build_specialty_map.py have no containment guard before their write. They are NOT registered.",
+      "reference": "docs/repair/evidence/day1-b6-pilot-evidence.json"
+    }
+  ],
+  "patch": {
+    "completion_evidence": [
+      "B6 APPROVED by owner instruction 2026-11-01: output-root and revocation contract accepted; a bounded pilot is authorized and not expanded automatically.",
+      "Pilot membership is determined by per-producer evidence, not by the batch verdict: only producers satisfying destination provenance, containment, no destructive site and no defaulted option are eligible.",
+      "Registries are not republished; producer custody classifications are unchanged."
+    ]
+  }
+}

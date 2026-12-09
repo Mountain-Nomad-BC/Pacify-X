@@ -1,0 +1,29 @@
+{
+  "repair": "Ledger delta repair rejects malformed/non-object heads and string/Boolean event counts before publication; read/decode errors return a diagnostic instead of escaping. Four failures reproduced; 53 focused utility, delta persistence and secure-publication tests pass.",
+  "proofs": {
+    "reproduced": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-delta-metadata\\cleanup-receipts\\process-0bd079fc2519419f8343e84866e81c6b.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-smore8no",
+      "log_sha256": "fe60e5fc7d38a7585195d7bda87419f6c708af21e1b04a8e6fa9227f405df3cd"
+    },
+    "focused-final": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-delta-metadata\\cleanup-receipts\\process-1d59a6dafb1a49efb6ed5cca0fc38edd.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-lvfn0fqj",
+      "log_sha256": "ae9e7124820c8364fd412e16fd488497b780fdb93dcc06a469f7264fb8b18c6e"
+    }
+  },
+  "source_sha256": {
+    "scripts/repair_operational_gap_ledger_delta.py": "30b7bec36e8ebeefa1c3c35f1e822a4aa96e49a6bfd84b3ef884e1a842789258",
+    "tests/test_utility_secure_publication.py": "a7e19459f7fcad621b31fcf307cb1f4b94d339e58c85ee3f7cd8bc9d60c64ec9"
+  },
+  "new_census_run": false,
+  "new_native_gate_run": false,
+  "fingerprints_refreshed": 0,
+  "bootstrap_note": "Initial runner attempt preceded admission completion and refused because session.json did not exist; no child test process launched. Test edits overlapped admission bootstrap; subsequent execution waited for completed guards."
+}

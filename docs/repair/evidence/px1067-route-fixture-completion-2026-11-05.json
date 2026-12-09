@@ -1,0 +1,25 @@
+{
+  "claim": "Repair stale projection custody fixture with current Job Object identity; assert enforcement mapping exists during enrollment and is removed on successful/uncertain closure. Two failures reproduced; 34 graph/publication/custody tests pass. No runtime contract relaxed.",
+  "proofs": {
+    "graph-and-guard": {
+      "exit_code": 1,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-route-verification\\cleanup-receipts\\process-8dec82e8f95f4c1ab8b4de456d6671b9.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-ulnw2pnz",
+      "log_sha256": "6052ab3967f8740b7d0acbe6095068251ca9bd64ecf8e73302e9a84bf2b8e54d"
+    },
+    "graph-and-guard-repaired": {
+      "exit_code": 0,
+      "tree_closed": true,
+      "resource_inactive": true,
+      "receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\px1067-route-verification\\cleanup-receipts\\process-473af249e4b34c0dad34ee3ce03fa2f9.json",
+      "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-session8-owned\\pacifyx-n0cum1jx",
+      "log_sha256": "08a437342b3f503d33727946bcf117e9b3ba6fb3272e4c243d047d6f4b2d1fb0"
+    }
+  },
+  "test_source_sha256": "6eb7116b98325f20c3106fc9ccfe99bf29d4f2c443814cbc3d23b2538a3e2283",
+  "production_source_changed": false,
+  "owner_acceptance": false,
+  "limits": "Focused fixture/guard tests; simulated enrollment does not prove OS enforcement or confer graph-route acceptance."
+}

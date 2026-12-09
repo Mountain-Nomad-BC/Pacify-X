@@ -1,0 +1,207 @@
+{
+ "changes_made": {
+  "runtime/effect_surface.py": {
+   "census_effect": "none on this tree (1673/377/373/241/132/316 unchanged)",
+   "change": "isoformat keyword handling: keywords are admitted only when the receiver is a proven stdlib datetime/date/time constructor. An unproven receiver with keywords still refutes the proof, preserving the pre-existing contract.",
+   "sha256": "1b32297abb3d7669e9367b55fcacfa4ea7f3dc63fb3c05f8d7f787749205a8a9"
+  },
+  "tests/test_string_replace_receiver_proof.py": "extended with 5 isoformat tests, including the unproven-receiver negative case"
+ },
+ "generated_utc": "2026-11-05",
+ "head": "33edd1ec",
+ "limits": [
+  "No approval, re-pin, registry publication, staging, commit or push.",
+  "The gate remains invalid and is reported as invalid.",
+  "No producer was suppressed to improve a count."
+ ],
+ "priority_1_gate_findings": {
+  "by_cause": {
+   "declared effect denominator differs from discovery": {
+    "count": 2,
+    "distinct_producers": 2,
+    "producers_currently_resolved": 2,
+    "producers_currently_unresolved": 0
+   },
+   "no current source-backed custody classification": {
+    "count": 123,
+    "distinct_producers": 123,
+    "producers_currently_resolved": 0,
+    "producers_currently_unresolved": 123
+   },
+   "published classification differs from current source authority": {
+    "count": 38,
+    "distinct_producers": 38,
+    "producers_currently_resolved": 38,
+    "producers_currently_unresolved": 0
+   },
+   "source custody evidence is missing or stale": {
+    "count": 104,
+    "distinct_producers": 104,
+    "producers_currently_resolved": 38,
+    "producers_currently_unresolved": 66
+   },
+   "stale producer entry": {
+    "count": 29,
+    "distinct_producers": 29,
+    "producers_currently_resolved": 29,
+    "producers_currently_unresolved": 0
+   },
+   "unclassified mutating producer": {
+    "count": 16,
+    "distinct_producers": 16,
+    "producers_currently_resolved": 7,
+    "producers_currently_unresolved": 9
+   }
+  },
+  "correction": "The prior claim that 312 findings are 'stale published-registry' and 4 are 'pre-existing non-producer' was imprecise. The 312 producer findings are five distinct causes, and 86 of the named producers are currently RESOLVED \u2014 those are stale published entries, not unresolved custody. The 4 non-producer findings are three hard-delete surfaces plus one stale effect-surface ownership registry.",
+  "gate_valid": false,
+  "non_producer_findings": [
+   "effect-surface ownership registry is stale",
+   "runtime/confined_output.py:86: hard-delete surface is prohibited",
+   "scripts/inventory/rehash_inventory_partitions.py:50: hard-delete surface is prohibited",
+   "scripts/repair_operational_gap_ledger_delta.py:147: hard-delete surface is prohibited"
+  ],
+  "publication_authorized": false,
+  "publication_blocker": "publish_registry refuses while any discovered producer is unclassified. With 132 unresolved producers, regeneration cannot succeed, and forcing it would publish a projection that hides them.",
+  "total": 316
+ },
+ "priority_2_delegation_review": {
+  "conclusion": "This is a pin-table defect, not a custody defect. The delegation remains valid under the hardened owner. Re-pinning requires a reviewed fingerprint, which this campaign may not manufacture.",
+  "entries": [
+   {
+    "call_locations": [
+     39
+    ],
+    "caller_bytes_match": true,
+    "owner_pin": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+    "owner_pin_is_current": true,
+    "producer": "scripts/build_agency_agent_graph.py",
+    "resolves": true
+   },
+   {
+    "call_locations": [
+     21
+    ],
+    "caller_bytes_match": true,
+    "owner_pin": "98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c",
+    "owner_pin_is_current": false,
+    "producer": "scripts/build_artifact_reachability.py",
+    "resolves": false
+   },
+   {
+    "call_locations": [
+     1011
+    ],
+    "caller_bytes_match": true,
+    "owner_pin": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+    "owner_pin_is_current": true,
+    "producer": "scripts/build_contract_ownership_registry.py",
+    "resolves": true
+   },
+   {
+    "call_locations": [
+     22
+    ],
+    "caller_bytes_match": true,
+    "owner_pin": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+    "owner_pin_is_current": true,
+    "producer": "scripts/build_effect_surface_ownership.py",
+    "resolves": true
+   },
+   {
+    "call_locations": [
+     31
+    ],
+    "caller_bytes_match": true,
+    "owner_pin": "98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c",
+    "owner_pin_is_current": false,
+    "producer": "scripts/build_historical_external_references.py",
+    "resolves": false
+   },
+   {
+    "call_locations": [
+     22
+    ],
+    "caller_bytes_match": true,
+    "owner_pin": "98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c",
+    "owner_pin_is_current": false,
+    "producer": "scripts/build_provider_route_index.py",
+    "resolves": false
+   },
+   {
+    "call_locations": [
+     34
+    ],
+    "caller_bytes_match": true,
+    "owner_pin": "98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c",
+    "owner_pin_is_current": false,
+    "producer": "scripts/build_python_surface_ownership.py",
+    "resolves": false
+   },
+   {
+    "call_locations": [
+     459
+    ],
+    "caller_bytes_match": true,
+    "owner_pin": "98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c",
+    "owner_pin_is_current": false,
+    "producer": "scripts/build_registry_envelope_inventory.py",
+    "resolves": false
+   },
+   {
+    "call_locations": [
+     28
+    ],
+    "caller_bytes_match": true,
+    "owner_pin": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8",
+    "owner_pin_is_current": true,
+    "producer": "scripts/build_semantic_capability_index.py",
+    "resolves": true
+   },
+   {
+    "call_locations": [
+     25
+    ],
+    "caller_bytes_match": true,
+    "owner_pin": "98e24c3655f91648cd9e058263e980a4c45db6315d56eec2e35e93112943182c",
+    "owner_pin_is_current": false,
+    "producer": "scripts/build_test_group_index.py",
+    "resolves": false
+   }
+  ],
+  "finding": "Six producers pin a stale owner hash (98e24c36...) that matches neither HEAD nor the working tree. Four producers pin the current hash (7320e6e7...) and resolve. All ten callers are byte-exact and route every write through the owner; the six stale-pin producers have zero direct write calls and their reviewed call_locations still match the source exactly.",
+  "owner": "runtime/guarded_registry_projection.py",
+  "owner_current_sha256": "7320e6e71436c79f25484f0c8053193d96bdd6a2142813ceb61acd74c55b0dc8"
+ },
+ "priority_3_unresolved": {
+  "count": 132,
+  "reviewed_delegation_stale_owner_pin": [
+   "scripts/build_artifact_reachability.py",
+   "scripts/build_historical_external_references.py",
+   "scripts/build_provider_route_index.py",
+   "scripts/build_python_surface_ownership.py",
+   "scripts/build_registry_envelope_inventory.py",
+   "scripts/build_test_group_index.py"
+  ],
+  "shared_cause_analysis": "The remaining 126 are not one defect. os.replace (61 sites) is atomic publication of a prepared temp, but only 3 producers are pure scaffolding. stream.write (43 sites) is a bare `stream` name and is genuinely ambiguous. replace (38 sites) is mostly string work, but the receivers are unproven parameters, so admitting them would be type inference. No shared recognizer fix resolves a large share without weakening the proof."
+ },
+ "priority_4_other_items": {
+  "generated_test_group_index": "Stale on parser identity: the index pins runtime/verification_inputs.py at c9b77be4..., current bytes are 5d1211b6... (this campaign's dependency-capture repair). Regeneration requires a governed admission and is prohibited during open intake. Owner/reconciliation-stage act.",
+  "graph_publication_route": "Routing proof exists; reviewed-authority registration remains unapproved. Acceptance is an owner act.",
+  "inert_fingerprints": "103 inert approvals still require external original artifacts or accountable independent re-review. No engineering action is lawful.",
+  "non_producer_findings": "Three hard-delete surfaces (audit_sanitization.py, rehash_inventory_partitions.py, repair_operational_gap_ledger_delta.py) are all `unlink` of a self-created temp file after os.replace. The detector is a path allowlist, not a behavioral proof. Adding them to RECOVERABLE_RECLAMATION_OWNERS would be a reviewed custody decision, not a mechanical edit, so it was not done. The fourth is the stale effect-surface ownership registry, which cannot be regenerated while the gate is red."
+ },
+ "schema_version": "px.px1067-pass2-completion/1.0",
+ "verification": {
+  "census": {
+   "effect_records": 1673,
+   "gate_findings": 316,
+   "gate_valid": false,
+   "mutating_producers": 373,
+   "producers_any_effect": 377,
+   "resolved": 241,
+   "unresolved": 132
+  },
+  "tests": "41 passed, 1 failed (tests/test_effect_surface.py gate test, must stay red)"
+ }
+}

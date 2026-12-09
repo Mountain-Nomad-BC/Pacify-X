@@ -1,0 +1,9 @@
+import json, sys
+sys.path.insert(0,".")
+from pathlib import Path
+from runtime.mutating_producer_custody_reviewed import DECLARED_OUTPUT_AUDIT_SOURCE as S
+a=json.loads(Path("docs/repair/evidence/day1-batch2-scripts-predicate.json").read_text(encoding="utf-8"))
+q=[p for p,r in a.items() if r.get("verdict")=="qualified"]
+own=[p for p in q if S.get(p)=="day1-batch2-scripts-predicate.json"]
+print("qualified total",len(q),"attributed to batch2 by overlay",len(own))
+for p in sorted(set(q)-set(own)): print("  attributed elsewhere:",p,S.get(p))

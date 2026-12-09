@@ -1,0 +1,70 @@
+{
+  "change_summary": "Import-time inertness classification now checks the main-guard else branch, function decorators/defaults/annotations, class body execution and class construction inputs, assignment targets, exception type expressions, and calls inside comprehensions. Registered owner classifications resolve owner_approval_event_id against parsed ledger events and validate the event chain.",
+  "findings": [
+    {
+      "detail": "The ownership registry path is read with Path.read_text in _registry_owned_verdict without the archive link-rejection and bounded-byte helpers used by other registry paths. Consider a repository-standard link-safe bounded read before relying on this as an authoritative classifier input.",
+      "id": "owner-registry-read-boundary",
+      "severity": "follow_up_required",
+      "status": "open"
+    },
+    {
+      "detail": "The inert-value whitelist remains a syntactic approximation rather than a runtime sandbox. The producer gate remains fail-closed for unknown calls, but any expansion of admitted callable names requires provenance review and targeted tests.",
+      "id": "source-expression-analysis-is-syntactic",
+      "severity": "follow_up_required",
+      "status": "open"
+    },
+    {
+      "detail": "The published registry and all-producer classification gates still report stale published classifications and 120 unclassified producers. No registry publication or pin update was authorized or attempted.",
+      "id": "published-registry-remains-red",
+      "severity": "release_blocking",
+      "status": "open"
+    }
+  ],
+  "owner_approval": false,
+  "path": "runtime/mutating_producer_registry.py",
+  "pin_updated": false,
+  "prior_review": "docs/repair/evidence/px1067-finish-2026-11-11/nov21-producer-review-runtime-mutating-producer-registry.json",
+  "prior_review_source_sha256": "037fcdcfe5f3f8de682bfafc980cdd7a1d0655f7d7c608c0416f1e1063ce001d",
+  "rationale": "The import-time inertness false positives were corrected and focused regressions pass. Remaining bounded-read and source-expression proof findings are open; no owner approval, registry publication, or pin update occurred.",
+  "recorded_utc": "2026-11-21T07:21:49Z",
+  "registry_published": false,
+  "resolved_findings": [
+    {
+      "detail": "A try handler containing raise SystemExit(main()) is no longer treated as inert.",
+      "id": "executed-exception-handler-body"
+    },
+    {
+      "detail": "Definitions with decorators or executable defaults/annotations, classes with executable bodies or construction inputs, unsafe assignment targets, and import-time comprehension calls now fail closed.",
+      "id": "import-time-definition-execution"
+    },
+    {
+      "detail": "The else branch of if __name__ == \"__main__\" is checked because it runs during import.",
+      "id": "main-guard-else-execution"
+    },
+    {
+      "detail": "Registered resource classifications require a live ledger event and valid event chain; invalid or missing events do not resolve.",
+      "id": "unverified-owner-approval-event"
+    }
+  ],
+  "review_kind": "current_source_follow_up_review",
+  "review_scope": "Follow-up review of the current import-inertness predicates, owner approval-event resolution, and the directly related focused regressions. Unchanged sections rely on the prior complete-source review.",
+  "reviewer": "reviewer_of_record",
+  "schema_version": "px.producer-source-review/1.0",
+  "source_sha256": "a06fcd8d3dd794371bc1d310a1bcc3134ae52f2e171e47bd8eef37143b225a5a",
+  "status": "current_source_follow_up_review_complete_findings_open_owner_acceptance_pending",
+  "validation": {
+    "focused_command": "python -m pytest tests/test_mutating_producer_registry_hardening.py tests/test_runtime_state_ownership_approved.py tests/test_packaging_projection_delegation.py -q",
+    "focused_failed": 0,
+    "focused_passed": 63,
+    "published_registry_command": "python -m pytest tests/test_mutating_producer_registry.py -q",
+    "published_registry_failed": 2,
+    "published_registry_failures": [
+      "published classifications differ from current source authority",
+      "120 producers remain unclassified"
+    ],
+    "published_registry_passed": 3,
+    "pylance_new_diagnostics_in_changed_helpers": 0,
+    "pylance_syntax_errors": 0,
+    "python": "3.14.10"
+  }
+}

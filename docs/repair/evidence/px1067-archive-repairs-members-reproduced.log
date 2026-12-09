@@ -1,0 +1,171 @@
+FFFFFFFFFFF.                                                             [100%]
+================================== FAILURES ===================================
+_____ test_unsafe_or_duplicate_git_member_names_are_refused[../escape.py] _____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-f7mzzh3s/pytest-of-Ben/pytest-0/test_unsafe_or_duplicate_git_m0')
+name = '../escape.py'
+
+    @pytest.mark.parametrize('name', ['../escape.py', '/absolute.py', 'runtime\\escape.py', 'C:/escape.py', 'runtime/../.tmp/hidden.py', 'runtime/cli.py', 'RUNTIME/CLI.PY'])
+    def test_unsafe_or_duplicate_git_member_names_are_refused(tmp_path, name):
+        path = tmp_path / 'fixture.tar.gz'
+        _archive(path, [(name, b'x')])
+>       assert auditor._inspect_archive(path, revision='disposable', worktree_attributes=False)['valid'] is False
+E       assert True is False
+
+tests\test_source_archive_member_safety.py:46: AssertionError
+_____ test_unsafe_or_duplicate_git_member_names_are_refused[/absolute.py] _____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-f7mzzh3s/pytest-of-Ben/pytest-0/test_unsafe_or_duplicate_git_m1')
+name = '/absolute.py'
+
+    @pytest.mark.parametrize('name', ['../escape.py', '/absolute.py', 'runtime\\escape.py', 'C:/escape.py', 'runtime/../.tmp/hidden.py', 'runtime/cli.py', 'RUNTIME/CLI.PY'])
+    def test_unsafe_or_duplicate_git_member_names_are_refused(tmp_path, name):
+        path = tmp_path / 'fixture.tar.gz'
+        _archive(path, [(name, b'x')])
+>       assert auditor._inspect_archive(path, revision='disposable', worktree_attributes=False)['valid'] is False
+E       assert True is False
+
+tests\test_source_archive_member_safety.py:46: AssertionError
+__ test_unsafe_or_duplicate_git_member_names_are_refused[runtime\\escape.py] __
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-f7mzzh3s/pytest-of-Ben/pytest-0/test_unsafe_or_duplicate_git_m2')
+name = 'runtime\\escape.py'
+
+    @pytest.mark.parametrize('name', ['../escape.py', '/absolute.py', 'runtime\\escape.py', 'C:/escape.py', 'runtime/../.tmp/hidden.py', 'runtime/cli.py', 'RUNTIME/CLI.PY'])
+    def test_unsafe_or_duplicate_git_member_names_are_refused(tmp_path, name):
+        path = tmp_path / 'fixture.tar.gz'
+        _archive(path, [(name, b'x')])
+>       assert auditor._inspect_archive(path, revision='disposable', worktree_attributes=False)['valid'] is False
+E       assert True is False
+
+tests\test_source_archive_member_safety.py:46: AssertionError
+_____ test_unsafe_or_duplicate_git_member_names_are_refused[C:/escape.py] _____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-f7mzzh3s/pytest-of-Ben/pytest-0/test_unsafe_or_duplicate_git_m3')
+name = 'C:/escape.py'
+
+    @pytest.mark.parametrize('name', ['../escape.py', '/absolute.py', 'runtime\\escape.py', 'C:/escape.py', 'runtime/../.tmp/hidden.py', 'runtime/cli.py', 'RUNTIME/CLI.PY'])
+    def test_unsafe_or_duplicate_git_member_names_are_refused(tmp_path, name):
+        path = tmp_path / 'fixture.tar.gz'
+        _archive(path, [(name, b'x')])
+>       assert auditor._inspect_archive(path, revision='disposable', worktree_attributes=False)['valid'] is False
+E       assert True is False
+
+tests\test_source_archive_member_safety.py:46: AssertionError
+_ test_unsafe_or_duplicate_git_member_names_are_refused[runtime/../.tmp/hidden.py] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-f7mzzh3s/pytest-of-Ben/pytest-0/test_unsafe_or_duplicate_git_m4')
+name = 'runtime/../.tmp/hidden.py'
+
+    @pytest.mark.parametrize('name', ['../escape.py', '/absolute.py', 'runtime\\escape.py', 'C:/escape.py', 'runtime/../.tmp/hidden.py', 'runtime/cli.py', 'RUNTIME/CLI.PY'])
+    def test_unsafe_or_duplicate_git_member_names_are_refused(tmp_path, name):
+        path = tmp_path / 'fixture.tar.gz'
+        _archive(path, [(name, b'x')])
+>       assert auditor._inspect_archive(path, revision='disposable', worktree_attributes=False)['valid'] is False
+E       assert True is False
+
+tests\test_source_archive_member_safety.py:46: AssertionError
+____ test_unsafe_or_duplicate_git_member_names_are_refused[runtime/cli.py] ____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-f7mzzh3s/pytest-of-Ben/pytest-0/test_unsafe_or_duplicate_git_m5')
+name = 'runtime/cli.py'
+
+    @pytest.mark.parametrize('name', ['../escape.py', '/absolute.py', 'runtime\\escape.py', 'C:/escape.py', 'runtime/../.tmp/hidden.py', 'runtime/cli.py', 'RUNTIME/CLI.PY'])
+    def test_unsafe_or_duplicate_git_member_names_are_refused(tmp_path, name):
+        path = tmp_path / 'fixture.tar.gz'
+        _archive(path, [(name, b'x')])
+>       assert auditor._inspect_archive(path, revision='disposable', worktree_attributes=False)['valid'] is False
+E       assert True is False
+
+tests\test_source_archive_member_safety.py:46: AssertionError
+____ test_unsafe_or_duplicate_git_member_names_are_refused[RUNTIME/CLI.PY] ____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-f7mzzh3s/pytest-of-Ben/pytest-0/test_unsafe_or_duplicate_git_m6')
+name = 'RUNTIME/CLI.PY'
+
+    @pytest.mark.parametrize('name', ['../escape.py', '/absolute.py', 'runtime\\escape.py', 'C:/escape.py', 'runtime/../.tmp/hidden.py', 'runtime/cli.py', 'RUNTIME/CLI.PY'])
+    def test_unsafe_or_duplicate_git_member_names_are_refused(tmp_path, name):
+        path = tmp_path / 'fixture.tar.gz'
+        _archive(path, [(name, b'x')])
+>       assert auditor._inspect_archive(path, revision='disposable', worktree_attributes=False)['valid'] is False
+E       assert True is False
+
+tests\test_source_archive_member_safety.py:46: AssertionError
+______ test_links_special_files_and_forbidden_directories_are_refused[2] ______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-f7mzzh3s/pytest-of-Ben/pytest-0/test_links_special_files_and_f0')
+kind = b'2'
+
+    @pytest.mark.parametrize('kind', [tarfile.SYMTYPE, tarfile.LNKTYPE, tarfile.FIFOTYPE, tarfile.DIRTYPE])
+    def test_links_special_files_and_forbidden_directories_are_refused(tmp_path, kind):
+        path = tmp_path / 'fixture.tar.gz'
+        member = tarfile.TarInfo('.tmp/' if kind == tarfile.DIRTYPE else 'unexpected')
+        member.type = kind
+        member.linkname = '../retained'
+        _archive(path, special=[member])
+>       assert auditor._inspect_archive(path, revision='disposable', worktree_attributes=False)['valid'] is False
+E       assert True is False
+
+tests\test_source_archive_member_safety.py:56: AssertionError
+______ test_links_special_files_and_forbidden_directories_are_refused[1] ______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-f7mzzh3s/pytest-of-Ben/pytest-0/test_links_special_files_and_f1')
+kind = b'1'
+
+    @pytest.mark.parametrize('kind', [tarfile.SYMTYPE, tarfile.LNKTYPE, tarfile.FIFOTYPE, tarfile.DIRTYPE])
+    def test_links_special_files_and_forbidden_directories_are_refused(tmp_path, kind):
+        path = tmp_path / 'fixture.tar.gz'
+        member = tarfile.TarInfo('.tmp/' if kind == tarfile.DIRTYPE else 'unexpected')
+        member.type = kind
+        member.linkname = '../retained'
+        _archive(path, special=[member])
+>       assert auditor._inspect_archive(path, revision='disposable', worktree_attributes=False)['valid'] is False
+E       assert True is False
+
+tests\test_source_archive_member_safety.py:56: AssertionError
+______ test_links_special_files_and_forbidden_directories_are_refused[6] ______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-f7mzzh3s/pytest-of-Ben/pytest-0/test_links_special_files_and_f2')
+kind = b'6'
+
+    @pytest.mark.parametrize('kind', [tarfile.SYMTYPE, tarfile.LNKTYPE, tarfile.FIFOTYPE, tarfile.DIRTYPE])
+    def test_links_special_files_and_forbidden_directories_are_refused(tmp_path, kind):
+        path = tmp_path / 'fixture.tar.gz'
+        member = tarfile.TarInfo('.tmp/' if kind == tarfile.DIRTYPE else 'unexpected')
+        member.type = kind
+        member.linkname = '../retained'
+        _archive(path, special=[member])
+>       assert auditor._inspect_archive(path, revision='disposable', worktree_attributes=False)['valid'] is False
+E       assert True is False
+
+tests\test_source_archive_member_safety.py:56: AssertionError
+______ test_links_special_files_and_forbidden_directories_are_refused[5] ______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-f7mzzh3s/pytest-of-Ben/pytest-0/test_links_special_files_and_f3')
+kind = b'5'
+
+    @pytest.mark.parametrize('kind', [tarfile.SYMTYPE, tarfile.LNKTYPE, tarfile.FIFOTYPE, tarfile.DIRTYPE])
+    def test_links_special_files_and_forbidden_directories_are_refused(tmp_path, kind):
+        path = tmp_path / 'fixture.tar.gz'
+        member = tarfile.TarInfo('.tmp/' if kind == tarfile.DIRTYPE else 'unexpected')
+        member.type = kind
+        member.linkname = '../retained'
+        _archive(path, special=[member])
+>       assert auditor._inspect_archive(path, revision='disposable', worktree_attributes=False)['valid'] is False
+E       assert True is False
+
+tests\test_source_archive_member_safety.py:56: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_source_archive_member_safety.py::test_unsafe_or_duplicate_git_member_names_are_refused[../escape.py]
+FAILED tests/test_source_archive_member_safety.py::test_unsafe_or_duplicate_git_member_names_are_refused[/absolute.py]
+FAILED tests/test_source_archive_member_safety.py::test_unsafe_or_duplicate_git_member_names_are_refused[runtime\\escape.py]
+FAILED tests/test_source_archive_member_safety.py::test_unsafe_or_duplicate_git_member_names_are_refused[C:/escape.py]
+FAILED tests/test_source_archive_member_safety.py::test_unsafe_or_duplicate_git_member_names_are_refused[runtime/../.tmp/hidden.py]
+FAILED tests/test_source_archive_member_safety.py::test_unsafe_or_duplicate_git_member_names_are_refused[runtime/cli.py]
+FAILED tests/test_source_archive_member_safety.py::test_unsafe_or_duplicate_git_member_names_are_refused[RUNTIME/CLI.PY]
+FAILED tests/test_source_archive_member_safety.py::test_links_special_files_and_forbidden_directories_are_refused[2]
+FAILED tests/test_source_archive_member_safety.py::test_links_special_files_and_forbidden_directories_are_refused[1]
+FAILED tests/test_source_archive_member_safety.py::test_links_special_files_and_forbidden_directories_are_refused[6]
+FAILED tests/test_source_archive_member_safety.py::test_links_special_files_and_forbidden_directories_are_refused[5]
+11 failed, 1 passed, 2 deselected in 0.37s
+

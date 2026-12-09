@@ -1,0 +1,20 @@
+{
+  "schema_version": "px.producer-source-review/1.0",
+  "recorded_utc": "2026-11-21T05:11:16.4070237Z",
+  "path": "runtime/cancellation_scope.py",
+  "reviewer": "engineering-agent",
+  "review_kind": "exact_historical_differential",
+  "historical_revision": "f7e8fd940215a1f61b72e47d2ddcadf933d2e10b",
+  "historical_sha256": "83674bcdb52d0eb4dc632ac2f2aed53bc9380536eab1013dd12e67d7aa17d958",
+  "source_sha256": "207b904ebc8d9d98cb9fcb3db610cbe71c32a0d9433ffdd50815e24fefbf56ad",
+  "change_summary": "Reviewed the complete 20-line addition and 11-line removal. Control states now derive from the canonical run-state set; cancelled, failed, and paused propagation have explicit precedence; failed adoption is emitted only where the canonical transition table permits it, with unsupported members reported in blocked_adoptions. State inputs must be exact strings. The resolver remains a pure proposal and returns authority_granted=false.",
+  "classification_assessment": "The existing exempt/read_only_classifier classification remains accurate: this module only validates membership and computes an adoption proposal; it does not mutate durable run state or perform process teardown.",
+  "validation": {
+    "python": "3.14.10",
+    "command": "python -m pytest tests/test_agent_governed_integration.py tests/test_read_only_normalization_candidates.py -q",
+    "result": "57 passed"
+  },
+  "status": "differential_review_complete_owner_acceptance_pending",
+  "owner_approval": false,
+  "pin_updated": false
+}

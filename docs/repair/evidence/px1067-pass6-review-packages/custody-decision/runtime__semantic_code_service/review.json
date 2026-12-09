@@ -1,0 +1,65 @@
+{
+  "producer": "runtime/semantic_code_service.py",
+  "current_sha256": "94d8745dbb226a96e35c4ddc47f2d8b932de6caddef51906b5011650ae1a848f",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "exempt",
+    "reason": "declared_output_target",
+    "sha256": "94d8745dbb226a96e35c4ddc47f2d8b932de6caddef51906b5011650ae1a848f"
+  },
+  "imports": [
+    "from .semantic_code_diagnostics import attach_diagnostic_owners",
+    "from .semantic_code_edits import SemanticEditPlan, plan_insert_after_symbol, plan_insert_before_symbol, plan_replace_symbol",
+    "from .semantic_code_lifecycle import SemanticSessionManager",
+    "from .semantic_code_limits import SemanticCodeLimits",
+    "from .semantic_code_query import SymbolQuery",
+    "from .semantic_code_receipts import semantic_receipt",
+    "from .semantic_code_transaction import apply_semantic_edit_plan",
+    "from .semantic_code_types import SymbolKind",
+    "from __future__ import annotations",
+    "from pathlib import Path"
+  ],
+  "candidate_calls": [
+    {
+      "line": 28,
+      "expression": "self.sessions.open(root, read_only=not self.allow_writes)",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": {
+    "destinations": [],
+    "effects": [
+      "filesystem_mutation"
+    ],
+    "failing_conditions": [
+      "target_provenance",
+      "evidence"
+    ],
+    "producer": "runtime/semantic_code_service.py",
+    "unresolved_targets": [
+      {
+        "call": "self.sessions.open",
+        "line": 28,
+        "reason": "target_origin_not_callable_to_parameter_or_temp",
+        "target": "self.sessions"
+      }
+    ],
+    "write_calls": [
+      [
+        28,
+        "self.sessions.open(root, read_only=not self.allow_writes)"
+      ]
+    ]
+  },
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "custody-decision/runtime__semantic_code_service",
+  "decision_required": "D2: establish accountable custodian and lifecycle, choose multi-owner ADR/concurrency contract, or keep unresolved. No owner nominated by this package.",
+  "in_retained_unresolved_set": true,
+  "current_custody_case": true
+}

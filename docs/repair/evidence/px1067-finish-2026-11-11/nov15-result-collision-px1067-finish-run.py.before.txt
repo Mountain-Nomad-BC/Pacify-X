@@ -1,0 +1,29 @@
+import json,os,sys
+from pathlib import Path
+root=Path.cwd();sys.path.insert(0,str(root))
+from runtime.operational_gap_ledger import read_snapshot,guard_work_admission
+from runtime.resource_lifecycle import ResourceManager,RunState
+from runtime.process_supervisor import ProcessSupervisor
+session=json.loads((root/'docs/repair/evidence/px1067-finish-session-2026-11-11.json').read_text())
+s=read_snapshot(root)
+for row in session['scopes']:guard_work_admission(s,gap_id='PX-OS-1067',effect=row['effect'],scope=row['scope'],admission_event_id=session['admission'])
+name=sys.argv[1];args=sys.argv[2:]
+if args[:2] == ['-m','pytest'] and 'tests.pytest_guards' not in args:
+ args[2:2] = ['-p','tests.pytest_guards']
+manager=ResourceManager(root/'.tmp/px1067-finish-resources.json')
+base=Path(session['external_workspace_base']);base.mkdir(exist_ok=True)
+w=manager.create_workspace(base,project_id='px1067',run_id=name,lane_id='repair',creator='engineering-agent',retention_required=True)
+seconds=1800
+if args[:4] == ['-m','runtime.cli','test-section','run']:
+ from runtime.test_profiles import governed_section_timeout_envelope
+ seconds=governed_section_timeout_envelope(root)[args[4]]+120
+budget=dict(startup_timeout_seconds=seconds,idle_timeout_seconds=seconds,total_timeout_seconds=seconds,graceful_shutdown_seconds=2,force_shutdown_seconds=5,stdout_limit_bytes=4*1024*1024,stderr_limit_bytes=1024*1024)
+action=dict(action_id=name,effects=['process'],allowed_effects=['process'],owned_paths=[str(root),w.path],target_paths=[str(root),w.path],budget=budget,limits=budget,approval=True,policy_override_requested=False)
+p=ProcessSupervisor(manager).run([sys.executable,'-B',*args],cwd=root,action=action,project_id='px1067',run_id=name,lane_id='repair',creator='engineering-agent',environment={**os.environ,'TMP':w.path,'TEMP':w.path,'TMPDIR':w.path,'PX_STUDIO_KEY_ROOT':str(Path(w.path)/'studio-authority-keys'),'PYTHONDONTWRITEBYTECODE':'1','PX_PYTHON_PATH':sys.executable,'PYTHON':sys.executable,'PYTHON_EXECUTABLE':sys.executable})
+assert p.tree_closed and not manager.ledger.get(p.resource_id).active
+manager.mark_run_ended(name,RunState.COMPLETED if p.exit_code==0 else RunState.FAILED,retain_reason='Repair evidence retained; no certification claim')
+folder=root/'docs/repair/evidence/px1067-finish-2026-11-11'
+(folder/(name+'.log')).write_text(p.stdout.text+'\n'+p.stderr.text,encoding='utf-8')
+proof=dict(exit_code=p.exit_code,tree_closed=p.tree_closed,receipt=p.receipt_path,workspace=w.path)
+(folder/(name+'.json')).write_text(json.dumps(proof,indent=2)+'\n')
+print(json.dumps(proof));print(p.stdout.text[-6000:]);print(p.stderr.text[-1000:]);sys.exit(p.exit_code or 0)

@@ -1,0 +1,131 @@
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+___ test_inventory_rejects_invalid_paths_before_rewriting[directory_report] ___
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-zb1g9vzn/pytest-of-Ben/pytest-0/test_inventory_rejects_invalid0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B53F38BFD0>
+invalid = 'directory_report'
+
+    @pytest.mark.parametrize("invalid", ["directory_report", "file_parent", "missing_parts", "file_parts"])
+    def test_inventory_rejects_invalid_paths_before_rewriting(tmp_path, monkeypatch, invalid):
+        root = tmp_path / "project"
+        summary = _inventory_fixture(root, monkeypatch)
+        before = summary.read_bytes()
+        parts = root / "parts"
+        output = root / "reports/result.json"
+        if invalid == "directory_report":
+            output.mkdir(parents=True)
+        elif invalid == "file_parent":
+            output.parent.write_bytes(b"retained parent")
+        elif invalid == "missing_parts":
+            parts = root / "missing"
+        else:
+            parts = summary
+        monkeypatch.setattr("sys.argv", ["rehash", "--parts-root", str(parts), "--output", str(output)])
+        with pytest.raises((ValueError, OSError)):
+            inventory.main()
+>       assert summary.read_bytes() == before
+E       assert b'{\n  "inven...e442356"\n}\n' == b'{"inventory...revious"}\r\n'
+E         
+E         At index 1 diff: b'\n' != b'"'
+E         Use -v to get more diff
+
+tests\test_utility_secure_publication.py:111: AssertionError
+_____ test_inventory_rejects_invalid_paths_before_rewriting[file_parent] ______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-zb1g9vzn/pytest-of-Ben/pytest-0/test_inventory_rejects_invalid1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B53F38B8D0>
+invalid = 'file_parent'
+
+    @pytest.mark.parametrize("invalid", ["directory_report", "file_parent", "missing_parts", "file_parts"])
+    def test_inventory_rejects_invalid_paths_before_rewriting(tmp_path, monkeypatch, invalid):
+        root = tmp_path / "project"
+        summary = _inventory_fixture(root, monkeypatch)
+        before = summary.read_bytes()
+        parts = root / "parts"
+        output = root / "reports/result.json"
+        if invalid == "directory_report":
+            output.mkdir(parents=True)
+        elif invalid == "file_parent":
+            output.parent.write_bytes(b"retained parent")
+        elif invalid == "missing_parts":
+            parts = root / "missing"
+        else:
+            parts = summary
+        monkeypatch.setattr("sys.argv", ["rehash", "--parts-root", str(parts), "--output", str(output)])
+        with pytest.raises((ValueError, OSError)):
+            inventory.main()
+>       assert summary.read_bytes() == before
+E       assert b'{\n  "inven...e442356"\n}\n' == b'{"inventory...revious"}\r\n'
+E         
+E         At index 1 diff: b'\n' != b'"'
+E         Use -v to get more diff
+
+tests\test_utility_secure_publication.py:111: AssertionError
+____ test_inventory_rejects_invalid_paths_before_rewriting[missing_parts] _____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-zb1g9vzn/pytest-of-Ben/pytest-0/test_inventory_rejects_invalid2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B53F3312D0>
+invalid = 'missing_parts'
+
+    @pytest.mark.parametrize("invalid", ["directory_report", "file_parent", "missing_parts", "file_parts"])
+    def test_inventory_rejects_invalid_paths_before_rewriting(tmp_path, monkeypatch, invalid):
+        root = tmp_path / "project"
+        summary = _inventory_fixture(root, monkeypatch)
+        before = summary.read_bytes()
+        parts = root / "parts"
+        output = root / "reports/result.json"
+        if invalid == "directory_report":
+            output.mkdir(parents=True)
+        elif invalid == "file_parent":
+            output.parent.write_bytes(b"retained parent")
+        elif invalid == "missing_parts":
+            parts = root / "missing"
+        else:
+            parts = summary
+        monkeypatch.setattr("sys.argv", ["rehash", "--parts-root", str(parts), "--output", str(output)])
+>       with pytest.raises((ValueError, OSError)):
+E       Failed: DID NOT RAISE any of (ValueError, OSError)
+
+tests\test_utility_secure_publication.py:109: Failed
+---------------------------- Captured stdout call -----------------------------
+{
+  "updated_count": 0
+}
+______ test_inventory_rejects_invalid_paths_before_rewriting[file_parts] ______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-zb1g9vzn/pytest-of-Ben/pytest-0/test_inventory_rejects_invalid3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B53F244890>
+invalid = 'file_parts'
+
+    @pytest.mark.parametrize("invalid", ["directory_report", "file_parent", "missing_parts", "file_parts"])
+    def test_inventory_rejects_invalid_paths_before_rewriting(tmp_path, monkeypatch, invalid):
+        root = tmp_path / "project"
+        summary = _inventory_fixture(root, monkeypatch)
+        before = summary.read_bytes()
+        parts = root / "parts"
+        output = root / "reports/result.json"
+        if invalid == "directory_report":
+            output.mkdir(parents=True)
+        elif invalid == "file_parent":
+            output.parent.write_bytes(b"retained parent")
+        elif invalid == "missing_parts":
+            parts = root / "missing"
+        else:
+            parts = summary
+        monkeypatch.setattr("sys.argv", ["rehash", "--parts-root", str(parts), "--output", str(output)])
+>       with pytest.raises((ValueError, OSError)):
+E       Failed: DID NOT RAISE any of (ValueError, OSError)
+
+tests\test_utility_secure_publication.py:109: Failed
+---------------------------- Captured stdout call -----------------------------
+{
+  "updated_count": 0
+}
+=========================== short test summary info ===========================
+FAILED tests/test_utility_secure_publication.py::test_inventory_rejects_invalid_paths_before_rewriting[directory_report]
+FAILED tests/test_utility_secure_publication.py::test_inventory_rejects_invalid_paths_before_rewriting[file_parent]
+FAILED tests/test_utility_secure_publication.py::test_inventory_rejects_invalid_paths_before_rewriting[missing_parts]
+FAILED tests/test_utility_secure_publication.py::test_inventory_rejects_invalid_paths_before_rewriting[file_parts]
+4 failed, 24 deselected in 0.24s
+

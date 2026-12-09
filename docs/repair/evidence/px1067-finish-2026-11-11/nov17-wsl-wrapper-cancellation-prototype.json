@@ -1,0 +1,22 @@
+{
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036760",
+  "checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036763",
+  "memberships": {},
+  "orchestration_failure": "RuntimeError: Missing fixture handshake: observer-ready.json {'writer': 'ValueError: process time budget must be positive', 'observer': 'ValueError: process time budget must be positive'}",
+  "failures": {
+    "writer": "ValueError: process time budget must be positive",
+    "observer": "ValueError: process time budget must be positive"
+  },
+  "threads_joined": true,
+  "results": {},
+  "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-xb8api3g",
+  "source_sha256": {
+    "writer": "5dd1db049b7279af75b33db4c1ddbfccca2c0e2dc4626b3d66463da7f01dbc4e",
+    "observer": "fd7097912e5e9c8e33354cbdf507cfad73d1a403d1d76a3906d14e3d9312f252"
+  },
+  "production_custody_proved": false,
+  "stdin_eof_proved": false,
+  "guest_observation": {},
+  "guest_fixture_scope_closed": false,
+  "wrapper_cancellation_guest_exit_observed": false
+}

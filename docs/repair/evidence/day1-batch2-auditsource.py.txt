@@ -1,0 +1,80 @@
+"""Diagnostic: which audit decided each reconciled / withheld producer.
+
+Batch 2 merged every scripts/ producer in its evidence file, including producers that
+batch 0 or batch 1 had already judged. The reviewed overlay rebuilds from the same audits
+but honours supersession, so a producer can be reconciled from an *earlier* audit while the
+naive merge says a later one rejected it. This prints that provenance per producer so the
+disagreement can be attributed instead of guessed.
+
+Run:  .venv-repair\\Scripts\\python.exe -c "exec(open('docs/repair/evidence/day1-batch2-auditsource.py.txt',encoding='utf-8').read())"
+"""
+from __future__ import annotations
+
+import collections
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd().resolve()
+sys.path.insert(0, str(ROOT))
+EVIDENCE = ROOT / "docs/repair/evidence"
+
+AUDITS = (
+    ("batch 0", "day1-declared-output-target-reconciliation.json"),
+    ("batch 1", "day1-batch1-skills-predicate.json"),
+    ("batch 2", "day1-batch2-scripts-predicate.json"),
+)
+
+from runtime.mutating_producer_custody_reviewed import (  # noqa: E402
+    DECLARED_OUTPUT_AUDIT_SOURCE,
+    DECLARED_OUTPUT_PRECEDENCE,
+    DECLARED_OUTPUT_TARGET_RECONCILED,
+)
+
+
+def _load(name: str) -> dict:
+    body = json.loads((EVIDENCE / name).read_text(encoding="utf-8"))
+    return body.get("producers", body)
+
+
+def main() -> int:
+    audits = {label: _load(name) for label, name in AUDITS}
+    merged: dict[str, tuple[str, str]] = {}
+    for label, _name in AUDITS:
+        for path, row in audits[label].items():
+            merged[path] = (label, row["verdict"])
+
+    rejected = {p for p, (_label, verdict) in merged.items() if verdict != "qualified"}
+    table = set(DECLARED_OUTPUT_TARGET_RECONCILED)
+    precedence = set(DECLARED_OUTPUT_PRECEDENCE)
+
+    print("audited", len(merged), "rejected", len(rejected))
+    print("reconciled", len(table), "precedence", len(precedence))
+    print()
+    print("== reconciled entries the naive merge calls rejected ==")
+    for path in sorted(table & rejected):
+        label, verdict = merged[path]
+        print(f"  {path}\n      last audit: {label} -> {verdict}"
+              f"\n      overlay source: {DECLARED_OUTPUT_AUDIT_SOURCE.get(path)}")
+    print()
+    print("== reconciled entries the naive merge has no record of ==")
+    for path in sorted(table - set(merged)):
+        print(" ", path)
+    print()
+    print("== precedence entries no audit rejected (naively) ==")
+    for path in sorted(precedence - rejected):
+        label, verdict = merged.get(path, ("<no audit>", "<none>"))
+        print(f"  {path}\n      naive: {label} -> {verdict}"
+              f"\n      overlay source: {DECLARED_OUTPUT_AUDIT_SOURCE.get(path)}")
+    print()
+    print("== provenance of the overlay ==")
+    print(collections.Counter(DECLARED_OUTPUT_AUDIT_SOURCE.values()))
+    print("precedence not in audit source:",
+          sorted(precedence - set(DECLARED_OUTPUT_AUDIT_SOURCE)))
+    print("audit source not in precedence/table:",
+          sorted(set(DECLARED_OUTPUT_AUDIT_SOURCE) - precedence - table))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,24 @@
+import json, os, shutil, sys
+from pathlib import Path
+sys.path.insert(0,str(Path.cwd()))
+from runtime.operational_gap_ledger import read_snapshot,guard_work_admission
+from runtime.resource_lifecycle import ResourceManager,RunState
+from runtime.process_supervisor import ProcessSupervisor
+root=Path.cwd();s=json.loads((root/'docs/repair/evidence/px1067-finish-session-2026-11-11.json').read_text())
+for row in s['scopes']:guard_work_admission(read_snapshot(root),gap_id='PX-OS-1067',effect=row['effect'],scope=row['scope'],admission_event_id=s['admission'])
+name='nov18-node-python-directory-parity'
+manager=ResourceManager(root/'.tmp/px1067-native-budget-parity-resources.json')
+w=manager.create_workspace(Path(os.environ['TMPDIR']),project_id='px1067',run_id=name,lane_id='repair',creator='engineering-agent',retention_required=True)
+budget=dict(startup_timeout_seconds=60,idle_timeout_seconds=60,total_timeout_seconds=60,graceful_shutdown_seconds=2,force_shutdown_seconds=5,stdout_limit_bytes=65536,stderr_limit_bytes=65536)
+action=dict(action_id=name,effects=['process'],allowed_effects=['process'],owned_paths=[str(root),w.path],target_paths=[str(root),w.path],budget=budget,limits=budget,approval=True,policy_override_requested=False)
+node=shutil.which('node'); assert node
+p=ProcessSupervisor(manager).run([node,str(root/'.tmp/px1067-nov18-directory-parity.js'),w.path],cwd=root,action=action,project_id='px1067',run_id=name,lane_id='repair',creator='engineering-agent',environment={**os.environ,'TMP':w.path,'TEMP':w.path,'TMPDIR':w.path})
+assert p.tree_closed and not manager.ledger.get(p.resource_id).active
+manager.mark_run_ended(name,RunState.COMPLETED if p.exit_code==0 else RunState.FAILED,retain_reason='Read-only cross-runtime native directory identity evidence retained')
+assert p.exit_code==0,p.stderr.text
+observed=json.loads(p.stdout.text);stat=Path(w.path).stat()
+native={'root':str(Path(w.path).resolve()),'directory':Path(w.path).is_dir(),'device':str(stat.st_dev),'inode':str(stat.st_ino)}
+report={'node':observed,'python':native,'same_device':observed['device']==native['device'],'same_inode':observed['inode']==native['inode'],'tree_closed':p.tree_closed,'receipt':p.receipt_path,'workspace':w.path,'scope':'Disposable native identity measurement only; not producer/bridge integration or deployment proof.'}
+path=root/'docs/repair/evidence/px1067-finish-2026-11-11/nov18-node-python-directory-parity.json'
+with path.open('x',encoding='utf-8') as f:f.write(json.dumps(report,indent=2)+'\n')
+print(json.dumps(report))

@@ -1,0 +1,45 @@
+{
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036760",
+  "exit_code": 0,
+  "windows_wrapper_tree_closed": true,
+  "process_receipt": "C:\\Users\\Ben\\Documents\\bootstrap_project\\Pacify-X\\.tmp\\cleanup-receipts\\process-ac4f40293bdf413585b5b75e8d999cb2.json",
+  "stdout": "{\"passed\": true, \"boundary\": \"before-init-release\", \"enrolled_roles\": [\"launcher\", \"namespace_init\"], \"observed_pidfd_exit\": {\"launcher\": true, \"namespace_init\": true}, \"retained_exit_info\": {\"launcher\": {\"mask\": 12, \"raw_wait_status\": 9, \"exit_code\": -9}, \"namespace_init\": {\"mask\": 12, \"raw_wait_status\": 9, \"exit_code\": -9}}, \"all_enrolled_tasks_reaped\": true, \"next_gate_not_released\": true, \"controlled_boundary_only\": true, \"exhaustive_creation_races_proved\": false, \"production_custody_proved\": false}\n",
+  "stderr": "",
+  "source_sha256": "63c7623f846def9dea7f3fe314b3befec6c4bf0bf8f817b730ce8d2b344765cf",
+  "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-9iq47vqi",
+  "production_custody_proved": false,
+  "guest_events": [
+    {
+      "passed": true,
+      "boundary": "before-init-release",
+      "enrolled_roles": [
+        "launcher",
+        "namespace_init"
+      ],
+      "observed_pidfd_exit": {
+        "launcher": true,
+        "namespace_init": true
+      },
+      "retained_exit_info": {
+        "launcher": {
+          "mask": 12,
+          "raw_wait_status": 9,
+          "exit_code": -9
+        },
+        "namespace_init": {
+          "mask": 12,
+          "raw_wait_status": 9,
+          "exit_code": -9
+        }
+      },
+      "all_enrolled_tasks_reaped": true,
+      "next_gate_not_released": true,
+      "controlled_boundary_only": true,
+      "exhaustive_creation_races_proved": false,
+      "production_custody_proved": false
+    }
+  ],
+  "fixture_passed": true,
+  "guest_event_ledger_sha256": "73d3ca3900d2536eebb725cd4ca1ae2a14f29f75e964af840faed15b7222a794",
+  "guest_fixture_scope_closed": true
+}

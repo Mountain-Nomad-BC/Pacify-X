@@ -1,0 +1,62 @@
+"""Batch 2 inventory probe: per-producer effect surface for unresolved scripts/ producers."""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd().resolve()
+sys.path.insert(0, str(ROOT))
+
+from runtime.effect_surface import discover_effect_surfaces  # noqa: E402
+from runtime.mutating_producer_registry import build_registry, discover_mutating_producers  # noqa: E402
+
+repo = ROOT
+
+
+def main() -> int:
+    producers = discover_mutating_producers(repo)
+    built = build_registry(repo)
+    unresolved = [p for p in built["unclassified"] if p.startswith("scripts/")]
+    records = discover_effect_surfaces(repo)
+    by_path: dict[str, list[dict]] = {}
+    for record in records:
+        by_path.setdefault(record["path"], []).append(record)
+
+    published = {}
+    reg = repo / "registry/mutating_producers.json"
+    if reg.is_file():
+        published = json.loads(reg.read_text(encoding="utf-8")).get("producers") or {}
+
+    out = {"count": len(unresolved), "producers": {}}
+    for path in sorted(unresolved):
+        sites = sorted(by_path.get(path, []), key=lambda r: (r["line"], r["col_offset"] if "col_offset" in r else 0))
+        out["producers"][path] = {
+            "effects": list(producers[path]),
+            "sites": [
+                {
+                    "line": site["line"],
+                    "call": site["call"],
+                    "effect": site["effect"],
+                    "destructive": site["destructive"],
+                    "timeout": site["timeout"],
+                }
+                for site in sites
+            ],
+            "destructive_sites": sum(1 for s in sites if s["destructive"]),
+            "process_sites": sum(1 for s in sites if s["effect"] == "process"),
+            "network_sites": sum(1 for s in sites if s["effect"] == "network"),
+            "published_entry": published.get(path, {}),
+        }
+    (repo / "docs/repair/evidence/day1-batch2-scripts-inventory.json").write_text(
+        json.dumps(out, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    print("scripts_unresolved", len(unresolved))
+    print("destructive", sum(v["destructive_sites"] for v in out["producers"].values()))
+    print("process", sum(v["process_sites"] for v in out["producers"].values()))
+    print("network", sum(v["network_sites"] for v in out["producers"].values()))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

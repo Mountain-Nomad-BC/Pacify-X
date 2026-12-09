@@ -1,0 +1,200 @@
+FFFFF                                                                    [100%]
+================================== FAILURES ===================================
+______ test_merge_preflights_summary_before_replacing_output[directory] _______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-eizvh9v1/pytest-of-Ben/pytest-0/test_merge_preflights_summary_0')
+invalid = 'directory'
+
+    @pytest.mark.parametrize("invalid", ["directory", "file_parent", "symlink", "hardlink", "nested_output"])
+    def test_merge_preflights_summary_before_replacing_output(tmp_path, invalid):
+        source = _partition(tmp_path / "source.jsonl")
+        output = tmp_path / "merged.jsonl"
+        summary = tmp_path / "summary.json"
+        if invalid != "nested_output":
+            output.write_bytes(b"previous output")
+        if invalid == "directory":
+            summary.mkdir()
+        elif invalid == "file_parent":
+            (tmp_path / "blocked").write_bytes(b"retained parent")
+            summary = tmp_path / "blocked/summary.json"
+        elif invalid in {"symlink", "hardlink"}:
+            retained = tmp_path / "retained.json"
+            retained.write_bytes(b"retained destination")
+            if invalid == "symlink":
+                summary.symlink_to(retained)
+            else:
+                os.link(retained, summary)
+        else:
+            summary = output / "summary.json"
+        before = {p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
+        with pytest.raises((ValueError, OSError)):
+            merge([source], output, summary)
+>       assert {p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()} == before
+E       assert {WindowsPath(...h": "a"}\r\n'} == {WindowsPath(...h": "a"}\r\n'}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {WindowsPath('merged.jsonl'): b'{"id":"a","path":"a","source_tree":"source"}\n'} != {WindowsPath('merged.jsonl'): b'previous output'}
+E         Use -v to get more diff
+
+tests\test_inventory_merge_preservation.py:98: AssertionError
+_____ test_merge_preflights_summary_before_replacing_output[file_parent] ______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-eizvh9v1/pytest-of-Ben/pytest-0/test_merge_preflights_summary_1')
+invalid = 'file_parent'
+
+    @pytest.mark.parametrize("invalid", ["directory", "file_parent", "symlink", "hardlink", "nested_output"])
+    def test_merge_preflights_summary_before_replacing_output(tmp_path, invalid):
+        source = _partition(tmp_path / "source.jsonl")
+        output = tmp_path / "merged.jsonl"
+        summary = tmp_path / "summary.json"
+        if invalid != "nested_output":
+            output.write_bytes(b"previous output")
+        if invalid == "directory":
+            summary.mkdir()
+        elif invalid == "file_parent":
+            (tmp_path / "blocked").write_bytes(b"retained parent")
+            summary = tmp_path / "blocked/summary.json"
+        elif invalid in {"symlink", "hardlink"}:
+            retained = tmp_path / "retained.json"
+            retained.write_bytes(b"retained destination")
+            if invalid == "symlink":
+                summary.symlink_to(retained)
+            else:
+                os.link(retained, summary)
+        else:
+            summary = output / "summary.json"
+        before = {p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
+        with pytest.raises((ValueError, OSError)):
+            merge([source], output, summary)
+>       assert {p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()} == before
+E       assert {WindowsPath(...h": "a"}\r\n'} == {WindowsPath(...h": "a"}\r\n'}
+E         
+E         Omitting 2 identical items, use -vv to show
+E         Differing items:
+E         {WindowsPath('merged.jsonl'): b'{"id":"a","path":"a","source_tree":"source"}\n'} != {WindowsPath('merged.jsonl'): b'previous output'}
+E         Use -v to get more diff
+
+tests\test_inventory_merge_preservation.py:98: AssertionError
+_______ test_merge_preflights_summary_before_replacing_output[symlink] ________
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-eizvh9v1/pytest-of-Ben/pytest-0/test_merge_preflights_summary_2')
+invalid = 'symlink'
+
+    @pytest.mark.parametrize("invalid", ["directory", "file_parent", "symlink", "hardlink", "nested_output"])
+    def test_merge_preflights_summary_before_replacing_output(tmp_path, invalid):
+        source = _partition(tmp_path / "source.jsonl")
+        output = tmp_path / "merged.jsonl"
+        summary = tmp_path / "summary.json"
+        if invalid != "nested_output":
+            output.write_bytes(b"previous output")
+        if invalid == "directory":
+            summary.mkdir()
+        elif invalid == "file_parent":
+            (tmp_path / "blocked").write_bytes(b"retained parent")
+            summary = tmp_path / "blocked/summary.json"
+        elif invalid in {"symlink", "hardlink"}:
+            retained = tmp_path / "retained.json"
+            retained.write_bytes(b"retained destination")
+            if invalid == "symlink":
+                summary.symlink_to(retained)
+            else:
+                os.link(retained, summary)
+        else:
+            summary = output / "summary.json"
+        before = {p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
+        with pytest.raises((ValueError, OSError)):
+            merge([source], output, summary)
+>       assert {p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()} == before
+E       assert {WindowsPath(... destination'} == {WindowsPath(... destination'}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {WindowsPath('merged.jsonl'): b'{"id":"a","path":"a","source_tree":"source"}\n'} != {WindowsPath('merged.jsonl'): b'previous output'}
+E         Use -v to get more diff
+
+tests\test_inventory_merge_preservation.py:98: AssertionError
+_______ test_merge_preflights_summary_before_replacing_output[hardlink] _______
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-eizvh9v1/pytest-of-Ben/pytest-0/test_merge_preflights_summary_3')
+invalid = 'hardlink'
+
+    @pytest.mark.parametrize("invalid", ["directory", "file_parent", "symlink", "hardlink", "nested_output"])
+    def test_merge_preflights_summary_before_replacing_output(tmp_path, invalid):
+        source = _partition(tmp_path / "source.jsonl")
+        output = tmp_path / "merged.jsonl"
+        summary = tmp_path / "summary.json"
+        if invalid != "nested_output":
+            output.write_bytes(b"previous output")
+        if invalid == "directory":
+            summary.mkdir()
+        elif invalid == "file_parent":
+            (tmp_path / "blocked").write_bytes(b"retained parent")
+            summary = tmp_path / "blocked/summary.json"
+        elif invalid in {"symlink", "hardlink"}:
+            retained = tmp_path / "retained.json"
+            retained.write_bytes(b"retained destination")
+            if invalid == "symlink":
+                summary.symlink_to(retained)
+            else:
+                os.link(retained, summary)
+        else:
+            summary = output / "summary.json"
+        before = {p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
+        with pytest.raises((ValueError, OSError)):
+            merge([source], output, summary)
+>       assert {p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()} == before
+E       assert {WindowsPath(... destination'} == {WindowsPath(... destination'}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {WindowsPath('merged.jsonl'): b'{"id":"a","path":"a","source_tree":"source"}\n'} != {WindowsPath('merged.jsonl'): b'previous output'}
+E         Use -v to get more diff
+
+tests\test_inventory_merge_preservation.py:98: AssertionError
+____ test_merge_preflights_summary_before_replacing_output[nested_output] _____
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-session8-owned/pacifyx-eizvh9v1/pytest-of-Ben/pytest-0/test_merge_preflights_summary_4')
+invalid = 'nested_output'
+
+    @pytest.mark.parametrize("invalid", ["directory", "file_parent", "symlink", "hardlink", "nested_output"])
+    def test_merge_preflights_summary_before_replacing_output(tmp_path, invalid):
+        source = _partition(tmp_path / "source.jsonl")
+        output = tmp_path / "merged.jsonl"
+        summary = tmp_path / "summary.json"
+        if invalid != "nested_output":
+            output.write_bytes(b"previous output")
+        if invalid == "directory":
+            summary.mkdir()
+        elif invalid == "file_parent":
+            (tmp_path / "blocked").write_bytes(b"retained parent")
+            summary = tmp_path / "blocked/summary.json"
+        elif invalid in {"symlink", "hardlink"}:
+            retained = tmp_path / "retained.json"
+            retained.write_bytes(b"retained destination")
+            if invalid == "symlink":
+                summary.symlink_to(retained)
+            else:
+                os.link(retained, summary)
+        else:
+            summary = output / "summary.json"
+        before = {p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
+        with pytest.raises((ValueError, OSError)):
+            merge([source], output, summary)
+>       assert {p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()} == before
+E       assert {WindowsPath(...h": "a"}\r\n'} == {WindowsPath(...h": "a"}\r\n'}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Left contains 1 more item:
+E         {WindowsPath('merged.jsonl'): b'{"id":"a","path":"a","source_tree":"source"}\n'}
+E         Use -v to get more diff
+
+tests\test_inventory_merge_preservation.py:98: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_inventory_merge_preservation.py::test_merge_preflights_summary_before_replacing_output[directory]
+FAILED tests/test_inventory_merge_preservation.py::test_merge_preflights_summary_before_replacing_output[file_parent]
+FAILED tests/test_inventory_merge_preservation.py::test_merge_preflights_summary_before_replacing_output[symlink]
+FAILED tests/test_inventory_merge_preservation.py::test_merge_preflights_summary_before_replacing_output[hardlink]
+FAILED tests/test_inventory_merge_preservation.py::test_merge_preflights_summary_before_replacing_output[nested_output]
+5 failed, 10 deselected in 0.26s
+

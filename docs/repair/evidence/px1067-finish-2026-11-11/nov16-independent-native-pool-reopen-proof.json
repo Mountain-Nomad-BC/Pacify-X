@@ -1,0 +1,20 @@
+{
+  "kind": "independent-native-factory-reopen-bug-confirmation",
+  "admission": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036748",
+  "checkpoint": "gap-event:PX-OPERATIONAL-GAPS-20260816:000000036749",
+  "exit_code": 1,
+  "tree_closed": true,
+  "receipt": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\review-native-pool-reopen-receipts\\process-a7702a74cc4b47b4860d4444b85a3c20.json",
+  "workspace": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-dj23obyj",
+  "resource_ledger": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\review-native-pool-reopen-resources.json",
+  "source": "C:\\Users\\Ben\\AppData\\Local\\Temp\\Pacify-X-finish-20261111\\pacifyx-dj23obyj\\test_native_pool_reopen.py",
+  "source_sha256": "77ffffdbbec9fc1ce37799ba1816172758574afdb6b6bb2e5147b784ea2cad13",
+  "log_sha256": "a4472485ebb32ca15dfd59dbff254ebecd783dda6a3a81d3ddb84860ed6cf116",
+  "production_source_sha256": {
+    "runtime/local_model_runtime.py": "12de4854ba69e6b7c4e00a6af7a74e8bbfaa8e47356389df784cd484c45f7c6c",
+    "runtime/model_pool.py": "e1838bb17711600d743ec35e118dcfbfed51d4e2105f35c2c6c58fbc7f65a581",
+    "runtime/model_profile.py": "ab104c9c56d2edaa115525d5f956f5190b7ddb9c999d0075f32b1c0a518039d7",
+    "tests/test_model_pool.py": "4d7257d77763b307c9c202bb7f606359f076b0cea58c87294b498c8886fb8dbc"
+  },
+  "limits": "Synthetic plan/status/HTTP injection; genuine native factory, typed validated profiles, model callbacks/parser/pool. Separate native runtime objects; no real process restart/model/router/network."
+}

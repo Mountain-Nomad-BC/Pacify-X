@@ -1,0 +1,46 @@
+{
+  "producer": "runtime/verification_inputs.py",
+  "current_sha256": "baaad2c39a9aa914c24b084e45503659bda79228b7a7c53334fdcc83dd8ba929",
+  "review_status": "NOT_REVIEWED",
+  "approval_created": false,
+  "historical_authority": {
+    "classification": "leased",
+    "reason": "canonical_lease_intent_owner",
+    "sha256": "44b31218c8c1ab424cfd5ca677cd9c41972910c60706a6a27e705e25e88dafe2"
+  },
+  "imports": [
+    "from .archive_io import reject_path_links",
+    "from .input_files import check_deadline, directory_root, read_file_image, relative_source_path",
+    "from .json_io import decode_json_object",
+    "from .project_revision_succession import current_revision_root, ACTIVE_REVISION_PATH",
+    "from .test_runner import validate_timeout",
+    "from __future__ import annotations",
+    "from concurrent.futures import ThreadPoolExecutor",
+    "from pathlib import Path",
+    "import ast",
+    "import fnmatch",
+    "import hashlib",
+    "import json",
+    "import math",
+    "import os",
+    "import stat",
+    "import sys"
+  ],
+  "candidate_calls": [
+    {
+      "line": 100,
+      "expression": "value.replace(\"\\\\\", \"/\")",
+      "classification": "syntax candidate only; reviewer must resolve receiver, mode, destination and delegated effects"
+    }
+  ],
+  "existing_predicate_evidence": null,
+  "required_review": [
+    "Read complete source and called mutation helpers; do not equate imports with delegation.",
+    "Account for every durable/temp/reclamation effect and negative/error path.",
+    "Establish destination authority independently of the writer.",
+    "Record reviewer identity, decision, exact source/helper hashes and evidence before any pin activation."
+  ],
+  "package": "fresh-pins/runtime__verification_inputs",
+  "baseline_status": "Reviewed bytes reported unreachable by pass 5; fresh complete review required. HEAD is not substituted as reviewed evidence.",
+  "in_retained_unresolved_set": true
+}

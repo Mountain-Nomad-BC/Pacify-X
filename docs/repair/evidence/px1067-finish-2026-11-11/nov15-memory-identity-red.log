@@ -1,0 +1,869 @@
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+_ test_governed_preview_and_execution_resolve_all_brokers_and_cleanup[actor-mismatch-False] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-9va1ug86/pytest-of-Ben/pytest-0/test_governed_preview_and_exec0')
+with_group = False, memory_case = 'actor-mismatch'
+
+    @pytest.mark.parametrize("with_group", [False, True])
+    @pytest.mark.parametrize("memory_case", ["current", "missing-owner", "stale-source", "stale-dependencies", "forged-records", "actor-mismatch", "subject-mismatch"])
+    def test_governed_preview_and_execution_resolve_all_brokers_and_cleanup(tmp_path, with_group, memory_case):
+        now = datetime.now(timezone.utc)
+        workload = WorkloadProfile(
+            WorkloadKind.TEXT_ANALYSIS,
+            5,
+            1024,
+            False,
+            operation_id="agent-governed",
+        )
+        hardware = HardwareProfile(
+            False,
+            None,
+            None,
+            None,
+            0,
+            0,
+            16 * 1024**3,
+            "windows",
+            8,
+            4,
+            False,
+            (),
+            (),
+            cuda_executor_available=False,
+        )
+        benchmark = BenchmarkEvidence(
+            workload.operation_id,
+            hardware.fingerprint,
+            2.0,
+            1.0,
+            True,
+            0,
+            now.isoformat(),
+            workload_fingerprint=workload.fingerprint,
+        )
+        plan = _plan(tmp_path, benchmark.revision)
+        current_generation = None
+        if with_group:
+            from runtime.model_attachment import model_attachment_from_dict
+            from runtime.model_execution_group import BranchAssignment, RoleWorkContract, IndependenceContract, ModelExecutionGroup
+            from runtime.model_group_preparation import context_for_branch, context_sha256, prepare_model_group
+            from runtime.semantic_integration_types import FusedQueryResult
+            from runtime.context_generation import ALL_COMPONENTS, context_vector
+            from dataclasses import replace
+            primary = model_attachment_from_dict(plan.model_attachment)
+            members, exact, retrievals = [], {}, {}
+            for i, model in enumerate((primary.model_id, "fixture:model-1", "fixture:model-2")):
+                branch = BranchAssignment(model, "proposal", work_contract=RoleWorkContract("answer", "a" * 64),
+                    independence_contract=IndependenceContract(), agent_generation_id=f"fixture-generation-{i}")
+                retrieval = FusedQueryResult("review bounded evidence", "project:demo", (), {}, 0,
+                    "fixture:retrieval", "b" * 64)
+                context = context_for_branch(retrieval, branch)
+                branch = replace(branch, work_contract=RoleWorkContract("answer", context_sha256(context)))
+                members.append(branch)
+                retrievals[model] = retrieval
+                exact[model] = primary if i == 0 else build_model_attachment(tmp_path,
+                    model_id=model, model_revision="fixture-exact", artifact_sha256="e" * 64,
+                    runtime="provider-gateway", context_tokens=4096, modalities=("text",), supports_tools=False,
+                    privacy="local", authority_class="contained", benchmark_revision=benchmark.revision,
+                    hardware_requirements={"memory": "1GiB"})
+            group = ModelExecutionGroup("fixture-group", "execution", "human:owner", tuple(members), quorum="majority")
+            preparation = prepare_model_group(group, exact, retrievals, root=tmp_path)
+            current_generation = context_vector("project:demo", "scope", {**dict.fromkeys(ALL_COMPONENTS, "test-fixture-only"),
+                "source_revision": "source-1", "model_execution_group_revision": group.group_sha256,
+                "model_contract_set_revision": group.contract_set_sha256})
+            route = route_task("review bounded evidence", {"skills": (CapabilitySummary("review", "review bounded evidence"),)})
+            plan = compile_task_execution_plan(route, project_id="project:demo", source_revision="source-1",
+                projection_revisions={"semantic": "revision"}, effect_budget=("read",), authority_bindings=("binding:agent-search",),
+                model_attachment=primary.as_dict(), model_ranking_receipt=plan.model_ranking_receipt,
+                model_execution_group=group, model_group_preparation=preparation, context_generation=current_generation,
+                created_utc="2026-10-04T00:00:00Z")
+        plan_dict = plan.as_dict()
+        placement = route_hardware(
+            plan_dict,
+            workload=workload,
+            hardware=hardware,
+            benchmark=benchmark,
+            project_root=tmp_path,
+            model_id="fixture:model-2" if with_group else None,
+        )
+    
+        body = "Use only brokered context and Studio-admitted effects.\n"
+        spec, binding, grant = _agent(body)
+        vault = MemoryVault(tmp_path / 'canonical-memory', workspace_id='workspace', project_id=spec.project_id)
+        controller = AgentRuntimeController(tmp_path, **({} if memory_case == 'missing-owner' else {'memory_vault': vault}))
+        controller.create_candidate(spec, body)
+        assert controller.test_candidate(spec)["passed"] is True
+        controller.register_authority([binding], [grant])
+        admission = controller.admit(spec)
+        receiver_revision = str(admission["agent_revision_sha256"])
+    
+        memory_plan = build_memory_query_plan(
+            project_id=spec.project_id,
+            subject_id=plan.plan_id,
+            actor_id=spec.owner,
+            agent_id=spec.agent_id,
+            binding_ids=spec.memory_binding_ids,
+            memory_classes=("decision",),
+            tiers=("L1",),
+            max_items=2,
+            max_bytes=4096,
+            max_tokens=1024,
+            trust_floor=0.8,
+            max_age_seconds=3600,
+            conflict_policy="quarantine",
+            provenance_required=True,
+            writeback_policy="deny",
+            source_revision="source-1",
+            dependency_revisions={"memory": "revision-1"},
+        )
+        record = MemoryRecord(
+            memory_id="memory:one",
+            workspace_id="workspace",
+            project_id=spec.project_id,
+            owner_id=spec.owner,
+            session_id="session",
+            lease_id="lease",
+            title="Decision",
+            memory_type="decision",
+            summary="Use bounded proof",
+            source_artifact="evidence.json",
+            source_sha256="a" * 64,
+            evidence_locator="evidence:one",
+            epistemic_status="observation",
+            confidence=0.9,
+            confidence_method="direct",
+            classification="internal",
+            acl=("project", spec.owner, "foreign-actor"),
+            observed_at=now,
+            effective_at=now,
+            certification_status="certified",
+            retrieval_enabled=True,
+            layer="L1",
+            visibility="project",
+            priority=80,
+        )
+        if memory_case != 'missing-owner':
+            vault.append(record)
+            revisions = vault.query_revisions()
+            parameters = memory_plan.as_dict()
+            for key in ('schema_version', 'plan_id', 'plan_sha256'):
+                parameters.pop(key)
+            parameters['source_revision'] = 'stale-source' if memory_case == 'stale-source' else revisions['source_revision']
+            parameters['dependency_revisions'] = {'memory': 'stale'} if memory_case == 'stale-dependencies' else revisions['dependency_revisions']
+            if memory_case == 'actor-mismatch':
+                parameters['actor_id'] = 'foreign-actor'
+            if memory_case == 'subject-mismatch':
+                parameters['subject_id'] = 'foreign-task'
+            memory_plan = build_memory_query_plan(**parameters)
+        if memory_case == 'forged-records':
+            from dataclasses import replace
+            record = replace(record, summary='unverified substituted content')
+        packet = create_handoff_packet(
+            project_id=spec.project_id,
+            task_plan_id=plan.plan_id,
+            task_plan_revision=plan.plan_sha256,
+            run_id="prior-run",
+            sender_agent_id="agent:prior",
+            sender_revision="c" * 64,
+            receiver_agent_id=spec.agent_id,
+            receiver_revision=receiver_revision,
+            evidence=({"ref": "evidence:one", "sha256": "a" * 64, "revision": "r1"},),
+            hypotheses=("bounded",),
+            open_questions=(),
+            authority=("read",),
+            sender_authority=("read",),
+            budgets={"tool_calls": 1},
+            memory_query_plan_sha256=memory_plan.plan_sha256,
+            created_utc=now.isoformat(),
+            expires_utc=(now + timedelta(hours=1)).isoformat(),
+        )
+        ack = acknowledge_handoff(
+            packet,
+            decision="accept",
+            reason="verified",
+            receiver_agent_id=spec.agent_id,
+            receiver_revision=receiver_revision,
+            acknowledged_utc=now.isoformat(),
+        )
+        validation = {
+            "expected_project_id": spec.project_id,
+            "receiver_agent_id": spec.agent_id,
+            "receiver_revision": receiver_revision,
+            "current_evidence_revisions": {"evidence:one": "r1"},
+            "now_utc": now.isoformat(),
+        }
+        handoff = {
+            "packet": packet,
+            "acknowledgment": ack,
+            "validation_context": validation,
+        }
+    
+        assert controller.preview(spec)["eligible"] is False
+        preview = controller.preview_governed(
+            spec,
+            task_plan=plan_dict,
+            placement=placement,
+            memory_query_plan=memory_plan,
+            memory_records=(record,),
+            handoff_inputs=(handoff,),
+            memory_now_utc=now,
+            current_context_generation=current_generation,
+        )
+        if memory_case != 'current':
+>           assert preview['eligible'] is False
+E           assert True is False
+
+tests\test_agent_governed_integration.py:357: AssertionError
+_ test_governed_preview_and_execution_resolve_all_brokers_and_cleanup[actor-mismatch-True] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-9va1ug86/pytest-of-Ben/pytest-0/test_governed_preview_and_exec1')
+with_group = True, memory_case = 'actor-mismatch'
+
+    @pytest.mark.parametrize("with_group", [False, True])
+    @pytest.mark.parametrize("memory_case", ["current", "missing-owner", "stale-source", "stale-dependencies", "forged-records", "actor-mismatch", "subject-mismatch"])
+    def test_governed_preview_and_execution_resolve_all_brokers_and_cleanup(tmp_path, with_group, memory_case):
+        now = datetime.now(timezone.utc)
+        workload = WorkloadProfile(
+            WorkloadKind.TEXT_ANALYSIS,
+            5,
+            1024,
+            False,
+            operation_id="agent-governed",
+        )
+        hardware = HardwareProfile(
+            False,
+            None,
+            None,
+            None,
+            0,
+            0,
+            16 * 1024**3,
+            "windows",
+            8,
+            4,
+            False,
+            (),
+            (),
+            cuda_executor_available=False,
+        )
+        benchmark = BenchmarkEvidence(
+            workload.operation_id,
+            hardware.fingerprint,
+            2.0,
+            1.0,
+            True,
+            0,
+            now.isoformat(),
+            workload_fingerprint=workload.fingerprint,
+        )
+        plan = _plan(tmp_path, benchmark.revision)
+        current_generation = None
+        if with_group:
+            from runtime.model_attachment import model_attachment_from_dict
+            from runtime.model_execution_group import BranchAssignment, RoleWorkContract, IndependenceContract, ModelExecutionGroup
+            from runtime.model_group_preparation import context_for_branch, context_sha256, prepare_model_group
+            from runtime.semantic_integration_types import FusedQueryResult
+            from runtime.context_generation import ALL_COMPONENTS, context_vector
+            from dataclasses import replace
+            primary = model_attachment_from_dict(plan.model_attachment)
+            members, exact, retrievals = [], {}, {}
+            for i, model in enumerate((primary.model_id, "fixture:model-1", "fixture:model-2")):
+                branch = BranchAssignment(model, "proposal", work_contract=RoleWorkContract("answer", "a" * 64),
+                    independence_contract=IndependenceContract(), agent_generation_id=f"fixture-generation-{i}")
+                retrieval = FusedQueryResult("review bounded evidence", "project:demo", (), {}, 0,
+                    "fixture:retrieval", "b" * 64)
+                context = context_for_branch(retrieval, branch)
+                branch = replace(branch, work_contract=RoleWorkContract("answer", context_sha256(context)))
+                members.append(branch)
+                retrievals[model] = retrieval
+                exact[model] = primary if i == 0 else build_model_attachment(tmp_path,
+                    model_id=model, model_revision="fixture-exact", artifact_sha256="e" * 64,
+                    runtime="provider-gateway", context_tokens=4096, modalities=("text",), supports_tools=False,
+                    privacy="local", authority_class="contained", benchmark_revision=benchmark.revision,
+                    hardware_requirements={"memory": "1GiB"})
+            group = ModelExecutionGroup("fixture-group", "execution", "human:owner", tuple(members), quorum="majority")
+            preparation = prepare_model_group(group, exact, retrievals, root=tmp_path)
+            current_generation = context_vector("project:demo", "scope", {**dict.fromkeys(ALL_COMPONENTS, "test-fixture-only"),
+                "source_revision": "source-1", "model_execution_group_revision": group.group_sha256,
+                "model_contract_set_revision": group.contract_set_sha256})
+            route = route_task("review bounded evidence", {"skills": (CapabilitySummary("review", "review bounded evidence"),)})
+            plan = compile_task_execution_plan(route, project_id="project:demo", source_revision="source-1",
+                projection_revisions={"semantic": "revision"}, effect_budget=("read",), authority_bindings=("binding:agent-search",),
+                model_attachment=primary.as_dict(), model_ranking_receipt=plan.model_ranking_receipt,
+                model_execution_group=group, model_group_preparation=preparation, context_generation=current_generation,
+                created_utc="2026-10-04T00:00:00Z")
+        plan_dict = plan.as_dict()
+        placement = route_hardware(
+            plan_dict,
+            workload=workload,
+            hardware=hardware,
+            benchmark=benchmark,
+            project_root=tmp_path,
+            model_id="fixture:model-2" if with_group else None,
+        )
+    
+        body = "Use only brokered context and Studio-admitted effects.\n"
+        spec, binding, grant = _agent(body)
+        vault = MemoryVault(tmp_path / 'canonical-memory', workspace_id='workspace', project_id=spec.project_id)
+        controller = AgentRuntimeController(tmp_path, **({} if memory_case == 'missing-owner' else {'memory_vault': vault}))
+        controller.create_candidate(spec, body)
+        assert controller.test_candidate(spec)["passed"] is True
+        controller.register_authority([binding], [grant])
+        admission = controller.admit(spec)
+        receiver_revision = str(admission["agent_revision_sha256"])
+    
+        memory_plan = build_memory_query_plan(
+            project_id=spec.project_id,
+            subject_id=plan.plan_id,
+            actor_id=spec.owner,
+            agent_id=spec.agent_id,
+            binding_ids=spec.memory_binding_ids,
+            memory_classes=("decision",),
+            tiers=("L1",),
+            max_items=2,
+            max_bytes=4096,
+            max_tokens=1024,
+            trust_floor=0.8,
+            max_age_seconds=3600,
+            conflict_policy="quarantine",
+            provenance_required=True,
+            writeback_policy="deny",
+            source_revision="source-1",
+            dependency_revisions={"memory": "revision-1"},
+        )
+        record = MemoryRecord(
+            memory_id="memory:one",
+            workspace_id="workspace",
+            project_id=spec.project_id,
+            owner_id=spec.owner,
+            session_id="session",
+            lease_id="lease",
+            title="Decision",
+            memory_type="decision",
+            summary="Use bounded proof",
+            source_artifact="evidence.json",
+            source_sha256="a" * 64,
+            evidence_locator="evidence:one",
+            epistemic_status="observation",
+            confidence=0.9,
+            confidence_method="direct",
+            classification="internal",
+            acl=("project", spec.owner, "foreign-actor"),
+            observed_at=now,
+            effective_at=now,
+            certification_status="certified",
+            retrieval_enabled=True,
+            layer="L1",
+            visibility="project",
+            priority=80,
+        )
+        if memory_case != 'missing-owner':
+            vault.append(record)
+            revisions = vault.query_revisions()
+            parameters = memory_plan.as_dict()
+            for key in ('schema_version', 'plan_id', 'plan_sha256'):
+                parameters.pop(key)
+            parameters['source_revision'] = 'stale-source' if memory_case == 'stale-source' else revisions['source_revision']
+            parameters['dependency_revisions'] = {'memory': 'stale'} if memory_case == 'stale-dependencies' else revisions['dependency_revisions']
+            if memory_case == 'actor-mismatch':
+                parameters['actor_id'] = 'foreign-actor'
+            if memory_case == 'subject-mismatch':
+                parameters['subject_id'] = 'foreign-task'
+            memory_plan = build_memory_query_plan(**parameters)
+        if memory_case == 'forged-records':
+            from dataclasses import replace
+            record = replace(record, summary='unverified substituted content')
+        packet = create_handoff_packet(
+            project_id=spec.project_id,
+            task_plan_id=plan.plan_id,
+            task_plan_revision=plan.plan_sha256,
+            run_id="prior-run",
+            sender_agent_id="agent:prior",
+            sender_revision="c" * 64,
+            receiver_agent_id=spec.agent_id,
+            receiver_revision=receiver_revision,
+            evidence=({"ref": "evidence:one", "sha256": "a" * 64, "revision": "r1"},),
+            hypotheses=("bounded",),
+            open_questions=(),
+            authority=("read",),
+            sender_authority=("read",),
+            budgets={"tool_calls": 1},
+            memory_query_plan_sha256=memory_plan.plan_sha256,
+            created_utc=now.isoformat(),
+            expires_utc=(now + timedelta(hours=1)).isoformat(),
+        )
+        ack = acknowledge_handoff(
+            packet,
+            decision="accept",
+            reason="verified",
+            receiver_agent_id=spec.agent_id,
+            receiver_revision=receiver_revision,
+            acknowledged_utc=now.isoformat(),
+        )
+        validation = {
+            "expected_project_id": spec.project_id,
+            "receiver_agent_id": spec.agent_id,
+            "receiver_revision": receiver_revision,
+            "current_evidence_revisions": {"evidence:one": "r1"},
+            "now_utc": now.isoformat(),
+        }
+        handoff = {
+            "packet": packet,
+            "acknowledgment": ack,
+            "validation_context": validation,
+        }
+    
+        assert controller.preview(spec)["eligible"] is False
+        preview = controller.preview_governed(
+            spec,
+            task_plan=plan_dict,
+            placement=placement,
+            memory_query_plan=memory_plan,
+            memory_records=(record,),
+            handoff_inputs=(handoff,),
+            memory_now_utc=now,
+            current_context_generation=current_generation,
+        )
+        if memory_case != 'current':
+>           assert preview['eligible'] is False
+E           assert True is False
+
+tests\test_agent_governed_integration.py:357: AssertionError
+_ test_governed_preview_and_execution_resolve_all_brokers_and_cleanup[subject-mismatch-False] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-9va1ug86/pytest-of-Ben/pytest-0/test_governed_preview_and_exec2')
+with_group = False, memory_case = 'subject-mismatch'
+
+    @pytest.mark.parametrize("with_group", [False, True])
+    @pytest.mark.parametrize("memory_case", ["current", "missing-owner", "stale-source", "stale-dependencies", "forged-records", "actor-mismatch", "subject-mismatch"])
+    def test_governed_preview_and_execution_resolve_all_brokers_and_cleanup(tmp_path, with_group, memory_case):
+        now = datetime.now(timezone.utc)
+        workload = WorkloadProfile(
+            WorkloadKind.TEXT_ANALYSIS,
+            5,
+            1024,
+            False,
+            operation_id="agent-governed",
+        )
+        hardware = HardwareProfile(
+            False,
+            None,
+            None,
+            None,
+            0,
+            0,
+            16 * 1024**3,
+            "windows",
+            8,
+            4,
+            False,
+            (),
+            (),
+            cuda_executor_available=False,
+        )
+        benchmark = BenchmarkEvidence(
+            workload.operation_id,
+            hardware.fingerprint,
+            2.0,
+            1.0,
+            True,
+            0,
+            now.isoformat(),
+            workload_fingerprint=workload.fingerprint,
+        )
+        plan = _plan(tmp_path, benchmark.revision)
+        current_generation = None
+        if with_group:
+            from runtime.model_attachment import model_attachment_from_dict
+            from runtime.model_execution_group import BranchAssignment, RoleWorkContract, IndependenceContract, ModelExecutionGroup
+            from runtime.model_group_preparation import context_for_branch, context_sha256, prepare_model_group
+            from runtime.semantic_integration_types import FusedQueryResult
+            from runtime.context_generation import ALL_COMPONENTS, context_vector
+            from dataclasses import replace
+            primary = model_attachment_from_dict(plan.model_attachment)
+            members, exact, retrievals = [], {}, {}
+            for i, model in enumerate((primary.model_id, "fixture:model-1", "fixture:model-2")):
+                branch = BranchAssignment(model, "proposal", work_contract=RoleWorkContract("answer", "a" * 64),
+                    independence_contract=IndependenceContract(), agent_generation_id=f"fixture-generation-{i}")
+                retrieval = FusedQueryResult("review bounded evidence", "project:demo", (), {}, 0,
+                    "fixture:retrieval", "b" * 64)
+                context = context_for_branch(retrieval, branch)
+                branch = replace(branch, work_contract=RoleWorkContract("answer", context_sha256(context)))
+                members.append(branch)
+                retrievals[model] = retrieval
+                exact[model] = primary if i == 0 else build_model_attachment(tmp_path,
+                    model_id=model, model_revision="fixture-exact", artifact_sha256="e" * 64,
+                    runtime="provider-gateway", context_tokens=4096, modalities=("text",), supports_tools=False,
+                    privacy="local", authority_class="contained", benchmark_revision=benchmark.revision,
+                    hardware_requirements={"memory": "1GiB"})
+            group = ModelExecutionGroup("fixture-group", "execution", "human:owner", tuple(members), quorum="majority")
+            preparation = prepare_model_group(group, exact, retrievals, root=tmp_path)
+            current_generation = context_vector("project:demo", "scope", {**dict.fromkeys(ALL_COMPONENTS, "test-fixture-only"),
+                "source_revision": "source-1", "model_execution_group_revision": group.group_sha256,
+                "model_contract_set_revision": group.contract_set_sha256})
+            route = route_task("review bounded evidence", {"skills": (CapabilitySummary("review", "review bounded evidence"),)})
+            plan = compile_task_execution_plan(route, project_id="project:demo", source_revision="source-1",
+                projection_revisions={"semantic": "revision"}, effect_budget=("read",), authority_bindings=("binding:agent-search",),
+                model_attachment=primary.as_dict(), model_ranking_receipt=plan.model_ranking_receipt,
+                model_execution_group=group, model_group_preparation=preparation, context_generation=current_generation,
+                created_utc="2026-10-04T00:00:00Z")
+        plan_dict = plan.as_dict()
+        placement = route_hardware(
+            plan_dict,
+            workload=workload,
+            hardware=hardware,
+            benchmark=benchmark,
+            project_root=tmp_path,
+            model_id="fixture:model-2" if with_group else None,
+        )
+    
+        body = "Use only brokered context and Studio-admitted effects.\n"
+        spec, binding, grant = _agent(body)
+        vault = MemoryVault(tmp_path / 'canonical-memory', workspace_id='workspace', project_id=spec.project_id)
+        controller = AgentRuntimeController(tmp_path, **({} if memory_case == 'missing-owner' else {'memory_vault': vault}))
+        controller.create_candidate(spec, body)
+        assert controller.test_candidate(spec)["passed"] is True
+        controller.register_authority([binding], [grant])
+        admission = controller.admit(spec)
+        receiver_revision = str(admission["agent_revision_sha256"])
+    
+        memory_plan = build_memory_query_plan(
+            project_id=spec.project_id,
+            subject_id=plan.plan_id,
+            actor_id=spec.owner,
+            agent_id=spec.agent_id,
+            binding_ids=spec.memory_binding_ids,
+            memory_classes=("decision",),
+            tiers=("L1",),
+            max_items=2,
+            max_bytes=4096,
+            max_tokens=1024,
+            trust_floor=0.8,
+            max_age_seconds=3600,
+            conflict_policy="quarantine",
+            provenance_required=True,
+            writeback_policy="deny",
+            source_revision="source-1",
+            dependency_revisions={"memory": "revision-1"},
+        )
+        record = MemoryRecord(
+            memory_id="memory:one",
+            workspace_id="workspace",
+            project_id=spec.project_id,
+            owner_id=spec.owner,
+            session_id="session",
+            lease_id="lease",
+            title="Decision",
+            memory_type="decision",
+            summary="Use bounded proof",
+            source_artifact="evidence.json",
+            source_sha256="a" * 64,
+            evidence_locator="evidence:one",
+            epistemic_status="observation",
+            confidence=0.9,
+            confidence_method="direct",
+            classification="internal",
+            acl=("project", spec.owner, "foreign-actor"),
+            observed_at=now,
+            effective_at=now,
+            certification_status="certified",
+            retrieval_enabled=True,
+            layer="L1",
+            visibility="project",
+            priority=80,
+        )
+        if memory_case != 'missing-owner':
+            vault.append(record)
+            revisions = vault.query_revisions()
+            parameters = memory_plan.as_dict()
+            for key in ('schema_version', 'plan_id', 'plan_sha256'):
+                parameters.pop(key)
+            parameters['source_revision'] = 'stale-source' if memory_case == 'stale-source' else revisions['source_revision']
+            parameters['dependency_revisions'] = {'memory': 'stale'} if memory_case == 'stale-dependencies' else revisions['dependency_revisions']
+            if memory_case == 'actor-mismatch':
+                parameters['actor_id'] = 'foreign-actor'
+            if memory_case == 'subject-mismatch':
+                parameters['subject_id'] = 'foreign-task'
+            memory_plan = build_memory_query_plan(**parameters)
+        if memory_case == 'forged-records':
+            from dataclasses import replace
+            record = replace(record, summary='unverified substituted content')
+        packet = create_handoff_packet(
+            project_id=spec.project_id,
+            task_plan_id=plan.plan_id,
+            task_plan_revision=plan.plan_sha256,
+            run_id="prior-run",
+            sender_agent_id="agent:prior",
+            sender_revision="c" * 64,
+            receiver_agent_id=spec.agent_id,
+            receiver_revision=receiver_revision,
+            evidence=({"ref": "evidence:one", "sha256": "a" * 64, "revision": "r1"},),
+            hypotheses=("bounded",),
+            open_questions=(),
+            authority=("read",),
+            sender_authority=("read",),
+            budgets={"tool_calls": 1},
+            memory_query_plan_sha256=memory_plan.plan_sha256,
+            created_utc=now.isoformat(),
+            expires_utc=(now + timedelta(hours=1)).isoformat(),
+        )
+        ack = acknowledge_handoff(
+            packet,
+            decision="accept",
+            reason="verified",
+            receiver_agent_id=spec.agent_id,
+            receiver_revision=receiver_revision,
+            acknowledged_utc=now.isoformat(),
+        )
+        validation = {
+            "expected_project_id": spec.project_id,
+            "receiver_agent_id": spec.agent_id,
+            "receiver_revision": receiver_revision,
+            "current_evidence_revisions": {"evidence:one": "r1"},
+            "now_utc": now.isoformat(),
+        }
+        handoff = {
+            "packet": packet,
+            "acknowledgment": ack,
+            "validation_context": validation,
+        }
+    
+        assert controller.preview(spec)["eligible"] is False
+        preview = controller.preview_governed(
+            spec,
+            task_plan=plan_dict,
+            placement=placement,
+            memory_query_plan=memory_plan,
+            memory_records=(record,),
+            handoff_inputs=(handoff,),
+            memory_now_utc=now,
+            current_context_generation=current_generation,
+        )
+        if memory_case != 'current':
+>           assert preview['eligible'] is False
+E           assert True is False
+
+tests\test_agent_governed_integration.py:357: AssertionError
+_ test_governed_preview_and_execution_resolve_all_brokers_and_cleanup[subject-mismatch-True] _
+
+tmp_path = WindowsPath('C:/Users/Ben/AppData/Local/Temp/Pacify-X-finish-20261111/pacifyx-9va1ug86/pytest-of-Ben/pytest-0/test_governed_preview_and_exec3')
+with_group = True, memory_case = 'subject-mismatch'
+
+    @pytest.mark.parametrize("with_group", [False, True])
+    @pytest.mark.parametrize("memory_case", ["current", "missing-owner", "stale-source", "stale-dependencies", "forged-records", "actor-mismatch", "subject-mismatch"])
+    def test_governed_preview_and_execution_resolve_all_brokers_and_cleanup(tmp_path, with_group, memory_case):
+        now = datetime.now(timezone.utc)
+        workload = WorkloadProfile(
+            WorkloadKind.TEXT_ANALYSIS,
+            5,
+            1024,
+            False,
+            operation_id="agent-governed",
+        )
+        hardware = HardwareProfile(
+            False,
+            None,
+            None,
+            None,
+            0,
+            0,
+            16 * 1024**3,
+            "windows",
+            8,
+            4,
+            False,
+            (),
+            (),
+            cuda_executor_available=False,
+        )
+        benchmark = BenchmarkEvidence(
+            workload.operation_id,
+            hardware.fingerprint,
+            2.0,
+            1.0,
+            True,
+            0,
+            now.isoformat(),
+            workload_fingerprint=workload.fingerprint,
+        )
+        plan = _plan(tmp_path, benchmark.revision)
+        current_generation = None
+        if with_group:
+            from runtime.model_attachment import model_attachment_from_dict
+            from runtime.model_execution_group import BranchAssignment, RoleWorkContract, IndependenceContract, ModelExecutionGroup
+            from runtime.model_group_preparation import context_for_branch, context_sha256, prepare_model_group
+            from runtime.semantic_integration_types import FusedQueryResult
+            from runtime.context_generation import ALL_COMPONENTS, context_vector
+            from dataclasses import replace
+            primary = model_attachment_from_dict(plan.model_attachment)
+            members, exact, retrievals = [], {}, {}
+            for i, model in enumerate((primary.model_id, "fixture:model-1", "fixture:model-2")):
+                branch = BranchAssignment(model, "proposal", work_contract=RoleWorkContract("answer", "a" * 64),
+                    independence_contract=IndependenceContract(), agent_generation_id=f"fixture-generation-{i}")
+                retrieval = FusedQueryResult("review bounded evidence", "project:demo", (), {}, 0,
+                    "fixture:retrieval", "b" * 64)
+                context = context_for_branch(retrieval, branch)
+                branch = replace(branch, work_contract=RoleWorkContract("answer", context_sha256(context)))
+                members.append(branch)
+                retrievals[model] = retrieval
+                exact[model] = primary if i == 0 else build_model_attachment(tmp_path,
+                    model_id=model, model_revision="fixture-exact", artifact_sha256="e" * 64,
+                    runtime="provider-gateway", context_tokens=4096, modalities=("text",), supports_tools=False,
+                    privacy="local", authority_class="contained", benchmark_revision=benchmark.revision,
+                    hardware_requirements={"memory": "1GiB"})
+            group = ModelExecutionGroup("fixture-group", "execution", "human:owner", tuple(members), quorum="majority")
+            preparation = prepare_model_group(group, exact, retrievals, root=tmp_path)
+            current_generation = context_vector("project:demo", "scope", {**dict.fromkeys(ALL_COMPONENTS, "test-fixture-only"),
+                "source_revision": "source-1", "model_execution_group_revision": group.group_sha256,
+                "model_contract_set_revision": group.contract_set_sha256})
+            route = route_task("review bounded evidence", {"skills": (CapabilitySummary("review", "review bounded evidence"),)})
+            plan = compile_task_execution_plan(route, project_id="project:demo", source_revision="source-1",
+                projection_revisions={"semantic": "revision"}, effect_budget=("read",), authority_bindings=("binding:agent-search",),
+                model_attachment=primary.as_dict(), model_ranking_receipt=plan.model_ranking_receipt,
+                model_execution_group=group, model_group_preparation=preparation, context_generation=current_generation,
+                created_utc="2026-10-04T00:00:00Z")
+        plan_dict = plan.as_dict()
+        placement = route_hardware(
+            plan_dict,
+            workload=workload,
+            hardware=hardware,
+            benchmark=benchmark,
+            project_root=tmp_path,
+            model_id="fixture:model-2" if with_group else None,
+        )
+    
+        body = "Use only brokered context and Studio-admitted effects.\n"
+        spec, binding, grant = _agent(body)
+        vault = MemoryVault(tmp_path / 'canonical-memory', workspace_id='workspace', project_id=spec.project_id)
+        controller = AgentRuntimeController(tmp_path, **({} if memory_case == 'missing-owner' else {'memory_vault': vault}))
+        controller.create_candidate(spec, body)
+        assert controller.test_candidate(spec)["passed"] is True
+        controller.register_authority([binding], [grant])
+        admission = controller.admit(spec)
+        receiver_revision = str(admission["agent_revision_sha256"])
+    
+        memory_plan = build_memory_query_plan(
+            project_id=spec.project_id,
+            subject_id=plan.plan_id,
+            actor_id=spec.owner,
+            agent_id=spec.agent_id,
+            binding_ids=spec.memory_binding_ids,
+            memory_classes=("decision",),
+            tiers=("L1",),
+            max_items=2,
+            max_bytes=4096,
+            max_tokens=1024,
+            trust_floor=0.8,
+            max_age_seconds=3600,
+            conflict_policy="quarantine",
+            provenance_required=True,
+            writeback_policy="deny",
+            source_revision="source-1",
+            dependency_revisions={"memory": "revision-1"},
+        )
+        record = MemoryRecord(
+            memory_id="memory:one",
+            workspace_id="workspace",
+            project_id=spec.project_id,
+            owner_id=spec.owner,
+            session_id="session",
+            lease_id="lease",
+            title="Decision",
+            memory_type="decision",
+            summary="Use bounded proof",
+            source_artifact="evidence.json",
+            source_sha256="a" * 64,
+            evidence_locator="evidence:one",
+            epistemic_status="observation",
+            confidence=0.9,
+            confidence_method="direct",
+            classification="internal",
+            acl=("project", spec.owner, "foreign-actor"),
+            observed_at=now,
+            effective_at=now,
+            certification_status="certified",
+            retrieval_enabled=True,
+            layer="L1",
+            visibility="project",
+            priority=80,
+        )
+        if memory_case != 'missing-owner':
+            vault.append(record)
+            revisions = vault.query_revisions()
+            parameters = memory_plan.as_dict()
+            for key in ('schema_version', 'plan_id', 'plan_sha256'):
+                parameters.pop(key)
+            parameters['source_revision'] = 'stale-source' if memory_case == 'stale-source' else revisions['source_revision']
+            parameters['dependency_revisions'] = {'memory': 'stale'} if memory_case == 'stale-dependencies' else revisions['dependency_revisions']
+            if memory_case == 'actor-mismatch':
+                parameters['actor_id'] = 'foreign-actor'
+            if memory_case == 'subject-mismatch':
+                parameters['subject_id'] = 'foreign-task'
+            memory_plan = build_memory_query_plan(**parameters)
+        if memory_case == 'forged-records':
+            from dataclasses import replace
+            record = replace(record, summary='unverified substituted content')
+        packet = create_handoff_packet(
+            project_id=spec.project_id,
+            task_plan_id=plan.plan_id,
+            task_plan_revision=plan.plan_sha256,
+            run_id="prior-run",
+            sender_agent_id="agent:prior",
+            sender_revision="c" * 64,
+            receiver_agent_id=spec.agent_id,
+            receiver_revision=receiver_revision,
+            evidence=({"ref": "evidence:one", "sha256": "a" * 64, "revision": "r1"},),
+            hypotheses=("bounded",),
+            open_questions=(),
+            authority=("read",),
+            sender_authority=("read",),
+            budgets={"tool_calls": 1},
+            memory_query_plan_sha256=memory_plan.plan_sha256,
+            created_utc=now.isoformat(),
+            expires_utc=(now + timedelta(hours=1)).isoformat(),
+        )
+        ack = acknowledge_handoff(
+            packet,
+            decision="accept",
+            reason="verified",
+            receiver_agent_id=spec.agent_id,
+            receiver_revision=receiver_revision,
+            acknowledged_utc=now.isoformat(),
+        )
+        validation = {
+            "expected_project_id": spec.project_id,
+            "receiver_agent_id": spec.agent_id,
+            "receiver_revision": receiver_revision,
+            "current_evidence_revisions": {"evidence:one": "r1"},
+            "now_utc": now.isoformat(),
+        }
+        handoff = {
+            "packet": packet,
+            "acknowledgment": ack,
+            "validation_context": validation,
+        }
+    
+        assert controller.preview(spec)["eligible"] is False
+        preview = controller.preview_governed(
+            spec,
+            task_plan=plan_dict,
+            placement=placement,
+            memory_query_plan=memory_plan,
+            memory_records=(record,),
+            handoff_inputs=(handoff,),
+            memory_now_utc=now,
+            current_context_generation=current_generation,
+        )
+        if memory_case != 'current':
+>           assert preview['eligible'] is False
+E           assert True is False
+
+tests\test_agent_governed_integration.py:357: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_agent_governed_integration.py::test_governed_preview_and_execution_resolve_all_brokers_and_cleanup[actor-mismatch-False]
+FAILED tests/test_agent_governed_integration.py::test_governed_preview_and_execution_resolve_all_brokers_and_cleanup[actor-mismatch-True]
+FAILED tests/test_agent_governed_integration.py::test_governed_preview_and_execution_resolve_all_brokers_and_cleanup[subject-mismatch-False]
+FAILED tests/test_agent_governed_integration.py::test_governed_preview_and_execution_resolve_all_brokers_and_cleanup[subject-mismatch-True]
+4 failed, 11 deselected in 2.92s
+
