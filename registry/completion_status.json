@@ -2,8 +2,8 @@
   "schema_version": "px.completion-status/1.4",
   "authority": "generated projection; current operational and instruction ledgers supersede historical audit acceptance as completion authority",
   "projection_metadata": {
-    "generated_at": "2026-12-06T00:39:20.101545Z",
-    "source_revision": "6f05479516c7edb388a7f0a842004cc946d3f65379331328062fbbc0f76d6da2",
+    "generated_at": "2026-12-08T14:35:47.004924Z",
+    "source_revision": "8e136c65f51e4cb15e53026ef9f13e9e0f2cd086a16220c33ef64f055bcd9cf2",
     "authority_level": "non-certifying-current-state-projection",
     "marker": "current_at_generation",
     "engine_identity": {
@@ -57,7 +57,7 @@
     },
     {
       "path": "registry/operational_gap_ledger.head.json",
-      "sha256": "d51484354da0e9ed95f7cd2321b5966554cf8c91283e3f095dbf026905ae0732"
+      "sha256": "bb6a63d762992cc36dd15ea7f75a633e4fd1aee73b2fb756334c2968a25f8af2"
     },
     {
       "path": "registry/current_evidence_index.json",
@@ -99,8 +99,8 @@
   "current_operational_gap_ledger": {
     "valid": true,
     "ledger_id": "PX-OPERATIONAL-GAPS-20260816",
-    "event_count": 37448,
-    "head_event_sha256": "6f05479516c7edb388a7f0a842004cc946d3f65379331328062fbbc0f76d6da2",
+    "event_count": 37649,
+    "head_event_sha256": "8e136c65f51e4cb15e53026ef9f13e9e0f2cd086a16220c33ef64f055bcd9cf2",
     "critical_high_blocker_count": 16,
     "critical_high_blocker_ids": [
       "PX-OS-087",
@@ -343,16 +343,28 @@
     ]
   },
   "current_gates": {
-    "valid": true,
-    "blocking_ids": []
+    "valid": false,
+    "blocking_ids": [
+      "group:exact-installed",
+      "group:release-audit",
+      "group:structural-adversarial",
+      "group:core-a-f",
+      "group:core-n-s"
+    ]
   },
   "certification_freshness": {
     "fresh": false,
-    "receipt_current": true,
+    "receipt_current": false,
     "evidence_identity_current": false,
     "evidence_identity_evaluated": false,
     "evidence_receipts_current": false,
-    "failed_receipt_ids": [],
+    "failed_receipt_ids": [
+      "group:exact-installed",
+      "group:release-audit",
+      "group:structural-adversarial",
+      "group:core-a-f",
+      "group:core-n-s"
+    ],
     "stale_receipt_ids": [],
     "dependency_stale_receipt_ids": []
   },
@@ -364,6 +376,7 @@
   },
   "blocking_reasons": [
     "the current operational gap ledger has 16 unresolved critical/high findings",
+    "5 required section/group receipts are stale or failed",
     "final exact-artifact certification has not been admitted"
   ]
 }
